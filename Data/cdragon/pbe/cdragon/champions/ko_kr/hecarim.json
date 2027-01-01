@@ -1,0 +1,1046 @@
+{
+    "id": 120,
+    "alias": "Hecarim",
+    "name": "헤카림",
+    "title": "전쟁의 전조",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/120.png",
+    "resource": "마나",
+    "stats": {
+        "armor": 32,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.7,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 106,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HecarimPassive",
+            "name": "출정",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_passive.png",
+            "ranks": 1,
+            "summary": "헤카림의 공격력이 추가 이동 속도의 일정 비율만큼 증가합니다.",
+            "description": "헤카림이 12–24% (레벨 1–18) 추가 이동 속도의 공격력을 얻습니다. 공격력은 레벨에 따라 증가합니다.",
+            "details": "공격력은 추가 이동 속도에 비례합니다.",
+            "markup": "헤카림이 <scaleAD><number of=\"BonusAD\">12–24% (레벨 1–18) 추가 이동 속도</number>의 공격력</scaleAD>을 얻습니다. 공격력은 레벨에 따라 증가합니다.",
+            "formulas": {
+                "BonusAD": {
+                    "text": "12–24% (레벨 1–18) 추가 이동 속도",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "12–24% (레벨 1–18) 추가 이동 속도",
+                            "levels": [
+                                0.12,
+                                0.12,
+                                0.14,
+                                0.14,
+                                0.14,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.18,
+                                0.18,
+                                0.18,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.22,
+                                0.22,
+                                0.22,
+                                0.24
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HecarimRapidSlash",
+            "name": "회오리 베기",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_rampage.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                28,
+                26,
+                24,
+                22,
+                20
+            ],
+            "costText": "28/26/24/22/20 마나",
+            "range": [
+                350
+            ],
+            "summary": "헤카림이 주변 적을 베어 물리 피해를 입힙니다. 한 명의 적이라도 적중 시 다음 회오리 베기의 피해량이 증가하며 재사용 대기시간이 감소합니다.",
+            "description": "헤카림이 주위 적들을 베어 60/90/120/150/180 (+90% 추가 공격력)의 물리 피해를 입힙니다. 이 스킬이 적중하면 효과가 중첩되어 8초 동안 피해량이 3% (+3% / 100 추가 공격력) 늘어나고 이 스킬의 재사용 대기시간이 0.75초 감소합니다. 최대 3회 중첩됩니다.",
+            "details": "미니언에게는 기본 36/54/72/90/108 (+54% 추가 공격력)의 피해를 입힙니다.",
+            "markup": "헤카림이 주위 적들을 베어 <physicalDamage><number of=\"Damage\">60/90/120/150/180 (+90% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 이 스킬이 적중하면 효과가 중첩되어 <number of=\"BuffDuration\">8</number>초 동안 피해량이 <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 추가 공격력)</number> 늘어나고 이 스킬의 재사용 대기시간이 <number of=\"RampageCooldownReduction\">0.75</number>초 감소합니다. 최대 <number of=\"MaxStacks\">3</number>회 중첩됩니다.<br>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "28/26/24/22/20"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseDamageBonusAD": [
+                    0.9
+                ],
+                "BuffDuration": [
+                    8
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "MinionDamageRatio": [
+                    0.6
+                ],
+                "RampageBonusRatio": [
+                    3
+                ],
+                "RampageCooldownReduction": [
+                    0.75
+                ],
+                "RampageDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/90/120/150/180 (+90% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 추가 공격력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "36/54/72/90/108 (+54% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                54,
+                                72,
+                                90,
+                                108
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "54% 추가 공격력",
+                            "values": [
+                                0.54
+                            ]
+                        }
+                    ]
+                },
+                "RampageBonusDamagePerc": {
+                    "text": "3 (+3% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% 추가 공격력",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/95/120/145/170 (+90% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 추가 공격력",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "42/57/72/87/102 (+54% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        42,
+                                        57,
+                                        72,
+                                        87,
+                                        102
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "54% 추가 공격력",
+                                    "values": [
+                                        0.54
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "헤카림이 주위 적들을 베어 70/95/120/145/170 (+90% 추가 공격력)의 물리 피해를 입힙니다. 이 스킬이 적중하면 효과가 중첩되어 8초 동안 피해량이 3% (+3% / 100 추가 공격력) 늘어나고 이 스킬의 재사용 대기시간이 0.75초 감소합니다. 최대 3회 중첩됩니다.",
+                    "markup": "헤카림이 주위 적들을 베어 <physicalDamage><number of=\"Damage\">70/95/120/145/170 (+90% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 이 스킬이 적중하면 효과가 중첩되어 <number of=\"BuffDuration\">8</number>초 동안 피해량이 <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 추가 공격력)</number> 늘어나고 이 스킬의 재사용 대기시간이 <number of=\"RampageCooldownReduction\">0.75</number>초 감소합니다. 최대 <number of=\"MaxStacks\">3</number>회 중첩됩니다.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "RampageCooldownReduction": [
+                            0
+                        ]
+                    },
+                    "description": "헤카림이 주위 적들을 베어 60/90/120/150/180 (+90% 추가 공격력)의 물리 피해를 입힙니다. 이 스킬이 적중하면 효과가 중첩되어 8초 동안 피해량이 3% (+3% / 100 추가 공격력) 늘어나고 이 스킬의 재사용 대기시간이 0초 감소합니다. 최대 3회 중첩됩니다.",
+                    "markup": "헤카림이 주위 적들을 베어 <physicalDamage><number of=\"Damage\">60/90/120/150/180 (+90% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 이 스킬이 적중하면 효과가 중첩되어 <number of=\"BuffDuration\">8</number>초 동안 피해량이 <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 추가 공격력)</number> 늘어나고 이 스킬의 재사용 대기시간이 <number of=\"RampageCooldownReduction\">0</number>초 감소합니다. 최대 <number of=\"MaxStacks\">3</number>회 중첩됩니다.<br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HecarimW",
+            "name": "공포의 망령",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_spiritofdread.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                525
+            ],
+            "summary": "헤카림이 방어력과 마법 저항력을 얻습니다. 주변 적들에게 마법 피해를 입히고, 적들이 입은 피해의 일정 비율에 해당하는 체력을 회복합니다.",
+            "description": "헤카림이 4초에 걸쳐 주변 적에게 80/120/160/200/240 (+80% 주문력)의 마법 피해를 입힙니다.\n헤카림이 5/10/15/20/25만큼 방어력과 마법 저항력을 얻고, 주변 적들이 헤카림에게 받은 피해량의 25%와 헤카림의 아군에게 받은 피해량의 12.5%만큼 체력을 회복합니다.",
+            "details": "미니언이나 정글 몬스터를 공격한 경우, 헤카림은 체력을 120/150/180/210/240 넘게 회복할 수 없습니다.",
+            "markup": "헤카림이 <number of=\"BuffDuration\">4</number>초에 걸쳐 주변 적에게 <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. <br><br>헤카림이 <passive><number of=\"ResistAmount\">5/10/15/20/25</number></passive>만큼 <scaleArmor>방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>을 얻고, 주변 적들이 헤카림에게 받은 <healing>피해량의 <number of=\"LeechAmount\" unit=\"%\">25%</number></healing>와 헤카림의 아군에게 받은 <healing>피해량의 <number of=\"AllyTooltipLeachValue\" unit=\"%\">12.5%</number></healing>만큼 체력을 회복합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "추가 저항력",
+                    "text": "5/10/15/20/25"
+                },
+                {
+                    "name": "회복 최대치",
+                    "text": "120/150/180/210/240"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageLeechPerc": [
+                    25
+                ],
+                "HealBonusADRatio": [
+                    0.02
+                ],
+                "MinionHealCap": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "NonSelfLeechRatio": [
+                    0.5
+                ],
+                "ResistAmount": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "TickTime": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AllyTooltipLeachValue": {
+                    "text": "12.5",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5
+                            ]
+                        }
+                    ]
+                },
+                "LeechAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "DamageLeechPerc": [
+                            35
+                        ],
+                        "HealBonusADRatio": [
+                            0.03
+                        ]
+                    },
+                    "formulas": {
+                        "AllyTooltipLeachValue": {
+                            "text": "17.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeechAmount": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+120% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 주문력",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "헤카림이 4초에 걸쳐 주변 적에게 80/120/160/200/240 (+120% 주문력)의 마법 피해를 입힙니다.\n헤카림이 5/10/15/20/25만큼 방어력과 마법 저항력을 얻고, 주변 적들이 헤카림에게 받은 피해량의 35%와 헤카림의 아군에게 받은 피해량의 17.5%만큼 체력을 회복합니다.",
+                    "markup": "헤카림이 <number of=\"BuffDuration\">4</number>초에 걸쳐 주변 적에게 <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+120% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. <br><br>헤카림이 <passive><number of=\"ResistAmount\">5/10/15/20/25</number></passive>만큼 <scaleArmor>방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>을 얻고, 주변 적들이 헤카림에게 받은 <healing>피해량의 <number of=\"LeechAmount\" unit=\"%\">35%</number></healing>와 헤카림의 아군에게 받은 <healing>피해량의 <number of=\"AllyTooltipLeachValue\" unit=\"%\">17.5%</number></healing>만큼 체력을 회복합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HecarimRamp",
+            "name": "파멸의 돌격",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_devastingcharge.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "range": [
+                300
+            ],
+            "summary": "잠깐 동안 헤카림의 이동 속도가 빨라지고 다른 유닛을 통과해 이동할 수 있습니다. 다음번 공격은 대상을 뒤로 밀어내고, 스킬을 사용한 후 이동한 거리에 비례하여 추가 물리 피해를 입힙니다.",
+            "description": "헤카림이 유체화 상태가 되어 이동 속도가 25% 증가합니다. 이동 속도는 4초에 걸쳐 65%까지 증가합니다. 다음 기본 공격은 뒤로 밀어내며 30/45/60/75/90 (+50% 추가 공격력)~60/90/120/150/180 (+100% 추가 공격력)의 물리 피해를 입힙니다. 뒤로 밀려나는 거리와 피해량은 이 스킬을 사용하는 중 이동한 거리에 비례합니다.",
+            "details": "유체화 상태인 유닛은 다른 유닛과 충돌하지 않습니다.\n이 스킬의 남은 지속시간은 그림자의 맹습 사용 시 멈춥니다.\n이 스킬은 피해를 입힐 때 효과가 발동합니다.",
+            "markup": "헤카림이 유체화 상태가 되어 <speed>이동 속도가 <number of=\"MinMoveSpeed\" times=\"100\" unit=\"%\">25%</number></speed> 증가합니다. 이동 속도는 <number of=\"Duration\">4</number>초에 걸쳐 <speed><number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">65%</number></speed>까지 증가합니다. 다음 기본 공격은 <status>뒤로 밀어내며</status> <physicalDamage><number of=\"MinDamage\">30/45/60/75/90 (+50% 추가 공격력)</number></physicalDamage>~<physicalDamage><number of=\"MaxDamage\">60/90/120/150/180 (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. <status>뒤로 밀려나는</status> 거리와 피해량은 이 스킬을 사용하는 중 이동한 거리에 비례합니다.",
+            "levelUp": [
+                {
+                    "name": "최소 피해량",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "최대 피해량",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "DistanceToMaxDamage": [
+                    1200
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MaxKnockback": [
+                    350
+                ],
+                "MaxMoveSpeed": [
+                    0.65
+                ],
+                "MinBaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "MinKnockback": [
+                    150
+                ],
+                "MinMoveSpeed": [
+                    0.25
+                ],
+                "TimeToMaxMoveSpeed": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "60/90/120/150/180 (+100% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 추가 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "30/45/60/75/90 (+50% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 추가 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.6
+                        ],
+                        "MaxBaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ],
+                        "MinBaseDamage": [
+                            50,
+                            65,
+                            80,
+                            95,
+                            110
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "100/130/160/190/220 (+120% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% 추가 공격력",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "50/65/80/95/110 (+60% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 추가 공격력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "헤카림이 유체화 상태가 되어 이동 속도가 25% 증가합니다. 이동 속도는 4초에 걸쳐 65%까지 증가합니다. 다음 기본 공격은 뒤로 밀어내며 50/65/80/95/110 (+60% 추가 공격력)~100/130/160/190/220 (+120% 추가 공격력)의 물리 피해를 입힙니다. 뒤로 밀려나는 거리와 피해량은 이 스킬을 사용하는 중 이동한 거리에 비례합니다.",
+                    "markup": "헤카림이 유체화 상태가 되어 <speed>이동 속도가 <number of=\"MinMoveSpeed\" times=\"100\" unit=\"%\">25%</number></speed> 증가합니다. 이동 속도는 <number of=\"Duration\">4</number>초에 걸쳐 <speed><number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">65%</number></speed>까지 증가합니다. 다음 기본 공격은 <status>뒤로 밀어내며</status> <physicalDamage><number of=\"MinDamage\">50/65/80/95/110 (+60% 추가 공격력)</number></physicalDamage>~<physicalDamage><number of=\"MaxDamage\">100/130/160/190/220 (+120% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. <status>뒤로 밀려나는</status> 거리와 피해량은 이 스킬을 사용하는 중 이동한 거리에 비례합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HecarimUlt",
+            "name": "그림자의 맹습",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_onslaughtofshadows.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                50000
+            ],
+            "summary": "헤카림이 유령 기수들을 소환하며 전방으로 돌진해 일직선 상에 마법 피해를 입힙니다. 헤카림이 돌격을 멈추면 충격파가 발생하여, 주변 적들이 공포에 사로잡혀 달아납니다.",
+            "description": "헤카림이 유령 기수들을 소환하며 전방으로 돌격하여 150/250/350 (+100% 주문력)의 마법 피해를 입힙니다. 돌격이 끝나면 충격파를 발산하여 돌격한 거리에 비례해 최소 0.75초에서 최대 1.5초 동안 공포에 질리게 합니다.",
+            "details": "헤카림은 지정한 위치까지 이동하지만, 기수들은 항상 사거리 끝까지 이동합니다.",
+            "markup": "헤카림이 유령 기수들을 소환하며 전방으로 돌격하여 <magicDamage><number of=\"DamageDone\">150/250/350 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 돌격이 끝나면 충격파를 발산하여 돌격한 거리에 비례해 최소 <number of=\"FearDurationMin\">0.75</number>초에서 최대 <number of=\"FearDurationMax\">1.5</number>초 동안 <status>공포</status>에 질리게 합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DashSpeed": [
+                    1100
+                ],
+                "FearDurationMax": [
+                    1.5
+                ],
+                "FearDurationMin": [
+                    0.75
+                ],
+                "MaxDashRange": [
+                    1000
+                ],
+                "RangeForMaxFearDuration": [
+                    950
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "150/250/350 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "DamageDone": {
+                            "text": "150/250/350 (+130% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% 주문력",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "헤카림이 유령 기수들을 소환하며 전방으로 돌격하여 150/250/350 (+130% 주문력)의 마법 피해를 입힙니다. 돌격이 끝나면 충격파를 발산하여 돌격한 거리에 비례해 최소 0.75초에서 최대 1.5초 동안 공포에 질리게 합니다.",
+                    "markup": "헤카림이 유령 기수들을 소환하며 전방으로 돌격하여 <magicDamage><number of=\"DamageDone\">150/250/350 (+130% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 돌격이 끝나면 충격파를 발산하여 돌격한 거리에 비례해 최소 <number of=\"FearDurationMin\">0.75</number>초에서 최대 <number of=\"FearDurationMax\">1.5</number>초 동안 <status>공포</status>에 질리게 합니다."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "HecarimUltMissile",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileGrab",
+                    "speed": 1200,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileGrabEmpty",
+                    "speed": 1200,
+                    "width": 180,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4Audio",
+                    "speed": 1100,
+                    "width": 280,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4C",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4L1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4L2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4R1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4R2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                50000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "기동력",
+        "다이브"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02258
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HecarimBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "HecarimCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "HecarimBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1034 @@
+{
+    "id": 126,
+    "alias": "Jayce",
+    "name": "Jayce",
+    "title": "Obrońca Jutra",
+    "roles": [
+        "fighter",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/126.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 200,
+        "armor": 22,
+        "armorPerLevel": 5,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 4.25,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JaycePassive",
+            "name": "Kondensator Hextechowy",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycep_melee.png",
+            "ranks": 1,
+            "summary": "Po zmianie broni Jayce na krótki czas zyskuje premię do prędkości ruchu.",
+            "description": "Od poziomu 1. Jayce może przełączać się pomiędzy bronią do walki wręcz i na dystans, używając umiejętności Działo Rtęciowe / Młot Rtęciowy. Przełączenie broni również zmienia jego umiejętności i na 0.75 sek. zapewnia mu 30 jedn. prędkości ruchu.",
+            "markup": "Od poziomu 1. Jayce może przełączać się pomiędzy bronią do walki wręcz i na dystans, używając umiejętności <spellName>Działo Rtęciowe / Młot Rtęciowy</spellName>. Przełączenie broni również zmienia jego umiejętności i na <number of=\"MovementSpeedDuration\">0.75</number> sek. zapewnia mu <speed><number of=\"FlatMovementSpeed\">30</number> jedn. prędkości ruchu</speed>.",
+            "values": {
+                "FlatMovementSpeed": [
+                    30
+                ],
+                "MovementSpeedDuration": [
+                    0.75
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "JaycePassiveRangedAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        485.6
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JayceToTheSkies",
+            "name": "Ku Niebiosom! / Porażająca Eksplozja",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Forma Młota: Skacze w kierunku wroga, zadając obrażenia fizyczne i spowalniając trafione cele.\nForma Działa: Wystrzeliwuje kulę elektryczności, która eksploduje przy kontakcie z przeciwnikiem (lub po osiągnięciu maksymalnego dystansu) i zadaje obrażenia fizyczne wszystkim trafionym wrogom.",
+            "description": "Młot Rtęciowy: Jayce skacze do wroga, zadając pobliskim wrogom 60/110/160/210/260/310 (+135% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych oraz spowalniając ich o 35/40/45/50/55/60% na 2 sek.",
+            "details": "Zadaje 10 pkt. dodatkowych obrażeń potworom z dżungli.",
+            "markup": "<keywordMajor>Młot Rtęciowy:</keywordMajor> Jayce skacze do wroga, zadając pobliskim wrogom <physicalDamage><number of=\"Damage\">60/110/160/210/260/310 (+135% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> oraz <status>spowalniając</status> ich o <number of=\"Slow\" times=\"-100\" unit=\"%\">35/40/45/50/55/60%</number> na <number of=\"SlowDuration\">2</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "60/110/160/210/260/310"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "16/14/12/10/8/6"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "35/40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "MonsterBonusDamage": [
+                    10
+                ],
+                "Slow": [
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/110/160/210/260/310 (+135% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "JayceShockBlast",
+                    "name": "Porażająca Eksplozja",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        8
+                    ],
+                    "cost": [
+                        55,
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "55/60/65/70/75/80 Mana",
+                    "range": [
+                        1050
+                    ],
+                    "summary": "Jayce wystrzeliwuje kulę elektryczności, wybuchającą w kontakcie z przeciwnikiem (lub po osiągnięciu maksymalnego dystansu) i zadającą obrażenia fizyczne wszystkim przeciwnikom znajdującym się w zasięgu eksplozji.",
+                    "description": "Działo Rtęciowe: Jayce wystrzeliwuję kulę elektryczności, zadając 80/121/162/203/244/285 (+130% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych pierwszemu trafionemu wrogowi i pobliskim wrogom. Wystrzelenie tej kuli przez bramę pochodzącą z umiejętności Brama Przyspieszenia zwiększa jej zasięg, prędkość i obrażenia do 112/169.4/226.8/284.2/341.6/399 (+182% dodatkowych obrażeń od ataku) pkt.",
+                    "details": "Zadaje 10 pkt. dodatkowych obrażeń potworom z dżungli.",
+                    "markup": "<keywordMajor>Działo Rtęciowe:</keywordMajor> Jayce wystrzeliwuję kulę elektryczności, zadając <physicalDamage><number of=\"Damage\">80/121/162/203/244/285 (+130% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu wrogowi i pobliskim wrogom. Wystrzelenie tej kuli przez bramę pochodzącą z umiejętności <spellName>Brama Przyspieszenia</spellName> zwiększa jej zasięg, prędkość i obrażenia do <physicalDamage><number of=\"EmpoweredDamage\">112/169.4/226.8/284.2/341.6/399 (+182% dodatkowych obrażeń od ataku)</number> pkt.</physicalDamage>",
+                    "levelUp": [
+                        {
+                            "name": "Obrażenia",
+                            "text": "80/121/162/203/244/285"
+                        },
+                        {
+                            "name": "Koszt (Mana)",
+                            "text": "55/60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ADRatio": [
+                            1.3
+                        ],
+                        "BaseDamage": [
+                            80,
+                            121,
+                            162,
+                            203,
+                            244,
+                            285
+                        ],
+                        "EmpowerMultiplier": [
+                            1.4
+                        ],
+                        "MonsterBonusDamage": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "80/121/162/203/244/285 (+130% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        121,
+                                        162,
+                                        203,
+                                        244,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "130% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "EmpoweredDamage": {
+                            "text": "112/169.4/226.8/284.2/341.6/399 (+182% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        112,
+                                        169.4,
+                                        226.8,
+                                        284.2,
+                                        341.6,
+                                        399
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "182% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1.82
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.2143,
+                    "missiles": [
+                        {
+                            "spell": "JayceShockBlastMis",
+                            "speed": 1450,
+                            "width": 70,
+                            "castRange": [
+                                1300
+                            ]
+                        },
+                        {
+                            "spell": "JayceShockBlastWallMis",
+                            "speed": 2350,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        1050
+                    ],
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JayceStaticField",
+            "name": "Pole Elektryczne / Hiperdoładowanie",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                285
+            ],
+            "summary": "Forma Młota: Bierna: Odnawia manę z każdym atakiem. Użycie: Tworzy pole elektryczne, przez kilka sekund zadające obrażenia znajdującym się w pobliżu przeciwnikom.\nForma Działa: Otrzymuje zastrzyk energii, który zwiększa prędkość ataku na kilka kolejnych uderzeń.",
+            "description": "Młot Rtęciowy — Biernie: Ataki Młotem przywracają Jayce'owi 15/17/19/21/23/25 pkt. many.\nMłot Rtęciowy — Użycie: Jayce tworzy aurę elektryczną, która zadaje 140/200/260/320/380/440 (+100% mocy umiejętności) pkt. obrażeń magicznych w ciągu 4 sek.",
+            "details": "Działo Rtęciowe: Jayce przeciąża swoje działo, zyskując maks. wartość prędkości ataku na następującą liczbę ataków: 3. Te ataki zadają 70/78/86/94/102/110% obrażeń od ataku pkt. obrażeń fizycznych.",
+            "markup": "<keywordMajor>Młot Rtęciowy — Biernie:</keywordMajor> Ataki <keywordMajor>Młotem</keywordMajor> przywracają Jayce'owi <scaleMana><number of=\"ManaGain\">15/17/19/21/23/25</number> pkt. many</scaleMana>.<br><br><keywordMajor>Młot Rtęciowy — Użycie:</keywordMajor> Jayce tworzy aurę elektryczną, która zadaje <magicDamage><number of=\"Damage\">140/200/260/320/380/440 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> w ciągu <number of=\"Duration\">4</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "140/200/260/320/380/440"
+                },
+                {
+                    "name": "Przywrócenie many",
+                    "text": "15/17/19/21/23/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    140,
+                    200,
+                    260,
+                    320,
+                    380,
+                    440
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaGain": [
+                    15,
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "140/200/260/320/380/440 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                200,
+                                260,
+                                320,
+                                380,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "JayceHyperCharge",
+                    "name": "Hiperdoładowanie",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        13,
+                        11.4,
+                        9.8,
+                        8.2,
+                        6.6,
+                        5
+                    ],
+                    "cost": [
+                        40
+                    ],
+                    "costText": "40 Mana",
+                    "range": [
+                        50000
+                    ],
+                    "summary": "Otrzymuje zastrzyk energii, który zwiększa prędkość ataku na kilka kolejnych uderzeń.",
+                    "description": "Działo Rtęciowe: Jayce przeciąża swoje działo, zyskując maks. wartość prędkości ataku na następującą liczbę ataków: 3. Te ataki zadają 70/78/86/94/102/110% obrażeń od ataku pkt. obrażeń fizycznych.",
+                    "details": "Młot Rtęciowy — Biernie: Ataki Młotem przywracają Jayce'owi 15/17/19/21/23/25 pkt. many.\nMłot Rtęciowy — Użycie: Jayce tworzy aurę elektryczną, która zadaje 140/200/260/320/380/440 (+100% mocy umiejętności) pkt. obrażeń magicznych w ciągu 4 sek.",
+                    "markup": "<keywordMajor>Działo Rtęciowe:</keywordMajor> Jayce przeciąża swoje działo, zyskując maks. wartość <attackSpeed>prędkości ataku</attackSpeed> na następującą liczbę ataków: <number of=\"NumAttacks\">3</number>. Te ataki zadają <physicalDamage><number of=\"ActualDamage\">70/78/86/94/102/110% obrażeń od ataku</number> pkt. obrażeń fizycznych</physicalDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Obrażenia na strzał",
+                            "text": "70/78/86/94/102/110%"
+                        },
+                        {
+                            "name": "Czas odnowienia",
+                            "text": "13/11.4/9.8/8.2/6.6/5"
+                        }
+                    ],
+                    "values": {
+                        "DamagePerc": [
+                            0.7,
+                            0.78,
+                            0.86,
+                            0.94,
+                            1.02,
+                            1.1
+                        ],
+                        "Duration": [
+                            3.6
+                        ],
+                        "NumAttacks": [
+                            3
+                        ],
+                        "PercentIncreasedAS": [
+                            3.6
+                        ]
+                    },
+                    "formulas": {
+                        "ActualDamage": {
+                            "text": "70/78/86/94/102/110% obrażeń od ataku",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "70/78/86/94/102/110% obrażeń od ataku",
+                                    "values": [
+                                        0.7,
+                                        0.78,
+                                        0.86,
+                                        0.94,
+                                        1.02,
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "PercentIncreasedAS": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "JayceHyperChargeRangedAttack",
+                            "speed": 1800,
+                            "castRange": [
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                284.6
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        50000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                285
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JayceThunderingBlow",
+            "name": "Cios Gromu / Brama Przyspieszenia",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                240
+            ],
+            "summary": "Forma Młota: Zadaje przeciwnikowi obrażenia magiczne i odrzuca go na niewielką odległość.\nStyl Działa: Ustawia Bramę Przyspieszenia, zwiększającą prędkość ruchu wszystkich sojuszniczych bohaterów, którzy przez nią przejdą. Jeżeli przez bramę przejdzie Porażająca Eksplozja, jej prędkość i zasięg ulegną zwiększeniu, podobnie jak obrażenia.",
+            "description": "Forma Młota: Jayce wykonuje zamach młotem, odrzucając swój cel i zadając mu obrażenia magiczne równe 100% dodatkowych obrażeń od ataku pkt. plus 8/10.8/13.6/16.4/19.2/22% maks. zdrowia celu.",
+            "details": "Atak Młotem zadaje maks. 200/300/400/500/600/700 pkt. obrażeń magicznych przeciwko potworom z dżungli.",
+            "markup": "<keywordMajor>Forma Młota:</keywordMajor> Jayce wykonuje zamach młotem, <status>odrzucając</status> swój cel i zadając mu <magicDamage>obrażenia magiczne równe <number of=\"FlatDamage\">100% dodatkowych obrażeń od ataku</number> pkt. plus <number of=\"PercHPDamage\" times=\"100\" unit=\"%\">8/10.8/13.6/16.4/19.2/22%</number> maks. zdrowia celu</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "% maksymalnego zdrowia",
+                    "text": "8/10.8/13.6/16.4/19.2/22%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "20/18/16/14/12/10"
+                },
+                {
+                    "name": "Maksymalne obrażenia przeciwko potworom",
+                    "text": "200/300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "KnockbackDistance": [
+                    600
+                ],
+                "KnockbackDuration": [
+                    0.35
+                ],
+                "MonsterCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "PercHPDamage": [
+                    0.08,
+                    0.108,
+                    0.136,
+                    0.164,
+                    0.192,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "100% dodatkowych obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "JayceAccelerationGate",
+                    "name": "Brama Przyspieszenia",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        16
+                    ],
+                    "cost": [
+                        50
+                    ],
+                    "costText": "50 Mana",
+                    "range": [
+                        685
+                    ],
+                    "summary": "Ustawia Bramę Przyspieszenia, zwiększającą prędkość ruchu wszystkich sojuszniczych bohaterów, którzy przez nią przejdą.\nJeśli przez bramę wystrzelona zostanie Porażająca Eksplozja, jej prędkość, zasięg i obrażenia zostaną zwiększone.",
+                    "description": "Działo Rtęciowe: Jayce rozstawia Bramę Przyspieszenia, która na 4 sek. zapewnia przechodzącym przez nią sojuszniczym bohaterom 35/40/45/50/55/60% prędkości ruchu zanikającej w ciągu 3 sek.",
+                    "details": "Forma Młota: Jayce wykonuje zamach młotem, odrzucając swój cel i zadając mu obrażenia magiczne równe 100% dodatkowych obrażeń od ataku pkt. plus 8/10.8/13.6/16.4/19.2/22% maks. zdrowia celu.",
+                    "markup": "<keywordMajor>Działo Rtęciowe:</keywordMajor> Jayce rozstawia Bramę Przyspieszenia, która na <number of=\"Duration\">4</number> sek. zapewnia przechodzącym przez nią sojuszniczym bohaterom <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">35/40/45/50/55/60%</number> prędkości ruchu</speed> zanikającej w ciągu <number of=\"HasteDuration\">3</number> sek.",
+                    "levelUp": [
+                        {
+                            "name": "Prędkość ruchu",
+                            "text": "35/40/45/50/55/60%"
+                        }
+                    ],
+                    "values": {
+                        "Duration": [
+                            4
+                        ],
+                        "GateVisionSegments": [
+                            10
+                        ],
+                        "GateWidth": [
+                            750
+                        ],
+                        "HasteDuration": [
+                            3
+                        ],
+                        "MovementSpeed": [
+                            0.35,
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ],
+                        "ShockBlastAmp": [
+                            0.4
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        685
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                240
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JayceStanceHtG",
+            "name": "Działo Rtęciowe / Młot Rtęciowy",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_ranged.png",
+            "ranks": 3,
+            "cooldown": [
+                6
+            ],
+            "costText": "Darmowa",
+            "range": [
+                600
+            ],
+            "summary": "Forma Młota: Zmienia Młot Rtęciowy w Działo Rtęciowe, zyskując umiejętności i większy zasięg. 1. atak tej formy osłabia pancerz i odporność na magię celu.\nForma Działa: Zmienia Działo Rtęciowe w Młot Rtęciowy, zyskując umiejętności i zwiększając pancerz i odporność na magię. 1. atak tej formy zadaje dodatkowe obrażenia magiczne.",
+            "description": "Młot Rtęciowy: Jayce przemienia swoją broń w Działo Rtęciowe, co pozwala mu na atakowanie z dystansu i daje mu dostęp do nowych umiejętności. Następny atak Jayce'a usuwa z jego celu 20/25/30/35% (Poziom 1/6/11/16) pancerza i odporności na magię na 5 sek.",
+            "details": "Działo Rtęciowe: Jayce przemienia swoją broń w Młot Rtęciowy, przez co jego zasięg ataku jest ograniczony do walki w zwarciu, zyskuje nowe umiejętności oraz 5/12/19/26 (Poziom 1/6/11/16) (+7.5% dodatkowych obrażeń od ataku) pkt. pancerza i odporności na magię. Następny atak Jayce'a zadaje dodatkowo 25/60/95/130 (Poziom 1/6/11/16) (+30% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych.",
+            "markup": "<keywordMajor>Młot Rtęciowy:</keywordMajor> Jayce przemienia swoją broń w <keywordMajor>Działo Rtęciowe</keywordMajor>, co pozwala mu na atakowanie z dystansu i daje mu dostęp do nowych umiejętności. Następny atak Jayce'a usuwa z jego celu <scaleArmor><number of=\"RangedFormShred\" times=\"100\" unit=\"%\">20/25/30/35% (Poziom 1/6/11/16)</number> pancerza</scaleArmor> i <scaleMR>odporności na magię</scaleMR> na <number of=\"ShredDuration\">5</number> sek.",
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "RangedFormRangeIncrease": [
+                    375
+                ],
+                "ShredDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/60/95/130 (Poziom 1/6/11/16) (+30% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                95,
+                                95,
+                                95,
+                                95,
+                                95,
+                                130,
+                                130,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RangedFormShred": {
+                    "text": "20/25/30/35% (Poziom 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "Resists": {
+                    "text": "5/12/19/26 (Poziom 1/6/11/16) (+7.5% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                26,
+                                26,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.075
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "JayceStanceGtH",
+                    "name": "Młot Rtęciowy / Działo Rtęciowe",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_melee.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "Darmowa",
+                    "range": [
+                        600
+                    ],
+                    "summary": "Przemienia Działo Rtęciowe w Młot Rtęciowy, dzięki czemu Jayce zyskuje nowe umiejętności, a jego pancerz i odporność na magię ulegają zwiększeniu. Pierwszy atak po przemianie zadaje dodatkowe obrażenia magiczne.",
+                    "description": "Działo Rtęciowe: Jayce przemienia swoją broń w Młot Rtęciowy, przez co jego zasięg ataku jest ograniczony do walki w zwarciu, zyskuje nowe umiejętności oraz 5/12/19/26 (Poziom 1/6/11/16) (+7.5% dodatkowych obrażeń od ataku) pkt. pancerza i odporności na magię. Następny atak Jayce'a zadaje dodatkowo 25/60/95/130 (Poziom 1/6/11/16) (+30% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych.",
+                    "details": "Młot Rtęciowy: Jayce przemienia swoją broń w Działo Rtęciowe, co pozwala mu na atakowanie z dystansu i daje mu dostęp do nowych umiejętności. Następny atak Jayce'a usuwa z jego celu 20/25/30/35% (Poziom 1/6/11/16) pancerza i odporności na magię na 5 sek.",
+                    "markup": "<keywordMajor>Działo Rtęciowe</keywordMajor>: Jayce przemienia swoją broń w <keywordMajor>Młot Rtęciowy</keywordMajor>, przez co jego zasięg ataku jest ograniczony do walki w zwarciu, zyskuje nowe umiejętności oraz <scaleArmor><number of=\"JayceStanceHtG:Resists\">5/12/19/26 (Poziom 1/6/11/16) (+7.5% dodatkowych obrażeń od ataku)</number> pkt. pancerza</scaleArmor> i <scaleMR>odporności na magię</scaleMR>. Następny atak Jayce'a zadaje dodatkowo <magicDamage><number of=\"JayceStanceHtG:Damage\">25/60/95/130 (Poziom 1/6/11/16) (+30% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage>.",
+                    "formulas": {
+                        "JayceStanceHtG:Damage": {
+                            "text": "25/60/95/130 (Poziom 1/6/11/16) (+30% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        130,
+                                        130,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "30% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "JayceStanceHtG:Resists": {
+                            "text": "5/12/19/26 (Poziom 1/6/11/16) (+7.5% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        26,
+                                        26,
+                                        26
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7.5% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        600
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Zmiennokształtny",
+        "Daleki zasięg"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02519
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.02272
+        }
+    ],
+    "attack": {
+        "castTime": 0.1443769
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JayceBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "JayceCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

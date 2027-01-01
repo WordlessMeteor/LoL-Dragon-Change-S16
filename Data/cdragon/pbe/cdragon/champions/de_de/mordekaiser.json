@@ -1,0 +1,982 @@
+{
+    "id": 82,
+    "alias": "Mordekaiser",
+    "name": "Mordekaiser",
+    "title": "der eiserne Albtraum",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/82.png",
+    "resource": "Schild",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 645,
+        "healthPerLevel": 104,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MordekaiserPassive",
+            "name": "Aufziehende Dunkelheit",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserpassive.png",
+            "ranks": 1,
+            "summary": "Mordekaiser erhält eine starke Schadensaura und Lauftempo, nachdem 3 Angriffe oder Fähigkeiten gegnerische Champions oder Monster getroffen haben.",
+            "description": "Mordekaisers Angriffe verursachen zusätzlich 40% AP magischen Schaden.\nMordekaiser hüllt sich selbst in negative Energie, nachdem er mit 3 normalen Fähigkeiten oder Angriffen Champions oder Dschungelmonster getroffen hat. Diese Energie verursacht pro Sekunde magischen Schaden in Höhe von 5 (+30% AP) plus 1–5% (Stufe 1–18) des maximalen Lebens und gewährt ihm 3/6/9% (Stufe 1/6/11) Lauftempo.",
+            "details": "Die Schadensaura und das Lauftempo bleiben 4 Sekunden lang bestehen und werden mit jeder getroffenen Fähigkeit oder jedem Angriff auf einen Champion oder ein Dschungelmonster zurückgesetzt.\nDiese Fähigkeit fügt Monstern pro Sekunde maximal 40–200 (Stufe 1–18) Schaden zu.",
+            "markup": "Mordekaisers Angriffe verursachen zusätzlich <magicDamage><number of=\"BonusAPAuto\">40% AP</number> magischen Schaden</magicDamage>.<br><br>Mordekaiser hüllt sich selbst in negative Energie, nachdem er mit 3 normalen Fähigkeiten oder Angriffen Champions oder Dschungelmonster getroffen hat. Diese Energie verursacht pro Sekunde <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"AuraDamagePerStack\">5 (+30% AP)</number> plus <number of=\"PercentHealthForAura\" unit=\"%\">1–5% (Stufe 1–18)</number> des maximalen Lebens und gewährt ihm <speed><number of=\"PassiveMovementSpeed\" times=\"100\" unit=\"%\">3/6/9% (Stufe 1/6/11)</number> Lauftempo</speed>.",
+            "values": {
+                "CombatTrackingDuration": [
+                    4
+                ],
+                "DoTRadius": [
+                    375
+                ],
+                "FuryForAutoHit": [
+                    1
+                ],
+                "FuryForEHit": [
+                    1
+                ],
+                "FuryForQHit": [
+                    1
+                ],
+                "MaximumStacks": [
+                    3
+                ],
+                "MovementSpeed": [
+                    0.03
+                ],
+                "PercentAPAddedToAutos": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "AuraDamagePerStack": {
+                    "text": "5 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "BonusAPAuto": {
+                    "text": "40% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxAuraMonsterDamage": {
+                    "text": "40–200 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                49.4118,
+                                58.8235,
+                                68.2353,
+                                77.6471,
+                                87.0588,
+                                96.4706,
+                                105.882,
+                                115.294,
+                                124.706,
+                                134.118,
+                                143.529,
+                                152.941,
+                                162.353,
+                                171.765,
+                                181.176,
+                                190.588,
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMovementSpeed": {
+                    "text": "3/6/9% (Stufe 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthForAura": {
+                    "text": "1–5 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.23529,
+                                1.47059,
+                                1.70588,
+                                1.94118,
+                                2.17647,
+                                2.41176,
+                                2.64706,
+                                2.88235,
+                                3.11765,
+                                3.35294,
+                                3.58824,
+                                3.82353,
+                                4.05882,
+                                4.29412,
+                                4.52941,
+                                4.76471,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "MordekaiserQ",
+            "name": "Verwüstung",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                675
+            ],
+            "summary": "Mordekaiser schmettert seinen Streitkolben auf den Boden und fügt jedem getroffenen Gegner Schaden zu. Der Schaden ist bei Treffern eines einzelnen Champions erhöht.",
+            "description": "Mordekaiser schmettert Nachtgrauen auf den Boden und verursacht 80–143/115–178/150–213/185–248/220–283 (Stufe 1–18) (+70% AP) (+120% zusätzlicher Angriffsschaden) magischen Schaden, der auf 104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Stufe 1–18) (+91/94.5/98/101.5/105% AP) (+156/162/168/174/180% zusätzlicher Angriffsschaden) erhöht wird, wenn er nur einen einzigen Gegner trifft.",
+            "markup": "Mordekaiser schmettert Nachtgrauen auf den Boden und verursacht <magicDamage><number of=\"QDamage\">80–143/115–178/150–213/185–248/220–283 (Stufe 1–18) (+70% AP) (+120% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>, der auf <magicDamage><number of=\"EmpoweredDamageTooltip\">104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Stufe 1–18) (+91/94.5/98/101.5/105% AP) (+156/162/168/174/180% zusätzlicher Angriffsschaden)</number></magicDamage> erhöht wird, wenn er nur einen einzigen Gegner trifft.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Isolationsschaden",
+                    "text": "130/135/140/145/150%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    0.7
+                ],
+                "IsolationScalar": [
+                    1.3,
+                    1.35,
+                    1.4,
+                    1.45,
+                    1.5
+                ],
+                "IsolationTooltip": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MaceLength": [
+                    625
+                ],
+                "MaceStartDistance": [
+                    400
+                ],
+                "QBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "RectangleWidth": [
+                    160
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTooltip": {
+                    "text": "104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Stufe 1–18) (+91/94.5/98/101.5/105% AP) (+156/162/168/174/180% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    113.1,
+                                    122.2,
+                                    131.3,
+                                    140.4,
+                                    149.5,
+                                    158.6,
+                                    167.7,
+                                    176.8,
+                                    185.9
+                                ],
+                                [
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    164.7,
+                                    174.15,
+                                    183.6,
+                                    193.05,
+                                    202.5,
+                                    211.95,
+                                    221.4,
+                                    230.85,
+                                    240.3
+                                ],
+                                [
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    219.8,
+                                    229.6,
+                                    239.4,
+                                    249.2,
+                                    259,
+                                    268.8,
+                                    278.6,
+                                    288.4,
+                                    298.2
+                                ],
+                                [
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    278.4,
+                                    288.55,
+                                    298.7,
+                                    308.85,
+                                    319,
+                                    329.15,
+                                    339.3,
+                                    349.45,
+                                    359.6
+                                ],
+                                [
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    340.5,
+                                    351,
+                                    361.5,
+                                    372,
+                                    382.5,
+                                    393,
+                                    403.5,
+                                    414,
+                                    424.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "91/94.5/98/101.5/105% AP",
+                            "values": [
+                                0.91,
+                                0.945,
+                                0.98,
+                                1.015,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "156/162/168/174/180% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.56,
+                                1.62,
+                                1.68,
+                                1.74,
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "80–143/115–178/150–213/185–248/220–283 (Stufe 1–18) (+70% AP) (+120% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    87,
+                                    94,
+                                    101,
+                                    108,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143
+                                ],
+                                [
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178
+                                ],
+                                [
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213
+                                ],
+                                [
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248
+                                ],
+                                [
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248,
+                                    255,
+                                    262,
+                                    269,
+                                    276,
+                                    283
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MordekaiserW",
+            "name": "Unzerstörbar",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                25000
+            ],
+            "summary": "Mordekaiser speichert den von ihm verursachten Schaden und erschafft daraus einen Schild. Er kann den Schild verbrauchen, um sich zu heilen.",
+            "description": "Passiv: Mordekaiser speichert 45% des Schadens, den er verursacht und 7.5% des Schadens, den er erleidet.\nAktiv: Mordekaiser erhält den gespeicherten Schaden als Schild. Er kann diese Fähigkeit reaktivieren, um Leben in Höhe von 35/37.5/40/42.5/45% des verbleibenden Schilds wiederherzustellen.\nMinimaler Schild:5% maximales Leben\nMaximaler Schild: 30% maximales Leben",
+            "details": "Der Schild fällt mit der Zeit ab.\nGespeicherter Schaden von anderen Quellen als Champions ist um 75 % verringert.",
+            "markup": "<passive>Passiv:</passive> Mordekaiser speichert <number of=\"DamageConversion\" times=\"100\" unit=\"%\">45%</number> des Schadens, den er verursacht und <number of=\"DamageTakenConversion\" times=\"100\" unit=\"%\">7.5%</number> des Schadens, den er erleidet.<br><br><active>Aktiv:</active> Mordekaiser erhält den gespeicherten Schaden als <shield>Schild</shield>. Er kann diese Fähigkeit <recast>reaktivieren</recast>, um <healing>Leben</healing> in Höhe von <number of=\"HealingPercent\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number> des verbleibenden Schilds wiederherzustellen.<br><br>Minimaler Schild:<shield><number of=\"MinHealthTooltip\">5% maximales Leben</number></shield><br>Maximaler Schild: <shield><number of=\"MaxHealthTooltip\">30% maximales Leben</number></shield>",
+            "levelUp": [
+                {
+                    "name": "Prozent Heilung",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    0.05
+                ],
+                "DamageConversion": [
+                    0.45
+                ],
+                "DamageTakenConversion": [
+                    0.075
+                ],
+                "DecayPerSecond": [
+                    0.005
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealingPercent": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MaxHealthCap": [
+                    0.3
+                ],
+                "MinionPenalty": [
+                    0.25
+                ],
+                "TimeBeforeDecay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "HealthDecay": {
+                    "text": "0.5% Grundleben",
+                    "parts": [
+                        {
+                            "by": "base health",
+                            "text": "0.5% Grundleben",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthTooltip": {
+                    "text": "30% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% maximales Leben",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinHealthTooltip": {
+                    "text": "5% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% maximales Leben",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MordekaiserE",
+            "name": "Umklammerung des Unheils",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaisere.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                700
+            ],
+            "summary": "Mordekaiser zieht alle Gegner in einem Bereich zu sich heran.",
+            "description": "Passiv: Mordekaiser erhält 5/9/13/17/21% Magiedurchdringung.\nAktiv: Zieht Gegner in seine Richtung und verursacht 60/80/100/120/140 (+45% AP) magischen Schaden.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Mordekaiser erhält <magicPen><number of=\"MagicPen\" times=\"100\" unit=\"%\">5/9/13/17/21%</number> Magiedurchdringung</magicPen>.<br><br><spellActive>Aktiv:</spellActive> Zieht Gegner in seine Richtung und verursacht <magicDamage><number of=\"TotalDamage\">60/80/100/120/140 (+45% AP)</number> magischen Schaden.</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Prozent Magiedurchdringung",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "DelayBeforeMovement": [
+                    0.5
+                ],
+                "KnockTowardsDistance": [
+                    250
+                ],
+                "MagicPen": [
+                    0.05,
+                    0.09,
+                    0.13,
+                    0.17,
+                    0.21
+                ],
+                "MaxDistance": [
+                    550
+                ],
+                "StandAsideRange": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/80/100/120/140 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MordekaiserEMissile",
+                    "speed": 3000,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MordekaiserR",
+            "name": "Todesreich",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                650
+            ],
+            "summary": "Mordekaiser zerrt seinen Gegner in eine andere Dimension und stiehlt einen Teil seiner Werte. Tötet er sein Opfer, behält er die Werte bis zu dessen Wiedererscheinen.",
+            "description": "Mordekaiser verbannt einen Champion 7 Sekunden lang zu sich ins Todesreich und übernimmt für die Dauer der Fähigkeit 10% seiner Grundwerte.\nTötet Mordekaiser den Gegner im Todesreich, entzieht er dessen Seele und behält die Werte, bis das Ziel wiedererscheint.",
+            "details": "Unter die gestohlenen Grundwerte fallen: Fähigkeitsstärke, Angriffsschaden, Angriffstempo, Rüstung, Magieresistenz und max. Leben.",
+            "markup": "Mordekaiser verbannt einen Champion <number of=\"SpiritRealmDuration\">7</number> Sekunden lang zu sich ins Todesreich und übernimmt für die Dauer der Fähigkeit <number of=\"StatStealPercentScalar\" times=\"100\" unit=\"%\">10%</number> seiner Grundwerte.<br><br>Tötet Mordekaiser den Gegner im Todesreich, entzieht er dessen Seele und behält die Werte, bis das Ziel wiedererscheint.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "GhostAPRatio": [
+                    0.6
+                ],
+                "SpiritRealmDuration": [
+                    7
+                ],
+                "StatStealPercentScalar": [
+                    0.1
+                ],
+                "ZoneRadius": [
+                    1200
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "MordekaiserRWispMis",
+                    "speed": 250000
+                },
+                {
+                    "spell": "MordekaiserSoulMissile",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Duellant",
+        "Kontinuierlicher Schaden"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02619
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MordekaiserBasicAttack",
+            "probability": 1,
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MordekaiserBasicAttack2",
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

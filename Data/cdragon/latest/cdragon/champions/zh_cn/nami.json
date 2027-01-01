@@ -1,0 +1,845 @@
+{
+    "id": 267,
+    "alias": "Nami",
+    "name": "娜美",
+    "title": "唤潮鲛姬",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/267.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 29,
+        "armorPerLevel": 5.2,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NamiPassive",
+            "name": "踏浪之行",
+            "icon": "game/assets/characters/nami/hud/icons2d/namipassive.png",
+            "ranks": 1,
+            "summary": "每当娜美的技能命中友方英雄时，他们都会暂时获得移动速度加成。",
+            "description": "每当娜美的技能命中友方英雄时，他们都会获得100 (+25% 法术强度)移动速度，在1.5秒里持续衰减。",
+            "markup": "每当娜美的技能命中友方英雄时，他们都会获得<speed><number of=\"TotalMSBonus\">100 (+25% 法术强度)</number>移动速度</speed>，在<number of=\"BuffDuration\">1.5</number>秒里持续衰减。",
+            "values": {
+                "BuffDuration": [
+                    1.5
+                ],
+                "FlatMS": [
+                    100
+                ],
+                "UltMult": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalMSBonus": {
+                    "text": "100 (+25% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 法术强度",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NamiQ",
+            "name": "碧波之牢",
+            "icon": "game/assets/characters/nami/hud/icons2d/namiq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 法力",
+            "range": [
+                875
+            ],
+            "summary": "朝着目标区域放出一个泡泡，对命中的所有敌人造成伤害和晕眩效果。",
+            "description": "娜美掷出一个泡泡，晕眩敌人1.5秒并造成90/145/200/255/310 (+50% 法术强度)魔法伤害。",
+            "markup": "娜美掷出一个泡泡，<status>晕眩</status>敌人<number of=\"StunDuration\">1.5</number>秒并造成<magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+50% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "90/145/200/255/310"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    255,
+                    310
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "90/145/200/255/310 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                255,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTT": {
+                            "text": "90/145/200/255/310 (+70% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        145,
+                                        200,
+                                        255,
+                                        310
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 法术强度",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "娜美掷出一个泡泡，晕眩敌人1.5秒并造成90/145/200/255/310 (+70% 法术强度)魔法伤害。",
+                    "markup": "娜美掷出一个泡泡，<status>晕眩</status>敌人<number of=\"StunDuration\">1.5</number>秒并造成<magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+70% 法术强度)</number>魔法伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NamiQDummyMissile",
+                    "speed": 100,
+                    "width": 5,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "NamiQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.7,
+                    "castRange": [
+                        1625
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NamiW",
+            "name": "冲击之潮",
+            "icon": "game/assets/characters/nami/hud/icons2d/namiw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 法力",
+            "range": [
+                725
+            ],
+            "summary": "释放一股在友方英雄和敌方英雄之间交替流动的水流，治疗友军并伤害敌军。",
+            "description": "娜美释放一股在友方英雄和敌方英雄之间交替弹跳的水流。每个目标只会被弹到一次，并且水流至多可弹3个目标。\n• 为友方英雄回复55/80/105/130/155 (+40% 法术强度)生命值并弹向附近的一名敌方英雄身上。\n• 对敌方英雄造成60/95/130/165/200 (+50% 法术强度)魔法伤害并弹向附近的一名友方英雄身上。\n每次弹跳会使伤害和治疗数额修正-20% (+15% / 100 法术强度)。",
+            "details": "只会弹向可见的敌人。",
+            "markup": "娜美释放一股在友方英雄和敌方英雄之间交替弹跳的水流。每个目标只会被弹到一次，并且水流至多可弹<number of=\"MaxTargets\">3</number>个目标。<li>为友方英雄回复<healing><number of=\"TotalHeal\">55/80/105/130/155 (+40% 法术强度)</number>生命值</healing>并弹向附近的一名敌方英雄身上。<li>对敌方英雄造成<magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% 法术强度)</number>魔法伤害</magicDamage>并弹向附近的一名友方英雄身上。<br>每次弹跳会使伤害和治疗数额修正<number of=\"BounceScaling\" times=\"100\" unit=\"%\">-20% (+15% / 100 法术强度)</number>。",
+            "levelUp": [
+                {
+                    "name": "治疗效果",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "伤害",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "BaseHeal": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BounceRatio": [
+                    -20
+                ],
+                "BounceRatioScaling": [
+                    0.15
+                ],
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "HealAPRatio": [
+                    0.4
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "BounceScaling": {
+                    "text": "-20% (+15% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% / 100 法术强度",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "55/80/105/130/155 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "55/80/105/130/155 (+30% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        80,
+                                        105,
+                                        130,
+                                        155
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 法术强度",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "娜美释放一股在友方英雄和敌方英雄之间交替弹跳的水流。每个目标只会被弹到一次，并且水流至多可弹3个目标。\n• 为友方英雄回复55/80/105/130/155 (+30% 法术强度)生命值并弹向附近的一名敌方英雄身上。\n• 对敌方英雄造成60/95/130/165/200 (+50% 法术强度)魔法伤害并弹向附近的一名友方英雄身上。\n每次弹跳会使伤害和治疗数额修正-20% (+15% / 100 法术强度)。",
+                    "markup": "娜美释放一股在友方英雄和敌方英雄之间交替弹跳的水流。每个目标只会被弹到一次，并且水流至多可弹<number of=\"MaxTargets\">3</number>个目标。<li>为友方英雄回复<healing><number of=\"TotalHeal\">55/80/105/130/155 (+30% 法术强度)</number>生命值</healing>并弹向附近的一名敌方英雄身上。<li>对敌方英雄造成<magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% 法术强度)</number>魔法伤害</magicDamage>并弹向附近的一名友方英雄身上。<br>每次弹跳会使伤害和治疗数额修正<number of=\"BounceScaling\" times=\"100\" unit=\"%\">-20% (+15% / 100 法术强度)</number>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NamiWAlly",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "NamiWEnemy",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "NamiWMissileAlly",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "NamiWMissileEnemy",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NamiE",
+            "name": "唤潮之佑",
+            "icon": "game/assets/characters/nami/hud/icons2d/namie.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 法力",
+            "range": [
+                800
+            ],
+            "summary": "短时间里强化一个友军英雄。友军的普通攻击和技能会对其目标造成额外伤害和减速效果。",
+            "description": "娜美强化一位友方英雄的下3次普通攻击和技能，持续6秒，使其可以对目标造成持续1秒的15/20/25/30/35% (+5% / 100 法术强度)减速，并造成额外的20/35/50/65/80 (+20% 法术强度)魔法伤害。",
+            "details": "在强化群体技能时会对非英雄单位造成33–66% (等级 1–18)伤害。",
+            "markup": "娜美强化一位友方英雄的下<number of=\"HitCount\">3</number>次普通攻击和技能，持续<number of=\"BuffDuration\">6</number>秒，使其可以对目标造成持续<number of=\"SlowDuration\">1</number>秒的<number of=\"TotalSlow\" times=\"100\" unit=\"%\">15/20/25/30/35% (+5% / 100 法术强度)</number><status>减速</status>，并造成额外的<magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+20% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "减速",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BaseSlow": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamageRatio": [
+                    0.2
+                ],
+                "HitCount": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowRatio": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AoeMod": {
+                    "text": "33–66% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.33,
+                                0.349412,
+                                0.368824,
+                                0.388235,
+                                0.407647,
+                                0.427059,
+                                0.446471,
+                                0.465882,
+                                0.485294,
+                                0.504706,
+                                0.524118,
+                                0.543529,
+                                0.562941,
+                                0.582353,
+                                0.601765,
+                                0.621176,
+                                0.640588,
+                                0.66
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "15/20/25/30/35% (+5% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 法术强度",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NamiR",
+            "name": "怒涛之啸",
+            "icon": "game/assets/characters/nami/hud/icons2d/namir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                2550
+            ],
+            "summary": "召唤一阵巨大的怒涛，击飞、减速并伤害沿途的所有敌人。被怒涛命中的友方英雄会获得【踏浪之行】的双倍加速效果。",
+            "description": "娜美召唤一阵怒涛，造成0.5秒击飞，70%减速并造成150/250/350 (+60% 法术强度)魔法伤害。减速的持续时间会基于怒涛的行进距离而提升，至多持续4秒。\n被怒涛命中的友方英雄会获得踏浪之行的双倍效果。",
+            "details": "减速的最小时长为2秒。",
+            "markup": "娜美召唤一阵怒涛，造成0.5秒<status>击飞</status>，<number of=\"SlowAmount\" unit=\"%\">70%</number><status>减速</status>并造成<magicDamage><number of=\"TotalDamage\">150/250/350 (+60% 法术强度)</number>魔法伤害</magicDamage>。<status>减速</status>的持续时间会基于怒涛的行进距离而提升，至多持续<number of=\"MaxSlowDuration\">4</number>秒。<br><br>被怒涛命中的友方英雄会获得<spellName>踏浪之行</spellName>的双倍效果。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DistToSlowRatio": [
+                    0.002
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "MaxSlowDuration": [
+                    4
+                ],
+                "MinSlowDuration": [
+                    2
+                ],
+                "PassiveUpdateAreaLength": [
+                    200
+                ],
+                "SlowAmount": [
+                    70
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "NamiRMissile",
+                    "speed": 850,
+                    "width": 250,
+                    "castRange": [
+                        2750
+                    ]
+                }
+            ],
+            "castRange": [
+                2200
+            ],
+            "displayRange": [
+                2550
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "友军保护",
+        "控制"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.04646
+        }
+    ],
+    "attack": {
+        "castTime": 0.2795031,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NamiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "NamiCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "NamiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

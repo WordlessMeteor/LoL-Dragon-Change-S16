@@ -1,0 +1,1010 @@
+{
+    "id": 412,
+    "alias": "Thresh",
+    "name": "Thresh",
+    "title": "a láncok őre",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/412.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 33,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.2,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 36,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 120,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.55,
+        "mana": 274,
+        "manaPerLevel": 44,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ThreshPassiveSouls",
+            "name": "Kárhozat",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_passive.png",
+            "ranks": 1,
+            "summary": "Thresh képes begyűjteni a közelében meghalt ellenségek lelkeit, ami által tartósan erősebbé válik a páncélja és a varázsereje.",
+            "description": "Thresh begyűjti a halott ellenségei lelkét úgy, hogy elsétál mellettük. Minden lélek 1 páncélt és 1 varázserőt biztosít.",
+            "details": "Jelenlegi lélek bónuszok: 1 jelzőnként varázserő, 1 jelzőnként páncél\nA hősök és a nagy minionok lelke mindig begyűjthető, míg a kis minionok és a dzsungelszörnyek csak néha hagynak lelket maguk után. A hatalmas dzsungelszörnyektől két lélek gyűjthető be.",
+            "markup": "Thresh begyűjti a halott ellenségei <keywordMajor>lelkét</keywordMajor> úgy, hogy elsétál mellettük. Minden <keywordMajor>lélek</keywordMajor> <scaleArmor><number of=\"StatValuePerSoul\">1</number> páncélt</scaleArmor> és <scaleAP><number of=\"StatValuePerSoul\">1</number> varázserőt</scaleAP> biztosít.",
+            "values": {
+                "SoulsToGainOnPickUp": [
+                    1
+                ],
+                "StatValuePerSoul": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CurrentSoulBonus": {
+                    "text": "1 jelzőnként",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 jelzőnként",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "BRAWL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "NEXUSBLITZ": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ONEFORALL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ULTBOOK": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ThreshQ",
+            "name": "Halálos ítélet",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q.png",
+            "ranks": 5,
+            "cooldown": [
+                19,
+                16.5,
+                14,
+                11.5,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Thresh láncra ver egy ellenséget, és maga felé húzza. A képesség második aktiválásakor Thresh az ellenfélhez rántja magát.",
+            "description": "Thresh eldobja a kaszáját, amivel elkábítja az első eltalált egységet, majd 1.5 másodpercig maga felé húzza. A kasza 100/150/200/250/300 (+90% varázserő) varázssebzést okoz, és a hatás időtartama alatt Igazlátást biztosít.\nThresh újraaktiválhatja a képességet, hogy odahúzza magát az ellenséghez.\nHa a képesség betalál, a töltési ideje 2 másodperccel csökken.",
+            "markup": "Thresh eldobja a kaszáját, amivel <status>elkábítja</status> az első eltalált egységet, majd <number of=\"TauntLength\">1.5</number> másodpercig <status>maga felé húzza</status>. A kasza <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% varázserő)</number> varázssebzést</magicDamage> okoz, és a hatás időtartama alatt <keywordStealth>Igazlátást</keywordStealth> biztosít.<br><br>Thresh <recast>újraaktiválhatja</recast> a képességet, hogy odahúzza magát az ellenséghez.<br><br>Ha a képesség betalál, a töltési ideje <number of=\"HitBonusCooldown\">2</number> másodperccel csökken.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "19/16.5/14/11.5/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "HitBonusCooldown": [
+                    2
+                ],
+                "SlowPercent": [
+                    75
+                ],
+                "TauntLength": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200/250/300 (+130% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% varázserő",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Thresh eldobja a kaszáját, amivel elkábítja az első eltalált egységet, majd 1.5 másodpercig maga felé húzza. A kasza 100/150/200/250/300 (+130% varázserő) varázssebzést okoz, és a hatás időtartama alatt Igazlátást biztosít.\nThresh újraaktiválhatja a képességet, hogy odahúzza magát az ellenséghez.\nHa a képesség betalál, a töltési ideje 2 másodperccel csökken.",
+                    "markup": "Thresh eldobja a kaszáját, amivel <status>elkábítja</status> az első eltalált egységet, majd <number of=\"TauntLength\">1.5</number> másodpercig <status>maga felé húzza</status>. A kasza <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+130% varázserő)</number> varázssebzést</magicDamage> okoz, és a hatás időtartama alatt <keywordStealth>Igazlátást</keywordStealth> biztosít.<br><br>Thresh <recast>újraaktiválhatja</recast> a képességet, hogy odahúzza magát az ellenséghez.<br><br>Ha a képesség betalál, a töltési ideje <number of=\"HitBonusCooldown\">2</number> másodperccel csökken."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "ThreshQLeap",
+                    "name": "Halálos ugrás",
+                    "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q3.png",
+                    "ranks": 5,
+                    "range": [
+                        975
+                    ],
+                    "description": "Thresh a szerencsétlen lélekhez húzza magát.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "ThreshQMissile",
+                            "speed": 1900,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "ThreshQPullMissile",
+                            "speed": 1000,
+                            "width": 85,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ThreshQMissile",
+                    "speed": 1900,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "ThreshQPullMissile",
+                    "speed": 1000,
+                    "width": 85,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ThreshW",
+            "name": "Sötét átjáró",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_w.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Thresh kivet egy lámpást, amely megvédi a közeli szövetséges hősöket a sebzéstől. A szövetségesek a lámpásra kattintva Thresh-hez rohanhatnak.",
+            "description": "Thresh eldobja a lámpását, és ha egy szövetséges rákattint, Thresh mellé siethet.\nA Lámpás 4 másodpercre 50/70/90/110/130 (+2 jelzőnként) pajzsot is biztosít Thresh és az azt először megérintő szövetséges hős számára.",
+            "details": "A pajzs ereje a begyűjtött lelkek számával nő. Thresh a lámpásával gyűjtheti be a lelkeket.",
+            "markup": "Thresh eldobja a lámpását, és ha egy szövetséges rákattint, Thresh mellé siethet.<br><br>A Lámpás <number of=\"ShieldDuration\">4</number> másodpercre <shield><number of=\"TotalShield\">50/70/90/110/130 (+2 jelzőnként)</number> pajzsot</shield> is biztosít Thresh és az azt először megérintő szövetséges hős számára.",
+            "levelUp": [
+                {
+                    "name": "Pajzs mértéke",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseShieldValue": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "LanternDuration": [
+                    6
+                ],
+                "ShieldDuration": [
+                    4
+                ],
+                "ShieldPerSoul": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/70/90/110/130 (+2 jelzőnként)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "2 jelzőnként",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ThreshWLanternOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "ThreshWLanternReturn",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ThreshE",
+            "name": "Nyúzás",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.25,
+                11.5,
+                10.75,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Thresh rákészül a támadásaira, és minél több idő telik el két csapása között, annál többet sebez. Aktiváláskor Thresh a láncával végigsöpör maga előtt, és az eltalált ellenségeket a csapás irányába löki.",
+            "description": "Passzív: Thresh támadásai az utolsó támadás óta eltelt idővel arányosan bónusz sebzést okoznak. Támadásai 1.7 jelzőnként és 90/120/150/180/210% sebzés (+1.7 jelzőnként) közötti varázssebzést okoznak.\nAktív: Thresh lecsap a láncaival, a csapás irányának megfelelően odarántva vagy ellökve az ellenfeleket. Az eltalált célpontok 1 másodpercre 20/25/30/35/40%-kal lelassulnak, és 65/110/155/200/245 (+60% varázserő) varázssebzést szenvednek el.",
+            "details": "A passzív sebzés a begyűjtött lelkek számától függően nő.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Thresh támadásai az utolsó támadás óta eltelt idővel arányosan bónusz sebzést okoznak. Támadásai <magicDamage><number of=\"PAttackDamageMin\">1.7 jelzőnként</number></magicDamage> és <magicDamage><number of=\"PAttackDamageMax\">90/120/150/180/210% sebzés (+1.7 jelzőnként)</number> közötti varázssebzést</magicDamage> okoznak.<br><br><spellActive>Aktív:</spellActive> Thresh lecsap a láncaival, a csapás irányának megfelelően <status>odarántva</status> vagy <status>ellökve</status> az ellenfeleket. Az eltalált célpontok <number of=\"SlowDuration\">1</number> másodpercre <number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number>-kal <status>lelassulnak</status>, és <magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+60% varázserő)</number> varázssebzést</magicDamage> szenvednek el.",
+            "levelUp": [
+                {
+                    "name": "Passzív sebzés",
+                    "text": "90/120/150/180/210%"
+                },
+                {
+                    "name": "Aktív sebzés",
+                    "text": "65/110/155/200/245"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "13/12.25/11.5/10.75/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ActiveBaseDamage": [
+                    65,
+                    110,
+                    155,
+                    200,
+                    245
+                ],
+                "ActiveSlowPercentage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "DmgPerSoul": [
+                    1.7
+                ],
+                "FullChargeDuration": [
+                    10
+                ],
+                "Icon1ThresholdPercentage": [
+                    0.3
+                ],
+                "Icon2ThresholdPercentage": [
+                    0.6
+                ],
+                "Icon3ThresholdPercentage": [
+                    0.975
+                ],
+                "PassiveADRatio": [
+                    90,
+                    120,
+                    150,
+                    180,
+                    210
+                ],
+                "PassiveADRatioTT": [
+                    0.9,
+                    1.2,
+                    1.5,
+                    1.8,
+                    2.1
+                ],
+                "PassiveDmgPerSoul": [
+                    1.5
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "PAttackDamageMax": {
+                    "text": "90/120/150/180/210% sebzés (+1.7 jelzőnként)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "90/120/150/180/210% sebzés",
+                            "values": [
+                                0.9,
+                                1.2,
+                                1.5,
+                                1.8,
+                                2.1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1.7 jelzőnként",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "PAttackDamageMin": {
+                    "text": "1.7 jelzőnként",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1.7 jelzőnként",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/110/155/200/245 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                110,
+                                155,
+                                200,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "FullChargeDuration": [
+                            5
+                        ],
+                        "PassiveADRatio": [
+                            100,
+                            150,
+                            200,
+                            250,
+                            300
+                        ],
+                        "PassiveADRatioTT": [
+                            1,
+                            1.5,
+                            2,
+                            2.5,
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "PAttackDamageMax": {
+                            "text": "100/150/200/250/300% sebzés (+1.7 jelzőnként)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "100/150/200/250/300% sebzés",
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2,
+                                        2.5,
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "1.7 jelzőnként",
+                                    "values": [
+                                        1.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+90% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% varázserő",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: Thresh támadásai az utolsó támadás óta eltelt idővel arányosan bónusz sebzést okoznak. Támadásai 1.7 jelzőnként és 100/150/200/250/300% sebzés (+1.7 jelzőnként) közötti varázssebzést okoznak.\nAktív: Thresh lecsap a láncaival, a csapás irányának megfelelően odarántva vagy ellökve az ellenfeleket. Az eltalált célpontok 1 másodpercre 20/25/30/35/40%-kal lelassulnak, és 65/110/155/200/245 (+90% varázserő) varázssebzést szenvednek el.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> Thresh támadásai az utolsó támadás óta eltelt idővel arányosan bónusz sebzést okoznak. Támadásai <magicDamage><number of=\"PAttackDamageMin\">1.7 jelzőnként</number></magicDamage> és <magicDamage><number of=\"PAttackDamageMax\">100/150/200/250/300% sebzés (+1.7 jelzőnként)</number> közötti varázssebzést</magicDamage> okoznak.<br><br><spellActive>Aktív:</spellActive> Thresh lecsap a láncaival, a csapás irányának megfelelően <status>odarántva</status> vagy <status>ellökve</status> az ellenfeleket. Az eltalált célpontok <number of=\"SlowDuration\">1</number> másodpercre <number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number>-kal <status>lelassulnak</status>, és <magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+90% varázserő)</number> varázssebzést</magicDamage> szenvednek el."
+                }
+            },
+            "castTime": 0.3889,
+            "missiles": [
+                {
+                    "spell": "ThreshEMissile1",
+                    "speed": 2000,
+                    "width": 110,
+                    "castRange": [
+                        1075
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ThreshRPenta",
+            "name": "A doboz",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Börtönfal, amely lelassít és sebez, ha széttörik.",
+            "description": "Thresh túlvilági falakból álló börtönt hoz létre, amely 2 másodpercre 99%-kal lelassítja a hősöket, és 200/350/500 (+100% varázserő) varázssebzést okoz. A falak egy ütközés után leomlanak, és miután egy leomlott, a többi fal nem okoz sebzést, és csak feleannyi ideig lassít.",
+            "markup": "Thresh túlvilági falakból álló börtönt hoz létre, amely <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowAmount\" unit=\"%\">99%</number>-kal <status>lelassítja</status> a hősöket, és <magicDamage><number of=\"TotalDamage\">200/350/500 (+100% varázserő)</number> varázssebzést</magicDamage> okoz. A falak egy ütközés után leomlanak, és miután egy leomlott, a többi fal nem okoz sebzést, és csak feleannyi ideig <status>lassít</status>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "SlowAmount": [
+                    99
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "ThreshRCageRadius": [
+                    400
+                ],
+                "ThreshRWallLength": [
+                    470.228
+                ],
+                "ThreshRWallThickness": [
+                    30
+                ],
+                "WallDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ],
+                        "Damage": [
+                            350,
+                            500,
+                            650
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/500/650 (+130% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        500,
+                                        650
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% varázserő",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Thresh túlvilági falakból álló börtönt hoz létre, amely 2 másodpercre 99%-kal lelassítja a hősöket, és 350/500/650 (+130% varázserő) varázssebzést okoz. A falak egy ütközés után leomlanak, és miután egy leomlott, a többi fal nem okoz sebzést, és csak feleannyi ideig lassít.",
+                    "markup": "Thresh túlvilági falakból álló börtönt hoz létre, amely <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowAmount\" unit=\"%\">99%</number>-kal <status>lelassítja</status> a hősöket, és <magicDamage><number of=\"TotalDamage\">350/500/650 (+130% varázserő)</number> varázssebzést</magicDamage> okoz. A falak egy ütközés után leomlanak, és miután egy leomlott, a többi fal nem okoz sebzést, és csak feleannyi ideig <status>lassít</status>."
+                }
+            },
+            "castTime": 0.45,
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Kezdeményező",
+        "Oltalmazó"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.06745
+        }
+    ],
+    "attack": {
+        "castTime": 0.38333333
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ThreshBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "ThreshBasicAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1M",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1S",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1SFast"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2M",
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

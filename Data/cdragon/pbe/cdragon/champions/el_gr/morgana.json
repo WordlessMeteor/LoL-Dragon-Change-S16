@@ -1,0 +1,616 @@
+{
+    "id": 25,
+    "alias": "Morgana",
+    "name": "Μοργκάνα",
+    "title": "η Έκπτωτη",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/25.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.53,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 104,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.08,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 340,
+        "manaPerLevel": 60,
+        "manaRegen": 2.2,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MorganaPassive",
+            "name": "Διοχέτευση Ψυχής",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_empathize.png",
+            "ranks": 1,
+            "summary": "Η Μοργκάνα ρουφάει τις ψυχές των εχθρών της και θεραπεύεται, καθώς προκαλεί ζημιά σε Ήρωες, μεγάλους υπηρέτες και μεσαία και μεγάλα τέρατα Ζούγκλας.",
+            "description": "Η Μοργκάνα Θεραπεύεται για το 18% της ζημιάς που προκαλούν οι Ικανότητές της σε Ήρωες, μεγάλους υπηρέτες και μεσαία και μεγάλα τέρατα της Ζούγκλας.",
+            "markup": "Η Μοργκάνα <healing>Θεραπεύεται για το <number of=\"HealPercent\" unit=\"%\">18%</number></healing> της ζημιάς που προκαλούν οι Ικανότητές της σε Ήρωες, μεγάλους υπηρέτες και μεσαία και μεγάλα τέρατα της Ζούγκλας.",
+            "values": {
+                "HealPercent": [
+                    18
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MorganaQ",
+            "name": "Δεσμά του Σκότους",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_darkbinding.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Μάνα",
+            "range": [
+                1250
+            ],
+            "summary": "Η Μοργκάνα ακινητοποιεί έναν εχθρό με σκοτεινή μαγεία και τον κάνει να νιώσει τον πόνο που έχει προκαλέσει, κάνοντάς του Μαγική Ζημιά.",
+            "description": "Η Μοργκάνα ρίχνει μια βολή από αστρική φλόγα που Ριζώνει τον πρώτο αντίπαλο για 2/2.25/2.5/2.75/3 δευτ. και προκαλεί 80/135/190/245/300 (+90% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "markup": "Η Μοργκάνα ρίχνει μια βολή από αστρική φλόγα που <status>Ριζώνει</status> τον πρώτο αντίπαλο για <number of=\"RootDuration\">2/2.25/2.5/2.75/3</number> δευτ. και προκαλεί <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+90% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Διάρκεια Ριζώματος",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "RootDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+90% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% Ισχύος Ικανότητας",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MorganaQ",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MorganaW",
+            "name": "Βασανισμένη Σκιά",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_tormentedsoil.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Μάνα",
+            "range": [
+                900
+            ],
+            "summary": "Η Μοργκάνα ρίχνει μια καταραμένη σκιά σε μια περιοχή και προκαλεί ζημιά σε όσους εχθρούς τολμήσουν να βρεθούν μέσα στον σκοτεινό της κύκλο. Οι εχθροί δέχονται Μαγική Ζημιά σταδιακά και όσο λιγότερη Ζωή έχουν τόσο αυξάνεται ο χρόνος της επίδρασης.",
+            "description": "Η Μοργκάνα βάζει φωτιά στο έδαφος για 5 δευτ., προκαλώντας 18/31/44/57/70 (+20% Ισχύος Ικανότητας) Μαγική Ζημιά ανά δευτ., που αυξάνεται έως 36/62/88/114/140 (+40% Ισχύος Ικανότητας) ανάλογα με το ποσοστό Ζωής που λείπει από τους στόχους.\nΟ Χρόνος Επαναφόρτισης της ικανότητας μειώνεται κατά 5% κάθε φορά που η Μοργκάνα θεραπεύεται με τη Διοχέτευση Ψυχής.",
+            "details": "Η ικανότητα αυτή προκαλεί 170% ζημιά σε τέρατα της Ζούγκλας.",
+            "markup": "Η Μοργκάνα βάζει φωτιά στο έδαφος για <number of=\"WDuration\">5</number> δευτ., προκαλώντας <magicDamage><number of=\"TotalMinDamage\">18/31/44/57/70 (+20% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> ανά δευτ., που αυξάνεται έως <magicDamage><number of=\"TotalMaxDamage\">36/62/88/114/140 (+40% Ισχύος Ικανότητας)</number></magicDamage> ανάλογα με το ποσοστό Ζωής που λείπει από τους στόχους.<br><br>Ο Χρόνος Επαναφόρτισης της ικανότητας μειώνεται κατά <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">5%</number> κάθε φορά που η Μοργκάνα θεραπεύεται με τη <spellName>Διοχέτευση Ψυχής</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά ανά δευτερόλεπτο",
+                    "text": "18/31/44/57/70"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "BaseAPRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    18,
+                    31,
+                    44,
+                    57,
+                    70
+                ],
+                "CDRefundPercent": [
+                    0.05
+                ],
+                "MissingHealthAmpPercent": [
+                    1
+                ],
+                "MonsterMod": [
+                    170
+                ],
+                "TickRate": [
+                    0.5
+                ],
+                "WDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalMaxDamage": {
+                    "text": "36/62/88/114/140 (+40% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                62,
+                                88,
+                                114,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% Ισχύος Ικανότητας",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalMinDamage": {
+                    "text": "18/31/44/57/70 (+20% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                18,
+                                31,
+                                44,
+                                57,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MorganaE",
+            "name": "Μαύρη Ασπίδα",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_blackshield.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23.5,
+                21,
+                18.5,
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Μάνα",
+            "range": [
+                800
+            ],
+            "summary": "Η Μοργκάνα καλύπτει έναν σύμμαχο ένα προστατευτικό φράγμα από αστρική φωτιά που απορροφά Μαγική Ζημιά και επιδράσεις εξουδετέρωσης μέχρι να σπάσει.",
+            "description": "Η Μοργκάνα δίνει σε έναν σύμμαχο Ήρωα 100/155/210/265/320 (+70% Ισχύος Ικανότητας) Μαγική Ασπίδα για 5 δευτ. Η ασπίδα εμποδίζει τις επιδράσεις Απενεργοποίησης και Ακινητοποίησης μέχρι να σπάσει.",
+            "markup": "Η Μοργκάνα δίνει σε έναν σύμμαχο Ήρωα <shield><number of=\"TotalShieldStrength\">100/155/210/265/320 (+70% Ισχύος Ικανότητας)</number> Μαγική Ασπίδα</shield> για <number of=\"ShieldDuration\">5</number> δευτ. Η ασπίδα εμποδίζει τις επιδράσεις <status>Απενεργοποίησης</status> και <status>Ακινητοποίησης</status> μέχρι να σπάσει.",
+            "levelUp": [
+                {
+                    "name": "Αντοχή Ασπίδας",
+                    "text": "100/155/210/265/320"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "26/23.5/21/18.5/16"
+                }
+            ],
+            "values": {
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldStrength": [
+                    100,
+                    155,
+                    210,
+                    265,
+                    320
+                ]
+            },
+            "formulas": {
+                "TotalShieldStrength": {
+                    "text": "100/155/210/265/320 (+70% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                155,
+                                210,
+                                265,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% Ισχύος Ικανότητας",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MorganaR",
+            "name": "Δεσμά Ψυχής",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_purgatory.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                625
+            ],
+            "summary": "Η Μοργκάνα εξαπολύει όλη την Ουράνια ισχύ της, καθώς ανοίγει τα φτερά της και αιωρείται πάνω από το έδαφος. Ρίχνει αλυσίδες σκοτεινού πόνου στους κοντινούς αντίπαλους Ήρωες και αποκτά Ταχύτητα Κίνησης. Οι αλυσίδες επιβραδύνουν τους εχθρούς, προκαλούν αρχική ζημιά και, μετά από κάποια καθυστέρηση, εξουδετερώνουν όσους δεν μπορέσουν να τις σπάσουν.",
+            "description": "Η Μοργκάνα αλυσοδένεται πάνω σε κοντινούς αντίπαλους Ήρωες, προκαλώντας 200/275/350 (+80% Ισχύος Ικανότητας) Μαγική Ζημιά και Επιβραδύνοντάς τους για 20%. Μετά από 3 δευτ., οι αντίπαλοι που δεν μπορούν να σπάσουν τις αλυσίδες δέχονται επιπλέον 200/275/350 (+80% Ισχύος Ικανότητας) Μαγική Ζημιά και Ακινητοποιούνται για 1.5/1.75/2 δευτ.\nΧρησιμοποιώντας την ικανότητα, η Μοργκάνα κερδίζει 20/40/60% Ταχύτητα Κίνησης.",
+            "details": "Η Μοργκάνα κερδίζει Ενόραση όλων των εχθρών που έχει επηρεάσει με αυτήν την ικανότητα.",
+            "markup": "Η Μοργκάνα αλυσοδένεται πάνω σε κοντινούς αντίπαλους Ήρωες, προκαλώντας <magicDamage><number of=\"TotalDamage\">200/275/350 (+80% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Επιβραδύνοντάς</status> τους για <number of=\"SlowPercent\" unit=\"%\">20%</number>. Μετά από <number of=\"ChainDuration\">3</number> δευτ., οι αντίπαλοι που δεν μπορούν να σπάσουν τις αλυσίδες δέχονται επιπλέον <magicDamage><number of=\"TotalDamage\">200/275/350 (+80% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Ακινητοποιούνται</status> για <number of=\"StunDuration\">1.5/1.75/2</number> δευτ.<br><br>Χρησιμοποιώντας την ικανότητα, η Μοργκάνα κερδίζει <speed><number of=\"HastePercent\" unit=\"%\">20/40/60%</number> Ταχύτητα Κίνησης</speed>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "200/275/350"
+                },
+                {
+                    "name": "Ταχύτητα Κίνησης",
+                    "text": "20/40/60%"
+                },
+                {
+                    "name": "Διάρκεια Ακινητοποίησης",
+                    "text": "1.5/1.75/2"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ChainDuration": [
+                    3
+                ],
+                "Damage": [
+                    200,
+                    275,
+                    350
+                ],
+                "HastePercent": [
+                    20,
+                    40,
+                    60
+                ],
+                "SlowPercent": [
+                    20
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/275/350 (+80% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                275,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% Ισχύος Ικανότητας",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Καταστολή Πλήθους",
+        "Προστασία συμμάχου"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02164
+        }
+    ],
+    "attack": {
+        "castTime": 0.224,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MorganaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MorganaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "MorganaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

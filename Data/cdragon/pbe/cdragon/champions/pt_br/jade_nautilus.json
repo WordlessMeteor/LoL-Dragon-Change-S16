@@ -1,0 +1,762 @@
+{
+    "id": 60111,
+    "alias": "Jade_Nautilus",
+    "name": "Nautilus",
+    "title": "O Titã das Profundezas",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60111.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 55.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 86,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 50,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NautilusPassive",
+            "name": "Âncora Impactante",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "Os Ataques básicos de Nautilus causam Dano Físico adicional aos alvos e os imobilizam. Esse efeito tem alguns segundos de intervalo antes de poder atingir o mesmo alvo de novo.",
+            "description": "O primeiro Ataque de Nautilus a um alvo causa 8–110 (Nível 1–18) de Dano Físico adicional e o Enraíza por 0.5/0.75/1 (Nível 1/7/13)s.\nO efeito tem um Tempo de Recarga de 9.75s.",
+            "markup": "O primeiro Ataque de Nautilus a um alvo causa <physicalDamage><number of=\"BonusDamage\">8–110 (Nível 1–18)</number> de Dano Físico adicional</physicalDamage> e o <status>Enraíza</status> por <number of=\"RootDuration\">0.5/0.75/1 (Nível 1/7/13)</number>s.<br><br>O efeito tem um Tempo de Recarga de <number of=\"PerTargetCD\">9.75</number>s.",
+            "formulas": {
+                "BonusDamage": {
+                    "text": "8–110 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110
+                            ]
+                        }
+                    ]
+                },
+                "PerTargetCD": {
+                    "text": "9.75",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.5/0.75/1 (Nível 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NautilusQ",
+            "name": "Lançar Âncora",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Nautilus arremessa a âncora para a frente. Ao atingir um Campeão, Nautilus puxa a si e o oponente para perto um do outro. Ao atingir o terreno, Nautilus se puxa até a âncora e reduz o Tempo de Recarga de Lançar Âncora.",
+            "description": "Nautilus arremessa a âncora para a frente. Se acertar um inimigo, Nautilus puxa a âncora e se aproxima enquanto o puxa para si, causando 60/105/150/195/240 (+75% PdH) de Dano Mágico e Atordoando-o brevemente.\nCaso atinja uma parede, Nautilus se puxa em direção a âncora e reduz o Tempo de Recarga desta Habilidade em 50%.",
+            "markup": "Nautilus arremessa a âncora para a frente. Se acertar um inimigo, Nautilus puxa a âncora e se aproxima enquanto o puxa para si, causando <magicDamage><number of=\"QDamageCalc\">60/105/150/195/240 (+75% PdH)</number> de Dano Mágico</magicDamage> e <status>Atordoando-o</status> brevemente.<br><br>Caso atinja uma parede, Nautilus se <status>puxa</status> em direção a âncora e reduz o Tempo de Recarga desta Habilidade em <number of=\"TerrainCDR\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "60/105/150/195/240 (+75% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PdH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusQ_Missile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NautilusW",
+            "name": "Ira do Titã",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Nautilus recebe um Escudo temporário. Enquanto o Escudo persistir, seus Ataques causam dano ao longo do tempo ao alvo e a inimigos próximos.",
+            "description": "Nautilus se envolve com energias sombrias, recebendo 100/150/200/250/300 (+15% Vida adicional) de Escudo por 10s.\nEnquanto o Escudo persistir, os Ataques de Nautilus causarão 40/65/90/115/140 (+40% PdH) de Dano Mágico adicional ao alvo e a inimigos próximos ao longo de 2s.",
+            "markup": "Nautilus se envolve com energias sombrias, recebendo <shield><number of=\"ShieldCalc\">100/150/200/250/300 (+15% Vida adicional)</number> de Escudo</shield> por <number of=\"ShieldDuration\">10</number>s.<br><br>Enquanto o <shield>Escudo</shield> persistir, os Ataques de Nautilus causarão <magicDamage><number of=\"DotDamageCalc\">40/65/90/115/140 (+40% PdH)</number> de Dano Mágico</magicDamage> adicional ao alvo e a inimigos próximos ao longo de <number of=\"DotDuration\">2</number>s.",
+            "levelUp": [
+                {
+                    "name": "Quantidade do escudo",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Dano Mágico",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "ShieldBase": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "ShieldDuration": [
+                    10
+                ],
+                "ShieldHealthRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "40/65/90/115/140 (+40% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "100/150/200/250/300 (+15% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% Vida adicional",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NautilusE",
+            "name": "Correnteza",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Nautilus golpeia o chão, fazendo a terra explodir três vezes ao redor de si. Cada explosão causa dano e Lentidão aos inimigos.",
+            "description": "Nautilus golpeia o chão, criando três explosões que causam 60/100/140/180/220 (+50% PdH) de Dano Mágico cada e infligem 30/35/40/45/50% de Lentidão que decai ao longo de 2s. Uma unidade pode ser atingida por mais de uma explosão, mas sofre 30/50/70/90/110 (+25% PdH) do dano de explosões adicionais.",
+            "markup": "Nautilus golpeia o chão, criando três explosões que causam <magicDamage><number of=\"DamageCalc\">60/100/140/180/220 (+50% PdH)</number> de Dano Mágico</magicDamage> cada e infligem <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> de <status>Lentidão</status> que decai ao longo de <number of=\"SlowDuration\">2</number>s. Uma unidade pode ser atingida por mais de uma explosão, mas sofre <magicDamage><number of=\"{df5a5e5b}\">30/50/70/90/110 (+25% PdH)</number> do dano</magicDamage> de explosões adicionais.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/100/140/180/220 (+50% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "50% PdH",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{df5a5e5b}": {
+                    "text": "30/50/70/90/110 (+25% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PdH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusE_Splash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NautilusR",
+            "name": "Carga de Profundidade",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Nautilus emite no chão uma onda de choque que persegue um inimigo. A onda de choque rasga a terra por onde passa, arremessando os inimigos ao ar. Ao alcançar o alvo, ela irrompe, arremessando o oponente ao ar e atordoando-o.",
+            "description": "Nautilus dispara uma onda de choque que persegue um Campeão inimigo, causando 200/325/450 (+80% PdH) de Dano Mágico, Arremessando-o ao ar e Atordoando-o por 1/1.5/2s. Outros inimigos atingidos pela onda de choque também são Arremessados ao ar, Atordoados e sofrem 125/175/225 (+40% PdH) de Dano Mágico.",
+            "markup": "Nautilus dispara uma onda de choque que persegue um Campeão inimigo, causando <magicDamage><number of=\"PrimaryTargetDamage\">200/325/450 (+80% PdH)</number> de Dano Mágico</magicDamage>, <status>Arremessando-o ao ar</status> e <status>Atordoando-o</status> por <number of=\"StunDuration\">1/1.5/2</number>s. Outros inimigos atingidos pela onda de choque também são <status>Arremessados ao ar</status>, <status>Atordoados</status> e sofrem <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% PdH)</number> de Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano da explosão",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Duração do Atordoamento",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Dano ao atravessar",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "200/325/450 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Iniciadora",
+        "Controle de Grupo"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

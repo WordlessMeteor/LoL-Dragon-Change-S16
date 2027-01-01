@@ -1,0 +1,887 @@
+{
+    "id": 54,
+    "alias": "Malphite",
+    "name": "Malphite",
+    "title": "el Fragmento del Monolito",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/54.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 40,
+        "armorPerLevel": 4.95,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.736,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 665,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.46,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MalphiteShield",
+            "name": "Escudo de Granito",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_passive.png",
+            "ranks": 1,
+            "summary": "Malphite está protegido por una capa de piedra que absorbe daño hasta un 10% de su Vida Máxima. Este efecto se recarga si Malphite no ha recibido daño durante unos segundos.",
+            "description": "Malphite recibe un Escudo de 10% vida máxima tras no recibir daño durante 8/7/6 (Nivel 1/7/13) seg.",
+            "markup": "Malphite recibe un <shield>Escudo de <number of=\"TotalShield\">10% vida máxima</number></shield> tras no recibir daño durante <number of=\"PassiveCooldown\">8/7/6 (Nivel 1/7/13)</number> seg.",
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "8/7/6 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "10% vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% vida máxima",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SeismicShard",
+            "name": "Fragmento Sísmico",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Maná",
+            "range": [
+                625
+            ],
+            "summary": "Malphite lanza un fragmento de tierra a su oponente a través del subsuelo. El fragmento inflige daño cuando impacta y roba velocidad de movimiento durante 3 seg.",
+            "description": "Malphite le arroja un trozo de tierra a un enemigo, lo que le inflige 70/120/170/220/270 (+60% PH) de daño mágico y lo ralentiza en un 20/25/30/35/40% durante 3 seg. Además, le roba una cantidad de velocidad de movimiento equivalente al valor de la ralentización durante 3 seg.",
+            "markup": "Malphite le arroja un trozo de tierra a un enemigo, lo que le inflige <magicDamage><number of=\"QDamageCalc\">70/120/170/220/270 (+60% PH)</number> de daño mágico</magicDamage> y lo <status>ralentiza</status> en un <number of=\"SpeedSteal\" unit=\"%\">20/25/30/35/40%</number> durante <number of=\"SlowDuration\">3</number> seg. Además, le roba una cantidad de <speed>velocidad de movimiento</speed> equivalente al valor de la <status>ralentización</status> durante <number of=\"SlowDuration\">3</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Costo de Maná",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Daño",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SpeedSteal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            150,
+                            200,
+                            250,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "QDamageCalc": {
+                            "text": "100/150/200/250/300 (+60% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Malphite le arroja un trozo de tierra a un enemigo, lo que le inflige 100/150/200/250/300 (+60% PH) de daño mágico y lo ralentiza en un 20/25/30/35/40% durante 3 seg. Además, le roba una cantidad de velocidad de movimiento equivalente al valor de la ralentización durante 3 seg.",
+                    "markup": "Malphite le arroja un trozo de tierra a un enemigo, lo que le inflige <magicDamage><number of=\"QDamageCalc\">100/150/200/250/300 (+60% PH)</number> de daño mágico</magicDamage> y lo <status>ralentiza</status> en un <number of=\"SpeedSteal\" unit=\"%\">20/25/30/35/40%</number> durante <number of=\"SlowDuration\">3</number> seg. Además, le roba una cantidad de <speed>velocidad de movimiento</speed> equivalente al valor de la <status>ralentización</status> durante <number of=\"SlowDuration\">3</number> seg."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Obduracy",
+            "name": "Estruendo",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Maná",
+            "summary": "Malphite ataca con tanta fuerza que genera un choque sónico. Durante los momentos siguientes, sus ataques crearán ondas en frente de él.",
+            "description": "Pasiva: Malphite obtiene un 10/15/20/25/30% de Armadura (@f1@ de ). Este efecto aumenta a un 30/45/60/75/90% (@f2@ de ) mientras Escudo de Granito está activa.\nActiva: El siguiente ataque de Malphite inflige 30/40/50/60/70 (+20% PH) (+15% armadura) de daño físico adicional y crea una onda de choque que inflige 15/25/35/45/55 (+30% PH) (+15% armadura) de daño físico al impacto en su dirección. Sus ataques siguen generando ondas de choque al impacto durante los próximos 5 seg.",
+            "details": "Inflige un 180% de daño contra monstruos de la jungla.",
+            "markup": "<spellPassive>Pasiva: </spellPassive>Malphite obtiene un <scaleArmor><number of=\"BonusArmorPassive\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> de Armadura (@f1@ de )</scaleArmor>. Este efecto aumenta a un <scaleArmor><number of=\"BonusArmorPassive\" times=\"300\" unit=\"%\">30/45/60/75/90%</number> (@f2@ de )</scaleArmor> mientras <spellName>Escudo de Granito</spellName> está activa.<br><br><spellPassive>Activa: </spellPassive>El siguiente ataque de Malphite inflige <physicalDamage><number of=\"TotalBonusDamage\">30/40/50/60/70 (+20% PH) (+15% armadura)</number> de daño físico</physicalDamage> adicional y crea una onda de choque que inflige <physicalDamage><number of=\"ThunderclapSplash\">15/25/35/45/55 (+30% PH) (+15% armadura)</number> de daño físico</physicalDamage> <OnHit>al impacto</OnHit>  en su dirección. Sus ataques siguen generando ondas de choque <OnHit>al impacto</OnHit>  durante los próximos <number of=\"ThunderclapBuffDuration\">5</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Costo de Maná",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Armadura",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Daño",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Daño en área",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BonusArmorPassive": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "BonusArmorPassiveMultiplier": [
+                    3
+                ],
+                "MonsterDamageMod": [
+                    1.8
+                ],
+                "ThunderClapSplashRange": [
+                    400
+                ],
+                "ThunderclapBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "ThunderclapBaseDamageAPRatio": [
+                    0.2
+                ],
+                "ThunderclapBaseDamageArmorRatio": [
+                    0.15
+                ],
+                "ThunderclapBuffDuration": [
+                    5
+                ],
+                "ThunderclapSlowDamage": [
+                    2
+                ],
+                "ThunderclapSplashAP": [
+                    0.3
+                ],
+                "ThunderclapSplashArmor": [
+                    0.15
+                ],
+                "ThunderclapSplashDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "ThunderclapSplash": {
+                    "text": "15/25/35/45/55 (+30% PH) (+15% armadura)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "15% armadura",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "30/40/50/60/70 (+20% PH) (+15% armadura)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "15% armadura",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{185669f9}": {
+                    "text": "60/80/100/120/140 (+40% PH) (+30% armadura)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% armadura",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{71941255}": {
+                    "text": "0.3/0.45/0.6/0.75/0.9",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75,
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusArmorPassive": [
+                            0.15,
+                            0.2,
+                            0.25,
+                            0.3,
+                            0.35
+                        ],
+                        "ThunderclapBaseDamageAPRatio": [
+                            0.3
+                        ],
+                        "ThunderclapSplashAP": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "ThunderclapSplash": {
+                            "text": "15/25/35/45/55 (+40% PH) (+15% armadura)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        25,
+                                        35,
+                                        45,
+                                        55
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "15% armadura",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "30/40/50/60/70 (+30% PH) (+15% armadura)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% PH",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "15% armadura",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{185669f9}": {
+                            "text": "60/80/100/120/140 (+60% PH) (+30% armadura)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "30% armadura",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "{71941255}": {
+                            "text": "0.45/0.6/0.75/0.9/1.05",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.45,
+                                        0.6,
+                                        0.75,
+                                        0.9,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Malphite obtiene un 15/20/25/30/35% de Armadura (@f1@ de ). Este efecto aumenta a un 45/60/75/90/105% (@f2@ de ) mientras Escudo de Granito está activa.\nActiva: El siguiente ataque de Malphite inflige 30/40/50/60/70 (+30% PH) (+15% armadura) de daño físico adicional y crea una onda de choque que inflige 15/25/35/45/55 (+40% PH) (+15% armadura) de daño físico al impacto en su dirección. Sus ataques siguen generando ondas de choque al impacto durante los próximos 5 seg.",
+                    "markup": "<spellPassive>Pasiva: </spellPassive>Malphite obtiene un <scaleArmor><number of=\"BonusArmorPassive\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> de Armadura (@f1@ de )</scaleArmor>. Este efecto aumenta a un <scaleArmor><number of=\"BonusArmorPassive\" times=\"300\" unit=\"%\">45/60/75/90/105%</number> (@f2@ de )</scaleArmor> mientras <spellName>Escudo de Granito</spellName> está activa.<br><br><spellPassive>Activa: </spellPassive>El siguiente ataque de Malphite inflige <physicalDamage><number of=\"TotalBonusDamage\">30/40/50/60/70 (+30% PH) (+15% armadura)</number> de daño físico</physicalDamage> adicional y crea una onda de choque que inflige <physicalDamage><number of=\"ThunderclapSplash\">15/25/35/45/55 (+40% PH) (+15% armadura)</number> de daño físico</physicalDamage> <OnHit>al impacto</OnHit>  en su dirección. Sus ataques siguen generando ondas de choque <OnHit>al impacto</OnHit>  durante los próximos <number of=\"ThunderclapBuffDuration\">5</number> seg."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Landslide",
+            "name": "Golpe en el Suelo",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_e.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "summary": "Malphite golpea el suelo para enviar una onda expansiva que inflige daño mágico según su armadura y reduce la velocidad de ataque de los enemigos durante un breve periodo.",
+            "description": "Malphite golpea el suelo, lo que inflige 60/95/130/165/200 (+60% PH) (+40% armadura) de daño mágico y reduce la Velocidad de Ataque un 30/35/40/45/50% durante 3 seg.",
+            "markup": "Malphite golpea el suelo, lo que inflige <magicDamage><number of=\"EDamageCalc\">60/95/130/165/200 (+60% PH) (+40% armadura)</number> de daño mágico</magicDamage> y reduce la <attackSpeed>Velocidad de Ataque un <number of=\"ASReduction\" unit=\"%\">30/35/40/45/50%</number></attackSpeed> durante <number of=\"Duration\">3</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Reducción de Velocidad de Ataque",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ASReduction": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/95/130/165/200 (+60% PH) (+40% armadura)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "40% armadura",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UFSlash",
+            "name": "Fuerza Imparable",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Malphite se lanza hacia una ubicación con gran velocidad para infligir daño a enemigos y lanzarlos por el aire.",
+            "description": "Malphite ataca con la fuerza de una avalancha y se desplaza sin detenerse. Al final del desplazamiento, Malphite lanza por el aire durante 1.5 seg e inflige 200/300/400 (+90% PH) de daño mágico.",
+            "markup": "Malphite ataca con la fuerza de una avalancha y se desplaza sin detenerse. Al final del desplazamiento, Malphite <status>lanza por el aire</status> durante <number of=\"KnockupDuration\">1.5</number> seg e inflige <magicDamage><number of=\"TotalDamage\">200/300/400 (+90% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Daño",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Iniciador",
+        "Control de masas"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03237
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,811 @@
+{
+    "id": 104,
+    "alias": "Graves",
+    "name": "Graves",
+    "title": "o Foragido",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/104.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 33,
+        "armorPerLevel": 4.6,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 425,
+        "attackSpeed": 0.475,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.49,
+        "collisionRadius": 10,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 106,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 325,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GravesPassive",
+            "name": "Nova Destino",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesp.png",
+            "ranks": 1,
+            "summary": "A escopeta de Graves tem algumas propriedades únicas. Ele precisa recarregar quando sua munição acaba. Ataques disparam 4 projéteis que não podem atravessar unidades. Não Campeões atingidos por mais de um projétil são empurrados para trás.",
+            "description": "Os Ataques de Graves têm propriedades únicas:\n• Ele pode disparar apenas duas Cápsulas antes de precisar recarregar. A Velocidade de Ataque reduz levemente o tempo de recarga, mas reduz drasticamente o tempo entre disparos.\n• Cada Ataque dispara 4 projéteis. O primeiro projétil que atingir um alvo causa 70–100% (Nível 1–18) DdA de Dano Físico, e os projéteis subsequentes causam 23.31–33.3% (Nível 1–18) DdA cada. Em vez de efeitos críticos normais, Acertos Críticos disparam 6 projéteis e causam 50% a mais de dano. Estruturas sofrem 25% de dano reduzido.\n• Projéteis param na primeira unidade atingida. Não Campeões atingidos por mais de um projétil são Empurrados.",
+            "markup": "Os Ataques de Graves têm propriedades únicas:<br><li>Ele pode disparar apenas duas <keywordMajor>Cápsulas</keywordMajor> antes de precisar recarregar. A <attackSpeed>Velocidade de Ataque</attackSpeed> reduz levemente o tempo de recarga, mas reduz drasticamente o tempo entre disparos.<li>Cada Ataque dispara 4 projéteis. O primeiro projétil que atingir um alvo causa <physicalDamage><number of=\"SingleBulletDamage\">70–100% (Nível 1–18) DdA</number> de Dano Físico</physicalDamage>, e os projéteis subsequentes causam <physicalDamage><number of=\"MultiBulletDamage\">23.31–33.3% (Nível 1–18) DdA</number></physicalDamage> cada. Em vez de efeitos críticos normais, Acertos Críticos disparam 6 projéteis e causam <number of=\"CritDamageMult\" times=\"100\" unit=\"%\">50%</number> a mais de dano. Estruturas sofrem <number of=\"StructureDamageReduction\" times=\"100\" unit=\"%\">25%</number> de dano reduzido.<li>Projéteis param na primeira unidade atingida. Não Campeões atingidos por mais de um projétil são <status>Empurrados</status>.",
+            "values": {
+                "CritDamageRatio": [
+                    0.5
+                ],
+                "StructureDamageReduction": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritDamageMult": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "100%",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MultiBulletDamage": {
+                    "text": "23.31–33.3% (Nível 1–18) DdA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "23.31–33.3% (Nível 1–18) DdA",
+                            "levels": [
+                                0.233101,
+                                0.236862,
+                                0.240888,
+                                0.245179,
+                                0.249734,
+                                0.254553,
+                                0.259637,
+                                0.264986,
+                                0.270599,
+                                0.276476,
+                                0.282618,
+                                0.289025,
+                                0.295695,
+                                0.302631,
+                                0.309831,
+                                0.317295,
+                                0.325024,
+                                0.333017
+                            ]
+                        }
+                    ]
+                },
+                "SingleBulletDamage": {
+                    "text": "70–100% (Nível 1–18) DdA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "70–100% (Nível 1–18) DdA",
+                            "levels": [
+                                0.700002,
+                                0.711298,
+                                0.723388,
+                                0.736272,
+                                0.749951,
+                                0.764424,
+                                0.779691,
+                                0.795753,
+                                0.812609,
+                                0.830259,
+                                0.848703,
+                                0.867942,
+                                0.887974,
+                                0.908801,
+                                0.930423,
+                                0.952838,
+                                0.976048,
+                                1.00005
+                            ]
+                        }
+                    ]
+                },
+                "{549cda4d}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GravesQLineSpell",
+            "name": "Fim da Linha",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Graves dispara um projétil explosivo que detona após 1s ou ao colidir com terrenos.",
+            "description": "Graves dispara um projétil de pólvora, causando 50/75/100/125/150 (+55% DdA adicional) de Dano Físico. Depois de 1s ou ao colidir com um terreno, o projétil é detonado, causando 80/125/170/215/260 (+45/60/75/90/105% DdA adicional) de Dano Físico ao longo do trajeto novamente e aos inimigos próximos à explosão.",
+            "markup": "Graves dispara um projétil de pólvora, causando <physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+55% DdA adicional)</number> de Dano Físico</physicalDamage>. Depois de 1s ou ao colidir com um terreno, o projétil é detonado, causando <physicalDamage><number of=\"TotalDetonationDamage\">80/125/170/215/260 (+45/60/75/90/105% DdA adicional)</number> de Dano Físico</physicalDamage> ao longo do trajeto novamente e aos inimigos próximos à explosão.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Dano de detonação",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Multiplicador de DdA da detonação",
+                    "text": "45/60/75/90/105%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BaseDetonationDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "FirstADRatio": [
+                    0.55
+                ],
+                "TerrainCollisionDelay": [
+                    0.2
+                ],
+                "bADDetonationRatio": [
+                    0.45,
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+55% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% DdA adicional",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDetonationDamage": {
+                    "text": "80/125/170/215/260 (+45/60/75/90/105% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45/60/75/90/105% DdA adicional",
+                            "values": [
+                                0.45,
+                                0.6,
+                                0.75,
+                                0.9,
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesQLineMis",
+                    "speed": 3000,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQReturn",
+                    "speed": 1600,
+                    "width": 100,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQZoneMis",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 40,
+                    "minSpeed": 500,
+                    "maxSpeed": 2800,
+                    "acceleration": -2500,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GravesSmokeGrenade",
+            "name": "Cortina de Fumaça",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesw.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                24,
+                22,
+                20,
+                18
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Graves atira uma bomba de fumaça na área-alvo, criando uma nuvem de fumaça que reduz o alcance de visão. Inimigos atingidos no impacto inicial sofrem Dano Mágico e têm sua Velocidade de Movimento reduzida por um curto período de tempo.",
+            "description": "Graves cria uma nuvem de fumaça que dura 4s e causa 50% de Lentidão aos inimigos dentro dela, bloqueando a visão deles da área externa. O impacto inicial causa 60/110/160/210/260 (+60% PdH) de Dano Mágico.",
+            "markup": "Graves cria uma nuvem de fumaça que dura 4s e causa <number of=\"SlowAmount\" unit=\"%\">50%</number> de <status>Lentidão</status> aos inimigos dentro dela, bloqueando a visão deles da área externa. O impacto inicial causa <magicDamage><number of=\"ImpactDamage\">60/110/160/210/260 (+60% PdH)</number> de Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SmokeDuration": [
+                    4
+                ],
+                "SmokeRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "ImpactDamage": {
+                    "text": "60/110/160/210/260 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesSmokeGrenadeBoom",
+                    "speed": 1500,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GravesMove",
+            "name": "Saque Rápido",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravese.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Graves avança, recebendo Armadura e Resistência Mágica adicionais por vários segundos. Se Graves avançar em direção a um Campeão inimigo, em vez disso ele recebe dois acúmulos de Bravura Indômita. Atingir inimigos com ataques básicos reduz o Tempo de Recarga dessa habilidade e redefine o efeito de resistência.",
+            "description": "Graves avança e recarrega uma Cápsula da escopeta. Ele também recebe um acúmulo por 4s (máximo de 8 acúmulos) ou dois acúmulos se avançar em direção a um Campeão inimigo. Os acúmulos concedem a ele 7/10/13/16/19 de Armadura e 3.5/5/6.5/8/9.5 de Resistência Mágica. Acúmulos são redefinidos ao causar dano a uma não tropa.\nCada acerto de projétil dos Ataques de Graves reduz 0.5s do Tempo de Recarga desta Habilidade.",
+            "markup": "Graves avança e recarrega uma <keywordMajor>Cápsula</keywordMajor> da escopeta. Ele também recebe um acúmulo por <number of=\"BuffDuration\">4</number>s (máximo de <number of=\"MaxStacks\">8</number> acúmulos) ou dois acúmulos se avançar em direção a um Campeão inimigo. Os acúmulos concedem a ele <scaleArmor><number of=\"ArmorPerStack\">7/10/13/16/19</number> de Armadura</scaleArmor> e <scaleMR><number of=\"MRGrant\">3.5/5/6.5/8/9.5</number> de Resistência Mágica</scaleMR>. Acúmulos são redefinidos ao causar dano a uma não tropa.<br><br>Cada acerto de projétil dos Ataques de Graves reduz <number of=\"CooldownPerHit\">0.5</number>s do Tempo de Recarga desta Habilidade.",
+            "levelUp": [
+                {
+                    "name": "Armadura",
+                    "text": "7/10/13/16/19"
+                },
+                {
+                    "name": "Resistência Mágica",
+                    "text": "3.5/5/6.5/8/9.5"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "ArmorPerStack": [
+                    7,
+                    10,
+                    13,
+                    16,
+                    19
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CooldownPerHit": [
+                    0.5
+                ],
+                "DashAngle": [
+                    60
+                ],
+                "DashMaxDistance": [
+                    375
+                ],
+                "DashMinDistance": [
+                    275
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "MRGrantPercent": [
+                    0.5
+                ],
+                "MaxStacks": [
+                    8
+                ]
+            },
+            "formulas": {
+                "MRGrant": {
+                    "text": "3.5/5/6.5/8/9.5",
+                    "parts": [
+                        {
+                            "values": [
+                                3.5,
+                                5,
+                                6.5,
+                                8,
+                                9.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GravesChargeShot",
+            "name": "Efeito Colateral",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Graves atira um projétil explosivo que causa muito dano ao primeiro campeão que acertar. Após atingir um campeão ou chegar ao seu alcance máximo, o projétil explode, causando dano em uma área em cone.",
+            "description": "Graves dispara um cartucho explosivo que o empurra para trás. O cartucho causa 275/425/575 (+150% DdA adicional) de Dano Físico ao primeiro inimigo atingido. Depois de atingir um Campeão inimigo ou chegar ao seu alcance máximo, o cartucho explode, causando 200/320/440 (+120% DdA adicional) de Dano Físico.",
+            "markup": "Graves dispara um cartucho explosivo que o empurra para trás. O cartucho causa <physicalDamage><number of=\"Damage\">275/425/575 (+150% DdA adicional)</number> de Dano Físico</physicalDamage> ao primeiro inimigo atingido. Depois de atingir um Campeão inimigo ou chegar ao seu alcance máximo, o cartucho explode, causando <physicalDamage><number of=\"FalloffDamage\">200/320/440 (+120% DdA adicional)</number> de Dano Físico</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano primário",
+                    "text": "275/425/575"
+                },
+                {
+                    "name": "Dano do cone",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    275,
+                    425,
+                    575
+                ],
+                "RFalloffDamage": [
+                    200,
+                    320,
+                    440
+                ],
+                "RKnockbackDistance": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "275/425/575 (+150% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                275,
+                                425,
+                                575
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% DdA adicional",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "FalloffDamage": {
+                    "text": "200/320/440 (+120% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% DdA adicional",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesChargeShotFxMissile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotFxMissile2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotShot",
+                    "speed": 2100,
+                    "width": 100,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Dano explosivo",
+        "Ataque automático"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03589
+        }
+    ],
+    "attack": {
+        "castTime": 0.010526316,
+        "missileSpeed": 3000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GravesBasicAttack",
+            "probability": 1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "GravesCritAttack",
+            "spellSpeed": 3400,
+            "missileSpeed": 3400
+        },
+        {
+            "kind": "extra",
+            "spell": "GravesBasicAttackSpread",
+            "spellSpeed": 3800,
+            "missileSpeed": 3800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1127 @@
+{
+    "id": 50,
+    "alias": "Swain",
+    "name": "Swain",
+    "title": "der noxianische Großgeneral",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/50.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 99,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 34,
+        "magicResistPerLevel": 1.55,
+        "mana": 400,
+        "manaPerLevel": 29,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SwainPassive",
+            "name": "Ausgehungerte Schar",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_p.png",
+            "ranks": 1,
+            "range": [
+                1150
+            ],
+            "description": "Swain sammelt Seelenfragmente durch Weitblick des Generals, Nimmergeh'r und Tode gegnerischer Champions. Seelenfragmente stellen 6% maximales Leben wieder her und gewähren Swain dauerhaft 15 maximales Leben.\nGesammelte Seelenfragmente: @f1@\nInsgesamt erhaltenes Leben: 15 pro Steigerung",
+            "markup": "Swain sammelt <font color='#FF3F3F' size='18'>Seelenfragmente</font> durch <spellName>Weitblick des Generals</spellName>, <spellName>Nimmergeh'r</spellName> und Tode gegnerischer Champions. <font color='#FF3F3F' size='18'>Seelenfragmente</font> stellen<healing> <number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number> maximales Leben</healing> wieder her und gewähren Swain dauerhaft <healing><number of=\"HealthIncrement\">15</number> maximales Leben.</healing><br><br>Gesammelte Seelenfragmente: @f1@<br>Insgesamt erhaltenes Leben: <scaleHealth><number of=\"MaxHealthGained\">15 pro Steigerung</number></scaleHealth>",
+            "values": {
+                "HealthIncrement": [
+                    15
+                ],
+                "SoulCollectionRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "MaxHealthGained": {
+                    "text": "15 pro Steigerung",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "15 pro Steigerung",
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealCalculated": {
+                    "text": "600% / 100 maximales Leben",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "600% / 100 maximales Leben",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealPercent": {
+                    "text": "6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealthIncrement": [
+                            12
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthGained": {
+                            "text": "12 pro Steigerung",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "12 pro Steigerung",
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Swain sammelt Seelenfragmente durch Weitblick des Generals, Nimmergeh'r und Tode gegnerischer Champions. Seelenfragmente stellen 6% maximales Leben wieder her und gewähren Swain dauerhaft 12 maximales Leben.\nGesammelte Seelenfragmente: @f1@\nInsgesamt erhaltenes Leben: 12 pro Steigerung",
+                    "markup": "Swain sammelt <font color='#FF3F3F' size='18'>Seelenfragmente</font> durch <spellName>Weitblick des Generals</spellName>, <spellName>Nimmergeh'r</spellName> und Tode gegnerischer Champions. <font color='#FF3F3F' size='18'>Seelenfragmente</font> stellen<healing> <number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number> maximales Leben</healing> wieder her und gewähren Swain dauerhaft <healing><number of=\"HealthIncrement\">12</number> maximales Leben.</healing><br><br>Gesammelte Seelenfragmente: @f1@<br>Insgesamt erhaltenes Leben: <scaleHealth><number of=\"MaxHealthGained\">12 pro Steigerung</number></scaleHealth>"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castRange": [
+                1150
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SwainQ",
+            "name": "Griff des Todes",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Swain entfesselt mehrere dunkle Blitze, die Gegner durchdringen. Getroffene Gegner erleiden mehr Schaden für jeden Blitz, der sie trifft.",
+            "description": "Swain entfesselt 5 dunkle Blitze, die 60/90/120/150/180 (+45% AP) magischen Schaden plus 15/22.5/30/37.5/45 (+11.25% AP) magischen Schaden für jeden Blitz nach dem ersten verursachen (max. 120/180/240/300/360 (+90% AP) magischen Schaden).",
+            "markup": "Swain entfesselt 5 dunkle Blitze, die <magicDamage><number of=\"InitialDamage\">60/90/120/150/180 (+45% AP)</number> magischen Schaden</magicDamage> plus <magicDamage><number of=\"ExtraBoltDamage\">15/22.5/30/37.5/45 (+11.25% AP)</number> magischen Schaden</magicDamage> für jeden Blitz nach dem ersten verursachen (max. <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+90% AP)</number> magischen Schaden</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Blitzschaden",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BoundaryCheckRange": [
+                    725
+                ],
+                "ExtraBoltRatio": [
+                    0.25
+                ],
+                "FirstBoltAPRatio": [
+                    0.45
+                ],
+                "MaxDamageMultiTOOLTIP": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExtraBoltDamage": {
+                    "text": "15/22.5/30/37.5/45 (+11.25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "11.25% AP",
+                            "values": [
+                                0.1125
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SwainW",
+            "name": "Weitblick des Generals",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "summary": "Swain öffnet ein Dämonenauge, das Schaden verursacht und Gegner verlangsamt. Getroffene Champions werden aufgedeckt und geben Swain außerdem ein Seelenfragment.",
+            "description": "Swain öffnet ein Dämonenauge, das 1,5 Sekunden lang einen Zielort aufdeckt. Dann verursacht es 70/115/160/205/250 (+60% AP) magischen Schaden und verlangsamt 1.5 Sekunden lang um 50%.\nGetroffene Champions gewähren Swain ein Seelenfragment und werden für 6 Sekunden aufgedeckt.",
+            "details": "Vasallen erleiden stattdessen 35/57.5/80/102.5/125 (+30% AP) Schaden.",
+            "markup": "Swain öffnet ein Dämonenauge, das 1,5 Sekunden lang einen Zielort aufdeckt. Dann verursacht es <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% AP)</number> magischen Schaden</magicDamage> und <status>verlangsamt</status> <number of=\"SlowDuration\">1.5</number> Sekunden lang um <number of=\"Slow\" times=\"-100\" unit=\"%\">50%</number>.<br><br>Getroffene Champions gewähren Swain ein <font color='#FF3F3F' size='18'>Seelenfragment</font> und werden für <number of=\"RevealDuration\">6</number> Sekunden aufgedeckt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Reichweite",
+                    "text": "5500/6000/6500/7000/7500"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "EffectRadius": [
+                    325
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RevealDuration": [
+                    6
+                ],
+                "Slow": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    420
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "35/57.5/80/102.5/125 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                57.5,
+                                80,
+                                102.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "displayRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SwainE",
+            "name": "Nimmergeh'r",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Swain schleudert eine Welle dämonischer Macht nach vorn. Sie kehrt dann zu Swain zurück und hält getroffene Gegner fest. Swain hat die Möglichkeit, alle festgehaltenen Champions näher heranzuziehen. Diese Fähigkeit hat eine kürzere Abklingzeit während „Dämonische Schwingen“.",
+            "description": "Swain entfesselt eine Welle dämonischer Kraft, die wieder zurückkehrt, beim ersten getroffenen Gegner explodiert und 90/130/170/210/250 (+70% AP) magischen Schaden verursacht. Gegner in dem betroffenen Bereich werden für 1.5 Sekunden festgehalten.\nWenn Swain einen Champion festhält, kann er seine Fähigkeit reaktivieren, um alle Champions, die von Nimmergeh'r festgehalten werden, zu sich zu ziehen. Dabei erhält er ein Seelenfragment für jeden von ihnen.",
+            "details": "Nimmergeh'r gewährt vorübergehend Sicht auf festgehaltene Champions.",
+            "markup": "Swain entfesselt eine Welle dämonischer Kraft, die wieder zurückkehrt, beim ersten getroffenen Gegner explodiert und <magicDamage><number of=\"SecondaryDamage\">90/130/170/210/250 (+70% AP)</number> magischen Schaden</magicDamage> verursacht. Gegner in dem betroffenen Bereich werden für <number of=\"RootDuration\">1.5</number> Sekunden <status>festgehalten</status>.<br><br>Wenn Swain einen Champion <status>festhält</status>, kann er seine Fähigkeit reaktivieren, um alle Champions, die von <spellName>Nimmergeh'r</spellName> <status>festgehalten</status> werden, zu sich zu ziehen. Dabei erhält er ein <font color='#FF3F3F' size='18'>Seelenfragment</font> für jeden von ihnen.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    0.2
+                ],
+                "E2Damage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "E2Ratio": [
+                    0.7
+                ],
+                "ExplosionRadius": [
+                    205
+                ],
+                "PullDistance": [
+                    290
+                ],
+                "RootDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "SecondaryDamage": {
+                    "text": "90/130/170/210/250 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SwainE2",
+                    "name": "Nimmergeh'r",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_e2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "range": [
+                        1150
+                    ],
+                    "description": "Swain zieht alle Champions zu sich, die durch Nimmergeh'r festgehalten werden, und erhält ein Seelenfragment für jeden von ihnen.",
+                    "markup": "Swain zieht alle Champions zu sich, die durch <spellName>Nimmergeh'r</spellName> <status>festgehalten werden</status>, und erhält ein <font color='#FF3F3F' size='18'>Seelenfragment</font> für jeden von ihnen.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SwainE",
+                            "movement": "accelerating",
+                            "speed": 1125,
+                            "width": 85,
+                            "minSpeed": 1125,
+                            "maxSpeed": 1800,
+                            "acceleration": 1125,
+                            "castRange": [
+                                850
+                            ]
+                        },
+                        {
+                            "spell": "SwainEReturnMissile",
+                            "movement": "accelerating",
+                            "speed": 2000,
+                            "width": 90,
+                            "minSpeed": 2000,
+                            "maxSpeed": 2800,
+                            "acceleration": 2000,
+                            "castRange": [
+                                1600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1150
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SwainE",
+                    "movement": "accelerating",
+                    "speed": 1125,
+                    "width": 85,
+                    "minSpeed": 1125,
+                    "maxSpeed": 1800,
+                    "acceleration": 1125,
+                    "castRange": [
+                        850
+                    ]
+                },
+                {
+                    "spell": "SwainEReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 2000,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SwainR",
+            "name": "Dämonische Schwingen",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Swain verwandelt sich in einen Dämon und entzieht nahen gegnerischen Champions, Vasallen und neutralen Monstern Leben. Swain kann „Dämonenfeuer“ einsetzen, um nahe Gegner mit einer Seelenfeuernova zu dezimieren und zu verlangsamen. Die Verwandlung bleibt für unbegrenzte Zeit bestehen, solange Swain gegnerischen Champions Leben entzieht.",
+            "description": "Swain entfesselt einen Dämonen, der 15/25/35 (+4% AP) magischen Schaden verursacht und pro Sekunde 15/30/45 (+5% AP) (+1.5% zusätzliches Leben) Leben von Gegnern in der Nähe raubt. Seine dämonische Energie schwindet, kann aber unendlich lange wieder aufgeladen werden, indem du Leben von gegnerischen Champions raubst. Die Energie wird voll aufgeladen, wenn du einen gegnerischen Champion tötest.\nNach 2 Sekunden, und dann alle 8 Sekunden, kann Swain Dämonenfeuer wirken, wenn er verwandelt ist, wodurch er 150/250/350 (+40% AP) magischen Schaden verursacht und Gegner um 50% verlangsamt. Dämonenfeuer verschwindet nach 1.5 Sekunden.",
+            "details": "Heilung ist im Kampf gegen Nicht-Champions um 10% verringert.\nEs werden 10 dämonische Kraft pro Sekunde verbraucht. Nach 5% Sekunden erhöht sich der Wert auf 15.\nWird Leben von Champions geraubt, regeneriert sich der Wert um 20 dämonische Energie pro Sekunde.",
+            "markup": "Swain entfesselt einen Dämonen, der <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% AP)</number> magischen Schaden</magicDamage> verursacht und pro Sekunde <healing><number of=\"HealingCalc\">15/30/45 (+5% AP) (+1.5% zusätzliches Leben)</number> Leben</healing> von Gegnern in der Nähe raubt. Seine dämonische Energie schwindet, kann aber unendlich lange wieder aufgeladen werden, indem du Leben von gegnerischen Champions raubst. Die Energie wird voll aufgeladen, wenn du einen gegnerischen Champion tötest.<br><br>Nach <number of=\"DemonflareCastDelay\">2</number> Sekunden, und dann alle <number of=\"DemonflareCooldownTooltip\">8</number> Sekunden, kann Swain <spellName>Dämonenfeuer</spellName> wirken, wenn er verwandelt ist, wodurch er <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% AP)</number> magischen Schaden</magicDamage> verursacht und Gegner um <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number> <status>verlangsamt</status>. Dämonenfeuer verschwindet nach <number of=\"DemonflareSlowDuration\">1.5</number> Sekunden.",
+            "levelUp": [
+                {
+                    "name": "Schaden (Lebensentzug)",
+                    "text": "15/25/35"
+                },
+                {
+                    "name": "Heilung (Lebensentzug)",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Dämonenfeuer – Schaden",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "AmpTime": [
+                    5
+                ],
+                "BasePercentHealthSteal": [
+                    0
+                ],
+                "DamageAPRatio": [
+                    0.04
+                ],
+                "DamagePerSecond": [
+                    15,
+                    25,
+                    35
+                ],
+                "DegenAmpAmount": [
+                    15
+                ],
+                "DemonPowerDegen": [
+                    10
+                ],
+                "DemonPowerMax": [
+                    50
+                ],
+                "DemonPowerRegen": [
+                    20
+                ],
+                "DemonflareCastDelay": [
+                    2
+                ],
+                "DemonflareCooldownTooltip": [
+                    8
+                ],
+                "DemonflareDamageBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "DemonflareDamageRatio": [
+                    0.4
+                ],
+                "DemonflareSlowAmount": [
+                    0.5
+                ],
+                "DemonflareSlowDuration": [
+                    1.5
+                ],
+                "DotDuration": [
+                    0
+                ],
+                "HealAPRatio": [
+                    0.05
+                ],
+                "HealHPRatio": [
+                    0.015
+                ],
+                "HealPerSecond": [
+                    15,
+                    30,
+                    45
+                ],
+                "MaxDemonflareCast": [
+                    100
+                ],
+                "MinDamage": [
+                    0
+                ],
+                "MinionMonsterHealReduction": [
+                    0.1
+                ],
+                "TicksPerSecond": [
+                    0
+                ],
+                "TimeBetweenTicks": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "15/25/35 (+4% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "DemonflareDamageTotal": {
+                    "text": "150/250/350 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "HealingCalc": {
+                    "text": "15/30/45 (+5% AP) (+1.5% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.5% zusätzliches Leben",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "MinionMonsterHeal": {
+                    "text": "1.5/3/4.5 (+0.5% AP) (+0.15% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5,
+                                3,
+                                4.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% AP",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.15% zusätzliches Leben",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DegenAmpAmount": [
+                            20
+                        ],
+                        "DemonPowerDegen": [
+                            15
+                        ],
+                        "DemonPowerRegen": [
+                            25
+                        ],
+                        "HealHPRatio": [
+                            0.01
+                        ],
+                        "HealPerSecond": [
+                            10,
+                            15,
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingCalc": {
+                            "text": "10/15/20 (+5% AP) (+1% zusätzliches Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% AP",
+                                    "values": [
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "1% zusätzliches Leben",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionMonsterHeal": {
+                            "text": "1/1.5/2 (+0.5% AP) (+0.1% zusätzliches Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.5% AP",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.1% zusätzliches Leben",
+                                    "values": [
+                                        0.001
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Swain entfesselt einen Dämonen, der 15/25/35 (+4% AP) magischen Schaden verursacht und pro Sekunde 10/15/20 (+5% AP) (+1% zusätzliches Leben) Leben von Gegnern in der Nähe raubt. Seine dämonische Energie schwindet, kann aber unendlich lange wieder aufgeladen werden, indem du Leben von gegnerischen Champions raubst. Die Energie wird voll aufgeladen, wenn du einen gegnerischen Champion tötest.\nNach 2 Sekunden, und dann alle 8 Sekunden, kann Swain Dämonenfeuer wirken, wenn er verwandelt ist, wodurch er 150/250/350 (+40% AP) magischen Schaden verursacht und Gegner um 50% verlangsamt. Dämonenfeuer verschwindet nach 1.5 Sekunden.",
+                    "markup": "Swain entfesselt einen Dämonen, der <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% AP)</number> magischen Schaden</magicDamage> verursacht und pro Sekunde <healing><number of=\"HealingCalc\">10/15/20 (+5% AP) (+1% zusätzliches Leben)</number> Leben</healing> von Gegnern in der Nähe raubt. Seine dämonische Energie schwindet, kann aber unendlich lange wieder aufgeladen werden, indem du Leben von gegnerischen Champions raubst. Die Energie wird voll aufgeladen, wenn du einen gegnerischen Champion tötest.<br><br>Nach <number of=\"DemonflareCastDelay\">2</number> Sekunden, und dann alle <number of=\"DemonflareCooldownTooltip\">8</number> Sekunden, kann Swain <spellName>Dämonenfeuer</spellName> wirken, wenn er verwandelt ist, wodurch er <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% AP)</number> magischen Schaden</magicDamage> verursacht und Gegner um <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number> <status>verlangsamt</status>. Dämonenfeuer verschwindet nach <number of=\"DemonflareSlowDuration\">1.5</number> Sekunden."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "SwainRSoulFlare",
+                    "name": "Dämonenfeuer",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        8
+                    ],
+                    "costText": "Keine Kosten",
+                    "range": [
+                        700
+                    ],
+                    "description": "Swain entfesselt eine Seelenfeuernova, die getroffenen Gegnern 150/250/350 (+40% AP) magischen Schaden zufügt und sie um 50% verlangsamt (fällt über 1.5 Sekunden hinweg ab).",
+                    "markup": "Swain entfesselt eine Seelenfeuernova, die getroffenen Gegnern <magicDamage><number of=\"SwainR:DemonflareDamageTotal\">150/250/350 (+40% AP)</number> magischen Schaden</magicDamage> zufügt und sie um <number of=\"SwainR:DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number> <status>verlangsamt</status> (fällt über <number of=\"SwainR:DemonflareSlowDuration\">1.5</number> Sekunden hinweg ab).",
+                    "formulas": {
+                        "SwainR:DemonflareDamageTotal": {
+                            "text": "150/250/350 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowAmount": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowDuration": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        1100
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Kampfzauberer",
+        "Selbstheilung"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01639
+        }
+    ],
+    "attack": {
+        "castTime": 0.224,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SwainBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

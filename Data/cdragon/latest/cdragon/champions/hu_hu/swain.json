@@ -1,0 +1,1127 @@
+{
+    "id": 50,
+    "alias": "Swain",
+    "name": "Swain",
+    "title": "Noxus legfőbb tábornoka",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/50.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 99,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 34,
+        "magicResistPerLevel": 1.55,
+        "mana": 400,
+        "manaPerLevel": 29,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SwainPassive",
+            "name": "Hollók serege",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_p.png",
+            "ranks": 1,
+            "range": [
+                1150
+            ],
+            "description": "Swain A birodalom tekintete és a Sohamozgás képesség használatával, valamint ellenséges hősök halálakor lélektöredékeket szerezhet. A lélektöredékek a maximális életerő 6%-ával egyenlő életerőt töltenek vissza, valamint 15 ponttal növelik Swain maximális életerejét.\nBegyűjtött lélektöredékek: @f1@\nÖsszes visszanyert életerő: 15 jelzőnként",
+            "markup": "Swain <spellName>A birodalom tekintete</spellName> és a <spellName>Sohamozgás</spellName> képesség használatával, valamint ellenséges hősök halálakor <font color='#FF3F3F' size='18'>lélektöredékeket</font> szerezhet. A <font color='#FF3F3F' size='18'>lélektöredékek</font><healing> a maximális életerő <number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number>-ával egyenlő életerőt</healing> töltenek vissza, valamint <healing><number of=\"HealthIncrement\">15</number> ponttal növelik Swain maximális életerejét</healing>.<br><br>Begyűjtött lélektöredékek: @f1@<br>Összes visszanyert életerő: <scaleHealth><number of=\"MaxHealthGained\">15 jelzőnként</number></scaleHealth>",
+            "values": {
+                "HealthIncrement": [
+                    15
+                ],
+                "SoulCollectionRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "MaxHealthGained": {
+                    "text": "15 jelzőnként",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "15 jelzőnként",
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealCalculated": {
+                    "text": "600% / 100 maximális életerő",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "600% / 100 maximális életerő",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealPercent": {
+                    "text": "6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealthIncrement": [
+                            12
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthGained": {
+                            "text": "12 jelzőnként",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "12 jelzőnként",
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Swain A birodalom tekintete és a Sohamozgás képesség használatával, valamint ellenséges hősök halálakor lélektöredékeket szerezhet. A lélektöredékek a maximális életerő 6%-ával egyenlő életerőt töltenek vissza, valamint 12 ponttal növelik Swain maximális életerejét.\nBegyűjtött lélektöredékek: @f1@\nÖsszes visszanyert életerő: 12 jelzőnként",
+                    "markup": "Swain <spellName>A birodalom tekintete</spellName> és a <spellName>Sohamozgás</spellName> képesség használatával, valamint ellenséges hősök halálakor <font color='#FF3F3F' size='18'>lélektöredékeket</font> szerezhet. A <font color='#FF3F3F' size='18'>lélektöredékek</font><healing> a maximális életerő <number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number>-ával egyenlő életerőt</healing> töltenek vissza, valamint <healing><number of=\"HealthIncrement\">12</number> ponttal növelik Swain maximális életerejét</healing>.<br><br>Begyűjtött lélektöredékek: @f1@<br>Összes visszanyert életerő: <scaleHealth><number of=\"MaxHealthGained\">12 jelzőnként</number></scaleHealth>"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castRange": [
+                1150
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SwainQ",
+            "name": "A halál marka",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Swain számos túlvilági energianyalábot lő ki, amelyek áthaladnak az ellenfeleken. Ha egy ellenfelet több lövedék eltalál, egyre nagyobb sebzést szenved el azoktól.",
+            "description": "Swain 5 túlvilági lövedékeket lő ki, amelyek 60/90/120/150/180 (+45% varázserő) varázssebzést és az első után lövedékenként 15/22.5/30/37.5/45 (+11.25% varázserő) varázssebzést okoznak (maximum 120/180/240/300/360 (+90% varázserő) varázssebzés).",
+            "markup": "Swain 5 túlvilági lövedékeket lő ki, amelyek <magicDamage><number of=\"InitialDamage\">60/90/120/150/180 (+45% varázserő)</number> varázssebzést</magicDamage> és az első után lövedékenként <magicDamage><number of=\"ExtraBoltDamage\">15/22.5/30/37.5/45 (+11.25% varázserő)</number> varázssebzést</magicDamage> okoznak (maximum <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+90% varázserő)</number> varázssebzés</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Lövedék sebzése",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BoundaryCheckRange": [
+                    725
+                ],
+                "ExtraBoltRatio": [
+                    0.25
+                ],
+                "FirstBoltAPRatio": [
+                    0.45
+                ],
+                "MaxDamageMultiTOOLTIP": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExtraBoltDamage": {
+                    "text": "15/22.5/30/37.5/45 (+11.25% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "11.25% varázserő",
+                            "values": [
+                                0.1125
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+45% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% varázserő",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SwainW",
+            "name": "A birodalom tekintete",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "summary": "Swain egy démoni szemet nyit meg, amely megsebzi és lassítja az ellenfeleket. Az eltalált hősök lelepleződnek, és Swain egy lélektöredéket is kap értük.",
+            "description": "Swain kinyit egy démoni szemet, amely 1,5 másodpercre felfed egy területet, majd 1.5 másodpercig 70/115/160/205/250 (+60% varázserő) varázssebzést és 50%-os lassítást okoz.\nAz eltalált hősök lélektöredéket adnak Swainnek, és 6 másodpercre láthatóvá válnak.",
+            "details": "A minionoknak 35/57.5/80/102.5/125 (+30% varázserő) sebzést okoz.",
+            "markup": "Swain kinyit egy démoni szemet, amely 1,5 másodpercre felfed egy területet, majd <number of=\"SlowDuration\">1.5</number> másodpercig <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% varázserő)</number> varázssebzést</magicDamage> és <number of=\"Slow\" times=\"-100\" unit=\"%\">50%</number>-os <status>lassítást</status> okoz.<br><br>Az eltalált hősök <font color='#FF3F3F' size='18'>lélektöredéket</font> adnak Swainnek, és <number of=\"RevealDuration\">6</number> másodpercre láthatóvá válnak.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Hatótáv",
+                    "text": "5500/6000/6500/7000/7500"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "EffectRadius": [
+                    325
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RevealDuration": [
+                    6
+                ],
+                "Slow": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    420
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "35/57.5/80/102.5/125 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                57.5,
+                                80,
+                                102.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "displayRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SwainE",
+            "name": "Sohamozgás",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Swain kilő maga elé egy démoni energiahullámot. Az visszatér Swainhez, és mozgásképtelenné teszi az eltalált ellenfeleket. Swain ezután közelebb ránthatja a mozgásképtelen ellenfeleket. A képesség töltési ideje alacsonyabb, amíg a Démoni felemelkedés hatása alatt áll.",
+            "description": "Swain démoni energiahullámot zúdít a célpontjára, amely az első ellenfél eltalálásakor felrobban, amivel 90/130/170/210/250 (+70% varázserő) varázssebzést okoz, és 1.5 másodpercre mozgásképtelenné teszi az adott területen tartózkodó ellenfeleket.\nEgy hős mozgásképtelenné tételével Swain újraaktiválhatja a képességet, amivel magához rántja a Sohamozgás által mozgásképtelenné tett hősöket, és mindegyik után egy lélektöredékre tesz szert.",
+            "details": "Sohamozgás – ideiglenesen rálátást ad a mozgásképtelenné tett hősökre.",
+            "markup": "Swain démoni energiahullámot zúdít a célpontjára, amely az első ellenfél eltalálásakor felrobban, amivel <magicDamage><number of=\"SecondaryDamage\">90/130/170/210/250 (+70% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"RootDuration\">1.5</number> másodpercre <status>mozgásképtelenné teszi</status> az adott területen tartózkodó ellenfeleket.<br><br>Egy hős <status>mozgásképtelenné tételével</status> Swain újraaktiválhatja a képességet, amivel magához rántja a <spellName>Sohamozgás</spellName> által <status>mozgásképtelenné tett</status> hősöket, és mindegyik után egy <font color='#FF3F3F' size='18'>lélektöredékre</font> tesz szert.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    0.2
+                ],
+                "E2Damage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "E2Ratio": [
+                    0.7
+                ],
+                "ExplosionRadius": [
+                    205
+                ],
+                "PullDistance": [
+                    290
+                ],
+                "RootDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "SecondaryDamage": {
+                    "text": "90/130/170/210/250 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SwainE2",
+                    "name": "Sohamozgás",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_e2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "range": [
+                        1150
+                    ],
+                    "description": "Maga felé rántja a Sohamozgás által mozgásképtelenné tett hősöket, és ezzel mindegyik után egy lélektöredékre tesz szert.",
+                    "markup": "Maga felé rántja a <spellName>Sohamozgás</spellName> által <status>mozgásképtelenné tett</status> hősöket, és ezzel mindegyik után egy <font color='#FF3F3F' size='18'>lélektöredékre</font> tesz szert.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SwainE",
+                            "movement": "accelerating",
+                            "speed": 1125,
+                            "width": 85,
+                            "minSpeed": 1125,
+                            "maxSpeed": 1800,
+                            "acceleration": 1125,
+                            "castRange": [
+                                850
+                            ]
+                        },
+                        {
+                            "spell": "SwainEReturnMissile",
+                            "movement": "accelerating",
+                            "speed": 2000,
+                            "width": 90,
+                            "minSpeed": 2000,
+                            "maxSpeed": 2800,
+                            "acceleration": 2000,
+                            "castRange": [
+                                1600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1150
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SwainE",
+                    "movement": "accelerating",
+                    "speed": 1125,
+                    "width": 85,
+                    "minSpeed": 1125,
+                    "maxSpeed": 1800,
+                    "acceleration": 1125,
+                    "castRange": [
+                        850
+                    ]
+                },
+                {
+                    "spell": "SwainEReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 2000,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SwainR",
+            "name": "Démoni felemelkedés",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Swain démonná alakul, és életerőt szív el a közelben lévő ellenséges hőstöktől, minionoktól és semleges szörnyektől. Ebben az alakban elsütheti a Démontűz varázslatot, amely megtizedeli és lelassítja a közeli ellenfeleket. Az alak korlátlan ideig fenntartható, amíg Swain életerőt tud szívni ellenséges hősöktől.",
+            "description": "Swain szabadjára engedi a démont, és másodpercenként 15/25/35 (+4% varázserő) varázssebzést okoz a közeli ellenfeleknek, valamint 15/30/45 (+5% varázserő) (+1.5% bónusz életerő) életerőt nyer vissza. A démoni energia fokozatosan csökken, de korlátlan ideig újratölthető ellenséges hősök életerejének elszívásával, és teljesen feltöltődik a hősök kiiktatásakor.\n2 másodperc elteltével és azt követően minden 8. másodpercben Swain elsütheti a Démontűz képességet, amely 150/250/350 (+40% varázserő) varázssebzést okoz a közeli ellenfeleknek, és 50%-kal lelassítja őket, amely hatás 1.5 másodperc alatt fokozatosan elenyészik.",
+            "details": "A nem hős típusú egységekből mindössze 10% életerőt nyer vissza.\nMásodpercenként 10 ponttal csökkenti a démoni energiát. 5 másodperc után ez 15 pontra nő.\nHősök életerejének elszívása közben másodpercenként 20 pontnyi démoni energiát tölt vissza.",
+            "markup": "Swain szabadjára engedi a démont, és másodpercenként <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek, valamint <healing><number of=\"HealingCalc\">15/30/45 (+5% varázserő) (+1.5% bónusz életerő)</number> életerőt</healing> nyer vissza. A démoni energia fokozatosan csökken, de korlátlan ideig újratölthető ellenséges hősök életerejének elszívásával, és teljesen feltöltődik a hősök kiiktatásakor.<br><br><number of=\"DemonflareCastDelay\">2</number> másodperc elteltével és azt követően minden <number of=\"DemonflareCooldownTooltip\">8</number>. másodpercben Swain elsütheti a <spellName>Démontűz</spellName> képességet, amely <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek, és <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number>-kal <status>lelassítja</status> őket, amely hatás <number of=\"DemonflareSlowDuration\">1.5</number> másodperc alatt fokozatosan elenyészik.",
+            "levelUp": [
+                {
+                    "name": "Életerőszívás sebzése",
+                    "text": "15/25/35"
+                },
+                {
+                    "name": "Életerőszívás gyógyítása",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Démontűz sebzése",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "AmpTime": [
+                    5
+                ],
+                "BasePercentHealthSteal": [
+                    0
+                ],
+                "DamageAPRatio": [
+                    0.04
+                ],
+                "DamagePerSecond": [
+                    15,
+                    25,
+                    35
+                ],
+                "DegenAmpAmount": [
+                    15
+                ],
+                "DemonPowerDegen": [
+                    10
+                ],
+                "DemonPowerMax": [
+                    50
+                ],
+                "DemonPowerRegen": [
+                    20
+                ],
+                "DemonflareCastDelay": [
+                    2
+                ],
+                "DemonflareCooldownTooltip": [
+                    8
+                ],
+                "DemonflareDamageBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "DemonflareDamageRatio": [
+                    0.4
+                ],
+                "DemonflareSlowAmount": [
+                    0.5
+                ],
+                "DemonflareSlowDuration": [
+                    1.5
+                ],
+                "DotDuration": [
+                    0
+                ],
+                "HealAPRatio": [
+                    0.05
+                ],
+                "HealHPRatio": [
+                    0.015
+                ],
+                "HealPerSecond": [
+                    15,
+                    30,
+                    45
+                ],
+                "MaxDemonflareCast": [
+                    100
+                ],
+                "MinDamage": [
+                    0
+                ],
+                "MinionMonsterHealReduction": [
+                    0.1
+                ],
+                "TicksPerSecond": [
+                    0
+                ],
+                "TimeBetweenTicks": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "15/25/35 (+4% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% varázserő",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "DemonflareDamageTotal": {
+                    "text": "150/250/350 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "HealingCalc": {
+                    "text": "15/30/45 (+5% varázserő) (+1.5% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% varázserő",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.5% bónusz életerő",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "MinionMonsterHeal": {
+                    "text": "1.5/3/4.5 (+0.5% varázserő) (+0.15% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5,
+                                3,
+                                4.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% varázserő",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.15% bónusz életerő",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DegenAmpAmount": [
+                            20
+                        ],
+                        "DemonPowerDegen": [
+                            15
+                        ],
+                        "DemonPowerRegen": [
+                            25
+                        ],
+                        "HealHPRatio": [
+                            0.01
+                        ],
+                        "HealPerSecond": [
+                            10,
+                            15,
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingCalc": {
+                            "text": "10/15/20 (+5% varázserő) (+1% bónusz életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% varázserő",
+                                    "values": [
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "1% bónusz életerő",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionMonsterHeal": {
+                            "text": "1/1.5/2 (+0.5% varázserő) (+0.1% bónusz életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.5% varázserő",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.1% bónusz életerő",
+                                    "values": [
+                                        0.001
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Swain szabadjára engedi a démont, és másodpercenként 15/25/35 (+4% varázserő) varázssebzést okoz a közeli ellenfeleknek, valamint 10/15/20 (+5% varázserő) (+1% bónusz életerő) életerőt nyer vissza. A démoni energia fokozatosan csökken, de korlátlan ideig újratölthető ellenséges hősök életerejének elszívásával, és teljesen feltöltődik a hősök kiiktatásakor.\n2 másodperc elteltével és azt követően minden 8. másodpercben Swain elsütheti a Démontűz képességet, amely 150/250/350 (+40% varázserő) varázssebzést okoz a közeli ellenfeleknek, és 50%-kal lelassítja őket, amely hatás 1.5 másodperc alatt fokozatosan elenyészik.",
+                    "markup": "Swain szabadjára engedi a démont, és másodpercenként <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek, valamint <healing><number of=\"HealingCalc\">10/15/20 (+5% varázserő) (+1% bónusz életerő)</number> életerőt</healing> nyer vissza. A démoni energia fokozatosan csökken, de korlátlan ideig újratölthető ellenséges hősök életerejének elszívásával, és teljesen feltöltődik a hősök kiiktatásakor.<br><br><number of=\"DemonflareCastDelay\">2</number> másodperc elteltével és azt követően minden <number of=\"DemonflareCooldownTooltip\">8</number>. másodpercben Swain elsütheti a <spellName>Démontűz</spellName> képességet, amely <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek, és <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number>-kal <status>lelassítja</status> őket, amely hatás <number of=\"DemonflareSlowDuration\">1.5</number> másodperc alatt fokozatosan elenyészik."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "SwainRSoulFlare",
+                    "name": "Démontűz",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        8
+                    ],
+                    "costText": "Nincs költsége",
+                    "range": [
+                        700
+                    ],
+                    "description": "Swain lélektüzet szabadít el, amely 150/250/350 (+40% varázserő) varázssebzést okoz, és 50%-kal lelassítja az ellenfeleket. A hatás 1.5 másodperc alatt fokozatosan megszűnik.",
+                    "markup": "Swain lélektüzet szabadít el, amely <magicDamage><number of=\"SwainR:DemonflareDamageTotal\">150/250/350 (+40% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"SwainR:DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number>-kal <status>lelassítja</status> az ellenfeleket. A hatás <number of=\"SwainR:DemonflareSlowDuration\">1.5</number> másodperc alatt fokozatosan megszűnik.",
+                    "formulas": {
+                        "SwainR:DemonflareDamageTotal": {
+                            "text": "150/250/350 (+40% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowAmount": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowDuration": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        1100
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Harci mágus",
+        "Öngyógyítás"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01623
+        }
+    ],
+    "attack": {
+        "castTime": 0.224,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SwainBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

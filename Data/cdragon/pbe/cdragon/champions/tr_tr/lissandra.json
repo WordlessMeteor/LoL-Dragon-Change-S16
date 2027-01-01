@@ -1,0 +1,770 @@
+{
+    "id": 127,
+    "alias": "Lissandra",
+    "name": "Lissandra",
+    "title": "Buz Cadısı",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/127.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 250,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LissandraPassive",
+            "name": "Buzdoğan İtaati",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_passive.png",
+            "ranks": 1,
+            "summary": "Lissandra'nın yakınında katledilen şampiyonlar Donmuş Köle'ye dönüşür. Donmuş Köleler yakındaki rakipleri yavaşlatır ve bir gecikmenin ardından aşırı soğuktan parçalanarak yakındaki hedeflere büyü hasarı verir.",
+            "description": "Lissandra'nın yanında katledilen şampiyonlar, yaşayan rakiplerin peşine düşen donmuş zombilere dönüşür. Zombilerin yakınındaki rakipler %25 yavaşlar. Donmuş zombiler 4 saniyenin ardından parçalanarak 120–520 (Seviye 1–18) (+50% YG) Büyü Hasarı verir.",
+            "markup": "Lissandra'nın yanında katledilen şampiyonlar, yaşayan rakiplerin peşine düşen donmuş zombilere dönüşür. Zombilerin yakınındaki rakipler %<number of=\"MoveSpeedMod\" times=\"-100\">25</number> <status>yavaşlar</status>. Donmuş zombiler <number of=\"ExplosionDelay\">4</number> saniyenin ardından parçalanarak <magicDamage><number of=\"TotalDamage\">120–520 (Seviye 1–18) (+50% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "values": {
+                "ExplosionDelay": [
+                    4
+                ],
+                "MoveSpeedMod": [
+                    -0.25
+                ],
+                "Radius": [
+                    450
+                ],
+                "Range": [
+                    1350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120–520 (Seviye 1–18) (+50% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                220,
+                                240,
+                                260,
+                                280,
+                                300,
+                                320,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LissandraPassiveAttack",
+                    "speed": 3500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LissandraQ",
+            "name": "Keskin Buz",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Attığı buzdan mızrak, isabet ettiğinde parçalanarak rakibin büyü hasarı almasına ve Hareket Hızı değerinin düşmesine yol açar. Parçalar hedefi delip geçerek, isabet alan diğer rakiplere aynı hasarı verir.",
+            "description": "Lissandra'nın attığı buzdan mızrak, isabet ettiği ilk rakipte parçalanarak hedefe 80/115/150/185/220 (+75% YG) Büyü Hasarı verir ve onu 1.5 saniyeliğine %20/24/28/32/36 yavaşlatır. Ayrıca hedefin arkasındaki rakiplerin de hasar almalarına ve yavaşlamalarına yol açar.",
+            "markup": "Lissandra'nın attığı buzdan mızrak, isabet ettiği ilk rakipte parçalanarak hedefe <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% YG)</number> Büyü Hasarı</magicDamage> verir ve onu <number of=\"slowDuration\">1.5</number> saniyeliğine %<number of=\"slowPercentage\" times=\"-100\">20/24/28/32/36</number> <status>yavaşlatır</status>. Ayrıca hedefin arkasındaki rakiplerin de hasar almalarına ve yavaşlamalarına yol açar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ],
+                "damage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "slowDuration": [
+                    1.5
+                ],
+                "slowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+75% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% YG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LissandraQMissile",
+                    "speed": 2200,
+                    "width": 75,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LissandraQShards",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LissandraW",
+            "name": "Kırağı Çemberi",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Yakındaki rakipleri dondurarak büyü hasarı verir ve onları sabitler.",
+            "description": "Lissandra bir buz alanı oluşturarak yakınındaki rakipleri 1.25/1.35/1.45/1.55/1.65 saniyeliğine sabitler ve onlara 70/105/140/175/210 (+70% YG) Büyü Hasarı verir.",
+            "markup": "Lissandra bir buz alanı oluşturarak yakınındaki rakipleri <number of=\"SnareDuration\">1.25/1.35/1.45/1.55/1.65</number> saniyeliğine <status>sabitler</status> ve onlara <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+70% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Sabitleme Süresi",
+                    "text": "1.25/1.35/1.45/1.55/1.65"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "FreeCastCD": [
+                    8
+                ],
+                "SnareDuration": [
+                    1.25,
+                    1.35,
+                    1.45,
+                    1.55,
+                    1.65
+                ],
+                "TargetsToHit": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraWFrozen",
+                    "speed": 2300,
+                    "width": 250,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LissandraE",
+            "name": "Buzul Pençe",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Lissandra'nın oluşturduğu buzdan pençe büyü hasarı verir. Bu yeteneği tekrar etkinleştirmek, Lissandra'yı pençenin o anki konumuna taşır.",
+            "description": "Lissandra'nın ileri gönderdiği buzdan pençe 70/105/140/175/210 (+60% YG) Büyü Hasarı verir. Pençe hedef konuma doğru ilerlerken Lissandra yeteneği yeniden kullanabilir.",
+            "markup": "Lissandra'nın ileri gönderdiği buzdan pençe <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+60% YG)</number> Büyü Hasarı</magicDamage> verir. Pençe hedef konuma doğru ilerlerken Lissandra yeteneği <recast>yeniden kullanabilir</recast>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "24/21/18/15/12"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraEDamage",
+                    "speed": 850,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "LissandraEMissile",
+                    "speed": 1200,
+                    "width": 125,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LissandraR",
+            "name": "Donmuş Mezar",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Bir rakip şampiyon üzerinde kullanılırsa hedef donarak sersemler. Lissandra üzerinde kullanılırsa Lissandra kendini kara buz içine hapseder; bir yandan iyileşirken bir yandan da hedef alınamaz ve zarar görmez hale gelir. Kara buz hedeften fışkırarak rakiplerin büyü hasarı almalarına ve hareket hızı değerlerinin azalmasına yol açar.",
+            "description": "Lissandra kendisini veya bir rakip şampiyonu buza hapseder. Rakipler 1.5 saniyeliğine sersemler. Lissandra yeteneği kendi üstünde kullandığında 2.5 saniyeliğine zamanı durdurma etkisi altına girer ve 100/150/200 (+55% YG) Can yeniler. Yenilenen can miktarı her %1 eksik can başına %1 artar.\nHer iki durumda da hedeften saçılan kara buz 150/250/350 (+75% YG) Büyü Hasarı verir. Buz 3 saniye boyunca varlığını koruyarak rakipleri %45/60/75 yavaşlatır.",
+            "details": "Zamanı durdurma etkisi uygulanan birimler hareket edemez, yetenek kullanamaz, hasar görmez ve hedef alınamaz.\nBu yetenek rakipleri yere savurur.",
+            "markup": "Lissandra kendisini veya bir rakip şampiyonu buza hapseder. Rakipler <number of=\"EnemyCastDuration\">1.5</number> saniyeliğine <status>sersemler</status>. Lissandra yeteneği kendi üstünde kullandığında <number of=\"SelfCastDuration\">2.5</number> saniyeliğine zamanı durdurma etkisi altına girer ve <healing><number of=\"HealAmount\">100/150/200 (+55% YG)</number> Can</healing> yeniler. Yenilenen can miktarı her %<number of=\"SelfCastMissingHPPerAbove\">1</number> eksik can başına %<number of=\"SelfCastMissingHPRatio\">1</number> artar.<br><br>Her iki durumda da hedeften saçılan kara buz <magicDamage><number of=\"CalculatedDamage\">150/250/350 (+75% YG)</number> Büyü Hasarı</magicDamage> verir. Buz <number of=\"SlowDuration\">3</number> saniye boyunca varlığını koruyarak rakipleri %<number of=\"SlowAmount\" times=\"-100\">45/60/75</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "İyileştirme",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "EnemyCastDuration": [
+                    1.5
+                ],
+                "PercentMissingHPRatio": [
+                    0.55
+                ],
+                "SelfCastDuration": [
+                    2.5
+                ],
+                "SelfCastFlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "SelfCastMissingHPPerAbove": [
+                    1
+                ],
+                "SelfCastMissingHPRatio": [
+                    1
+                ],
+                "SlowAmount": [
+                    -0.45,
+                    -0.6,
+                    -0.75
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StartingAoESize": [
+                    292
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "150/250/350 (+75% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% YG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "100/150/200 (+55% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% YG",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraREnemy2",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "LissandraRSlow",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "LissandraRSpellShieldCheck",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Kitle Kontrolü",
+        "Anlık Hasar"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02367
+        }
+    ],
+    "attack": {
+        "castTime": 0.28582317,
+        "missileSpeed": 2200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LissandraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "critical",
+            "spell": "LissandraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "LissandraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

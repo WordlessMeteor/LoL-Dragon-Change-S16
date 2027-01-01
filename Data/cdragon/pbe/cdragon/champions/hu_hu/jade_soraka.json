@@ -1,0 +1,580 @@
+{
+    "id": 60016,
+    "alias": "Jade_Soraka",
+    "name": "Soraka",
+    "title": "A csillaggyermek",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60016.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.2,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.8,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.14,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 44.2,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 71,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SorakaPassive",
+            "name": "Felszentelés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_consecration.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "Növeli a közeli szövetségesek varázsellenállását.",
+            "description": "Soraka 16 varázsellenállást biztosít magának és a közeli szövetséges hősöknek.",
+            "markup": "Soraka <scaleMR><number of=\"MagicResist\">16</number> varázsellenállást</scaleMR> biztosít magának és a közeli szövetséges hősöknek.",
+            "values": {
+                "MagicResist": [
+                    16
+                ]
+            },
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SorakaQ",
+            "name": "Csillaghívás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_starcall.png",
+            "ranks": 5,
+            "cooldown": [
+                2.5
+            ],
+            "cost": [
+                20,
+                35,
+                50,
+                65,
+                80
+            ],
+            "costText": "20/35/50/65/80 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Csillagzápor hullik az égből, amely a közeli ellenfelekre zuhanva varázssebzést okoz, és rövid időre csökkenti a varázsellenállásukat.",
+            "description": "Soraka a csillagokat hívja, hogy sújtsanak le a közeli ellenfelekre. Ezzel 60/85/110/135/160 (+40% varázserő) varázssebzést okoz nekik, és 5 másodpercre 8/9/10/11/12 értékkel csökkenti a varázsellenállásukat (legfeljebb 10 alkalommal halmozódhat).",
+            "markup": "Soraka a csillagokat hívja, hogy sújtsanak le a közeli ellenfelekre. Ezzel <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% varázserő)</number> varázssebzést</magicDamage> okoz nekik, és <number of=\"DebuffDuration\">5</number> másodpercre <number of=\"Shred\" times=\"-1\">8/9/10/11/12</number> értékkel csökkenti a <scaleMR>varázsellenállásukat</scaleMR> (legfeljebb <number of=\"MaxStacks\">10</number> alkalommal halmozódhat).",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Varázsellenállás-csökkentő hatás",
+                    "text": "8/9/10/11/12"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DebuffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "Shred": [
+                    -8,
+                    -9,
+                    -10,
+                    -11,
+                    -12
+                ],
+                "TargetRadius": [
+                    675
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SorakaW",
+            "name": "Csillagáldás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_bless.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80,
+                110,
+                140,
+                170,
+                200
+            ],
+            "costText": "80/110/140/170/200 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Soraka megáld egy baráti egységet, amivel visszatölti az életerejét és rövid időre növeli a páncélját.",
+            "description": "Soraka 70/140/210/280/350 (+45% varázserő) életerőt tölt vissza egy szövetségesnek, és 5 másodpercre 25/50/75/100/125 páncélt biztosít neki.",
+            "markup": "Soraka <healing><number of=\"TotalHeal\">70/140/210/280/350 (+45% varázserő)</number> életerőt</healing> tölt vissza egy szövetségesnek, és <number of=\"BuffDuration\">5</number> másodpercre <scaleArmor><number of=\"Armour\">25/50/75/100/125</number> páncélt</scaleArmor> biztosít neki.",
+            "levelUp": [
+                {
+                    "name": "Gyógyítás",
+                    "text": "70/140/210/280/350"
+                },
+                {
+                    "name": "Páncél",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "Armour": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BaseHeal": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "BuffDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "70/140/210/280/350 (+45% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210,
+                                280,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% varázserő",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SorakaE",
+            "name": "Éltető csillagfény",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_wish.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "range": [
+                725
+            ],
+            "summary": "Visszatölti egy szövetséges manáját, vagy megsebez és rövid időre elnémít egy ellenfelet.",
+            "description": "A szövetséges hősök megcélzása 40/80/120/160/200 manát tölt vissza nekik (saját magán nem használhatja).\nAz ellenfelek megcélzása 50/100/150/200/250 (+60% varázserő) varázssebzést okoz nekik, és 1.5/1.75/2/2.25/2.5 másodpercre elnémítja őket.",
+            "markup": "A szövetséges hősök megcélzása <scaleMana><number of=\"Mana\">40/80/120/160/200</number> manát</scaleMana> tölt vissza nekik (saját magán nem használhatja).<br><br>Az ellenfelek megcélzása <magicDamage><number of=\"TotalDamage\">50/100/150/200/250 (+60% varázserő)</number> varázssebzést</magicDamage> okoz nekik, és <number of=\"Duration\">1.5/1.75/2/2.25/2.5</number> másodpercre <status>elnémítja</status> őket.",
+            "levelUp": [
+                {
+                    "name": "Visszatöltött mana",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Némítás időtartama",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "Duration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "Mana": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/100/150/200/250 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SorakaR",
+            "name": "Kívánság",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_purify.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100,
+                175,
+                250
+            ],
+            "costText": "100/175/250 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Soraka reménnyel tölti el a szövetségesei szívét, így azonnal életerőt állít vissza magának és az összes szövetséges hősnek egyaránt.",
+            "description": "Égi erőket hív segítségül, és minden szövetséges hősnek azonnal 200/320/440 (+70% varázserő) életerőt tölt vissza.",
+            "markup": "<mainText>Égi erőket hív segítségül, és minden szövetséges hősnek azonnal <healing><number of=\"HealingCalc\">200/320/440 (+70% varázserő)</number> életerőt</healing> tölt vissza.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Gyógyítás",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "160/145/130"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "100/175/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseHeal": [
+                    200,
+                    320,
+                    440
+                ]
+            },
+            "formulas": {
+                "HealingCalc": {
+                    "text": "200/320/440 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Oltalmazó",
+        "Tömegirányítás"
+    ],
+    "attack": {
+        "castTime": 0.2992,
+        "missileSpeed": 1000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SorakaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SorakaCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SorakaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,700 @@
+{
+    "id": 60044,
+    "alias": "Jade_Taric",
+    "name": "Taric",
+    "title": "cavalerul nestematelor",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60044.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 23.7,
+        "armorPerLevel": 3.2,
+        "attackDamage": 55.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.02,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 558,
+        "healthPerLevel": 90,
+        "healthRegen": 1.52,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 311,
+        "manaPerLevel": 56,
+        "manaRegen": 0.9,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TaricPassive",
+            "name": "Făurar",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_gemcraft.png",
+            "ranks": 1,
+            "summary": "Taric adoră să încrusteze nestemate magice în toate armele lui, iar asta face ca atacurile lui de bază să provoace daune magice bonus în funcție de mana sa maximă.",
+            "description": "Atacurile de bază ale lui Taric provoacă 2% mană maximă daune magice bonus. Le provoacă 4% mană maximă daune magice campionilor.",
+            "markup": "<mainText>Atacurile de bază ale lui Taric provoacă <magicDamage><number of=\"{0f379d64}\">2% mană maximă</number> daune magice bonus</magicDamage>. Le provoacă <magicDamage><number of=\"{321779cc}\">4% mană maximă</number> daune magice</magicDamage> campionilor.</mainText>",
+            "values": {
+                "ChampionRatioTT": [
+                    0.04
+                ],
+                "RatioTT": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "{0f379d64}": {
+                    "text": "2% mană maximă",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% mană maximă",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{321779cc}": {
+                    "text": "4% mană maximă",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "4% mană maximă",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TaricQ",
+            "name": "Însuflețire",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_imbue.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                95,
+                110,
+                125,
+                140
+            ],
+            "costText": "80/95/110/125/140 Mană",
+            "recharge": [
+                15
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Taric mobilizează energia telurică pentru a se vindeca pe sine și pe un aliat. Vindecarea este mai puternică dacă Taric se vindecă doar pe sine. În plus, atacurile de bază ale lui Taric reduc timpul de reactivare al ''Însuflețirii''.",
+            "description": "Taric mobilizează energia telurică, refăcând 60/100/140/180/220 (+60% AP) viață pentru el și un aliat. Dacă se țintește pe sine, vindecarea crește, refăcându-și 84/140/196/252/308 (+84% AP) viață.\nAtacurile de bază ale lui Taric reduc timpul de reactivare al ''Însuflețirii'' cu 1 secundă (3 secunde pentru atacurile împotriva unui campion inamic).",
+            "markup": "Taric mobilizează energia telurică, refăcând <healing><number of=\"HealAmount\">60/100/140/180/220 (+60% AP)</number> viață</healing> pentru el și un aliat. Dacă se țintește pe sine, vindecarea crește, refăcându-și <healing><number of=\"{41769c81}\">84/140/196/252/308 (+84% AP)</number> viață</healing>.<br><br>Atacurile de bază ale lui Taric reduc timpul de reactivare al <spellName>''Însuflețirii''</spellName> cu <number of=\"BasicAttackCooldownReduction\">1</number> secundă (<number of=\"ChampionBasicAttackCooldownReduction\">3</number> secunde pentru atacurile împotriva unui campion inamic).",
+            "levelUp": [
+                {
+                    "name": "Vindecare",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseHeal": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BasicAttackCooldownReduction": [
+                    1
+                ],
+                "ChampionBasicAttackCooldownReduction": [
+                    3
+                ],
+                "SelfCastHealMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "60/100/140/180/220 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{41769c81}": {
+                    "text": "84/140/196/252/308 (+84% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                84,
+                                140,
+                                196,
+                                252,
+                                308
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% AP",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TaricW",
+            "name": "Sparge-n țăndări",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_shatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "summary": "Taric e protejat de o aură fortifiantă, care mărește armura lui și a campionilor aliați din apropiere. Poate opta să sfărâme pietrele vrăjite din jurul lui, pentru a provoca daune și a reduce armura inamicilor din apropiere, afectându-i armura pe o scurtă perioadă.",
+            "description": "Pasivă: nestematele lui Taric îi cresc armura cu 10/15/20/25/30. În plus, campionii aliați din apropiere primesc 10% armură armură (10% din armura lui Taric).\nActivă: Taric își sfărâmă armura, provocându-le 50/90/130/170/210 (+60% AP) (+20% armură) daune magice inamicilor din apropiere și reducându-le armura cu 10/15/20/25/30 timp de 4 secunde. Taric pierde 10/15/20/25/30 armură cât timp ''Sparge-n țăndări'' este în perioada de reactivare.",
+            "markup": "<spellPassive>Pasivă: </spellPassive>nestematele lui Taric îi cresc <scaleArmor>armura cu <number of=\"ArmorBonus\">10/15/20/25/30</number></scaleArmor>. În plus, campionii aliați din apropiere primesc <scaleArmor><number of=\"{6d035af7}\">10% armură</number> armură</scaleArmor> (<number of=\"ArmorBonusCoefficient\" times=\"100\" unit=\"%\">10%</number> din armura lui Taric).<br><br><spellActive>Activă: </spellActive>Taric își sfărâmă armura, provocându-le <magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+60% AP) (+20% armură)</number> daune magice</magicDamage> inamicilor din apropiere și reducându-le <scaleArmor>armura cu <number of=\"ArmorShred\" times=\"-1\">10/15/20/25/30</number></scaleArmor> timp de <number of=\"ArmorShredDuration\">4</number> secunde. Taric pierde <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number> armură</scaleArmor> cât timp <spellName>''Sparge-n țăndări''</spellName> este în perioada de reactivare.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Bonus armură",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Reducere armură",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmorBonusCoefficient": [
+                    0.1
+                ],
+                "ArmorRatio": [
+                    0.2
+                ],
+                "ArmorShred": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+60% AP) (+20% armură)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "20% armură",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{6d035af7}": {
+                    "text": "10% armură",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "10% armură",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TaricE",
+            "name": "Fascinație orbitoare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_dazzle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mană",
+            "range": [
+                650
+            ],
+            "summary": "Taric emite o sferă strălucitoare de lumină polarizată din scutul său cu nestemate, amețindu-și ținta și provocându-i daune, cu atât mai mari cu cât ținta e mai aproape de el.",
+            "description": "Taric lansează o sferă prismatică spre un inamic-țintă, provocându-i între 35/65/95/125/155 (+40% AP) și 70/130/190/250/310 (+80% AP) daune magice și amețindu-l timp de între 1 și 2 secunde.\nDaunele ''Fascinației orbitoare'' cresc cu cât Taric este mai aproape de țintă, iar durata amețirii crește cu cât este mai departe de țintă.",
+            "markup": "Taric lansează o sferă prismatică spre un inamic-țintă, provocându-i între <magicDamage><number of=\"TotalDamage\">35/65/95/125/155 (+40% AP)</number></magicDamage> și <magicDamage><number of=\"{14982b14}\">70/130/190/250/310 (+80% AP)</number> daune magice</magicDamage> și <status>amețindu-l</status> timp de între <number of=\"MinStunLength\">1</number> și <number of=\"MaxStunLength\">2</number> secunde.<br><br>Daunele ''Fascinației orbitoare'' cresc cu cât Taric este mai aproape de țintă, iar durata amețirii crește cu cât este mai departe de țintă.",
+            "levelUp": [
+                {
+                    "name": "Daune minime",
+                    "text": "35/65/95/125/155"
+                },
+                {
+                    "name": "Daune maxime",
+                    "text": "70/130/190/250/310"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "MaxAPRatio": [
+                    0.8
+                ],
+                "MaxDmageTT": [
+                    70,
+                    130,
+                    190,
+                    250,
+                    310
+                ],
+                "MaxStunLength": [
+                    2
+                ],
+                "MinAPRatio": [
+                    0.4
+                ],
+                "MinDamage": [
+                    35,
+                    65,
+                    95,
+                    125,
+                    155
+                ],
+                "MinStunLength": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/65/95/125/155 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                65,
+                                95,
+                                125,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{14982b14}": {
+                    "text": "70/130/190/250/310 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                130,
+                                190,
+                                250,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TaricE",
+                    "speed": 1050,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TaricR",
+            "name": "Energie radiantă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_radiance.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "summary": "Taric izbește cu ciocanul în pământ, provocând daune inamicilor din apropiere. Pentru o perioadă de timp după aceea, nestematele lui Taric radiază energie, fortificându-i pe Taric și pe aliații lui cu bonusuri de daune din atac și de putere a abilităților.",
+            "description": "Taric izbește cu ciocanul în pământ, provocând 150/250/350 (+70% AP) daune magice inamicilor din apropiere.\nÎn următoarele 10 secunde, nestematele lui Taric radiază energie, oferindu-i 20/40/60 daune din atac și puterea abilităților. Aliații săi din apropiere primesc 10/20/30 daune din atac și puterea abilităților.",
+            "markup": "Taric izbește cu ciocanul în pământ, provocând <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% AP)</number> daune magice</magicDamage> inamicilor din apropiere.<br><br>În următoarele <number of=\"RadianceDuration\">10</number> secunde, nestematele lui Taric radiază energie, oferindu-i <physicalDamage><number of=\"DamageIncrease\">20/40/60</number> daune din atac</physicalDamage> și <magicDamage>puterea abilităților</magicDamage>. Aliații săi din apropiere primesc <physicalDamage><number of=\"AllyBonus\">10/20/30</number> daune din atac</physicalDamage> și <magicDamage>puterea abilităților</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Daune din atac",
+                    "text": "20/40/60"
+                },
+                {
+                    "name": "puterea abilităților",
+                    "text": "20/40/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AllyBonus": [
+                    10,
+                    20,
+                    30
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DamageIncrease": [
+                    20,
+                    40,
+                    60
+                ],
+                "RadianceDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Rezistent",
+        "Protecție aliați"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TaricBasicAttack",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack2",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack3",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

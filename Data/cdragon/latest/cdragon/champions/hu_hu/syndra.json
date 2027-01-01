@@ -1,0 +1,1125 @@
+{
+    "id": 134,
+    "alias": "Syndra",
+    "name": "Syndra",
+    "title": "a sötét fejedelem",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/134.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 25,
+        "armorPerLevel": 4,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 583,
+        "healthPerLevel": 100,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 480,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SyndraPassive",
+            "name": "Transzcendens",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_p1.png",
+            "ranks": 1,
+            "summary": "Syndra a szintlépésekkel és az ellenfeleknek okozott sebzéssel dühszilánkokhoz jut, amelyeket képességei fejlesztésére költhet.\nSötét gömb: Syndra egy további töltetet halmozhat fel.\nAz akarat ereje: bónusz tényleges sebzés.\nGyengék szétszórása: megnövelt szélesség, és lassít is.\nZabolátlan erő: kivégzi az alacsony életerejű célpontokat.",
+            "description": "Syndra legfeljebb 120 dühszilánkot gyűjthet. A szilánkok felerősítik Syndra képességeit, és 20–199 (Szint 1–18) manát töltenek vissza, valahányszor szerez egyet egy ellenféltől.\nSyndra a következőkből gyűjt dühszilánkokat:\n• 1/2/3 (Szint 1/11/18) szilánk, ha 4 másodpercen belül két képességgel megsebez egy ellenséges hőst (8 mp töltési idő)\n• 5 szilánk képességpontok elköltésekor\n• 1 szilánk nagy minionok megölésekor\n120 dühszilánk elérésekor Syndra varázsereje 15%-kal megnő.",
+            "markup": "Syndra legfeljebb <number of=\"MaxStackAmount\">120</number> <evolve>dühszilánkot</evolve> gyűjthet. A szilánkok felerősítik Syndra képességeit, és <scaleMana><number of=\"ManaPerProc\">20–199 (Szint 1–18)</number> manát</scaleMana> töltenek vissza, valahányszor szerez egyet egy ellenféltől. <br><br>Syndra a következőkből gyűjt <evolve>dühszilánkokat</evolve>:<li><evolve><number of=\"StacksPerProc\">1/2/3 (Szint 1/11/18)</number> szilánk</evolve>, ha <number of=\"MarkDuration\">4</number> másodpercen belül két képességgel megsebez egy ellenséges hőst (<number of=\"PassiveMarkCooldown\">8</number> mp töltési idő)<li><evolve><number of=\"PassiveStacksPerLevel\">5</number> szilánk</evolve> képességpontok elköltésekor<li><evolve><number of=\"StackPerSiege\">1</number> szilánk</evolve> nagy minionok megölésekor<br><br><number of=\"MaxStackAmount\">120</number> <evolve>dühszilánk</evolve> elérésekor Syndra <scaleAP>varázsereje <number of=\"CapstoneAPPerc\" times=\"100\" unit=\"%\">15%</number>-kal</scaleAP> megnő.<br>",
+            "values": {
+                "CapstoneAPPerc": [
+                    0.15
+                ],
+                "EUpgradeThreshold": [
+                    80
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxStackAmount": [
+                    120
+                ],
+                "PassiveMarkCooldown": [
+                    8
+                ],
+                "PassiveStacksPerLevel": [
+                    5
+                ],
+                "Q1UpgradeThreshold": [
+                    40
+                ],
+                "RUpgradeThreshold": [
+                    100
+                ],
+                "StackPerSiege": [
+                    1
+                ],
+                "WUpgradeThreshold": [
+                    60
+                ]
+            },
+            "formulas": {
+                "ManaPerProc": {
+                    "text": "20–199 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                46,
+                                52,
+                                58,
+                                64,
+                                79,
+                                94,
+                                109,
+                                124,
+                                139,
+                                159,
+                                179,
+                                199
+                            ]
+                        }
+                    ]
+                },
+                "StacksPerProc": {
+                    "text": "1/2/3 (Szint 1/11/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SyndraPassiveMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SyndraQ",
+            "name": "Sötét gömb",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Syndra egy varázssebzést okozó Sötét gömböt varázsol. A gömb megmarad, és Syndra egyéb képességei befolyásolhatják azt.",
+            "description": "Syndra megidéz egy Sötét gömböt, amellyel 90/125/160/195/230 (+70% varázserő) varázssebzést sebzést okoz. A Sötét gömb 6 másodpercig a helyén marad, és Syndra egyéb képességei hatással vannak rá.\n40 dühszilánk: Syndra 2 Sötét gömb töltetet képes tárolni.",
+            "details": "A képesség mozgás közben is aktiválható.",
+            "markup": "Syndra megidéz egy <keywordMajor>Sötét gömböt</keywordMajor>, amellyel <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% varázserő)</number> varázssebzést</magicDamage> sebzést okoz. A <keywordMajor>Sötét gömb</keywordMajor> <number of=\"SphereDuration\">6</number> másodpercig a helyén marad, és Syndra egyéb képességei hatással vannak rá.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> dühszilánk</evolve>: Syndra <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Sötét gömb</keywordMajor> töltetet képes tárolni.",
+            "levelUp": [
+                {
+                    "name": "Mana költség",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "90/125/160/195/230"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    125,
+                    160,
+                    195,
+                    230
+                ],
+                "SphereDuration": [
+                    6
+                ],
+                "Upgrade1MaxAmmo": [
+                    2
+                ],
+                "Upgrade2MaxAmmo": [
+                    3
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:Q1UpgradeThreshold": {
+                    "text": "40",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/125/160/195/230 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                125,
+                                160,
+                                195,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% varázserő",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra megidéz egy Sötét gömböt, amellyel 100/145/190/235/280 (+70% varázserő) varázssebzést sebzést okoz. A Sötét gömb 6 másodpercig a helyén marad, és Syndra egyéb képességei hatással vannak rá.\n40 dühszilánk: Syndra 2 Sötét gömb töltetet képes tárolni.",
+                    "markup": "Syndra megidéz egy <keywordMajor>Sötét gömböt</keywordMajor>, amellyel <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% varázserő)</number> varázssebzést</magicDamage> sebzést okoz. A <keywordMajor>Sötét gömb</keywordMajor> <number of=\"SphereDuration\">6</number> másodpercig a helyén marad, és Syndra egyéb képességei hatással vannak rá.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> dühszilánk</evolve>: Syndra <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Sötét gömb</keywordMajor> töltetet képes tárolni."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% varázserő",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra megidéz egy Sötét gömböt, amellyel 100/145/190/235/280 (+70% varázserő) varázssebzést sebzést okoz. A Sötét gömb 6 másodpercig a helyén marad, és Syndra egyéb képességei hatással vannak rá.\n40 dühszilánk: Syndra 2 Sötét gömb töltetet képes tárolni.",
+                    "markup": "Syndra megidéz egy <keywordMajor>Sötét gömböt</keywordMajor>, amellyel <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% varázserő)</number> varázssebzést</magicDamage> sebzést okoz. A <keywordMajor>Sötét gömb</keywordMajor> <number of=\"SphereDuration\">6</number> másodpercig a helyén marad, és Syndra egyéb képességei hatással vannak rá.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> dühszilánk</evolve>: Syndra <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Sötét gömb</keywordMajor> töltetet képes tárolni."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "SyndraQUpgrade",
+                    "name": "Sötét gömb",
+                    "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        1.25
+                    ],
+                    "cost": [
+                        40,
+                        45,
+                        50,
+                        55,
+                        60
+                    ],
+                    "costText": "40/45/50/55/60 Mana",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        7
+                    ],
+                    "range": [
+                        800
+                    ],
+                    "summary": "Syndra egy varázssebzést okozó Sötét gömböt varázsol. A gömb megmarad, és Syndra egyéb képességei befolyásolhatják azt.",
+                    "description": "Syndra megidéz egy Sötét gömböt, amellyel 90/125/160/195/230 (+70% varázserő) varázssebzést sebzést okoz. A Gömb 6 másodpercig a helyén marad, és Syndra egyéb képességei hatással vannak rá.\n40 dühszilánk: Syndra 2 Sötét gömb töltetet képes tárolni.\nSyndra 7 másodpercenként jut újabb Sötét gömb töltethez (ezt csökkenti a képességgyorsítás).",
+                    "details": "A képesség mozgás közben is aktiválható.",
+                    "markup": "Syndra megidéz egy <keywordMajor>Sötét gömböt</keywordMajor>, amellyel <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% varázserő)</number> varázssebzést</magicDamage> sebzést okoz. A <keywordMajor>Gömb</keywordMajor> <number of=\"SyndraQ:SphereDuration\">6</number> másodpercig a helyén marad, és Syndra egyéb képességei hatással vannak rá.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> dühszilánk</evolve>: Syndra <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Sötét gömb</keywordMajor> töltetet képes tárolni.<br><br><rules>Syndra 7 másodpercenként jut újabb <keywordMajor>Sötét gömb</keywordMajor> töltethez (ezt csökkenti a képességgyorsítás).</rules>",
+                    "levelUp": [
+                        {
+                            "name": "Mana költség",
+                            "text": "40/45/50/55/60"
+                        },
+                        {
+                            "name": "Sebzés",
+                            "text": "90/125/160/195/230"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "Upgrade1MaxAmmo": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "SyndraPassive:Q1UpgradeThreshold": {
+                            "text": "40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "SyndraQ:SphereDuration": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+70% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% varázserő",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SyndraQSpell",
+                            "movement": "time",
+                            "width": 10,
+                            "travelTime": 0.6,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "displayRange": [
+                        800
+                    ],
+                    "targeting": "clampedArea",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraQSpell",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 0.6,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SyndraW",
+            "name": "Az akarat ereje",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Syndra felkap és eldob egy Sötét gömböt vagy egy ellenséges miniont, amivel varázssebzést okoz, és csökkenti az ellenség mozgási sebességét.",
+            "description": "Syndra megragad egy Sötét gömböt, ellenséges miniont vagy nem hatalmas szörnyet. Magával viszi, és 5 másodpercig újraaktiválhatja.\nÚjraaktiválás: Syndra elhajítja, amit megragadott, és 70/100/130/160/190 (+65% varázserő) varázssebzés sebzést, valamint @f2@ másodpercre 25%-os lassítást okoz.\n60 Dühszilánk: A képesség további 12% (+2% / 100 varázserő) tényleges sebzést okoz.",
+            "details": "Ha nincs kijelölt célpont, a legközelebbi Sötét gömböt ragadja meg.\nA képesség mozgás közben is aktiválható.",
+            "markup": "Syndra megragad egy <keywordMajor>Sötét gömböt</keywordMajor>, ellenséges miniont vagy nem hatalmas szörnyet. Magával viszi, és 5 másodpercig <recast>újraaktiválhatja</recast>.<br><br><recast>Újraaktiválás</recast>: Syndra elhajítja, amit megragadott, és <magicDamage><number of=\"ThrowDamage\">70/100/130/160/190 (+65% varázserő)</number> varázssebzés</magicDamage> sebzést, valamint @f2@ másodpercre <number of=\"TotalSlowAmount\" unit=\"%\">25%</number>-os <status>lassítást</status> okoz.<br><br><evolve><number of=\"SyndraPassive:WUpgradeThreshold\">60</number> Dühszilánk</evolve>: A képesség további <trueDamage><number of=\"TOOLTIPONLYPassiveBonusPercent\" times=\"100\" unit=\"%\">12% (+2% / 100 varázserő)</number> tényleges sebzést</trueDamage> okoz.<br>",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "BaseSlow": [
+                    25
+                ],
+                "ExtraSpherePickupRadius": [
+                    450
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveBonusDamage": {
+                    "text": "8.4/12/15.6/19.2/22.8 (+9.2/9.8/10.4/11/11.6% varázserő) (+0.013% varázserő × varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                8.4,
+                                12,
+                                15.6,
+                                19.2,
+                                22.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9.2/9.8/10.4/11/11.6% varázserő",
+                            "values": [
+                                0.092,
+                                0.098,
+                                0.104,
+                                0.11,
+                                0.116
+                            ]
+                        },
+                        {
+                            "by": "ap*ap",
+                            "text": "0.013% varázserő × varázserő",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:WUpgradeThreshold": {
+                    "text": "60",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TOOLTIPONLYPassiveBonusPercent": {
+                    "text": "12% (+2% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 varázserő",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "ThrowDamage": {
+                    "text": "70/100/130/160/190 (+65% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% varázserő",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraWCDTimer",
+                    "speed": 100,
+                    "width": 120,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "SyndraWCast",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "SyndraWDebuff",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SyndraE",
+            "name": "Gyengék szétszórása",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Syndra varázssebzést okozva hátralöki ellenségeit és a Sötét gömböket. A Sötét gömbök által eltalált ellenségek elkábulnak.",
+            "description": "Syndra erőhullámot lő ki, amellyel hátralöki az ellenfeleit és a Sötét gömböket, 60/95/130/165/200 (+60% varázserő) varázssebzést okozva.\nA kilőtt Sötét gömbök 1.25 másodpercre elkábítják az ellenfeleket, és 60/95/130/165/200 (+60% varázserő) varázssebzést okoznak nekik.\n80 Dühszilánk: A képesség szélessége megnő, valamint 1.25 másodpercre 70%-kal le is lassítja az ellenfeleket.",
+            "details": "Ez a képesség minden elsütése alkalmával csak egyszer képes megsebezni és hátralökni az ellenfeleket.",
+            "markup": "Syndra erőhullámot lő ki, amellyel <status>hátralöki</status> az ellenfeleit és a <keywordMajor>Sötét gömböket</keywordMajor>, <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% varázserő)</number> varázssebzést</magicDamage> okozva.<br><br>A kilőtt <keywordMajor>Sötét gömbök</keywordMajor> <number of=\"StunDuration\">1.25</number> másodpercre <status>elkábítják</status> az ellenfeleket, és <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% varázserő)</number> varázssebzést</magicDamage> okoznak nekik.<br><br><evolve><number of=\"SyndraPassive:EUpgradeThreshold\">80</number> Dühszilánk</evolve>: A képesség szélessége megnő, valamint <number of=\"UpgradedSlowDuration\">1.25</number> másodpercre <status><number of=\"UpgradedSlowAmount\" times=\"100\" unit=\"%\">70%</number></status>-kal <status>le is lassítja</status> az ellenfeleket.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "ConeAngle": [
+                    56
+                ],
+                "StunDuration": [
+                    1.25
+                ],
+                "UpgradedConeAngle": [
+                    84
+                ],
+                "UpgradedSlowAmount": [
+                    0.7
+                ],
+                "UpgradedSlowDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:EUpgradeThreshold": {
+                    "text": "80",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SyndraE5Sound",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEDebuff",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile2",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile3",
+                    "speed": 1100,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraESound",
+                    "speed": 1500,
+                    "width": 300,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraESphereMissile",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SyndraR",
+            "name": "Zabolátlan erő",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                675
+            ],
+            "summary": "Syndra az összes Sötét gömbjével egy ellenséges hőst bombáz.",
+            "description": "Passzív: A Sötét gömb további 10 képességgyorsítást kap a Zabolátlan erő minden szintje után.\nAmikor Syndra szabadjára engedi pusztító erejét, kilövi a 3 körülötte keringő Sötét gömböt és legfeljebb 4 további közelben lévőt is egy ellenséges hős felé. A Sötét gömbök egyenként 80/120/160 (+20% varázserő) varázssebzést (legfeljebb 560/840/1120 (+140% varázserő) varázssebzést) okoznak.\n100 Dühszilánk: Ez a képesség kivégzi az ellenfeleket, ha azok életereje 15% alatt van.",
+            "markup": "<spellPassive>Passzív</spellPassive>: <spellName>A Sötét gömb</spellName> további <number of=\"QHastePerRank\">10</number> képességgyorsítást kap a <spellName>Zabolátlan erő</spellName> minden szintje után.<br><br>Amikor Syndra szabadjára engedi pusztító erejét, kilövi a 3 körülötte keringő <keywordMajor>Sötét gömböt</keywordMajor> és legfeljebb 4 további közelben lévőt is egy ellenséges hős felé. A <keywordMajor>Sötét gömbök</keywordMajor> egyenként <magicDamage><number of=\"DamageCalc\">80/120/160 (+20% varázserő)</number> varázssebzést</magicDamage> (legfeljebb <magicDamage><number of=\"MaxDamageCalc\">560/840/1120 (+140% varázserő)</number> varázssebzést</magicDamage>) okoznak.<br><br><evolve><number of=\"SyndraPassive:RUpgradeThreshold\">100</number> Dühszilánk</evolve>: Ez a képesség <danger>kivégzi</danger> az ellenfeleket, ha azok életereje <number of=\"UpgradeExecuteThreshold\" times=\"100\" unit=\"%\">15%</number> alatt van.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Sötét gömb – Képességgyorsítás",
+                    "text": "10/20/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "DamagePerSphere": [
+                    80,
+                    120,
+                    160
+                ],
+                "MaxSpheresToUse": [
+                    7
+                ],
+                "MinSpheresToUse": [
+                    3
+                ],
+                "QHastePerRank": [
+                    10
+                ],
+                "TOOLTIPONLYTotalQHaste": [
+                    10,
+                    20,
+                    30
+                ],
+                "UpgradeExecuteThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160 (+20% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% varázserő",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "560/840/1120 (+140% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                560,
+                                840,
+                                1120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "140% varázserő",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "240/360/480 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                360,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:RUpgradeThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraRSpell",
+                    "movement": "accelerating",
+                    "speed": 1,
+                    "minSpeed": 1,
+                    "maxSpeed": 10000,
+                    "acceleration": 7500,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hirtelen sebzés",
+        "Hosszú hatótávú"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03478
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SyndraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SyndraCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "SyndraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

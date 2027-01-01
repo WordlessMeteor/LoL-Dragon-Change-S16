@@ -1,0 +1,829 @@
+{
+    "id": 429,
+    "alias": "Kalista",
+    "name": "칼리스타",
+    "title": "복수의 화신",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/429.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 5.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4.75,
+        "attackRange": 525,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 4.5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 560,
+        "healthPerLevel": 114,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 45,
+        "manaRegen": 1.26,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KalistaPassiveBuff",
+            "name": "전투 태세",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_passive.png",
+            "ranks": 1,
+            "summary": "칼리스타가 기본 공격이나 꿰뚫는 창의 준비 동작을 하는 동안 이동 명령을 하면, 칼리스타가 기본 공격과 함께 해당 위치로 도약합니다.",
+            "description": "칼리스타가 공격 준비 동작을 하는 동안 이동 명령을 하면 창을 던진 후에 해당 방향으로 도약합니다.\n칼리스타는 칠흑의 창을 보유한 상태로 게임을 시작합니다. 아군 중 한 명에게 칠흑의 창을 사용해 게임이 끝날 때까지 지속되는 계약을 맺을 수 있습니다.",
+            "details": "칼리스타의 기본 공격은 취소할 수 없습니다.\n도약 거리는 장화의 단계에 비례합니다.",
+            "markup": "칼리스타가 공격 준비 동작을 하는 동안 이동 명령을 하면 창을 던진 후에 해당 방향으로 도약합니다.<br><br>칼리스타는 칠흑의 창을 보유한 상태로 게임을 시작합니다. 아군 중 한 명에게 칠흑의 창을 사용해 게임이 끝날 때까지 지속되는 <keywordMajor>계약</keywordMajor>을 맺을 수 있습니다.",
+            "values": {
+                "DashSpeedDivisor": [
+                    1.5
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "ModesASCap": [
+                    6
+                ],
+                "ModesAStoADRatio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "MoveSpeedMultiplier": {
+                    "text": "0.28 (+0.2% 이동 속도)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "0.2% 이동 속도",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "{091295b4}": {
+                    "text": "1 × 공격 속도",
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "1 × 공격 속도",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5728f7e1}": {
+                    "text": "-420% (+70% × 공격 속도)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -4.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "70% × 공격 속도",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{c3169619}": {
+                    "text": "1.5 (+1.5 × 추가 공격 속도)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.5 × 추가 공격 속도",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "칼리스타가 공격 준비 동작을 하는 동안 이동 명령을 하면 창을 던진 후에 해당 방향으로 도약합니다.\n칼리스타는 칠흑의 창을 보유한 상태로 게임을 시작합니다. 아군 중 한 명에게 칠흑의 창을 사용해 게임이 끝날 때까지 지속되는 계약을 맺을 수 있습니다.\n칼리스타의 공격 속도는 6까지 증가합니다. 최대치에 도달한 후 얻는 추가 공격 속도는 추가 공격력으로 전환됩니다. (현재: @f1.0@)",
+                    "markup": "칼리스타가 공격 준비 동작을 하는 동안 이동 명령을 하면 창을 던진 후에 해당 방향으로 도약합니다.<br><br>칼리스타는 칠흑의 창을 보유한 상태로 게임을 시작합니다. 아군 중 한 명에게 칠흑의 창을 사용해 게임이 끝날 때까지 지속되는 <keywordMajor>계약</keywordMajor>을 맺을 수 있습니다.<br><br><buffedStat>칼리스타의 <attackSpeed>공격 속도</attackSpeed>는 <number of=\"ModesASCap\">6</number>까지 증가합니다. 최대치에 도달한 후 얻는 추가 <attackSpeed>공격 속도</attackSpeed>는 추가 <physicalDamage>공격력</physicalDamage>으로 전환됩니다. (현재: <physicalDamage>@f1.0@</physicalDamage>)</buffedStat>"
+                },
+                "URF": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "칼리스타가 공격 준비 동작을 하는 동안 이동 명령을 하면 창을 던진 후에 해당 방향으로 도약합니다.\n칼리스타는 칠흑의 창을 보유한 상태로 게임을 시작합니다. 아군 중 한 명에게 칠흑의 창을 사용해 게임이 끝날 때까지 지속되는 계약을 맺을 수 있습니다.\n칼리스타의 공격 속도는 6까지 증가합니다. 최대치에 도달한 후 얻는 추가 공격 속도는 추가 공격력으로 전환됩니다. (현재: @f1.0@)",
+                    "markup": "칼리스타가 공격 준비 동작을 하는 동안 이동 명령을 하면 창을 던진 후에 해당 방향으로 도약합니다.<br><br>칼리스타는 칠흑의 창을 보유한 상태로 게임을 시작합니다. 아군 중 한 명에게 칠흑의 창을 사용해 게임이 끝날 때까지 지속되는 <keywordMajor>계약</keywordMajor>을 맺을 수 있습니다.<br><br><buffedStat>칼리스타의 <attackSpeed>공격 속도</attackSpeed>는 <number of=\"ModesASCap\">6</number>까지 증가합니다. 최대치에 도달한 후 얻는 추가 <attackSpeed>공격 속도</attackSpeed>는 추가 <physicalDamage>공격력</physicalDamage>으로 전환됩니다. (현재: <physicalDamage>@f1.0@</physicalDamage>)</buffedStat>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KalistaAltarOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPAltarBuff",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPInvocation",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaPassiveDashTargeter",
+                    "width": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KalistaMysticShot",
+            "name": "꿰뚫는 창",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "range": [
+                1150
+            ],
+            "summary": "칼리스타가 빠르게 날아가는 창을 던집니다. 적이 처치될 경우 관통해 날아갑니다.",
+            "description": "칼리스타가 창을 던져 처음 적중한 대상에게 10/75/140/205/270 (+105% 공격력)의 물리 피해를 입힙니다. 대상을 처치하면 창이 계속 뻗어나가 다음으로 적중한 대상에게 뽑아 찢기의 중첩을 적용합니다.\n칼리스타는 이 스킬을 사용한 후 전투 태세 효과로 도약할 수 있습니다.",
+            "markup": "칼리스타가 창을 던져 처음 적중한 대상에게 <physicalDamage><number of=\"TotalDamage\">10/75/140/205/270 (+105% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 대상을 처치하면 창이 계속 뻗어나가 다음으로 적중한 대상에게 <spellName>뽑아 찢기</spellName>의 중첩을 적용합니다.<br><br>칼리스타는 이 스킬을 사용한 후 <spellName>전투 태세</spellName> 효과로 도약할 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "소모값 마나",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "피해량",
+                    "text": "10/75/140/205/270"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    75,
+                    140,
+                    205,
+                    270
+                ],
+                "TotalADRatio": [
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/75/140/205/270 (+105% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                75,
+                                140,
+                                205,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 공격력",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KalistaMysticShotMisTrue",
+                    "speed": 2400,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaMysticShotMissile",
+                    "speed": 3000,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KalistaW",
+            "name": "감시하는 혼",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30
+            ],
+            "costText": "소모값 없음",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "range": [
+                5000
+            ],
+            "summary": "칼리스타와 계약을 맺은 아군이 같은 대상을 공격하면 추가 피해를 입힙니다.\n사용 시 혼이 일정한 경로를 순찰하며 자기 앞의 지역을 드러냅니다.",
+            "description": "기본 지속 효과: 칼리스타와 계약자가 같은 대상을 기본 공격하면 칼리스타가 최대 체력의 10/12/14/16/18%에 해당하는 마법 피해를 입힙니다. 대상 하나당 재사용 대기시간은 10초이며 챔피언이 아닌 대상에게는 최대 100/125/150/175/200의 피해를 입힙니다.\n사용 시: 칼리스타가 혼을 하나 보내 지정 영역을 정찰하게 합니다. 혼은 세 번 왕복하고 사라지며, 발각된 챔피언은 4초 동안 모습이 드러납니다. 충전 횟수는 2회이며 90/80/70/60/50초마다 1회 충전됩니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 칼리스타와 <keywordMajor>계약자</keywordMajor>가 같은 대상을 기본 공격하면 칼리스타가 <magicDamage>최대 체력의 <number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">10/12/14/16/18%</number>에 해당하는 마법 피해</magicDamage>를 입힙니다. 대상 하나당 재사용 대기시간은 <number of=\"PerTargetCooldown\">10</number>초이며 챔피언이 아닌 대상에게는 최대 <number of=\"MaximumMonsterDamage\">100/125/150/175/200</number>의 피해를 입힙니다.<br><br><spellPassive>사용 시: </spellPassive>칼리스타가 혼을 하나 보내 지정 영역을 정찰하게 합니다. 혼은 세 번 왕복하고 사라지며, 발각된 챔피언은 4초 동안 모습이 드러납니다. 충전 횟수는 2회이며 <number of=\"AmmoRechargeTooltip\">90/80/70/60/50</number>초마다 1회 충전됩니다.",
+            "levelUp": [
+                {
+                    "name": "적 최대 체력 비례 피해량",
+                    "text": "10/12/14/16/18%"
+                },
+                {
+                    "name": "혼 충전 시간",
+                    "text": "90/80/70/60/50"
+                },
+                {
+                    "name": "몬스터 대상 최대 피해량",
+                    "text": "100/125/150/175/200"
+                }
+            ],
+            "values": {
+                "AmmoRechargeTooltip": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "MaximumMonsterDamage": [
+                    100,
+                    125,
+                    150,
+                    175,
+                    200
+                ],
+                "PerTargetCooldown": [
+                    10
+                ],
+                "ProcDamage": [
+                    0
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "KalistaWAllyPassive",
+                    "speed": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KalistaExpungeWrapper",
+            "name": "뽑아 찢기",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_e.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 마나",
+            "range": [
+                1000
+            ],
+            "summary": "공격 시 대상을 창으로 꿰뚫습니다. 재시전하면 대상에 박힌 창을 뜯어내서 둔화시키며, 주는 피해량이 증가합니다.",
+            "description": "기본 지속 효과: 칼리스타의 창은 대상의 몸에 4초 동안 유지되며 무제한으로 중첩됩니다.\n사용 시: 칼리스타가 근처 적에게 박힌 창을 뜯어내며 5/15/25/35/45 (+70% 공격력) (+65% 주문력)+두 번째 창부터 창 하나당 7/14/21/28/35 (+20/27.5/35/42.5/50% 공격력) (+50% 주문력)의 물리 피해를 입힙니다. 적중당한 적은 2초 동안 10/18/26/34/42% (+5% / 100 주문력) 둔화됩니다.\n이 스킬로 대상을 처치하면 재사용 대기시간이 초기화되고 마나를 10/15/20/25/30 돌려받습니다.",
+            "details": "이 스킬은 에픽 정글 몬스터에게 50%의 피해를 입힙니다.",
+            "markup": "<spellPassive>기본 지속 효과: </spellPassive>칼리스타의 창은 대상의 몸에 4초 동안 유지되며 무제한으로 중첩됩니다.<br><br><spellActive>사용 시:</spellActive> 칼리스타가 근처 적에게 박힌 창을 뜯어내며 <physicalDamage><number of=\"NormalDamage\">5/15/25/35/45 (+70% 공격력) (+65% 주문력)</number></physicalDamage>+두 번째 창부터 창 하나당 <physicalDamage><number of=\"AdditionalDamage\">7/14/21/28/35 (+20/27.5/35/42.5/50% 공격력) (+50% 주문력)</number>의 물리 피해</physicalDamage>를 입힙니다. 적중당한 적은 <number of=\"SlowDuration\">2</number>초 동안 <attention><number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">10/18/26/34/42% (+5% / 100 주문력)</number></attention> <status>둔화</status>됩니다.<br><br>이 스킬로 대상을 처치하면 재사용 대기시간이 초기화되고 <scaleMana>마나를 <number of=\"ManaRefund\">10/15/20/25/30</number></scaleMana> 돌려받습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "중첩 당 피해량",
+                    "text": "7/14/21/28/35"
+                },
+                {
+                    "name": "중첩 당 공격력 계수",
+                    "text": "20/27.5/35/42.5/50%"
+                },
+                {
+                    "name": "이동속도 감소량",
+                    "text": "10/18/26/34/42%"
+                },
+                {
+                    "name": "돌려받는 마나",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "AdditionalADRatio": [
+                    0.2,
+                    0.275,
+                    0.35,
+                    0.425,
+                    0.5
+                ],
+                "AdditionalAPRatio": [
+                    0.5
+                ],
+                "AdditionalBaseDamage": [
+                    7,
+                    14,
+                    21,
+                    28,
+                    35
+                ],
+                "BaseADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "EpicMonsterDamageMod": [
+                    0.5
+                ],
+                "FakedCooldown": [
+                    10,
+                    9.5,
+                    9,
+                    8.5,
+                    8
+                ],
+                "ManaRefund": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MaxSpears": [
+                    254
+                ],
+                "SlowAPRatio": [
+                    0.0005
+                ],
+                "SlowAmount": [
+                    0.1,
+                    0.18,
+                    0.26,
+                    0.34,
+                    0.42
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "7/14/21/28/35 (+20/27.5/35/42.5/50% 공격력) (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                14,
+                                21,
+                                28,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/27.5/35/42.5/50% 공격력",
+                            "values": [
+                                0.2,
+                                0.275,
+                                0.35,
+                                0.425,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "NormalDamage": {
+                    "text": "5/15/25/35/45 (+70% 공격력) (+65% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% 공격력",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 주문력",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "10/18/26/34/42% (+5% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.18,
+                                0.26,
+                                0.34,
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 주문력",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaExpungeParticle",
+                    "speed": 3000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KalistaRx",
+            "name": "운명의 부름",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1000
+            ],
+            "summary": "칼리스타가 계약을 맺은 아군을 자신에게로 순간 이동시킵니다. 계약자는 지정한 위치로 돌진하여 적 챔피언을 뒤로 밀어내는 스킬을 사용할 수 있습니다.",
+            "description": "칼리스타가 계약자를 옆으로 끌어와 최대 4초간 경직 상태로 만듭니다. 계약자는 마우스를 클릭하여 지정한 위치로 날아갈 수 있습니다. 챔피언과 부딪치면 멈추며, 주변 적들을 뒤로 밀어냅니다. 계약자는 챔피언과 부딪치면 최대 공격 사거리만큼 밀려납니다.",
+            "markup": "칼리스타가 <keywordMajor>계약자</keywordMajor>를 옆으로 끌어와 최대 4초간 경직 상태로 만듭니다. <keywordMajor>계약자</keywordMajor>는 마우스를 클릭하여 지정한 위치로 날아갈 수 있습니다. 챔피언과 부딪치면 멈추며, 주변 적들을 <status>뒤로 밀어냅니다</status>. <keywordMajor>계약자</keywordMajor>는 챔피언과 부딪치면 최대 공격 사거리만큼 밀려납니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "160/140/120"
+                },
+                {
+                    "name": "띄워올리기 지속시간",
+                    "text": "1/1.5/2"
+                }
+            ],
+            "values": {
+                "KnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaRAlly",
+                    "speed": 700,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KalistaRMis",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "기동력",
+        "기본 공격"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01843
+        }
+    ],
+    "attack": {
+        "castTime": 0.518732,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KalistaBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "KalistaCritAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "KalistaBasicAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

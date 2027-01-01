@@ -1,0 +1,901 @@
+{
+    "id": 902,
+    "alias": "Milio",
+    "name": "Milio",
+    "title": "Něžný plamen",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/902.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MilioPassive",
+            "name": "Rozpálení!",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_p.png",
+            "ranks": 1,
+            "range": [
+                25000
+            ],
+            "summary": "Miliovy schopnosti dokážou dotykem očarovat spojence, takže jejich příští poškození způsobí dodatečné nárazové poškození a cíl popálí.",
+            "description": "Když se Miliovy schopnosti dotknou spojeneckých šampionů, jejich příští útok nebo schopnost způsobí dodatečné magické poškození ve výši 7/11/15% (Úroveň 1/6/9) spojencova útočného poškození plus 10–50 (Úroveň 1–18) (+20% SS) bodů magického poškození rozloženého do 1.5 sek.",
+            "details": "Poškození hořením z různých zásahů se navzájem nesčítá.",
+            "markup": "Když se Miliovy schopnosti dotknou spojeneckých šampionů, jejich příští útok nebo schopnost způsobí dodatečné <magicDamage>magické poškození</magicDamage> ve výši <physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Úroveň 1/6/9)</number> spojencova útočného poškození</physicalDamage> plus <magicDamage><number of=\"BurnDamage\">10–50 (Úroveň 1–18) (+20% SS)</number> bodů magického poškození</magicDamage> rozloženého do <number of=\"BurnDuration\">1.5</number> sek.",
+            "values": {
+                "BaseDamageEnd": [
+                    50
+                ],
+                "BaseDamageStart": [
+                    10
+                ],
+                "BurnDuration": [
+                    1.5
+                ],
+                "MaxMonsterDamage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "ADBurstRatio": {
+                    "text": "7/11/15% (Úroveň 1/6/9)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.11,
+                                0.11,
+                                0.11,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "BurnDamage": {
+                    "text": "10–50 (Úroveň 1–18) (+20% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamageEnd": [
+                            100
+                        ],
+                        "BaseDamageStart": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "BurnDamage": {
+                            "text": "20–100 (Úroveň 1–18) (+20% SS)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        24.7059,
+                                        29.4118,
+                                        34.1176,
+                                        38.8235,
+                                        43.5294,
+                                        48.2353,
+                                        52.9412,
+                                        57.6471,
+                                        62.3529,
+                                        67.0588,
+                                        71.7647,
+                                        76.4706,
+                                        81.1765,
+                                        85.8824,
+                                        90.5882,
+                                        95.2941,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% SS",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Když se Miliovy schopnosti dotknou spojeneckých šampionů, jejich příští útok nebo schopnost způsobí dodatečné magické poškození ve výši 7/11/15% (Úroveň 1/6/9) spojencova útočného poškození plus 20–100 (Úroveň 1–18) (+20% SS) bodů magického poškození rozloženého do 1.5 sek.",
+                    "markup": "Když se Miliovy schopnosti dotknou spojeneckých šampionů, jejich příští útok nebo schopnost způsobí dodatečné <magicDamage>magické poškození</magicDamage> ve výši <physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Úroveň 1/6/9)</number> spojencova útočného poškození</physicalDamage> plus <magicDamage><number of=\"BurnDamage\">20–100 (Úroveň 1–18) (+20% SS)</number> bodů magického poškození</magicDamage> rozloženého do <number of=\"BurnDuration\">1.5</number> sek."
+                }
+            },
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "MilioQ",
+            "name": "Ultra mega ohnivý kop",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Vykopne kouli, která nepřítele odhodí. Koule po zásahu vyletí vzhůru a dopadne k nepříteli, přičemž poškodí a zpomalí nepřátele v oblasti dopadu.",
+            "description": "Milio vykopne ohnivou kouli, která odhodí zpět prvního zasaženého nepřítele. Pokud koule někoho zasáhne, odrazí se za něj a vybuchne, čímž způsobí 80/140/200/260/320 (+120% SS) bodů magického poškození okolním nepřátelům a na 1.5 sek. je zpomalí o 40/45/50/55/60% (+5% / 100 SS).\nZasáhne-li schopnost Ultra mega ohnivý kop alespoň jednoho nepřátelského šampiona, vrátí se jí 50% many spotřebované na její seslání.",
+            "details": "Poskoci a příšery a jsou odhození dále a vyvolají větší výbuch.",
+            "markup": "Milio vykopne ohnivou kouli, která <status>odhodí zpět</status> prvního zasaženého nepřítele. Pokud koule někoho zasáhne, odrazí se za něj a vybuchne, čímž způsobí <magicDamage><number of=\"Damage\">80/140/200/260/320 (+120% SS)</number> bodů magického poškození</magicDamage> okolním nepřátelům a na <number of=\"SlowDuration\">1.5</number> sek. je <status>zpomalí</status> o <number of=\"SlowAmountPercent\" times=\"100\" unit=\"%\">40/45/50/55/60% (+5% / 100 SS)</number>.<br><br>Zasáhne-li schopnost <spellName>Ultra mega ohnivý kop</spellName> alespoň jednoho nepřátelského šampiona, vrátí se jí <number of=\"RefundRatio\" times=\"100\" unit=\"%\">50%</number> many spotřebované na její seslání.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ExtraVisionDuration": [
+                    1.25
+                ],
+                "FallDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "FallRadius": [
+                    250
+                ],
+                "FallTime": [
+                    0.8
+                ],
+                "ImpactAdjustment": [
+                    50
+                ],
+                "KnockbackDistance": [
+                    140
+                ],
+                "KnockbackMinionDistance": [
+                    340
+                ],
+                "MinionFallRadius": [
+                    275
+                ],
+                "MinionFallTime": [
+                    0.9
+                ],
+                "RefundRatio": [
+                    0.5
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+120% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SS",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountPercent": {
+                    "text": "40/45/50/55/60% (+5% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 SS",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MilioQ",
+                    "speed": 1200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "MilioQHit",
+                    "movement": "time",
+                    "travelTime": 0.8,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "MilioQHitMinion",
+                    "movement": "time",
+                    "travelTime": 0.9,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MilioW",
+            "name": "Útulný táborák",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                29,
+                27,
+                25,
+                23,
+                21
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Vytvoříš posilující zónu, která léčí spojence a těm uvnitř prodlužuje dosah útoků. Zóna následuje spojence, který je nejblíž k místu seslání.",
+            "description": "Milio vytvoří ohniště, které 6 sek. následuje spojenecké šampiony. Okolním spojeneckým šampionům se po dobu trvání prodlouží dosah útoků o 10/12.5/15/17.5/20% a obnoví si 70/90/110/130/150 (+15% SS) zdraví. Ohniště navíc každé 3 sek. aplikuje efekt Rozpálení!.\nOpětovné seslání: Ohniště bude následovat jiného spojence.",
+            "markup": "Milio vytvoří ohniště, které <number of=\"ZoneDuration\">6</number> sek. následuje spojenecké šampiony. Okolním spojeneckým šampionům se po dobu trvání prodlouží dosah útoků o <number of=\"RangePercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> a obnoví si <healing><number of=\"HealingOverTime\">70/90/110/130/150 (+15% SS)</number> zdraví</healing>. Ohniště navíc každé <number of=\"HealFrequencySeconds\">3</number> sek. aplikuje efekt <spellName>Rozpálení!</spellName>.<br><br><recast>Opětovné seslání:</recast> Ohniště bude následovat jiného spojence.",
+            "levelUp": [
+                {
+                    "name": "Dosah",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Léčení",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "29/27/25/23/21"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.15
+                ],
+                "HealFrequencySeconds": [
+                    3
+                ],
+                "Radius": [
+                    350
+                ],
+                "RangePctIncrease": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "TotalHealingOverTime": [
+                    70,
+                    90,
+                    110,
+                    130,
+                    150
+                ],
+                "ZoneDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "HealingOverTime": {
+                    "text": "70/90/110/130/150 (+15% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                90,
+                                110,
+                                130,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SS",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "RangePercent": {
+                    "text": "10/12.5/15/17.5/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "MilioWRetarget",
+                    "name": "Za ním!",
+                    "icon": "game/assets/characters/milio/hud/icons2d/milio_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "range": [
+                        400
+                    ],
+                    "summary": "Milio přikáže své buffovací zóně sledovat nový cíl.",
+                    "description": "Změň, koho má ohniště sledovat.",
+                    "castTime": 0,
+                    "castRange": [
+                        3000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "queueThreshold": 0.25,
+                    "canMoveWhileChanneling": true
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                350
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MilioE",
+            "name": "Vřelé objetí",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                650
+            ],
+            "summary": "Milio hodí spojenci štít, který mu dočasně zvýší rychlost pohybu. Tato schopnost má 2 nabití.",
+            "description": "Milio obklopí spojeneckého šampiona ochrannými plameny, čímž mu na 2.5 sek. poskytne štít o síle 45/75/105/135/165 (+45% SS) bodů a 12/14/16/18/20% k rychlosti pohybu.\nTato schopnost má 2 nabití a při opakovaném seslání na tentýž cíl se efekt nasčítává.",
+            "markup": "Milio obklopí spojeneckého šampiona ochrannými plameny, čímž mu na <number of=\"MoveSpeedDuration\">2.5</number> sek. poskytne <shield>štít o síle <number of=\"ShieldCalc\">45/75/105/135/165 (+45% SS)</number> bodů</shield> a <speed><number of=\"MoveSpeedAmount\" times=\"100\" unit=\"%\">12/14/16/18/20%</number> k rychlosti pohybu</speed>.<br><br>Tato schopnost má 2 nabití a při opakovaném seslání na tentýž cíl se efekt nasčítává.",
+            "levelUp": [
+                {
+                    "name": "Síla štítu",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Doba dobíjení",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "DecayDelay": [
+                    0.15
+                ],
+                "MoveSpeedAmount": [
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18,
+                    0.2
+                ],
+                "MoveSpeedDuration": [
+                    2.5
+                ],
+                "ShieldBase": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "45/75/105/135/165 (+45% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SS",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MilioR",
+            "name": "Dech života",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Milio vyšle vlnu uklidňujících plamenů, která vyléčí spojence v dosahu a odstraní z nich omezující efekty.",
+            "description": "Milio vyšle na nedaleké spojenecké šampiony vlnu uklidňujících plamenů, které je zbaví omezujících a znehybňujících efektů, obnoví jim 150/250/350 (+50% SS) zdraví a na 3 sek. jim poskytnou 65% k houževnatosti.",
+            "details": "Schopností nelze odstranit vyhození do vzduchu.",
+            "markup": "Milio vyšle na nedaleké spojenecké šampiony vlnu uklidňujících plamenů, které je zbaví <status>omezujících</status> a <status>znehybňujících</status> efektů, obnoví jim <healing><number of=\"HealCalc\">150/250/350 (+50% SS)</number> zdraví</healing> a na <number of=\"TenacityDuration\">3</number> sek. jim poskytnou <number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number> k houževnatosti.",
+            "levelUp": [
+                {
+                    "name": "Léčení",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "160/145/130"
+                }
+            ],
+            "values": {
+                "HealBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "HealFXDelay": [
+                    0.1
+                ],
+                "TenacityAmount": [
+                    0.65
+                ],
+                "TenacityDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "HealCalc": {
+                    "text": "150/250/350 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealBase": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "HealCalc": {
+                            "text": "200/350/500 (+50% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% SS",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Milio vyšle na nedaleké spojenecké šampiony vlnu uklidňujících plamenů, které je zbaví omezujících a znehybňujících efektů, obnoví jim 200/350/500 (+50% SS) zdraví a na 3 sek. jim poskytnou 65% k houževnatosti.",
+                    "markup": "Milio vyšle na nedaleké spojenecké šampiony vlnu uklidňujících plamenů, které je zbaví <status>omezujících</status> a <status>znehybňujících</status> efektů, obnoví jim <healing><number of=\"HealCalc\">200/350/500 (+50% SS)</number> zdraví</healing> a na <number of=\"TenacityDuration\">3</number> sek. jim poskytnou <number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number> k houževnatosti."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Ochrana spojence",
+        "Plošné poškození"
+    ],
+    "since": "13.6",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02779
+        }
+    ],
+    "attack": {
+        "castTime": 0.2742857,
+        "missileSpeed": 1900
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MilioBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "critical",
+            "spell": "MilioCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "extra",
+            "spell": "MilioBasicAttack2",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

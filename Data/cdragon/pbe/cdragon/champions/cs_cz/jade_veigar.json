@@ -1,0 +1,578 @@
+{
+    "id": 60045,
+    "alias": "Jade_Veigar",
+    "name": "Veigar",
+    "title": "Maličký pán zla",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60045.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 19.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.65,
+        "attackDamagePerLevel": 2.65,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 437,
+        "healthPerLevel": 82,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VeigarPassive",
+            "name": "Rovnováha",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigar_entropy.png",
+            "ranks": 1,
+            "summary": "Veigarova regenerace many se zvyšuje v závislosti na jeho chybějící maně.",
+            "description": "V závislosti na své chybějící maně získá Veigar až 100% bonus k regeneraci many.",
+            "markup": "V závislosti na své chybějící maně získá Veigar až <scaleMana><number of=\"MaximumRegenPercent\" unit=\"%\">100%</number> bonus k regeneraci many</scaleMana>.",
+            "values": {
+                "MaximumRegenPercent": [
+                    100
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VeigarBalefulStrike",
+            "name": "Zlověstný úder",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarbalefulstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Vyšle proti zaměřenému nepříteli temnou energii, která mu způsobí magické poškození. Jestliže jednotka zemře, získá Veigar trvalý bonus k síle schopností.",
+            "description": "Aktivace: Veigar vyšle na vybraného nepřítele temnou energii, která mu způsobí 80/125/170/215/260 (+65% SS) bodů magického poškození. Pokud tím Veigar svůj cíl zabije, získá 1 k síle schopností. V případě šampionů, velkých poskoků a velkých příšer je tento bonus dvojnásobný.\nPasivní efekt: Veigar získá 1/2/3/4/5 k síle schopností, když zabije šampiona jakýmkoliv poškozením.\nBonusová síla schopností: +@f1@",
+            "markup": "<spellActive>Aktivace: </spellActive>Veigar vyšle na vybraného nepřítele temnou energii, která mu způsobí <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+65% SS)</number> bodů magického poškození</magicDamage>. Pokud tím Veigar svůj cíl zabije, získá <magicDamage><number of=\"APPerStack\">1</number> k síle schopností</magicDamage>. V případě šampionů, velkých poskoků a velkých příšer je tento bonus dvojnásobný.<br><br><spellPassive>Pasivní efekt: </spellPassive>Veigar získá <magicDamage><number of=\"APPerKill\">1/2/3/4/5</number> k síle schopností</magicDamage>, když zabije šampiona jakýmkoliv poškozením.<br><br>Bonusová <magicDamage>síla schopností: +@f1@</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Síla schopností za každé zabití",
+                    "text": "1/2/3/4/5"
+                }
+            ],
+            "values": {
+                "APPerKill": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "APPerStack": [
+                    1
+                ],
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+65% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% SS",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarBalefulStrike",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_VeigarBalefulStrikeDisplay",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VeigarDarkMatter",
+            "name": "Temná hmota",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigardarkmatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Veigar vyvolá velké množství temné hmoty, která spadne z nebes na označenou pozici a způsobí všem zasaženým jednotkám magické poškození.",
+            "description": "Po 1.2 sek. z nebe na cílovou oblast spadne temná hmota, která způsobí 120/170/220/270/320 (+100% SS) bodů magického poškození.",
+            "markup": "Po <number of=\"ImpactDelay\">1.2</number> sek. z nebe na cílovou oblast spadne temná hmota, která způsobí <magicDamage><number of=\"TotalDamage\">120/170/220/270/320 (+100% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "120/170/220/270/320"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    120,
+                    170,
+                    220,
+                    270,
+                    320
+                ],
+                "ImpactDelay": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220/270/320 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220,
+                                270,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VeigarEventHorizon",
+            "name": "Horizont událostí",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigareventhorizon.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Veigar na 3 sekundy zakřiví okraje prostoru kolem označené pozice. Nepřátelé, kteří tuto hranici překročí, budou nakrátko omráčeni.",
+            "description": "Veigar na 3 sek. zakřiví okraje prostoru kolem vybrané pozice. Nepřátelé, kteří tuto hranici překročí, budou na 1.5/1.75/2/2.25/2.5 sek. omráčeni.",
+            "details": "Nepřátelé mohou být každým sesláním Horizontu událostí omráčeni jen jednou.",
+            "markup": "Veigar na <number of=\"CageDuration\">3</number> sek. zakřiví okraje prostoru kolem vybrané pozice. Nepřátelé, kteří tuto hranici překročí, budou na <number of=\"StunDuration\">1.5/1.75/2/2.25/2.5</number> sek. <status>omráčeni</status>.",
+            "levelUp": [
+                {
+                    "name": "Trvání omráčení",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "CageDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VeigarR",
+            "name": "Pravýbuch",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarprimordialburst.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                125,
+                175,
+                225
+            ],
+            "costText": "125/175/225 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Zaměřeného nepřátelského šampiona zasáhne výbuch, který mu způsobí velké základní magické poškození a navíc další poškození ve výši 80 % síly schopností cíle.",
+            "description": "Veigar zasáhne nepřátelského šampiona výbuchem, který mu způsobí magické poškození ve výši 250/375/500 (+120% SS) bodů plus 80% síly schopností cíle.",
+            "markup": "Veigar zasáhne nepřátelského šampiona výbuchem, který mu způsobí <magicDamage>magické poškození ve výši <number of=\"MinDamage\">250/375/500 (+120% SS)</number> bodů plus <number of=\"EnemyAPRatio\" times=\"100\" unit=\"%\">80%</number> síly schopností cíle</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "250/375/500"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "130/110/90"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    250,
+                    375,
+                    500
+                ],
+                "EnemyAPRatio": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinDamage": {
+                    "text": "250/375/500 (+120% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                375,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SS",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarR",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hypertahoun",
+        "Nárazové poškození"
+    ],
+    "attack": {
+        "castTime": 0.3055,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VeigarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VeigarCritAttack",
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VeigarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

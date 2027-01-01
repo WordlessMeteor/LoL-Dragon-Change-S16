@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "Yorick",
+    "title": "The Gravedigger",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "Unholy Covenant",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "Yorick menerima damage lebih sedikit dan basic attack-nya menghasilkan lebih banyak damage untuk setiap summon yang aktif. Sementara itu, ghoul milik Yorick akan meningkat berdasarkan Attack Damage dan Health Yorick.",
+            "description": "Ability dasar Yorick memanggil Ghoul yang punya 35% AD Attack Damage, 35% health maksimum Health, dan 0/40/90/150 (Level 1/6/9/12) bonus move speed.\nYorick menerima 5% damage lebih sedikit dan basic attack-nya menghasilkan 5% lebih banyak damage untuk setiap Ghoul yang aktif.",
+            "details": "Ghoul kehilangan 20% Health maksimum setiap detik.\nGhoul menerima 50% damage dari ability AoE.\nGhoul kebal terhadap slow.",
+            "markup": "Ability dasar Yorick memanggil <keywordMajor>Ghoul</keywordMajor> yang punya <physicalDamage><number of=\"{6a50b248}\">35% AD</number> Attack Damage</physicalDamage>, <scaleHealth><number of=\"{1b1dbaeb}\">35% health maksimum</number> Health</scaleHealth>, dan <speed><number of=\"{72c6b852}\">0/40/90/150 (Level 1/6/9/12)</number> bonus move speed</speed>.<br><br>Yorick menerima <number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number> damage lebih sedikit dan basic attack-nya menghasilkan <number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number> lebih banyak damage untuk setiap <keywordMajor>Ghoul</keywordMajor> yang aktif.",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% health maksimum",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% health maksimum",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% AD",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (Level 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "Omen of War",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Serangan Yorick berikutnya akan menghasilkan bonus damage dan memanggil Spectral Ghoul yang menghasilkan damage tambahan serta bergerak lebih cepat dibandingkan ghoul Yorick lainnya. Selama Spectral Ghoul masih hidup, Yorick juga bergerak lebih cepat.",
+            "description": "Serangan Yorick berikutnya akan menghasilkan 30/60/90/120/150 (+120% AD) physical damage dan memanggil Spectral Ghoul selama 5 detik.\nSpectral Ghoul punya 8/16/24/32/40 bonus Attack Damage dan 15/20/25/30/35% bonus Move Speed. Saat ghoul aktif, Yorick juga mendapatkan 15/20/25/30/35% Move Speed.",
+            "details": "30/60/90/120/150 (+240% AD) physical damage yang diberikan saat critical strike",
+            "markup": "Serangan Yorick berikutnya akan menghasilkan <scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% AD)</number> physical damage</scaleAD> dan memanggil <keywordMajor>Spectral Ghoul</keywordMajor> selama <number of=\"GhoulTime\">5</number> detik.<br><br><keywordMajor>Spectral Ghoul</keywordMajor> punya <scaleAD><number of=\"BaseSpectralAD\">8/16/24/32/40</number> bonus Attack Damage</scaleAD> dan <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> bonus Move Speed</speed>. Saat ghoul aktif, Yorick juga mendapatkan <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> Move Speed</speed>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Attack Damage Spectral",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% AD",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% AD",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "Omen of Pestilence",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick memanggil Decaying Ghoul yang datang dengan ledakan dahsyat, menghasilkan damage dan menerapkan slow pada musuh di sekitarnya. Decaying Ghoul itu menerapkan slow pada musuh di sekitarnya.",
+            "description": "Yorick menyebabkan ledakan dahsyat yang memberikan 60/95/130/165/200 (+100% AP) magic damage dan menerapkan Slow pada musuh di area tersebut sebesar 20/25/30/35/40% selama 1.5 detik, serta memanggil Decaying Ghoul selama 5 detik.\nDecaying Ghoul memberikan efek Slow kepada musuh di sekitar sebesar 10/12.5/15/17.5/20%.",
+            "markup": "Yorick menyebabkan ledakan dahsyat yang memberikan <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% AP)</number> magic damage</magicDamage> dan menerapkan <status>Slow</status> pada musuh di area tersebut sebesar <number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> selama <number of=\"ActiveSlowDuration\">1.5</number> detik, serta memanggil <keywordMajor>Decaying Ghoul</keywordMajor> selama <number of=\"GhoulTime\">5</number> detik.<br><br><keywordMajor>Decaying Ghoul</keywordMajor> memberikan efek <status>Slow</status> kepada musuh di sekitar sebesar <number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Slow Awal",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Slow Persisten",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "Omen of Famine",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick mencuri nyawa dari targetnya dan memanggil Ravenous Ghoul yang memulihkan Health Yorick sebesar damage yang dihasilkannya.",
+            "description": "Yorick menghasilkan 55/85/115/145/175 (+100% AD bonus) magic damage dan Heal hingga 40% dari damage yang dihasilkan. Satu Ravenous Ghoul dipanggil di belakang targetnya selama hingga 5 detik.\nRavenous Ghouls akan memberikan heal kepada Yorick sebesar 40% dari damage yang mereka berikan. Heal hanya 50% efektif terhadap minion.",
+            "markup": "Yorick menghasilkan <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% AD bonus)</number> magic damage</magicDamage> dan <healing>Heal</healing> hingga <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> dari damage yang dihasilkan. Satu <keywordMajor>Ravenous Ghoul</keywordMajor> dipanggil di belakang targetnya selama hingga <number of=\"GhoulTime\">5</number> detik.<br><br><keywordMajor>Ravenous Ghouls</keywordMajor> akan memberikan heal kepada Yorick sebesar <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> dari damage yang mereka berikan. Heal hanya <number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number> efektif terhadap minion.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "Omen of Death",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Yorick memanggil revenant yang menyerupai salah satu sekutunya. Jika sekutunya mati saat revenant-nya masih hidup, revenant itu akan mengorbankan diri untuk membangkitkan mereka dan memberi waktu untuk membalas dendam.",
+            "description": "Yorick memanggil revenant yang menyerupai champion sekutu, yang memberikan 45/60/75% dari Attack Damage sekutu target dan bertahan selama 10 detik. Jika sekutunya mati saat revenant-nya masih hidup, revenant tersebut akan mengorbankan dirinya untuk membangkitkan mereka selama 10 detik.\nRevenant juga bisa dikendalikan dengan menahan tombol Alt dan menggunakan tombol kanan mouse, atau dengan mengaktifkan kembali ability ini.",
+            "markup": "Yorick memanggil revenant yang menyerupai champion sekutu, yang memberikan <scaleAD><number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number> dari Attack Damage sekutu target</scaleAD> dan bertahan selama <number of=\"CloneDuration\">10</number> detik. Jika sekutunya mati saat revenant-nya masih hidup, revenant tersebut akan mengorbankan dirinya untuk membangkitkan mereka selama <number of=\"ReviveDuration\">10</number> detik.<br><br>Revenant juga bisa dikendalikan dengan menahan tombol Alt dan menggunakan tombol kanan mouse, atau dengan mengaktifkan kembali ability ini.",
+            "levelUp": [
+                {
+                    "name": "Persentase Damage",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Summon",
+        "Duelist"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

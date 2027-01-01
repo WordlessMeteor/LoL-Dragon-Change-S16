@@ -1,0 +1,572 @@
+{
+    "id": 60011,
+    "alias": "Jade_MasterYi",
+    "name": "Master Yi",
+    "title": "Der Wuju-Schwertkämpfer",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60011.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.98,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 86,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 36,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MasterYiPassive",
+            "name": "Doppelschlag",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_doublestrike.png",
+            "ranks": 1,
+            "summary": "Master Yi schlägt gelegentlich zweimal zu.",
+            "description": "Master Yi hat eine Chance von 15%, zweimal zuzuschlagen.",
+            "markup": "Master Yi hat eine Chance von <number of=\"DoubleStrikeChance\" unit=\"%\">15%</number>, zweimal zuzuschlagen.",
+            "values": {
+                "DoubleStrikeChance": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MasterYiAlphaStrike",
+            "name": "Eröffnungsschlag",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_leapstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Master Yi springt blitzschnell über das Schlachtfeld und fügt auf seinem Weg mehreren Einheiten normalen Schaden zu. „Eröffnungsschlag“ kann kritisch treffen und verursacht zusätzlichen normalen Schaden an Vasallen und Monstern. Normale Angriffe verringern die Abklingzeit von „Eröffnungsschlag“.",
+            "description": "Master Yi springt über das Schlachtfeld und greift bis zu 4 Gegner an. Dabei fügt er jedem Gegner 100/150/200/250/300 (+100% AP) magischen Schaden zu und hat eine Chance von 50%, Vasallen und Monstern 260/320/380/440/500 zusätzlichen magischen Schaden zuzufügen.",
+            "markup": "Master Yi springt über das Schlachtfeld und greift bis zu 4 Gegner an. Dabei fügt er jedem Gegner <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% AP)</number> magischen Schaden</magicDamage> zu und hat eine Chance von <number of=\"MonsterDamageProcChance\" times=\"100\" unit=\"%\">50%</number>, Vasallen und Monstern <magicDamage><number of=\"TotalMonsterDamage\">260/320/380/440/500</number> zusätzlichen magischen Schaden</magicDamage> zuzufügen.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Zusätzlicher Schaden an Monstern",
+                    "text": "260/320/380/440/500"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "MonsterDamageProcChance": [
+                    0.5
+                ],
+                "TotalMonsterDamage": [
+                    260,
+                    320,
+                    380,
+                    440,
+                    500
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "360/470/580/690/800 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                360,
+                                470,
+                                580,
+                                690,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "Jade_MasterYiAlphaStrike",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_MasterYiAlphaStrikeBounce",
+                    "speed": 2000,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MasterYiMeditate",
+            "name": "Meditation",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus.png",
+            "ranks": 5,
+            "cooldown": [
+                35
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi regeneriert seinen Körper durch geistige Konzentration. Er stellt Leben wieder her und erleidet für kurze Zeit verringerten Schaden.",
+            "description": "Master Yi konzentriert sich, wodurch er über 5 Sekunden hinweg 200/350/500/650/800 (+200% AP) Leben wiederherstellt. Während des Kanalisierens erhält Master Yi 100/150/200/250/300 Rüstung und Magieresistenz.",
+            "markup": "Master Yi konzentriert sich, wodurch er über <number of=\"Duration\">5</number> Sekunden hinweg <healing><number of=\"TotalHeal\">200/350/500/650/800 (+200% AP)</number> Leben</healing> wiederherstellt. Während des Kanalisierens erhält Master Yi <scaleArmor><number of=\"DefenseStat\">100/150/200/250/300</number> Rüstung</scaleArmor> und <scaleMR> Magieresistenz</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Wiederhergestelltes Leben",
+                    "text": "200/350/500/650/800"
+                },
+                {
+                    "name": "Rüstung/Magieresistenz",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "BaseHeal": [
+                    200,
+                    350,
+                    500,
+                    650,
+                    800
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DefenseStat": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    5
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "200/350/500/650/800 (+200% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500,
+                                650,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% AP",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MasterYiWujuStyle",
+            "name": "Wuju-Stil",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_sunderingstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi verbessert sich in der Kunst des Wuju. Sein Angriffsschaden wird passiv erhöht. Durch das Aktivieren von „Wuju-Stil“ verursachen normale Angriffe zusätzlich absoluten Schaden, der passive Bonus geht während der Abklingzeit aber verloren.",
+            "description": "Passiv: Master Yi erhält 15/20/25/30/35 Angriffsschaden.\nAktiv: Master Yi erhält 10 Sekunden lang 30/40/50/60/70 Angriffsschaden, verliert aber den passiven Bonus, bis die Fähigkeit nicht mehr abklingt.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Master Yi erhält <physicalDamage><number of=\"PassiveAD\">15/20/25/30/35</number> Angriffsschaden</physicalDamage>.<br><br><spellActive>Aktiv:</spellActive> Master Yi erhält <number of=\"Duration\">10</number> Sekunden lang <physicalDamage><number of=\"PassiveAD\" times=\"2\">30/40/50/60/70</number> Angriffsschaden</physicalDamage>, verliert aber den passiven Bonus, bis die Fähigkeit nicht mehr abklingt.",
+            "levelUp": [
+                {
+                    "name": "Angriffsschaden",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    10
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ],
+                "PassiveAD": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MasterYiHighlander",
+            "name": "Highlander",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus2.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Dank seiner unvergleichlichen Beweglichkeit sind Master Yis Angriffs- und Lauftempo kurzzeitig erhöht, während er gleichzeitig immun gegen Verlangsamung ist. Während dieser Effekt aktiv ist, erhöhen Champion-Kills oder Unterstützungen die Dauer von „Highlander“. Die Abklingzeiten seiner anderen Fähigkeiten werden bei Kills/Unterstützungen passiv verringert.",
+            "description": "Erhöht Master Yis Lauftempo um 40% und sein Angriffstempo um 40/60/80%. Außerdem wird er 8/10/12 Sekunden lang immun gegen alle Verlangsamungseffekte.\nSolange die Fähigkeit aktiv ist, werden alle Abklingzeiten von Master Yi zurückgesetzt, wenn er einen Champion tötet (Unterstützungen verringern die Abklingzeiten um die Hälfte des Basiswerts).",
+            "markup": "Erhöht Master Yis <speed>Lauftempo</speed> um <number of=\"RMSBonus\" times=\"100\" unit=\"%\">40%</number> und sein <attackSpeed>Angriffstempo</attackSpeed> um <number of=\"RASBonus\" times=\"100\" unit=\"%\">40/60/80%</number>. Außerdem wird er <number of=\"RDuration\">8/10/12</number> Sekunden lang immun gegen alle Verlangsamungseffekte. <br><br>Solange die Fähigkeit aktiv ist, werden alle Abklingzeiten von Master Yi zurückgesetzt, wenn er einen Champion tötet (Unterstützungen verringern die Abklingzeiten um die Hälfte des Basiswerts).",
+            "levelUp": [
+                {
+                    "name": "Angriffstempo",
+                    "text": "40/60/80%"
+                },
+                {
+                    "name": "Dauer",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "RDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "RMSBonus": [
+                    0.4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Normaler Angriff",
+        "Hypercarry"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1086 @@
+{
+    "id": 10,
+    "alias": "Kayle",
+    "name": "Kayle",
+    "title": "the Righteous",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/10.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 92,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 22,
+        "magicResistPerLevel": 1.3,
+        "mana": 330,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaylePassive",
+            "name": "Divine Ascent",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_p.png",
+            "ranks": 1,
+            "summary": "Serangan Kayle diperkuat oleh langit saat dia naik level dan menggunakan poin skill. Sayap-sayapnya berkobar membara saat Attack Speed, Move Speed, Attack Range, dan gelombang api miliknya makin bertambah di tiap serangan.",
+            "description": "Serangan Kayle meningkat saat dia naik level dan menggunakan poin skill.\n• Level 1 - Zealous: Serangan memberikan 6% Attack Speed selama 5 detik (maksimum 5 stack). Pada stack maksimum, Kayle menjadi Exalted, mendapatkan 10% Move Speed.\n• Level 6 - Arisen: Attack range meningkat menjadi 525.\n• Level 11 - Aflame: Serangan Exalted memunculkan gelombang api yang menghasilkan 20–41 (Level 1–18) (+25% AP) (+10% AD bonus) magic damage.\n• Level 16 - Transcendent: Menjadi Exalted secara permanen. Attack range meningkat menjadi 625.",
+            "details": "Gelombang api menerapkan efek spell dan bisa menghasilkan Critical Strike.",
+            "markup": "Serangan Kayle meningkat saat dia naik level dan menggunakan poin skill.<br><br><ul><li><scaleLevel>Level <number of=\"LevelForPassiveRank0\">1</number> - Zealous:</scaleLevel> Serangan memberikan <attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number> Attack Speed</attackSpeed> selama <number of=\"EnrageDuration\">5</number> detik (maksimum 5 stack). Pada stack maksimum, Kayle menjadi Exalted, mendapatkan <speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number> Move Speed</speed>.<br></li><li><scaleLevel>Level <number of=\"LevelForPassiveRank1\">6</number> - Arisen: </scaleLevel>Attack range meningkat menjadi <number of=\"UpgradedAttackRange\">525</number>.<br></li><li><scaleLevel>Level <number of=\"LevelForPassiveRank2\">11</number> - Aflame:</scaleLevel> Serangan Exalted memunculkan gelombang api yang menghasilkan <magicDamage><number of=\"PassiveWaveDamage\">20–41 (Level 1–18) (+25% AP) (+10% AD bonus)</number> magic damage</magicDamage>.<br></li><li><scaleLevel>Level <number of=\"LevelForPassiveRank3\">16</number> - Transcendent:</scaleLevel> Menjadi Exalted secara permanen. Attack range meningkat menjadi <number of=\"FinalAttackRange\">625</number>.</li></ul>",
+            "values": {
+                "EnrageASPerStack": [
+                    6
+                ],
+                "EnrageDuration": [
+                    5
+                ],
+                "EnrageMaxStacks": [
+                    5
+                ],
+                "FinalAttackRange": [
+                    625
+                ],
+                "LevelForPassiveRank0": [
+                    1
+                ],
+                "LevelForPassiveRank1": [
+                    6
+                ],
+                "LevelForPassiveRank2": [
+                    11
+                ],
+                "LevelForPassiveRank3": [
+                    16
+                ],
+                "MSTowardsEnemy": [
+                    0.1
+                ],
+                "MSTowardsEnemyRadius": [
+                    2000
+                ],
+                "PassiveWaveAPRatio": [
+                    0.25
+                ],
+                "PassiveWaveBonusADRatio": [
+                    0.1
+                ],
+                "UpgradedAttackRange": [
+                    525
+                ]
+            },
+            "formulas": {
+                "EnrageTotalASPerStack": {
+                    "text": "6",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PassiveWaveDamage": {
+                    "text": "20–41 (Level 1–18) (+25% AP) (+10% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                41
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% AD bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveWaveAPRatio": [
+                            0.17
+                        ],
+                        "PassiveWaveBonusADRatio": [
+                            0.07
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveWaveDamage": {
+                            "text": "20–41 (Level 1–18) (+17% AP) (+7% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        23,
+                                        26,
+                                        29,
+                                        32,
+                                        35,
+                                        38,
+                                        41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "17% AP",
+                                    "values": [
+                                        0.17
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% AD bonus",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Serangan Kayle meningkat saat dia naik level dan menggunakan poin skill.\n• Level 1 - Zealous: Serangan memberikan 6% Attack Speed selama 5 detik (maksimum 5 stack). Pada stack maksimum, Kayle menjadi Exalted, mendapatkan 10% Move Speed.\n• Level 6 - Arisen: Attack range meningkat menjadi 525.\n• Level 11 - Aflame: Serangan Exalted memunculkan gelombang api yang menghasilkan 20–41 (Level 1–18) (+17% AP) (+7% AD bonus) magic damage.\n• Level 16 - Transcendent: Menjadi Exalted secara permanen. Attack range meningkat menjadi 625.",
+                    "markup": "Serangan Kayle meningkat saat dia naik level dan menggunakan poin skill.<br><br><ul><li><scaleLevel>Level <number of=\"LevelForPassiveRank0\">1</number> - Zealous:</scaleLevel> Serangan memberikan <attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number> Attack Speed</attackSpeed> selama <number of=\"EnrageDuration\">5</number> detik (maksimum 5 stack). Pada stack maksimum, Kayle menjadi Exalted, mendapatkan <speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number> Move Speed</speed>.<br></li><li><scaleLevel>Level <number of=\"LevelForPassiveRank1\">6</number> - Arisen: </scaleLevel>Attack range meningkat menjadi <number of=\"UpgradedAttackRange\">525</number>.<br></li><li><scaleLevel>Level <number of=\"LevelForPassiveRank2\">11</number> - Aflame:</scaleLevel> Serangan Exalted memunculkan gelombang api yang menghasilkan <magicDamage><number of=\"PassiveWaveDamage\">20–41 (Level 1–18) (+17% AP) (+7% AD bonus)</number> magic damage</magicDamage>.<br></li><li><scaleLevel>Level <number of=\"LevelForPassiveRank3\">16</number> - Transcendent:</scaleLevel> Menjadi Exalted secara permanen. Attack range meningkat menjadi <number of=\"FinalAttackRange\">625</number>.</li></ul>"
+                }
+            },
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "KayleQ",
+            "name": "Radiant Blast",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Kayle menyihir sebuah portal, memanggil pedang sakti yang menembus musuh, memberikan efek slow, menghasilkan damage, dan mengurangi resistensi terhadap semua serangan.",
+            "description": "Kayle melesatkan pedang sakti yang berhenti pada musuh pertama yang terkena, menghasilkan 60/90/120/150/180 (+50% AP) (+60% AD bonus) magic damage, menerapkan Slow sebesar 25/30/35/40/45% selama 2 detik, serta menghilangkan 15% Armor dan Magic Resist selama 4 detik dari target dan musuh di belakangnya.",
+            "markup": "Kayle melesatkan pedang sakti yang berhenti pada musuh pertama yang terkena, menghasilkan <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+50% AP) (+60% AD bonus)</number> magic damage</magicDamage>, menerapkan <status>Slow</status> sebesar <number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number> selama <number of=\"SlowDuration\">2</number> detik, serta menghilangkan <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR> selama <number of=\"ShredDuration\">4</number> detik dari target dan musuh di belakangnya.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Slow",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "CastDelay": [
+                    0.25
+                ],
+                "Damage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ExplosionBackwardDist": [
+                    100
+                ],
+                "ExplosionCenterAoERadius": [
+                    100
+                ],
+                "ExplosionForwardBackWidth": [
+                    90
+                ],
+                "ExplosionForwardDist": [
+                    400
+                ],
+                "ExplosionForwardOffset": [
+                    100
+                ],
+                "ExplosionLeftRightDist": [
+                    150
+                ],
+                "ExplosionLeftRightWidth": [
+                    125
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MissileSpawnOffset": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "ShredPercent": [
+                    15
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+50% AP) (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Damage": [
+                            60,
+                            95,
+                            130,
+                            165,
+                            200
+                        ],
+                        "SlowPercent": [
+                            25,
+                            29,
+                            33,
+                            37,
+                            41
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/95/130/165/200 (+50% AP) (+60% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% AD bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle melesatkan pedang sakti yang berhenti pada musuh pertama yang terkena, menghasilkan 60/95/130/165/200 (+50% AP) (+60% AD bonus) magic damage, menerapkan Slow sebesar 25/29/33/37/41% selama 2 detik, serta menghilangkan 15% Armor dan Magic Resist selama 4 detik dari target dan musuh di belakangnya.",
+                    "markup": "Kayle melesatkan pedang sakti yang berhenti pada musuh pertama yang terkena, menghasilkan <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% AP) (+60% AD bonus)</number> magic damage</magicDamage>, menerapkan <status>Slow</status> sebesar <number of=\"SlowPercent\" unit=\"%\">25/29/33/37/41%</number> selama <number of=\"SlowDuration\">2</number> detik, serta menghilangkan <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR> selama <number of=\"ShredDuration\">4</number> detik dari target dan musuh di belakangnya."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KayleQMis",
+                    "speed": 1600,
+                    "width": 75,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KayleW",
+            "name": "Celestial Blessing",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Diberkati kekuatan divine, Kayle melakukan heal dan memberikan Move Speed ke dirinya sendiri dan sekutu terdekat.",
+            "description": "Kayle membalut dirinya dan satu champion sekutu dengan cahaya, memulihkan 55/80/105/130/155 (+25% AP) Health dan memberikan 24/28/32/36/40% (+8% / 100 AP) Move Speed selama 2 detik.",
+            "details": "Jika digunakan tanpa target, Ability ini akan menyembuhkan sekutu dengan Health paling rendah dalam range.",
+            "markup": "Kayle membalut dirinya dan satu champion sekutu dengan cahaya, memulihkan <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% AP)</number> Health</healing> dan memberikan <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/28/32/36/40% (+8% / 100 AP)</number> Move Speed</speed> selama <number of=\"HasteDuration\">2</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Heal",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Haste": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "Heal": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "TotalHaste": {
+                    "text": "24/28/32/36/40% (+8% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% / 100 AP",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "55/80/105/130/155 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Haste": [
+                            0.24,
+                            0.26,
+                            0.28,
+                            0.3,
+                            0.32
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHaste": {
+                            "text": "24/26/28/30/32% (+8% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.24,
+                                        0.26,
+                                        0.28,
+                                        0.3,
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 AP",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle membalut dirinya dan satu champion sekutu dengan cahaya, memulihkan 55/80/105/130/155 (+25% AP) Health dan memberikan 24/26/28/30/32% (+8% / 100 AP) Move Speed selama 2 detik.",
+                    "markup": "Kayle membalut dirinya dan satu champion sekutu dengan cahaya, memulihkan <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% AP)</number> Health</healing> dan memberikan <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/26/28/30/32% (+8% / 100 AP)</number> Move Speed</speed> selama <number of=\"HasteDuration\">2</number> detik."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "targetOrLocation",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KayleE",
+            "name": "Starfire Spellblade",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_e.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                550
+            ],
+            "summary": "Pasif: Pedang sakti Kayle, Virtue, menghasilkan magic damage bonus pada musuh yang diserangnya.\nAktif: Serangan Kayle berikutnya menghantam target dengan api sakti, menghasilkan damage bonus setara dengan health mereka yang hilang.",
+            "description": "Pasif: Serangan menghasilkan 15/20/25/30/35 (+20% AP) (+10% AD bonus) magic damage tambahan.\nAktif: Serangan Kayle berikutnya menjadi jarak jauh dan menghasilkan 8/8.5/9/9.5/10% (+1.5% / 100 AP) magic damage tambahan dari Health yang hilang. Serangan ini meningkat ketika Kayle mencapai Level 11, membuatnya meledak saat mengenai target, menghasilkan damage pada musuh di sekitar.",
+            "details": "Ability ini menerapkan efek on-hit dan spell. Maksimum 400 damage bonus vs. monster jungle.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Serangan menghasilkan <magicDamage><number of=\"EPassiveTotalDamage\">15/20/25/30/35 (+20% AP) (+10% AD bonus)</number> magic damage</magicDamage> tambahan.<br><br><spellActive>Aktif:</spellActive> Serangan Kayle berikutnya menjadi jarak jauh dan menghasilkan <magicDamage><number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">8/8.5/9/9.5/10% (+1.5% / 100 AP)</number> magic damage tambahan dari Health yang hilang</magicDamage>. Serangan ini meningkat ketika Kayle mencapai <scaleLevel>Level <number of=\"KaylePassive:LevelForPassiveRank2\">11</number></scaleLevel>, membuatnya meledak saat mengenai target, menghasilkan damage pada musuh di sekitar.",
+            "levelUp": [
+                {
+                    "name": "Damage Pasif",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Damage Health yang Hilang",
+                    "text": "8/8.5/9/9.5/10%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ActiveExecutePercent": [
+                    8,
+                    8.5,
+                    9,
+                    9.5,
+                    10
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "ExplosionRadius": [
+                    350
+                ],
+                "MaxExecuteVsMonsters": [
+                    400
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBonusADRatio": [
+                    0.1
+                ],
+                "PassiveDamage": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "formulas": {
+                "ActiveTotalExecuteDamage": {
+                    "text": "8/8.5/9/9.5/10% (+1.5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.095,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 AP",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "EPassiveTotalDamage": {
+                    "text": "15/20/25/30/35 (+20% AP) (+10% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% AD bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "KaylePassive:LevelForPassiveRank2": {
+                    "text": "11",
+                    "parts": [
+                        {
+                            "values": [
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "{266027bf}": {
+                    "text": "100% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveExecutePercent": [
+                            6.5,
+                            7,
+                            7.5,
+                            8,
+                            8.5
+                        ],
+                        "PassiveAPRatio": [
+                            0.14
+                        ],
+                        "PassiveBonusADRatio": [
+                            0.07
+                        ],
+                        "PassiveDamage": [
+                            5,
+                            10,
+                            15,
+                            20,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveTotalExecuteDamage": {
+                            "text": "6.5/7/7.5/8/8.5% (+1.5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.065,
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 AP",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "EPassiveTotalDamage": {
+                            "text": "5/10/15/20/25 (+14% AP) (+7% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "14% AP",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% AD bonus",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Serangan menghasilkan 5/10/15/20/25 (+14% AP) (+7% AD bonus) magic damage tambahan.\nAktif: Serangan Kayle berikutnya menjadi jarak jauh dan menghasilkan 6.5/7/7.5/8/8.5% (+1.5% / 100 AP) magic damage tambahan dari Health yang hilang. Serangan ini meningkat ketika Kayle mencapai Level 11, membuatnya meledak saat mengenai target, menghasilkan damage pada musuh di sekitar.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Serangan menghasilkan <magicDamage><number of=\"EPassiveTotalDamage\">5/10/15/20/25 (+14% AP) (+7% AD bonus)</number> magic damage</magicDamage> tambahan.<br><br><spellActive>Aktif:</spellActive> Serangan Kayle berikutnya menjadi jarak jauh dan menghasilkan <magicDamage><number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">6.5/7/7.5/8/8.5% (+1.5% / 100 AP)</number> magic damage tambahan dari Health yang hilang</magicDamage>. Serangan ini meningkat ketika Kayle mencapai <scaleLevel>Level <number of=\"KaylePassive:LevelForPassiveRank2\">11</number></scaleLevel>, membuatnya meledak saat mengenai target, menghasilkan damage pada musuh di sekitar."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KayleR",
+            "name": "Divine Judgment",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100,
+                50,
+                0
+            ],
+            "costText": "100/50/0 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Kayle membuat satu sekutu kebal dan memanggil Aspects of Justice terdahulu untuk memurnikan area di sekitar targetnya dengan hujan pedang yang suci.",
+            "description": "Kayle membuat satu champion sekutu Invulnerable selama 2.5 detik lalu memurnikan area di sekitarnya, menghasilkan 200/300/400 (+70% AP) (+100% AD bonus) magic damage ke musuh di sekitar.",
+            "markup": "Kayle membuat satu champion sekutu Invulnerable selama <number of=\"InvulnDuration\">2.5</number> detik lalu memurnikan area di sekitarnya, menghasilkan <magicDamage><number of=\"TotalDamage\">200/300/400 (+70% AP) (+100% AD bonus)</number> magic damage</magicDamage> ke musuh di sekitar.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Ukuran Area",
+                    "text": "675/675/775"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "140/110/80"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "100/50/0"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    675,
+                    675,
+                    775
+                ],
+                "Damage": [
+                    200,
+                    300,
+                    400
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+70% AP) (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            150,
+                            225,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/225/300 (+70% AP) (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle membuat satu champion sekutu Invulnerable selama 2.5 detik lalu memurnikan area di sekitarnya, menghasilkan 150/225/300 (+70% AP) (+100% AD bonus) magic damage ke musuh di sekitar.",
+                    "markup": "Kayle membuat satu champion sekutu Invulnerable selama <number of=\"InvulnDuration\">2.5</number> detik lalu memurnikan area di sekitarnya, menghasilkan <magicDamage><number of=\"TotalDamage\">150/225/300 (+70% AP) (+100% AD bonus)</number> magic damage</magicDamage> ke musuh di sekitar."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                900
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Hypercarry",
+        "Auto-attack"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0127
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KayleCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,792 @@
+{
+    "id": 60082,
+    "alias": "Jade_Mordekaiser",
+    "name": "Mordekaiser",
+    "title": "Chúa Tể Thiết Giáp",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60082.png",
+    "resource": "Lá Chắn",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 501,
+        "healthPerLevel": 80,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 120,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MordekaiserPassive",
+            "name": "Người Sắt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_ironman.png",
+            "ranks": 1,
+            "summary": "Một số phần trăm sát thương gây ra từ các kỹ năng được chuyển hóa thành một lớp giáp tạm thời, hấp thụ sát thương trúng phải.",
+            "description": "Mordekaiser chuyển đổi 35% sát thương gây ra từ các kỹ năng của mình thành một lá chắn (tối đa 120–630 (Cấp độ 1–18)) tạm thời. Lá chắn giảm đi 3.6–18.9 (Cấp độ 1–18) mỗi giây.",
+            "details": "Chỉ có 17.5% hiệu lực đối với lính.",
+            "markup": "Mordekaiser chuyển đổi <number of=\"SiphonValue\" times=\"100\" unit=\"%\">35%</number> sát thương gây ra từ các kỹ năng của mình thành một <shield>lá chắn (tối đa <number of=\"MaxShield\">120–630 (Cấp độ 1–18)</number>)</shield> tạm thời. Lá chắn giảm đi <number of=\"{d4885602}\">3.6–18.9 (Cấp độ 1–18)</number> mỗi giây.",
+            "values": {
+                "Decay": [
+                    0.03
+                ],
+                "MinionSiphon": [
+                    0.175
+                ],
+                "SiphonValue": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MaxShield": {
+                    "text": "120–630 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                150,
+                                180,
+                                210,
+                                240,
+                                270,
+                                300,
+                                330,
+                                360,
+                                390,
+                                420,
+                                450,
+                                480,
+                                510,
+                                540,
+                                570,
+                                600,
+                                630
+                            ]
+                        }
+                    ]
+                },
+                "{d4885602}": {
+                    "text": "3.6–18.9 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.6,
+                                4.5,
+                                5.4,
+                                6.3,
+                                7.2,
+                                8.1,
+                                9,
+                                9.9,
+                                10.8,
+                                11.7,
+                                12.6,
+                                13.5,
+                                14.4,
+                                15.3,
+                                16.2,
+                                17.1,
+                                18,
+                                18.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MordekaiserQ",
+            "name": "Chùy Bay",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisermaceofspades.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "25/32/39/46/53 Máu",
+            "range": [
+                25000
+            ],
+            "summary": "Đòn đánh kế tiếp của Mordekaiser vung chùy với lực mạnh đến mức tạo ra âm vang, tấn công tối đa 3 kẻ địch gần đó, gây sát thương cùng sát thương cộng thêm. Nếu mục tiêu đứng một mình, đòn tấn công sẽ gây thêm sát thương.",
+            "description": "Đòn đánh kế tiếp của Mordekaiser vung chùy với lực mạnh đến mức tạo ra âm vang, tấn công tối đa 3 kẻ địch gần đó, gây 80/110/140/170/200 (+100% SMCK cộng thêm) (+40% SMPT cộng thêm) sát thương phép.\nNếu mục tiêu đứng một mình, thay vào đó sẽ gây 132/181.5/231/280.5/330 (+165% SMCK cộng thêm) (+66% SMPT cộng thêm) sát thương phép.",
+            "markup": "Đòn đánh kế tiếp của Mordekaiser vung chùy với lực mạnh đến mức tạo ra âm vang, tấn công tối đa 3 kẻ địch gần đó, gây <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% SMCK cộng thêm) (+40% SMPT cộng thêm)</number> sát thương phép</magicDamage>.<br><br>Nếu mục tiêu đứng một mình, thay vào đó sẽ gây <magicDamage><number of=\"{a650e555}\">132/181.5/231/280.5/330 (+165% SMCK cộng thêm) (+66% SMPT cộng thêm)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Tiêu hao Máu",
+                    "text": "25/32/39/46/53"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "HealthCost": [
+                    25,
+                    32,
+                    39,
+                    46,
+                    53
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+100% SMCK cộng thêm) (+40% SMPT cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "40% SMPT cộng thêm",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a650e555}": {
+                    "text": "132/181.5/231/280.5/330 (+165% SMCK cộng thêm) (+66% SMPT cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                132,
+                                181.5,
+                                231,
+                                280.5,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% SMCK cộng thêm",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "66% SMPT cộng thêm",
+                            "values": [
+                                0.66
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserQ_Charge",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MordekaiserW",
+            "name": "Cái Chết Đáng Sợ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisercreepingdeath.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "costText": "26/32/38/44/50 Máu",
+            "range": [
+                750
+            ],
+            "summary": "Giải phóng một đám mây mảnh kim loại bảo vệ bao quanh một đồng minh, tăng giáp và kháng phép cho đồng minh này, đồng thời gây sát thương mỗi giây lên kẻ địch trong đám mây.",
+            "description": "Giải phóng một đám mây mảnh kim loại bảo vệ bao quanh một đồng minh trong 6 giây, cho họ thêm 10/15/20/25/30 giáp và 10/15/20/25/30 kháng phép, đồng thời gây 144/228/312/396/480 (+120% SMPT) sát thương phép trong thời gian hiệu lực lên kẻ địch xung quanh.",
+            "markup": "Giải phóng một đám mây mảnh kim loại bảo vệ bao quanh một đồng minh trong <number of=\"Duration\">6</number> giây, cho họ thêm <scaleArmor><number of=\"DefenseStats\">10/15/20/25/30</number> giáp</scaleArmor> và <scaleMR><number of=\"DefenseStats\">10/15/20/25/30</number> kháng phép</scaleMR>, đồng thời gây <magicDamage><number of=\"TotalDamage\">144/228/312/396/480 (+120% SMPT)</number> sát thương phép</magicDamage> trong thời gian hiệu lực lên kẻ địch xung quanh.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "144/228/312/396/480"
+                },
+                {
+                    "name": "Giáp và Kháng Phép",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Tiêu hao Máu",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    144,
+                    228,
+                    312,
+                    396,
+                    480
+                ],
+                "DefenseStats": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthCost": [
+                    26,
+                    32,
+                    38,
+                    44,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "144/228/312/396/480 (+120% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                144,
+                                228,
+                                312,
+                                396,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SMPT",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserW",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_MordekaiserWCast",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MordekaiserE",
+            "name": "Sức Hút Hủy Diệt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisersiphonofdestruction.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "costText": "24/36/48/60/72 Máu",
+            "range": [
+                700
+            ],
+            "summary": "Mordekaiser gây sát thương lên những kẻ địch trong hình nón ở trước mặt.",
+            "description": "Mordekaiser gây 70/115/160/205/250 (+60% SMPT) sát thương phép lên những kẻ địch trong hình nón ở trước mặt.",
+            "markup": "Mordekaiser gây <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% SMPT)</number> sát thương phép lên những kẻ địch trong hình nón ở trước mặt.</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Tiêu hao Máu",
+                    "text": "24/36/48/60/72"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "HealthCost": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.32,
+            "castRange": [
+                700
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MordekaiserR",
+            "name": "Bắt Hồn",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                850
+            ],
+            "summary": "Mordekaiser nguyền rủa kẻ địch, đánh cắp một lượng phần trăm máu của nạn nhân ngay lập tức và mỗi giây. Nếu mục tiêu bị hạ gục khi còn đang hứng chịu lời nguyền, linh hồn của nạn nhân trở thành nô lệ và đi theo Mordekaiser trong 30 giây.",
+            "description": "Mordekaiser đánh cắp 24/29/34% (+4% / 100 SMPT) Máu tối đa dưới dạng sát thương phép.\nNếu mục tiêu bị hạ gục khi còn đang chịu nguyền rủa, linh hồn của nạn nhân trở thành nô lệ và đi theo Mordekaiser trong 30 giây Mordekaiser nhận được 20% Sức Mạnh Phép Thuật và Sức Mạnh Công Kích của mục tiêu, và chỉ số của nô lệ được tăng cường.",
+            "details": "Sát thương được chia thành 50% gây ra ngay lập tức và 50% gây ra trong vòng 10 giây.\nBóng ma có thể được điều khiển bằng cách giữ phím Alt và sử dụng chuột phải hoặc bằng cách kích hoạt lại kỹ năng này.",
+            "markup": "Mordekaiser đánh cắp <magicDamage><number of=\"TotalDamage\" unit=\"%\">24/29/34% (+4% / 100 SMPT)</number> Máu tối đa dưới dạng sát thương phép</magicDamage>.<br><br>Nếu mục tiêu bị hạ gục khi còn đang chịu nguyền rủa, linh hồn của nạn nhân trở thành nô lệ và đi theo Mordekaiser trong <number of=\"GhostDuration\">30</number> giây Mordekaiser nhận được 20% <magicDamage>Sức Mạnh Phép Thuật</magicDamage> và <physicalDamage>Sức Mạnh Công Kích</physicalDamage> của mục tiêu, và chỉ số của nô lệ được tăng cường.",
+            "levelUp": [
+                {
+                    "name": "Hút máu",
+                    "text": "24/29/34%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "AdditionalArmor": [
+                    4
+                ],
+                "CloneADRatio": [
+                    0.75
+                ],
+                "CloneAPRatio": [
+                    0.75
+                ],
+                "DOTPercent": [
+                    0.5
+                ],
+                "DamageBasePercent": [
+                    24,
+                    29,
+                    34
+                ],
+                "GhostDuration": [
+                    30
+                ],
+                "InhibitorMultiplier": [
+                    1.75
+                ],
+                "InitialPercent": [
+                    0.5
+                ],
+                "StatMultiplier": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TickDamage": {
+                    "text": "1.2/1.45/1.7 (+0.2% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2,
+                                1.45,
+                                1.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.2% SMPT",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "24/29/34 (+4% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                29,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% SMPT",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "{034055fb}": {
+                    "text": "12/14.5/17 (+2% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% SMPT",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{8eed1af7}": {
+                    "text": "12/14.5/17 (+2% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% SMPT",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{d80a3bd9}": {
+                    "text": "1200/1450/1700% Máu tối đa của mục tiêu (+2% SMPT × Máu tối đa của mục tiêu)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "2% SMPT × Máu tối đa của mục tiêu",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1200/1450/1700% Máu tối đa của mục tiêu",
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_MordekaiserR_Guide",
+                    "name": "Lệnh: Bắt Hồn",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg_r.png",
+                    "ranks": 3,
+                    "range": [
+                        20000
+                    ],
+                    "summary": "Mordekaiser nguyền rủa kẻ địch, đánh cắp một lượng phần trăm máu của nạn nhân ngay lập tức và mỗi giây. Nếu mục tiêu bị hạ gục khi còn đang hứng chịu lời nguyền, linh hồn của nạn nhân trở thành nô lệ và đi theo Mordekaiser trong 30 giây.",
+                    "description": "Ra lệnh cho bóng ma di chuyển đến vị trí chỉ định hoặc tấn công kẻ địch mục tiêu.\nBóng ma sẽ đi theo Mordekaiser trong 30 giây, và Mordekaiser nhận được 20% Sức Mạnh Phép Thuật & Sức Mạnh Công Kích của nó.\nCó thể điều khiển bóng ma bằng cách giữ phím Alt và sử dụng chuột phải.",
+                    "markup": "<mainText>Ra lệnh cho bóng ma di chuyển đến vị trí chỉ định hoặc tấn công kẻ địch mục tiêu.<br><br>Bóng ma sẽ đi theo Mordekaiser trong 30 giây, và Mordekaiser nhận được 20% Sức Mạnh Phép Thuật & Sức Mạnh Công Kích của nó.<br><br><font color='#99FF99'>Có thể điều khiển bóng ma bằng cách giữ phím Alt và sử dụng chuột phải.</font></mainText>",
+                    "levelUp": [
+                        {
+                            "name": "Hồi chiêu",
+                            "text": "0"
+                        }
+                    ],
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                850
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Song Đấu",
+        "Sát Thương Lâu Dài"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MordekaiserBasicAttack",
+            "probability": 1.2,
+            "castTime": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MordekaiserBasicAttack2",
+            "castTime": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

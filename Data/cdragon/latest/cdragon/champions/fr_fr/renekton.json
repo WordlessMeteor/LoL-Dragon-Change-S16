@@ -1,0 +1,866 @@
+{
+    "id": 58,
+    "alias": "Renekton",
+    "name": "Renekton",
+    "title": "Dévoreur des sables",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/58.png",
+    "resource": "Fureur",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.15,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 660,
+        "healthPerLevel": 111,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenektonPredator",
+            "name": "Règne de la colère",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_passive.png",
+            "ranks": 1,
+            "summary": "Les attaques de Renekton génèrent de la Fureur, et encore plus quand il lui reste peu de PV. Cette Fureur peut renforcer ses compétences en leur conférant des effets supplémentaires.",
+            "description": "Renekton gagne 5 pts de Fureur par attaque. Quand il a plus de 50 pts de Fureur, sa prochaine compétence en dépense l'intégralité pour se renforcer. La Fureur se dissipe progressivement en dehors des combats.\nQuand Renekton a moins de 50% de ses PV, ses gains de Fureur sont augmentés de 50%.",
+            "markup": "Renekton gagne <keywordMajor><number of=\"FuryPerAttack\">5</number> pts de Fureur</keywordMajor> par attaque. Quand il a plus de <keywordMajor><number of=\"FuryCost\">50</number> pts de Fureur</keywordMajor>, sa prochaine compétence en dépense l'intégralité pour se renforcer. La <keywordMajor>Fureur</keywordMajor> se dissipe progressivement en dehors des combats.<br><br>Quand Renekton a moins de <number of=\"LowHealthPercentThreshold\" times=\"100\" unit=\"%\">50%</number> de ses PV, ses gains de <keywordMajor>Fureur</keywordMajor> sont augmentés de <number of=\"FuryIncreasePercent\" times=\"100\" unit=\"%\">50%</number>.",
+            "values": {
+                "FuryCost": [
+                    50
+                ],
+                "FuryIncreasePercent": [
+                    0.5
+                ],
+                "FuryPerAttack": [
+                    5
+                ],
+                "InCombatDuration": [
+                    12
+                ],
+                "LowHealthPercentThreshold": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RenektonCleave",
+            "name": "Destruction des faibles",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                325
+            ],
+            "summary": "Renekton lance une attaque circulaire, infligeant des dégâts physiques modérés à tous les ennemis qui l'entourent et se soignant d'un montant égal à une petite portion des dégâts infligés. S'il a plus de 50 pts de Fureur, les dégâts et les soins augmentent.",
+            "description": "Renekton lance une attaque circulaire, infligeant 60/90/120/150/180 (+100% dégâts d'attaque supplémentaires) pts de dégâts physiques et récupérant 2/3/4/5/6 (+2% dégâts d'attaque supplémentaires) PV par non-champion touché et 12/20/28/36/44 (+17% dégâts d'attaque supplémentaires) PV par champion touché. Il génère également 2.5 pts de Fureur par non-champion touché et 10 pts de Fureur par champion touché.\nBonus de Fureur : les dégâts sont augmentés à 90/135/180/225/270 (+140% dégâts d'attaque supplémentaires) pts de dégâts physiques, et les soins sont augmentés à 6/9/12/15/18 (+6% dégâts d'attaque supplémentaires) PV contre les non-champions et 36/60/84/108/132 (+51% dégâts d'attaque supplémentaires) PV contre les champions. Cette attaque ne génère pas de Fureur.",
+            "details": "Max +30 Fureur par incantation.\nRend jusqu'à 50/75/100/125/150 PV avec les compétences normales.\nRend jusqu'à 200/300/400/500/600 PV avec les compétences renforcées.",
+            "markup": "Renekton lance une attaque circulaire, infligeant <physicalDamage><number of=\"BasicDamage\">60/90/120/150/180 (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et récupérant <healing><number of=\"NonChampHealing\">2/3/4/5/6 (+2% dégâts d'attaque supplémentaires)</number> PV</healing> par non-champion touché et <healing><number of=\"ChampHealing\">12/20/28/36/44 (+17% dégâts d'attaque supplémentaires)</number></healing> PV par champion touché. Il génère également <keywordMajor><number of=\"MinionFuryGain\">2.5</number> pts de Fureur</keywordMajor> par non-champion touché et <keywordMajor><number of=\"ChampionFuryGain\">10</number> pts de Fureur</keywordMajor> par champion touché.<br><br><keywordMajor>Bonus de Fureur</keywordMajor> : les dégâts sont augmentés à <physicalDamage><number of=\"EmpDamage\">90/135/180/225/270 (+140% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>, et les soins sont augmentés à <healing><number of=\"EmpNonChampHealing\">6/9/12/15/18 (+6% dégâts d'attaque supplémentaires)</number> PV</healing> contre les non-champions et <healing><number of=\"EmpChampHealing\">36/60/84/108/132 (+51% dégâts d'attaque supplémentaires)</number> PV</healing> contre les champions. Cette attaque ne génère pas de <keywordMajor>Fureur</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "PV récupérés par champion",
+                    "text": "12/20/28/36/44"
+                },
+                {
+                    "name": "PV récupérés par non-champion",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Soins max",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseMinionHeal": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "BasicHealCap": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampHeal": [
+                    12,
+                    20,
+                    28,
+                    36,
+                    44
+                ],
+                "ChampionFuryGain": [
+                    10
+                ],
+                "ChampionHealADRatio": [
+                    0.17
+                ],
+                "EmpoweredADRatio": [
+                    1.4
+                ],
+                "EmpoweredBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ],
+                "EmpoweredHealCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600
+                ],
+                "EmpoweredHealMultiplier": [
+                    3
+                ],
+                "FuryGainCap": [
+                    30
+                ],
+                "MinionFuryGain": [
+                    2.5
+                ],
+                "MinionHealADRatio": [
+                    0.02
+                ],
+                "Range": [
+                    400
+                ],
+                "UltimateRangeMod": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "60/90/120/150/180 (+100% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ChampHealing": {
+                    "text": "12/20/28/36/44 (+17% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                20,
+                                28,
+                                36,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "17% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "EmpChampHealing": {
+                    "text": "36/60/84/108/132 (+51% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                60,
+                                84,
+                                108,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "90/135/180/225/270 (+140% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "EmpNonChampHealing": {
+                    "text": "6/9/12/15/18 (+6% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                9,
+                                12,
+                                15,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "6% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "NonChampHealing": {
+                    "text": "2/3/4/5/6 (+2% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenektonPreExecute",
+            "name": "Prédateur impitoyable",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_w.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                300
+            ],
+            "summary": "Renekton frappe deux fois la cible en infligeant des dégâts physiques modérés et en l'étourdissant pendant 0.75 sec. Si Renekton a plus de 50 pts de Fureur, il frappe la cible trois fois, détruisant instantanément tout bouclier anti-dégâts se trouvant sur elle, lui infligeant de lourds dégâts physiques et l'étourdissant pendant 1.5 sec.",
+            "description": "La prochaine attaque de Renekton frappe 2 fois, étourdissant la cible pendant 0.75 sec et infligeant un total de 10/40/70/100/130 (+150% AD) pts de dégâts physiques. Toucher un champion génère 10 pts de Fureur bonus.\nBonus de Fureur : Renekton attaque 3 fois, détruisant les boucliers avant d'infliger 15/60/105/150/195 (+225% AD) pts de dégâts physiques et d'étourdir la cible pendant 1.5 sec. Cette attaque ne génère pas de Fureur.",
+            "details": "Toutes les attaques appliquent les effets à l'impact séparément.\nNe brise pas les boucliers des monstres.",
+            "markup": "La prochaine attaque de Renekton frappe 2 fois, <status>étourdissant</status> la cible pendant <number of=\"StunDuration\">0.75</number> sec et infligeant un total de <physicalDamage><number of=\"BasicTotalDamage\">10/40/70/100/130 (+150% AD)</number> pts de dégâts physiques</physicalDamage>. Toucher un champion génère <keywordMajor><number of=\"BonusFuryVsChamps\">10</number> pts de Fureur</keywordMajor> bonus.<br><br><keywordMajor>Bonus de Fureur</keywordMajor> : Renekton attaque 3 fois, détruisant les <shield>boucliers</shield> avant d'infliger <physicalDamage><number of=\"EmpTotalDamage\">15/60/105/150/195 (+225% AD)</number> pts de dégâts physiques</physicalDamage> et d'<status>étourdir</status> la cible pendant <number of=\"EnragedStunDuration\">1.5</number> sec. Cette attaque ne génère pas de <keywordMajor>Fureur</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Dégâts renforcés",
+                    "text": "15/60/105/150/195"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamagePerHit": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "BonusFuryVsChamps": [
+                    10
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "EnragedStunDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    0.75
+                ],
+                "TotalADPerHit": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "BasicTotalDamage": {
+                    "text": "10/40/70/100/130 (+150% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% AD",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "EmpTotalDamage": {
+                    "text": "15/60/105/150/195 (+225% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                60,
+                                105,
+                                150,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "225% AD",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "HitDamage": {
+                    "text": "5/20/35/50/65 (+75% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% AD",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenektonSliceAndDice",
+            "name": "Tranche et coupe",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                450
+            ],
+            "summary": "Renekton charge et inflige des dégâts à toutes les unités sur son chemin. S'il a plus de 50 pts de Fureur, Renekton inflige des dégâts supplémentaires et réduit l'armure des unités touchées.",
+            "description": "Renekton se rue dans une direction, infligeant 40/70/100/130/160 (+90% dégâts d'attaque supplémentaires) pts de dégâts physiques. Il génère 2 pts de Fureur par non-champion touché et 10 pts de Fureur par champion touché. Toucher au moins un ennemi permet à Renekton de réactiver cette compétence une fois pendant 4 sec.\nBonus de Fureur : la ruée de la réactivation inflige à la place 70/115/160/205/250 (+135% dégâts d'attaque supplémentaires) pts de dégâts physiques et supprime 25/27.5/30/32.5/35% d'armure pendant 4 sec. Elle ne génère pas de Fureur.",
+            "details": "Max +30 Fureur par incantation.",
+            "markup": "Renekton se rue dans une direction, infligeant <physicalDamage><number of=\"BasicDamage\">40/70/100/130/160 (+90% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>. Il génère <keywordMajor><number of=\"MinionRageGeneration\">2</number> pts de Fureur</keywordMajor> par non-champion touché et <keywordMajor><number of=\"ChampionRageGeneration\">10</number> pts de Fureur</keywordMajor> par champion touché. Toucher au moins un ennemi permet à Renekton de <recast>réactiver</recast> cette compétence une fois pendant <number of=\"DiceTimer\">4</number> sec. <br><br><keywordMajor>Bonus de Fureur</keywordMajor> : la ruée de la <recast>réactivation</recast> inflige à la place <physicalDamage><number of=\"EmpDamage\">70/115/160/205/250 (+135% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et supprime <scaleArmor><number of=\"EnragedArmorShred\" unit=\"%\">25/27.5/30/32.5/35%</number> d'armure</scaleArmor> pendant <number of=\"ShredTimer\">4</number> sec. Elle ne génère pas de <keywordMajor>Fureur</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Dégâts renforcés",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "% réduction d'armure",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "ChampionRageGeneration": [
+                    10
+                ],
+                "DiceTimer": [
+                    4
+                ],
+                "EnragedADRatio": [
+                    1.35
+                ],
+                "EnragedArmorShred": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "EnragedBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "FuryMax": [
+                    30
+                ],
+                "MinionRageGeneration": [
+                    2
+                ],
+                "ShredTimer": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "40/70/100/130/160 (+90% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "750 (+100% vitesse de déplacement)",
+                    "parts": [
+                        {
+                            "values": [
+                                750
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% vitesse de déplacement",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "70/115/160/205/250 (+135% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenektonReignOfTheTyrant",
+            "name": "Dominus",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                20
+            ],
+            "summary": "Renekton prend sa Forme de tyran et profite de PV supplémentaires ; il inflige également des dégâts à tous les ennemis qui l'entourent. Tant qu'il est en Forme de tyran, Renekton gagne périodiquement de la Fureur.",
+            "description": "Renekton s'entoure d'énergie sombre pendant 15 sec, gagnant +300/500/700 PV max et 20 pts de Fureur. Pendant la durée de cette compétence, il inflige 60/150/240 (+10% AP) (+10% dégâts d'attaque supplémentaires) pts de dégâts magiques et gagne 5 pts de Fureur par seconde.",
+            "markup": "Renekton s'entoure d'énergie sombre pendant <number of=\"BuffDuration\">15</number> sec, gagnant <healing>+<number of=\"HealthGain\">300/500/700</number> PV max</healing> et <keywordMajor><number of=\"FuryOnCast\">20</number> pts de Fureur</keywordMajor>. Pendant la durée de cette compétence, il inflige <magicDamage><number of=\"TotalDamagePerSecond\">60/150/240 (+10% AP) (+10% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> et gagne <keywordMajor><number of=\"FuryPerSecond\">5</number> pts de Fureur</keywordMajor> par seconde.",
+            "levelUp": [
+                {
+                    "name": "PV supplémentaires",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Dégâts par seconde",
+                    "text": "60/150/240"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AuraDamagePerSecond": [
+                    60,
+                    150,
+                    240
+                ],
+                "BuffDuration": [
+                    15
+                ],
+                "FuryOnCast": [
+                    20
+                ],
+                "FuryPerSecond": [
+                    5
+                ],
+                "HealthGain": [
+                    300,
+                    500,
+                    700
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamagePerSecond": {
+                    "text": "60/150/240 (+10% AP) (+10% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                150,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelliste",
+        "Durable"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02931
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenektonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RenektonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RenektonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

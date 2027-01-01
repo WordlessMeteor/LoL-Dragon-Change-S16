@@ -1,0 +1,578 @@
+{
+    "id": 60014,
+    "alias": "Jade_Sion",
+    "name": "Sion",
+    "title": "Nemrtvý šampion",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60014.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 58.7075,
+        "attackDamagePerLevel": 3.1875,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.63,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 507,
+        "healthPerLevel": 104,
+        "healthRegen": 1.77,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SionPassive",
+            "name": "Neznám bolest",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_feelnopain.png",
+            "ranks": 1,
+            "summary": "Kdykoliv je Sion cílem útoku, má určitou šanci ignorovat část utrpěného poškození.",
+            "description": "Sion má 40% šanci na snížení příchozího útočného poškození o 30/40/50 (Úroveň 1/7/13).",
+            "markup": "Sion má <number of=\"PassiveBlockChance\" unit=\"%\">40%</number> šanci na snížení příchozího <physicalDamage>útočného poškození</physicalDamage> o <number of=\"{6c3efacf}\">30/40/50 (Úroveň 1/7/13)</number>.",
+            "values": {
+                "PassiveBlockChance": [
+                    40
+                ]
+            },
+            "formulas": {
+                "{6c3efacf}": {
+                    "text": "30/40/50 (Úroveň 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SionQ",
+            "name": "Tajemný pohled",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_crypticgaze.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Sionův pohled vyděsí jednoho nepřítele, způsobí mu poškození a omráčí ho.",
+            "description": "Sion zasáhne výbojem jednoho nepřítele, čímž mu způsobí 70/125/180/240/300 (+90% SS) bodů magického poškození a na 1.5 sek. ho omráčí.",
+            "markup": "Sion zasáhne výbojem jednoho nepřítele, čímž mu způsobí <magicDamage><number of=\"TotalDamage\">70/125/180/240/300 (+90% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"StunDuration\">1.5</number> sek. ho <status>omráčí</status>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/125/180/240/300"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    125,
+                    180,
+                    240,
+                    300
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/125/180/240/300 (+90% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                125,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SS",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SionQ",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SionW",
+            "name": "Pohlazení smrti",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_deathscaress.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                100
+            ],
+            "summary": "Sion se obklopí štítem, který pohlcuje poškození. Pokud se štít nezničí, vybuchne a způsobí poškození okolním nepřátelům. Opětovným sesláním schopnosti může Sion opálit štít předčasně.",
+            "description": "Sion se obklopí štítem, který pohltí 100/150/200/250/300 (+90% SS) bodů poškození. Pokud se štít do 10 sek. nezničí, vybuchne a způsobí okolním nepřátelům 100/150/200/250/300 (+90% SS) bodů magického poškození.\nPo uplynutí 4 sek. ho můžeš opětovným sesláním odpálit ručně.",
+            "markup": "Sion se obklopí štítem, který pohltí <shield><number of=\"TotalShield\">100/150/200/250/300 (+90% SS)</number> bodů poškození</shield>. Pokud se štít do <number of=\"ShieldDuration\">10</number> sek. nezničí, vybuchne a způsobí okolním nepřátelům <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% SS)</number> bodů magického poškození</magicDamage>.<br><br>Po uplynutí <number of=\"RecastDelay\">4</number> sek. ho můžeš <recast>opětovným sesláním</recast> odpálit ručně.",
+            "levelUp": [
+                {
+                    "name": "Síla štítu",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Damage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "RecastDelay": [
+                    4
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SS",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/150/200/250/300 (+90% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SS",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SionE",
+            "name": "Rozzuření",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_spiritrage.png",
+            "ranks": 5,
+            "costText": "Každý útok stojí 6/8/10/12/14 zdraví",
+            "summary": "Když je schopnost aktivní, získává Sion s každým základním útokem bonus k útočnému poškození na úkor vlastního zdraví. Navíc si každým zabitím libovolné jednotky trvale zvýší maximální hodnotu zdraví.",
+            "description": "Přepnutí: Sionovo útočné poškození se zvýší o 25/35/45/55/65 bodů a za každou zabitou jednotku získá trvale 1/1.5/2/2.5/3 k maximálnímu zdraví. V případě šampionů, velkých poskoků a velkých příšer je tento bonus dvojnásobný.\nCelkové získané zdraví: +@f1@",
+            "markup": "<toggle>Přepnutí: </toggle>Sionovo <physicalDamage>útočné poškození</physicalDamage> se zvýší o <number of=\"BonusDamage\">25/35/45/55/65</number> bodů a za každou zabitou jednotku získá trvale <scaleHealth><number of=\"HPGainReduced\">1/1.5/2/2.5/3</number> k maximálnímu zdraví</scaleHealth>. V případě šampionů, velkých poskoků a velkých příšer je tento bonus dvojnásobný.<br><br><scaleHealth>Celkové získané zdraví: +@f1@</scaleHealth>",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Zdraví při zabití",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Zdraví pro seslání",
+                    "text": "6/8/10/12/14"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "HPGainBase": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "HPGainReduced": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "HealthCost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ]
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SionR",
+            "name": "Kanibalismus",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_cannibalism.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                100
+            ],
+            "summary": "Sion při každém útoku spotřebuje část životní síly svých nepřátel, čímž vyléčí sebe a okolní spojence. Vůně krve také obnovuje Sionovu horlivost a zvyšuje mu rychlost útoků.",
+            "description": "Sion získá na 20 sek. 50/75/100% k léčení útoky a 50% k rychlosti útoků. Sionovy základní útoky navíc léčí okolní spojence ve výši 25/37.5/50% způsobeného poškození.",
+            "markup": "Sion získá na <number of=\"BuffDuration\">20</number> sek. <lifeSteal><number of=\"LifestealPercent\" times=\"100\" unit=\"%\">50/75/100%</number> k léčení útoky</lifeSteal> a <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">50%</number> k rychlosti útoků</attackSpeed>. Sionovy základní útoky navíc <healing>léčí</healing> okolní spojence ve výši <number of=\"HealPercent\" times=\"100\" unit=\"%\">25/37.5/50%</number> způsobeného poškození.",
+            "levelUp": [
+                {
+                    "name": "Léčení spojence",
+                    "text": "25/37.5/50%"
+                },
+                {
+                    "name": "Léčení útoky",
+                    "text": "50/75/100%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    20
+                ],
+                "HealPercent": [
+                    0.25,
+                    0.375,
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.5,
+                    0.75,
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Odolnost",
+        "Omezující efekty"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SionBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SionCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower2",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

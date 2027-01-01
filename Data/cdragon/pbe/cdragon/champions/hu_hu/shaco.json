@@ -1,0 +1,1561 @@
+{
+    "id": 35,
+    "alias": "Shaco",
+    "name": "Shaco",
+    "title": "a démoni bohóc",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/35.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 297,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ShacoPassive",
+            "name": "Hátbaszúrás",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "Shaco alaptámadása és a Mérgezett dobókés hátbatámadás esetén további sebzést okoz.",
+            "description": "Hátbatámadás esetén\n• Shaco támadásai további 20–35 (Szint 1–18) (+20% bónusz sebzés) fizikai sebzést okoznak, és kritikus csapást eredményezhetnek.\n• Mérgezett dobókés további 15–30 (Szint 1–18) (+10% varázserő) (+10% bónusz sebzés) varázssebzést okoz, ami 22.5–45 (Szint 1–18) (+15% varázserő) (+15% bónusz sebzés) varázssebzésre nő, ha a célpont életereje 30% alatt van.",
+            "markup": "Hátbatámadás esetén <li>Shaco támadásai további <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Szint 1–18) (+20% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoznak, és kritikus csapást eredményezhetnek.<li><spellName>Mérgezett dobókés</spellName> további <magicDamage><number of=\"ShivDamage\">15–30 (Szint 1–18) (+10% varázserő) (+10% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, ami <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Szint 1–18) (+15% varázserő) (+15% bónusz sebzés)</number> varázssebzésre</magicDamage> nő, ha a célpont életereje 30% alatt van.",
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackBonusADRatio": [
+                    0.2
+                ],
+                "CloneMult": [
+                    0.75
+                ],
+                "MonsterCritMod": [
+                    2
+                ],
+                "PerUnitCD": [
+                    3
+                ],
+                "ShivExecuteDamagePercent": [
+                    1.5
+                ],
+                "ShivSlowAmount": [
+                    -0.4
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicAttackDamage": {
+                    "text": "20–35 (Szint 1–18) (+20% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bónusz sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageTooltip": {
+                    "text": "200% sebzés (+40% varázserő) (+100% sebzés × kritikus csapás bónusz sebzése)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% sebzés",
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% sebzés × kritikus csapás bónusz sebzése",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamage": {
+                    "text": "15–30 (Szint 1–18) (+10% varázserő) (+10% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15.8824,
+                                16.7647,
+                                17.6471,
+                                18.5294,
+                                19.4118,
+                                20.2941,
+                                21.1765,
+                                22.0588,
+                                22.9412,
+                                23.8235,
+                                24.7059,
+                                25.5882,
+                                26.4706,
+                                27.3529,
+                                28.2353,
+                                29.1176,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% varázserő",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% bónusz sebzés",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamageExecute": {
+                    "text": "22.5–45 (Szint 1–18) (+15% varázserő) (+15% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22.5,
+                                23.8235,
+                                25.1471,
+                                26.4706,
+                                27.7941,
+                                29.1176,
+                                30.4412,
+                                31.7647,
+                                33.0882,
+                                34.4118,
+                                35.7353,
+                                37.0588,
+                                38.3824,
+                                39.7059,
+                                41.0294,
+                                42.3529,
+                                43.6765,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% varázserő",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% bónusz sebzés",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Szint 1–18) (+40% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% bónusz sebzés",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hátbatámadás esetén\n• Shaco támadásai további 20–35 (Szint 1–18) (+40% bónusz sebzés) fizikai sebzést okoznak, és kritikus csapást eredményezhetnek.\n• Mérgezett dobókés további 15–30 (Szint 1–18) (+10% varázserő) (+10% bónusz sebzés) varázssebzést okoz, ami 22.5–45 (Szint 1–18) (+15% varázserő) (+15% bónusz sebzés) varázssebzésre nő, ha a célpont életereje 30% alatt van.",
+                    "markup": "Hátbatámadás esetén <li>Shaco támadásai további <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Szint 1–18) (+40% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoznak, és kritikus csapást eredményezhetnek.<li><spellName>Mérgezett dobókés</spellName> további <magicDamage><number of=\"ShivDamage\">15–30 (Szint 1–18) (+10% varázserő) (+10% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, ami <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Szint 1–18) (+15% varázserő) (+15% bónusz sebzés)</number> varázssebzésre</magicDamage> nő, ha a célpont életereje 30% alatt van."
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Szint 1–18) (+40% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% bónusz sebzés",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hátbatámadás esetén\n• Shaco támadásai további 20–35 (Szint 1–18) (+40% bónusz sebzés) fizikai sebzést okoznak, és kritikus csapást eredményezhetnek.\n• Mérgezett dobókés további 15–30 (Szint 1–18) (+10% varázserő) (+10% bónusz sebzés) varázssebzést okoz, ami 22.5–45 (Szint 1–18) (+15% varázserő) (+15% bónusz sebzés) varázssebzésre nő, ha a célpont életereje 30% alatt van.",
+                    "markup": "Hátbatámadás esetén <li>Shaco támadásai további <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Szint 1–18) (+40% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoznak, és kritikus csapást eredményezhetnek.<li><spellName>Mérgezett dobókés</spellName> további <magicDamage><number of=\"ShivDamage\">15–30 (Szint 1–18) (+10% varázserő) (+10% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, ami <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Szint 1–18) (+15% varázserő) (+15% bónusz sebzés)</number> varázssebzésre</magicDamage> nő, ha a célpont életereje 30% alatt van."
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Szint 1–18) (+40% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% bónusz sebzés",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hátbatámadás esetén\n• Shaco támadásai további 20–35 (Szint 1–18) (+40% bónusz sebzés) fizikai sebzést okoznak, és kritikus csapást eredményezhetnek.\n• Mérgezett dobókés további 15–30 (Szint 1–18) (+10% varázserő) (+10% bónusz sebzés) varázssebzést okoz, ami 22.5–45 (Szint 1–18) (+15% varázserő) (+15% bónusz sebzés) varázssebzésre nő, ha a célpont életereje 30% alatt van.",
+                    "markup": "Hátbatámadás esetén <li>Shaco támadásai további <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Szint 1–18) (+40% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoznak, és kritikus csapást eredményezhetnek.<li><spellName>Mérgezett dobókés</spellName> további <magicDamage><number of=\"ShivDamage\">15–30 (Szint 1–18) (+10% varázserő) (+10% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, ami <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Szint 1–18) (+15% varázserő) (+15% bónusz sebzés)</number> varázssebzésre</magicDamage> nő, ha a célpont életereje 30% alatt van."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Deceive",
+            "name": "Megtévesztés",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Shaco lopakodni kezd, és azonnal a célterületre teleportál.\nLopakodás közben az első alaptámadása felerősített támadás lesz, bónusz sebzést okoz, és ha hátulról viszi be, kritikus csapásnak számít.",
+            "description": "Shaco teleportál, és 2.5/2.75/3/3.25/3.5 másodpercig lopakodik. A Cimbi a dobozban vagy Hallucináció képesség használata nem töri meg a lopakodást.\nShaco következő támadása lopakodás közben további 25/35/45/55/65 (+60% bónusz sebzés) fizikai sebzést okoz. Ha hátulról támad, a támadás kritikus csapás lesz, és 160% sebzést okoz.",
+            "details": "A támadás bónusz sebzése kritikus találatot eredményezhet.\nA lopakodó egységeket csak tornyok vagy az Igazlátás fedheti fel.",
+            "markup": "Shaco teleportál, és <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> másodpercig <keywordStealth>lopakodik</keywordStealth>. A <spellName>Cimbi a dobozban</spellName> vagy <spellName>Hallucináció</spellName> képesség használata nem töri meg a <keywordStealth>lopakodást</keywordStealth>.<br><br>Shaco következő támadása <keywordStealth>lopakodás</keywordStealth> közben további <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+60% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz. Ha hátulról támad, a támadás kritikus csapás lesz, és <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> sebzést okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Láthatatlanság időtartama",
+                    "text": "2.5/2.75/3/3.25/3.5"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "13/12.5/12/11.5/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "CDRefund": [
+                    2.5
+                ],
+                "ExtraAATime": [
+                    0.25
+                ],
+                "NonCritBackstabMod": [
+                    0.6
+                ],
+                "PseudoCastTime": [
+                    0.125
+                ],
+                "StealthDuration": [
+                    2.5,
+                    2.75,
+                    3,
+                    3.25,
+                    3.5
+                ]
+            },
+            "formulas": {
+                "QCritDamageMod": {
+                    "text": "160%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "120%",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/35/45/55/65 (+60% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bónusz sebzés",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% bónusz sebzés",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco teleportál, és 2.5/2.75/3/3.25/3.5 másodpercig lopakodik. A Cimbi a dobozban vagy Hallucináció képesség használata nem töri meg a lopakodást.\nShaco következő támadása lopakodás közben további 25/35/45/55/65 (+85% bónusz sebzés) fizikai sebzést okoz. Ha hátulról támad, a támadás kritikus csapás lesz, és 160% sebzést okoz.",
+                    "markup": "Shaco teleportál, és <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> másodpercig <keywordStealth>lopakodik</keywordStealth>. A <spellName>Cimbi a dobozban</spellName> vagy <spellName>Hallucináció</spellName> képesség használata nem töri meg a <keywordStealth>lopakodást</keywordStealth>.<br><br>Shaco következő támadása <keywordStealth>lopakodás</keywordStealth> közben további <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz. Ha hátulról támad, a támadás kritikus csapás lesz, és <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> sebzést okoz."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            45,
+                            65,
+                            85,
+                            105,
+                            125
+                        ],
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "45/65/85/105/125 (+85% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        65,
+                                        85,
+                                        105,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% bónusz sebzés",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco teleportál, és 2.5/2.75/3/3.25/3.5 másodpercig lopakodik. A Cimbi a dobozban vagy Hallucináció képesség használata nem töri meg a lopakodást.\nShaco következő támadása lopakodás közben további 45/65/85/105/125 (+85% bónusz sebzés) fizikai sebzést okoz. Ha hátulról támad, a támadás kritikus csapás lesz, és 160% sebzést okoz.",
+                    "markup": "Shaco teleportál, és <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> másodpercig <keywordStealth>lopakodik</keywordStealth>. A <spellName>Cimbi a dobozban</spellName> vagy <spellName>Hallucináció</spellName> képesség használata nem töri meg a <keywordStealth>lopakodást</keywordStealth>.<br><br>Shaco következő támadása <keywordStealth>lopakodás</keywordStealth> közben további <physicalDamage><number of=\"TotalDamage\">45/65/85/105/125 (+85% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz. Ha hátulról támad, a támadás kritikus csapás lesz, és <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> sebzést okoz."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% bónusz sebzés",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco teleportál, és 2.5/2.75/3/3.25/3.5 másodpercig lopakodik. A Cimbi a dobozban vagy Hallucináció képesség használata nem töri meg a lopakodást.\nShaco következő támadása lopakodás közben további 25/35/45/55/65 (+85% bónusz sebzés) fizikai sebzést okoz. Ha hátulról támad, a támadás kritikus csapás lesz, és 160% sebzést okoz.",
+                    "markup": "Shaco teleportál, és <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> másodpercig <keywordStealth>lopakodik</keywordStealth>. A <spellName>Cimbi a dobozban</spellName> vagy <spellName>Hallucináció</spellName> képesség használata nem töri meg a <keywordStealth>lopakodást</keywordStealth>.<br><br>Shaco következő támadása <keywordStealth>lopakodás</keywordStealth> közben további <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz. Ha hátulról támad, a támadás kritikus csapás lesz, és <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> sebzést okoz."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "JackInTheBox",
+            "name": "Cimbi a dobozban",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                65,
+                60,
+                55,
+                50
+            ],
+            "costText": "70/65/60/55/50 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Shaco egy láthatatlan, élő Cimbi a dobozbant hoz létre. Ha aktiválják, megrémíti és megtámadja a közeli ellenfeleket.",
+            "description": "Shaco létrehoz egy csapdát, amely 2 másodperc elteltével láthatatlanná válik, és 40 (+10% varázserő) másodpercig marad meg. Ha egy ellenfél a közelébe ér vagy felfedik, aktiválódik, és 0.5/0.75/1/1.25/1.5 másodpercre megrémíti a közelben tartózkodó ellenséges hősöket, illetve 2 másodpercre a minionokat és a dzsungelszörnyeket.\nAz aktiválódását követően a csapda 5 másodpercig tüzel a közelben lévő összes ellenfélre, és 10/15/20/25/30 (+10% varázserő) varázssebzést, illetve egyetlen kiszemelt célpont esetén 25/40/55/70/85 (+15% varázserő) sebzést okoz.\nA Cimbi a dobozban támadásai további 20/35/50/65/80 sebzést okoznak szörnyeknek.",
+            "markup": "Shaco létrehoz egy csapdát, amely <number of=\"ArmTime\">2</number> másodperc elteltével láthatatlanná válik, és <number of=\"TrapDuration\">40 (+10% varázserő)</number> másodpercig marad meg. Ha egy ellenfél a közelébe ér vagy felfedik, aktiválódik, és <number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number> másodpercre <status>megrémíti</status> a közelben tartózkodó ellenséges hősöket, illetve <number of=\"MinionFearDuration\">2</number> másodpercre a minionokat és a dzsungelszörnyeket.<br><br>Az aktiválódását követően a csapda 5 másodpercig tüzel a közelben lévő összes ellenfélre, és <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% varázserő)</number> varázssebzést</magicDamage>, illetve egyetlen kiszemelt célpont esetén <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% varázserő)</number> sebzést</magicDamage> okoz.<br><br>A Cimbi a dobozban támadásai további <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage> sebzést okoznak szörnyeknek.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Szörnyek elleni bónusz sebzés",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Félelem időtartama",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "70/65/60/55/50"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmTime": [
+                    2
+                ],
+                "BoxDuration": [
+                    40
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinionFearDuration": [
+                    2
+                ],
+                "MonsterBonusDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "STBaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "WAoEAPRatio": [
+                    0.1
+                ],
+                "WSingleTargetAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/15/20/25/30 (+10% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% varázserő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/40/55/70/85 (+15% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% varázserő",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TrapDuration": {
+                    "text": "40 (+10% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% varázserő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "FearDuration": [
+                            0.5,
+                            0.625,
+                            0.75,
+                            0.875,
+                            1
+                        ],
+                        "MaxTraps": [
+                            6
+                        ]
+                    },
+                    "description": "Shaco létrehoz egy csapdát, amely 2 másodperc elteltével láthatatlanná válik, és 40 (+10% varázserő) másodpercig marad meg. Ha egy ellenfél a közelébe ér vagy felfedik, aktiválódik, és 0.5/0.625/0.75/0.875/1 másodpercre megrémíti a közelben tartózkodó ellenséges hősöket, illetve 2 másodpercre a minionokat és a dzsungelszörnyeket.\nAz aktiválódását követően a csapda 5 másodpercig tüzel a közelben lévő összes ellenfélre, és 10/15/20/25/30 (+10% varázserő) varázssebzést, illetve egyetlen kiszemelt célpont esetén 25/40/55/70/85 (+15% varázserő) sebzést okoz.\nA Cimbi a dobozban támadásai további 20/35/50/65/80 sebzést okoznak szörnyeknek.",
+                    "markup": "Shaco létrehoz egy csapdát, amely <number of=\"ArmTime\">2</number> másodperc elteltével láthatatlanná válik, és <number of=\"TrapDuration\">40 (+10% varázserő)</number> másodpercig marad meg. Ha egy ellenfél a közelébe ér vagy felfedik, aktiválódik, és <number of=\"FearDuration\">0.5/0.625/0.75/0.875/1</number> másodpercre <status>megrémíti</status> a közelben tartózkodó ellenséges hősöket, illetve <number of=\"MinionFearDuration\">2</number> másodpercre a minionokat és a dzsungelszörnyeket.<br><br>Az aktiválódását követően a csapda 5 másodpercig tüzel a közelben lévő összes ellenfélre, és <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% varázserő)</number> varázssebzést</magicDamage>, illetve egyetlen kiszemelt célpont esetén <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% varázserő)</number> sebzést</magicDamage> okoz.<br><br>A Cimbi a dobozban támadásai további <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage> sebzést okoznak szörnyeknek."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TwoShivPoison",
+            "name": "Mérgezett dobókés",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Shaco dobókései passzívan mérgezik az eltalált ellenfeleket, és csökkentik a mozgási sebességüket. Shaco a dobókések elhajításával sebzést okozhat, és mérgezi a célpontot. Az eldobott tőr bónusz sebzést okoz, ha a célpont életereje kevesebb, mint 30%.",
+            "description": "Passzív: amíg a képesség nem tölt, Shaco alaptámadásai 2 másodpercre 20/22.5/25/27.5/30%-kal lassítják a célpontot.\nAktív: Shaco elhajít egy tőrt, amely 70/95/120/145/170 (+60% varázserő) (+80% bónusz sebzés) varázssebzést okoz, és 3 másodpercre 20/22.5/25/27.5/30%-kal lassítja a célpontot. A kevesebb mint 30% életerővel rendelkező célpontoknak a tőr 105/142.5/180/217.5/255 (+90% varázserő) (+120% bónusz sebzés) sebzést okoz.",
+            "markup": "<spellPassive>Passzív:</spellPassive> amíg a képesség nem tölt, Shaco alaptámadásai <number of=\"SlowDurationPassive\">2</number> másodpercre <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>-kal <status>lassítják</status> a célpontot.<br><br><spellActive>Aktív:</spellActive> Shaco elhajít egy tőrt, amely <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% varázserő) (+80% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, és <number of=\"SlowDurationActive\">3</number> másodpercre <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>-kal <status>lassítja</status> a célpontot. A kevesebb mint <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> életerővel rendelkező célpontoknak a tőr <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% varázserő) (+120% bónusz sebzés)</number> sebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "ExecuteDamagePercent": [
+                    1.5
+                ],
+                "ExecuteHealthThreshold": [
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.225,
+                    -0.25,
+                    -0.275,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+60% varázserő) (+80% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bónusz sebzés",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalExecuteDamage": {
+                    "text": "105/142.5/180/217.5/255 (+90% varázserő) (+120% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                142.5,
+                                180,
+                                217.5,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% bónusz sebzés",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% varázserő) (+100% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% varázserő",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bónusz sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% varázserő) (+150% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% varázserő",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% bónusz sebzés",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: amíg a képesség nem tölt, Shaco alaptámadásai 2 másodpercre 20/22.5/25/27.5/30%-kal lassítják a célpontot.\nAktív: Shaco elhajít egy tőrt, amely 70/95/120/145/170 (+60% varázserő) (+100% bónusz sebzés) varázssebzést okoz, és 3 másodpercre 20/22.5/25/27.5/30%-kal lassítja a célpontot. A kevesebb mint 30% életerővel rendelkező célpontoknak a tőr 105/142.5/180/217.5/255 (+90% varázserő) (+150% bónusz sebzés) sebzést okoz.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> amíg a képesség nem tölt, Shaco alaptámadásai <number of=\"SlowDurationPassive\">2</number> másodpercre <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>-kal <status>lassítják</status> a célpontot.<br><br><spellActive>Aktív:</spellActive> Shaco elhajít egy tőrt, amely <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% varázserő) (+100% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, és <number of=\"SlowDurationActive\">3</number> másodpercre <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>-kal <status>lassítja</status> a célpontot. A kevesebb mint <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> életerővel rendelkező célpontoknak a tőr <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% varázserő) (+150% bónusz sebzés)</number> sebzést</magicDamage> okoz."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+50% varázserő) (+100% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bónusz sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+75% varázserő) (+150% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% varázserő",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% bónusz sebzés",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: amíg a képesség nem tölt, Shaco alaptámadásai 2 másodpercre 20/22.5/25/27.5/30%-kal lassítják a célpontot.\nAktív: Shaco elhajít egy tőrt, amely 70/95/120/145/170 (+50% varázserő) (+100% bónusz sebzés) varázssebzést okoz, és 3 másodpercre 20/22.5/25/27.5/30%-kal lassítja a célpontot. A kevesebb mint 30% életerővel rendelkező célpontoknak a tőr 105/142.5/180/217.5/255 (+75% varázserő) (+150% bónusz sebzés) sebzést okoz.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> amíg a képesség nem tölt, Shaco alaptámadásai <number of=\"SlowDurationPassive\">2</number> másodpercre <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>-kal <status>lassítják</status> a célpontot.<br><br><spellActive>Aktív:</spellActive> Shaco elhajít egy tőrt, amely <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+50% varázserő) (+100% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, és <number of=\"SlowDurationActive\">3</number> másodpercre <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>-kal <status>lassítja</status> a célpontot. A kevesebb mint <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> életerővel rendelkező célpontoknak a tőr <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+75% varázserő) (+150% bónusz sebzés)</number> sebzést</magicDamage> okoz."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% varázserő) (+100% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% varázserő",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bónusz sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% varázserő) (+150% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% varázserő",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% bónusz sebzés",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: amíg a képesség nem tölt, Shaco alaptámadásai 2 másodpercre 20/22.5/25/27.5/30%-kal lassítják a célpontot.\nAktív: Shaco elhajít egy tőrt, amely 70/95/120/145/170 (+60% varázserő) (+100% bónusz sebzés) varázssebzést okoz, és 3 másodpercre 20/22.5/25/27.5/30%-kal lassítja a célpontot. A kevesebb mint 30% életerővel rendelkező célpontoknak a tőr 105/142.5/180/217.5/255 (+90% varázserő) (+150% bónusz sebzés) sebzést okoz.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> amíg a képesség nem tölt, Shaco alaptámadásai <number of=\"SlowDurationPassive\">2</number> másodpercre <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>-kal <status>lassítják</status> a célpontot.<br><br><spellActive>Aktív:</spellActive> Shaco elhajít egy tőrt, amely <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% varázserő) (+100% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, és <number of=\"SlowDurationActive\">3</number> másodpercre <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>-kal <status>lassítja</status> a célpontot. A kevesebb mint <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> életerővel rendelkező célpontoknak a tőr <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% varázserő) (+150% bónusz sebzés)</number> sebzést</magicDamage> okoz."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HallucinateFull",
+            "name": "Hallucináció",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Shaco egy másolatot hoz létre maga mellett, ami megtámadhatja a közelében tartózkodó ellenfeleket (a tornyoknak csökkentett sebzést okoz). Halálakor a másolat felrobban, három Cimbi a dobozbant hagy hátra, és megsebzi a közelben lévő ellenfeleket.",
+            "description": "Shaco rövid időre eltűnik, majd egy klónnal bukkan fel újra, amely 18 másodpercig marad aktív, és a halálakor felrobban, amivel 150/225/300 (+70% varázserő) varázssebzést okoz, és három kicsi Cimbi a dobozbant hagy hátra, amelyek azonnal aktiválódnak. A klón Shaco sebzésének 60%-át okozza, és 50%-kal nagyobb sebzést szenved el.\nA kicsi Cimbi a dobozban 10/20/30 (+10% varázserő) varázssebzést, vagy ha csak egy ellenfélre lő, 25/50/75 (+15% varázserő) varázssebzést okoz, és 1 másodpercre rémületet kelt.",
+            "details": "A klón az alt billentyű lenyomásával és az egér jobb gombjával vagy a képesség újraaktiválásával irányítható.",
+            "markup": "Shaco rövid időre eltűnik, majd egy klónnal bukkan fel újra, amely <number of=\"CloneLifetime\">18</number> másodpercig marad aktív, és a halálakor felrobban, amivel <magicDamage><number of=\"ExplosionTotalDamage\">150/225/300 (+70% varázserő)</number> varázssebzést</magicDamage> okoz, és három kicsi <spellName>Cimbi a dobozbant</spellName> hagy hátra, amelyek azonnal aktiválódnak. A klón Shaco sebzésének <number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number>-át okozza, és <number of=\"CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number>-kal nagyobb sebzést szenved el.<br><br>A kicsi <spellName>Cimbi a dobozban</spellName> <magicDamage><number of=\"AoEDamage\">10/20/30 (+10% varázserő)</number> varázssebzést</magicDamage>, vagy ha csak egy ellenfélre lő, <magicDamage><number of=\"STDamage\">25/50/75 (+15% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"BoxFearDuration\">1</number> másodpercre <status>rémületet</status> kelt.<br>",
+            "levelUp": [
+                {
+                    "name": "Sebzés halál esetén",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Kis dobozok sebzése",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    20,
+                    30
+                ],
+                "BoxArmTime": [
+                    2
+                ],
+                "BoxFearDuration": [
+                    1
+                ],
+                "BoxLifetime": [
+                    6
+                ],
+                "CloneAADamagePercent": [
+                    0.6
+                ],
+                "CloneIncomingDamagePercent": [
+                    0.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "STBaseDamage": [
+                    25,
+                    50,
+                    75
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/20/30 (+10% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% varázserő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionTotalDamage": {
+                    "text": "150/225/300 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/50/75 (+15% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% varázserő",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "HallucinateGuide",
+                    "name": "Parancs: Hallucináció",
+                    "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "Nincs költsége",
+                    "range": [
+                        20000
+                    ],
+                    "description": "Shaco utasítja a klónját, hogy menjen egy adott helyre, vagy támadjon meg egy ellenfelet.\nA klón legfeljebb 18 másodpercig marad aktív, és halálakor felrobban, 150/225/300 (+70% varázserő) varázssebzést okozva a közeli ellenfeleknek, emellett három kicsi Cimbi a dobozbant hagy hátra.\n• A kicsi dobozok 10/20/30 (+10% varázserő) varázssebzést, vagy ha egyetlen célpontot támadnak, 25/50/75 (+15% varázserő) varázssebzést okoznak, és 1 másodpercig rémületet keltenek az ellenfelekben.\n• A klón Shaco sebzésének 60%-át okozza, és 50%-kal nagyobb sebzést szenved el.\nA klón az Alt billentyű lenyomásával és az egér jobb gombjával vagy a képesség újraaktiválásával irányítható.",
+                    "markup": "Shaco utasítja a klónját, hogy menjen egy adott helyre, vagy támadjon meg egy ellenfelet.<br><br>A klón legfeljebb <number of=\"HallucinateFull:CloneLifetime\">18</number> másodpercig marad aktív, és halálakor felrobban, <magicDamage><number of=\"HallucinateFull:ExplosionTotalDamage\">150/225/300 (+70% varázserő)</number> varázssebzést</magicDamage> okozva a közeli ellenfeleknek, emellett három kicsi <spellName>Cimbi a dobozbant</spellName> hagy hátra.<ul><li>A kicsi dobozok <magicDamage><number of=\"HallucinateFull:AoEDamage\">10/20/30 (+10% varázserő)</number> varázssebzést</magicDamage>, vagy ha egyetlen célpontot támadnak, <magicDamage><number of=\"HallucinateFull:STDamage\">25/50/75 (+15% varázserő)</number> varázssebzést</magicDamage> okoznak, és <number of=\"HallucinateFull:BoxFearDuration\">1</number> másodpercig <status>rémületet</status> keltenek az ellenfelekben.</li><li>A klón Shaco sebzésének <number of=\"HallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number>-át okozza, és <number of=\"HallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number>-kal nagyobb sebzést szenved el.</li></ul><br>A klón az Alt billentyű lenyomásával és az egér jobb gombjával vagy a képesség újraaktiválásával irányítható.",
+                    "formulas": {
+                        "HallucinateFull:AoEDamage": {
+                            "text": "10/20/30 (+10% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% varázserő",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:BoxFearDuration": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneAADamagePercent": {
+                            "text": "0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:ExplosionTotalDamage": {
+                            "text": "150/225/300 (+70% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% varázserő",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:STDamage": {
+                            "text": "25/50/75 (+15% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% varázserő",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Láthatatlanság",
+        "Idézés"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02289
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

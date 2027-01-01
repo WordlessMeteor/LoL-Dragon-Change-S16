@@ -1,0 +1,1414 @@
+{
+    "id": 350,
+    "alias": "Yuumi",
+    "name": "Yuumi",
+    "title": "a varázsmacska",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/350.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 425,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 69,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 25,
+        "magicResistPerLevel": 1.1,
+        "mana": 440,
+        "manaPerLevel": 45,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YuumiP",
+            "name": "Macskabarátság",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip2.png",
+            "ranks": 1,
+            "summary": "Amikor egy támadással vagy képességgel eltalál egy ellenséges hőst, Yuumi időnként gyógyítja magát és a következő szövetségest, akihez Csatlakozik.\nCsatlakozott állapotban Yuumi különleges köteléket alakít ki a szövetségeseivel. A legerősebb kötelékkel rendelkező szövetséges felerősíti Yuumi képességeit, amíg Yuumi hozzá Csatlakozik.",
+            "description": "Amikor Yuumi támadásai vagy képességei eltalálnak egy ellenséges hőst, 20–110 (Szint 1–18) (+30% varázserő) életerőt nyer vissza. Ha Yuumi ezután 4 másodpercen belül Csatlakozik egy szövetségeshez, őt is gyógyítani fogja. A hatásnak 20–3 (Szint 1–18) másodperces töltési ideje van.\nAmíg Csatlakozott állapotban van, Yuumi Barátság jelzőket szerez a szövetségessel, amikor megölnek egy hőst vagy miniont. A legtöbb Barátság jelzővel bíró hős lesz a Legjobb barátja, aki bónusz hatásokat biztosít Yuumi képességeinek, amikor hozzá Csatlakozik.\nA gyógyítás automatikusan aktiválódik, ha Yuumi már Csatlakozott egy szövetségeshez.",
+            "markup": "Amikor Yuumi támadásai vagy képességei eltalálnak egy ellenséges hőst, <healing><health><number of=\"HealAmount\">20–110 (Szint 1–18) (+30% varázserő)</number> életerőt</health></healing> nyer vissza. Ha Yuumi ezután <number of=\"HealDelayTime\">4</number> másodpercen belül <keywordMajor>Csatlakozik</keywordMajor> egy szövetségeshez, őt is <heal>gyógyítani</heal> fogja. A hatásnak <number of=\"PassiveCooldown\">20–3 (Szint 1–18)</number> másodperces töltési ideje van.<br><br>Amíg <keywordMajor>Csatlakozott</keywordMajor> állapotban van, Yuumi <keywordMajor>Barátság</keywordMajor> jelzőket szerez a szövetségessel, amikor megölnek egy hőst vagy miniont. A legtöbb <keywordMajor>Barátság</keywordMajor> jelzővel bíró hős lesz a <keywordMajor>Legjobb barátja</keywordMajor>, aki bónusz hatásokat biztosít Yuumi képességeinek, amikor hozzá <keywordMajor>Csatlakozik</keywordMajor>. <br><br><rules>A gyógyítás automatikusan aktiválódik, ha Yuumi már Csatlakozott egy szövetségeshez.</rules>",
+            "values": {
+                "HealDelayTime": [
+                    4
+                ],
+                "MinionKillCompanionship": [
+                    2
+                ],
+                "PityTimer": [
+                    6
+                ],
+                "TakedownCompanionship": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "20–110 (Szint 1–18) (+30% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                25.2941,
+                                30.5882,
+                                35.8824,
+                                41.1765,
+                                46.4706,
+                                51.7647,
+                                57.0588,
+                                62.3529,
+                                67.6471,
+                                72.9412,
+                                78.2353,
+                                83.5294,
+                                88.8235,
+                                94.1176,
+                                99.4118,
+                                104.706,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "20–3 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                19,
+                                18,
+                                17,
+                                16,
+                                15,
+                                14,
+                                13,
+                                12,
+                                11,
+                                10,
+                                9,
+                                8,
+                                7,
+                                6,
+                                5,
+                                4,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{656dde8a}": {
+                    "text": "50",
+                    "parts": [
+                        {
+                            "values": [
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YuumiPHealMis",
+                    "speed": 1500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YuumiQ",
+            "name": "Kóborló lövedék",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiq.png",
+            "ranks": 6,
+            "cooldown": [
+                6.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "50/55/60/65/70/75 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi kilő egy lövedéket, amely megsebzi és lelassítja az első eltalált ellenfelet. Ha legalább 1,35 másodperc telt el a kilövése óta, megnövelt sebzést és lassítást okoz. Amíg a Legjobb barátjával van, mindig a megnövelt lassítást okozza, és bónusz találati sebzést biztosít a szövetségesének.\nCsatlakozott állapotban a lövedéket rövid ideig irányítani lehet az egérmutatóval.",
+            "description": "Yuumi egy kóborló lövedéket idéz meg, amely 60/95/130/165/200/235 (+20% varázserő) varázssebzést okoz az első eltalált ellenfélnek, és 20%-kal lelassítja a célpontot.\nHa Csatlakozott állapotban süti el a képességet, Yuumi rövid ideig irányíthatja a lövedéket az egérrel, mielőtt felgyorsul, és egyenes vonalban kezd mozogni. A felgyorsult lövedék 80/135/190/245/300/355 (+30% varázserő) varázssebzést okoz, és 2 másodpercre 50/53/56/59/62/65%-kal lelassítja a célpontot.\nLegjobb barát bónusz: a Kóborló lövedék mindig a megnövelt lassítást okozza, és az eltalált ellenfelek 5 másodpercig találati 10/12/14/16/18/20 (+5% varázserő) varázssebzést szenvednek el.\nA bónusz találati sebzés 75%-kal növekedhet a szövetséges kritikus sebzési esélyétől függően.",
+            "markup": "Yuumi egy kóborló lövedéket idéz meg, amely <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+20% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek, és <number of=\"SlowAmount\" unit=\"%\">20%</number>-kal <status>lelassítja</status> a célpontot.<br><br>Ha <keywordMajor>Csatlakozott</keywordMajor> állapotban süti el a képességet, Yuumi rövid ideig irányíthatja a lövedéket az egérrel, mielőtt felgyorsul, és egyenes vonalban kezd mozogni. A felgyorsult lövedék <magicDamage><number of=\"TotalMissileDamageEmpowered\">80/135/190/245/300/355 (+30% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"EmpoweredSlowDuration\">2</number> másodpercre <number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number>-kal <status>lelassítja</status> a célpontot.<br><br><keywordMajor>Legjobb barát bónusz:</keywordMajor> a <spellName>Kóborló lövedék</spellName> mindig a megnövelt <status>lassítást</status> okozza, és az eltalált ellenfelek <number of=\"BuffDuration\">5</number> másodpercig <OnHit>találati </OnHit> <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% varázserő)</number> varázssebzést</magicDamage> szenvednek el.<br><br><rules>A bónusz találati sebzés <number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number>-kal növekedhet a szövetséges kritikus sebzési esélyétől függően.</rules>",
+            "levelUp": [
+                {
+                    "name": "Alapsebzés",
+                    "text": "60/95/130/165/200/235"
+                },
+                {
+                    "name": "Felerősített sebzés",
+                    "text": "80/135/190/245/300/355"
+                },
+                {
+                    "name": "Felerősített lassítás mértéke",
+                    "text": "50/53/56/59/62/65%"
+                },
+                {
+                    "name": "Találati sebzés",
+                    "text": "10/12/14/16/18/20"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "50/55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "AfterburnerSpeed": [
+                    950
+                ],
+                "AllyCritChanceMaxAmp": [
+                    0.75
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "EmpoweredAPRatio": [
+                    0.3
+                ],
+                "EmpoweredMissileDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300,
+                    355
+                ],
+                "EmpoweredSlowAmount": [
+                    50,
+                    53,
+                    56,
+                    59,
+                    62,
+                    65
+                ],
+                "EmpoweredSlowDuration": [
+                    2
+                ],
+                "InitialTimeDelay": [
+                    0.2
+                ],
+                "MissileDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200,
+                    235
+                ],
+                "MissileLifetime": [
+                    1.85
+                ],
+                "MissileStartingOffset": [
+                    75
+                ],
+                "OnHitBase": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "SlowAmount": [
+                    20
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "StartingSpeed": [
+                    650
+                ],
+                "TimeToAfterburners": [
+                    1.35
+                ]
+            },
+            "formulas": {
+                "OnHitDamageCalc": {
+                    "text": "10/12/14/16/18/20 (+5% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% varázserő",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "60/95/130/165/200/235 (+20% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% varázserő",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamageEmpowered": {
+                    "text": "80/135/190/245/300/355 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300,
+                                355
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.6
+                        ],
+                        "EmpoweredMissileDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMissileDamage": {
+                            "text": "60/95/130/165/200/235 (+40% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMissileDamageEmpowered": {
+                            "text": "100/160/220/280/340/400 (+60% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% varázserő",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi egy kóborló lövedéket idéz meg, amely 60/95/130/165/200/235 (+40% varázserő) varázssebzést okoz az első eltalált ellenfélnek, és 20%-kal lelassítja a célpontot.\nHa Csatlakozott állapotban süti el a képességet, Yuumi rövid ideig irányíthatja a lövedéket az egérrel, mielőtt felgyorsul, és egyenes vonalban kezd mozogni. A felgyorsult lövedék 100/160/220/280/340/400 (+60% varázserő) varázssebzést okoz, és 2 másodpercre 50/53/56/59/62/65%-kal lelassítja a célpontot.\nLegjobb barát bónusz: a Kóborló lövedék mindig a megnövelt lassítást okozza, és az eltalált ellenfelek 5 másodpercig találati 10/12/14/16/18/20 (+5% varázserő) varázssebzést szenvednek el.\nA bónusz találati sebzés 75%-kal növekedhet a szövetséges kritikus sebzési esélyétől függően.",
+                    "markup": "Yuumi egy kóborló lövedéket idéz meg, amely <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+40% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek, és <number of=\"SlowAmount\" unit=\"%\">20%</number>-kal <status>lelassítja</status> a célpontot.<br><br>Ha <keywordMajor>Csatlakozott</keywordMajor> állapotban süti el a képességet, Yuumi rövid ideig irányíthatja a lövedéket az egérrel, mielőtt felgyorsul, és egyenes vonalban kezd mozogni. A felgyorsult lövedék <magicDamage><number of=\"TotalMissileDamageEmpowered\">100/160/220/280/340/400 (+60% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"EmpoweredSlowDuration\">2</number> másodpercre <number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number>-kal <status>lelassítja</status> a célpontot.<br><br><keywordMajor>Legjobb barát bónusz:</keywordMajor> a <spellName>Kóborló lövedék</spellName> mindig a megnövelt <status>lassítást</status> okozza, és az eltalált ellenfelek <number of=\"BuffDuration\">5</number> másodpercig <OnHit>találati </OnHit> <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% varázserő)</number> varázssebzést</magicDamage> szenvednek el.<br><br><rules>A bónusz találati sebzés <number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number>-kal növekedhet a szövetséges kritikus sebzési esélyétől függően.</rules>"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YuumiQRelease",
+                    "name": "Megszakítás!",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "charges": [
+                        1
+                    ],
+                    "recharge": [
+                        14,
+                        13,
+                        12,
+                        11,
+                        10
+                    ],
+                    "range": [
+                        25000
+                    ],
+                    "summary": "Megszakítja a lövedék irányítását",
+                    "description": "A varázslat újraaktiválásakor a lövedék az aktuális irányba halad tovább.",
+                    "levelUp": [
+                        {
+                            "name": "Mozgási sebesség",
+                            "text": "35/40/45/50/55"
+                        },
+                        {
+                            "name": "Minimális alapgyógyítás",
+                            "text": "35/45/55/65/75"
+                        },
+                        {
+                            "name": "Töltet újratöltési ideje",
+                            "text": "14/13/12/11/10"
+                        }
+                    ],
+                    "values": {
+                        "HealAmountMin": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ],
+                        "HealAmountMultiplier": [
+                            2
+                        ],
+                        "MSAmount": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ],
+                        "MSDuration": [
+                            2
+                        ],
+                        "MaxHealThreshold": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "MinAmountToHeal": {
+                            "text": "35/45/55/65/75 (+20% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% varázserő",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "YuumiQCast",
+                            "movement": "guided",
+                            "speed": 100,
+                            "width": 60,
+                            "minSpeed": 50,
+                            "maxSpeed": 1200,
+                            "acceleration": 30,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "YuumiQSkillShot",
+                            "speed": 100,
+                            "width": 35,
+                            "castRange": [
+                                1150
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "YuumiQCast",
+                    "movement": "guided",
+                    "speed": 100,
+                    "width": 60,
+                    "minSpeed": 50,
+                    "maxSpeed": 1200,
+                    "acceleration": 30,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YuumiQSkillShot",
+                    "speed": 100,
+                    "width": 35,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YuumiW",
+            "name": "Örök barátok!",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+            "ranks": 5,
+            "costText": "Nincs költsége",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi a kijelölt szövetségeshez siet, és megcélozhatatlanná válik a tornyok kivételével mindenki számára. Amíg a Legjobb barátjával van, bónusz gyógyításra és pajzserőre tesz szert, ha szövetségese pedig gyógyítja magát az elért találatokkal.",
+            "description": "Passzív: amíg a Legjobb barátjával van, Yuumi további 4/5/6/7/8% gyógyításra és pajzserőre tesz szert, és a szövetségese 3/4/5/6/7 (+3% varázserő) életerőt gyógyul az elért találatokkal .\nAktív: Yuumi egy szövetséges hőshöz siet, és csatlakozik hozzá. Csatlakozott állapotában Yuumi követi a társa mozgását, és csak tornyok célozhatják meg.\nA Yuumit érő bénító hatások következtében a képesség 5 másodpercig töltődik.",
+            "details": "Ennek a képességnek a töltési ideje 10/5/0 (Szint 1/6/11) másodperc, de csatlakozott állapotban bármikor elsütheti, hogy új szövetségesre váltson, vagy leváljon az aktuális barátról.\nYuumi képességei a sajátja helyett a csatlakozott szövetséges pozícióját alkalmazzák.\nYuumi leválik, ha szövetségese az idézői Teleportot használja.",
+            "markup": "<spellPassive>Passzív:</spellPassive> amíg a <keywordMajor>Legjobb barátjával</keywordMajor> van, Yuumi további <keywordMajor><number of=\"HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number> gyógyításra és pajzserőre</keywordMajor> tesz szert, és a szövetségese <healing><number of=\"HealthOnHit\">3/4/5/6/7 (+3% varázserő)</number> életerőt</healing> gyógyul az elért <OnHit>találatokkal </OnHit>.<br><br><spellActive>Aktív:</spellActive> Yuumi egy szövetséges hőshöz siet, és <keywordMajor>csatlakozik</keywordMajor> hozzá. <keywordMajor>Csatlakozott</keywordMajor> állapotában Yuumi követi a társa mozgását, és csak tornyok célozhatják meg.<br><br>A Yuumit érő <status>bénító</status> hatások következtében a képesség <number of=\"CCAttachLockout\">5</number> másodpercig töltődik.",
+            "levelUp": [
+                {
+                    "name": "Gyógyítás találatkor",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Bónusz gyógyítás és pajzserő",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseHealthOnHit": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "CastForgivenessRange": [
+                    200
+                ],
+                "CastRange": [
+                    700
+                ],
+                "DashSpeed": [
+                    1300,
+                    1350,
+                    1400,
+                    1450,
+                    1500
+                ],
+                "HealAndShieldPower": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxBonusHealShieldPower": [
+                    0.15
+                ],
+                "MinBonusHealShieldPower": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AttachCooldown": {
+                    "text": "10/5/0 (Szint 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    ]
+                },
+                "CCAttachLockout": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealthOnHit": {
+                    "text": "3/4/5/6/7 (+3% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% varázserő",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "YuumiWAlly",
+                    "name": "Új terv",
+                    "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+                    "ranks": 5,
+                    "range": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "summary": "Yuumi a varázslat ismételt elsütésével egy másik szövetséges hőshöz siet, vagy leválik az aktuális szövetségesről.",
+                    "description": "Passzív: amíg a Legjobb barátjával van, Yuumi gyógyítása és pajzsereje 4/5/6/7/8%-kal nagyobb.\nA Legjobb barátja ezenkívül 3/4/5/6/7 (+3% varázserő) életerőt nyer vissza a találataival.\nAktív: Yuumi egy másik szövetséges hőshöz siet, vagy leválik az aktuális barátról.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> amíg a Legjobb barátjával van, Yuumi <keywordMajor>gyógyítása és pajzsereje</keywordMajor> <keywordMajor><number of=\"YuumiW:HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></keywordMajor>-kal nagyobb.<br><br>A <keywordMajor>Legjobb barátja</keywordMajor> ezenkívül <healing><number of=\"YuumiW:HealthOnHit\">3/4/5/6/7 (+3% varázserő)</number> életerőt</healing> nyer vissza a találataival.<br><br><spellActive>Aktív:</spellActive> Yuumi egy másik szövetséges hőshöz siet, vagy leválik az aktuális barátról.",
+                    "formulas": {
+                        "YuumiW:HealAndShieldPower": {
+                            "text": "0.04/0.05/0.06/0.07/0.08",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04,
+                                        0.05,
+                                        0.06,
+                                        0.07,
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "YuumiW:HealthOnHit": {
+                            "text": "3/4/5/6/7 (+3% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% varázserő",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "targeting": "targetOrLocation"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YuumiE",
+            "name": "Huss",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                500
+            ],
+            "summary": "Pajzsot von Yuumi köré, továbbá növeli a mozgási és a támadási sebességet. Csatlakozott állapotban átadja ezeket a hatásokat a szövetségesének.",
+            "description": "Yuumi 65/90/115/140/165 (+40% varázserő) sebzést elnyelő pajzsot von maga köré, valamint 25/27.5/30/32.5/35% (+8% / 100 varázserő) támadási sebességre tesz szert 3 másodpercre. Amíg a pajzs aktív, 20% mozgási sebességet kap.\nHa Yuumi Csatlakozott állapotban van, a képesség a szövetségesére hat, akinek visszatölt 20/24/28/32/36 manát is, ami legfeljebb 100%-kal nőhet a célpont hiányzó manájától függően.",
+            "markup": "Yuumi <shield><number of=\"TotalShielding\">65/90/115/140/165 (+40% varázserő)</number> sebzést</shield> elnyelő pajzsot von maga köré, valamint <attackSpeed><number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 varázserő)</number> támadási sebességre</attackSpeed> tesz szert <number of=\"MSDuration\">3</number> másodpercre. Amíg a pajzs aktív, <speed><number of=\"MSAmount\" unit=\"%\">20%</number> mozgási sebességet</speed> kap.<br><br>Ha Yuumi <keywordMajor>Csatlakozott</keywordMajor> állapotban van, a képesség a szövetségesére hat, akinek visszatölt <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> manát</magicDamage> is, ami legfeljebb <number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number>-kal nőhet a célpont hiányzó manájától függően.",
+            "levelUp": [
+                {
+                    "name": "Pajzs mértéke",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Támadási sebesség",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Visszatöltött mana",
+                    "text": "20/24/28/32/36"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedAmount": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "BaseShielding": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "MSAmount": [
+                    20
+                ],
+                "MSDuration": [
+                    3
+                ],
+                "ManaRestore": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "MaxManaPercIncrease": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalAttackSpeed": {
+                    "text": "25/27.5/30/32.5/35 (+8% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                27.5,
+                                30,
+                                32.5,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% varázserő",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalShielding": {
+                    "text": "65/90/115/140/165 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "BaseShielding": [
+                            100,
+                            125,
+                            150,
+                            175,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShielding": {
+                            "text": "100/125/150/175/200 (+40% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        125,
+                                        150,
+                                        175,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi 100/125/150/175/200 (+40% varázserő) sebzést elnyelő pajzsot von maga köré, valamint 25/27.5/30/32.5/35% (+8% / 100 varázserő) támadási sebességre tesz szert 3 másodpercre. Amíg a pajzs aktív, 20% mozgási sebességet kap.\nHa Yuumi Csatlakozott állapotban van, a képesség a szövetségesére hat, akinek visszatölt 20/24/28/32/36 manát is, ami legfeljebb 100%-kal nőhet a célpont hiányzó manájától függően.",
+                    "markup": "Yuumi <shield><number of=\"TotalShielding\">100/125/150/175/200 (+40% varázserő)</number> sebzést</shield> elnyelő pajzsot von maga köré, valamint <attackSpeed><number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 varázserő)</number> támadási sebességre</attackSpeed> tesz szert <number of=\"MSDuration\">3</number> másodpercre. Amíg a pajzs aktív, <speed><number of=\"MSAmount\" unit=\"%\">20%</number> mozgási sebességet</speed> kap.<br><br>Ha Yuumi <keywordMajor>Csatlakozott</keywordMajor> állapotban van, a képesség a szövetségesére hat, akinek visszatölt <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> manát</magicDamage> is, ami legfeljebb <number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number>-kal nőhet a célpont hiányzó manájától függően."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "R",
+            "spell": "YuumiR",
+            "name": "Az utolsó fejezet",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Yuumi varázsolni kezd, és öt hullámot idéz meg, amelyek megsebzik az ellenfeleket, és gyógyítják a szövetségeseket. A varázslás közben Yuumi szabadon mozoghat, csatlakozhat hősökhöz, és elsütheti a Huss! képességét. Ha a Legjobb barátjával van, a varázslat követi az egérmutatót.",
+            "description": "Yuumi 3.5 másodpercig varázsol, és 5 hullámot idéz meg, amelyek mindkét csapatra hatnak. Ha Yuumi csatlakozott állapotban aktiválja, az egérmutatóval eltérítheti a hullámokat.\nAz eltalált ellenfeleknek 75/125/175 (+25% varázserő) varázssebzést okoz, és 1.25 másodpercre 10%-kal lelassítja őket, ami hullámonként 10%-kal növekszik.\nA szövetséges hősök hullámonként 30/50/70 (+12% varázserő) életerőt nyernek vissza. A fel nem használt gyógyítás pajzzsá alakul.\nLegjobb barát bónusz: A Legjobb barát esetében a gyógyítás 39–57/65–95/91–133 (Szint 1–18) (+15.6–22.8% (Szint 1–18) varázserő) ÉP-re nő.\nAz Örök barátok! elsütésekor a további hullámok az aktuális irányba indulnak el.\nYuumi a varázslás közben szabadon mozoghat, és elsütheti a Huss! képességét.",
+            "details": "Az elsőt követő lövedékek 18.75/31.25/43.75 (+6.25% varázserő) varázssebzést okoznak. Egyetlen ellenfélnek legfeljebb 150/250/350 (+50% varázserő) varázssebzést okozhatnak.",
+            "markup": "Yuumi <number of=\"UltDuration\">3.5</number> másodpercig varázsol, és <number of=\"NumberOfWaves\">5</number> hullámot idéz meg, amelyek mindkét csapatra hatnak. Ha Yuumi <keywordMajor>csatlakozott</keywordMajor> állapotban aktiválja, az egérmutatóval eltérítheti a hullámokat.<br><br>Az eltalált ellenfeleknek <magicDamage><number of=\"TotalMissileDamage\">75/125/175 (+25% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"CCDuration\">1.25</number> másodpercre <number of=\"BaseSlow\" times=\"-100\" unit=\"%\">10%</number>-kal <status>lelassítja</status> őket, ami hullámonként <number of=\"BonusSlowPerWave\" times=\"-100\" unit=\"%\">10%</number>-kal növekszik.<br><br>A szövetséges hősök hullámonként <healing><number of=\"TotalHealPerWave\">30/50/70 (+12% varázserő)</number> életerőt</healing> nyernek vissza. A fel nem használt gyógyítás <shield>pajzzsá</shield> alakul.<br><br><keywordMajor>Legjobb barát bónusz:</keywordMajor> A <keywordMajor>Legjobb barát</keywordMajor> esetében a gyógyítás <healing><number of=\"EnhancedHealPerWave\">39–57/65–95/91–133 (Szint 1–18) (+15.6–22.8% (Szint 1–18) varázserő)</number> ÉP-re</healing> nő.<br><br><rules>Az <spellName>Örök barátok!</spellName> elsütésekor a további hullámok az aktuális irányba indulnak el.<br>Yuumi a varázslás közben szabadon mozoghat, és elsütheti a <spellName>Huss!</spellName> képességét.</rules><br>",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Alapsebzés lövedékenként",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Alapgyógyítás hullámonként",
+                    "text": "30/50/70"
+                }
+            ],
+            "values": {
+                "BaseHealPerWave": [
+                    30,
+                    50,
+                    70
+                ],
+                "BaseMissileDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "BaseSlow": [
+                    -0.1
+                ],
+                "BonusSlowPerWave": [
+                    -0.1
+                ],
+                "CCDuration": [
+                    1.25
+                ],
+                "DegreesPerTick": [
+                    10
+                ],
+                "MissileSlowPercent": [
+                    -0.4
+                ],
+                "MultiMissileReduction": [
+                    0.25
+                ],
+                "NumberOfWaves": [
+                    5
+                ],
+                "OvershieldBonusDuration": [
+                    1.5
+                ],
+                "SpaceBehindWave": [
+                    200
+                ],
+                "TimeBetweenWaves": [
+                    0.75
+                ],
+                "UltDuration": [
+                    3.5
+                ],
+                "UltLength": [
+                    1300
+                ],
+                "WavesToRoot": [
+                    3
+                ]
+            },
+            "formulas": {
+                "AllyHealingPerc": {
+                    "text": "1.3–1.9 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.35,
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6,
+                                1.65,
+                                1.7,
+                                1.75,
+                                1.8,
+                                1.85,
+                                1.9
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedHealPerWave": {
+                    "text": "39–57/65–95/91–133 (Szint 1–18) (+15.6–22.8% (Szint 1–18) varázserő)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    40.5,
+                                    42,
+                                    43.5,
+                                    45,
+                                    46.5,
+                                    48,
+                                    49.5,
+                                    51,
+                                    52.5,
+                                    54,
+                                    55.5,
+                                    57
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    67.5,
+                                    70,
+                                    72.5,
+                                    75,
+                                    77.5,
+                                    80,
+                                    82.5,
+                                    85,
+                                    87.5,
+                                    90,
+                                    92.5,
+                                    95
+                                ],
+                                [
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    94.5,
+                                    98,
+                                    101.5,
+                                    105,
+                                    108.5,
+                                    112,
+                                    115.5,
+                                    119,
+                                    122.5,
+                                    126,
+                                    129.5,
+                                    133
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15.6–22.8% (Szint 1–18) varázserő",
+                            "levels": [
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.162,
+                                0.168,
+                                0.174,
+                                0.18,
+                                0.186,
+                                0.192,
+                                0.198,
+                                0.204,
+                                0.21,
+                                0.216,
+                                0.222,
+                                0.228
+                            ]
+                        }
+                    ]
+                },
+                "MultiMissileTotal": {
+                    "text": "18.75/31.25/43.75 (+6.25% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                18.75,
+                                31.25,
+                                43.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6.25% varázserő",
+                            "values": [
+                                0.0625
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerWave": {
+                    "text": "30/50/70 (+12% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% varázserő",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "75/125/175 (+25% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% varázserő",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalSingleTargetDamage": {
+                    "text": "150/250/350 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                3.5
+            ],
+            "missiles": [
+                {
+                    "spell": "YuumiRMissile",
+                    "speed": 3000,
+                    "width": 225,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "Oltalmazó",
+        "Területre ható képesség"
+    ],
+    "since": "9.10",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02853
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YuumiBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "YuumiCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttackPassive"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

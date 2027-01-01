@@ -1,0 +1,1001 @@
+{
+    "id": 526,
+    "alias": "Rell",
+    "name": "Ρελ",
+    "title": "η Σιδηρά Κυρία",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/526.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 104,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.8,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 315,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RellP",
+            "name": "Σπάσε το Καλούπι",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellp.png",
+            "ranks": 1,
+            "range": [
+                1500
+            ],
+            "summary": "Οι επιθέσεις και οι ικανότητες της Ρελ προκαλούν επιπλέον Μαγική Ζημιά και κλέβουν Θωράκιση και Αντίσταση Μαγείας κατά το χτύπημα.",
+            "description": "Οι επιθέσεις και οι ικανότητες της Ρελ κλέβουν 3% Θωράκιση και 3% Αντίσταση Μαγείας για 5 δευτ. Μέγ.: 15%. Οι βασικές επιθέσεις προκαλούν 5% Θωράκισης (+5% Αντίστασης Μαγείας) Μαγική Ζημιά κατά το χτύπημα.",
+            "details": "Κλέβει πάντα τουλάχιστον 1.5–3 (Επίπεδο 1–18). Δεν κλέβει από Υπηρέτες ή Επικά τέρατα ζούγκλας.",
+            "markup": "Οι επιθέσεις και οι ικανότητες της Ρελ κλέβουν <scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number> Θωράκιση</scaleArmor> και <scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number> Αντίσταση Μαγείας</scaleMR> για <number of=\"ShredDuration\">5</number> δευτ. Μέγ.: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>. Οι βασικές επιθέσεις προκαλούν <magicDamage><number of=\"OnHitDamage\">5% Θωράκισης (+5% Αντίστασης Μαγείας)</number> Μαγική Ζημιά</magicDamage> κατά το χτύπημα.",
+            "values": {
+                "MaxPercentTooltipOnly": [
+                    15
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "RefreshDuration": [
+                    3.5
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "StealPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "5% Θωράκισης (+5% Αντίστασης Μαγείας)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "5% Θωράκισης",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "5% Αντίστασης Μαγείας",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StealFloor": {
+                    "text": "1.5–3 (Επίπεδο 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.58824,
+                                1.67647,
+                                1.76471,
+                                1.85294,
+                                1.94118,
+                                2.02941,
+                                2.11765,
+                                2.20588,
+                                2.29412,
+                                2.38235,
+                                2.47059,
+                                2.55882,
+                                2.64706,
+                                2.73529,
+                                2.82353,
+                                2.91176,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "Οι επιθέσεις και οι ικανότητες της Ρελ κλέβουν 2% Θωράκιση και 2% Αντίσταση Μαγείας για 5 δευτ. Μέγ.: 15%. Οι βασικές επιθέσεις προκαλούν 5% Θωράκισης (+5% Αντίστασης Μαγείας) Μαγική Ζημιά κατά το χτύπημα.",
+                    "markup": "Οι επιθέσεις και οι ικανότητες της Ρελ κλέβουν <scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number> Θωράκιση</scaleArmor> και <scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number> Αντίσταση Μαγείας</scaleMR> για <number of=\"ShredDuration\">5</number> δευτ. Μέγ.: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>. Οι βασικές επιθέσεις προκαλούν <magicDamage><number of=\"OnHitDamage\">5% Θωράκισης (+5% Αντίστασης Μαγείας)</number> Μαγική Ζημιά</magicDamage> κατά το χτύπημα."
+                }
+            },
+            "castRange": [
+                1500
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RellQ",
+            "name": "Συντριπτικό Χτύπημα",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellq.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Μάνα",
+            "range": [
+                600
+            ],
+            "summary": "Η Ρελ προκαλεί Μαγική Ζημιά σε μονάδες σε μια γραμμή σπάζοντας τις Ασπίδες τους και ακινητοποιώντας τες.",
+            "description": "Η Ρελ χώνει τη λόγχη της, Ακινητοποιώντας τους στόχους της για 0.65 δευτ., καταστρέφοντας κάθε Ασπίδα και προκαλώντας 60/100/140/180/220 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "details": "Δεν σπάει Ασπίδες σε τέρατα.",
+            "markup": "Η Ρελ χώνει τη λόγχη της, <status>Ακινητοποιώντας</status> τους στόχους της για <number of=\"StunDuration\">0.65</number> δευτ., καταστρέφοντας κάθε <shield>Ασπίδα</shield> και προκαλώντας <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "11/10.5/10/9.5/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "StunDuration": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RellW_Dismount",
+            "name": "Σιδηρομαντεία: Συντριβή",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Μάνα",
+            "range": [
+                450
+            ],
+            "summary": "Έφιππη: Η Ρελ ξεπεζεύει και πέφτει με την πανοπλία της πάνω σε εχθρούς, εκτοξεύοντάς τους στον αέρα και αποκτώντας μια μεγάλη Ασπίδα. Όσο είναι πεζή, αποκτάει Θωράκιση, Αντίσταση Μαγείας, Ταχύτητα Επίθεσης και Εμβέλεια Επίθεσης αλλά Επιβραδύνεται.\nΠεζή: Η Ρελ σχηματίζει το υποζύγιό της, αποκτά ενίσχυση ταχύτητας και εκτοξεύει στον αέρα τον επόμενο εχθρό στον οποίο επιτίθεται.",
+            "description": "Παθητική - Έφιππη Προθυμία: Η Ρελ αποκτά 20/25/30/35/40 Ταχύτητα Κίνησης όσο είναι έφιππη.\nΕνεργή - Σιδηρομαντεία: Συντριβή: Η Ρελ πηδάει από το υποζύγιό της, Εκτοξεύοντας στον Αέρα εχθρούς και προκαλώντας 60/90/120/150/180 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά. Η Ρελ αποκτά 20/40/60/80/100 (+11% μέγιστης Ζωής) Ασπίδα, που διαρκεί μέχρι να γίνει ξανά έφιππη.\nΣτη συνέχεια η Ρελ παίρνει τη θωρακισμένη μορφή της και αποκτά 15% αυξημένη Θωράκιση και Αντίσταση Μαγείας, 20% Ταχύτητα Επίθεσης και 75 Εμβέλεια Επίθεσης. Σε αυτήν τη θωρακισμένη μορφή, μπορεί να χρησιμοποιήσει Σιδηρομαντεία: Ίππευση.",
+            "details": "Ενεργή - Σιδηρομαντεία: Ίππευση: Η Ρελ ιππεύει, αποκτώντας προσωρινά 30% Ταχύτητα Κίνησης που μειώνεται σταδιακά. Η επόμενη επίθεσή της στα επόμενα 3.5 δευτ. εκτοξεύει στον αέρα τους εχθρούς και τους ρίχνει πίσω της, προκαλώντας επιπλέον 10/25/40/55/70 (+40% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "markup": "<spellPassive>Παθητική - Έφιππη Προθυμία:</spellPassive> Η Ρελ αποκτά <speed><number of=\"MountedMoveSpeed\">20/25/30/35/40</number> Ταχύτητα Κίνησης</speed> όσο είναι έφιππη.<br><br><spellActive>Ενεργή - Σιδηρομαντεία: Συντριβή:</spellActive> Η Ρελ πηδάει από το υποζύγιό της, <status>Εκτοξεύοντας στον Αέρα</status> εχθρούς και προκαλώντας <magicDamage><number of=\"DismountDamage\">60/90/120/150/180 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>. Η Ρελ αποκτά <shield><number of=\"Shield\">20/40/60/80/100 (+11% μέγιστης Ζωής)</number> Ασπίδα</shield>, που διαρκεί μέχρι να γίνει ξανά έφιππη.<br><br>Στη συνέχεια η Ρελ παίρνει τη θωρακισμένη μορφή της και αποκτά <scaleArmor><number of=\"ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number> αυξημένη Θωράκιση</scaleArmor> και <scaleMR>Αντίσταση Μαγείας</scaleMR>, <attackSpeed><number of=\"DismountedASBoost\" times=\"100\" unit=\"%\">20%</number> Ταχύτητα Επίθεσης</attackSpeed> και <number of=\"DismountedRangeBoost\">75</number> Εμβέλεια Επίθεσης. Σε αυτήν τη θωρακισμένη μορφή, μπορεί να χρησιμοποιήσει <spellName>Σιδηρομαντεία: Ίππευση</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά Ξεπεζέματος",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Αντοχή Ασπίδας",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Ζημιά Ανατροπής",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Ταχύτητα Κίνησης Παθητικής",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "CrashDownDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CrashDownKnockupDuration": [
+                    0.4
+                ],
+                "CrashDownStunDuration": [
+                    0.8
+                ],
+                "DismountedASBoost": [
+                    0.2
+                ],
+                "DismountedRangeBoost": [
+                    75
+                ],
+                "FlipBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "FlipKnockupDuration": [
+                    0.4
+                ],
+                "FlipStunDuration": [
+                    0.6
+                ],
+                "MountUpDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "MountUpSpeed": [
+                    0.3
+                ],
+                "MountUpSpeedDuration": [
+                    3.5
+                ],
+                "MountedMoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ResistanceIncrease": [
+                    0.15
+                ],
+                "ShieldBase": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "ShieldHealthRatio": [
+                    0.11
+                ],
+                "SlideDistance": [
+                    320
+                ]
+            },
+            "formulas": {
+                "DismountDamage": {
+                    "text": "60/90/120/150/180 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "FlipDamage": {
+                    "text": "10/25/40/55/70 (+40% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% Ισχύος Ικανότητας",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Shield": {
+                    "text": "20/40/60/80/100 (+11% μέγιστης Ζωής)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "11% μέγιστης Ζωής",
+                            "values": [
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "{a71a11d7}": {
+                    "text": "2 × χρόνος που πέρασε",
+                    "parts": [
+                        {
+                            "by": "elapsed",
+                            "text": "2 × χρόνος που πέρασε",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "RellW_MountUp",
+                    "name": "Σιδηρομαντεία: Ίππευση",
+                    "icon": "game/assets/characters/rell/hud/icons2d/rellmount.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "Έφιππη: Η Ρελ ξεπεζεύει και πέφτει με την πανοπλία της πάνω σε εχθρούς, εκτοξεύοντάς τους στον αέρα και αποκτώντας μια μεγάλη Ασπίδα. Όσο είναι πεζή, αποκτάει Θωράκιση, Αντίσταση Μαγείας, Ταχύτητα Επίθεσης και Εμβέλεια Επίθεσης αλλά Επιβραδύνεται.\nΠεζή: Η Ρελ σχηματίζει το υποζύγιό της, αποκτά ενίσχυση ταχύτητας και εκτοξεύει στον αέρα τον επόμενο εχθρό στον οποίο επιτίθεται.",
+                    "description": "Παθητική - Πεζή Ανθεκτικότητα: Η Ρελ αποκτάει 15% αυξημένη Θωράκιση και Αντίσταση Μαγείας, 20% Ταχύτητα Επίθεσης και 75 Εμβέλεια Επίθεσης όσο είναι πεζή.\nΕνεργή - Σιδηρομαντεία: Ίππευση: Η Ρελ ιππεύει, αποκτώντας προσωρινά 30% Ταχύτητα Κίνησης που μειώνεται σταδιακά. Η επόμενη επίθεσή της στα επόμενα 3.5 δευτ. εκτοξεύει στον αέρα τους εχθρούς και τους ρίχνει πίσω της, προκαλώντας επιπλέον 10/25/40/55/70 (+40% Ισχύος Ικανότητας) Μαγική Ζημιά.\nΣτη συνέχεια, η Ρελ παίρνει την έφιππη μορφή της, αποκτώντας 20/25/30/35/40 Ταχύτητα Κίνησης. Όταν είναι Έφιππη, η Ρελ μπορεί να χρησιμοποιήσει την ικανότητα Σιδηρομαντεία: Συντριβή.",
+                    "details": "Ενεργή - Σιδηρομαντεία: Συντριβή: Η Ρελ πηδάει από το υποζύγιό της, Εκτοξεύοντας στον Αέρα εχθρούς και προκαλώντας 60/90/120/150/180 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά. Η Ρελ αποκτάει 20/40/60/80/100 (+11% μέγιστης Ζωής) Ασπίδα, που διαρκεί μέχρι να γίνει ξανά έφιππη.",
+                    "markup": "<spellPassive>Παθητική - Πεζή Ανθεκτικότητα</spellPassive>: Η Ρελ αποκτάει <scaleArmor><number of=\"RellW_Dismount:ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number> αυξημένη Θωράκιση</scaleArmor> και <scaleMR>Αντίσταση Μαγείας</scaleMR>, <attackSpeed><number of=\"RellW_Dismount:DismountedASBoost\" times=\"100\" unit=\"%\">20%</number> Ταχύτητα Επίθεσης</attackSpeed> και <number of=\"RellW_Dismount:DismountedRangeBoost\">75</number> Εμβέλεια Επίθεσης όσο είναι πεζή.<br><br><spellActive>Ενεργή - Σιδηρομαντεία: Ίππευση:</spellActive> Η Ρελ ιππεύει, αποκτώντας προσωρινά <speed><number of=\"RellW_Dismount:MountUpSpeed\" times=\"100\" unit=\"%\">30%</number> Ταχύτητα Κίνησης που μειώνεται σταδιακά</speed>. Η επόμενη επίθεσή της στα επόμενα <number of=\"RellW_Dismount:MountUpSpeedDuration\">3.5</number> δευτ. <status>εκτοξεύει στον αέρα</status> τους εχθρούς και τους ρίχνει πίσω της, προκαλώντας επιπλέον <magicDamage><number of=\"RellW_Dismount:FlipDamage\">10/25/40/55/70 (+40% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.<br><br>Στη συνέχεια, η Ρελ παίρνει την έφιππη μορφή της, αποκτώντας <speed><number of=\"RellW_Dismount:MountedMoveSpeed\">20/25/30/35/40</number> Ταχύτητα Κίνησης</speed>. Όταν είναι Έφιππη, η Ρελ μπορεί να χρησιμοποιήσει την ικανότητα <spellName>Σιδηρομαντεία: Συντριβή</spellName>.",
+                    "levelUp": [
+                        {
+                            "name": "Ζημιά Ανατροπής",
+                            "text": "10/25/40/55/70"
+                        },
+                        {
+                            "name": "Ταχύτητα Κίνησης Παθητικής",
+                            "text": "20/25/30/35/40"
+                        },
+                        {
+                            "name": "Ζημιά Ξεπεζέματος",
+                            "text": "60/90/120/150/180"
+                        },
+                        {
+                            "name": "Αντοχή Ασπίδας",
+                            "text": "20/40/60/80/100"
+                        }
+                    ],
+                    "values": {
+                        "CrashDownTooltip": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ],
+                        "FlipAttackTooltip": [
+                            10,
+                            25,
+                            40,
+                            55,
+                            70
+                        ],
+                        "HasteTooltip": [
+                            0.3
+                        ],
+                        "MoveSpeedTooltip": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "ShieldBaseTooltip": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ]
+                    },
+                    "formulas": {
+                        "RellW_Dismount:DismountedASBoost": {
+                            "text": "0.2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:DismountedRangeBoost": {
+                            "text": "75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:FlipDamage": {
+                            "text": "10/25/40/55/70 (+40% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        25,
+                                        40,
+                                        55,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeed": {
+                            "text": "0.3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeedDuration": {
+                            "text": "3.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountedMoveSpeed": {
+                            "text": "20/25/30/35/40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:ResistanceIncrease": {
+                            "text": "0.15",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a71a11d7}": {
+                            "text": "2 × χρόνος που πέρασε",
+                            "parts": [
+                                {
+                                    "by": "elapsed",
+                                    "text": "2 × χρόνος που πέρασε",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "displayRange": [
+                450
+            ],
+            "targeting": "clampedArea"
+        },
+        {
+            "slot": "E",
+            "spell": "RellE",
+            "name": "Πλήρης ταχύτητα",
+            "icon": "game/assets/characters/rell/hud/icons2d/relle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Μάνα",
+            "range": [
+                1200
+            ],
+            "summary": "Παθητική: Η Ρελ αποκτάει Ταχύτητα Κίνησης εκτός μάχης.\nΕνεργή: Η Ρελ και ένας σύμμαχος αποκτούν αυξανόμενη Ταχύτητα Κίνησης που διπλασιάζεται όταν κινούνται προς αντιπάλους και ο ένας προς τον άλλο. Η επόμενη επίθεσή της ανατινάζεται, προκαλώντας Μαγική Ζημιά.",
+            "description": "Η Ρελ και ένας σύμμαχος κάνουν έφοδο, αποκτώντας 15% Ταχύτητα Κίνησης, η οποία αυξάνεται σε 30% όταν κατευθύνονται προς έναν αντίπαλο Ήρωα ή μεταξύ τους για 3 δευτ. Η επόμενη επίθεση της Ρελ ή το Συντριπτικό Χτύπημα ανατινάζεται σε μια περιοχή προκαλώντας Μαγική Ζημιά ίση με το 5/5.5/6/6.5/7% (+3% / 100 Ισχύος Ικανότητας) της μέγιστης Ζωής.",
+            "details": "Η ζημιά έχει ανώτατο όριο 150–300 (Επίπεδο 1–18) ενάντια σε τέρατα της Ζούγκλας και κτίρια.",
+            "markup": "Η Ρελ και ένας σύμμαχος κάνουν έφοδο, αποκτώντας <speed><number of=\"MinMS\" times=\"100\" unit=\"%\">15%</number> Ταχύτητα Κίνησης</speed>, η οποία αυξάνεται σε <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">30%</number></speed> όταν κατευθύνονται προς έναν αντίπαλο Ήρωα ή μεταξύ τους για <number of=\"Duration\">3</number> δευτ. Η επόμενη επίθεση της Ρελ ή το <spellName>Συντριπτικό Χτύπημα</spellName> ανατινάζεται σε μια περιοχή προκαλώντας <magicDamage>Μαγική Ζημιά ίση με το <number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7% (+3% / 100 Ισχύος Ικανότητας)</number> της μέγιστης Ζωής</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "EmpowermentBuffer": [
+                    2
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "MSModPhase1": [
+                    1
+                ],
+                "MaxMS": [
+                    0.3
+                ],
+                "MinMS": [
+                    0.15
+                ],
+                "PassiveMSCombatPenalty": [
+                    0.5
+                ],
+                "PercentHealthDamage": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "Phase2Start": [
+                    0
+                ],
+                "Phase3Start": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamageCalc": {
+                    "text": "5/5.5/6/6.5/7% (+3% / 100 Ισχύος Ικανότητας)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 Ισχύος Ικανότητας",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamageCap": {
+                    "text": "150–300 (Επίπεδο 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                158.824,
+                                167.647,
+                                176.471,
+                                185.294,
+                                194.118,
+                                202.941,
+                                211.765,
+                                220.588,
+                                229.412,
+                                238.235,
+                                247.059,
+                                255.882,
+                                264.706,
+                                273.529,
+                                282.353,
+                                291.176,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RellE_Ready",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RellE_Target1",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RellR",
+            "name": "Μαγνητική Θύελλα",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                200
+            ],
+            "summary": "Η Ρελ ανατινάζεται με μαγνητική οργή, Τραβώντας βίαια κοντινούς εχθρούς προς το μέρος της. Μετά η Ρελ Τραβάει συνεχώς τους κοντινούς εχθρούς προς το μέρος της για λίγο και προκαλεί Μαγική Ζημιά με την πάροδο του χρόνου.",
+            "description": "Η Ρελ ανατινάζεται με μαγνητική οργή, Τραβώντας βίαια κοντινούς εχθρούς προς το μέρος της. Μετά η Ρελ Τραβάει συνεχώς τους κοντινούς εχθρούς προς το μέρος της και προκαλεί 150/250/350 (+110% Ισχύος Ικανότητας) Μαγική Ζημιά στη διάρκεια των επόμενων 2 δευτ.",
+            "markup": "Η Ρελ ανατινάζεται με μαγνητική οργή, <status>Τραβώντας</status> βίαια κοντινούς εχθρούς προς το μέρος της. Μετά η Ρελ <status>Τραβάει</status> συνεχώς τους κοντινούς εχθρούς προς το μέρος της και προκαλεί <magicDamage><number of=\"TotalDamage\">150/250/350 (+110% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στη διάρκεια των επόμενων <number of=\"Duration\">2</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Ζημιά",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    75,
+                    125,
+                    175
+                ],
+                "Duration": [
+                    2
+                ],
+                "GravityForce": [
+                    300
+                ],
+                "GravityHorizon": [
+                    225
+                ],
+                "GravityRadius": [
+                    375
+                ],
+                "InitialRadius": [
+                    425
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "75/125/175 (+55% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% Ισχύος Ικανότητας",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+110% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% Ισχύος Ικανότητας",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Καταστολή Πλήθους",
+        "Πρώτος στη Μάχη"
+    ],
+    "since": "10.25",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01792
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RellBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "RellCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "RellBasicAttack2",
+            "probability": 0,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

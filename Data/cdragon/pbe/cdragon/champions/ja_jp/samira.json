@@ -1,0 +1,823 @@
+{
+    "id": 360,
+    "alias": "Samira",
+    "name": "サミーラ",
+    "title": "砂漠の薔薇",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/360.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 26,
+        "armorPerLevel": 4.7,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 108,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 349,
+        "manaPerLevel": 38,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SamiraPassive",
+            "name": "デアデビルインパルス",
+            "icon": "game/assets/characters/samira/hud/icons2d/samirap.png",
+            "ranks": 1,
+            "summary": "直前に命中したものとは異なる通常攻撃またはスキルを命中させることでコンボが増加していく。近接攻撃射程の通常攻撃は追加魔法ダメージを与える。移動不能効果を受けた敵に通常攻撃を行うと、自身の射程内までダッシュする。敵がノックアップしていた場合は、少しの間だけノックアップさせたままにする。",
+            "description": "直前とは異なる通常攻撃またはスキルで敵チャンピオンにダメージを与えると、コンボが増加していく。コンボによって「スタイル」のグレードが「E」から「S」まで増加していく(全6段階)。グレードが上がるごとに移動速度が2.75/3/3.25/3.5% (レベル 1/6/11/16)増加する。\n近接攻撃射程の通常攻撃とスキルは追加で2–19 (レベル 1–18) (+3.5–10.5% (レベル 1–18) 攻撃力)の魔法ダメージを与える。この追加ダメージは対象の減少体力に応じて最大4–38 (レベル 1–18) (+7–21% (レベル 1–18) 攻撃力)まで増加する。\n移動不能効果を受けた敵に通常攻撃を行うと、自身の射程内までダッシュする。敵がノックアップしていた場合は、少なくとも0.5秒間はノックアップさせたままにする。",
+            "details": "ダッシュ距離は650/725/800/875/950 (レベル 1/4/8/12/16)ユニット。6秒間、通常攻撃かスキルで敵チャンピオンにダメージを与えなかった場合は、「スタイル」を失う。",
+            "markup": "直前とは異なる通常攻撃またはスキルで敵チャンピオンにダメージを与えると、コンボが増加していく。コンボによって<keywordMajor>「スタイル」</keywordMajor>のグレードが「E」から「S」まで増加していく(全6段階)。グレードが上がるごとに<speed>移動速度が<number of=\"MSBonusNew\" times=\"100\" unit=\"%\">2.75/3/3.25/3.5% (レベル 1/6/11/16)</number></speed>増加する。<br><br>近接攻撃射程の通常攻撃とスキルは追加で<magicDamage><number of=\"BonusMeleeDamage\">2–19 (レベル 1–18) (+3.5–10.5% (レベル 1–18) 攻撃力)</number>の魔法ダメージ</magicDamage>を与える。この追加ダメージは対象の減少体力に応じて最大<magicDamage><number of=\"EmpoweredMeleeDamageTooltip\">4–38 (レベル 1–18) (+7–21% (レベル 1–18) 攻撃力)</number></magicDamage>まで増加する。<br><br><status>移動不能効果</status>を受けた敵に通常攻撃を行うと、自身の射程内までダッシュする。敵が<status>ノックアップ</status>していた場合は、少なくとも0.5秒間は<status>ノックアップ</status>させたままにする。",
+            "values": {
+                "DurationTOOLTIP": [
+                    6
+                ],
+                "SwordRange": [
+                    200
+                ],
+                "VisualBonusRange": [
+                    400
+                ]
+            },
+            "formulas": {
+                "BonusMeleeDamage": {
+                    "text": "2–19 (レベル 1–18) (+3.5–10.5% (レベル 1–18) 攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "3.5–10.5% (レベル 1–18) 攻撃力",
+                            "levels": [
+                                0.035,
+                                0.0391176,
+                                0.0432353,
+                                0.0473529,
+                                0.0514706,
+                                0.0555882,
+                                0.0597059,
+                                0.0638235,
+                                0.0679412,
+                                0.0720588,
+                                0.0761765,
+                                0.0802941,
+                                0.0844118,
+                                0.0885294,
+                                0.0926471,
+                                0.0967647,
+                                0.100882,
+                                0.105
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredMeleeDamageTooltip": {
+                    "text": "4–38 (レベル 1–18) (+7–21% (レベル 1–18) 攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                6,
+                                8,
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "7–21% (レベル 1–18) 攻撃力",
+                            "levels": [
+                                0.07,
+                                0.0782353,
+                                0.0864706,
+                                0.0947059,
+                                0.102941,
+                                0.111176,
+                                0.119412,
+                                0.127647,
+                                0.135882,
+                                0.144118,
+                                0.152353,
+                                0.160588,
+                                0.168824,
+                                0.177059,
+                                0.185294,
+                                0.193529,
+                                0.201765,
+                                0.21
+                            ]
+                        }
+                    ]
+                },
+                "MSBonusNew": {
+                    "text": "2.75/3/3.25/3.5% (レベル 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.0275,
+                                0.0275,
+                                0.0275,
+                                0.0275,
+                                0.0275,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.0325,
+                                0.0325,
+                                0.0325,
+                                0.0325,
+                                0.0325,
+                                0.035,
+                                0.035,
+                                0.035
+                            ]
+                        }
+                    ]
+                },
+                "QueenMaxDashRange": {
+                    "text": "650/725/800/875/950 (レベル 1/4/8/12/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                650,
+                                650,
+                                650,
+                                725,
+                                725,
+                                725,
+                                725,
+                                800,
+                                800,
+                                800,
+                                800,
+                                875,
+                                875,
+                                875,
+                                875,
+                                950,
+                                950,
+                                950
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SamiraQ",
+            "name": "フレア",
+            "icon": "game/assets/characters/samira/hud/icons2d/samiraq.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 マナ",
+            "range": [
+                950
+            ],
+            "summary": "銃を発砲するか、剣を振ってダメージを与える。「ワイルドラッシュ」中に使用した場合は、ダッシュ後に通り道にいたすべての敵を攻撃する。",
+            "description": "銃を撃って最初に命中した敵に0/5/10/15/20 (+110% 攻撃力)の物理ダメージを与える。\nこのスキルを近接攻撃射程内の敵に使用した場合は、代わりに剣で斬りつけて0/5/10/15/20 (+110% 攻撃力)の物理ダメージを与える。",
+            "details": "いずれの攻撃もクリティカル判定があり、クリティカル時は0/7.5/15/22.5/30 (+165% 攻撃力)のダメージを与えて、100%の効果でライフスティールが適用される。\n「ワイルドラッシュ」中に使用した場合は、ダッシュ後に通り道にいたすべての敵を攻撃する。",
+            "markup": "銃を撃って最初に命中した敵に<physicalDamage><number of=\"DamageCalc\">0/5/10/15/20 (+110% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br>このスキルを近接攻撃射程内の敵に使用した場合は、代わりに剣で斬りつけて<physicalDamage><number of=\"DamageCalc\">0/5/10/15/20 (+110% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "0/5/10/15/20"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "6/5/4/3/2"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    0,
+                    5,
+                    10,
+                    15,
+                    20
+                ],
+                "CheatingThreshold": [
+                    20
+                ],
+                "CritDamageMod": [
+                    0.5
+                ],
+                "LifestealMod": [
+                    1
+                ],
+                "QADRatio": [
+                    1.1
+                ]
+            },
+            "formulas": {
+                "CriticalDamageCalc": {
+                    "text": "0/7.5/15/22.5/30 (+165% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                0,
+                                2.5,
+                                5,
+                                7.5,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "55% 攻撃力",
+                            "values": [
+                                0.55
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "110% 攻撃力",
+                            "values": [
+                                0.55
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "0/5/10/15/20",
+                            "values": [
+                                0,
+                                2.5,
+                                5,
+                                7.5,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "DamageCalc": {
+                    "text": "0/5/10/15/20 (+110% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                0,
+                                5,
+                                10,
+                                15,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% 攻撃力",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SamiraQGun",
+                    "speed": 2600,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SamiraW",
+            "name": "ブレードワール",
+            "icon": "game/assets/characters/samira/hud/icons2d/samiraw.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28,
+                26,
+                24,
+                22
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 マナ",
+            "range": [
+                325
+            ],
+            "summary": "周囲を斬りつけて敵にダメージを与え、敵の飛翔物を破壊する。",
+            "description": "0.75秒間周囲を斬りつけ、各命中で敵に20/35/50/65/80 (+50% 増加攻撃力)の物理ダメージを2回与え、範囲内に入ってきた敵の飛翔物を破壊する。",
+            "markup": "<number of=\"SlashDuration\">0.75</number>秒間周囲を斬りつけ、各命中で敵に<physicalDamage><number of=\"DamageCalc\">20/35/50/65/80 (+50% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を2回与え、範囲内に入ってきた敵の飛翔物を破壊する。<br><br>",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "30/28/26/24/22"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "SlashDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "20/35/50/65/80 (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.01,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SamiraE",
+            "name": "ワイルドラッシュ",
+            "icon": "game/assets/characters/samira/hud/icons2d/samirae.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                600
+            ],
+            "summary": "敵(建造物を含む)を通り抜けるようにダッシュし、接触した敵を斬りつけて、攻撃速度が増加する。敵チャンピオンをキルすると、このスキルのクールダウンが解消される。",
+            "description": "敵(建造物を含む)を通り抜けるようにダッシュし、接触した敵を斬りつけ50/60/70/80/90 (+20% 増加攻撃力)の魔法ダメージを与えて、5秒間攻撃速度が20/25/30/35/40%増加する。\nサミーラがダメージを与えてから3秒以内にその敵チャンピオンが倒されると、このスキルのクールダウンが解消される。",
+            "markup": "敵(建造物を含む)を通り抜けるようにダッシュし、接触した敵を斬りつけ<magicDamage><number of=\"DashDamage\">50/60/70/80/90 (+20% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与えて、<number of=\"AttackSpeedDuration\">5</number>秒間<attackSpeed>攻撃速度が<number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></attackSpeed>増加する。 <br><br>サミーラがダメージを与えてから3秒以内にその敵チャンピオンが倒されると、このスキルのクールダウンが解消される。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "BonusAttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "DashSpeed": [
+                    1600
+                ],
+                "DashTotalDistance": [
+                    650
+                ]
+            },
+            "formulas": {
+                "DashDamage": {
+                    "text": "50/60/70/80/90 (+20% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 増加攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SamiraR",
+            "name": "インフェルノトリガー",
+            "icon": "game/assets/characters/samira/hud/icons2d/samirar1.png",
+            "ranks": 3,
+            "cooldown": [
+                5
+            ],
+            "range": [
+                600
+            ],
+            "summary": "銃から弾丸を高速で連射し、周囲のすべての敵に攻撃を行う。",
+            "description": "このスキルは発動時に「スタイル」のグレードが「S」でなければ使用できない。このスキルを使用すると「スタイル」のグレードがリセットされる。\n銃から弾丸を高速で連射し、周囲の敵に2秒かけて10回発砲する。1回の発砲で20/40/60 (+30% 攻撃力)の物理ダメージを与えて、100%の効果でライフスティールを適用する。また、この発砲はそれぞれクリティカル判定を持つ。",
+            "details": "このスキルはミニオンには25%のダメージを与える。",
+            "markup": "このスキルは発動時に<keywordMajor>「スタイル」</keywordMajor>のグレードが「S」でなければ使用できない。このスキルを使用すると<keywordMajor>「スタイル」</keywordMajor>のグレードがリセットされる。<br><br>銃から弾丸を高速で連射し、周囲の敵に2秒かけて10回発砲する。1回の発砲で<physicalDamage><number of=\"DamageCalc\">20/40/60 (+30% 攻撃力)</number>の物理ダメージ</physicalDamage>を与えて、<number of=\"LifestealMod\" times=\"100\" unit=\"%\">100%</number>の効果でライフスティールを適用する。また、この発砲はそれぞれクリティカル判定を持つ。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "20/40/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60
+                ],
+                "BaseMSBonus": [
+                    0.02
+                ],
+                "LifestealMod": [
+                    1
+                ],
+                "MinionDamageMod": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CriticalDamageCalc": {
+                    "text": "40/80/120 (+60% 攻撃力)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "60% 攻撃力",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "40/80/120",
+                            "values": [
+                                20,
+                                40,
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "DamageCalc": {
+                    "text": "20/40/60 (+30% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% 攻撃力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SamiraRMissile",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "範囲効果",
+        "ダイブ"
+    ],
+    "since": "10.19",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02063
+        }
+    ],
+    "attack": {
+        "castTime": 0.22796352,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SamiraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "SamiraCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "SamiraCritAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "SamiraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

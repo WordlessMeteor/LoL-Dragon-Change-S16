@@ -1,0 +1,625 @@
+{
+    "id": 60003,
+    "alias": "Jade_Galio",
+    "name": "غاليو",
+    "title": "العملاق",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60003.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 1.2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.64,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "mana": 285,
+        "manaPerLevel": 50,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GalioPassive",
+            "name": "غلاف الرون",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_runicskin.png",
+            "ranks": 1,
+            "summary": "يحول غاليو مقاومة السحر إلى قوة قدرة.",
+            "description": "يحول غاليو مقاومة السحر إلى 50% مقاومة السحر قوة قدرة.",
+            "markup": "يحول غاليو <scaleMR>مقاومة السحر</scaleMR> إلى <magicDamage><number of=\"{80ed5c28}\">50% مقاومة السحر</number> قوة قدرة</magicDamage>.",
+            "values": {
+                "ConversionRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{80ed5c28}": {
+                    "text": "50% مقاومة السحر",
+                    "parts": [
+                        {
+                            "by": "magic resist",
+                            "text": "50% مقاومة السحر",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GalioQ",
+            "name": "صاعقة السماء الحازمة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_resolutesmite.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                900
+            ],
+            "summary": "يطلق غاليو انفجارًا ارتجاجيًا من عينيه، فيبطئ الأعداء القريبين قرب نقطة الارتطام ويلحق الضرر بهم.",
+            "description": "يطلق غاليو انفجارًا ارتجاجيًا من عينيه، فيلحق 80/135/190/245/300 (+60% قوة القدرة) ضرر سحر بالأعداء القريبين من نقطة الارتطام، ويبطئهم بنسبة 24/28/32/36/40% لمدة 2.5ث.",
+            "markup": "يطلق غاليو انفجارًا ارتجاجيًا من عينيه، فيلحق <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء القريبين من نقطة الارتطام، و<status>يبطئهم</status> بنسبة <number of=\"SlowPercent\" unit=\"%\">24/28/32/36/40%</number> لمدة <number of=\"SlowDuration\">2.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "Coefficient": [
+                    0.6
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SlowPercent": [
+                    24,
+                    28,
+                    32,
+                    36,
+                    40
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioQ",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GalioW",
+            "name": "المتراس",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_bulwark.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                800
+            ],
+            "summary": "يدرّع غاليو بطلًا حليفًا فيزيد من الدروع ومقاومة السحر لديه، ويستعيد غاليو الصحة كلما تعرض ذلك البطل للضرر.",
+            "description": "يعزز غاليو بطلًا حليفًا أو نفسه، مما يمنحه 30/45/60/75/90 دروع و 30/45/60/75/90 مقاومة سحر لمدة 4ث. يعالج غاليو بمقدار 25/40/55/70/85 (+30% قوة القدرة) في كل مرة يتعرض فيها للضرر.",
+            "details": "يتضاءل العلاج بنسبة 20% لكل إصابة لاحقة.",
+            "markup": "يعزز غاليو بطلًا حليفًا أو نفسه، مما يمنحه <scaleArmor><number of=\"BonusDefense\">30/45/60/75/90</number> دروع</scaleArmor> و <scaleMR><number of=\"BonusDefense\">30/45/60/75/90</number> مقاومة سحر</scaleMR> لمدة <number of=\"BuffDuration\">4</number>ث. يعالج غاليو بمقدار <healing><number of=\"TotalHeal\">25/40/55/70/85 (+30% قوة القدرة)</number></healing> في كل مرة يتعرض فيها للضرر.",
+            "levelUp": [
+                {
+                    "name": "الدروع ومقاومة السحر",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "العلاج الأساسي",
+                    "text": "25/40/55/70/85"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BonusDefense": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "ConsecutiveHealReduction": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "25/40/55/70/85 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GalioE",
+            "name": "زوبعة العدالة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_righteousgust.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 المانا",
+            "range": [
+                1125
+            ],
+            "summary": "يصفق غاليو بجناحيه مطلقًا زوبعة رياح ارتجاجية تلحق الضرر بالأعداء وتترك في أثرها تيارًا هوائيًا موجهًا يزيد سرعة حركة الحلفاء.",
+            "description": "يطلق غاليو زوبعة رياح ارتجاجية تلحق 60/105/150/195/240 (+50% قوة القدرة) ضرر سحر بجميع الأعداء في طريقها. يبقى تيارٌ موجهٌ لمدة 5ث، ويكسب الحلفاء 20/28/36/44/52% سرعة حركة أثناء تحركهم مع اتجاه التيار.",
+            "markup": "يطلق غاليو زوبعة رياح ارتجاجية تلحق <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+50% قوة القدرة)</number> ضرر سحر</magicDamage> بجميع الأعداء في طريقها. يبقى تيارٌ موجهٌ لمدة <number of=\"DraftDuration\">5</number>ث، ويكسب الحلفاء <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> سرعة حركة</speed> أثناء تحركهم مع اتجاه التيار.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "سرعة الحركة القصوى",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DraftDuration": [
+                    5
+                ],
+                "MoveSpeedMod": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioE_Missile",
+                    "speed": 1300,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1175
+            ],
+            "displayRange": [
+                1125
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GalioR",
+            "name": "تمثال دوراند",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_idolofdurand.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                600
+            ],
+            "summary": "يتخذ غاليو هيئة تمثال، فيستفز الأعداء المجاورين ويخزن طاقة ارتجاجية أثناء مهاجمتهم له. ثم ينبثق غاليو من غلاف تمثاله، ويطلق الطاقة المخزنة لإلحاق الضرر بالخصوم المحيطين.",
+            "description": "يقوم غاليو بالتحضير لمدة 2ث، فيستفز الأعداء في الجوار ويتلقى ضررًا مقلصًا بنسبة 50%.\nبعد التحضير، يلحق غاليو 220/330/440 (+60% قوة القدرة) ضرر سحر بالأعداء المحيطين به، بالإضافة إلى 5% ضرر إضافي مقابل كل هجوم تعرض له أثناء التحضير.",
+            "details": "الضرر الأقصى: 308/462/616 (+84% قوة القدرة).",
+            "markup": "يقوم غاليو بالتحضير لمدة <number of=\"ChannelDuration\">2</number>ث، فيستفز الأعداء في الجوار ويتلقى ضررًا مقلصًا بنسبة <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number>.<br><br>بعد التحضير، يلحق غاليو <magicDamage><number of=\"TotalDamage\">220/330/440 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء المحيطين به، بالإضافة إلى <number of=\"PercentPerHitIncrease\" times=\"100\" unit=\"%\">5%</number> ضرر إضافي مقابل كل هجوم تعرض له أثناء التحضير.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "220/330/440"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    220,
+                    330,
+                    440
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "MaxNumberOfHits": [
+                    8
+                ],
+                "PercentPerHitIncrease": [
+                    0.05
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "220/330/440 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                220,
+                                330,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "308/462/616 (+84% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                308,
+                                462,
+                                616
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% قوة القدرة",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "مشعوذ قتال",
+        "إعاقة تحكم"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

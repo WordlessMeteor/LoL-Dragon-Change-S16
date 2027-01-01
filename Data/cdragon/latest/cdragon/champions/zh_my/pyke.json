@@ -1,0 +1,1017 @@
+{
+    "id": 555,
+    "alias": "Pyke",
+    "name": "派克",
+    "title": "血港开膛手",
+    "roles": [
+        "support",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/555.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 150,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 415,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PykePassive",
+            "name": "血港淹礼",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykepassive.png",
+            "ranks": 1,
+            "description": "派克会将所承受来自英雄的 9% (+20% / 100 穿甲) 伤害储存起来，若附近有超过一名以上的敌人，则储存伤害提升至 40% (+40% / 100 穿甲)。派克可储存最多 80 (+800% 额外攻击力) 伤害。在消失于敌方视野后，他会快速回复这个已储存的伤害。\n此外，派克会将所有最大生命提升转化为物理攻击，14 生命转化为1 物理攻击。",
+            "details": "额外物理攻击：@f1@ 物理攻击",
+            "markup": "派克会将所承受来自英雄的 <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">9% (+20% / 100 穿甲)</number> 伤害储存起来，若附近有超过一名以上的敌人，则储存伤害提升至 <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">40% (+40% / 100 穿甲)</number>。派克可储存最多 <number of=\"DamageStorageMax\">80 (+800% 额外攻击力)</number> 伤害。在<unique>消失于敌方视野</unique>后，他会快速回复这个已储存的伤害。<br><br>此外，派克会将所有最大生命提升转化为物理攻击，<healing>14 生命</healing>转化为<physicalDamage>1 物理攻击</physicalDamage>。",
+            "values": {
+                "AdditionalBonus": [
+                    0.4
+                ],
+                "AmmoCooldown": [
+                    30
+                ],
+                "BonusADGain": [
+                    0
+                ],
+                "BonusDamagePercent": [
+                    0
+                ],
+                "BonusDamagePercentPerLevel": [
+                    0
+                ],
+                "CooldownPerChamp": [
+                    1
+                ],
+                "DamageStoreMaxBonusADRatio": [
+                    8
+                ],
+                "HPPerBAD": [
+                    14
+                ],
+                "OneEnemy": [
+                    0.09
+                ]
+            },
+            "formulas": {
+                "AdditionalBonusCalc": {
+                    "text": "40% (+40% / 100 穿甲)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "40% / 100 穿甲",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                },
+                "DamageStorageMax": {
+                    "text": "80 (+800% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "800% 额外攻击力",
+                            "values": [
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "OneEnemyCalc": {
+                    "text": "9% (+20% / 100 穿甲)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "20% / 100 穿甲",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonus": [
+                            0.6
+                        ],
+                        "OneEnemy": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalBonusCalc": {
+                            "text": "60% (+40% / 100 穿甲)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "40% / 100 穿甲",
+                                    "values": [
+                                        0.004
+                                    ]
+                                }
+                            ]
+                        },
+                        "OneEnemyCalc": {
+                            "text": "30% (+20% / 100 穿甲)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "20% / 100 穿甲",
+                                    "values": [
+                                        0.002
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "派克会将所承受来自英雄的 30% (+20% / 100 穿甲) 伤害储存起来，若附近有超过一名以上的敌人，则储存伤害提升至 60% (+40% / 100 穿甲)。派克可储存最多 80 (+800% 额外攻击力) 伤害。在消失于敌方视野后，他会快速回复这个已储存的伤害。\n此外，派克会将所有最大生命提升转化为物理攻击，14 生命转化为1 物理攻击。",
+                    "markup": "派克会将所承受来自英雄的 <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">30% (+20% / 100 穿甲)</number> 伤害储存起来，若附近有超过一名以上的敌人，则储存伤害提升至 <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">60% (+40% / 100 穿甲)</number>。派克可储存最多 <number of=\"DamageStorageMax\">80 (+800% 额外攻击力)</number> 伤害。在<unique>消失于敌方视野</unique>后，他会快速回复这个已储存的伤害。<br><br>此外，派克会将所有最大生命提升转化为物理攻击，<healing>14 生命</healing>转化为<physicalDamage>1 物理攻击</physicalDamage>。"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PykeQ",
+            "name": "刺骨串叉",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykeq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "summary": "派克串刺他前面的一名敌人或将一名敌人拉往他的方向。",
+            "description": "点击：派克使出戳刺，对第一个命中的敌人造成 100/150/200/250/300 (+75% 额外攻击力) 物理伤害，以英雄为优先。目标接着会被缓速 90%，持续 1 秒。\n长按：派克扔出他的鱼叉，对第一个命中的敌人造成 100/150/200/250/300 (+75% 额外攻击力) 物理伤害，并将其拉曳向自身。目标接着会被缓速 90%，持续 1 秒。\n如果派克成功命中一名敌方英雄，或是技能吟唱没有顺利完成，则会返还 75% 魔力消耗。",
+            "markup": "<tap>点击：</tap>派克使出戳刺，对第一个命中的敌人造成 <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% 额外攻击力)</number> 物理伤害</physicalDamage>，以英雄为优先。目标接着会被<status>缓速</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>，持续 <number of=\"SlowDuration\">1</number> 秒。<br><br><hold>长按：</hold>派克扔出他的鱼叉，对第一个命中的敌人造成 <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% 额外攻击力)</number> 物理伤害</physicalDamage>，并将其<status>拉曳</status>向自身。目标接着会被<status>缓速</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>，持续 <number of=\"SlowDuration\">1</number> 秒。<br><br>如果派克成功命中一名敌方英雄，或是技能吟唱没有顺利完成，则会返还 <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number> 魔力消耗。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "ChargeTimeToGetMaxRange": [
+                    1
+                ],
+                "ManaRefund": [
+                    0.75
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxRangeDistance": [
+                    1100
+                ],
+                "MinChargeTime": [
+                    0.5
+                ],
+                "MinRangeDistance": [
+                    500
+                ],
+                "PullDistance": [
+                    500
+                ],
+                "SelfSlow": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.9
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+75% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 额外攻击力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            120,
+                            175,
+                            230,
+                            285,
+                            340
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "120/175/230/285/340 (+75% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        175,
+                                        230,
+                                        285,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% 额外攻击力",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "点击：派克使出戳刺，对第一个命中的敌人造成 120/175/230/285/340 (+75% 额外攻击力) 物理伤害，以英雄为优先。目标接着会被缓速 90%，持续 1 秒。\n长按：派克扔出他的鱼叉，对第一个命中的敌人造成 120/175/230/285/340 (+75% 额外攻击力) 物理伤害，并将其拉曳向自身。目标接着会被缓速 90%，持续 1 秒。\n如果派克成功命中一名敌方英雄，或是技能吟唱没有顺利完成，则会返还 75% 魔力消耗。",
+                    "markup": "<tap>点击：</tap>派克使出戳刺，对第一个命中的敌人造成 <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% 额外攻击力)</number> 物理伤害</physicalDamage>，以英雄为优先。目标接着会被<status>缓速</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>，持续 <number of=\"SlowDuration\">1</number> 秒。<br><br><hold>长按：</hold>派克扔出他的鱼叉，对第一个命中的敌人造成 <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% 额外攻击力)</number> 物理伤害</physicalDamage>，并将其<status>拉曳</status>向自身。目标接着会被<status>缓速</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>，持续 <number of=\"SlowDuration\">1</number> 秒。<br><br>如果派克成功命中一名敌方英雄，或是技能吟唱没有顺利完成，则会返还 <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number> 魔力消耗。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "PykeQRange",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PykeW",
+            "name": "幽海深潜",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykew.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 魔力",
+            "range": [
+                600
+            ],
+            "summary": "派克进入伪装状态并获得大量随时间递减的移动速度。",
+            "description": "派克获得伪装状态和45% (+200% / 100 穿甲)移动速度，在5秒内逐渐衰减。",
+            "details": "移动速度获益于物理致命。\n伪装单位无法被看见，除非进入邻近敌方英雄的视野范围内。",
+            "markup": "派克获得<keywordStealth>伪装</keywordStealth>状态和<speed><number of=\"MoveSpeed\" unit=\"%\">45% (+200% / 100 穿甲)</number>移动速度</speed>，在<number of=\"CamoDuration\">5</number>秒内逐渐衰减。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseHealCap": [
+                    80
+                ],
+                "BaseMoveSpeed": [
+                    45
+                ],
+                "CamoDuration": [
+                    5
+                ],
+                "CooldownPerChamp": [
+                    0
+                ],
+                "HealADRatio": [
+                    8
+                ],
+                "HealRampBase": [
+                    0.01
+                ],
+                "HealRampPerTick": [
+                    1.15
+                ],
+                "MaxHPHealCap": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "45 (+200% 穿甲)",
+                    "parts": [
+                        {
+                            "values": [
+                                45
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "200% 穿甲",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{601654a1}": {
+                    "text": "25–50% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.25,
+                                0.28,
+                                0.31,
+                                0.33,
+                                0.35,
+                                0.37,
+                                0.39,
+                                0.4,
+                                0.41,
+                                0.42,
+                                0.43,
+                                0.44,
+                                0.45,
+                                0.46,
+                                0.47,
+                                0.48,
+                                0.49,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "PykeE",
+            "name": "溺流鬼影",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykee.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                550
+            ],
+            "summary": "派克冲刺并在他的身后留下一个会返回到他位置及晕眩路径上敌方英雄的鬼影。",
+            "description": "派克冲刺，在他身后留下一道水鬼之影，鬼影会在短暂延迟后返回派克的位置。鬼影会晕眩敌方英雄 1.25 (+1% 穿甲) 秒，并对其造成 100/150/200/250/300 (+100% 额外攻击力) 物理伤害。",
+            "details": "晕眩持续时间获益于物理致命。",
+            "markup": "派克冲刺，在他身后留下一道水鬼之影，鬼影会在短暂延迟后返回派克的位置。鬼影会<status>晕眩</status>敌方英雄 <number of=\"StunDuration\">1.25 (+1% 穿甲)</number> 秒，并对其造成 <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% 额外攻击力)</number> 物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BaseStunDuration": [
+                    1.25
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "ELethalityRatio": [
+                    0.01
+                ],
+                "StunDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.25 (+1% 穿甲)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "1% 穿甲",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.275,
+            "missiles": [
+                {
+                    "spell": "PykeEMissile",
+                    "speed": 3000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PykeR",
+            "name": "汪洋死域",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pyker.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                750
+            ],
+            "summary": "派克传送至低生命的敌人旁并处决他们后，能使他再度施放该技能并给予一名助攻的友军额外金钱。",
+            "description": "派克劈斩 X 型区域内的所有敌方英雄，传送至目标位置并处决低于 250–550 (等级 1–18) (+80% 额外攻击力) (+150% 穿甲) 生命的目标。生命高于处决条件的英雄以及非英雄单位则改为受到等同于该数值 50% 的物理伤害（125–275 (等级 1–18) (+40% 额外攻击力) (+75% 穿甲)）。\n当一名敌方英雄死于 X 型区域内，派克将可在 20 秒内重新施放此技能。如果他成功处决该英雄，则最后一名提供助攻的友军也会获得击杀金钱；如果他未能成功处决，他仍会被视为成功击杀并获得击杀金钱。",
+            "details": "已分享给友军的总金钱：@f9@\n已留给自己的总金钱：@f10@",
+            "markup": "派克劈斩 X 型区域内的所有敌方英雄，传送至目标位置并<danger>处决</danger>低于 <scaleAD><number of=\"RDamage\">250–550 (等级 1–18) (+80% 额外攻击力) (+150% 穿甲)</number></scaleAD> 生命的目标。生命高于处决条件的英雄以及非英雄单位则改为受到等同于该数值 <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number> 的物理伤害（<physicalDamage><number of=\"ReducedDamageFinal\">125–275 (等级 1–18) (+40% 额外攻击力) (+75% 穿甲)</number></physicalDamage>）。<br><br>当一名敌方英雄死于 X 型区域内，派克将可在 <number of=\"RRecastDuration\">20</number> 秒内<recast>重新施放</recast>此技能。如果他成功处决该英雄，则最后一名提供助攻的友军也会获得击杀金钱；如果他未能成功处决，他仍会被视为成功击杀并获得击杀金钱。<br>",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "DamageCap": [
+                    0.5
+                ],
+                "RRecastDuration": [
+                    20
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "RADDamage": {
+                    "text": "80% 额外攻击力",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 额外攻击力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "RBaseDamage": {
+                    "text": "250–550 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "250–550 (等级 1–18) (+80% 额外攻击力) (+150% 穿甲)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 额外攻击力",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "150% 穿甲",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "RLethalityDamage": {
+                    "text": "150% 穿甲",
+                    "parts": [
+                        {
+                            "by": "lethality",
+                            "text": "150% 穿甲",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "ReducedDamageFinal": {
+                    "text": "125–275 (等级 1–18) (+40% 额外攻击力) (+75% 穿甲)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                145,
+                                165,
+                                185,
+                                200,
+                                215,
+                                225,
+                                235,
+                                245,
+                                255,
+                                265,
+                                270,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 额外攻击力",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "75% 穿甲",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ReducedDamage": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ReducedDamageFinal": {
+                            "text": "150–330 (等级 1–18) (+48% 额外攻击力) (+90% 穿甲)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        174,
+                                        198,
+                                        222,
+                                        240,
+                                        258,
+                                        270,
+                                        282,
+                                        294,
+                                        306,
+                                        318,
+                                        324,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "48% 额外攻击力",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "90% 穿甲",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "派克劈斩 X 型区域内的所有敌方英雄，传送至目标位置并处决低于 250–550 (等级 1–18) (+80% 额外攻击力) (+150% 穿甲) 生命的目标。生命高于处决条件的英雄以及非英雄单位则改为受到等同于该数值 60% 的物理伤害（150–330 (等级 1–18) (+48% 额外攻击力) (+90% 穿甲)）。\n当一名敌方英雄死于 X 型区域内，派克将可在 20 秒内重新施放此技能。如果他成功处决该英雄，则最后一名提供助攻的友军也会获得击杀金钱；如果他未能成功处决，他仍会被视为成功击杀并获得击杀金钱。",
+                    "markup": "派克劈斩 X 型区域内的所有敌方英雄，传送至目标位置并<danger>处决</danger>低于 <scaleAD><number of=\"RDamage\">250–550 (等级 1–18) (+80% 额外攻击力) (+150% 穿甲)</number></scaleAD> 生命的目标。生命高于处决条件的英雄以及非英雄单位则改为受到等同于该数值 <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">60%</number> 的物理伤害（<physicalDamage><number of=\"ReducedDamageFinal\">150–330 (等级 1–18) (+48% 额外攻击力) (+90% 穿甲)</number></physicalDamage>）。<br><br>当一名敌方英雄死于 X 型区域内，派克将可在 <number of=\"RRecastDuration\">20</number> 秒内<recast>重新施放</recast>此技能。如果他成功处决该英雄，则最后一名提供助攻的友军也会获得击杀金钱；如果他未能成功处决，他仍会被视为成功击杀并获得击杀金钱。<br>"
+                }
+            },
+            "live": [
+                "f9",
+                "f10"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "PykeRSpellPassive",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "PykeRTrail",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "机动型",
+        "潜行型"
+    ],
+    "since": "8.11",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02966
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PykeBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "PykeCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "PykeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,730 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "Yasuo",
+    "title": "Kẻ Bất Dung Thứ",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "Nhịp",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.9,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "Đạo Của Lãng Khách",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "Tỉ lệ Chí mạng của Yasuo được gia tăng. Ngoài ra, Yasuo tích lá chắn mỗi khi di chuyển. Lá chắn kích hoạt khi anh chịu sát thương từ tướng hoặc quái.",
+            "description": "Kiên Định: Di chuyển sẽ tăng Nhịp, có thể theo dõi ở thanh tài nguyên của Yasuo. Di chuyển nhanh hơn tăng nhiều Nhịp hơn. Khi đạt tối đa Nhịp, sát thương từ tướng hoặc quái sẽ cho 125–600 (Cấp độ 1–18) Lá Chắn trong thoáng chốc.\nÝ Niệm: Tỉ Lệ Chí Mạng của Yasuo được tăng 100% nhưng Sát Thương Chí Mạng bị giảm xuống còn 200%. Nhận 0.5 Sức Mạnh Công Kích Cộng Thêm cho mỗi 1% Tỉ Lệ Chí Mạng vượt quá 100%.",
+            "details": "Ý Niệm sẽ được tính vào sau các hiệu ứng điều chỉnh Tỉ Lệ Chí Mạng khác.\nCộng thêm hiện tại: @f2@% Tỉ Lệ Chí Mạng, @f3@ SMCK Cộng Thêm.",
+            "markup": "<spellPassive>Kiên Định:</spellPassive> Di chuyển sẽ tăng <keywordMajor>Nhịp</keywordMajor>, có thể theo dõi ở thanh tài nguyên của Yasuo. Di chuyển nhanh hơn tăng nhiều <keywordMajor>Nhịp</keywordMajor> hơn. Khi đạt tối đa <keywordMajor>Nhịp</keywordMajor>, sát thương từ tướng hoặc quái sẽ cho <shield><number of=\"ShieldValue\">125–600 (Cấp độ 1–18)</number> Lá Chắn</shield> trong thoáng chốc.<br><br><spellPassive>Ý Niệm:</spellPassive> Tỉ Lệ Chí Mạng của Yasuo được tăng <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number> nhưng Sát Thương Chí Mạng bị giảm xuống còn <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Nhận <physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> Sức Mạnh Công Kích Cộng Thêm</physicalDamage> cho mỗi 1% Tỉ Lệ Chí Mạng vượt quá 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (Cấp độ 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "Bão Kiếm",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                475
+            ],
+            "summary": "Đâm tới, sát thương tất cả kẻ địch trên đường thẳng.\nKhi trúng, cho một cộng dồn Tụ Bão trong vài giây. Ở 2 cộng dồn, Bão Kiếm bắn ra lốc xoáy hất kẻ địch Lên Không.\nBão Kiếm được coi như đòn đánh thường.",
+            "description": "Yasuo đâm kiếm, gây 20/45/70/95/120 (+100% SMCK) sát thương vật lý. Nếu trúng đích, cho một cộng dồn trong 6 giây. Khi có 2 cộng dồn, lần sử dụng kế tiếp của Kỹ năng này sẽ phóng ra lốc xoáy, gây cùng lượng sát thương và Hất Tung kẻ địch trong 1 giây.\nNếu sử dụng khi lướt, Kỹ năng sẽ tấn công theo hình tròn thay vì đâm kiếm.",
+            "details": "Kỹ năng này được xem như một Đòn đánh: nó có thể chí mạng để gây 20/45/70/95/120 (+200% SMCK) sát thương vật lý, nó áp dụng hiệu ứng Đòn đánh và hút máu lên mục tiêu đầu tiên trúng chiêu, có thể bị gián đoạn bởi khống chế, đồng thời hồi chiêu và tốc độ tung đòn được giảm với Tốc độ Đánh.",
+            "markup": "Yasuo đâm kiếm, gây <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% SMCK)</number> sát thương vật lý</physicalDamage>. Nếu trúng đích, cho một cộng dồn trong <number of=\"GatheringStormDuration\">6</number> giây. Khi có 2 cộng dồn, lần sử dụng kế tiếp của Kỹ năng này sẽ phóng ra lốc xoáy, gây cùng lượng sát thương và <status>Hất Tung</status> kẻ địch trong <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> giây.<br><br>Nếu sử dụng khi lướt, Kỹ năng sẽ tấn công theo hình tròn thay vì đâm kiếm.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% SMCK",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "Tường Gió",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                400
+            ],
+            "summary": "Tạo tường gió chặn các luồng đạn của kẻ địch trong 4 giây.",
+            "description": "Yasuo tạo ra một tường gió chặn tất cả đường đạn của kẻ địch trong 4 giây.",
+            "details": "Phát bắn từ trụ và các đòn tấn công dạng tia sẽ không chặn được.",
+            "levelUp": [
+                {
+                    "name": "Chiều rộng",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "Quét Kiếm",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                475
+            ],
+            "summary": "Lướt xuyên qua mục tiêu, gây sát thương phép. Mỗi lần lướt sẽ tăng sát thương của lần lướt kế tiếp (có giới hạn tối đa).\nKhông thể dùng lên cùng một kẻ địch trong vài giây.\nNếu dùng Bão Kiếm khi đang lướt, nó sẽ tấn công theo hình tròn.",
+            "description": "Yasuo lướt xuyên qua 1 mục tiêu, gây 70/85/100/115/130 (+60% SMPT) (+20% SMCK cộng thêm) sát thương phép. Mỗi lần sử dụng Kỹ Năng này sẽ tăng thêm 17.5/21.25/25/28.75/32.5 (+15% SMPT) (+5% SMCK cộng thêm) sát thương cho lần sử dụng kế tiếp trong 5 giây, cộng dồn tối đa 4 lần.\nKỹ Năng này có 10/9/8/7/6 giây hồi chiêu trên mỗi mục tiêu.",
+            "markup": "Yasuo lướt xuyên qua 1 mục tiêu, gây <magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% SMPT) (+20% SMCK cộng thêm)</number> sát thương phép</magicDamage>. Mỗi lần sử dụng Kỹ Năng này sẽ tăng thêm <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% SMPT) (+5% SMCK cộng thêm)</number></magicDamage> sát thương cho lần sử dụng kế tiếp trong <number of=\"StackDuration\">5</number> giây, cộng dồn tối đa <number of=\"MaxStacks\">4</number> lần.<br><br>Kỹ Năng này có <number of=\"PerTargetCooldown\">10/9/8/7/6</number> giây hồi chiêu trên mỗi mục tiêu.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "Hồi Chiêu Mỗi Đơn Vị",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% SMPT) (+5% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SMPT",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% SMCK cộng thêm",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% SMPT) (+20% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% SMCK cộng thêm",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "Trăng Trối",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                1400
+            ],
+            "summary": "Dịch chuyển đến chỗ một tướng địch đang bị Hất Lên Không, gây sát thương vật lý và giữ tất cả những kẻ địch cùng bị Hất Lên Không ở xung quanh trên không thêm một chút. Hồi đầy thanh Nhịp nhưng xóa hết cộng dồn của Tụ Bão.\nTrong một khoảng thời gian sau đó, những đòn chí mạng của Yasuo sẽ nhận một lượng lớn Xuyên Giáp Cộng Thêm.",
+            "description": "Yasuo dịch chuyển tới một tướng địch đang Trên Không, gây 200/350/500 (+150% SMCK cộng thêm) sát thương vật lý và giữ tất cả kẻ địch Trên Không ở gần thêm tối đa 1 giây. Yasuo cũng nhận tối đa Nhịp, nhưng sẽ mất toàn bộ cộng dồn của Bão Kiếm.\nSau đó, đòn chí mạng của Yasuo sẽ bỏ qua 60% Giáp cộng thêm trong 15 giây.",
+            "markup": "Yasuo dịch chuyển tới một tướng địch đang <status>Trên Không</status>, gây <physicalDamage><number of=\"Damage\">200/350/500 (+150% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và giữ tất cả kẻ địch <status>Trên Không</status> ở gần thêm tối đa <number of=\"RKnockupDuration\">1</number> giây. Yasuo cũng nhận tối đa <keywordMajor>Nhịp</keywordMajor>, nhưng sẽ mất toàn bộ cộng dồn của <spellName>Bão Kiếm</spellName>.<br><br>Sau đó, đòn chí mạng của Yasuo sẽ bỏ qua <scaleArmor><number of=\"RPercentArmorPen\" unit=\"%\">60%</number> Giáp cộng thêm</scaleArmor> trong <number of=\"RBuffDuration\">15</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% SMCK cộng thêm",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Song Đấu",
+        "Cơ Động"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04124
+        },
+        {
+            "position": "TOP",
+            "share": 0.01565
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01434
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,585 @@
+{
+    "id": 60016,
+    "alias": "Jade_Soraka",
+    "name": "سوراكا",
+    "title": "طفلة النجم",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60016.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.2,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.8,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.14,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 44.2,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 71,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SorakaPassive",
+            "name": "التبجيل",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_consecration.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "تزداد مقاومة السحر للحلفاء المحيطين.",
+            "description": "تمنح سوراكا نفسها والأبطال الحلفاء في الجوار 16 مقاومة سحر.",
+            "markup": "تمنح سوراكا نفسها والأبطال الحلفاء في الجوار <scaleMR><number of=\"MagicResist\">16</number> مقاومة سحر</scaleMR>.",
+            "values": {
+                "MagicResist": [
+                    16
+                ]
+            },
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SorakaQ",
+            "name": "نداء النجوم",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_starcall.png",
+            "ranks": 5,
+            "cooldown": [
+                2.5
+            ],
+            "cost": [
+                20,
+                35,
+                50,
+                65,
+                80
+            ],
+            "costText": "20/35/50/65/80 المانا",
+            "range": [
+                625
+            ],
+            "summary": "يتساقط وابل من النجوم من السماء، فيضرب جميع الأعداء القريبين ليلحق بهم ضرر السحر ويقلص مقاومة السحر لديهم لفترة قصيرة.",
+            "description": "تستدعي سوراكا النجوم لضرب جميع الأعداء في الجوار فتلحق 60/85/110/135/160 (+40% قوة القدرة) ضرر سحر وتقلص مقاومة السحر لديهم بمقدار 8/9/10/11/12 لمدة 5ث، ويتكدس هذا التأثير حتى 10 من المرات.",
+            "markup": "تستدعي سوراكا النجوم لضرب جميع الأعداء في الجوار فتلحق <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% قوة القدرة)</number> ضرر سحر</magicDamage> وتقلص <scaleMR>مقاومة السحر</scaleMR> لديهم بمقدار <number of=\"Shred\" times=\"-1\">8/9/10/11/12</number> لمدة <number of=\"DebuffDuration\">5</number>ث، ويتكدس هذا التأثير حتى <number of=\"MaxStacks\">10</number> من المرات.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "تفتيت مقاومة السحر",
+                    "text": "8/9/10/11/12"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DebuffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "Shred": [
+                    -8,
+                    -9,
+                    -10,
+                    -11,
+                    -12
+                ],
+                "TargetRadius": [
+                    675
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SorakaW",
+            "name": "بركة النجوم",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_bless.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80,
+                110,
+                140,
+                170,
+                200
+            ],
+            "costText": "80/110/140/170/200 المانا",
+            "range": [
+                750
+            ],
+            "summary": "تبارك سوراكا وحدة صديقة، فتستعيد الصحة وتزيد الدروع لفترة قصيرة.",
+            "description": "تستعيد سوراكا 70/140/210/280/350 (+45% قوة القدرة) صحة لحليف وتمنحه 25/50/75/100/125 دروع لمدة 5ث.",
+            "markup": "تستعيد سوراكا <healing><number of=\"TotalHeal\">70/140/210/280/350 (+45% قوة القدرة)</number> صحة</healing> لحليف وتمنحه <scaleArmor><number of=\"Armour\">25/50/75/100/125</number> دروع</scaleArmor> لمدة <number of=\"BuffDuration\">5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "العلاج",
+                    "text": "70/140/210/280/350"
+                },
+                {
+                    "name": "الدروع",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "Armour": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BaseHeal": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "BuffDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "70/140/210/280/350 (+45% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210,
+                                280,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% قوة القدرة",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SorakaE",
+            "name": "الإشباع",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_wish.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "range": [
+                725
+            ],
+            "summary": "تستعيد المانا لحليف، أو تلحق ضررًا بعدو وتسكته لفترة قصيرة.",
+            "description": "تستهدف بطلًا حليفًا لاستعادة 40/80/120/160/200 مانا (لا يمكن إلقاؤها على الذات).\nتستهدف عدوًا فتلحق به 50/100/150/200/250 (+60% قوة القدرة) ضرر سحر و تسكته لمدة 1.5/1.75/2/2.25/2.5ث.",
+            "markup": "تستهدف بطلًا حليفًا لاستعادة <scaleMana><number of=\"Mana\">40/80/120/160/200</number> مانا</scaleMana> (لا يمكن إلقاؤها على الذات).<br><br>تستهدف عدوًا فتلحق به <magicDamage><number of=\"TotalDamage\">50/100/150/200/250 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> و <status>تسكته</status> لمدة <number of=\"Duration\">1.5/1.75/2/2.25/2.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "استعادة المانا",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "مدة الكتم",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "Duration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "Mana": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/100/150/200/250 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SorakaR",
+            "name": "الأمنية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_purify.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100,
+                175,
+                250
+            ],
+            "costText": "100/175/250 المانا",
+            "range": [
+                25000
+            ],
+            "summary": "تملأ سوراكا حلفاءها بالأمل، فتستعيد الصحة بشكل فوري لنفسها ولكل الأبطال الأصدقاء.",
+            "description": "تناشد القوى السماوية لتستعيد بشكل فوري 200/320/440 (+70% قوة القدرة) صحة لكل الأبطال الحلفاء.",
+            "markup": "<mainText>تناشد القوى السماوية لتستعيد بشكل فوري <healing><number of=\"HealingCalc\">200/320/440 (+70% قوة القدرة)</number> صحة</healing> لكل الأبطال الحلفاء.</mainText>",
+            "levelUp": [
+                {
+                    "name": "العلاج",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "160/145/130"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "100/175/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseHeal": [
+                    200,
+                    320,
+                    440
+                ]
+            },
+            "formulas": {
+                "HealingCalc": {
+                    "text": "200/320/440 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "حماية الحليف",
+        "إعاقة تحكم"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2992,
+        "missileSpeed": 1000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SorakaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SorakaCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SorakaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

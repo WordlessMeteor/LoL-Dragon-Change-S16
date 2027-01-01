@@ -1,0 +1,787 @@
+{
+    "id": 517,
+    "alias": "Sylas",
+    "name": "Sylas",
+    "title": "Wyzwolony z Kajdan",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/517.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 5.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.645,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.645,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 122,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.55,
+        "mana": 400,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SylasPassive",
+            "name": "Petrucytowa Eksplozja",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasp.png",
+            "ranks": 1,
+            "range": [
+                300
+            ],
+            "summary": "Po rzuceniu zaklęcia Sylas otrzymuje ładunek Petrucytowej Eksplozji. Podstawowe ataki Sylasa zużyją ładunek i zakręcą jego naładowanymi energią łańcuchami wokół niego, zadając trafionym wrogom dodatkowe obrażenia magiczne. Gdy Sylas dysponuje ładunkiem Petrucytowej Eksplozji, ma zwiększoną prędkość ataku.",
+            "description": "Po użyciu umiejętności Sylas zyskuje ładunek (maks. liczba ładunków: 3). Ataki Sylasa pochłaniają wzmacniające jego łańcuchy ładunki, przez co zadaje on 130% obrażeń od ataku (+30% mocy umiejętności) pkt. obrażeń magicznych głównemu celowi i 40% obrażeń od ataku (+20% mocy umiejętności) pkt. obrażeń magicznych pobliskim wrogom.\nJeśli Sylas ma co najmniej 1 ładunek, zyskuje 125% prędkości ataku.",
+            "details": "Po użyciu umiejętności Sylas zyskuje ładunek (maks. liczba ładunków: 3). Ataki Sylasa pochłaniają wzmacniające jego łańcuchy ładunki, dzięki czemu zadaje on 130% obrażeń od ataku (+30% mocy umiejętności) pkt. obrażeń magicznych głównemu celowi i 40% obrażeń od ataku (+20% mocy umiejętności) pkt. obrażeń magicznych pobliskim wrogom.\nJeśli Sylas ma co najmniej jeden ładunek, zyskuje 125% prędkości ataku.\nPo wzmocnieniu ataki Sylasa wykańczają stwory z niskim zdrowiem.\nZadaje 115% obrażeń potworom.",
+            "markup": "Po użyciu umiejętności Sylas zyskuje ładunek (maks. liczba ładunków: <number of=\"PassiveCharges\">3</number>). Ataki Sylasa pochłaniają wzmacniające jego łańcuchy ładunki, przez co zadaje on <magicDamage><number of=\"PassiveDamage\">130% obrażeń od ataku (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> głównemu celowi i <magicDamage><number of=\"PassiveAoEDamage\">40% obrażeń od ataku (+20% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pobliskim wrogom.<br><br>Jeśli Sylas ma co najmniej 1 ładunek, zyskuje <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">125%</number> prędkości ataku</attackSpeed>.",
+            "values": {
+                "AoE": [
+                    300
+                ],
+                "CheatingThreshold": [
+                    25
+                ],
+                "MonsterDamageMulti": [
+                    1.15
+                ],
+                "PassiveAttackSpeed": [
+                    1.25
+                ],
+                "PassiveCharges": [
+                    3
+                ],
+                "PassiveDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveAoEDamage": {
+                    "text": "40% obrażeń od ataku (+20% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% obrażeń od ataku",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "130% obrażeń od ataku (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "130% obrażeń od ataku",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "displayRange": [
+                300
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "SylasQ",
+            "name": "Smagnięcie Łańcuchem",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                775
+            ],
+            "summary": "Sylas smaga łańcuchami, które przecinają się w wybranym miejscu, zadając obrażenia i spowalniając wrogów.\nPo chwili magiczna energia eksploduje z miejsca przecięcia się łańcuchów i zadaje obrażenia.",
+            "description": "Sylas smaga łańcuchami, zadając 40/60/80/100/120 (+40% mocy umiejętności) pkt. obrażeń magicznych i spowalniając o 15/20/25/30/35% na 1.5 sek. Miejsce, w którym łańcuchy się przecinają, wybucha, zadając dodatkowo 60/115/170/225/280 (+80% mocy umiejętności) pkt. obrażeń magicznych.",
+            "details": "Eksplozja zadaje 40% obrażeń stworom.",
+            "markup": "Sylas smaga łańcuchami, zadając <magicDamage><number of=\"Damage\">40/60/80/100/120 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalniając</status> o <number of=\"SlowAmountCalc\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> na <number of=\"SlowDuration\">1.5</number> sek. Miejsce, w którym łańcuchy się przecinają, wybucha, zadając dodatkowo <magicDamage><number of=\"ExplosionDamage\">60/115/170/225/280 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Obrażenia od wybuchu",
+                    "text": "60/115/170/225/280"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio1": [
+                    0.4
+                ],
+                "APRatio2": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DetonationDelay": [
+                    0.6
+                ],
+                "ExplosionBaseDamage": [
+                    60,
+                    115,
+                    170,
+                    225,
+                    280
+                ],
+                "MinionMod": [
+                    0.4
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "Q2AoE": [
+                    180
+                ],
+                "SlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "40/60/80/100/120 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionDamage": {
+                    "text": "60/115/170/225/280 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                115,
+                                170,
+                                225,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountCalc": {
+                    "text": "15/20/25/30/35%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "SylasQ",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                775
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SylasW",
+            "name": "Królobójca",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "summary": "Sylas rzuca się na wroga z magiczną mocą, zadając obrażenia, i leczy się, jeśli jego celem jest wrogi bohater.",
+            "description": "Sylas rzuca się na wroga z magiczną mocą, zadając 75/110/145/180/215 (+60% mocy umiejętności) pkt. obrażeń magicznych. Gdy celem jest bohater, Sylas przywróci sobie 20/40/60/80/100 (+30% mocy umiejętności) (+5% dodatkowego zdrowia)-40/80/120/160/200 (+60% mocy umiejętności) (+10% dodatkowego zdrowia) pkt. zdrowia zależnie od swojego brakującego zdrowia (maks. wartość leczenia przy 40% zdrowia lub mniej).",
+            "markup": "Sylas rzuca się na wroga z magiczną mocą, zadając <magicDamage><number of=\"MinDamage\">75/110/145/180/215 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Gdy celem jest bohater, Sylas przywróci sobie <healing><number of=\"MinHealing\">20/40/60/80/100 (+30% mocy umiejętności) (+5% dodatkowego zdrowia)</number></healing>-<healing><number of=\"MaxHealing\">40/80/120/160/200 (+60% mocy umiejętności) (+10% dodatkowego zdrowia)</number> pkt. zdrowia</healing> zależnie od swojego brakującego zdrowia (maks. wartość leczenia przy <number of=\"MaxExecuteThreshold\" times=\"100\" unit=\"%\">40%</number> zdrowia lub mniej).",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Leczenie",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "HealMinAPRatio": [
+                    0.3
+                ],
+                "HealMinHPRatio": [
+                    0.05
+                ],
+                "Healing": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "MaxExecuteThreshold": [
+                    0.4
+                ],
+                "MaxHealingPercentAmp": [
+                    2
+                ]
+            },
+            "formulas": {
+                "MaxHealing": {
+                    "text": "40/80/120/160/200 (+60% mocy umiejętności) (+10% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% dodatkowego zdrowia",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "75/110/145/180/215 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinHealing": {
+                    "text": "20/40/60/80/100 (+30% mocy umiejętności) (+5% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% dodatkowego zdrowia",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SylasE",
+            "name": "Ucieczka / Uprowadzenie",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylase.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "summary": "Sylas doskakuje w wybrane miejsce. Bohater może użyć tej umiejętności ponownie, by rzucić łańcuchami i przyciągnąć się do trafionego wroga.",
+            "description": "Sylas pospiesznie doskakuje i ładuje ponowne użycie przez 3,5 sek.\nPonowne użycie: Sylas rzuca łańcuchami i przyciąga się do pierwszego trafionego wroga, zadając mu 80/130/180/230/280 (+80% mocy umiejętności) pkt. obrażeń magicznych i podrzucając go na 0.5 sek.",
+            "markup": "Sylas pospiesznie doskakuje i ładuje <recast>ponowne użycie</recast> przez 3,5 sek.<br><br><recast>Ponowne użycie:</recast> Sylas rzuca łańcuchami i przyciąga się do pierwszego trafionego wroga, zadając mu <magicDamage><number of=\"Damage\">80/130/180/230/280 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>podrzucając</status> go na <number of=\"KnockUpDuration\">0.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "KnockUpDuration": [
+                    0.5
+                ],
+                "PullDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/130/180/230/280 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SylasE",
+                    "speed": 1600,
+                    "width": 60
+                },
+                {
+                    "spell": "SylasE2",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 60,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SylasR",
+            "name": "Przejęcie",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasr.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                55,
+                30
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Sylas kradnie wrogowi superumiejętność i może użyć jej sam.",
+            "description": "Sylas przejmuje wrogiego bohatera, dzięki czemu może użyć kopii jego superumiejętności, zależnie od poziomu superumiejętności Sylasa i jego statystyk.\nPrzejęcie wroga sprawi, że nie będzie mógł przejąć go ponownie przez 200% (modyfikowane przez przyspieszenie umiejętności Sylasa) czasu odnowienia superumiejętności celu (min. 40 sek., przez które Sylas nie może przejąć tego samego bohatera).",
+            "details": "Sylas zamienia niehybrydowe skalowanie z obrażeniami od ataku w skalowanie z mocą umiejętności: 0,4 pkt. mocy umiejętności = 1 pkt. dodatkowych obrażeń od ataku i 0,6 pkt. mocy umiejętności = 1 pkt. całkowitych obrażeń od ataku.",
+            "markup": "Sylas przejmuje wrogiego bohatera, dzięki czemu może użyć kopii jego superumiejętności, zależnie od poziomu superumiejętności Sylasa i jego statystyk.<br><br>Przejęcie wroga sprawi, że nie będzie mógł przejąć go ponownie przez <number of=\"PerTargetCooldown\" unit=\"%\">200%</number> (modyfikowane przez przyspieszenie umiejętności Sylasa) czasu odnowienia superumiejętności celu (min. <number of=\"MinimumEnemyCooldown\">40</number> sek., przez które Sylas nie może przejąć tego samego bohatera).",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "80/55/30"
+                }
+            ],
+            "values": {
+                "EnemyCooldownPercent": [
+                    2
+                ],
+                "EnemyCooldownTooltip": [
+                    200
+                ],
+                "MinimumEnemyCooldown": [
+                    40
+                ],
+                "UltHoldDuration": [
+                    90
+                ]
+            },
+            "formulas": {
+                "PerTargetCooldown": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SylasR",
+                    "speed": 2200,
+                    "width": 100,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Pojedynkowicz",
+        "Mag bitewny"
+    ],
+    "since": "9.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03249
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.03007
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SylasBasicAttack",
+            "probability": 1,
+            "castTime": 0.26,
+            "totalTime": 1.55,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SylasCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SylasBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

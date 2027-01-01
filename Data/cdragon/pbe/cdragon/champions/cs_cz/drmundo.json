@@ -1,0 +1,842 @@
+{
+    "id": 36,
+    "alias": "DrMundo",
+    "name": "Dr. Mundo",
+    "title": "Šílenec ze Zaunu",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/36.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 108,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 29,
+        "magicResistPerLevel": 2.3,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DrMundoP",
+            "name": "Jít, kam chtít",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_p.png",
+            "ranks": 1,
+            "summary": "Dr. Mundo odolá prvnímu znehybňujícímu efektu, který ho zasáhne, přijde o část zdraví a upustí vedle sebe nádobu s chemikálií. Pokud přes ni Dr. Mundo přejde, sebere ji, obnoví si určité množství zdraví a zkrátí si přebíjecí dobu této schopnosti.\nDr. Mundo má navíc výrazně zvýšenou hodnotu regenerace zdraví.",
+            "description": "Dr. Mundo odolá prvnímu znehybňujícímu efektu, který ho zasáhne, utrpí místo toho poškození ve výši 4% svého aktuálního zdraví a upustí vedle sebe na 7 sek. nádobu s chemikálií. Pokud přes ni přejde, zkrátí se této schopnosti přebíjecí doba o 15 sek. a Dr. Mundo si obnoví 4% maximálního zdraví. Když přes nádobu přejdou nepřátelé, zničí ji.\nDr. Mundo si každých 5 sekund obnoví 0.4–2.3% (Úroveň 1–18) maximálního zdraví.",
+            "markup": "Dr. Mundo odolá prvnímu <status>znehybňujícímu</status> efektu, který ho zasáhne, utrpí místo toho poškození ve výši <healing><number of=\"CurrentHealthLoss\" times=\"100\" unit=\"%\">4%</number> svého aktuálního zdraví</healing> a upustí vedle sebe na <number of=\"CannisterGroundDuration\">7</number> sek. nádobu s chemikálií. Pokud přes ni přejde, zkrátí se této schopnosti přebíjecí doba o <number of=\"PassiveCooldownRefund\">15</number> sek. a Dr. Mundo si obnoví <healing><number of=\"MaxHealthGain\" times=\"100\" unit=\"%\">4%</number> maximálního zdraví</healing>. Když přes nádobu přejdou nepřátelé, zničí ji.<br><br>Dr. Mundo si každých 5 sekund obnoví <healing><number of=\"MaxHealthRegen\" times=\"100\" unit=\"%\">0.4–2.3% (Úroveň 1–18)</number> maximálního zdraví</healing>.",
+            "values": {
+                "CannisterDistanceAway": [
+                    525
+                ],
+                "CannisterGroundDuration": [
+                    7
+                ],
+                "CannisterMaxAngle": [
+                    70
+                ],
+                "CannisterPickupRadius": [
+                    115
+                ],
+                "CurrentHealthLoss": [
+                    0.04
+                ],
+                "MaxHealthGain": [
+                    0.04
+                ],
+                "PassiveCooldownRefund": [
+                    15
+                ],
+                "VFXLineIndicatorRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "MaxHealthRegen": {
+                    "text": "0.4–2.3% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.004,
+                                0.0045,
+                                0.005,
+                                0.0055,
+                                0.006,
+                                0.0065,
+                                0.0075,
+                                0.0085,
+                                0.0095,
+                                0.0105,
+                                0.0115,
+                                0.0125,
+                                0.014,
+                                0.0155,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "60/51/42/33/24/15 (Úroveň 1/3/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                60,
+                                51,
+                                51,
+                                51,
+                                42,
+                                42,
+                                42,
+                                33,
+                                33,
+                                33,
+                                24,
+                                24,
+                                24,
+                                15,
+                                15,
+                                15,
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "DrMundoPObjectMissile",
+                    "speed": 400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "DrMundoQ",
+            "name": "Infikovaná pilka",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 zdraví",
+            "range": [
+                975
+            ],
+            "summary": "Dr. Mundo hodí infikovanou pilku, která způsobí prvnímu zasaženému nepříteli poškození odvíjející se od jeho aktuálního zdraví a zpomalí ho.",
+            "description": "Dr. Mundo vrhne svou pilku, čímž prvnímu zasaženému nepříteli způsobí magické poškození ve výši 20/22.5/25/27.5/30% aktuálního zdraví a na 2 sek. ho zpomalí o 40%.\nPokud pilka zasáhne šampiona nebo příšeru, obnoví si Dr. Mundo 50/60/70/80/90 zdraví. Zasáhne-li jinou jednotku než šampiona nebo příšeru, obnoví si Dr. Mundo místo toho 25/30/35/40/45 zdraví.",
+            "details": "Tato schopnost může způsobit minimálně 80/130/180/230/280 bodů magického poškození a příšerám v džungli maximálně 250/325/400/475/550 bodů magického poškození.",
+            "markup": "Dr. Mundo vrhne svou pilku, čímž prvnímu zasaženému nepříteli způsobí <magicDamage>magické poškození ve výši <number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> aktuálního zdraví</magicDamage> a na <number of=\"SlowDuration\">2</number> sek. ho <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>.<br><br>Pokud pilka zasáhne šampiona nebo příšeru, obnoví si Dr. Mundo <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> zdraví</healing>. Zasáhne-li jinou jednotku než šampiona nebo příšeru, obnoví si Dr. Mundo místo toho <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number> zdraví</healing>.",
+            "levelUp": [
+                {
+                    "name": "Poškození v závislosti na aktuálním zdraví",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Minimální poškození",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Maximální poškození příšerám",
+                    "text": "250/325/400/475/550"
+                },
+                {
+                    "name": "Zdraví pro seslání",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "CurrentHealthDamage": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthRefundOnHitChampionMonsterPercent": [
+                    1
+                ],
+                "HealthRefundOnHitMinionPercent": [
+                    0.5
+                ],
+                "MaximumMonsterDamage": [
+                    250,
+                    325,
+                    400,
+                    475,
+                    550
+                ],
+                "MinimumDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthRestoreOnHitChampionMonster": {
+                    "text": "50/60/70/80/90",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "HealthRestoreOnHitMinion": {
+                    "text": "25/30/35/40/45",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "DrMundoQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DrMundoW",
+            "name": "Srdeční šok",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "costText": "8% aktuálního zdraví",
+            "range": [
+                325
+            ],
+            "summary": "Dr. Mundo si dá elektrický šok, čímž způsobí dlouhodobé poškození okolním nepřátelům a uloží si část vlastního utrpěného poškození. Po skončení působení efektu nebo při opětovném seslání způsobí Dr. Mundo jednorázové poškození okolním nepřátelům. Jestliže tento závěrečný výboj zasáhne nějakého nepřítele, vyléčí si Dr. Mundo navíc zdraví ve výši určitého procenta uloženého poškození.",
+            "description": "Dr. Mundo si nabije defibrilátor a bude po dobu až 3 sek. způsobovat okolním nepřátelům 20/35/50/65/80 bodů magického poškození za sekundu. Zároveň si uloží 80–95% (Úroveň 1–18) poškození utrpěného během prvních 0.75 sek. a 25% poškození utrpěného během zbývající doby jako šedé zdraví a může schopnost seslat znovu.\nOpětovné seslání: Odpálí defibrilátor a způsobí tak okolním nepřátelům 20/35/50/65/80 (+7% bonusového zdraví) bodů magického poškození. Zasáhne-li tím alespoň jednoho šampiona, obnoví si Dr. Mundo 100% šedého zdraví, v opačném případě si obnoví 50% šedého zdraví.",
+            "markup": "Dr. Mundo si nabije defibrilátor a bude po dobu až <number of=\"Duration\">3</number> sek. způsobovat okolním nepřátelům <magicDamage><number of=\"DamagePerTick\" times=\"4\">20/35/50/65/80</number> bodů magického poškození</magicDamage> za sekundu. Zároveň si uloží <number of=\"GrayHealthStorageInitial\" times=\"100\" unit=\"%\">80–95% (Úroveň 1–18)</number> poškození utrpěného během prvních <number of=\"GrayHealthInitialDuration\">0.75</number> sek. a <number of=\"GrayHealthStorage\" times=\"100\" unit=\"%\">25%</number> poškození utrpěného během zbývající doby jako šedé zdraví a může schopnost <recast>seslat znovu</recast>.<br><br><recast>Opětovné seslání:</recast> Odpálí defibrilátor a způsobí tak okolním nepřátelům <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+7% bonusového zdraví)</number> bodů magického poškození</magicDamage>. Zasáhne-li tím alespoň jednoho šampiona, obnoví si Dr. Mundo <healing><number of=\"GrayHealthBigMod\" times=\"100\" unit=\"%\">100%</number> šedého zdraví</healing>, v opačném případě si obnoví <healing><number of=\"GrayHealthSmallMod\" times=\"100\" unit=\"%\">50%</number> šedého zdraví</healing>.",
+            "levelUp": [
+                {
+                    "name": "Poškození při každé aktivaci efektu",
+                    "text": "5/8.75/12.5/16.25/20"
+                },
+                {
+                    "name": "Poškození při opětovném seslání",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "CurrentHealthCost": [
+                    0.08
+                ],
+                "DamagePerTick": [
+                    5,
+                    8.75,
+                    12.5,
+                    16.25,
+                    20
+                ],
+                "Duration": [
+                    3
+                ],
+                "GrayHealthBigMod": [
+                    1
+                ],
+                "GrayHealthInitialDuration": [
+                    0.75
+                ],
+                "GrayHealthSmallMod": [
+                    0.5
+                ],
+                "GrayHealthStorage": [
+                    0.25
+                ],
+                "RecastBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "SecondCastLockout": [
+                    0.5
+                ],
+                "SecondCastRange": [
+                    325
+                ]
+            },
+            "formulas": {
+                "GrayHealthStorageInitial": {
+                    "text": "80–95% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.808824,
+                                0.817647,
+                                0.826471,
+                                0.835294,
+                                0.844118,
+                                0.852941,
+                                0.861765,
+                                0.870588,
+                                0.879412,
+                                0.888235,
+                                0.897059,
+                                0.905882,
+                                0.914706,
+                                0.923529,
+                                0.932353,
+                                0.941176,
+                                0.95
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+7% bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "7% bonusového zdraví",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "DrMundoE",
+            "name": "Zhmožděnina",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "10/25/40/55/70 zdraví",
+            "summary": "Pasivní efekt – Dr. Mundo získá bonus k útočnému poškození, který se zvyšuje v závislosti na jeho maximálním zdraví.\nAktivace – Dr. Mundo udeří nepřítele svou „lékařskou“ brašnou, čímž mu způsobí dodatečné poškození, jehož výše se odvíjí od jeho chybějícího zdraví. Pokud protivník zemře, bude odhozen a způsobí poškození nepřátelům, kterými proletí.",
+            "description": "Pasivní efekt: Dr. Mundo získá 2/2.3/2.6/2.9/3.2% maximálního zdraví k útočnému poškození.\nAktivace: Dr. Mundo agresivně máchne svou „lékařskou“ brašnou. Jeho příští útok tak způsobí 5/15/25/35/45 (+5% bonusového zdraví) bodů dodatečného fyzického poškození, tato hodnota se může v závislosti na jeho chybějícím zdraví zvýšit až na 40% bodů. Pokud nepřítel zemře, Mundo ho odhodí a nepřátelům, kterými jednotka proletí, způsobí 5/15/25/35/45 (+5% bonusového zdraví) bodů fyzického poškození.",
+            "details": "Bonusy z pasivního efektu dosáhnou maxima při 70% chybějícího zdraví.\nPoskokům způsobuje tato schopnost 140% poškození. Příšerám v džungli způsobuje 140% poškození.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Dr. Mundo získá <physicalDamage><number of=\"PassiveBonusAD\">2/2.3/2.6/2.9/3.2% maximálního zdraví</number> k útočnému poškození</physicalDamage>.<br><br><spellActive>Aktivace:</spellActive> Dr. Mundo agresivně máchne svou „lékařskou“ brašnou. Jeho příští útok tak způsobí <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% bonusového zdraví)</number> bodů dodatečného fyzického poškození</physicalDamage>, tato hodnota se může v závislosti na jeho chybějícím zdraví zvýšit až na <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> bodů. Pokud nepřítel zemře, Mundo ho odhodí a nepřátelům, kterými jednotka proletí, způsobí <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% bonusového zdraví)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "9/8.25/7.5/6.75/6"
+                },
+                {
+                    "name": "Základní poškození",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Zdraví pro seslání",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Převod zdraví na útočné poškození",
+                    "text": "2/2.3/2.6/2.9/3.2%"
+                }
+            ],
+            "values": {
+                "AttackOverrideDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BonusHealthRatio": [
+                    0.05
+                ],
+                "FlatHealthCost": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "HealthToADRatio": [
+                    2,
+                    2.3,
+                    2.6,
+                    2.9,
+                    3.2
+                ],
+                "MaxDamageAmp": [
+                    1.4
+                ],
+                "MaxMissingHealthThreshold": [
+                    0.7
+                ],
+                "MinionMod": [
+                    1.4
+                ],
+                "MissileDistance": [
+                    800
+                ],
+                "MonsterMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "5/15/25/35/45 (+5% bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% bonusového zdraví",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageAmpTooltip": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusAD": {
+                    "text": "2/2.3/2.6/2.9/3.2% maximálního zdraví",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "2/2.3/2.6/2.9/3.2% maximálního zdraví",
+                            "values": [
+                                0.02,
+                                0.023,
+                                0.026,
+                                0.029,
+                                0.032
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusHealthRatio": [
+                            0.04
+                        ],
+                        "HealthToADRatio": [
+                            1.5,
+                            1.8,
+                            2.1,
+                            2.4,
+                            2.7
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalDamage": {
+                            "text": "5/15/25/35/45 (+4% bonusového zdraví)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        15,
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "4% bonusového zdraví",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveBonusAD": {
+                            "text": "1.5/1.8/2.1/2.4/2.7% maximálního zdraví",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "1.5/1.8/2.1/2.4/2.7% maximálního zdraví",
+                                    "values": [
+                                        0.015,
+                                        0.018,
+                                        0.021,
+                                        0.024,
+                                        0.027
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Dr. Mundo získá 1.5/1.8/2.1/2.4/2.7% maximálního zdraví k útočnému poškození.\nAktivace: Dr. Mundo agresivně máchne svou „lékařskou“ brašnou. Jeho příští útok tak způsobí 5/15/25/35/45 (+4% bonusového zdraví) bodů dodatečného fyzického poškození, tato hodnota se může v závislosti na jeho chybějícím zdraví zvýšit až na 40% bodů. Pokud nepřítel zemře, Mundo ho odhodí a nepřátelům, kterými jednotka proletí, způsobí 5/15/25/35/45 (+4% bonusového zdraví) bodů fyzického poškození.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Dr. Mundo získá <physicalDamage><number of=\"PassiveBonusAD\">1.5/1.8/2.1/2.4/2.7% maximálního zdraví</number> k útočnému poškození</physicalDamage>.<br><br><spellActive>Aktivace:</spellActive> Dr. Mundo agresivně máchne svou „lékařskou“ brašnou. Jeho příští útok tak způsobí <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% bonusového zdraví)</number> bodů dodatečného fyzického poškození</physicalDamage>, tato hodnota se může v závislosti na jeho chybějícím zdraví zvýšit až na <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> bodů. Pokud nepřítel zemře, Mundo ho odhodí a nepřátelům, kterými jednotka proletí, způsobí <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% bonusového zdraví)</number> bodů fyzického poškození</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DrMundoR",
+            "name": "Maximální dávka",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                20
+            ],
+            "summary": "Dr. Mundo se nadopuje chemikáliemi, čímž si okamžitě vyléčí určitou procentuální část svého chybějícího zdraví. Poté získá bonus k rychlosti pohybu a během dlouhé doby si obnoví část svého maximálního zdraví.",
+            "description": "Dr. Mundo se nadopuje chemikáliemi, čímž si na 10 sek. zvýší maximální zdraví o 15/20/25% svého chybějícího zdraví, získá 15/25/35% k rychlosti pohybu a obnoví si během této doby 20/40/60% maximálního zdraví.\nNa 3. stupni se oba léčivé efekty zvýší o dalších 5% za každého nepřátelského šampiona v okolí.",
+            "markup": "Dr. Mundo se nadopuje chemikáliemi, čímž si na <number of=\"Duration\">10</number> sek. zvýší <healing>maximální zdraví o <number of=\"MissingHealthHeal\" times=\"100\" unit=\"%\">15/20/25%</number> svého chybějícího zdraví</healing>, získá <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">15/25/35%</number> k rychlosti pohybu</speed> a obnoví si během této doby <healing><number of=\"MaxHealthHoT\" times=\"100\" unit=\"%\">20/40/60%</number> maximálního zdraví</healing>.<br><br>Na 3. stupni se oba léčivé efekty zvýší o dalších <number of=\"BonusPerNearbyChampion\" times=\"100\" unit=\"%\">5%</number> za každého nepřátelského šampiona v okolí.",
+            "levelUp": [
+                {
+                    "name": "Bonusové zdraví",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "15/25/35%"
+                },
+                {
+                    "name": "% maximálního zdraví",
+                    "text": "20/40/60%"
+                }
+            ],
+            "values": {
+                "BonusPerNearbyChampion": [
+                    0.05
+                ],
+                "Duration": [
+                    10
+                ],
+                "MaxHealthHoT": [
+                    0.2,
+                    0.4,
+                    0.6
+                ],
+                "MissingHealthHeal": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "SpeedBoostAmount": [
+                    0.15,
+                    0.25,
+                    0.35
+                ],
+                "TakedownDurationExtension": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Odolnost",
+        "Léčení sebe"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01719
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttackTower",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

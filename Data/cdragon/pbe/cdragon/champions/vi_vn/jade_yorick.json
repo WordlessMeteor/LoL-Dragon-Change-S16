@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "Yorick",
+    "title": "Kẻ Đào Mồ",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "Khế Ước Ô Uế",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "Yorick nhận ít sát thương hơn và các đòn đánh thường gây thêm sát thương với mỗi đơn vị triệu hồi đang tồn tại. Đồng thời, các quỷ hồn của Yorick được tăng sức mạnh dựa trên Sức Mạnh Công Kích và Máu của Yorick.",
+            "description": "Các kỹ năng cơ bản của Yorick triệu hồi Quỷ Hồn có 35% SMCK Sức Mạnh Công Kích, 35% Máu tối đa Máu và 0/40/90/150 (Cấp độ 1/6/9/12) tốc độ di chuyển cộng thêm.\nYorick được giảm 5% sát thương gánh chịu và đòn đánh thường của hắn gây thêm 5% sát thương với mỗi Quỷ Hồn đang tồn tại.",
+            "details": "Quỷ hồn mất 20% Máu tối đa mỗi giây.\nQuỷ hồn nhận 50% sát thương từ các kỹ năng diện rộng.\nQuỷ hồn miễn nhiễm với làm chậm.",
+            "markup": "Các kỹ năng cơ bản của Yorick triệu hồi <keywordMajor>Quỷ Hồn</keywordMajor> có <physicalDamage><number of=\"{6a50b248}\">35% SMCK</number> Sức Mạnh Công Kích</physicalDamage>, <scaleHealth><number of=\"{1b1dbaeb}\">35% Máu tối đa</number> Máu</scaleHealth> và <speed><number of=\"{72c6b852}\">0/40/90/150 (Cấp độ 1/6/9/12)</number> tốc độ di chuyển cộng thêm</speed>.<br><br>Yorick được giảm <number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number> sát thương gánh chịu và đòn đánh thường của hắn gây thêm <number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number> sát thương với mỗi <keywordMajor>Quỷ Hồn</keywordMajor> đang tồn tại.",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% Máu tối đa",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% SMCK",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (Cấp độ 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "Điềm Báo Chiến Tranh",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "summary": "Đòn đánh kế tiếp của Yorick gây thêm sát thương và triệu hồi một Quỷ Hồn U Linh gây thêm sát thương và di chuyển nhanh hơn các quỷ hồn khác của Yorick. Khi Quỷ Hồn U Linh còn tồn tại, Yorick cũng được tăng tốc độ di chuyển.",
+            "description": "Đòn đánh kế tiếp của Yorick gây 30/60/90/120/150 (+120% SMCK) sát thương vật lý và triệu hồi một Quỷ Hồn U Linh trong 5 giây.\nQuỷ Hồn U Linh có 8/16/24/32/40 Sức Mạnh Công Kích cộng thêm và 15/20/25/30/35% Tốc Độ Di Chuyển cộng thêm. Khi quỷ hồn này còn tồn tại, Yorick cũng nhận 15/20/25/30/35% Tốc Độ Di Chuyển.",
+            "details": "Gây 30/60/90/120/150 (+240% SMCK) sát thương vật lý khi chí mạng",
+            "markup": "Đòn đánh kế tiếp của Yorick gây <scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% SMCK)</number> sát thương vật lý</scaleAD> và triệu hồi một <keywordMajor>Quỷ Hồn U Linh</keywordMajor> trong <number of=\"GhoulTime\">5</number> giây.<br><br><keywordMajor>Quỷ Hồn U Linh</keywordMajor> có <scaleAD><number of=\"BaseSpectralAD\">8/16/24/32/40</number> Sức Mạnh Công Kích cộng thêm</scaleAD> và <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> Tốc Độ Di Chuyển cộng thêm</speed>. Khi quỷ hồn này còn tồn tại, Yorick cũng nhận <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> Tốc Độ Di Chuyển</speed>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Sức Mạnh Công Kích Quỷ Hồn",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% SMCK",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% SMCK",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% SMCK",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% SMCK",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "Điềm Báo Ôn Dịch",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Năng Lượng",
+            "range": [
+                550
+            ],
+            "summary": "Yorick triệu hồi một Quỷ Hồn Mục Rữa xuất hiện cùng một vụ nổ dữ dội, gây sát thương và làm chậm kẻ địch ở gần. Quỷ Hồn Mục Rữa làm chậm kẻ địch xung quanh.",
+            "description": "Yorick gây ra một vụ nổ dữ dội, gây 60/95/130/165/200 (+100% SMPT) sát thương phép và Làm Chậm kẻ địch trong khu vực đi 20/25/30/35/40% trong 1.5 giây, đồng thời triệu hồi một Quỷ Hồn Mục Rữa trong 5 giây.\nQuỷ Hồn Mục Rữa Làm Chậm kẻ địch xung quanh đi 10/12.5/15/17.5/20%.",
+            "markup": "Yorick gây ra một vụ nổ dữ dội, gây <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch trong khu vực đi <number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> trong <number of=\"ActiveSlowDuration\">1.5</number> giây, đồng thời triệu hồi một <keywordMajor>Quỷ Hồn Mục Rữa</keywordMajor> trong <number of=\"GhoulTime\">5</number> giây.<br><br><keywordMajor>Quỷ Hồn Mục Rữa</keywordMajor> <status>Làm Chậm</status> kẻ địch xung quanh đi <number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Làm Chậm Ban Đầu",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Làm Chậm Duy Trì",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "Điềm Báo Nạn Đói",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Năng Lượng",
+            "range": [
+                550
+            ],
+            "summary": "Yorick hút sinh lực từ mục tiêu và triệu hồi một Ngạ Quỷ, hồi Máu cho Yorick bằng lượng sát thương mà nó gây ra.",
+            "description": "Yorick gây 55/85/115/145/175 (+100% SMCK cộng thêm) sát thương phép và Hồi Máu tối đa bằng 40% sát thương gây ra. Một Ngạ Quỷ được triệu hồi phía sau mục tiêu trong tối đa 5 giây.\nNgạ Quỷ hồi máu cho Yorick bằng 40% sát thương chúng gây ra. Hồi Máu chỉ đạt 50% hiệu quả đối với lính.",
+            "markup": "Yorick gây <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% SMCK cộng thêm)</number> sát thương phép</magicDamage> và <healing>Hồi Máu</healing> tối đa bằng <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> sát thương gây ra. Một <keywordMajor>Ngạ Quỷ</keywordMajor> được triệu hồi phía sau mục tiêu trong tối đa <number of=\"GhoulTime\">5</number> giây.<br><br><keywordMajor>Ngạ Quỷ</keywordMajor> hồi máu cho Yorick bằng <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> sát thương chúng gây ra. Hồi Máu chỉ đạt <number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number> hiệu quả đối với lính.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "Điềm Báo Tử Vong",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                850
+            ],
+            "summary": "Yorick triệu hồi một tang thi mang hình hài của một đồng minh. Nếu đồng minh đó bị hạ gục khi tang thi vẫn còn tồn tại, tang thi sẽ hiến tế bản thân để gọi hồn đồng minh đó và cho họ thêm thời gian báo thù.",
+            "description": "Yorick triệu hồi một tang thi mang hình dáng của một tướng đồng minh, gây sát thương bằng 45/60/75% Sức Mạnh Công Kích của đồng minh mục tiêu và tồn tại trong 10 giây. Nếu đồng minh đó bị hạ gục khi tang thi của họ vẫn còn tồn tại, tang thi sẽ hiến tế bản thân để hồi sinh đồng minh đó trong 10 giây.\nCó thể điều khiển tang thi bằng cách giữ phím Alt và dùng chuột phải hoặc kích hoạt lại kỹ năng này.",
+            "markup": "Yorick triệu hồi một tang thi mang hình dáng của một tướng đồng minh, gây sát thương bằng <scaleAD><number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number> Sức Mạnh Công Kích của đồng minh mục tiêu</scaleAD> và tồn tại trong <number of=\"CloneDuration\">10</number> giây. Nếu đồng minh đó bị hạ gục khi tang thi của họ vẫn còn tồn tại, tang thi sẽ hiến tế bản thân để hồi sinh đồng minh đó trong <number of=\"ReviveDuration\">10</number> giây.<br><br>Có thể điều khiển tang thi bằng cách giữ phím Alt và dùng chuột phải hoặc kích hoạt lại kỹ năng này.",
+            "levelUp": [
+                {
+                    "name": "Tỉ Lệ Sát Thương",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Triệu Hồi",
+        "Song Đấu"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

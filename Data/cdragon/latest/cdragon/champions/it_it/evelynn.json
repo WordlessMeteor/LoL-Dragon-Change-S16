@@ -1,0 +1,1021 @@
+{
+    "id": 28,
+    "alias": "Evelynn",
+    "name": "Evelynn",
+    "title": "L'abbraccio agonizzante",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/28.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 642,
+        "healthPerLevel": 98,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 42,
+        "manaRegen": 1.622,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EvelynnPassive",
+            "name": "Ombra del demone",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_passive.png",
+            "ranks": 1,
+            "summary": "Quando è fuori dal combattimento, Evelynn entra in Ombra del demone. Ombra del demone cura Evelynn quando ha poca salute e conferisce Mimesi dopo il livello 6.",
+            "description": "Se non attacca o non lancia abilità per 4 secondi, Evelynn si avvolge nell'Ombra del demone. Ombra del demone ripristina 15–150 (Livello 1–18) salute al secondo quando Evelynn ha meno di 250–590 (Livello 1–18) (+250% potere magico) salute. Dal livello 6 in poi, Ombra del demone fornisce anche Mimesi.\nSubire danni da campioni o torri rimuove Ombra del demone per 1.5 secondi.",
+            "details": "Le unità Mimetizzate non possono essere viste, a meno che un campione nemico non sia all'interno del loro raggio di individuazione.",
+            "markup": "Se non attacca o non lancia abilità per <number of=\"DemonShadeTimer\">4</number> secondi, Evelynn si avvolge nell'<keywordMajor>Ombra del demone</keywordMajor>. <keywordMajor>Ombra del demone</keywordMajor> ripristina <healing><number of=\"HealPerSecondTOOLTIP\">15–150 (Livello 1–18)</number> salute al secondo</healing> quando Evelynn ha meno di <healing><number of=\"HealingThresholdTOOLTIP\">250–590 (Livello 1–18) (+250% potere magico)</number> salute</healing>. Dal livello 6 in poi, Ombra del demone fornisce anche <keywordStealth>Mimesi</keywordStealth>.<br><br>Subire danni da campioni o torri rimuove <keywordMajor>Ombra del demone</keywordMajor> per <number of=\"StealthDropTimer\">1.5</number> secondi.",
+            "values": {
+                "DemonShadeTimer": [
+                    4
+                ],
+                "StealthDropTimer": [
+                    1.5
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HealPerSecondTOOLTIP": {
+                    "text": "15–150 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                22.9412,
+                                30.8824,
+                                38.8235,
+                                46.7647,
+                                54.7059,
+                                62.6471,
+                                70.5882,
+                                78.5294,
+                                86.4706,
+                                94.4118,
+                                102.353,
+                                110.294,
+                                118.235,
+                                126.176,
+                                134.118,
+                                142.059,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "HealingThresholdTOOLTIP": {
+                    "text": "250–590 (Livello 1–18) (+250% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                270,
+                                290,
+                                310,
+                                330,
+                                350,
+                                370,
+                                390,
+                                410,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                550,
+                                570,
+                                590
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% potere magico",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EvelynnQ",
+            "name": "Aculeo dell'odio",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Evelynn sferra un colpo di frusta e infligge danni alla prima unità colpita. Poi spara più volte una serie di aculei ai nemici vicini.",
+            "description": "Evelynn colpisce con la sua frusta infliggendo 25/30/35/40/45 (+25% potere magico) danni magici al primo nemico colpito e fa in modo che i suoi prossimi 3 attacchi o abilità contro quella unità infliggano 15/25/35/45/55 (+25% potere magico) danni magici aggiuntivi. Evelynn può rilanciare questa abilità fino a 3 volte.\nRilancio: Evelynn spara degli aculei attraverso il nemico più vicino, infliggendo 25/30/35/40/45 (+25% potere magico) danni magici a tutti i nemici colpiti.",
+            "details": "Gli aculei danno la priorità al bersaglio che Evelynn sta attaccando.",
+            "markup": "Evelynn colpisce con la sua frusta infliggendo <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% potere magico)</number> danni magici</magicDamage> al primo nemico colpito e fa in modo che i suoi prossimi 3 attacchi o abilità contro quella unità infliggano <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% potere magico)</number> danni magici</magicDamage> aggiuntivi. Evelynn può <recast>rilanciare</recast> questa abilità fino a <number of=\"QStackCount\">3</number> volte.<br><br><recast>Rilancio:</recast> Evelynn spara degli aculei attraverso il nemico più vicino, infliggendo <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% potere magico)</number> danni magici</magicDamage> a tutti i nemici colpiti.",
+            "levelUp": [
+                {
+                    "name": "Danni Frusta e Aculeo",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Danni bonus",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BonusDamageAPRatio": [
+                    0.25
+                ],
+                "BonusDamageBase": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "CooldownRefund": [
+                    0.5
+                ],
+                "FakeCD": [
+                    4
+                ],
+                "HateSpikeAPRatio": [
+                    0.25
+                ],
+                "HateSpikeBaseDamage": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MissileBaseDamage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MonsterPercentRefund": [
+                    0
+                ],
+                "QStackCount": [
+                    3
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "25/30/35/40/45 (+25% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% potere magico",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "15/25/35/45/55 (+25% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% potere magico",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamageAPRatio": [
+                            0.4
+                        ],
+                        "BonusDamageBase": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "HateSpikeAPRatio": [
+                            0.35
+                        ],
+                        "HateSpikeBaseDamage": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "35/45/55/65/75 (+35% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% potere magico",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "20/30/40/50/60 (+40% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn colpisce con la sua frusta infliggendo 35/45/55/65/75 (+35% potere magico) danni magici al primo nemico colpito e fa in modo che i suoi prossimi 3 attacchi o abilità contro quella unità infliggano 20/30/40/50/60 (+40% potere magico) danni magici aggiuntivi. Evelynn può rilanciare questa abilità fino a 3 volte.\nRilancio: Evelynn spara degli aculei attraverso il nemico più vicino, infliggendo 35/45/55/65/75 (+35% potere magico) danni magici a tutti i nemici colpiti.",
+                    "markup": "Evelynn colpisce con la sua frusta infliggendo <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% potere magico)</number> danni magici</magicDamage> al primo nemico colpito e fa in modo che i suoi prossimi 3 attacchi o abilità contro quella unità infliggano <magicDamage><number of=\"TotalBonusDamage\">20/30/40/50/60 (+40% potere magico)</number> danni magici</magicDamage> aggiuntivi. Evelynn può <recast>rilanciare</recast> questa abilità fino a <number of=\"QStackCount\">3</number> volte.<br><br><recast>Rilancio:</recast> Evelynn spara degli aculei attraverso il nemico più vicino, infliggendo <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% potere magico)</number> danni magici</magicDamage> a tutti i nemici colpiti."
+                },
+                "URF": {
+                    "values": {
+                        "QStackCount": [
+                            10
+                        ]
+                    },
+                    "description": "Evelynn colpisce con la sua frusta infliggendo 25/30/35/40/45 (+25% potere magico) danni magici al primo nemico colpito e fa in modo che i suoi prossimi 3 attacchi o abilità contro quella unità infliggano 15/25/35/45/55 (+25% potere magico) danni magici aggiuntivi. Evelynn può rilanciare questa abilità fino a 10 volte.\nRilancio: Evelynn spara degli aculei attraverso il nemico più vicino, infliggendo 25/30/35/40/45 (+25% potere magico) danni magici a tutti i nemici colpiti.",
+                    "markup": "Evelynn colpisce con la sua frusta infliggendo <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% potere magico)</number> danni magici</magicDamage> al primo nemico colpito e fa in modo che i suoi prossimi 3 attacchi o abilità contro quella unità infliggano <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% potere magico)</number> danni magici</magicDamage> aggiuntivi. Evelynn può <recast>rilanciare</recast> questa abilità fino a <number of=\"QStackCount\">10</number> volte.<br><br><recast>Rilancio:</recast> Evelynn spara degli aculei attraverso il nemico più vicino, infliggendo <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% potere magico)</number> danni magici</magicDamage> a tutti i nemici colpiti."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "EvelynnQDebuffCircleMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "EvelynnQLineMissile",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 3000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EvelynnW",
+            "name": "Fascino",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "summary": "Evelynn maledice il suo bersaglio e il suo prossimo attacco o abilità, dopo un ritardo, incanta il bersaglio e riduce la sua resistenza magica.",
+            "description": "Evelynn marchia un campione o un mostro per 5 secondi. Se Evelynn colpisce il bersaglio con un attacco base o un'abilità, rimuove il marchio, rimborsa il suo costo e rallenta il bersaglio di un 45% per 0.75 secondi.\nSe il marchio dura almeno 2,5 secondi, rimuoverlo provoca effetti aggiuntivi:\n• Contro i campioni: li incanta per 1.25/1.5/1.75/2/2.25 secondo/i e riduce la resistenza magica di un 35/37.5/40/42.5/45% per 4 secondi.\n• Contro i mostri: li incanta per 3/3.25/3.5/3.75/4 secondi e infligge loro 250/300/350/400/450 (+60% potere magico) danni magici.",
+            "details": "Usare questa abilità non rimuove Evelynn dall'Ombra del demone.",
+            "markup": "Evelynn marchia un campione o un mostro per 5 secondi. Se Evelynn colpisce il bersaglio con un attacco base o un'abilità, rimuove il marchio, rimborsa il suo costo e <status>rallenta</status> il bersaglio di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number> per <number of=\"SlowDuration\">0.75</number> secondi.<br><br>Se il marchio dura almeno 2,5 secondi, rimuoverlo provoca effetti aggiuntivi:<li>Contro i campioni: li <status>incanta</status> per <number of=\"CharmDuration\">1.25/1.5/1.75/2/2.25</number> secondo/i e riduce la <scaleMR>resistenza magica di un <number of=\"MRShred\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number></scaleMR> per <number of=\"ShredDuration\">4</number> secondi.<li>Contro i mostri: li <status>incanta</status> per <number of=\"MonsterCharm\">3/3.25/3.5/3.75/4</number> secondi e infligge loro <magicDamage><number of=\"MonsterDamageTotalTOOLTIP\">250/300/350/400/450 (+60% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Durata Malìa amorosa",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Durata dell'ammaliamento sui mostri",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "Resistenza magica",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Danni ai mostri",
+                    "text": "250/300/350/400/450"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Gittata",
+                    "text": "1200/1300/1400/1500/1600"
+                }
+            ],
+            "values": {
+                "ActualCD": [
+                    15,
+                    14,
+                    13,
+                    12,
+                    11
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CharmDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "MRShred": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MonsterCharm": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ],
+                "MonsterDamage": [
+                    250,
+                    300,
+                    350,
+                    400,
+                    450
+                ],
+                "MonsterExtraCharm": [
+                    2
+                ],
+                "NonCharmSlowDuration": [
+                    1.5
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowAmount": [
+                    0.45
+                ],
+                "SlowDuration": [
+                    0.75
+                ],
+                "SlowDuringCharm": [
+                    -0.45
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MonsterDamageTotalTOOLTIP": {
+                    "text": "250/300/350/400/450 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "EvelynnWMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EvelynnE",
+            "name": "Sferzata",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                210
+            ],
+            "summary": "Evelynn sferra un colpo al bersaglio e infligge danni. Ottiene velocità di movimento per un breve periodo.",
+            "description": "Evelynn frusta un nemico infliggendo 60/90/120/150/180 (+ 3% (+1.5% / 100 potere magico) salute massima) danni magici. Evelynn ottiene 30/35/40/45/50% velocità di movimento per 2 secondi.\nEntrare in Ombra del demone azzera la ricarica di questa abilità e la potenzia. Quando questa abilità è potenziata, Evelynn scatta invece verso il bersaglio e infligge 80/120/160/200/240 (+ 4% (+2.5% / 100 potere magico) salute massima) danni magici al suo bersaglio e a ogni nemico che attraversa.",
+            "details": "Questa abilità può attivare gli effetti sul colpo sul nemico bersaglio.",
+            "markup": "Evelynn frusta un nemico infliggendo <magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number> (+ <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">3% (+1.5% / 100 potere magico)</number> salute massima) danni magici</magicDamage>. Evelynn ottiene <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> velocità di movimento</speed> per <number of=\"SpeedDuration\">2</number> secondi.<br><br>Entrare in <keywordMajor>Ombra del demone</keywordMajor> azzera la ricarica di questa abilità e la potenzia. Quando questa abilità è potenziata, Evelynn scatta invece verso il bersaglio e infligge <magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number> (+ <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">4% (+2.5% / 100 potere magico)</number> salute massima) danni magici</magicDamage> al suo bersaglio e a ogni nemico che attraversa.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Danni potenziati",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BasePercentHealth": [
+                    3
+                ],
+                "EmpoweredDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "EmpoweredPercentHealth": [
+                    4
+                ],
+                "MSDuration": [
+                    2
+                ],
+                "MonsterCap": [
+                    450
+                ],
+                "MonsterDamageCamp": [
+                    450
+                ],
+                "MoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedDuration": [
+                    2
+                ],
+                "TOOLTIP_ONLY": [
+                    0
+                ]
+            },
+            "formulas": {
+                "PercentHealthBaseTOOLTIP": {
+                    "text": "3% (+1.5% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 potere magico",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthEmpoweredTOOLTIP": {
+                    "text": "4% (+2.5% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 potere magico",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentHealth": [
+                            4
+                        ],
+                        "EmpoweredPercentHealth": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHealthBaseTOOLTIP": {
+                            "text": "4% (+1.5% / 100 potere magico)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 potere magico",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthEmpoweredTOOLTIP": {
+                            "text": "6% (+2.5% / 100 potere magico)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2.5% / 100 potere magico",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn frusta un nemico infliggendo 60/90/120/150/180 (+ 4% (+1.5% / 100 potere magico) salute massima) danni magici. Evelynn ottiene 30/35/40/45/50% velocità di movimento per 2 secondi.\nEntrare in Ombra del demone azzera la ricarica di questa abilità e la potenzia. Quando questa abilità è potenziata, Evelynn scatta invece verso il bersaglio e infligge 80/120/160/200/240 (+ 6% (+2.5% / 100 potere magico) salute massima) danni magici al suo bersaglio e a ogni nemico che attraversa.",
+                    "markup": "Evelynn frusta un nemico infliggendo <magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number> (+ <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">4% (+1.5% / 100 potere magico)</number> salute massima) danni magici</magicDamage>. Evelynn ottiene <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> velocità di movimento</speed> per <number of=\"SpeedDuration\">2</number> secondi.<br><br>Entrare in <keywordMajor>Ombra del demone</keywordMajor> azzera la ricarica di questa abilità e la potenzia. Quando questa abilità è potenziata, Evelynn scatta invece verso il bersaglio e infligge <magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number> (+ <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">6% (+2.5% / 100 potere magico)</number> salute massima) danni magici</magicDamage> al suo bersaglio e a ogni nemico che attraversa."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                210
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EvelynnR",
+            "name": "Ultima carezza",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Evelynn diventa momentaneamente non bersagliabile e decima l'area davanti a sé per poi teletrasportarsi all'indietro per una lunga distanza.",
+            "description": "Evelynn scatena la sua energia demoniaca, infliggendo danni ingenti, diventando non bersagliabile e teletrasportandosi all'indietro. Infligge 125/250/375 (+75% potere magico) danni magici, che aumentano fino a 300/600/900 (+180% potere magico) per i nemici sotto il 30% di salute. Al lancio, imposta Ombra del demone con un tempo di ricarica di 1,25 secondi.",
+            "details": "Le unità non bersagliabili non subiscono attacchi o abilità nemiche a meno che non siano già state colpite.",
+            "markup": "Evelynn scatena la sua energia demoniaca, infliggendo danni ingenti, diventando non bersagliabile e teletrasportandosi all'indietro. Infligge <magicDamage><number of=\"Damage\">125/250/375 (+75% potere magico)</number> danni magici</magicDamage>, che aumentano fino a <magicDamage><number of=\"CritDamage\">300/600/900 (+180% potere magico)</number></magicDamage> per i nemici sotto il <healing>30% di salute</healing>. Al lancio, imposta Ombra del demone con un tempo di ricarica di 1,25 secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "Danni potenziati",
+                    "text": "300/600/900"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "CritBonus": [
+                    1.4
+                ],
+                "CritMultiplier": [
+                    2.4
+                ],
+                "CritTreshold": [
+                    0.3
+                ],
+                "PassiveReset": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "300/600/900 (+180% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                600,
+                                900
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "180% potere magico",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "125/250/375 (+75% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% potere magico",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "EvelynnRTrail",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Furtività",
+        "Raffica"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01668
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

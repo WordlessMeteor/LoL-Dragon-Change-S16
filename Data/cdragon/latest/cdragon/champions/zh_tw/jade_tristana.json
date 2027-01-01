@@ -1,0 +1,623 @@
+{
+    "id": 60018,
+    "alias": "Jade_Tristana",
+    "name": "崔絲塔娜",
+    "title": "麥格靈炮手",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60018.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 22,
+        "armorPerLevel": 3,
+        "attackDamage": 49.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 497,
+        "healthPerLevel": 82,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 225,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 325,
+        "selectionHeight": 110,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TristanaPassive",
+            "name": "校準射擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_drawabead.png",
+            "ranks": 1,
+            "summary": "崔絲塔娜的攻擊距離隨等級增加。",
+            "description": "永久提升崔絲塔娜的攻擊距離和「爆炸射擊」的施放距離0–153 (等級 1–18)。",
+            "markup": "<mainText>永久提升崔絲塔娜的攻擊距離和「<spellName>爆炸射擊</spellName>」的施放距離<number of=\"BonusPassiveRange\">0–153 (等級 1–18)</number>。</mainText>",
+            "formulas": {
+                "BonusPassiveRange": {
+                    "text": "0–153 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                9,
+                                18,
+                                27,
+                                36,
+                                45,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                99,
+                                108,
+                                117,
+                                126,
+                                135,
+                                144,
+                                153
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TristanaQ",
+            "name": "急速射擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_headshot.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 魔力",
+            "range": [
+                20
+            ],
+            "summary": "崔絲塔娜急速射擊，短時間內增加攻速。",
+            "description": "崔絲塔娜增加30/45/60/75/90%攻速，持續7秒。",
+            "markup": "崔絲塔娜增加<attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/45/60/75/90%</number>攻速</attackSpeed>，持續<number of=\"BuffDuration\">7</number>秒。",
+            "levelUp": [
+                {
+                    "name": "攻擊速度",
+                    "text": "30/45/60/75/90%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.45,
+                    0.6,
+                    0.75,
+                    0.9
+                ],
+                "BuffDuration": [
+                    7
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TristanaW",
+            "name": "火箭跳躍",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_rendingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                900
+            ],
+            "summary": "崔絲塔娜朝地面開火，將自己彈射到遠處，並在落地時對敵軍造成傷害與緩速。",
+            "description": "崔絲塔娜朝地面開火，靠反作用力跳躍至目標地點，落地時造成70/115/160/205/250 (+80% 魔法攻擊)魔法傷害，並緩速60%，持續2.5秒。如參與擊殺英雄，火箭跳躍的冷卻時間會重置。",
+            "markup": "崔絲塔娜朝地面開火，靠反作用力跳躍至目標地點，落地時造成<magicDamage><number of=\"LandingDamage\">70/115/160/205/250 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>，並<status>緩速<number of=\"Slow\" unit=\"%\">60%</number></status>，持續<number of=\"SlowDuration\">2.5</number>秒。如參與擊殺英雄，火箭跳躍的冷卻時間會重置。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "Slow": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "LandingDamage": {
+                    "text": "70/115/160/205/250 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TristanaE",
+            "name": "爆炸射擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_explosiveshot.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 魔力",
+            "range": [
+                550
+            ],
+            "summary": "當崔絲塔娜殺死一個單位，加農炮彈會炸裂傷害周圍的敵軍。可以主動施放，對目標單位造成持續傷害，並降低受治療量。",
+            "description": "被動：敵軍被崔絲塔娜的普攻擊殺時將產生爆炸，對鄰近敵軍造成50/75/100/125/150 (+25% 魔法攻擊)魔法傷害。\n主動：撕裂目標敵軍，造成50%重創效果，並在5秒內造成110/150/190/230/270 (+100% 魔法攻擊)魔法傷害。",
+            "details": "重創：降低治療和回復的效果。",
+            "markup": "<spellPassive>被動：</spellPassive>敵軍被崔絲塔娜的普攻擊殺時將產生爆炸，對鄰近敵軍造成<magicDamage><number of=\"PassiveDamage\">50/75/100/125/150 (+25% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><spellActive>主動：</spellActive>撕裂目標敵軍，造成<keyword>50%重創</keyword>效果，並在<number of=\"GrievousDuration\">5</number>秒內造成<magicDamage><number of=\"{8b3077db}\">110/150/190/230/270 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "爆炸傷害",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "持續傷害",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveDot": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "GrievousAmount": [
+                    0.5
+                ],
+                "GrievousDuration": [
+                    5
+                ],
+                "PassiveAPRatio": [
+                    0.25
+                ],
+                "PassiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "50/75/100/125/150 (+25% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔法攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{5948c87d}": {
+                    "text": "22/30/38/46/54 (+20% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                30,
+                                38,
+                                46,
+                                54
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{8b3077db}": {
+                    "text": "110/150/190/230/270 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_TristanaE",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TristanaR",
+            "name": "毀滅射擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_bustershot.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                550
+            ],
+            "summary": "崔絲塔娜裝填一顆巨型加農炮彈，並發射出去攻擊敵方目標。炮彈會造成魔法傷害並擊退目標。",
+            "description": "崔絲塔娜對敵方單位發射巨型加農炮彈，造成300/400/500 (+150% 魔法攻擊)魔法傷害，並將鄰近單位擊退600/800/1000距離單位。",
+            "markup": "<mainText>崔絲塔娜對敵方單位發射巨型加農炮彈，造成<magicDamage><number of=\"DamageCalc\">300/400/500 (+150% 魔法攻擊)</number>魔法傷害</magicDamage>，並將鄰近單位<status>擊退</status><number of=\"KnockbackDistance\">600/800/1000</number>距離單位。</mainText>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "擊退距離",
+                    "text": "600/800/1000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    300,
+                    400,
+                    500
+                ],
+                "KnockbackDistance": [
+                    600,
+                    800,
+                    1000
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "300/400/500 (+150% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 魔法攻擊",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TristanaR",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "高機動性",
+        "普攻"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.22560975,
+        "missileSpeed": 2250
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TristanaBasicAttack",
+            "probability": 0.85,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TristanaCritAttack",
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TristanaBasicAttack2",
+            "probability": 0.15,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

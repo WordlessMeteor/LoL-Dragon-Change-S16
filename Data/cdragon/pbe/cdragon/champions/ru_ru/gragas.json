@@ -1,0 +1,797 @@
+{
+    "id": 79,
+    "alias": "Gragas",
+    "name": "Грагас",
+    "title": "Бедокур",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/79.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.675,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 115,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GragasPassive",
+            "name": "Пойло со скидкой",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragaspassiveheal.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Грагас периодически лечится при использовании умений.",
+            "description": "Когда Грагас применяет умение, он отхлебывает из бочки, восстанавливая 5.5% макс. здоровья здоровья.",
+            "markup": "Когда Грагас применяет умение, он отхлебывает из бочки, восстанавливая <healing><number of=\"HealAmount\">5.5% макс. здоровья</number> здоровья</healing>.",
+            "values": {
+                "AdditionalBonusAtThisLevel": [
+                    -2
+                ],
+                "BonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "HealRatio": [
+                    0.055
+                ],
+                "Level1Value": [
+                    12
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "5.5% макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5.5% макс. здоровья",
+                            "values": [
+                                0.055
+                            ]
+                        }
+                    ]
+                },
+                "HealCooldown": {
+                    "text": "12/10/8/6 (Уровень 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonusAtThisLevel": [
+                            -1.5
+                        ],
+                        "Level1Value": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "HealCooldown": {
+                            "text": "8/6.5/5/3.5 (Уровень 1/6/11/16)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        3.5,
+                                        3.5,
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GragasQ",
+            "name": "Бочка",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Мана",
+            "range": [
+                850
+            ],
+            "summary": "Грагас катит бочку в указанную точку, а затем может взорвать ее, или же она сама взрывается по прошествии 4 секунд. Сила взрыва со временем увеличивается. Враги, пораженные взрывом, замедляются.",
+            "description": "Грагас выпускает бочку, которая взрывается через 4 сек., нанося 80/120/160/200/240 (+80% силы умений)–120/180/240/300/360 (+120% силы умений) ед. маг. урона и замедляя врагов на 40/45/50/55/60–60/67.5/75/82.5/90% на 2 сек. Урон и замедление зависят от того, сколько пролежала бочка.\nГрагас может повторно применить это умение, чтобы взорвать бочку преждевременно.",
+            "details": "Наносит 70% урона миньонам.",
+            "markup": "Грагас выпускает бочку, которая взрывается через <number of=\"BarrelMaxDuration\">4</number> сек., нанося <magicDamage><number of=\"MinDamage\">80/120/160/200/240 (+80% силы умений)</number></magicDamage>–<magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+120% силы умений)</number> ед. маг. урона</magicDamage> и <status>замедляя</status> врагов на <number of=\"SlowPercent\">40/45/50/55/60</number>–<number of=\"SlowPercent\" times=\"1.5\" unit=\"%\">60/67.5/75/82.5/90%</number> на <number of=\"SlowDuration\">2</number> сек. Урон и <status>замедление</status> зависят от того, сколько пролежала бочка. <br><br>Грагас может <recast>повторно применить</recast> это умение, чтобы взорвать бочку преждевременно.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BarrelCookMaxAmp": [
+                    150
+                ],
+                "BarrelCookMaxTime": [
+                    2
+                ],
+                "BarrelMaxDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "MinionDamageMod": [
+                    70
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+120% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% силы умений",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "80/120/160/200/240 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasQMissile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GragasW",
+            "name": "Пьяный угар",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Мана",
+            "range": [
+                20
+            ],
+            "summary": "Грагас пробует свой новый напиток в течение 1 секунды, на некоторое время уменьшая получаемый урон. После этого он впадает в буйство, и его следующая автоатака наносит магический урон по площади.",
+            "description": "Грагас пробует свой напиток, уменьшая получаемый урон на 10/14/18/22/26% (+4% / 100 силы умений) на 2.5 сек., а его следующая автоатака дополнительно наносит цели и окружающим врагам магический урон в размере 20/50/80/110/140 (+70% силы умений) ед. плюс 7% от максимального запаса здоровья.",
+            "details": "Наносит не более 300 процентного урона лесным монстрам.\nНаносит 50% урона строениям.",
+            "markup": "Грагас пробует свой напиток, уменьшая получаемый урон на <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 силы умений)</number> на <number of=\"DefenseDuration\">2.5</number> сек., а его следующая автоатака дополнительно наносит цели и окружающим врагам <magicDamage>магический урон в размере <number of=\"TotalDamage\">20/50/80/110/140 (+70% силы умений)</number> ед.</magicDamage> плюс <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">7%</number> от максимального запаса здоровья</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Уменьшение урона",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Урон",
+                    "text": "20/50/80/110/140"
+                }
+            ],
+            "values": {
+                "AttackDuration": [
+                    5
+                ],
+                "AttackRangeBuff": [
+                    50
+                ],
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "BaseDamageAP": [
+                    0.7
+                ],
+                "BaseDamageReduction": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "DamageReductionAP": [
+                    0.04
+                ],
+                "DefenseDuration": [
+                    2.5
+                ],
+                "MaxHPPercentDamage": [
+                    7
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "TurretDamageMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "10/14/18/22/26% (+4% / 100 силы умений)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.14,
+                                0.18,
+                                0.22,
+                                0.26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 силы умений",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPPercentDamage": [
+                            9
+                        ]
+                    },
+                    "description": "Грагас пробует свой напиток, уменьшая получаемый урон на 10/14/18/22/26% (+4% / 100 силы умений) на 2.5 сек., а его следующая автоатака дополнительно наносит цели и окружающим врагам магический урон в размере 20/50/80/110/140 (+70% силы умений) ед. плюс 9% от максимального запаса здоровья.",
+                    "markup": "Грагас пробует свой напиток, уменьшая получаемый урон на <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 силы умений)</number> на <number of=\"DefenseDuration\">2.5</number> сек., а его следующая автоатака дополнительно наносит цели и окружающим врагам <magicDamage>магический урон в размере <number of=\"TotalDamage\">20/50/80/110/140 (+70% силы умений)</number> ед.</magicDamage> плюс <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">9%</number> от максимального запаса здоровья</magicDamage>."
+                }
+            },
+            "castTime": 0.001,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "GragasE",
+            "name": "Таран",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "range": [
+                600
+            ],
+            "summary": "Грагас совершает рывок в указанную точку. Первый противник, с которым он сталкивается на своем пути, и все враги вокруг него получают урон и оглушаются.",
+            "description": "Грагас совершает рывок вперед, останавливаясь при столкновении с первым врагом на пути. При этом он подбрасывает врагов поблизости на 1 сек. и наносит им 80/125/170/215/260 (+60% силы умений) магического урона.\nПри столкновении с врагом время перезарядки этого умения сокращается на 40%.",
+            "markup": "Грагас совершает рывок вперед, останавливаясь при столкновении с первым врагом на пути. При этом он <status>подбрасывает</status> врагов поблизости на <number of=\"StunDuration\">1</number> сек. и наносит им <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% силы умений)</number> магического урона</magicDamage>.<br><br>При столкновении с врагом время перезарядки этого умения сокращается на <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "ForwardHitbox": [
+                    40
+                ],
+                "HitboxArea": [
+                    180
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Грагас совершает рывок вперед, останавливаясь при столкновении с первым врагом на пути. При этом он подбрасывает врагов поблизости на 1 сек. и наносит им 80/125/170/215/260 (+60% силы умений) магического урона.\nПри столкновении с врагом время перезарядки этого умения сокращается на 25%.",
+                    "markup": "Грагас совершает рывок вперед, останавливаясь при столкновении с первым врагом на пути. При этом он <status>подбрасывает</status> врагов поблизости на <number of=\"StunDuration\">1</number> сек. и наносит им <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% силы умений)</number> магического урона</magicDamage>.<br><br>При столкновении с врагом время перезарядки этого умения сокращается на <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number>."
+                },
+                "URF": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Грагас совершает рывок вперед, останавливаясь при столкновении с первым врагом на пути. При этом он подбрасывает врагов поблизости на 1 сек. и наносит им 80/125/170/215/260 (+60% силы умений) магического урона.\nПри столкновении с врагом время перезарядки этого умения сокращается на 25%.",
+                    "markup": "Грагас совершает рывок вперед, останавливаясь при столкновении с первым врагом на пути. При этом он <status>подбрасывает</status> врагов поблизости на <number of=\"StunDuration\">1</number> сек. и наносит им <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% силы умений)</number> магического урона</magicDamage>.<br><br>При столкновении с врагом время перезарядки этого умения сокращается на <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GragasR",
+            "name": "Взрывной бочонок",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Грагас бросает бочку в указанное место, нанося урон всем врагам в зоне поражения и отбрасывая их.",
+            "description": "Грагас бросает бочку, нанося 200/300/400 (+80% силы умений) магического урона и отбрасывая врагов от точки ее приземления.",
+            "details": "Враги, отброшенные этим умением, не могут перелететь через стены.",
+            "markup": "Грагас бросает бочку, нанося <magicDamage><number of=\"DamageDone\">200/300/400 (+80% силы умений)</number> магического урона</magicDamage> и <status>отбрасывая</status> врагов от точки ее приземления.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockbackDistance": [
+                    900
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "200/300/400 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasRBoom",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Взрывной",
+        "Контроль"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01291
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,842 @@
+{
+    "id": 36,
+    "alias": "DrMundo",
+    "name": "Δρ. Μούντο",
+    "title": "ο Σαδιστής Γιατρός του Ζάουν",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/36.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 108,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 29,
+        "magicResistPerLevel": 2.3,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DrMundoP",
+            "name": "Πάει Όπου Θέλει Αυτός",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_p.png",
+            "ranks": 1,
+            "summary": "Ο Δρ. Μούντο αντιστέκεται στην πρώτη επίδραση Ακινητοποίησης που δέχεται, αλλά χάνει Ζωή και αφήνει ένα χημικό δοχείο κοντά του. Ο Δρ. Μούντο μπορεί να σηκώσει το δοχείο περνώντας από πάνω του, για να αναπληρώσει ένα ποσοστό της Ζωής του και να μειώσει τον Χρόνο Επαναφόρτισης αυτής της ικανότητας.\nΟ Δρ. Μούντο αποκτά επίσης σημαντικά αυξημένη Αναπλήρωση Ζωής.",
+            "description": "Ο Δρ. Μούντο αντιστέκεται στην επόμενη επίδραση Ακινητοποίησης που δέχεται, αλλά χάνει το 4% της τρέχουσας Ζωής του και αφήνει ένα χημικό δοχείο κοντά του για 7 δευτ. Εάν περάσει από πάνω του, ο Χρόνος Επαναφόρτισης της Ικανότητας μειώνεται κατά 15 δευτ. και ο Δρ. Μούντο αναπληρώνει το 4% της μέγιστης Ζωής του. Το δοχείο καταστρέφεται εάν κάποιος αντίπαλος Ήρωας περάσει από πάνω του.\nΟ Δρ. Μούντο αναπληρώνει το 0.4–2.3% (Επίπεδο 1–18) της μέγιστης Ζωής του κάθε 5 δευτ.",
+            "markup": "Ο Δρ. Μούντο αντιστέκεται στην επόμενη επίδραση <status>Ακινητοποίησης</status> που δέχεται, αλλά χάνει το <healing><number of=\"CurrentHealthLoss\" times=\"100\" unit=\"%\">4%</number> της τρέχουσας Ζωής του</healing> και αφήνει ένα χημικό δοχείο κοντά του για <number of=\"CannisterGroundDuration\">7</number> δευτ. Εάν περάσει από πάνω του, ο Χρόνος Επαναφόρτισης της Ικανότητας μειώνεται κατά <number of=\"PassiveCooldownRefund\">15</number> δευτ. και ο Δρ. Μούντο αναπληρώνει το <healing><number of=\"MaxHealthGain\" times=\"100\" unit=\"%\">4%</number> της μέγιστης Ζωής του</healing>. Το δοχείο καταστρέφεται εάν κάποιος αντίπαλος Ήρωας περάσει από πάνω του.<br><br>Ο Δρ. Μούντο αναπληρώνει το <healing><number of=\"MaxHealthRegen\" times=\"100\" unit=\"%\">0.4–2.3% (Επίπεδο 1–18)</number> της μέγιστης Ζωής του</healing> κάθε 5 δευτ.",
+            "values": {
+                "CannisterDistanceAway": [
+                    525
+                ],
+                "CannisterGroundDuration": [
+                    7
+                ],
+                "CannisterMaxAngle": [
+                    70
+                ],
+                "CannisterPickupRadius": [
+                    115
+                ],
+                "CurrentHealthLoss": [
+                    0.04
+                ],
+                "MaxHealthGain": [
+                    0.04
+                ],
+                "PassiveCooldownRefund": [
+                    15
+                ],
+                "VFXLineIndicatorRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "MaxHealthRegen": {
+                    "text": "0.4–2.3% (Επίπεδο 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.004,
+                                0.0045,
+                                0.005,
+                                0.0055,
+                                0.006,
+                                0.0065,
+                                0.0075,
+                                0.0085,
+                                0.0095,
+                                0.0105,
+                                0.0115,
+                                0.0125,
+                                0.014,
+                                0.0155,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "60/51/42/33/24/15 (Επίπεδο 1/3/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                60,
+                                51,
+                                51,
+                                51,
+                                42,
+                                42,
+                                42,
+                                33,
+                                33,
+                                33,
+                                24,
+                                24,
+                                24,
+                                15,
+                                15,
+                                15,
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "DrMundoPObjectMissile",
+                    "speed": 400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "DrMundoQ",
+            "name": "Μολυσμένο Πριόνι",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 Ζωή",
+            "range": [
+                975
+            ],
+            "summary": "Ο Δρ. Μούντο πετάει ένα μολυσμένο πριόνι, το οποίο Επιβραδύνει τον πρώτο εχθρό που χτυπά και του προκαλεί ζημιά, ανάλογα με την τρέχουσα Ζωή του.",
+            "description": "Ο Δρ. Μούντο πετά το πριόνι του και προκαλεί στον πρώτο εχθρό που χτυπά Μαγική Ζημιά ίση με το 20/22.5/25/27.5/30% της τρέχουσας Ζωής του και τον Επιβραδύνει κατά 40% για 2 δευτ.\nΑν το πριόνι χτυπήσει Ήρωα ή τέρας, ο Δρ. Μούντο αναπληρώνει 50/60/70/80/90 Ζωή. Αν χτυπήσει μονάδα εκτός Ηρώων ή τεράτων, ο Δρ. Μούντο αναπληρώνει 25/30/35/40/45 Ζωή.",
+            "details": "Προκαλεί τουλάχιστον 80/130/180/230/280 Μαγική Ζημιά με το μέγιστο να είναι 250/325/400/475/550 Μαγική Ζημιά σε τέρατα της Ζούγκλας.",
+            "markup": "Ο Δρ. Μούντο πετά το πριόνι του και προκαλεί στον πρώτο εχθρό που χτυπά <magicDamage>Μαγική Ζημιά ίση με το <number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> της τρέχουσας Ζωής του</magicDamage> και τον <status>Επιβραδύνει</status> κατά <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> για <number of=\"SlowDuration\">2</number> δευτ.<br><br>Αν το πριόνι χτυπήσει Ήρωα ή τέρας, ο Δρ. Μούντο αναπληρώνει <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> Ζωή</healing>. Αν χτυπήσει μονάδα εκτός Ηρώων ή τεράτων, ο Δρ. Μούντο αναπληρώνει <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number> Ζωή</healing>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά από τρέχουσα Ζωή",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Ελάχιστη ζημιά",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Όριο ζημιάς σε τέρατα",
+                    "text": "250/325/400/475/550"
+                },
+                {
+                    "name": "Κόστος σε Ζωή",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "CurrentHealthDamage": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthRefundOnHitChampionMonsterPercent": [
+                    1
+                ],
+                "HealthRefundOnHitMinionPercent": [
+                    0.5
+                ],
+                "MaximumMonsterDamage": [
+                    250,
+                    325,
+                    400,
+                    475,
+                    550
+                ],
+                "MinimumDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthRestoreOnHitChampionMonster": {
+                    "text": "50/60/70/80/90",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "HealthRestoreOnHitMinion": {
+                    "text": "25/30/35/40/45",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "DrMundoQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DrMundoW",
+            "name": "Απινιδωτής",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "costText": "8% Τρέχουσας Ζωής",
+            "range": [
+                325
+            ],
+            "summary": "Ο Δρ. Μούντο προκαλεί ηλεκτροπληξία στον εαυτό του και προκαλεί διαρκή ζημιά στους κοντινούς εχθρούς. Επίσης, αποθηκεύει ένα ποσοστό της ζημιάς που δέχεται. Μετά το πέρας της επίδρασης ή αν χρησιμοποιήσει ξανά την ικανότητα, ο Δρ. Μούντο προκαλεί μια έκρηξη που κάνει ζημιά στους κοντινούς εχθρούς. Αν η έκρηξη χτυπήσει έναν εχθρό, ο Δρ. Μούντο Θεραπεύει ένα ποσοστό της ζημιάς που έχει αποθηκεύσει.",
+            "description": "Ο Δρ. Μούντο φορτίζει έναν απινιδωτή, προκαλώντας 20/35/50/65/80 Μαγική Ζημιά κάθε δευτερόλεπτο για έως 3 δευτ. σε κοντινούς εχθρούς. Επιπλέον, αποθηκεύει 80–95% (Επίπεδο 1–18) Ζημιά που δέχεται στα πρώτα 0.75 δευτ. και 25% της Ζημιάς για την υπόλοιπη διάρκεια της ικανότητας ως γκρίζα Ζωή και μπορεί να τη χρησιμοποιήσει ξανά.\nΝέα Χρήση: Ο απινιδωτής ανατινάζεται και προκαλεί 20/35/50/65/80 (+7% μπόνους Ζωής) Μαγική Ζημιά στους κοντινούς εχθρούς. Εάν ο Δρ. Μούντο πετύχει τουλάχιστον έναν Ήρωα, αναπληρώνει το 100% της γκρίζας Ζωής. Σε διαφορετική περίπτωση αναπληρώνει 50% της γκρίζας Ζωής.",
+            "markup": "Ο Δρ. Μούντο φορτίζει έναν απινιδωτή, προκαλώντας <magicDamage><number of=\"DamagePerTick\" times=\"4\">20/35/50/65/80</number> Μαγική Ζημιά</magicDamage> κάθε δευτερόλεπτο για έως <number of=\"Duration\">3</number> δευτ. σε κοντινούς εχθρούς. Επιπλέον, αποθηκεύει <number of=\"GrayHealthStorageInitial\" times=\"100\" unit=\"%\">80–95% (Επίπεδο 1–18)</number> Ζημιά που δέχεται στα πρώτα <number of=\"GrayHealthInitialDuration\">0.75</number> δευτ. και <number of=\"GrayHealthStorage\" times=\"100\" unit=\"%\">25%</number> της Ζημιάς για την υπόλοιπη διάρκεια της ικανότητας ως γκρίζα Ζωή και μπορεί να τη <recast>χρησιμοποιήσει ξανά</recast>.<br><br><recast>Νέα Χρήση:</recast> Ο απινιδωτής ανατινάζεται και προκαλεί <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+7% μπόνους Ζωής)</number> Μαγική Ζημιά</magicDamage> στους κοντινούς εχθρούς. Εάν ο Δρ. Μούντο πετύχει τουλάχιστον έναν Ήρωα, αναπληρώνει το <healing><number of=\"GrayHealthBigMod\" times=\"100\" unit=\"%\">100%</number> της γκρίζας Ζωής</healing>. Σε διαφορετική περίπτωση αναπληρώνει <healing><number of=\"GrayHealthSmallMod\" times=\"100\" unit=\"%\">50%</number> της γκρίζας Ζωής</healing>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά ανά Ενεργοποίηση",
+                    "text": "5/8.75/12.5/16.25/20"
+                },
+                {
+                    "name": "Ζημιά από Νέα Χρήση",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "CurrentHealthCost": [
+                    0.08
+                ],
+                "DamagePerTick": [
+                    5,
+                    8.75,
+                    12.5,
+                    16.25,
+                    20
+                ],
+                "Duration": [
+                    3
+                ],
+                "GrayHealthBigMod": [
+                    1
+                ],
+                "GrayHealthInitialDuration": [
+                    0.75
+                ],
+                "GrayHealthSmallMod": [
+                    0.5
+                ],
+                "GrayHealthStorage": [
+                    0.25
+                ],
+                "RecastBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "SecondCastLockout": [
+                    0.5
+                ],
+                "SecondCastRange": [
+                    325
+                ]
+            },
+            "formulas": {
+                "GrayHealthStorageInitial": {
+                    "text": "80–95% (Επίπεδο 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.808824,
+                                0.817647,
+                                0.826471,
+                                0.835294,
+                                0.844118,
+                                0.852941,
+                                0.861765,
+                                0.870588,
+                                0.879412,
+                                0.888235,
+                                0.897059,
+                                0.905882,
+                                0.914706,
+                                0.923529,
+                                0.932353,
+                                0.941176,
+                                0.95
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+7% μπόνους Ζωής)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "7% μπόνους Ζωής",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "DrMundoE",
+            "name": "Αμβλύ Τραύμα",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "10/25/40/55/70 Ζωή",
+            "summary": "Παθητική: Ο Δρ. Μούντο αποκτά μπόνους Ζημιά Επίθεσης, η οποία αυξάνεται ανάλογα με τη μέγιστη Ζωή.\nΕνεργή: Ο Δρ. Μούντο χτυπά έναν αντίπαλο με τον «ιατρικό» σάκο του και προκαλεί επιπλέον ζημιά, ανάλογα με τη Ζωή που του λείπει. Αν ο εχθρός πεθάνει, πετάγεται μακριά και προκαλεί ζημιά σε όλους τους εχθρούς που διαπερνά.",
+            "description": "Παθητική: Ο Δρ. Μούντο αποκτά 2/2.3/2.6/2.9/3.2% μέγιστης Ζωής Ζημιά Επίθεσης.\nΕνεργή: Ο Δρ. Μούντο κραδαίνει τον «ιατρικό» σάκο του και η επόμενη επίθεσή του προκαλεί 5/15/25/35/45 (+5% μπόνους Ζωής) επιπλέον Σωματική Ζημιά, που αυξάνεται έως 40%, ανάλογα με τη Ζωή που του λείπει. Αν ο εχθρός πεθάνει, ο Δρ. Μούντο τον πετάει μακριά και προκαλεί 5/15/25/35/45 (+5% μπόνους Ζωής) Σωματική Ζημιά στους εχθρούς που διαπερνά.",
+            "details": "Το μέγιστο μπόνους από την Παθητική επιτυγχάνεται όταν η Ζωή που λείπει στον Δρ. Μούντο είναι στο 70%.\nΠροκαλεί 140% ζημιά σε υπηρέτες. Προκαλεί 140% ζημιά σε τέρατα Ζούγκλας.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Ο Δρ. Μούντο αποκτά <physicalDamage><number of=\"PassiveBonusAD\">2/2.3/2.6/2.9/3.2% μέγιστης Ζωής</number> Ζημιά Επίθεσης</physicalDamage>.<br><br><spellActive>Ενεργή:</spellActive> Ο Δρ. Μούντο κραδαίνει τον «ιατρικό» σάκο του και η επόμενη επίθεσή του προκαλεί <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% μπόνους Ζωής)</number> επιπλέον Σωματική Ζημιά</physicalDamage>, που αυξάνεται έως <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number>, ανάλογα με τη Ζωή που του λείπει. Αν ο εχθρός πεθάνει, ο Δρ. Μούντο τον πετάει μακριά και προκαλεί <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% μπόνους Ζωής)</number> Σωματική Ζημιά</physicalDamage> στους εχθρούς που διαπερνά.",
+            "levelUp": [
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "9/8.25/7.5/6.75/6"
+                },
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Κόστος σε Ζωή",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Ζωή σε Ζημιά Επίθεσης",
+                    "text": "2/2.3/2.6/2.9/3.2%"
+                }
+            ],
+            "values": {
+                "AttackOverrideDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BonusHealthRatio": [
+                    0.05
+                ],
+                "FlatHealthCost": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "HealthToADRatio": [
+                    2,
+                    2.3,
+                    2.6,
+                    2.9,
+                    3.2
+                ],
+                "MaxDamageAmp": [
+                    1.4
+                ],
+                "MaxMissingHealthThreshold": [
+                    0.7
+                ],
+                "MinionMod": [
+                    1.4
+                ],
+                "MissileDistance": [
+                    800
+                ],
+                "MonsterMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "5/15/25/35/45 (+5% μπόνους Ζωής)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% μπόνους Ζωής",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageAmpTooltip": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusAD": {
+                    "text": "2/2.3/2.6/2.9/3.2% μέγιστης Ζωής",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "2/2.3/2.6/2.9/3.2% μέγιστης Ζωής",
+                            "values": [
+                                0.02,
+                                0.023,
+                                0.026,
+                                0.029,
+                                0.032
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusHealthRatio": [
+                            0.04
+                        ],
+                        "HealthToADRatio": [
+                            1.5,
+                            1.8,
+                            2.1,
+                            2.4,
+                            2.7
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalDamage": {
+                            "text": "5/15/25/35/45 (+4% μπόνους Ζωής)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        15,
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "4% μπόνους Ζωής",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveBonusAD": {
+                            "text": "1.5/1.8/2.1/2.4/2.7% μέγιστης Ζωής",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "1.5/1.8/2.1/2.4/2.7% μέγιστης Ζωής",
+                                    "values": [
+                                        0.015,
+                                        0.018,
+                                        0.021,
+                                        0.024,
+                                        0.027
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Παθητική: Ο Δρ. Μούντο αποκτά 1.5/1.8/2.1/2.4/2.7% μέγιστης Ζωής Ζημιά Επίθεσης.\nΕνεργή: Ο Δρ. Μούντο κραδαίνει τον «ιατρικό» σάκο του και η επόμενη επίθεσή του προκαλεί 5/15/25/35/45 (+4% μπόνους Ζωής) επιπλέον Σωματική Ζημιά, που αυξάνεται έως 40%, ανάλογα με τη Ζωή που του λείπει. Αν ο εχθρός πεθάνει, ο Δρ. Μούντο τον πετάει μακριά και προκαλεί 5/15/25/35/45 (+4% μπόνους Ζωής) Σωματική Ζημιά στους εχθρούς που διαπερνά.",
+                    "markup": "<spellPassive>Παθητική:</spellPassive> Ο Δρ. Μούντο αποκτά <physicalDamage><number of=\"PassiveBonusAD\">1.5/1.8/2.1/2.4/2.7% μέγιστης Ζωής</number> Ζημιά Επίθεσης</physicalDamage>.<br><br><spellActive>Ενεργή:</spellActive> Ο Δρ. Μούντο κραδαίνει τον «ιατρικό» σάκο του και η επόμενη επίθεσή του προκαλεί <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% μπόνους Ζωής)</number> επιπλέον Σωματική Ζημιά</physicalDamage>, που αυξάνεται έως <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number>, ανάλογα με τη Ζωή που του λείπει. Αν ο εχθρός πεθάνει, ο Δρ. Μούντο τον πετάει μακριά και προκαλεί <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% μπόνους Ζωής)</number> Σωματική Ζημιά</physicalDamage> στους εχθρούς που διαπερνά."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DrMundoR",
+            "name": "Υπερδοσολογία",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                20
+            ],
+            "summary": "Ο Δρ. Μούντο ενισχύει τον εαυτό του με χημικά και θεραπεύει άμεσα ένα ποσοστό της Ζωής που του λείπει. Στη συνέχεια, αποκτά μπόνους Ταχύτητα Κίνησης και αναπληρώνει ένα ποσοστό της μέγιστης Ζωής του σε μεγάλο χρονικό διάστημα.",
+            "description": "Ο Δρ. Μούντο ενισχύει τον εαυτό του με χημικά, αποκτώντας το 15/20/25% της Ζωής που του λείπει ως μέγιστη Ζωή, 15/25/35% Ταχύτητα Κίνησης και αναπληρώνει το 20/40/60% της μέγιστης Ζωής του σε διάστημα 10 δευτ.\nΣτη βαθμίδα 3, οι επιδράσεις Θεραπείας αυξάνονται κατά επιπλέον 5% για κάθε κοντινό εχθρικό Ήρωα.",
+            "markup": "Ο Δρ. Μούντο ενισχύει τον εαυτό του με χημικά, αποκτώντας το <healing><number of=\"MissingHealthHeal\" times=\"100\" unit=\"%\">15/20/25%</number> της Ζωής που του λείπει ως μέγιστη Ζωή</healing>, <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">15/25/35%</number> Ταχύτητα Κίνησης</speed> και αναπληρώνει το <healing><number of=\"MaxHealthHoT\" times=\"100\" unit=\"%\">20/40/60%</number> της μέγιστης Ζωής του</healing> σε διάστημα <number of=\"Duration\">10</number> δευτ.<br><br>Στη βαθμίδα 3, οι επιδράσεις Θεραπείας αυξάνονται κατά επιπλέον <number of=\"BonusPerNearbyChampion\" times=\"100\" unit=\"%\">5%</number> για κάθε κοντινό εχθρικό Ήρωα.",
+            "levelUp": [
+                {
+                    "name": "Μπόνους Ζωή",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Ταχύτητα Κίνησης",
+                    "text": "15/25/35%"
+                },
+                {
+                    "name": "% Μέγιστης Ζωής",
+                    "text": "20/40/60%"
+                }
+            ],
+            "values": {
+                "BonusPerNearbyChampion": [
+                    0.05
+                ],
+                "Duration": [
+                    10
+                ],
+                "MaxHealthHoT": [
+                    0.2,
+                    0.4,
+                    0.6
+                ],
+                "MissingHealthHeal": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "SpeedBoostAmount": [
+                    0.15,
+                    0.25,
+                    0.35
+                ],
+                "TakedownDurationExtension": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Ανθεκτικότητα",
+        "Αυτοθεραπεία"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01719
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttackTower",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

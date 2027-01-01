@@ -1,0 +1,989 @@
+{
+    "id": 38,
+    "alias": "Kassadin",
+    "name": "Kassadin",
+    "title": "der Leerengänger",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 150,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 113,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 87,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VoidStone",
+            "name": "Leerenstein",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_passive.png",
+            "ranks": 1,
+            "summary": "Kassadin erleidet weniger magischen Schaden und kann sich durch Einheiten hindurchbewegen.",
+            "description": "Kassadin erleidet 10% weniger magischen Schaden und erhält „Geist“.",
+            "details": "Einheiten mit „Geist“ können sich durch andere Einheiten hindurchbewegen.",
+            "markup": "Kassadin erleidet <number of=\"DamageReductionPercent\" times=\"100\" unit=\"%\">10%</number> weniger magischen Schaden und erhält „Geist“.",
+            "values": {
+                "DamageReductionPercent": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NullLance",
+            "name": "Kugel der Leere",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Kassadin erzeugt eine Kugel aus Leerenenergie, die Schaden verursacht und Kanalisierungen unterbricht. Die überschüssige Energie formiert sich um ihn und gewährt einen vorübergehenden Schild, der magischen Schaden absorbiert.",
+            "description": "Kassadin feuert eine Kugel aus Leerenenergie, die 65/95/125/155/185 (+80% AP) magischen Schaden verursacht und Kanalisierungen unterbricht. Kassadin erhält außerdem 1,5 Sekunden lang einen Magieschild in Höhe von 80/110/140/170/200 (+30% AP).",
+            "markup": "Kassadin feuert eine Kugel aus Leerenenergie, die <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+80% AP)</number> magischen Schaden</magicDamage> verursacht und Kanalisierungen unterbricht. Kassadin erhält außerdem 1,5 Sekunden lang einen <shield>Magieschild</shield> in Höhe von <number of=\"TotalShield\">80/110/140/170/200 (+30% AP)</number>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Schildstärke",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "ShieldAmount": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/110/140/170/200 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/130/160/190/220 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin feuert eine Kugel aus Leerenenergie, die 100/130/160/190/220 (+80% AP) magischen Schaden verursacht und Kanalisierungen unterbricht. Kassadin erhält außerdem 1,5 Sekunden lang einen Magieschild in Höhe von 80/110/140/170/200 (+30% AP).",
+                    "markup": "Kassadin feuert eine Kugel aus Leerenenergie, die <magicDamage><number of=\"TotalDamage\">100/130/160/190/220 (+80% AP)</number> magischen Schaden</magicDamage> verursacht und Kanalisierungen unterbricht. Kassadin erhält außerdem 1,5 Sekunden lang einen <shield>Magieschild</shield> in Höhe von <number of=\"TotalShield\">80/110/140/170/200 (+30% AP)</number>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NullLance",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NetherBlade",
+            "name": "Leerenklinge",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                1
+            ],
+            "costText": "1 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Passiv: Kassadins normale Angriffe verursachen zusätzlichen magischen Schaden. Aktiv: Kassadins nächster normaler Angriff verursacht erheblichen zusätzlichen magischen Schaden und stellt Mana wieder her.",
+            "description": "Passiv: Kassadins Angriffe verursachen zusätzlich 25 (+10% AP) magischen Schaden.\nAktiv: Kassadin lädt seine Klinge auf, wodurch sein nächster Angriff 50/75/100/125/150 (+80% AP) magischen Schaden verursacht und 4/4.5/5/5.5/6% seines fehlenden Manas wiederherstellt (gegen Champions auf 20/22.5/25/27.5/30% erhöht).",
+            "markup": "<spellPassive>Passiv:</spellPassive> Kassadins Angriffe verursachen zusätzlich <magicDamage><number of=\"OnHitDamage\">25 (+10% AP)</number> magischen Schaden</magicDamage>.<br><br><spellActive>Aktiv:</spellActive> Kassadin lädt seine Klinge auf, wodurch sein nächster Angriff <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+80% AP)</number> magischen Schaden</magicDamage> verursacht und <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> seines fehlenden Manas</scaleMana> wiederherstellt (gegen Champions auf <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> erhöht).",
+            "levelUp": [
+                {
+                    "name": "Schaden (Aktiv)",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Grundwert für Manawiederherstellung",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Champion-Manawiederherstellung",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampionMissingManaRatio": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ],
+                "MissingManaRatio": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "PassiveBaseDamage": [
+                    25
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "25 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            75,
+                            100,
+                            125,
+                            150,
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "75/100/125/150/175 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Kassadins Angriffe verursachen zusätzlich 25 (+10% AP) magischen Schaden.\nAktiv: Kassadin lädt seine Klinge auf, wodurch sein nächster Angriff 75/100/125/150/175 (+80% AP) magischen Schaden verursacht und 4/4.5/5/5.5/6% seines fehlenden Manas wiederherstellt (gegen Champions auf 20/22.5/25/27.5/30% erhöht).",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Kassadins Angriffe verursachen zusätzlich <magicDamage><number of=\"OnHitDamage\">25 (+10% AP)</number> magischen Schaden</magicDamage>.<br><br><spellActive>Aktiv:</spellActive> Kassadin lädt seine Klinge auf, wodurch sein nächster Angriff <magicDamage><number of=\"ActiveDamage\">75/100/125/150/175 (+80% AP)</number> magischen Schaden</magicDamage> verursacht und <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> seines fehlenden Manas</scaleMana> wiederherstellt (gegen Champions auf <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> erhöht)."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ForcePulse",
+            "name": "Energiewelle",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "summary": "Kassadin zieht Energie von Zaubern in seiner näheren Umgebung ab. Nachdem er sich aufgeladen hat, kann er mit seiner kegelförmigen Energiewelle Schaden an Gegnern vor ihm verursachen.",
+            "description": "Passiv: Die Abklingzeit von Energiewelle wird um 0.75 Sekunden reduziert, wenn in der Nähe von Kassadin eine beliebige Fähigkeit eingesetzt wird.\nAktiv: Kassadin entfesselt einen Leerenpuls, der 70/100/130/160/190 (+70% AP) magischen Schaden verursacht und Gegner 1 Sekunde lang um 50/55/60/65/70% verlangsamt.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Die Abklingzeit von <spellName>Energiewelle</spellName> wird um <number of=\"ReductionPerSpellCast\">0.75</number> Sekunden reduziert, wenn in der Nähe von Kassadin eine beliebige Fähigkeit eingesetzt wird.<br><br><spellActive>Aktiv:</spellActive> Kassadin entfesselt einen Leerenpuls, der <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+70% AP)</number> magischen Schaden</magicDamage> verursacht und Gegner <number of=\"SlowDuration\">1</number> Sekunde lang um <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> <status>verlangsamt</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "ReductionPerSpellCast": [
+                    0.75
+                ],
+                "SlowAmount": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Die Abklingzeit von Energiewelle wird um 0.75 Sekunden reduziert, wenn in der Nähe von Kassadin eine beliebige Fähigkeit eingesetzt wird.\nAktiv: Kassadin entfesselt einen Leerenpuls, der 80/115/150/185/220 (+75% AP) magischen Schaden verursacht und Gegner 1 Sekunde lang um 50/55/60/65/70% verlangsamt.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Die Abklingzeit von <spellName>Energiewelle</spellName> wird um <number of=\"ReductionPerSpellCast\">0.75</number> Sekunden reduziert, wenn in der Nähe von Kassadin eine beliebige Fähigkeit eingesetzt wird.<br><br><spellActive>Aktiv:</spellActive> Kassadin entfesselt einen Leerenpuls, der <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% AP)</number> magischen Schaden</magicDamage> verursacht und Gegner <number of=\"SlowDuration\">1</number> Sekunde lang um <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> <status>verlangsamt</status>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "ReductionPerSpellCast": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/100/130/160/190 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Die Abklingzeit von Energiewelle wird um 1.5 Sekunden reduziert, wenn in der Nähe von Kassadin eine beliebige Fähigkeit eingesetzt wird.\nAktiv: Kassadin entfesselt einen Leerenpuls, der 70/100/130/160/190 (+65% AP) magischen Schaden verursacht und Gegner 1 Sekunde lang um 50/55/60/65/70% verlangsamt.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Die Abklingzeit von <spellName>Energiewelle</spellName> wird um <number of=\"ReductionPerSpellCast\">1.5</number> Sekunden reduziert, wenn in der Nähe von Kassadin eine beliebige Fähigkeit eingesetzt wird.<br><br><spellActive>Aktiv:</spellActive> Kassadin entfesselt einen Leerenpuls, der <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% AP)</number> magischen Schaden</magicDamage> verursacht und Gegner <number of=\"SlowDuration\">1</number> Sekunde lang um <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> <status>verlangsamt</status>."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Die Abklingzeit von Energiewelle wird um 0.75 Sekunden reduziert, wenn in der Nähe von Kassadin eine beliebige Fähigkeit eingesetzt wird.\nAktiv: Kassadin entfesselt einen Leerenpuls, der 80/115/150/185/220 (+75% AP) magischen Schaden verursacht und Gegner 1 Sekunde lang um 50/55/60/65/70% verlangsamt.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Die Abklingzeit von <spellName>Energiewelle</spellName> wird um <number of=\"ReductionPerSpellCast\">0.75</number> Sekunden reduziert, wenn in der Nähe von Kassadin eine beliebige Fähigkeit eingesetzt wird.<br><br><spellActive>Aktiv:</spellActive> Kassadin entfesselt einen Leerenpuls, der <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% AP)</number> magischen Schaden</magicDamage> verursacht und Gegner <number of=\"SlowDuration\">1</number> Sekunde lang um <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> <status>verlangsamt</status>."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RiftWalk",
+            "name": "Leerenwanderer",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                5,
+                3.5,
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Kassadin teleportiert sich an einen Ort in der Nähe und verursacht bei gegnerischen Einheiten im Umkreis Schaden. Die mehrmalige Anwendung von „Leerenwanderer“ innerhalb kurzer Zeit kostet zusätzliches Mana, verursacht dafür aber zusätzlichen Schaden.",
+            "description": "Kassadin teleportiert sich an einen Ort in der Nähe und verursacht 80/95/110 (+50% AP) (+2% maximales Mana) magischen Schaden.\nJeder nachfolgende Einsatz dieser Fähigkeit innerhalb der nächsten 15 Sekunden verdoppelt die Manakosten und verursacht zusätzlich 35/45/55 (+7% AP) (+1% maximales Mana) magischen Schaden. Die zusätzlichen Kosten und der zusätzliche Schaden können bis zu 4-mal gesteigert werden.",
+            "markup": "Kassadin teleportiert sich an einen Ort in der Nähe und verursacht <magicDamage><number of=\"BaseDamage\">80/95/110 (+50% AP) (+2% maximales Mana)</number> magischen Schaden</magicDamage>.<br><br>Jeder nachfolgende Einsatz dieser Fähigkeit innerhalb der nächsten <number of=\"RStackDuration\">15</number> Sekunden verdoppelt die Manakosten und verursacht zusätzlich <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% AP) (+1% maximales Mana)</number> magischen Schaden</magicDamage>. Die zusätzlichen Kosten und der zusätzliche Schaden können bis zu <number of=\"MaxStacks\">4</number>-mal gesteigert werden.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/95/110"
+                },
+                {
+                    "name": "Schaden pro Steigerung",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "5/3.5/2"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "APStackRatio": [
+                    0.07
+                ],
+                "BaseCD": [
+                    5,
+                    3.5,
+                    2
+                ],
+                "CastRange": [
+                    500
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "RBaseCost": [
+                    40
+                ],
+                "RBaseDamage": [
+                    80,
+                    95,
+                    110
+                ],
+                "RManaRatio": [
+                    2
+                ],
+                "RStackDuration": [
+                    15
+                ],
+                "RStackManaRatio": [
+                    1
+                ],
+                "RiftWalkBaseDamage": [
+                    70,
+                    90,
+                    110
+                ],
+                "StackDamage": [
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/95/110 (+50% AP) (+2% maximales Mana)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% maximales Mana",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamage": {
+                    "text": "35/45/55 (+7% AP) (+1% maximales Mana)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% AP",
+                            "values": [
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% maximales Mana",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            100,
+                            120,
+                            140
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "100/120/140 (+50% AP) (+2% maximales Mana)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% maximales Mana",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin teleportiert sich an einen Ort in der Nähe und verursacht 100/120/140 (+50% AP) (+2% maximales Mana) magischen Schaden.\nJeder nachfolgende Einsatz dieser Fähigkeit innerhalb der nächsten 15 Sekunden verdoppelt die Manakosten und verursacht zusätzlich 35/45/55 (+7% AP) (+1% maximales Mana) magischen Schaden. Die zusätzlichen Kosten und der zusätzliche Schaden können bis zu 4-mal gesteigert werden.",
+                    "markup": "Kassadin teleportiert sich an einen Ort in der Nähe und verursacht <magicDamage><number of=\"BaseDamage\">100/120/140 (+50% AP) (+2% maximales Mana)</number> magischen Schaden</magicDamage>.<br><br>Jeder nachfolgende Einsatz dieser Fähigkeit innerhalb der nächsten <number of=\"RStackDuration\">15</number> Sekunden verdoppelt die Manakosten und verursacht zusätzlich <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% AP) (+1% maximales Mana)</number> magischen Schaden</magicDamage>. Die zusätzlichen Kosten und der zusätzliche Schaden können bis zu <number of=\"MaxStacks\">4</number>-mal gesteigert werden."
+                },
+                "URF": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseCD": [
+                            15,
+                            10,
+                            5
+                        ],
+                        "Cooldown": [
+                            4,
+                            3,
+                            2
+                        ],
+                        "MaxStacks": [
+                            2
+                        ],
+                        "RBaseCost": [
+                            50
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/95/110 (+20% AP) (+2% maximales Mana)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% AP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% maximales Mana",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin teleportiert sich an einen Ort in der Nähe und verursacht 80/95/110 (+20% AP) (+2% maximales Mana) magischen Schaden.\nJeder nachfolgende Einsatz dieser Fähigkeit innerhalb der nächsten 15 Sekunden verdoppelt die Manakosten und verursacht zusätzlich 35/45/55 (+7% AP) (+1% maximales Mana) magischen Schaden. Die zusätzlichen Kosten und der zusätzliche Schaden können bis zu 2-mal gesteigert werden.",
+                    "markup": "Kassadin teleportiert sich an einen Ort in der Nähe und verursacht <magicDamage><number of=\"BaseDamage\">80/95/110 (+20% AP) (+2% maximales Mana)</number> magischen Schaden</magicDamage>.<br><br>Jeder nachfolgende Einsatz dieser Fähigkeit innerhalb der nächsten <number of=\"RStackDuration\">15</number> Sekunden verdoppelt die Manakosten und verursacht zusätzlich <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% AP) (+1% maximales Mana)</number> magischen Schaden</magicDamage>. Die zusätzlichen Kosten und der zusätzliche Schaden können bis zu <number of=\"MaxStacks\">2</number>-mal gesteigert werden."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01532
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

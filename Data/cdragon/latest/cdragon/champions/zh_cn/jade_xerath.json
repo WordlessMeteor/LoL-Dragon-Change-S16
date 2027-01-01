@@ -1,0 +1,594 @@
+{
+    "id": 60101,
+    "alias": "Jade_Xerath",
+    "name": "泽拉斯",
+    "title": "远古巫灵",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60101.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.66,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 80,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_XerathPassive",
+            "name": "飞升形态",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_ascendedform.png",
+            "ranks": 1,
+            "summary": "泽拉斯汲取奥术能量，基于自身法术强度获得额外护甲。",
+            "description": "泽拉斯汲取奥术能量，获得15% 法术强度护甲。",
+            "markup": "泽拉斯汲取奥术能量，获得<scaleArmor><number of=\"{62313bea}\">15% 法术强度</number>护甲</scaleArmor>。",
+            "values": {
+                "ApToArmorConversion": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "{62313bea}": {
+                    "text": "15% 法术强度",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_XerathQ",
+            "name": "奥能脉冲",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_arcanopulse.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 法力",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "泽拉斯聚集能量，随后发射出一道超远射程能量光束，对命中的所有敌人造成伤害。",
+            "description": "泽拉斯聚集能量，随后发射出一道超远射程能量光束，对所有命中的敌人造成75/115/155/195/235 (+60% 法术强度)魔法伤害。",
+            "markup": "泽拉斯聚集能量，随后发射出一道超远射程能量光束，对所有命中的敌人造成<magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+60% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "DamageDelay": [
+                    1
+                ],
+                "DamageLength": [
+                    500
+                ],
+                "DamageWidth": [
+                    95
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6,
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_XerathW",
+            "name": "能量之座",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_locusofpower.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                16,
+                12,
+                8,
+                4
+            ],
+            "costText": "无消耗",
+            "summary": "泽拉斯定身自己，提高所有技能的距离，并获得额外法术穿透。效果结束时，泽拉斯的移动速度短暂提升。",
+            "description": "泽拉斯定身自己最多8秒，提高所有技能的距离，并获得16/22/28/34/40%法术穿透。他可再次释放该技能，或进行移动，提前取消效果。\n效果结束时，泽拉斯获得持续2秒的35%移动速度。",
+            "markup": "泽拉斯定身自己最多<number of=\"RootDuration\">8</number>秒，提高所有技能的距离，并获得<magicPen><number of=\"MagicPenValue\" unit=\"%\">16/22/28/34/40%</number>法术穿透</magicPen>。他可再次释放该技能，或进行移动，提前取消效果。<br><br>效果结束时，泽拉斯获得持续<number of=\"MovementSpeedDuration\">2</number>秒的<speed><number of=\"MovementSpeedValue\" times=\"100\" unit=\"%\">35%</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "法术穿透",
+                    "text": "16/22/28/34/40%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/16/12/8/4"
+                }
+            ],
+            "values": {
+                "ExtendedERange": [
+                    950
+                ],
+                "ExtendedQRange": [
+                    1600
+                ],
+                "ExtendedRRange": [
+                    1600
+                ],
+                "LockoutTimer": [
+                    0.75
+                ],
+                "MagicPenValue": [
+                    16,
+                    22,
+                    28,
+                    34,
+                    40
+                ],
+                "MaxRangeToAllowForClamping": [
+                    25000
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "MovementSpeedValue": [
+                    0.35
+                ],
+                "RootDuration": [
+                    8
+                ]
+            },
+            "castTime": 0.75,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_XerathE",
+            "name": "法师锁链",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_magechains.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 法力",
+            "range": [
+                650
+            ],
+            "summary": "泽拉斯对单个敌人造成魔法伤害，并为其添加不稳定魔法标记。泽拉斯的下一个技能命中该敌人时，会使其晕眩。",
+            "description": "泽拉斯对单个敌人造成70/120/170/220/270 (+80% 法术强度)魔法伤害，并为其施加不稳定魔法标记。泽拉斯的下一个技能命中该敌人时，会使其晕眩1.5秒。",
+            "markup": "泽拉斯对单个敌人造成<magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+80% 法术强度)</number>魔法伤害</magicDamage>，并为其施加<keywordMajor>不稳定魔法</keywordMajor>标记。泽拉斯的下一个技能命中该敌人时，会使其<status>晕眩</status><number of=\"StunDuration\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_XerathE",
+                    "speed": 2100,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_XerathR",
+            "name": "奥术弹幕",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_arcanebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                70,
+                60
+            ],
+            "cost": [
+                150,
+                180,
+                210
+            ],
+            "costText": "150/180/210 法力",
+            "range": [
+                1100
+            ],
+            "summary": "泽拉斯向目标区域轰击奥术能量，对区域内的所有敌人造成魔法伤害。在进入冷却以前可被施放最多三次。",
+            "description": "泽拉斯向目标区域轰击奥术能量，对区域内的所有敌人造成125/200/275 (+60% 法术强度)魔法伤害。在进入冷却以前可被施放最多3次。",
+            "markup": "泽拉斯向目标区域轰击奥术能量，对区域内的所有敌人造成<magicDamage><number of=\"TotalDamage\">125/200/275 (+60% 法术强度)</number>魔法伤害</magicDamage>。在进入冷却以前可被施放最多<number of=\"AvailableCasts\">3</number>次。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "80/70/60"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "150/180/210"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "AvailableCasts": [
+                    3
+                ],
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "Radius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "125/200/275 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "远距离",
+        "群体效果"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.433184,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

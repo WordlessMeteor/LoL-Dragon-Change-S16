@@ -1,0 +1,1318 @@
+{
+    "id": 74,
+    "alias": "Heimerdinger",
+    "name": "ハイマーディンガー",
+    "title": "誉れ高き発明王",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 558,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 385,
+        "manaPerLevel": 20,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeimerdingerPassive",
+            "name": "ヘクステックの親和性",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
+            "ranks": 1,
+            "description": "自身の砲台と味方のタワー付近では、移動速度が20%増加する。",
+            "markup": "自身の<keywordMajor>砲台</keywordMajor>と味方のタワー付近では、<speed>移動速度が<number of=\"MovementSpeed\" times=\"100\" unit=\"%\">20%</number></speed>増加する。",
+            "values": {
+                "MovementSpeed": [
+                    0.2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HeimerdingerQ",
+            "name": "H-28G革新砲",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "砲台ストック1基、20マナ",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                350
+            ],
+            "summary": "砲台を設置する。砲台は通常攻撃だけでなく、一定時間ごとに貫通レーザーを発射する(タワーに対して与えるダメージは半減する)。",
+            "description": "周囲の敵を攻撃する砲台を設置する。砲台は同時に3基まで設置しておくことができる。砲台は少しずつ充填され、充填が最大になると攻撃が強化される。\nハイマーディンガーとの距離が離れすぎると、砲台は8秒後に停止する。\nこのスキルは3基までチャージできる。",
+            "details": "砲台はハイマーディンガーが直前にダメージを与えた敵、またはハイマーディンガーを攻撃している敵を優先して攻撃する。\n砲台のステータス:\n体力130–640 (レベル 1–18) (+5–45% (レベル 1–18) 魔力)\n通常の攻撃で7/11/15/19/23 (+35% 魔力)の魔法ダメージ\n充填完了時の攻撃で40/60/80/100/120 (+55% 魔力)の魔法ダメージ",
+            "markup": "周囲の敵を攻撃する<keywordMajor>砲台</keywordMajor>を設置する。砲台は同時に<number of=\"MaxTurrets\">3</number>基まで設置しておくことができる。<keywordMajor>砲台</keywordMajor>は少しずつ充填され、充填が最大になると攻撃が強化される。<br><br>ハイマーディンガーとの距離が離れすぎると、<keywordMajor>砲台</keywordMajor>は8秒後に停止する。<br><br>このスキルは<number of=\"MaxKits\">3</number>基までチャージできる。",
+            "levelUp": [
+                {
+                    "name": "砲撃ダメージ",
+                    "text": "7/11/15/19/23"
+                },
+                {
+                    "name": "ビームダメージ",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    7,
+                    11,
+                    15,
+                    19,
+                    23
+                ],
+                "BaseDamageBeam": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BeamAPRatio": [
+                    0.55
+                ],
+                "DistanceToHeimer": [
+                    900
+                ],
+                "KitCost": [
+                    1
+                ],
+                "MaxKits": [
+                    3
+                ],
+                "MaxTurrets": [
+                    3
+                ],
+                "TurretAPRatio": [
+                    0.35
+                ],
+                "TurretHealthMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BeamCooldown": {
+                    "text": "90",
+                    "parts": [
+                        {
+                            "values": [
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "7/11/15/19/23 (+35% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "DamageBeam": {
+                    "text": "40/60/80/100/120 (+55% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔力",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "KitCooldown": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TurretHealth": {
+                    "text": "130–640 (レベル 1–18) (+5–45% (レベル 1–18) 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                130,
+                                160,
+                                190,
+                                220,
+                                250,
+                                280,
+                                310,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520,
+                                550,
+                                580,
+                                610,
+                                640
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5–45% (レベル 1–18) 魔力",
+                            "levels": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.13,
+                                0.17,
+                                0.21,
+                                0.25,
+                                0.29,
+                                0.33,
+                                0.37,
+                                0.41,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{8109ae7b}": {
+                    "text": "0–41 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                6,
+                                11,
+                                16,
+                                21,
+                                26,
+                                31,
+                                41
+                            ]
+                        }
+                    ]
+                },
+                "{f0517331}": {
+                    "text": "0–80 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                5,
+                                5,
+                                10,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TurretAPRatio": [
+                            0.25
+                        ],
+                        "TurretHealthMod": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "7/11/15/19/23 (+25% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7,
+                                        11,
+                                        15,
+                                        19,
+                                        23
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% 魔力",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "TurretHealth": {
+                            "text": "91–448 (レベル 1–18) (+3.5–31.5% (レベル 1–18) 魔力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        91,
+                                        112,
+                                        133,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280,
+                                        301,
+                                        322,
+                                        343,
+                                        364,
+                                        385,
+                                        406,
+                                        427,
+                                        448
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3.5–31.5% (レベル 1–18) 魔力",
+                                    "levels": [
+                                        0.035,
+                                        0.0385,
+                                        0.042,
+                                        0.0455,
+                                        0.049,
+                                        0.0525,
+                                        0.056,
+                                        0.0595,
+                                        0.063,
+                                        0.091,
+                                        0.119,
+                                        0.147,
+                                        0.175,
+                                        0.203,
+                                        0.231,
+                                        0.259,
+                                        0.287,
+                                        0.315
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerQSpell1",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell2",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell3",
+                    "speed": 1600
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HeimerdingerW",
+            "name": "ヘクステック小型ロケット",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 マナ",
+            "range": [
+                1325
+            ],
+            "summary": "指定地点へ向け、長射程のロケット弾を5発発射する。",
+            "description": "5発のロケット弾を一斉発射して、最初に命中した敵に50/75/100/125/150 (+55% 魔力)の魔法ダメージを与える。2ヒット目以降はダメージが減少する。\n最大ダメージ: 90/135/180/225/270 (+103% 魔力)の魔法ダメージ。\nチャンピオンに命中したロケット弾1発ごとに、周囲の砲台の充填が20%増加する。",
+            "details": "複数のロケット弾が命中した敵に対し、2発目以降は10/15/20/25/30 (+12% 魔力)の魔法ダメージを与える。対象がミニオンの場合、2発目以降は30/45/60/75/90 (+36% 魔力)の魔法ダメージを与える。",
+            "markup": "<number of=\"Rockets\">5</number>発のロケット弾を一斉発射して、最初に命中した敵に<magicDamage><number of=\"Damage\">50/75/100/125/150 (+55% 魔力)</number>の魔法ダメージ</magicDamage>を与える。2ヒット目以降はダメージが減少する。<br><br>最大ダメージ: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% 魔力)</number>の魔法ダメージ</magicDamage>。<br><br>チャンピオンに命中したロケット弾1発ごとに、周囲の<keywordMajor>砲台</keywordMajor>の充填が20%増加する。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ExtraHitBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "InitialDamageAPRatio": [
+                    0.55
+                ],
+                "Rockets": [
+                    5
+                ],
+                "TotalBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/75/100/125/150 (+55% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔力",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamage": {
+                    "text": "10/15/20/25/30 (+12% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% 魔力",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamageMinions": {
+                    "text": "30/45/60/75/90 (+36% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "36% 魔力",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/135/180/225/270 (+103% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "103% 魔力",
+                            "values": [
+                                1.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamageAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/75/100/125/150 (+65% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "5発のロケット弾を一斉発射して、最初に命中した敵に50/75/100/125/150 (+65% 魔力)の魔法ダメージを与える。2ヒット目以降はダメージが減少する。\n最大ダメージ: 90/135/180/225/270 (+103% 魔力)の魔法ダメージ。\nチャンピオンに命中したロケット弾1発ごとに、周囲の砲台の充填が20%増加する。",
+                    "markup": "<number of=\"Rockets\">5</number>発のロケット弾を一斉発射して、最初に命中した敵に<magicDamage><number of=\"Damage\">50/75/100/125/150 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与える。2ヒット目以降はダメージが減少する。<br><br>最大ダメージ: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% 魔力)</number>の魔法ダメージ</magicDamage>。<br><br>チャンピオンに命中したロケット弾1発ごとに、周囲の<keywordMajor>砲台</keywordMajor>の充填が20%増加する。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerWAttack2",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 40,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2_Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1325
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HeimerdingerE",
+            "name": "CH-2超電磁グレネード",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                85
+            ],
+            "costText": "85 マナ",
+            "range": [
+                970
+            ],
+            "summary": "指定地点にグレネード弾を投げ、敵ユニットにダメージを与える。さらに中心で直撃した敵をスタンさせ、周囲の敵にスロウを与える。",
+            "description": "グレネードを投げて範囲内の敵に60/100/140/180/220 (+60% 魔力)の魔法ダメージを与え、2秒間35%のスロウ効果を付与する。また、範囲の中心にいた敵は1.5秒間スタンさせる。\n敵チャンピオンに当たると、近くにある砲台が最大まで充填される。",
+            "markup": "グレネードを投げて範囲内の敵に<magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2</number>秒間<number of=\"SlowPercent\" times=\"100\" unit=\"%\">35%</number>の<status>スロウ効果</status>を付与する。また、範囲の中心にいた敵は<number of=\"StunDuration\">1.5</number>秒間<status>スタン</status>させる。<br><br>敵チャンピオンに当たると、近くにある<keywordMajor>砲台</keywordMajor>が最大まで充填される。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.35
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerESpell",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HeimerdingerR",
+            "name": "アップグレード！！！",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1
+            ],
+            "summary": "天才的なひらめきによってアップグレードを開発し、次に発動するスキルを強化できる。",
+            "description": "次のアルティメット以外のスキルをアップグレードする。\nH-28Q超絶砲: 8秒間アップグレードされた砲台を設置する。この砲台は最大設置数にカウントされず、通常の攻撃で80/100/120 (+35% 魔力)の魔法ダメージを、充填完了時の攻撃で100/140/180 (+70% 魔力)の魔法ダメージを与える。この砲台は攻撃時に範囲ダメージを与え、2秒間25%のスロウ効果を付与し、また行動妨害効果を受けない。\nヘクステックロケット弾幕: 複数のロケット弾を4回に分けて発射し、それぞれ135/180/225 (+45% 魔力)の魔法ダメージを与える。チャンピオンとジャングルモンスターに対しては2ヒット目以降のダメージが減少し、ミニオンに対してはダメージが増加する。最大ダメージ: 503/697.5/892 (+183% 魔力)の魔法ダメージ。\nCH-3X稲妻グレネード: グレネード弾がバウンドし、3回放電して100/200/300 (+60% 魔力)の魔法ダメージを与える。さらにスタンとスロウの効果範囲が広がる。\n再発動: このスキルをキャンセルする。",
+            "details": "アップグレードされたスキルはコストを消費しない。\nアップグレードされたロケットは、ミニオンに対して2000%のダメージを与える。\n超絶砲のステータス:\n体力725–1525 (レベル 1–18) (+50% 魔力)\n物理防御30–90 (レベル 1–18)\n魔法防御30–90 (レベル 1–18)\n1発ごとに80/100/120 (+35% 魔力)の魔法ダメージ\n充填時、1発ごとに100/140/180 (+70% 魔力)の魔法ダメージ",
+            "markup": "次のアルティメット以外のスキルをアップグレードする。<br><br><spellName>H-28Q超絶砲:</spellName> 8秒間アップグレードされた<keywordMajor>砲台</keywordMajor>を設置する。この<keywordMajor>砲台</keywordMajor>は最大設置数にカウントされず、通常の攻撃で<magicDamage><number of=\"QUltDamage\">80/100/120 (+35% 魔力)</number>の魔法ダメージ</magicDamage>を、充填完了時の攻撃で<magicDamage><number of=\"QUltDamageBeam\">100/140/180 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。この<keywordMajor>砲台</keywordMajor>は攻撃時に範囲ダメージを与え、2秒間25%の<status>スロウ効果</status>を付与し、また行動妨害効果を受けない。<br><br><spellName>ヘクステックロケット弾幕:</spellName> 複数のロケット弾を4回に分けて発射し、それぞれ<magicDamage><number of=\"WUltDamage\">135/180/225 (+45% 魔力)</number>の魔法ダメージ</magicDamage>を与える。チャンピオンとジャングルモンスターに対しては2ヒット目以降のダメージが減少し、ミニオンに対してはダメージが増加する。最大ダメージ: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% 魔力)</number>の魔法ダメージ</magicDamage>。<br><br><spellName>CH-3X稲妻グレネード:</spellName> グレネード弾がバウンドし、3回放電して<magicDamage><number of=\"EUltDamage\">100/200/300 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。さらに<status>スタン</status>と<status>スロウ</status>の効果範囲が広がる。<br><br><recast>再発動:</recast> このスキルをキャンセルする。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "超絶砲砲撃ダメージ",
+                    "text": "80/100/120"
+                },
+                {
+                    "name": "砲台ビームダメージ",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "ロケット弾幕ダメージ",
+                    "text": "135/180/225"
+                },
+                {
+                    "name": "ロケット弾幕最大ダメージ",
+                    "text": "503/697.5/892"
+                },
+                {
+                    "name": "稲妻グレネードダメージ",
+                    "text": "100/200/300"
+                }
+            ],
+            "values": {
+                "EUltBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "QUltBaseDamage": [
+                    80,
+                    100,
+                    120
+                ],
+                "QUltBaseDamageBeam": [
+                    100,
+                    140,
+                    180
+                ],
+                "WUltBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltExtraHitBaseDamage": [
+                    32,
+                    45,
+                    58
+                ],
+                "WUltPrimaryAPRatio": [
+                    0.45
+                ],
+                "WUltPrimaryBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltSecondaryAPRatio": [
+                    0.12
+                ],
+                "WUltSecondaryBaseDamage": [
+                    28,
+                    39,
+                    49
+                ],
+                "WUltTotalBaseDamage": [
+                    503,
+                    697.5,
+                    892
+                ]
+            },
+            "formulas": {
+                "EUltDamage": {
+                    "text": "100/200/300 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamage": {
+                    "text": "80/100/120 (+35% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamageBeam": {
+                    "text": "100/140/180 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "QUltTurretHealth": {
+                    "text": "725–1525 (レベル 1–18) (+50% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                750,
+                                775,
+                                800,
+                                825,
+                                875,
+                                925,
+                                975,
+                                1025,
+                                1075,
+                                1225,
+                                1375,
+                                1525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQTurretResists": {
+                    "text": "30–90 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "WUltDamage": {
+                    "text": "135/180/225 (+45% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                180,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "WUltTotalDamage": {
+                    "text": "503/697.5/892 (+183% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                503,
+                                697.5,
+                                892
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "183% 魔力",
+                            "values": [
+                                1.83
+                            ]
+                        }
+                    ]
+                },
+                "{0df0e2e2}": {
+                    "text": "10060/13950/17840 (+3660% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10060,
+                                13950,
+                                17840
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3660% 魔力",
+                            "values": [
+                                36.6
+                            ]
+                        }
+                    ]
+                },
+                "{a8af07ef}": {
+                    "text": "32/45/58 (+12% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                32,
+                                45,
+                                58
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% 魔力",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "{f058914b}": {
+                    "text": "16/22.5/29 (+6% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                22.5,
+                                29
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% 魔力",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "QUltBaseDamage": [
+                            50,
+                            65,
+                            80
+                        ],
+                        "QUltBaseDamageBeam": [
+                            90,
+                            125,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "QUltDamage": {
+                            "text": "50/65/80 (+35% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% 魔力",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "QUltDamageBeam": {
+                            "text": "90/125/160 (+70% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 魔力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "次のアルティメット以外のスキルをアップグレードする。\nH-28Q超絶砲: 8秒間アップグレードされた砲台を設置する。この砲台は最大設置数にカウントされず、通常の攻撃で50/65/80 (+35% 魔力)の魔法ダメージを、充填完了時の攻撃で90/125/160 (+70% 魔力)の魔法ダメージを与える。この砲台は攻撃時に範囲ダメージを与え、2秒間25%のスロウ効果を付与し、また行動妨害効果を受けない。\nヘクステックロケット弾幕: 複数のロケット弾を4回に分けて発射し、それぞれ135/180/225 (+45% 魔力)の魔法ダメージを与える。チャンピオンとジャングルモンスターに対しては2ヒット目以降のダメージが減少し、ミニオンに対してはダメージが増加する。最大ダメージ: 503/697.5/892 (+183% 魔力)の魔法ダメージ。\nCH-3X稲妻グレネード: グレネード弾がバウンドし、3回放電して100/200/300 (+60% 魔力)の魔法ダメージを与える。さらにスタンとスロウの効果範囲が広がる。\n再発動: このスキルをキャンセルする。",
+                    "markup": "次のアルティメット以外のスキルをアップグレードする。<br><br><spellName>H-28Q超絶砲:</spellName> 8秒間アップグレードされた<keywordMajor>砲台</keywordMajor>を設置する。この<keywordMajor>砲台</keywordMajor>は最大設置数にカウントされず、通常の攻撃で<magicDamage><number of=\"QUltDamage\">50/65/80 (+35% 魔力)</number>の魔法ダメージ</magicDamage>を、充填完了時の攻撃で<magicDamage><number of=\"QUltDamageBeam\">90/125/160 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。この<keywordMajor>砲台</keywordMajor>は攻撃時に範囲ダメージを与え、2秒間25%の<status>スロウ効果</status>を付与し、また行動妨害効果を受けない。<br><br><spellName>ヘクステックロケット弾幕:</spellName> 複数のロケット弾を4回に分けて発射し、それぞれ<magicDamage><number of=\"WUltDamage\">135/180/225 (+45% 魔力)</number>の魔法ダメージ</magicDamage>を与える。チャンピオンとジャングルモンスターに対しては2ヒット目以降のダメージが減少し、ミニオンに対してはダメージが増加する。最大ダメージ: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% 魔力)</number>の魔法ダメージ</magicDamage>。<br><br><spellName>CH-3X稲妻グレネード:</spellName> グレネード弾がバウンドし、3回放電して<magicDamage><number of=\"EUltDamage\">100/200/300 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。さらに<status>スタン</status>と<status>スロウ</status>の効果範囲が広がる。<br><br><recast>再発動:</recast> このスキルをキャンセルする。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "召喚",
+        "サステインダメージ"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00646
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

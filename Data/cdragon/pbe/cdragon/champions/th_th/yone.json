@@ -1,0 +1,971 @@
+{
+    "id": 777,
+    "alias": "Yone",
+    "name": "Yone",
+    "title": "ผู้ไม่มีวันถูกลืม",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+    "resource": "กระแสพลัง",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.9,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 500,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YonePassive",
+            "name": "Way of the Hunter",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonepassive.png",
+            "ranks": 1,
+            "summary": "Yone สร้างความเสียหายเวททุก ๆ การโจมตีครั้งที่สอง ที่จะทำให้โอกาสคริติคอลของเขาเพิ่มขึ้นด้วย",
+            "description": "Steel and Spirit: Yone ใช้ดาบสองเล่ม ทำให้ทุก ๆ การโจมตีครั้งที่สองจะสร้างความเสียหายเวท 50%\nIntent: โอกาสคริติคอลของ Yone จะเพิ่มขึ้น 100% แต่ความเสียหายคริติคอลจะลดลงเหลือ 200% ได้รับโบนัสพลังโจมตี 0.5 หน่วยต่อทุก ๆ โอกาสคริติคอล 1% ที่เกินมาจาก 100%",
+            "details": "Intent จะถูกคำนวณหลังโอกาสคริติคอลที่มาจากแหล่งอื่น ๆ\nโบนัสปัจจุบัน: โอกาสคริติคอล @f2@% และโบนัสพลังโจมตี @f3@ หน่วย",
+            "markup": "<spellPassive>Steel and Spirit:</spellPassive> Yone ใช้ดาบสองเล่ม ทำให้ทุก ๆ การโจมตีครั้งที่สองจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"MagicDamageSplit\" times=\"100\" unit=\"%\">50%</number> </magicDamage><br><br><spellPassive>Intent:</spellPassive> โอกาสคริติคอลของ Yone จะเพิ่มขึ้น <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number> แต่ความเสียหายคริติคอลจะลดลงเหลือ <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number> ได้รับ<physicalDamage>โบนัสพลังโจมตี <number of=\"YoneCritToAD\" times=\"0.01\">0.5</number> หน่วย</physicalDamage>ต่อทุก ๆ โอกาสคริติคอล 1% ที่เกินมาจาก 100%",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "MagicDamageSplit": [
+                    0.5
+                ],
+                "YoneCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YoneQ",
+            "name": "Mortal Steel",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoneq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                450
+            ],
+            "summary": "แทงดาบไปด้านหน้า สร้างความเสียหายให้กับศัตรูทุกตัวในเส้นทาง\nเมื่อใช้สกิลโดน จะได้รับสแตคของ Gathering Storm เป็นช่วงเวลาสั้น ๆ เมื่อมี 2 สแตค การใช้ Mortal Steel ครั้งถัดไปจะพุ่ง Yone ให้ออกไปพร้อมกับแรงลม ทำให้ศัตรูถูกกระแทกลอยขึ้น",
+            "description": "Yone แทงดาบไปข้างหน้า สร้างความเสียหายกายภาพ 25/50/75/100/125 (+105% พลังโจมตี) หน่วย\nเมื่อใช้โดน จะได้รับ 1 สแตคเป็นเวลา 6 วินาที เมื่อมี 2 สแตค สกิลนี้จะทำให้ Yone พุ่งไปข้างหน้าพร้อมกับสร้างคลื่นพายุที่จะกระแทกศัตรูให้ลอยขึ้นเป็นเวลา 0.75 วินาที และสร้างความเสียหายกายภาพ 25/50/75/100/125 (+105% พลังโจมตี) หน่วย",
+            "details": "สกิลนี้ถือเป็นการโจมตี: สามารถติดคริติคอลเป็นความเสียหายกายภาพ 25/50/75/100/125 (+210% พลังโจมตี) หน่วย ส่งผลเอฟเฟกต์ On-hit และดูดเลือดให้กับศัตรูตัวแรกที่โดน สกิลนี้ถูกขัดขวางได้ด้วย CC และคูลดาวน์ และระยะเวลาร่ายของมันจะลดลงตามความเร็วโจมตี",
+            "markup": "Yone แทงดาบไปข้างหน้า สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"QDamage\">25/50/75/100/125 (+105% พลังโจมตี)</number> หน่วย</physicalDamage><br><br>เมื่อใช้โดน จะได้รับ 1 สแตคเป็นเวลา <number of=\"BuffDuration\">6</number> วินาที เมื่อมี 2 สแตค สกิลนี้จะทำให้ Yone พุ่งไปข้างหน้าพร้อมกับสร้างคลื่นพายุที่จะกระแทกศัตรูให้<status>ลอยขึ้น</status>เป็นเวลา <number of=\"Q3KnockupDuration\">0.75</number> วินาที และสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"QDamage\">25/50/75/100/125 (+105% พลังโจมตี)</number> หน่วย</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายพื้นฐาน",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Q3AoESize": [
+                    100
+                ],
+                "Q3DashSpeed": [
+                    1500
+                ],
+                "Q3KnockupDuration": [
+                    0.75
+                ],
+                "Q3KnockupHeight": [
+                    0.5
+                ],
+                "Q3MaxDistance": [
+                    450
+                ],
+                "Q3MinDistance": [
+                    450
+                ],
+                "QAttackSpeedCDMax": [
+                    0.66667
+                ],
+                "QAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "QBaseCastTime": [
+                    0.35
+                ],
+                "Width": [
+                    80
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "25/50/75/100/125 (+105% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% พลังโจมตี",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "25/50/75/100/125 (+210% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% พลังโจมตี",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "YoneQ3Missile",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YoneW",
+            "name": "Spirit Cleave",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonew.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                700
+            ],
+            "summary": "ฟันกวาดพื้นที่ข้างหน้า สร้างความเสียหายให้กับศัตรูทุกตัวที่โดนในรูปกรวย Yone จะได้รับโล่ป้องกันความเสียหายที่จะเพิ่มขึ้นตามจำนวนแชมเปี้ยนศัตรูที่โดนฟัน\nคูลดาวน์ของ Spirit Cleave จะลดลงตามความเร็วโจมตี",
+            "description": "Yone ฟันกวาดพื้นที่ข้างหน้า สร้างความเสียหายกายภาพ 5/10/15/20/25 หน่วย บวกกับ 4/4.5/5/5.5/6% จากพลังชีวิตสูงสุด และสร้างความเสียหายเวท 5/10/15/20/25 หน่วย บวกกับ 4/4.5/5/5.5/6% จากพลังชีวิตสูงสุด\nหาก Yone โจมตีโดน เขาจะได้รับโล่ป้องกันความเสียหาย 40–90 (เลเวล 1–18) (+65% โบนัสพลังโจมตี) หน่วย เป็นเวลา 1.5 วินาที โล่ป้องกันจะเพิ่มขึ้นตามจำนวนแชมเปี้ยนศัตรูที่ถูกฟัน",
+            "details": "โล่ป้องกันความเสียหายจะเพิ่มขึ้น 100% สำหรับแชมเปี้ยนตัวแรกที่โดนและ 50% สำหรับแชมเปี้ยนตัวถัด ๆ ไป\nคูลดาวน์และระยะเวลาการร่ายของสกิลนี้จะลดลงตามความเร็วโจมตี\nสร้างความเสียหายทั้งหมดอย่างน้อย 30–400 (เลเวล 1–18) หน่วย เมื่อเป้าหมายเป็นมินเนี่ยน",
+            "markup": "Yone ฟันกวาดพื้นที่ข้างหน้า สร้างความเสียหายกายภาพ <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> หน่วย บวกกับ <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> </physicalDamage>จากพลังชีวิตสูงสุด และสร้างความเสียหายเวท <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> หน่วย บวกกับ <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> </magicDamage>จากพลังชีวิตสูงสุด <br><br>หาก Yone โจมตีโดน เขาจะได้รับโล่ป้องกันความเสียหาย <shield><number of=\"WShield\">40–90 (เลเวล 1–18) (+65% โบนัสพลังโจมตี)</number> หน่วย</shield> เป็นเวลา <number of=\"ShieldDuration\">1.5</number> วินาที <shield>โล่ป้องกัน</shield>จะเพิ่มขึ้นตามจำนวนแชมเปี้ยนศัตรูที่ถูกฟัน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายพื้นฐาน",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "ความเสียหายทั้งหมดจากพลังชีวิตสูงสุด",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealing": [
+                    0
+                ],
+                "BaseShield": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "ConeWidth": [
+                    40
+                ],
+                "FirstChampShieldMultiplier": [
+                    1
+                ],
+                "HealthStealMultiplier": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ],
+                "MinionMod": [
+                    0.25
+                ],
+                "SecondChampShieldMultiplier": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldbADRatio": [
+                    0.65
+                ],
+                "WAttackSpeedCDMax": [
+                    0.57142
+                ],
+                "WAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "WAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "WAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "WBaseCastTime": [
+                    0.5
+                ],
+                "WCritMultiplier": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinimumDamageMinions": {
+                    "text": "30–400 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                240,
+                                280,
+                                320,
+                                360,
+                                400
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150–320 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270,
+                                280,
+                                290,
+                                300,
+                                310,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "WDamage": {
+                    "text": "10/20/30/40/50 (+100% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "WShield": {
+                    "text": "40–90 (เลเวล 1–18) (+65% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                42.9412,
+                                45.8824,
+                                48.8235,
+                                51.7647,
+                                54.7059,
+                                57.6471,
+                                60.5882,
+                                63.5294,
+                                66.4706,
+                                69.4118,
+                                72.3529,
+                                75.2941,
+                                78.2353,
+                                81.1765,
+                                84.1176,
+                                87.0588,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% โบนัสพลังโจมตี",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "{8dfeb810}": {
+                    "text": "20–100% (เลเวล 1–18) พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20–100% (เลเวล 1–18) พลังโจมตี",
+                            "levels": [
+                                0.2,
+                                0.247059,
+                                0.294118,
+                                0.341176,
+                                0.388235,
+                                0.435294,
+                                0.482353,
+                                0.529412,
+                                0.576471,
+                                0.623529,
+                                0.670588,
+                                0.717647,
+                                0.764706,
+                                0.811765,
+                                0.858824,
+                                0.905882,
+                                0.952941,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldbADRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "WShield": {
+                            "text": "40–90 (เลเวล 1–18) (+75% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        42.9412,
+                                        45.8824,
+                                        48.8235,
+                                        51.7647,
+                                        54.7059,
+                                        57.6471,
+                                        60.5882,
+                                        63.5294,
+                                        66.4706,
+                                        69.4118,
+                                        72.3529,
+                                        75.2941,
+                                        78.2353,
+                                        81.1765,
+                                        84.1176,
+                                        87.0588,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone ฟันกวาดพื้นที่ข้างหน้า สร้างความเสียหายกายภาพ 5/10/15/20/25 หน่วย บวกกับ 4/4.5/5/5.5/6% จากพลังชีวิตสูงสุด และสร้างความเสียหายเวท 5/10/15/20/25 หน่วย บวกกับ 4/4.5/5/5.5/6% จากพลังชีวิตสูงสุด\nหาก Yone โจมตีโดน เขาจะได้รับโล่ป้องกันความเสียหาย 40–90 (เลเวล 1–18) (+75% โบนัสพลังโจมตี) หน่วย เป็นเวลา 1.5 วินาที โล่ป้องกันจะเพิ่มขึ้นตามจำนวนแชมเปี้ยนศัตรูที่ถูกฟัน",
+                    "markup": "Yone ฟันกวาดพื้นที่ข้างหน้า สร้างความเสียหายกายภาพ <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> หน่วย บวกกับ <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> </physicalDamage>จากพลังชีวิตสูงสุด และสร้างความเสียหายเวท <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> หน่วย บวกกับ <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> </magicDamage>จากพลังชีวิตสูงสุด <br><br>หาก Yone โจมตีโดน เขาจะได้รับโล่ป้องกันความเสียหาย <shield><number of=\"WShield\">40–90 (เลเวล 1–18) (+75% โบนัสพลังโจมตี)</number> หน่วย</shield> เป็นเวลา <number of=\"ShieldDuration\">1.5</number> วินาที <shield>โล่ป้องกัน</shield>จะเพิ่มขึ้นตามจำนวนแชมเปี้ยนศัตรูที่ถูกฟัน"
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YoneE",
+            "name": "Soul Unbound",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonee.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                25000
+            ],
+            "summary": "วิญญาณของ Yone จะปล่อยร่างจริงทิ้งไว้ข้างหลัง ได้รับความเร็วเคลื่อนที่ เมื่อสกิลนี้สิ้นสุดลง วิญญาณของ Yone จะถูกบังคับให้กลับไปยังร่างจริงและเขาจะสร้างความเสียหายส่วนหนึ่งของความเสียหายที่ทำได้ในร่างวิญญาณซ้ำอีกครั้ง",
+            "description": "Yone เข้าสู่ร่างวิญญาณเป็นเวลา 5 วินาที ทิ้งร่างมนุษย์ของเขาไว้ข้างหลังและได้รับความเร็วเคลื่อนที่เพิ่ม 10% ถึง 30%\nเมื่อหมดเวลา วิญญาณของ Yone จะกลับมาที่ร่างกายของเขาและสร้างความเสียหายอีกครั้งเป็น 25/27.5/30/32.5/35% ของความเสียหายจากการโจมตีปกติและสกิลที่เขาทำไว้กับแชมเปี้ยน สกิลนี้สามารถกดใช้ซ้ำได้ขณะอยู่ในร่างวิญญาณ\nกดใช้ซ้ำ: กลับสู่ร่างมนุษย์ทันที",
+            "details": "Yone ไม่สามารถกลับเข้าสู่ร่างได้ทันทีขณะที่ได้รับผล CC ที่รุนแรง",
+            "markup": "Yone เข้าสู่ร่างวิญญาณเป็นเวลา <number of=\"ReturnTimer\">5</number> วินาที ทิ้งร่างมนุษย์ของเขาไว้ข้างหลังและได้รับ<speed>ความเร็วเคลื่อนที่เพิ่ม <number of=\"StartingMS\" times=\"100\" unit=\"%\">10%</number></speed> ถึง <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30%</number></speed><br><br>เมื่อหมดเวลา วิญญาณของ Yone จะกลับมาที่ร่างกายของเขาและสร้างความเสียหายอีกครั้งเป็น <number of=\"DeathmarkPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number> ของความเสียหายจากการโจมตีปกติและสกิลที่เขาทำไว้กับแชมเปี้ยน สกิลนี้สามารถ<recast>กดใช้ซ้ำ</recast>ได้ขณะอยู่ในร่างวิญญาณ<br><br><recast>กดใช้ซ้ำ: </recast>กลับสู่ร่างมนุษย์ทันที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายที่เกิดขึ้นอีกครั้ง",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "DeathmarkBase": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "DeathmarkPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "EDashRange": [
+                    300
+                ],
+                "EDashSpeed": [
+                    1200
+                ],
+                "MissingHealthPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "MovementSpeed": [
+                    0.3
+                ],
+                "OnHitIncrease": [
+                    0.25
+                ],
+                "RecastLockout": [
+                    0.5
+                ],
+                "ReturnTimer": [
+                    5
+                ],
+                "StartingMS": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{df232269}": {
+                    "text": "20/35/50/65/80 (+25% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% พลังโจมตี",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "YoneR",
+            "name": "Fate Sealed",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoner.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                1000
+            ],
+            "summary": "Yone เทเลพอร์ตไปข้างหลังแชมเปี้ยนศัตรูตัวสุดท้ายในเส้นทางพร้อมกับฟาดฟันอย่างนักหน่วงจนศัตรูทุกเป้าหมายที่โดนฟันถูกดึงเข้าหาตัวเขา",
+            "description": "Yone โจมตีศัตรูทุกตัวที่อยู่ในเส้นทางสร้างความเสียหายกายภาพ 100/200/300 (+40% โบนัสพลังโจมตี) หน่วย และความเสียหายเวท 100/200/300 (+40% โบนัสพลังโจมตี) หน่วย เทเลพอร์ตไปอยู่ข้างหลังแชมเปี้ยนตัวสุดท้ายที่โดนโจมตี และกระแทกพวกเขาให้ลอยเข้าหา Yone",
+            "details": "หากไม่มีแชมเปี้ยนศัตรูในเส้นทาง Yone จะเทเลพอร์ตไปยังระยะสูงสุดของสกิลแทน",
+            "markup": "Yone โจมตีศัตรูทุกตัวที่อยู่ในเส้นทางสร้างความเสียหายกายภาพ <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+40% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และความเสียหายเวท <magicDamage><number of=\"TooltipDamage\">100/200/300 (+40% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> เทเลพอร์ตไปอยู่ข้างหลังแชมเปี้ยนตัวสุดท้ายที่โดนโจมตี และกระแทกพวกเขาให้<status>ลอย</status>เข้าหา Yone",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายพื้นฐาน",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "BlinkDistanceBehindTarget": [
+                    200
+                ],
+                "RKnockTowardsDampener": [
+                    0.8
+                ],
+                "RKnockTowardsSpeed": [
+                    3000
+                ],
+                "RKnockupDuration": [
+                    0.75
+                ],
+                "RKnockupHeight": [
+                    0.5
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+80% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% โบนัสพลังโจมตี",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TooltipDamage": {
+                    "text": "100/200/300 (+40% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% โบนัสพลังโจมตี",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "200/400/600 (+100% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipDamage": {
+                            "text": "100/200/300 (+50% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone โจมตีศัตรูทุกตัวที่อยู่ในเส้นทางสร้างความเสียหายกายภาพ 100/200/300 (+50% โบนัสพลังโจมตี) หน่วย และความเสียหายเวท 100/200/300 (+50% โบนัสพลังโจมตี) หน่วย เทเลพอร์ตไปอยู่ข้างหลังแชมเปี้ยนตัวสุดท้ายที่โดนโจมตี และกระแทกพวกเขาให้ลอยเข้าหา Yone",
+                    "markup": "Yone โจมตีศัตรูทุกตัวที่อยู่ในเส้นทางสร้างความเสียหายกายภาพ <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+50% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และความเสียหายเวท <magicDamage><number of=\"TooltipDamage\">100/200/300 (+50% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> เทเลพอร์ตไปอยู่ข้างหลังแชมเปี้ยนตัวสุดท้ายที่โดนโจมตี และกระแทกพวกเขาให้<status>ลอย</status>เข้าหา Yone"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "คล่องตัวสูง",
+        "นักดวล"
+    ],
+    "since": "10.16",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03713
+        },
+        {
+            "position": "TOP",
+            "share": 0.03513
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YoneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

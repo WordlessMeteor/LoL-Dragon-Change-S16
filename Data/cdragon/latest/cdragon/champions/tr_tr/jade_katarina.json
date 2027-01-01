@@ -1,0 +1,695 @@
+{
+    "id": 60055,
+    "alias": "Jade_Katarina",
+    "name": "Katarina",
+    "title": "Sinsi Bıçak",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60055.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.74,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 505,
+        "healthPerLevel": 80,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KatarinaPassive",
+            "name": "Açgözlü",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_voracity2.png",
+            "ranks": 1,
+            "range": [
+                340
+            ],
+            "summary": "Şampiyon alt etmek Katarina'nın bekleme sürelerini azaltır.",
+            "description": "Şampiyon alt etmek Katarina'nın bekleme sürelerini 15 saniye azaltır.",
+            "markup": "Şampiyon alt etmek Katarina'nın bekleme sürelerini <number of=\"CooldownRefund\">15</number> saniye azaltır.",
+            "values": {
+                "CooldownRefund": [
+                    15
+                ]
+            },
+            "castRange": [
+                340
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KatarinaQ",
+            "name": "Sıçrayan Bıçak",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_bouncingblade.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                675
+            ],
+            "summary": "Katarina rakipten rakibe sekerek büyü hasarı veren bir bıçak fırlatır.",
+            "description": "60/85/110/135/160 (+45% YG) Büyü Hasarı veren bir bıçak fırlatır. Bıçak en yakındaki 4 rakibe daha seker ve her sekmede %10 daha az hasar verir.\nİsabet alan rakipler 4.25 saniyeliğine işaretlenir. Katarina'nın normal saldırıları veya yetenekleri işareti tüketerek fazladan 15/30/45/60/75 (+15% YG) Büyü Hasarı verir.",
+            "markup": "<magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+45% YG)</number></magicDamage> Büyü Hasarı veren bir bıçak fırlatır. Bıçak en yakındaki <number of=\"MaxBounces\">4</number> rakibe daha seker ve her sekmede %<number of=\"DamageFalloff\" times=\"100\">10</number> daha az hasar verir.<br><br>İsabet alan rakipler <number of=\"MarkDuration\">4.25</number> saniyeliğine işaretlenir. Katarina'nın normal saldırıları veya yetenekleri işareti tüketerek fazladan <magicDamage><number of=\"{af87ec29}\">15/30/45/60/75 (+15% YG)</number></magicDamage> Büyü Hasarı verir.",
+            "levelUp": [
+                {
+                    "name": "Taban Hasar",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "İşaret Hasarı",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BounceOffset": [
+                    350
+                ],
+                "BounceRadius": [
+                    450
+                ],
+                "DamageFalloff": [
+                    0.1
+                ],
+                "MarkAPRatio": [
+                    0.15
+                ],
+                "MarkDuration": [
+                    4.25
+                ],
+                "MaxBounces": [
+                    4
+                ],
+                "ProcDamage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "QAPRatio": [
+                    0.45
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+45% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% YG",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{af87ec29}": {
+                    "text": "15/30/45/60/75 (+15% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45,
+                                60,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% YG",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaQ",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        675
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaQMis",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KatarinaW",
+            "name": "Açgözlü",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_killerinstincts.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Bedelsiz",
+            "summary": "Katarina bıçaklarını etrafında döndürerek alandaki tüm rakiplere büyü hasarı verir. Bir rakip şampiyona bıçak isabet ettirirse kısa süreliğine hız artışı kazanır.",
+            "description": "Bıçakları çember şeklinde döndürerek 40/75/110/145/180 (+25% YG) (+60% ilave SG) Büyü Hasarı verir. Katarina bir rakip şampiyona bıçak isabet ettirirse 1 saniyeliğine %15/20/25/30/35 Hareket Hızı kazanır.",
+            "markup": "Bıçakları çember şeklinde döndürerek <number of=\"TotalDamage\">40/75/110/145/180 (+25% YG) (+60% ilave SG)</number> Büyü Hasarı verir. Katarina bir rakip şampiyona bıçak isabet ettirirse <number of=\"BuffDuration\">1</number> saniyeliğine %<number of=\"Haste\" times=\"100\">15/20/25/30/35</number> <speed>Hareket Hızı</speed> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "40/75/110/145/180"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "APRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    40,
+                    75,
+                    110,
+                    145,
+                    180
+                ],
+                "BuffDuration": [
+                    1
+                ],
+                "Haste": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "QHealingReductionDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/75/110/145/180 (+25% YG) (+60% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                75,
+                                110,
+                                145,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% YG",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% ilave SG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KatarinaE",
+            "name": "Shunpo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_shunpo.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                725
+            ],
+            "summary": "Katarina anında hedefinin konumuna hareket eder ve birkaç saniye boyunca rakiplerden daha az hasar alır. Hedef bir rakipse hasar verir.",
+            "description": "Hedefin konumuna hareket eder. Hedef bir rakipse 60/85/110/135/160 (+40% YG) Büyü Hasarı verir.\nKatarina Shunpo yeteneğini kullandıktan sonra 1.5 saniye boyunca %15 daha az hasar alır.",
+            "markup": "Hedefin konumuna hareket eder. Hedef bir rakipse <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Katarina Shunpo yeteneğini kullandıktan sonra <number of=\"DamageReductionDuration\">1.5</number> saniye boyunca %<number of=\"DamageReduction\">15</number> daha az hasar alır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "12/10.5/9/7.5/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DamageReduction": [
+                    15
+                ],
+                "DamageReductionDuration": [
+                    1.5
+                ],
+                "EAPRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaETrail",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KatarinaR",
+            "name": "Ölüm Çiçeği",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_deathlotus.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                52.5,
+                45
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                550
+            ],
+            "summary": "Katarina yakınındaki rakip şampiyonlara benzersiz bir hızla bıçak fırlatarak yüksek miktarda hasar verir ve onları yaralar.",
+            "description": "En yakındaki 3 rakip şampiyona benzersiz bir hızla bıçak fırlatarak 2.5 saniye içinde 400/575/750 (+375% ilave SG) (+250% ilave YG) Büyü Hasarı verir. İsabet alan rakipler 3 saniyeliğine %50 yaralanır.",
+            "details": "Ağır Yara: İyileştirme ve yenilenme etkilerini zayıflatır.",
+            "markup": "En yakındaki <number of=\"MaxTargets\">3</number> rakip şampiyona benzersiz bir hızla bıçak fırlatarak <number of=\"ChannelDuration\">2.5</number> saniye içinde <magicDamage><number of=\"{3dd8ef4a}\">400/575/750 (+375% ilave SG) (+250% ilave YG)</number> Büyü Hasarı</magicDamage> verir. İsabet alan rakipler <number of=\"GrievousWoundsDuration\">3</number> saniyeliğine %<number of=\"GrievousWoundsAmount\" times=\"100\">50</number> <status>yaralanır</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "400/575/750"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "60/52.5/45"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.375
+                ],
+                "APRatio": [
+                    0.25
+                ],
+                "ChannelDuration": [
+                    2.5
+                ],
+                "DamageInstance": [
+                    40,
+                    57.5,
+                    75
+                ],
+                "Duration": [
+                    2.5
+                ],
+                "GrievousWoundsAmount": [
+                    0.5
+                ],
+                "GrievousWoundsDuration": [
+                    3
+                ],
+                "MaxTargets": [
+                    3
+                ],
+                "MaximumHits": [
+                    10
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "40/57.5/75 (+37.5% ilave SG) (+25% ilave YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                57.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "37.5% ilave SG",
+                            "values": [
+                                0.375
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "25% ilave YG",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{3dd8ef4a}": {
+                    "text": "400/575/750 (+375% ilave SG) (+250% ilave YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                400,
+                                575,
+                                750
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "375% ilave SG",
+                            "values": [
+                                3.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "250% ilave YG",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaRMis",
+                    "speed": 1450,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaRTrigger",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        11100
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaRTriggerSound",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        11100
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hareketli",
+        "Anlık Hasar"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KatarinaBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KatarinaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KatarinaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

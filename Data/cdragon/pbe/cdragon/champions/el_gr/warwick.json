@@ -1,0 +1,755 @@
+{
+    "id": 19,
+    "alias": "Warwick",
+    "name": "Γουόργουικ",
+    "title": "η Ασταμάτητη Οργή του Ζάουν",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 99,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "WarwickP",
+            "name": "Αιώνια Δίψα",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickp.png",
+            "ranks": 1,
+            "summary": "Οι βασικές επιθέσεις του Γουόργουικ προκαλούν μπόνους Μαγική Ζημιά. Αν ο Γουόργουικ έχει λιγότερο από το 50% της Ζωής του, θεραπεύεται για την ίδια ποσότητα Ζωής. Αν ο Γουόργουικ έχει λιγότερο από το 25% της Ζωής του, αυτή η θεραπεία τριπλασιάζεται.",
+            "description": "Οι επιθέσεις του Γουόργουικ προκαλούν επιπλέον 6–55 (Επίπεδο 1–18) (+10% Ισχύος Ικανότητας) (+15% μπόνους Ζημιάς Επίθεσης) Μαγική Ζημιά κατά το χτύπημα.\nΑν ο Γουόργουικ έχει Ζωή λιγότερη από 50%, Θεραπεύεται επίσης για το 100% της ζημιάς που προκάλεσε η Αιώνια Δίψα. Αν ο Γουόργουικ έχει Ζωή λιγότερη από 25%, η Θεραπεία αυξάνεται στο 250% της ζημιάς που προκλήθηκε.",
+            "markup": "Οι επιθέσεις του Γουόργουικ προκαλούν επιπλέον <magicDamage><number of=\"OnHitDamage\">6–55 (Επίπεδο 1–18) (+10% Ισχύος Ικανότητας) (+15% μπόνους Ζημιάς Επίθεσης)</number> Μαγική Ζημιά</magicDamage> κατά το χτύπημα.<br><br>Αν ο Γουόργουικ έχει Ζωή λιγότερη από <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number>, Θεραπεύεται επίσης για το <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> της ζημιάς που προκάλεσε η <keywordMajor>Αιώνια Δίψα</keywordMajor></healing>. Αν ο Γουόργουικ έχει Ζωή λιγότερη από <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number>, η Θεραπεία αυξάνεται στο <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">250%</number> της ζημιάς που προκλήθηκε</healing>.",
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "APRatio": [
+                    0.1
+                ],
+                "EmpoweredHealingRatio": [
+                    2.5
+                ],
+                "EmpoweredHealingThreshold": [
+                    0.25
+                ],
+                "HealingRatio": [
+                    1
+                ],
+                "HealingThreshold": [
+                    0.5
+                ],
+                "HealthRestoreSlushTime": [
+                    1.55
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "6–55 (Επίπεδο 1–18) (+10% Ισχύος Ικανότητας) (+15% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8.88235,
+                                11.7647,
+                                14.6471,
+                                17.5294,
+                                20.4118,
+                                23.2941,
+                                26.1765,
+                                29.0588,
+                                31.9412,
+                                34.8235,
+                                37.7059,
+                                40.5882,
+                                43.4706,
+                                46.3529,
+                                49.2353,
+                                52.1176,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% Ισχύος Ικανότητας",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EmpoweredHealingRatio": [
+                            3
+                        ]
+                    },
+                    "description": "Οι επιθέσεις του Γουόργουικ προκαλούν επιπλέον 6–55 (Επίπεδο 1–18) (+10% Ισχύος Ικανότητας) (+15% μπόνους Ζημιάς Επίθεσης) Μαγική Ζημιά κατά το χτύπημα.\nΑν ο Γουόργουικ έχει Ζωή λιγότερη από 50%, Θεραπεύεται επίσης για το 100% της ζημιάς που προκάλεσε η Αιώνια Δίψα. Αν ο Γουόργουικ έχει Ζωή λιγότερη από 25%, η Θεραπεία αυξάνεται στο 300% της ζημιάς που προκλήθηκε.",
+                    "markup": "Οι επιθέσεις του Γουόργουικ προκαλούν επιπλέον <magicDamage><number of=\"OnHitDamage\">6–55 (Επίπεδο 1–18) (+10% Ισχύος Ικανότητας) (+15% μπόνους Ζημιάς Επίθεσης)</number> Μαγική Ζημιά</magicDamage> κατά το χτύπημα.<br><br>Αν ο Γουόργουικ έχει Ζωή λιγότερη από <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number>, Θεραπεύεται επίσης για το <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> της ζημιάς που προκάλεσε η <keywordMajor>Αιώνια Δίψα</keywordMajor></healing>. Αν ο Γουόργουικ έχει Ζωή λιγότερη από <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number>, η Θεραπεία αυξάνεται στο <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">300%</number> της ζημιάς που προκλήθηκε</healing>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "WarwickQ",
+            "name": "Σαγόνια του Κτήνους",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Μάνα",
+            "range": [
+                365
+            ],
+            "summary": "Ο Γουόργουικ ορμά προς τα εμπρός και δαγκώνει τον στόχο του, προκαλώντας ζημιά ανάλογα με τη μέγιστη Ζωή του, ενώ θεραπεύεται και ανακτά Ζωή ίση με τη ζημιά που προκάλεσε.",
+            "description": "Πάτημα: Ο Γουόργουικ εκτινάσσεται μπροστά και δαγκώνει, προκαλώντας 120% Ζημιάς Επίθεσης (+100% Ισχύος Ικανότητας) Ζημιά ίση με συν 6/7/8/9/10% μέγιστης Ζωής και Θεραπεία ίση με το 25/37.5/50/62.5/75% της ζημιάς που προκάλεσε.\nΠαρατεταμένο πάτημα: Ο Γουόργουικ ορμάει και πιάνει τον στόχο με τα σαγόνια του, πηδώντας πίσω του. Όσο ο στόχος είναι παγιδευμένος, ο Γουόργουικ ακολουθεί κάθε κίνησή του. Όταν αφήσει τον στόχο του, κάνει την ίδια ζημιά και Θεραπεία.",
+            "details": "Αυτή η ικανότητα εφαρμόζει επιδράσεις κατά το χτύπημα και κατά την επίθεση και δεν προκαλεί Καίρια Χτυπήματα.\nΌσο ο στόχος είναι παγιδευμένος, ο Γουόργουικ έχει ανοσία στη μετακίνηση.",
+            "markup": "<tap>Πάτημα:</tap> Ο Γουόργουικ εκτινάσσεται μπροστά και δαγκώνει, προκαλώντας <magicDamage><number of=\"BaseBiteDamage\">120% Ζημιάς Επίθεσης (+100% Ισχύος Ικανότητας)</number> Ζημιά ίση με συν <number of=\"TargetPercentHPDamage\" unit=\"%\">6/7/8/9/10%</number> μέγιστης Ζωής</magicDamage> και <healing>Θεραπεία ίση με το <number of=\"LifestealPercent\" unit=\"%\">25/37.5/50/62.5/75%</number> της ζημιάς που προκάλεσε</healing>.<br><br><hold>Παρατεταμένο πάτημα:</hold> Ο Γουόργουικ ορμάει και πιάνει τον στόχο με τα σαγόνια του, πηδώντας πίσω του. Όσο ο στόχος είναι παγιδευμένος, ο Γουόργουικ ακολουθεί κάθε κίνησή του. Όταν αφήσει τον στόχο του, κάνει την ίδια ζημιά και Θεραπεία.",
+            "levelUp": [
+                {
+                    "name": "Θεραπεία",
+                    "text": "25/37.5/50/62.5/75%"
+                },
+                {
+                    "name": "% Ζημιά βάσει Ζωής",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BiteZoneLength": [
+                    450
+                ],
+                "CheatLength": [
+                    200
+                ],
+                "CheatLengthMoveBlock": [
+                    300
+                ],
+                "HPDamageCap": [
+                    150,
+                    165,
+                    180,
+                    195,
+                    210
+                ],
+                "LifestealPercent": [
+                    25,
+                    37.5,
+                    50,
+                    62.5,
+                    75
+                ],
+                "QCastRangeOverride": [
+                    425
+                ],
+                "TargetPercentHPDamage": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "120% Ζημιάς Επίθεσης (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% Ζημιάς Επίθεσης",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.5
+            ],
+            "castRange": [
+                365
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "WarwickW",
+            "name": "Κυνήγι του Αίματος",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickw.png",
+            "ranks": 5,
+            "cooldown": [
+                80,
+                70,
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Μάνα",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                3
+            ],
+            "range": [
+                4000
+            ],
+            "summary": "Ο Γουόργουικ διαισθάνεται τους εχθρούς που έχουν λιγότερο από το 50% της Ζωής τους και αποκτά Ταχύτητα Κίνησης όταν κινείται προς το μέρος τους και Ταχύτητα Επίθεσης όταν τους επιτίθεται. Όταν η Ζωή τους πέφτει κάτω από το 25%, αφηνιάζει και αυτά τα μπόνους τριπλασιάζονται.",
+            "description": "Παθητική: Ο Γουόργουικ διαισθάνεται τους εχθρούς που έχουν λιγότερο από το 50% της Ζωής τους και αποκτά Ταχύτητα Κίνησης 35/42.5/50/57.5/65% όταν κινείται προς το μέρος τους. Οι Ικανότητες και οι Επιθέσεις ενάντια σε αντιπάλους με Ζωή κάτω από 50% δίνουν 70/80/90/100/110% Ταχύτητα Επίθεσης. Αυτές οι επιδράσεις αυξάνονται κατά 200% ενάντια σε αντιπάλους με Ζωή λιγότερη από 25%.\nΕνεργή: Ο Γουόργουικ διαισθάνεται για λίγο όλους τους εχθρούς και αποκτά την παθητική επίδραση αυτής της ικανότητας ενάντια στον πλησιέστερο Ήρωα για 8 δευτ., ανεξάρτητα από τη Ζωή που έχει. Εάν δεν βρεθούν Ήρωες, ο Χρόνος Επαναφόρτισης αυτής της Ικανότητας μειώνεται κατά 30%.",
+            "details": "Ο Γουόργουικ διαισθάνεται παθητικά μόνο τους εχθρούς που έχουν πέσει κάτω από το 50% της Ζωής τους από συμμάχους.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Ο Γουόργουικ διαισθάνεται τους εχθρούς που έχουν λιγότερο από το 50% της Ζωής τους και αποκτά <speed>Ταχύτητα Κίνησης <number of=\"PassiveMSBonus\" unit=\"%\">35/42.5/50/57.5/65%</number></speed> όταν κινείται προς το μέρος τους. Οι Ικανότητες και οι Επιθέσεις ενάντια σε αντιπάλους με Ζωή κάτω από 50% δίνουν <speed><number of=\"PassiveASBonus\" unit=\"%\">70/80/90/100/110%</number> Ταχύτητα Επίθεσης</speed>. Αυτές οι επιδράσεις αυξάνονται κατά 200% ενάντια σε αντιπάλους με Ζωή λιγότερη από 25%. <br><br><spellActive>Ενεργή:</spellActive> Ο Γουόργουικ διαισθάνεται για λίγο όλους τους εχθρούς και αποκτά την παθητική επίδραση αυτής της ικανότητας ενάντια στον πλησιέστερο Ήρωα για 8 δευτ., ανεξάρτητα από τη Ζωή που έχει. Εάν δεν βρεθούν Ήρωες, ο Χρόνος Επαναφόρτισης αυτής της Ικανότητας μειώνεται κατά 30%.",
+            "levelUp": [
+                {
+                    "name": "Ταχύτητα Κίνησης",
+                    "text": "35/42.5/50/57.5/65%"
+                },
+                {
+                    "name": "Ταχύτητα Επίθεσης",
+                    "text": "70/80/90/100/110%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "80/70/60/50/40"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "Duration": [
+                    8
+                ],
+                "FirstHPThreshold": [
+                    0.5
+                ],
+                "MSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "MoveSpeedBonus": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "NoTargetCDReduction": [
+                    0.7
+                ],
+                "PassiveASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "PassiveASDuration": [
+                    1.25
+                ],
+                "PassiveMSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "SecondHPThreshold": [
+                    0.25
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                4000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WarwickE",
+            "name": "Αρχέγονο Ουρλιαχτό",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwicke.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Μάνα",
+            "range": [
+                375
+            ],
+            "summary": "Ο Γουόργουικ δέχεται λιγότερη ζημιά για 2,5 δευτερόλεπτα. Στο τέλος αυτής της διάρκειας ή αν ενεργοποιηθεί ξανά, ο Γουόργουικ βγάζει ένα ουρλιαχτό που τρέπει τους κοντινούς εχθρούς σε φυγή για 1 δευτερόλεπτο.",
+            "description": "Ο Γουόργουικ αποκτά 35/40/45/50/55% Μείωση Ζημιάς για 2.75 δευτ. Όταν λήξει η επίδραση, ο Γουόργουικ ουρλιάζει, προκαλώντας Φόβο στους εχθρούς που βρίσκονται κοντά του για 1 δευτ. Ο Γουόργουικ μπορεί να χρησιμοποιήσει ξανά την ικανότητα, για να λήξει η επίδραση νωρίτερα.",
+            "markup": "Ο Γουόργουικ αποκτά <number of=\"DRAmount\" unit=\"%\">35/40/45/50/55%</number> Μείωση Ζημιάς για <number of=\"DRDuration\">2.75</number> δευτ. Όταν λήξει η επίδραση, ο Γουόργουικ ουρλιάζει, προκαλώντας <status>Φόβο</status> στους εχθρούς που βρίσκονται κοντά του για <number of=\"FearDuration\">1</number> δευτ. Ο Γουόργουικ μπορεί να <recast>χρησιμοποιήσει ξανά</recast> την ικανότητα, για να λήξει η επίδραση νωρίτερα.",
+            "levelUp": [
+                {
+                    "name": "Μείωση ζημιάς",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "DRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "DRDuration": [
+                    2.75
+                ],
+                "DRDurationTooltipOnly": [
+                    2.5
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "RecastDelay": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DRAmount": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "Ο Γουόργουικ αποκτά 40/45/50/55/60% Μείωση Ζημιάς για 2.75 δευτ. Όταν λήξει η επίδραση, ο Γουόργουικ ουρλιάζει, προκαλώντας Φόβο στους εχθρούς που βρίσκονται κοντά του για 1 δευτ. Ο Γουόργουικ μπορεί να χρησιμοποιήσει ξανά την ικανότητα, για να λήξει η επίδραση νωρίτερα.",
+                    "markup": "Ο Γουόργουικ αποκτά <number of=\"DRAmount\" unit=\"%\">40/45/50/55/60%</number> Μείωση Ζημιάς για <number of=\"DRDuration\">2.75</number> δευτ. Όταν λήξει η επίδραση, ο Γουόργουικ ουρλιάζει, προκαλώντας <status>Φόβο</status> στους εχθρούς που βρίσκονται κοντά του για <number of=\"FearDuration\">1</number> δευτ. Ο Γουόργουικ μπορεί να <recast>χρησιμοποιήσει ξανά</recast> την ικανότητα, για να λήξει η επίδραση νωρίτερα."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "WarwickR",
+            "name": "Ατελείωτος Εξαναγκασμός",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                25000
+            ],
+            "summary": "Ο Γουόργουικ κάνει άλμα προς μια κατεύθυνση (αυξάνεται ανάλογα με την μπόνους Ταχύτητα Κίνησης) και καταστέλλει τον πρώτο Ήρωα με τον οποίο θα συγκρουστεί για 1,5 δευτ.",
+            "description": "Ο Γουόργουικ κάνει άλμα σε τεράστια απόσταση (αυξάνεται ανάλογα με την Ταχύτητα Κίνησης) και Καταστέλλει τον πρώτο Ήρωα με τον οποίο θα συγκρουστεί για 1.5 δευτ. Κατά τη διάρκειά της, επιτίθεται σε έναν Ήρωα 3 φορές προκαλώντας 175/350/525 (+167% μπόνους Ζημιάς Επίθεσης) Μαγική Ζημιά. Ο Γουόργουικ θεραπεύεται για το 100% όλης της ζημιάς που προκάλεσε κατά τη διάρκεια της διοχέτευσης.",
+            "details": "Αυτή η ικανότητα εφαρμόζει επιδράσεις κατά το χτύπημα και κατά την επίθεση 3 ξεχωριστές φορές κατά τη διάρκειά της και δεν προκαλεί Καίρια Χτυπήματα.\nΑυτή η Ικανότητα Ρίχνει κάτω τους αντιπάλους.",
+            "markup": "Ο Γουόργουικ κάνει άλμα σε τεράστια απόσταση (αυξάνεται ανάλογα με την <speed>Ταχύτητα Κίνησης</speed>) και <status>Καταστέλλει</status> τον πρώτο Ήρωα με τον οποίο θα συγκρουστεί για <number of=\"RDuration\">1.5</number> δευτ. Κατά τη διάρκειά της, επιτίθεται σε έναν Ήρωα 3 φορές προκαλώντας <magicDamage><number of=\"DamageCumulative\">175/350/525 (+167% μπόνους Ζημιάς Επίθεσης)</number> Μαγική Ζημιά</magicDamage>. Ο Γουόργουικ θεραπεύεται για <healing>το 100% όλης της ζημιάς που προκάλεσε</healing> κατά τη διάρκεια της διοχέτευσης.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "110/90/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCumulative": {
+                    "text": "175/350/525 (+167% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "167% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Αυτοθεραπεία",
+        "Μονομαχία"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01581
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

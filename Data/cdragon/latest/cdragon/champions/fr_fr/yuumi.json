@@ -1,0 +1,1414 @@
+{
+    "id": 350,
+    "alias": "Yuumi",
+    "name": "Yuumi",
+    "title": "Gardienne du Grimoire",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/350.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 425,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 69,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 25,
+        "magicResistPerLevel": 1.1,
+        "mana": 440,
+        "manaPerLevel": 45,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YuumiP",
+            "name": "Chat-maraderie",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip2.png",
+            "ranks": 1,
+            "summary": "Périodiquement, quand Yuumi frappe un champion avec une attaque ou une compétence, elle récupère des PV et soigne le prochain allié auquel elle s'attache.\nLorsque Yuumi est attachée à un allié, elle génère un lien spécial avec lui. L'allié avec lequel son lien est le plus fort renforce les compétences de Yuumi quand elle est attachée à lui.",
+            "description": "Quand Yuumi touche un champion avec une attaque ou une compétence, elle récupère 20–110 (Niveau 1–18) (+30% AP) PV. Si Yuumi s'attache à un allié dans les 4 sec qui suivent, cet allié récupère des PV lui aussi. Cet effet a 20–3 (Niveau 1–18) sec de délai de récupération.\nLorsque Yuumi est attachée à un allié, elle génère de l'amitié chaque fois que son allié tue un champion ou un sbire. L'allié qui a le plus d'amitié devient son meilleur ami et octroie des effets bonus aux compétences de Yuumi lorsque celle-ci est attachée à lui.\nLes soins se déclenchent automatiquement si Yuumi est déjà attachée à un allié.",
+            "markup": "Quand Yuumi touche un champion avec une attaque ou une compétence, elle récupère <healing><health><number of=\"HealAmount\">20–110 (Niveau 1–18) (+30% AP)</number> PV</health></healing>. Si Yuumi <keywordMajor>s'attache</keywordMajor> à un allié dans les <number of=\"HealDelayTime\">4</number> sec qui suivent, cet allié <heal>récupère des PV</heal> lui aussi. Cet effet a <number of=\"PassiveCooldown\">20–3 (Niveau 1–18)</number> sec de délai de récupération.<br><br>Lorsque Yuumi est <keywordMajor>attachée</keywordMajor> à un allié, elle génère de l'<keywordMajor>amitié</keywordMajor> chaque fois que son allié tue un champion ou un sbire. L'allié qui a le plus d'<keywordMajor>amitié</keywordMajor> devient son <keywordMajor>meilleur ami</keywordMajor> et octroie des effets bonus aux compétences de Yuumi lorsque celle-ci est <keywordMajor>attachée</keywordMajor> à lui. <br><br><rules>Les soins se déclenchent automatiquement si Yuumi est déjà attachée à un allié.</rules>",
+            "values": {
+                "HealDelayTime": [
+                    4
+                ],
+                "MinionKillCompanionship": [
+                    2
+                ],
+                "PityTimer": [
+                    6
+                ],
+                "TakedownCompanionship": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "20–110 (Niveau 1–18) (+30% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                25.2941,
+                                30.5882,
+                                35.8824,
+                                41.1765,
+                                46.4706,
+                                51.7647,
+                                57.0588,
+                                62.3529,
+                                67.6471,
+                                72.9412,
+                                78.2353,
+                                83.5294,
+                                88.8235,
+                                94.1176,
+                                99.4118,
+                                104.706,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "20–3 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                19,
+                                18,
+                                17,
+                                16,
+                                15,
+                                14,
+                                13,
+                                12,
+                                11,
+                                10,
+                                9,
+                                8,
+                                7,
+                                6,
+                                5,
+                                4,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{656dde8a}": {
+                    "text": "50",
+                    "parts": [
+                        {
+                            "values": [
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YuumiPHealMis",
+                    "speed": 1500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YuumiQ",
+            "name": "Tête chat-sseuse",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiq.png",
+            "ranks": 6,
+            "cooldown": [
+                6.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "50/55/60/65/70/75 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi lance un projectile qui blesse et ralentit le premier ennemi touché. Si le projectile vole au moins 1.35 sec avant d'atteindre un ennemi, il inflige des dégâts supplémentaires et un ralentissement renforcé. Lorsque Yuumi est attachée à son meilleur ami, le ralentissement est toujours renforcé et elle octroie des dégâts à l'impact supplémentaires à son allié.\nLorsque Yuumi est attachée à un allié, le projectile peut être brièvement dirigé avec votre curseur.",
+            "description": "Yuumi invoque un projectile errant qui inflige 60/95/130/165/200/235 (+20% AP) pts de dégâts magiques au premier ennemi touché et qui ralentit la cible de 20%.\nSi Yuumi lance cette compétence en étant attachée à un allié, elle peut diriger le projectile avec le curseur de la souris pendant un court instant, après quoi le projectile accélère en ligne droite. Le projectile accéléré inflige à la place 80/135/190/245/300/355 (+30% AP) pts de dégâts magiques et ralentit la cible de 50/53/56/59/62/65% pendant 2 sec.\nBonus du meilleur ami : le ralentissement de Tête chat-sseuse est toujours renforcé et toucher un champion ennemi octroie à l'allié 10/12/14/16/18/20 (+5% AP) pts de dégâts magiques à l'impact pendant 5 sec.\nLes dégâts à l'impact supplémentaires peuvent être augmentés de 75% selon les chances de coup critique de l'allié.",
+            "markup": "Yuumi invoque un projectile errant qui inflige <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+20% AP)</number> pts de dégâts magiques</magicDamage> au premier ennemi touché et qui <status>ralentit</status> la cible de <number of=\"SlowAmount\" unit=\"%\">20%</number>.<br><br>Si Yuumi lance cette compétence en étant <keywordMajor>attachée</keywordMajor> à un allié, elle peut diriger le projectile avec le curseur de la souris pendant un court instant, après quoi le projectile accélère en ligne droite. Le projectile accéléré inflige à la place <magicDamage><number of=\"TotalMissileDamageEmpowered\">80/135/190/245/300/355 (+30% AP)</number> pts de dégâts magiques</magicDamage> et <status>ralentit</status> la cible de <number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number> pendant <number of=\"EmpoweredSlowDuration\">2</number> sec.<br><br><keywordMajor>Bonus du meilleur ami :</keywordMajor> le <status>ralentissement</status> de <spellName>Tête chat-sseuse</spellName> est toujours renforcé et toucher un champion ennemi octroie à l'allié <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% AP)</number> pts de dégâts magiques</magicDamage> <OnHit>à l'impact </OnHit> pendant <number of=\"BuffDuration\">5</number> sec.<br><br><rules>Les dégâts à l'impact supplémentaires peuvent être augmentés de <number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number> selon les chances de coup critique de l'allié.</rules>",
+            "levelUp": [
+                {
+                    "name": "Dégâts de base",
+                    "text": "60/95/130/165/200/235"
+                },
+                {
+                    "name": "Dégâts renforcés",
+                    "text": "80/135/190/245/300/355"
+                },
+                {
+                    "name": "Ralentissement renforcé",
+                    "text": "50/53/56/59/62/65%"
+                },
+                {
+                    "name": "Dégâts à l'impact",
+                    "text": "10/12/14/16/18/20"
+                },
+                {
+                    "name": "Coût en mana",
+                    "text": "50/55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "AfterburnerSpeed": [
+                    950
+                ],
+                "AllyCritChanceMaxAmp": [
+                    0.75
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "EmpoweredAPRatio": [
+                    0.3
+                ],
+                "EmpoweredMissileDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300,
+                    355
+                ],
+                "EmpoweredSlowAmount": [
+                    50,
+                    53,
+                    56,
+                    59,
+                    62,
+                    65
+                ],
+                "EmpoweredSlowDuration": [
+                    2
+                ],
+                "InitialTimeDelay": [
+                    0.2
+                ],
+                "MissileDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200,
+                    235
+                ],
+                "MissileLifetime": [
+                    1.85
+                ],
+                "MissileStartingOffset": [
+                    75
+                ],
+                "OnHitBase": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "SlowAmount": [
+                    20
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "StartingSpeed": [
+                    650
+                ],
+                "TimeToAfterburners": [
+                    1.35
+                ]
+            },
+            "formulas": {
+                "OnHitDamageCalc": {
+                    "text": "10/12/14/16/18/20 (+5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "60/95/130/165/200/235 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamageEmpowered": {
+                    "text": "80/135/190/245/300/355 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300,
+                                355
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.6
+                        ],
+                        "EmpoweredMissileDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMissileDamage": {
+                            "text": "60/95/130/165/200/235 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMissileDamageEmpowered": {
+                            "text": "100/160/220/280/340/400 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi invoque un projectile errant qui inflige 60/95/130/165/200/235 (+40% AP) pts de dégâts magiques au premier ennemi touché et qui ralentit la cible de 20%.\nSi Yuumi lance cette compétence en étant attachée à un allié, elle peut diriger le projectile avec le curseur de la souris pendant un court instant, après quoi le projectile accélère en ligne droite. Le projectile accéléré inflige à la place 100/160/220/280/340/400 (+60% AP) pts de dégâts magiques et ralentit la cible de 50/53/56/59/62/65% pendant 2 sec.\nBonus du meilleur ami : le ralentissement de Tête chat-sseuse est toujours renforcé et toucher un champion ennemi octroie à l'allié 10/12/14/16/18/20 (+5% AP) pts de dégâts magiques à l'impact pendant 5 sec.\nLes dégâts à l'impact supplémentaires peuvent être augmentés de 75% selon les chances de coup critique de l'allié.",
+                    "markup": "Yuumi invoque un projectile errant qui inflige <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+40% AP)</number> pts de dégâts magiques</magicDamage> au premier ennemi touché et qui <status>ralentit</status> la cible de <number of=\"SlowAmount\" unit=\"%\">20%</number>.<br><br>Si Yuumi lance cette compétence en étant <keywordMajor>attachée</keywordMajor> à un allié, elle peut diriger le projectile avec le curseur de la souris pendant un court instant, après quoi le projectile accélère en ligne droite. Le projectile accéléré inflige à la place <magicDamage><number of=\"TotalMissileDamageEmpowered\">100/160/220/280/340/400 (+60% AP)</number> pts de dégâts magiques</magicDamage> et <status>ralentit</status> la cible de <number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number> pendant <number of=\"EmpoweredSlowDuration\">2</number> sec.<br><br><keywordMajor>Bonus du meilleur ami :</keywordMajor> le <status>ralentissement</status> de <spellName>Tête chat-sseuse</spellName> est toujours renforcé et toucher un champion ennemi octroie à l'allié <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% AP)</number> pts de dégâts magiques</magicDamage> <OnHit>à l'impact </OnHit> pendant <number of=\"BuffDuration\">5</number> sec.<br><br><rules>Les dégâts à l'impact supplémentaires peuvent être augmentés de <number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number> selon les chances de coup critique de l'allié.</rules>"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YuumiQRelease",
+                    "name": "Sans les mains !",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "charges": [
+                        1
+                    ],
+                    "recharge": [
+                        14,
+                        13,
+                        12,
+                        11,
+                        10
+                    ],
+                    "range": [
+                        25000
+                    ],
+                    "summary": "Permet de ne plus contrôler le projectile.",
+                    "description": "Réactivez ce sort pour que le projectile continue dans la direction actuelle.",
+                    "levelUp": [
+                        {
+                            "name": "Vitesse de déplacement ",
+                            "text": "35/40/45/50/55"
+                        },
+                        {
+                            "name": "Soins de base minimum",
+                            "text": "35/45/55/65/75"
+                        },
+                        {
+                            "name": "Délai de rechargement",
+                            "text": "14/13/12/11/10"
+                        }
+                    ],
+                    "values": {
+                        "HealAmountMin": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ],
+                        "HealAmountMultiplier": [
+                            2
+                        ],
+                        "MSAmount": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ],
+                        "MSDuration": [
+                            2
+                        ],
+                        "MaxHealThreshold": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "MinAmountToHeal": {
+                            "text": "35/45/55/65/75 (+20% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% AP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "YuumiQCast",
+                            "movement": "guided",
+                            "speed": 100,
+                            "width": 60,
+                            "minSpeed": 50,
+                            "maxSpeed": 1200,
+                            "acceleration": 30,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "YuumiQSkillShot",
+                            "speed": 100,
+                            "width": 35,
+                            "castRange": [
+                                1150
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "YuumiQCast",
+                    "movement": "guided",
+                    "speed": 100,
+                    "width": 60,
+                    "minSpeed": 50,
+                    "maxSpeed": 1200,
+                    "acceleration": 30,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YuumiQSkillShot",
+                    "speed": 100,
+                    "width": 35,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YuumiW",
+            "name": "Félin pour l'autre !",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+            "ranks": 5,
+            "costText": "Pas de coût",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi se rue vers l'allié ciblé. Dans cet état, seules les tourelles peuvent la cibler. Lorsqu'elle est attachée à son meilleur ami, elle gagne de l'efficacité des soins et boucliers et elle octroie des soins à l'impact à son allié.",
+            "description": "Passive : lorsqu'elle est attachée à son meilleur ami, Yuumi gagne +4/5/6/7/8% d'efficacité des soins et boucliers et son allié récupère 3/4/5/6/7 (+3% AP) PV à l'impact .\nActive : Yuumi se rue sur un champion allié et s'attache à lui. Lorsque Yuumi est attachée, elle suit les déplacements de son partenaire et seules les tourelles peuvent la cibler.\nLes effets immobilisants qui affectent Yuumi appliquent un délai de récupération de 5 sec sur cette compétence.",
+            "details": "Cette compétence a un délai de récupération de 10/5/0 (Niveau 1/6/11) sec, mais Yuumi peut la lancer à tout moment si elle est déjà attachée afin de changer d'allié ou de se détacher.\nLes compétences de Yuumi partiront de la position de l'allié auquel elle est attachée.\nYuumi se détache de son allié si celui-ci utilise le sort d'invocateur Téléportation.",
+            "markup": "<spellPassive>Passive :</spellPassive> lorsqu'elle est attachée à son <keywordMajor>meilleur ami</keywordMajor>, Yuumi gagne <keywordMajor>+<number of=\"HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number> d'efficacité des soins et boucliers</keywordMajor> et son allié récupère <healing><number of=\"HealthOnHit\">3/4/5/6/7 (+3% AP)</number> PV</healing> <OnHit>à l'impact </OnHit>.<br><br><spellActive>Active :</spellActive> Yuumi se rue sur un champion allié et <keywordMajor>s'attache</keywordMajor> à lui. Lorsque Yuumi est <keywordMajor>attachée</keywordMajor>, elle suit les déplacements de son partenaire et seules les tourelles peuvent la cibler.<br><br>Les effets <status>immobilisants</status> qui affectent Yuumi appliquent un délai de récupération de <number of=\"CCAttachLockout\">5</number> sec sur cette compétence.",
+            "levelUp": [
+                {
+                    "name": "Soins à l'impact",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Efficacité des soins et boucliers bonus",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseHealthOnHit": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "CastForgivenessRange": [
+                    200
+                ],
+                "CastRange": [
+                    700
+                ],
+                "DashSpeed": [
+                    1300,
+                    1350,
+                    1400,
+                    1450,
+                    1500
+                ],
+                "HealAndShieldPower": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxBonusHealShieldPower": [
+                    0.15
+                ],
+                "MinBonusHealShieldPower": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AttachCooldown": {
+                    "text": "10/5/0 (Niveau 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    ]
+                },
+                "CCAttachLockout": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealthOnHit": {
+                    "text": "3/4/5/6/7 (+3% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% AP",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "YuumiWAlly",
+                    "name": "Changement de plan",
+                    "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+                    "ranks": 5,
+                    "range": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "summary": "Yuumi peut réactiver ce sort pour se ruer vers un autre champion allié ou pour se détacher de son allié actuel.",
+                    "description": "Passive : lorsque Yuumi est attachée à son meilleur ami, elle gagne +4/5/6/7/8% d'efficacité des soins et boucliers.\nSon meilleur ami récupère aussi 3/4/5/6/7 (+3% AP) PV à l'impact.\nActive : Yuumi se rue sur un autre champion allié ou se détache de son ami actuel.",
+                    "markup": "<spellPassive>Passive :</spellPassive> lorsque Yuumi est attachée à son meilleur ami, elle gagne <keywordMajor>+<number of=\"YuumiW:HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></keywordMajor> d'<keywordMajor>efficacité des soins et boucliers</keywordMajor>.<br><br>Son <keywordMajor>meilleur ami</keywordMajor> récupère aussi <healing><number of=\"YuumiW:HealthOnHit\">3/4/5/6/7 (+3% AP)</number> PV</healing> à l'impact.<br><br><spellActive>Active :</spellActive> Yuumi se rue sur un autre champion allié ou se détache de son ami actuel.",
+                    "formulas": {
+                        "YuumiW:HealAndShieldPower": {
+                            "text": "0.04/0.05/0.06/0.07/0.08",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04,
+                                        0.05,
+                                        0.06,
+                                        0.07,
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "YuumiW:HealthOnHit": {
+                            "text": "3/4/5/6/7 (+3% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% AP",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "targeting": "targetOrLocation"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YuumiE",
+            "name": "Zouuu !",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                500
+            ],
+            "summary": "Yuumi gagne un bouclier et augmente ses vitesses de déplacement et d'attaque. Si elle est attachée à un allié, seul cet allié bénéficie des effets de la compétence.",
+            "description": "Yuumi gagne un bouclier de 65/90/115/140/165 (+40% AP) PV et +25/27.5/30/32.5/35% (+8% / 100 AP) de vitesse d'attaque pendant 3 sec. Tant que le bouclier persiste, la cible gagne +20% de vitesse de déplacement.\nSi Yuumi est attachée à un allié, cette compétence affecte son allié à la place et rend 20/24/28/32/36 pts de mana à cet allié. Le mana rendu augmente d'un maximum de 100% selon le mana manquant de la cible.",
+            "markup": "Yuumi gagne un bouclier de <shield><number of=\"TotalShielding\">65/90/115/140/165 (+40% AP)</number> PV</shield> et <attackSpeed>+<number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 AP)</number> de vitesse d'attaque</attackSpeed> pendant <number of=\"MSDuration\">3</number> sec. Tant que le bouclier persiste, la cible gagne <speed>+<number of=\"MSAmount\" unit=\"%\">20%</number> de vitesse de déplacement</speed>.<br><br>Si Yuumi est <keywordMajor>attachée</keywordMajor> à un allié, cette compétence affecte son allié à la place et rend <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> pts de mana</magicDamage> à cet allié. Le mana rendu augmente d'un maximum de <number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number> selon le mana manquant de la cible.",
+            "levelUp": [
+                {
+                    "name": "PV du bouclier",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Restauration du mana",
+                    "text": "20/24/28/32/36"
+                },
+                {
+                    "name": "Coût en mana",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedAmount": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "BaseShielding": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "MSAmount": [
+                    20
+                ],
+                "MSDuration": [
+                    3
+                ],
+                "ManaRestore": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "MaxManaPercIncrease": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalAttackSpeed": {
+                    "text": "25/27.5/30/32.5/35 (+8% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                27.5,
+                                30,
+                                32.5,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% AP",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalShielding": {
+                    "text": "65/90/115/140/165 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "BaseShielding": [
+                            100,
+                            125,
+                            150,
+                            175,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShielding": {
+                            "text": "100/125/150/175/200 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        125,
+                                        150,
+                                        175,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi gagne un bouclier de 100/125/150/175/200 (+40% AP) PV et +25/27.5/30/32.5/35% (+8% / 100 AP) de vitesse d'attaque pendant 3 sec. Tant que le bouclier persiste, la cible gagne +20% de vitesse de déplacement.\nSi Yuumi est attachée à un allié, cette compétence affecte son allié à la place et rend 20/24/28/32/36 pts de mana à cet allié. Le mana rendu augmente d'un maximum de 100% selon le mana manquant de la cible.",
+                    "markup": "Yuumi gagne un bouclier de <shield><number of=\"TotalShielding\">100/125/150/175/200 (+40% AP)</number> PV</shield> et <attackSpeed>+<number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 AP)</number> de vitesse d'attaque</attackSpeed> pendant <number of=\"MSDuration\">3</number> sec. Tant que le bouclier persiste, la cible gagne <speed>+<number of=\"MSAmount\" unit=\"%\">20%</number> de vitesse de déplacement</speed>.<br><br>Si Yuumi est <keywordMajor>attachée</keywordMajor> à un allié, cette compétence affecte son allié à la place et rend <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> pts de mana</magicDamage> à cet allié. Le mana rendu augmente d'un maximum de <number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number> selon le mana manquant de la cible."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "R",
+            "spell": "YuumiR",
+            "name": "Chat-pitre final",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Yuumi canalise cinq vagues qui blessent les ennemis et soignent les alliés. Pendant la canalisation, Yuumi peut se déplacer, s'attacher aux champions alliés et lancer Zouuu ! Lorsque Yuumi est attachée à son meilleur ami, cette compétence suit aussi le curseur de la souris.",
+            "description": "Yuumi canalise la compétence pendant 3.5 sec pour envoyer 5 vagues magiques qui affectent les deux équipes. Si Yuumi est initialement attachée à un allié au moment de l'activation, elle peut diriger les vagues avec le curseur de la souris.\nLes ennemis touchés subissent 75/125/175 (+25% AP) pts de dégâts magiques et sont ralentis de 10% pendant 1.25 sec. Ce ralentissement est augmenté de 10% par impact d'une vague.\nLes champions alliés touchés récupèrent 30/50/70 (+12% AP) PV par vague. L'excédent de soins est converti en un bouclier.\nBonus du meilleur ami : les soins sont augmentés pour son meilleur ami, qui récupère alors 39–57/65–95/91–133 (Niveau 1–18) (+15.6–22.8% (Niveau 1–18) AP) PV.\nLancer Félin pour l'autre ! verrouille les vagues dans la direction actuelle.\nYuumi peut se déplacer et lancer Zouuu ! pendant la canalisation.",
+            "details": "Après le premier projectile, les suivants infligent 18.75/31.25/43.75 (+6.25% AP) pts de dégâts magiques. Chaque ennemi peut subir jusqu'à 150/250/350 (+50% AP) pts de dégâts magiques.",
+            "markup": "Yuumi canalise la compétence pendant <number of=\"UltDuration\">3.5</number> sec pour envoyer <number of=\"NumberOfWaves\">5</number> vagues magiques qui affectent les deux équipes. Si Yuumi est initialement <keywordMajor>attachée</keywordMajor> à un allié au moment de l'activation, elle peut diriger les vagues avec le curseur de la souris.<br><br>Les ennemis touchés subissent <magicDamage><number of=\"TotalMissileDamage\">75/125/175 (+25% AP)</number> pts de dégâts magiques</magicDamage> et sont <status>ralentis</status> de <number of=\"BaseSlow\" times=\"-100\" unit=\"%\">10%</number> pendant <number of=\"CCDuration\">1.25</number> sec. Ce ralentissement est augmenté de <number of=\"BonusSlowPerWave\" times=\"-100\" unit=\"%\">10%</number> par impact d'une vague.<br><br>Les champions alliés touchés récupèrent <healing><number of=\"TotalHealPerWave\">30/50/70 (+12% AP)</number> PV</healing> par vague. L'excédent de soins est converti en un <shield>bouclier</shield>.<br><br><keywordMajor>Bonus du meilleur ami :</keywordMajor> les soins sont augmentés pour son <keywordMajor>meilleur ami</keywordMajor>, qui récupère alors <healing><number of=\"EnhancedHealPerWave\">39–57/65–95/91–133 (Niveau 1–18) (+15.6–22.8% (Niveau 1–18) AP)</number> PV</healing>.<br><br><rules>Lancer <spellName>Félin pour l'autre !</spellName> verrouille les vagues dans la direction actuelle.<br>Yuumi peut se déplacer et lancer <spellName>Zouuu !</spellName> pendant la canalisation.</rules><br>",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Dégâts de base par projectile",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Soins de base par vague",
+                    "text": "30/50/70"
+                }
+            ],
+            "values": {
+                "BaseHealPerWave": [
+                    30,
+                    50,
+                    70
+                ],
+                "BaseMissileDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "BaseSlow": [
+                    -0.1
+                ],
+                "BonusSlowPerWave": [
+                    -0.1
+                ],
+                "CCDuration": [
+                    1.25
+                ],
+                "DegreesPerTick": [
+                    10
+                ],
+                "MissileSlowPercent": [
+                    -0.4
+                ],
+                "MultiMissileReduction": [
+                    0.25
+                ],
+                "NumberOfWaves": [
+                    5
+                ],
+                "OvershieldBonusDuration": [
+                    1.5
+                ],
+                "SpaceBehindWave": [
+                    200
+                ],
+                "TimeBetweenWaves": [
+                    0.75
+                ],
+                "UltDuration": [
+                    3.5
+                ],
+                "UltLength": [
+                    1300
+                ],
+                "WavesToRoot": [
+                    3
+                ]
+            },
+            "formulas": {
+                "AllyHealingPerc": {
+                    "text": "1.3–1.9 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.35,
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6,
+                                1.65,
+                                1.7,
+                                1.75,
+                                1.8,
+                                1.85,
+                                1.9
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedHealPerWave": {
+                    "text": "39–57/65–95/91–133 (Niveau 1–18) (+15.6–22.8% (Niveau 1–18) AP)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    40.5,
+                                    42,
+                                    43.5,
+                                    45,
+                                    46.5,
+                                    48,
+                                    49.5,
+                                    51,
+                                    52.5,
+                                    54,
+                                    55.5,
+                                    57
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    67.5,
+                                    70,
+                                    72.5,
+                                    75,
+                                    77.5,
+                                    80,
+                                    82.5,
+                                    85,
+                                    87.5,
+                                    90,
+                                    92.5,
+                                    95
+                                ],
+                                [
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    94.5,
+                                    98,
+                                    101.5,
+                                    105,
+                                    108.5,
+                                    112,
+                                    115.5,
+                                    119,
+                                    122.5,
+                                    126,
+                                    129.5,
+                                    133
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15.6–22.8% (Niveau 1–18) AP",
+                            "levels": [
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.162,
+                                0.168,
+                                0.174,
+                                0.18,
+                                0.186,
+                                0.192,
+                                0.198,
+                                0.204,
+                                0.21,
+                                0.216,
+                                0.222,
+                                0.228
+                            ]
+                        }
+                    ]
+                },
+                "MultiMissileTotal": {
+                    "text": "18.75/31.25/43.75 (+6.25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                18.75,
+                                31.25,
+                                43.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6.25% AP",
+                            "values": [
+                                0.0625
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerWave": {
+                    "text": "30/50/70 (+12% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% AP",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "75/125/175 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalSingleTargetDamage": {
+                    "text": "150/250/350 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                3.5
+            ],
+            "missiles": [
+                {
+                    "spell": "YuumiRMissile",
+                    "speed": 3000,
+                    "width": 225,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "Protection d'allié",
+        "Effet de zone"
+    ],
+    "since": "9.10",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02853
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YuumiBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "YuumiCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttackPassive"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

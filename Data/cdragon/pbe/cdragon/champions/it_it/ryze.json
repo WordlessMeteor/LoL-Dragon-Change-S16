@@ -1,0 +1,819 @@
+{
+    "id": 13,
+    "alias": "Ryze",
+    "name": "Ryze",
+    "title": "il mago delle rune",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/13.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 124,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 300,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RyzePassive",
+            "name": "Padronanza arcana",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_p.png",
+            "ranks": 1,
+            "range": [
+                625
+            ],
+            "description": "Ryze guadagna 10% / 100 potere magico mana massimo. Le sue abilità infliggono danni addizionali in base al suo mana bonus.",
+            "markup": "Ryze guadagna <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">10% / 100 potere magico</number> mana massimo</scaleMana>. Le sue abilità infliggono danni addizionali in base al suo <scaleMana>mana bonus</scaleMana>.",
+            "values": {
+                "APAmount": [
+                    100
+                ],
+                "PercentManaIncrease": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PassiveManaCalcTooltip": {
+                    "text": "10% potere magico",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{92bc0080}": {
+                    "text": "5% potere magico",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "5% potere magico",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentManaIncrease": [
+                            6.5
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveManaCalcTooltip": {
+                            "text": "6.5% potere magico",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "6.5% potere magico",
+                                    "values": [
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ryze guadagna 6.5% / 100 potere magico mana massimo. Le sue abilità infliggono danni addizionali in base al suo mana bonus.",
+                    "markup": "Ryze guadagna <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">6.5% / 100 potere magico</number> mana massimo</scaleMana>. Le sue abilità infliggono danni addizionali in base al suo <scaleMana>mana bonus</scaleMana>."
+                }
+            },
+            "castRange": [
+                625
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "RyzeQWrapper",
+            "name": "Sovraccarico",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                38,
+                36,
+                34,
+                32
+            ],
+            "costText": "40/38/36/34/32 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Passivamente, le altre abilità base di Ryze azzerano la ricarica Sovraccarico e caricano una runa. Quando Ryze lancia Sovraccarico con 2 rune cariche, ottiene un breve aumento della velocità di movimento.\nAl lancio, Ryze scaglia una carica di pura energia in linea retta, infliggendo danni al primo nemico colpito. Se il bersaglio ha Flusso, Sovraccarico infligge danni extra e rimbalza verso i nemici nelle vicinanze marchiati con Flusso.",
+            "description": "Passiva: Prigione runica e Flusso incantato azzerano la ricarica di questa abilità e caricano una runa per 4 secondi, fino a un massimo di 2 rune.\nAttiva: Ryze scatena un'esplosione che infligge 75/95/115/135/155 (+60% potere magico) (+2% mana bonus) danni magici al primo nemico colpito. Se il bersaglio ha Flusso, questo viene consumato; l'abilità quindi infligge 40/70/100% danni aggiuntivi e rimbalza sui nemici vicini che hanno Flusso.\nRyze scarica anche tutte le rune, conferendo a Ryze 30/35/40/45/50% velocità di movimento per 2 secondi se erano state caricate 2 rune.",
+            "markup": "<spellPassive>Passiva: </spellPassive><spellName>Prigione runica</spellName> e <spellName>Flusso incantato</spellName> azzerano la ricarica di questa abilità e caricano una runa per <number of=\"RuneDuration\">4</number> secondi, fino a un massimo di <number of=\"MaximumRunes\">2</number> rune.<br><br><spellActive>Attiva:</spellActive> Ryze scatena un'esplosione che infligge <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% potere magico) (+2% mana bonus)</number> danni magici</magicDamage> al primo nemico colpito. Se il bersaglio ha <keywordMajor>Flusso</keywordMajor>, questo viene consumato; l'abilità quindi infligge <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">40/70/100%</number> danni aggiuntivi e rimbalza sui nemici vicini che hanno <keywordMajor>Flusso</keywordMajor>.<br><br>Ryze scarica anche tutte le rune, conferendo a Ryze <speed><number of=\"MovementSpeedAmount\" unit=\"%\">30/35/40/45/50%</number> velocità di movimento</speed> per <number of=\"MovementSpeedDuration\">2</number> secondi se erano state caricate <number of=\"MaximumRunes\">2</number> rune.<br>",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Costo in mana",
+                    "text": "40/38/36/34/32"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "DamageAmp": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "MaximumRunes": [
+                    2
+                ],
+                "MovementSpeedAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "RuneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "75/95/115/135/155 (+60% potere magico) (+2% mana bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% mana bonus",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "RyzeR:OverloadDamageBonus": {
+                    "text": "40/70/100",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MovementSpeedAmount": [
+                            24,
+                            28,
+                            32,
+                            36,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RyzeR:OverloadDamageBonus": {
+                            "text": "30/50/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: Prigione runica e Flusso incantato azzerano la ricarica di questa abilità e caricano una runa per 4 secondi, fino a un massimo di 2 rune.\nAttiva: Ryze scatena un'esplosione che infligge 75/95/115/135/155 (+60% potere magico) (+2% mana bonus) danni magici al primo nemico colpito. Se il bersaglio ha Flusso, questo viene consumato; l'abilità quindi infligge 30/50/70% danni aggiuntivi e rimbalza sui nemici vicini che hanno Flusso.\nRyze scarica anche tutte le rune, conferendo a Ryze 24/28/32/36/40% velocità di movimento per 2 secondi se erano state caricate 2 rune.",
+                    "markup": "<spellPassive>Passiva: </spellPassive><spellName>Prigione runica</spellName> e <spellName>Flusso incantato</spellName> azzerano la ricarica di questa abilità e caricano una runa per <number of=\"RuneDuration\">4</number> secondi, fino a un massimo di <number of=\"MaximumRunes\">2</number> rune.<br><br><spellActive>Attiva:</spellActive> Ryze scatena un'esplosione che infligge <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% potere magico) (+2% mana bonus)</number> danni magici</magicDamage> al primo nemico colpito. Se il bersaglio ha <keywordMajor>Flusso</keywordMajor>, questo viene consumato; l'abilità quindi infligge <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">30/50/70%</number> danni aggiuntivi e rimbalza sui nemici vicini che hanno <keywordMajor>Flusso</keywordMajor>.<br><br>Ryze scarica anche tutte le rune, conferendo a Ryze <speed><number of=\"MovementSpeedAmount\" unit=\"%\">24/28/32/36/40%</number> velocità di movimento</speed> per <number of=\"MovementSpeedDuration\">2</number> secondi se erano state caricate <number of=\"MaximumRunes\">2</number> rune.<br>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeQ",
+                    "speed": 1700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "RyzeQMissile",
+                    "speed": 1500,
+                    "width": 55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RyzeW",
+            "name": "Prigione runica",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_w.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Ryze intrappola un bersaglio in una gabbia di rune, che infligge danni e rallenta il movimento. Se il bersaglio ha Flusso, viene trattenuto.",
+            "description": "Ryze infligge 60/90/120/150/180 (+70% potere magico) (+3% mana bonus) danni magici e rallenta del 50% per 1.5 secondi. Se il bersaglio ha Flusso, questo viene consumato e l'abilità trattiene invece di rallentare.",
+            "markup": "Ryze infligge <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% potere magico) (+3% mana bonus)</number> danni magici</magicDamage> e <status>rallenta</status> del <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> per <number of=\"CCDuration\">1.5</number> secondi. Se il bersaglio ha <keywordMajor>Flusso</keywordMajor>, questo viene consumato e l'abilità <status>trattiene</status> invece di <status>rallentare</status>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Costo in mana",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "WDamageCalc": {
+                    "text": "60/90/120/150/180 (+70% potere magico) (+3% mana bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "3% mana bonus",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDuration": [
+                            1.25
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "description": "Ryze infligge 60/90/120/150/180 (+70% potere magico) (+3% mana bonus) danni magici e rallenta del 40% per 1.25 secondi. Se il bersaglio ha Flusso, questo viene consumato e l'abilità trattiene invece di rallentare.",
+                    "markup": "Ryze infligge <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% potere magico) (+3% mana bonus)</number> danni magici</magicDamage> e <status>rallenta</status> del <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> per <number of=\"CCDuration\">1.25</number> secondi. Se il bersaglio ha <keywordMajor>Flusso</keywordMajor>, questo viene consumato e l'abilità <status>trattiene</status> invece di <status>rallentare</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RyzeE",
+            "name": "Flusso incantato",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_e.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5,
+                3.25,
+                3,
+                2.75,
+                2.5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Ryze scaglia una sfera di pura energia magica che danneggia un nemico e applica un debuff a tutti i nemici nelle vicinanze. Le abilità di Ryze hanno effetti aggiuntivi contro i nemici con il debuff.",
+            "description": "Ryze scaglia una sfera che infligge 60/90/120/150/180 (+60% potere magico) (+2% mana bonus) danni magici e applica Flusso per 4 secondi al bersaglio e ai nemici vicini. I nemici già colpiti da Flusso lo faranno espandere.",
+            "markup": "Ryze scaglia una sfera che infligge <magicDamage><number of=\"EDamageCalc\">60/90/120/150/180 (+60% potere magico) (+2% mana bonus)</number> danni magici</magicDamage> e applica <keywordMajor>Flusso</keywordMajor> per <number of=\"DebuffDuration\">4</number> secondi al bersaglio e ai nemici vicini. I nemici già colpiti da <keywordMajor>Flusso</keywordMajor> lo faranno espandere.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "3.5/3.25/3/2.75/2.5"
+                },
+                {
+                    "name": "Costo in mana",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BounceRadius": [
+                    350
+                ],
+                "BounceRadiusLargeUnit": [
+                    400
+                ],
+                "BounceRadiusQLargeUnit": [
+                    500
+                ],
+                "BounceRadiusQSmallUnit": [
+                    350
+                ],
+                "DamageAmp": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/90/120/150/180 (+60% potere magico) (+2% mana bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% mana bonus",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RyzeE",
+                    "speed": 4000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "RyzeEMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RyzeR",
+            "name": "Portale dei reami",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Passivamente, Sovraccarico infligge ancora più danni ai bersagli con Flusso.\nAl lancio, Ryze crea un portale verso una posizione vicina. Dopo qualche secondo, gli alleati vicini al portale vengono teletrasportati nella posizione.",
+            "description": "Passiva: i danni bonus di Sovraccarico contro i bersagli con Flusso aumentano del 40/70/100%.\nAttiva: Ryze apre un portale verso un'altra posizione. Dopo 2 secondi, tutti gli alleati vicini al portale vengono teletrasportati in quel punto.",
+            "details": "Se Ryze è immobilizzato o disabilitato, il portale si annulla.",
+            "markup": "<spellPassive>Passiva:</spellPassive> i danni bonus di <spellName>Sovraccarico</spellName> contro i bersagli con <keywordMajor>Flusso</keywordMajor> aumentano del <number of=\"OverloadDamageBonus\" unit=\"%\">40/70/100%</number>.<br><br><spellActive>Attiva:</spellActive> Ryze apre un portale verso un'altra posizione. Dopo <number of=\"ChargeTimeTooltip\">2</number> secondi, tutti gli alleati vicini al portale vengono teletrasportati in quel punto.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "180/160/140"
+                },
+                {
+                    "name": "Aumento danni Sovraccarico",
+                    "text": "40/70/100%"
+                }
+            ],
+            "values": {
+                "AllyIndicatorBuffDuration": [
+                    0.75
+                ],
+                "ChargeTime": [
+                    2.1
+                ],
+                "ChargeTimeTooltip": [
+                    2
+                ],
+                "HealPercentMinionMod": [
+                    0.33
+                ],
+                "MinimumCastRange": [
+                    1000
+                ],
+                "OverloadDamageBonus": [
+                    40,
+                    70,
+                    100
+                ],
+                "OverloadHealPercent": [
+                    20,
+                    25,
+                    30
+                ],
+                "TeleportTime": [
+                    0.65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OverloadDamageBonus": [
+                            30,
+                            50,
+                            70
+                        ]
+                    },
+                    "description": "Passiva: i danni bonus di Sovraccarico contro i bersagli con Flusso aumentano del 30/50/70%.\nAttiva: Ryze apre un portale verso un'altra posizione. Dopo 2 secondi, tutti gli alleati vicini al portale vengono teletrasportati in quel punto.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> i danni bonus di <spellName>Sovraccarico</spellName> contro i bersagli con <keywordMajor>Flusso</keywordMajor> aumentano del <number of=\"OverloadDamageBonus\" unit=\"%\">30/50/70%</number>.<br><br><spellActive>Attiva:</spellActive> Ryze apre un portale verso un'altra posizione. Dopo <number of=\"ChargeTimeTooltip\">2</number> secondi, tutti gli alleati vicini al portale vengono teletrasportati in quel punto."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeR2",
+                    "speed": 4000,
+                    "width": 55,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Mago da battaglia",
+        "Danni sostenuti"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01165
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RyzeBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack4",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

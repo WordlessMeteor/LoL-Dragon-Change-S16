@@ -1,0 +1,1001 @@
+{
+    "id": 234,
+    "alias": "Viego",
+    "name": "Viego",
+    "title": "Mahvolmuş Kral",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+    "stats": {
+        "acquisitionRange": 775,
+        "armor": 34,
+        "armorPerLevel": 4.6,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4,
+        "attackRange": 200,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViegoPassive",
+            "name": "Kralın Hükmü",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_passive.png",
+            "ranks": 1,
+            "summary": "Viego'nun alt ettiği rakipler hortlağa dönüşür. Viego hortlağa saldırarak katledilen rakibin cesedini geçici olarak ele geçirir. Bu sırada hedefin azami canının yüzdelik bir bölümüne eşdeğer miktarda iyileşir ve onun temel yetenekleriyle eşyalarına erişebilir. Hedefin ultisini kendi ultisiyle değiştirir ve bunu bedelsiz kullanabilir.",
+            "description": "Viego'dan isabet aldıktan sonraki 3 saniye içinde katledilen rakip şampiyonlar hortlağa dönüşür. Viego hortlaklara saldırarak onları ele geçirebilir. Bu sırada rakibin azami canının %2 (+2% YG) (+2.5% ilave SG) (+5 × ilave Saldırı Hızı) (+0.4% ilave can) kadarına eşdeğer miktarda can yeniler ve 10 saniye boyunca onun ulti dışındaki yeteneklerine, saldırılarına ve eşyalarına erişim kazanır. Süre boyunca hedefin ultisini bedelsiz kullanabileceği kendi ultisiyle değiştirir ve rakip şampiyonlara doğru ilerlerken %10 Hareket Hızı kazanır.",
+            "details": "Viego ele geçirme sırasında sihirdar büyülerini, rünlerini ve ziynetlerini korur ve aktife sahip veya tek kullanımlık eşyaları kullanamaz. Eşya pasiflerinin bekleme süreleri farklı ele geçirmelerde sıfırlanmaz.",
+            "markup": "Viego'dan isabet aldıktan sonraki <number of=\"TakedownWindow\">3</number> saniye içinde katledilen rakip şampiyonlar hortlağa dönüşür. Viego hortlaklara saldırarak onları <keywordMajor>ele geçirebilir</keywordMajor>. Bu sırada <healing>rakibin azami canının %<number of=\"PercentHealthHeal\">2 (+2% YG) (+2.5% ilave SG) (+5 × ilave Saldırı Hızı) (+0.4% ilave can)</number> kadarına eşdeğer miktarda can</healing> yeniler ve <number of=\"TransformDuration\">10</number> saniye boyunca onun ulti dışındaki yeteneklerine, saldırılarına ve eşyalarına erişim kazanır. Süre boyunca hedefin ultisini bedelsiz kullanabileceği kendi ultisiyle değiştirir ve rakip şampiyonlara doğru ilerlerken <speed>%<number of=\"MoveSpeedPercent\" times=\"100\">10</number> Hareket Hızı</speed> kazanır.",
+            "values": {
+                "BaseHealPercent": [
+                    2
+                ],
+                "InvulnTimeWhileAttackingSoul": [
+                    1
+                ],
+                "MoveSpeedPercent": [
+                    0.1
+                ],
+                "SoulDuration": [
+                    8
+                ],
+                "TakedownWindow": [
+                    3
+                ],
+                "TransformDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PercentHealthHeal": {
+                    "text": "2 (+2% YG) (+2.5% ilave SG) (+5 × ilave Saldırı Hızı) (+0.4% ilave can)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% YG",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% ilave SG",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "5 × ilave Saldırı Hızı",
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% ilave can",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViegoQ",
+            "name": "Mahvolmuş Kralın Kılıcı",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                600
+            ],
+            "summary": "Viego'nun hayalet kılıcı isabet halinde hedefin mevcut canının yüzdelik bir bölümüne eşdeğer miktarda ilave hasar verir ve kısa süre önce yeteneklerinden isabet alan rakiplere iki defa saldırarak can çalar.\nViego bu yeteneği kullanarak kılıcını önündeki rakiplere saplayabilir.",
+            "description": "Pasif: Viego'nun saldırıları hedefin mevcut canının 2/3/4/5/6% kadarına eşdeğer miktarda fazladan fiziksel hasar verir. Kısa süre önce yetenekleriyle hasar verdiği bir rakibe yönelik ilk saldırısı ikinci defa isabet ederek 20% SG (+15% YG) Fiziksel Hasar verir ve verilen hasarın %150 kadarına eşdeğer miktarda can yeniler. Bu ilaveler ele geçirme sırasında da korunur.\nAktif: Viego kılıcını ileri doğru saplayarak 25/40/55/70/85 (+70% SG) (+15/24/33/42/51 × Kritik Vuruş İhtimali) (+42% SG × Kritik Vuruş İhtimali) Fiziksel Hasar verir.",
+            "details": "İkinci saldırı kritik vuruş yapabilir ve bir rakibi ele geçirmemişken isabet etkilerini uygular. Sağladığı iyileştirme orman canavarlarına karşı azalarak %125 olur ve minyonlara karşı azalarak %100 olur.\nİlave isabet etkisi hasarı, hedefin mevcut canının 3.4/5.1/6.8/8.5/10.2% kadarına eşdeğer miktarda hasar verecek şekilde kritik vuruş yapabilir. Bu hasar en az 10/15/20/25/30 olabilir. Orman canavarlarına en fazla 80 Hasar verebilir.\nBu yeteneğin kullanım süresi saldırı hızıyla azalır. Bu hasar kritik vuruş ihtimali ve kritik vuruş hasarına bağlı olarak %60 verimle artar.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Viego'nun saldırıları <physicalDamage>hedefin mevcut canının <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> kadarına eşdeğer miktarda fazladan fiziksel hasar</physicalDamage> verir. Kısa süre önce yetenekleriyle hasar verdiği bir rakibe yönelik ilk saldırısı ikinci defa isabet ederek <physicalDamage><number of=\"SecondAttackDamage\">20% SG (+15% YG)</number> Fiziksel Hasar</physicalDamage> verir ve <healing>verilen hasarın %<number of=\"HealModVsChamps\" times=\"100\">150</number> kadarına eşdeğer miktarda can</healing> yeniler. Bu ilaveler <keywordMajor>ele geçirme</keywordMajor> sırasında da korunur.<br><br><spellActive>Aktif:</spellActive> Viego kılıcını ileri doğru saplayarak <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% SG) (+15/24/33/42/51 × Kritik Vuruş İhtimali) (+42% SG × Kritik Vuruş İhtimali)</number> Fiziksel Hasar</physicalDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Mevcut Can Yüzdesi",
+                    "text": "2/3/4/5/6%"
+                },
+                {
+                    "name": "Asgari Mevcut Can Hasarı",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    0.7
+                ],
+                "ActiveCritMod": [
+                    0.6
+                ],
+                "BonusDamageVsMonsters": [
+                    0
+                ],
+                "Damage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "HealModVsChamps": [
+                    1.5
+                ],
+                "HealModVsMinions": [
+                    1
+                ],
+                "HealModVsMonsters": [
+                    1.25
+                ],
+                "HealthCritMod": [
+                    0.7
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MinDamageOnHit": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MonsterCapOnHit": [
+                    80
+                ],
+                "PercentHealthOnHit": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "RectangleRange": [
+                    600
+                ],
+                "RectangleWidth": [
+                    125
+                ],
+                "SecondAttackAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "HealthCritDamage": {
+                    "text": "3.4/5.1/6.8/8.5/10.2%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.006,
+                                0.009,
+                                0.012,
+                                0.015,
+                                0.018
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.8/4.2/5.6/7/8.4%",
+                            "values": [
+                                0.014,
+                                0.021,
+                                0.028,
+                                0.035,
+                                0.042
+                            ]
+                        }
+                    ]
+                },
+                "SecondAttackDamage": {
+                    "text": "20% SG (+15% YG)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% SG",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% YG",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+70% SG) (+15/24/33/42/51 × Kritik Vuruş İhtimali) (+42% SG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% SG",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-42% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                -0.42
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "84% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-15/-24/-33/-42/-51 × Kritik Vuruş İhtimali",
+                            "values": [
+                                -15,
+                                -24,
+                                -33,
+                                -42,
+                                -51
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "30/48/66/84/102 × Kritik Vuruş İhtimali",
+                            "values": [
+                                15,
+                                24,
+                                33,
+                                42,
+                                51
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthOnHit": {
+                    "text": "2/3/4/5/6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondAttackAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "SecondAttackDamage": {
+                            "text": "20% SG (+30% YG)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "20% SG",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% YG",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Viego'nun saldırıları hedefin mevcut canının 2/3/4/5/6% kadarına eşdeğer miktarda fazladan fiziksel hasar verir. Kısa süre önce yetenekleriyle hasar verdiği bir rakibe yönelik ilk saldırısı ikinci defa isabet ederek 20% SG (+30% YG) Fiziksel Hasar verir ve verilen hasarın %150 kadarına eşdeğer miktarda can yeniler. Bu ilaveler ele geçirme sırasında da korunur.\nAktif: Viego kılıcını ileri doğru saplayarak 25/40/55/70/85 (+70% SG) (+15/24/33/42/51 × Kritik Vuruş İhtimali) (+42% SG × Kritik Vuruş İhtimali) Fiziksel Hasar verir.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Viego'nun saldırıları <physicalDamage>hedefin mevcut canının <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> kadarına eşdeğer miktarda fazladan fiziksel hasar</physicalDamage> verir. Kısa süre önce yetenekleriyle hasar verdiği bir rakibe yönelik ilk saldırısı ikinci defa isabet ederek <physicalDamage><number of=\"SecondAttackDamage\">20% SG (+30% YG)</number> Fiziksel Hasar</physicalDamage> verir ve <healing>verilen hasarın %<number of=\"HealModVsChamps\" times=\"100\">150</number> kadarına eşdeğer miktarda can</healing> yeniler. Bu ilaveler <keywordMajor>ele geçirme</keywordMajor> sırasında da korunur.<br><br><spellActive>Aktif:</spellActive> Viego kılıcını ileri doğru saplayarak <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% SG) (+15/24/33/42/51 × Kritik Vuruş İhtimali) (+42% SG × Kritik Vuruş İhtimali)</number> Fiziksel Hasar</physicalDamage> verir."
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViegoW",
+            "name": "Hortlağın Dişleri",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Bedelsiz",
+            "summary": "Viego ileri atılmadan önce yoğunlaşarak isabet ettiği ilk rakibi sersemleten, yoğun bir Kara Sis topu gönderir.",
+            "description": "Güç Toplamaya Başla: Viego sis toplamaya başlayarak kendisini %10 yavaşlatır.\nBırak: Viego ileri atılır ve topladığı sis kütlesini fırlatır. İsabet alan ilk rakibe 80/135/190/245/300 (+100% YG) Büyü Hasarı verir ve onu güç toplama süresine bağlı olarak 0.25 ila 1.25 saniyeliğine sersemletir.",
+            "details": "Bu yetenek engellenirse, bekleme süresi 3 saniye olur.",
+            "markup": "<charge>Güç Toplamaya Başla:</charge> Viego sis toplamaya başlayarak kendisini %<number of=\"SelfSlowPercent\" times=\"100\">10</number> <status>yavaşlatır</status>.<br><br><release>Bırak:</release> Viego ileri atılır ve topladığı sis kütlesini fırlatır. İsabet alan ilk rakibe <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+100% YG)</number> Büyü Hasarı</magicDamage> verir ve onu güç toplama süresine bağlı olarak <number of=\"StunDuration\">0.25</number> ila <number of=\"MaxStunTT\">1.25</number> saniyeliğine <status>sersemletir</status>.<br>",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "CDWheninterrupted": [
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DashDistance": [
+                    300
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "MaxBonusMissileRange": [
+                    400
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxStunTT": [
+                    1.25
+                ],
+                "MinMissileRange": [
+                    500
+                ],
+                "SelfSlowPercent": [
+                    0.1
+                ],
+                "StunDuration": [
+                    0.25
+                ],
+                "StunMultPercent": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/135/190/245/300 (+150% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        135,
+                                        190,
+                                        245,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% YG",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Güç Toplamaya Başla: Viego sis toplamaya başlayarak kendisini %10 yavaşlatır.\nBırak: Viego ileri atılır ve topladığı sis kütlesini fırlatır. İsabet alan ilk rakibe 80/135/190/245/300 (+150% YG) Büyü Hasarı verir ve onu güç toplama süresine bağlı olarak 0.25 ila 1.25 saniyeliğine sersemletir.",
+                    "markup": "<charge>Güç Toplamaya Başla:</charge> Viego sis toplamaya başlayarak kendisini %<number of=\"SelfSlowPercent\" times=\"100\">10</number> <status>yavaşlatır</status>.<br><br><release>Bırak:</release> Viego ileri atılır ve topladığı sis kütlesini fırlatır. İsabet alan ilk rakibe <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+150% YG)</number> Büyü Hasarı</magicDamage> verir ve onu güç toplama süresine bağlı olarak <number of=\"StunDuration\">0.25</number> ila <number of=\"MaxStunTT\">1.25</number> saniyeliğine <status>sersemletir</status>.<br>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ViegoWMis",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViegoE",
+            "name": "Ecel Yolu",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                750
+            ],
+            "summary": "Viego Kara Sis'e hükmederek bir yüzey şekli parçasına musallat olur ve burayı çevreler. Viego sisin içinde hayalet olarak saklanıp kamuflaja bürünebilir, hareket hızı kazanabilir ve saldırı hızı elde edebilir.",
+            "description": "Viego isabet ettiği ilk yüzey şekline musallat olan bir hortlak göndererek bölgeyi 8 saniyeliğine sisle kaplar. Viego sisin içindeyken kamuflaja bürünür, 25/27.5/30/32.5/35% (+4% / 100 YG) Hareket Hızı kazanır ve %30/35/40/45/50 Saldırı Hızı elde eder.",
+            "details": "Kamuflaja bürünmüş birimler, rakip şampiyonlar tespit mesafesinin dışında kaldığı sürece görünmez.\nViego saldırdığında veya bir yetenek kullandığında kendisini 0.6 saniyeliğine açığa çıkarır.",
+            "markup": "Viego isabet ettiği ilk yüzey şekline musallat olan bir hortlak göndererek bölgeyi <number of=\"MistDuration\">8</number> saniyeliğine sisle kaplar. Viego sisin içindeyken <keywordStealth>kamuflaja bürünür</keywordStealth>, <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+4% / 100 YG)</number> Hareket Hızı</speed> kazanır ve <attackSpeed>%<number of=\"AttackSpeed\" times=\"100\">30/35/40/45/50</number> Saldırı Hızı</attackSpeed> elde eder.",
+            "levelUp": [
+                {
+                    "name": "Hareket Hızı",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "CamoRadius": [
+                    450
+                ],
+                "MSAPRatio": [
+                    0.0004
+                ],
+                "MistDuration": [
+                    8
+                ],
+                "MoveSpeed": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "RestealthTime": [
+                    0.6
+                ],
+                "RestealthTimeAfterHittingLargeMonster": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalMovespeed": {
+                    "text": "25/27.5/30/32.5/35% (+4% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.275,
+                                0.3,
+                                0.325,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 YG",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSAPRatio": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMovespeed": {
+                            "text": "25/27.5/30/32.5/35% (+5% / 100 YG)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 YG",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Viego isabet ettiği ilk yüzey şekline musallat olan bir hortlak göndererek bölgeyi 8 saniyeliğine sisle kaplar. Viego sisin içindeyken kamuflaja bürünür, 25/27.5/30/32.5/35% (+5% / 100 YG) Hareket Hızı kazanır ve %30/35/40/45/50 Saldırı Hızı elde eder.",
+                    "markup": "Viego isabet ettiği ilk yüzey şekline musallat olan bir hortlak göndererek bölgeyi <number of=\"MistDuration\">8</number> saniyeliğine sisle kaplar. Viego sisin içindeyken <keywordStealth>kamuflaja bürünür</keywordStealth>, <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+5% / 100 YG)</number> Hareket Hızı</speed> kazanır ve <attackSpeed>%<number of=\"AttackSpeed\" times=\"100\">30/35/40/45/50</number> Saldırı Hızı</attackSpeed> elde eder."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ViegoEMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        775
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMis",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwise",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwiseHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViegoR",
+            "name": "Kederli Yürek",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                500
+            ],
+            "summary": "Viego yakınındaki bir konuma ışınlanır ve hedef bölgeye ulaştığında bir rakip şampiyonu infaz eder. Kılıcı rakibin kalbini delerek yıkıcı bir şok dalgası oluşturur ve hedefin takım arkadaşlarını geri savurur.",
+            "description": "Viego ele geçirdiği ruhu bırakarak ışınlanır. Hedef konuma ulaştığında en düşük can yüzdesine sahip rakibe saldırarak onu kısa süreliğine %99 yavaşlatır ve ona 120% SG (+84% SG × Kritik Vuruş İhtimali) + eksik canının %12/16/20 (+5% ilave SG) kadarına eşdeğer miktarda fiziksel hasar verir. Yakınındaki diğer rakipler geri savrulur ve 120% SG (+84% SG × Kritik Vuruş İhtimali) Fiziksel Hasar alır.",
+            "details": "Bu yetenek ana hedefe isabet etkilerini, diğer tüm birimlere yetenek etkilerini uygular.\nBu hasar kritik vuruş ihtimali ve kritik vuruş hasarına bağlı olarak %70 verimle artar.",
+            "markup": "Viego <keywordMajor>ele geçirdiği</keywordMajor> ruhu bırakarak ışınlanır. Hedef konuma ulaştığında en düşük can yüzdesine sahip rakibe saldırarak onu kısa süreliğine %<number of=\"SlowPercent\" times=\"100\">99</number> <status>yavaşlatır</status> ve ona <physicalDamage><number of=\"TotalDamage\">120% SG (+84% SG × Kritik Vuruş İhtimali)</number> + eksik canının %<number of=\"TotalPercentHealth\">12/16/20 (+5% ilave SG)</number> kadarına eşdeğer miktarda fiziksel hasar</physicalDamage> verir. Yakınındaki diğer rakipler <status>geri savrulur</status> ve <physicalDamage><number of=\"TotalDamage\">120% SG (+84% SG × Kritik Vuruş İhtimali)</number> Fiziksel Hasar</physicalDamage> alır.",
+            "levelUp": [
+                {
+                    "name": "Eksik Can Hasarı",
+                    "text": "12/16/20%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "CritMod": [
+                    0.7
+                ],
+                "KnockbackBonusRange": [
+                    100
+                ],
+                "KnockbackGravity": [
+                    15
+                ],
+                "KnockbackSpeed": [
+                    1000
+                ],
+                "LockoutTime": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    12,
+                    16,
+                    20
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120% SG (+84% SG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% SG",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-84% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                -0.84
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "168% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "12/16/20 (+5% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                16,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% ilave SG",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6666667,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Şekil Değiştirme",
+        "Düellocu"
+    ],
+    "since": "11.2",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.04173
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViegoBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

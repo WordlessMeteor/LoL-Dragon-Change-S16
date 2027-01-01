@@ -1,0 +1,664 @@
+{
+    "id": 60028,
+    "alias": "Jade_Evelynn",
+    "name": "Evelynn",
+    "title": "Dul Bırakan",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60028.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 20,
+        "armorPerLevel": 4,
+        "attackDamage": 51.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 90,
+        "healthRegen": 1.89,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 45,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_EvelynnPassive",
+            "name": "Gölge Yolu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_shadowwalk.png",
+            "ranks": 1,
+            "summary": "Evelynn çatışma dışındayken kamuflaja bürünür ve sadece yakınındaki rakip şampiyonlar tarafından veya Gerçek Görüş ile görülebilir. Gizliyken hızla mana yeniler.",
+            "description": "Evelynn gölgelerde gizlenerek kamuflaja bürünür ve her saniye 0.8% azami mana Mana yeniler.\nYetenek kullanmak, hasar almak veya hasar vermek kamuflajı 6 saniyeliğine kaldırır.",
+            "details": "Kamuflaja bürünmüş birimler, rakip şampiyonlar tespit mesafesinin dışında kaldığı sürece görünmez.",
+            "markup": "Evelynn gölgelerde gizlenerek <keywordStealth>kamuflaja</keywordStealth> bürünür ve her saniye <scaleMana><number of=\"{1200d33e}\">0.8% azami mana</number> Mana</scaleMana> yeniler.<br><br>Yetenek kullanmak, hasar almak veya hasar vermek <keywordStealth>kamuflajı</keywordStealth> <number of=\"StealthLockoutTimer\">6</number> saniyeliğine kaldırır.",
+            "values": {
+                "ManaRegenRatio": [
+                    0.8
+                ],
+                "StealthLockoutTimer": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{1200d33e}": {
+                    "text": "0.8% azami mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "0.8% azami mana",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EvelynnQ",
+            "name": "Nefret Dikeni",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_onlyhelltopay.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                16,
+                22,
+                28,
+                34,
+                40
+            ],
+            "costText": "16/22/28/34/40 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Evelynn'in fırlattığı dikenler, bir rakibi delip geçerek yollarına çıkan tüm rakiplere hasar verir.",
+            "description": "Evelynn'in fırlattığı dikenler, yakınındaki bir rakibi delip geçerek yollarına çıkan tüm rakiplere 40/60/80/100/120 (+45% YG) (+50% ilave SG) Büyü Hasarı verir.\nNefret Dikeni, Evelynn'in yakın zamanda saldırdığı hedeflere öncelik verir.",
+            "markup": "Evelynn'in fırlattığı dikenler, yakınındaki bir rakibi delip geçerek yollarına çıkan tüm rakiplere <magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+45% YG) (+50% ilave SG)</number> Büyü Hasarı</magicDamage> verir.<br><br><spellName>Nefret Dikeni</spellName>, Evelynn'in yakın zamanda saldırdığı hedeflere öncelik verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+45% YG) (+50% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% YG",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ilave SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_EvelynnQMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 2000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                525
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EvelynnW",
+            "name": "Karanlık Cinnet",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_readytobetray.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Evelynn rakip şampiyonlara yetenek isabet ettirdiğinde hareket hızı pasif olarak artar. Yeteneği etkinleştirdiğinde Evelynn üzerindeki yavaşlatma etkilerinden kurtulur ve kısa süreliğine büyük bir hareket hızı artışı kazanır.",
+            "description": "Pasif: Evelynn'in rakip şampiyonlara isabet eden yetenekleri ona 3 saniyeliğine 4/8/12/16/20 Hareket Hızı kazandırır. (Bu etki en fazla 4 kez birikir.)\nAktif: Evelynn kendisini etkileyen tüm yavaşlatma etkilerini kaldırır ve 3 saniyeliğine %30/40/50/60/70 Hareket Hızı kazanır.\nŞampiyon alt etmek Karanlık Cinnet'in bekleme süresini sıfırlar.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Evelynn'in rakip şampiyonlara isabet eden yetenekleri ona <number of=\"PassiveDuration\">3</number> saniyeliğine <speed><number of=\"PassiveMS\">4/8/12/16/20</number> Hareket Hızı</speed> kazandırır. (Bu etki en fazla <number of=\"MaxPassiveStacks\">4</number> kez birikir.)<br><br><spellActive>Aktif:</spellActive> Evelynn kendisini etkileyen tüm yavaşlatma etkilerini kaldırır ve <number of=\"ActiveDuration\">3</number> saniyeliğine <speed>%<number of=\"ActiveMS\" times=\"100\">30/40/50/60/70</number> Hareket Hızı</speed> kazanır.<br><br>Şampiyon alt etmek <spellName>Karanlık Cinnet</spellName>'in bekleme süresini sıfırlar.",
+            "levelUp": [
+                {
+                    "name": "Pasif Hareket Hızı",
+                    "text": "4/8/12/16/20"
+                },
+                {
+                    "name": "Aktif Hareket Hızı",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    3
+                ],
+                "ActiveMS": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "PassiveDuration": [
+                    3
+                ],
+                "PassiveMS": [
+                    4,
+                    8,
+                    12,
+                    16,
+                    20
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EvelynnE",
+            "name": "Tarumar",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_ravage.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                225
+            ],
+            "summary": "Evelynn hedefine iki kez saldırarak her bir vuruşta hasar verir. Ardından kısa süreliğine saldırı hızı kazanır.",
+            "description": "Evelynn bir hedefe 2 kez saldırır ve toplam 70/110/150/190/230 (+100% YG) (+100% ilave SG) Büyü Hasarı verir. Ardından Evelynn 3 saniyeliğine %60/75/90/105/120 Saldırı Hızı kazanır.",
+            "markup": "Evelynn bir hedefe <number of=\"NumberOfStrikes\">2</number> kez saldırır ve toplam <magicDamage><number of=\"TotalDamageTooltip\">70/110/150/190/230 (+100% YG) (+100% ilave SG)</number> Büyü Hasarı</magicDamage> verir. Ardından Evelynn <number of=\"AttackSpeedDuration\">3</number> saniyeliğine <attackSpeed>%<number of=\"AttackSpeed\" times=\"100\">60/75/90/105/120</number> Saldırı Hızı</attackSpeed> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Saldırı Başına Hasar",
+                    "text": "35/55/75/95/115"
+                },
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "DamagePerStrike": [
+                    35,
+                    55,
+                    75,
+                    95,
+                    115
+                ],
+                "NumberOfStrikes": [
+                    2
+                ],
+                "TooltipADRatio": [
+                    1
+                ],
+                "TooltipAPRatio": [
+                    1
+                ],
+                "TooltipDamageMax": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/110/150/190/230 (+100% YG) (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{bc63ae25}": {
+                    "text": "35/55/75/95/115 (+50% YG) (+50% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                55,
+                                75,
+                                95,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ilave SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                225
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EvelynnR",
+            "name": "Azabın Kucağı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_agonysembrace.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                120,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Evelynn yerden dikenler çıkararak bölgedeki rakiplerin hasar görmesine ve yavaşlamasına yol açar. Ardından, isabet alan rakip şampiyon sayısına bağlı olarak bir kalkan elde eder.",
+            "description": "Evelynn hedef bölgedeki tüm rakipleri mıhlayarak onlara mevcut can miktarlarının %15/20/25 (+1% YG) kadarına eşdeğer miktarda büyü hasarı verir ve onları 2 saniyeliğine %30/50/70 yavaşlatır.\nEvelynn hedeflerinin acısını sömürerek isabet alan her rakip şampiyon başına 150/225/300 Cana eşdeğer bir kalkan elde eder. Kalkan 6 saniyeye kadar varlığını korur.",
+            "markup": "Evelynn hedef bölgedeki tüm rakipleri mıhlayarak onlara mevcut can miktarlarının <magicDamage>%<number of=\"TotalDamage\">15/20/25 (+1% YG)</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir ve onları <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"Slow\" times=\"100\">30/50/70</number> <status>yavaşlatır</status>.<br><br>Evelynn hedeflerinin acısını sömürerek isabet alan her rakip şampiyon başına <shield><number of=\"ShieldAmount\">150/225/300</number> Cana eşdeğer bir kalkan</shield> elde eder. Kalkan <number of=\"ShieldDuration\">6</number> saniyeye kadar varlığını korur.",
+            "levelUp": [
+                {
+                    "name": "Mevcut Can Yüzdesi",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "30/50/70%"
+                },
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "150/120/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    15,
+                    20,
+                    25
+                ],
+                "ShieldAmount": [
+                    150,
+                    225,
+                    300
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "Slow": [
+                    0.3,
+                    0.5,
+                    0.7
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/20/25 (+1% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% YG",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnRShield_FakeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Görünmezlik",
+        "Anlık Hasar"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

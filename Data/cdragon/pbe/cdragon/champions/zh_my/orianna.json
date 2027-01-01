@@ -1,0 +1,809 @@
+{
+    "id": 61,
+    "alias": "Orianna",
+    "name": "奥莉安娜",
+    "title": "发条少女",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/61.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 20,
+        "armorPerLevel": 4.2,
+        "attackDamage": 44,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 565,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 26,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OriannaP",
+            "name": "魔法发条",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannap.png",
+            "ranks": 1,
+            "summary": "奥莉安娜的攻击会造成额外魔法伤害。这个伤害可在奥莉安娜对相同目标进行多次攻击后提升。",
+            "description": "奥莉安娜的技能都源自她的球体。如果球体与奥莉安娜相距太远，就会自动回到她身边。\n奥莉安娜的攻击会造成 10–50 (等级 1–18) (+15% 法术强度) 额外魔法伤害。4 秒内对相同目标的后续攻击会造成额外 1.5–7.5 (等级 1–18) (+2.25% 法术强度) 魔法伤害(最大 3–15 (等级 1–18) (+4.5% 法术强度) 伤害)。",
+            "markup": "奥莉安娜的技能都源自她的<keywordMajor>球体</keywordMajor>。如果<keywordMajor>球体</keywordMajor>与奥莉安娜相距太远，就会自动回到她身边。<br><br>奥莉安娜的攻击会造成 <magicDamage><number of=\"TotalDamage\">10–50 (等级 1–18) (+15% 法术强度)</number> 额外魔法伤害</magicDamage>。<number of=\"StackDuration\">4</number> 秒内对相同目标的后续攻击会造成额外 <magicDamage><number of=\"StackDamage\">1.5–7.5 (等级 1–18) (+2.25% 法术强度)</number> 魔法伤害</magicDamage>(最大 <magicDamage><number of=\"StackDamageMax\">3–15 (等级 1–18) (+4.5% 法术强度)</number> 伤害</magicDamage>)。",
+            "values": {
+                "APRatio": [
+                    0.15
+                ],
+                "StackCount": [
+                    2
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackMult": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "StackDamage": {
+                    "text": "1.5–7.5 (等级 1–18) (+2.25% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.85294,
+                                2.20588,
+                                2.55882,
+                                2.91176,
+                                3.26471,
+                                3.61765,
+                                3.97059,
+                                4.32353,
+                                4.67647,
+                                5.02941,
+                                5.38235,
+                                5.73529,
+                                6.08824,
+                                6.44118,
+                                6.79412,
+                                7.14706,
+                                7.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.25% 法术强度",
+                            "values": [
+                                0.0225
+                            ]
+                        }
+                    ]
+                },
+                "StackDamageMax": {
+                    "text": "3–15 (等级 1–18) (+4.5% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.70588,
+                                4.41176,
+                                5.11765,
+                                5.82353,
+                                6.52941,
+                                7.23529,
+                                7.94118,
+                                8.64706,
+                                9.35294,
+                                10.0588,
+                                10.7647,
+                                11.4706,
+                                12.1765,
+                                12.8824,
+                                13.5882,
+                                14.2941,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.5% 法术强度",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "10–50 (等级 1–18) (+15% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "OrianaIzunaCommand",
+            "name": "指令：贯穿",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 魔力",
+            "range": [
+                815
+            ],
+            "summary": "奥莉安娜朝着目标地点发射球体，造成路径途中所有目标魔法伤害（伤害随着目标数递减）。使用招数后球体会停留在目标地点。",
+            "description": "奥莉安娜指挥她的球体移动至一个区域，对穿过的敌人和目的地附近的敌人造成60/90/120/150/180 (+60% 法术强度)魔法伤害。\n第一次命中后，对敌人的伤害会降低至42/63/84/105/126 (+42% 法术强度)魔法伤害。",
+            "markup": "奥莉安娜指挥她的<keywordMajor>球体</keywordMajor>移动至一个区域，对穿过的敌人和目的地附近的敌人造成<magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+60% 法术强度)</number>魔法伤害</magicDamage>。<br><br>第一次命中后，对敌人的伤害会降低至<magicDamage><number of=\"ReducedDamage\">42/63/84/105/126 (+42% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReducedDamagePercent": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "42/63/84/105/126 (+42% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                63,
+                                84,
+                                105,
+                                126
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42% 法术强度",
+                            "values": [
+                                0.42
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaIzuna",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "displayRange": [
+                815
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OrianaDissonanceCommand",
+            "name": "指令：失衡",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                225
+            ],
+            "summary": "奥莉安娜指挥她的球体释放冲击波，造成魔法伤害并且在短时间延迟后，并产生一个加速友方、缓速敌方的力场。",
+            "description": "奥莉安娜指挥她的球体释放一股电磁脉冲，对周围敌军造成 70/110/150/190/230 (+85% 法术强度) 魔法伤害。\n此电磁脉冲会留下一个持续 3 秒的力场，使敌人缓速20/25/30/35/40%，并为友方提供 20/25/30/35/40% 移动速度，在 2 秒里持续递减。",
+            "markup": "奥莉安娜指挥她的<keywordMajor>球体</keywordMajor>释放一股电磁脉冲，对周围敌军造成 <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+85% 法术强度)</number> 魔法伤害</magicDamage>。<br><br>此电磁脉冲会留下一个持续 <number of=\"FieldDuration\">3</number> 秒的力场，使敌人<status>缓速</status><number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>，并为友方提供 <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> 移动速度</speed>，在 <number of=\"SlowAndHasteDuration\">2</number> 秒里持续递减。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "缓速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "FieldDuration": [
+                    3
+                ],
+                "HasteAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAndHasteDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+85% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% 法术强度",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "奥莉安娜指挥她的球体释放一股电磁脉冲，对周围敌军造成 70/110/150/190/230 (+60% 法术强度) 魔法伤害。\n此电磁脉冲会留下一个持续 3 秒的力场，使敌人缓速20/25/30/35/40%，并为友方提供 20/25/30/35/40% 移动速度，在 2 秒里持续递减。",
+                    "markup": "奥莉安娜指挥她的<keywordMajor>球体</keywordMajor>释放一股电磁脉冲，对周围敌军造成 <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% 法术强度)</number> 魔法伤害</magicDamage>。<br><br>此电磁脉冲会留下一个持续 <number of=\"FieldDuration\">3</number> 秒的力场，使敌人<status>缓速</status><number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>，并为友方提供 <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> 移动速度</speed>，在 <number of=\"SlowAndHasteDuration\">2</number> 秒里持续递减。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OrianaRedactCommand",
+            "name": "指令：守护",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannae.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                1095
+            ],
+            "summary": "奥莉安娜指挥球体附着于友军英雄身上，展开防护罩并且对于飞行路径途中所遇到之敌方造成魔法伤害。此外，被球体附着的英雄获得额外的物理防御和魔法防御强化。",
+            "description": "被动：球体能为其依附的英雄增加6/12/18/24/30物理防御和6/12/18/24/30魔法防御。\n主动：奥莉安娜指挥球体附着于友军英雄身上，为其提供55/90/125/160/195 (+45% 法术强度)护盾，持续2.5秒。被 球体 穿过的敌人会受到60/90/120/150/180 (+30% 法术强度)魔法伤害。",
+            "markup": "<spellPassive>被动：</spellPassive><keywordMajor>球体</keywordMajor>能为其依附的英雄增加<scaleArmor><number of=\"DefenseBonus\">6/12/18/24/30</number>物理防御</scaleArmor>和<scaleMR><number of=\"DefenseBonus\">6/12/18/24/30</number>魔法防御</scaleMR>。<br><br><spellActive>主动：</spellActive>奥莉安娜指挥<keywordMajor>球体</keywordMajor>附着于友军英雄身上，为其提供<shield><number of=\"TotalShieldTooltip\">55/90/125/160/195 (+45% 法术强度)</number>护盾</shield>，持续<number of=\"ShieldDuration\">2.5</number>秒。被 <keywordMajor>球体</keywordMajor> 穿过的敌人会受到<magicDamage><number of=\"TotalDamageTooltip\">60/90/120/150/180 (+30% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "额外物理防御",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "额外魔法防御",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "护盾值",
+                    "text": "55/90/125/160/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DefenseBonus": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "ShieldAmount": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/90/120/150/180 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldTooltip": {
+                    "text": "55/90/125/160/195 (+45% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaRedact",
+                    "speed": 1850,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1120
+            ],
+            "displayRange": [
+                1095
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OrianaDetonateCommand",
+            "name": "终极指令：脉冲",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannar.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                410
+            ],
+            "summary": "奥莉安娜指挥她的球体释放冲击波，造成魔法伤害并且在短时间延迟后，强迫周遭的敌方单位向球体聚集。",
+            "description": "奥莉安娜指挥她的球体，在短暂延迟后发出冲击波，对周遭敌人造成 225/350/475 (+110% 法术强度) 魔法伤害并将他们朝球体的方向击飞。",
+            "markup": "奥莉安娜指挥她的<keywordMajor>球体</keywordMajor>，在短暂延迟后发出冲击波，对周遭敌人造成 <magicDamage><number of=\"TotalDamage\">225/350/475 (+110% 法术强度)</number> 魔法伤害</magicDamage>并将他们朝<keywordMajor>球体</keywordMajor>的方向<status>击飞</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "225/350/475"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    415
+                ],
+                "Damage": [
+                    225,
+                    350,
+                    475
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "225/350/475 (+110% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                350,
+                                475
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 法术强度",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                410
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "范围伤害",
+        "长射程"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02066
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OriannaBasicAttack",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "OriannaCritAttack",
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

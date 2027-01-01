@@ -1,0 +1,926 @@
+{
+    "id": 31,
+    "alias": "Chogath",
+    "name": "科加斯",
+    "title": "虚空恐惧",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/31.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.44,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 644,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 270,
+        "manaPerLevel": 60,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Carnivore",
+            "name": "肉食者",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_tailspike.png",
+            "ranks": 1,
+            "summary": "当科加斯杀死一个单位时，他会回复生命值和法力值。回复的数值会随着科加斯的等级而提升。",
+            "description": "击杀一名敌人会回复18–52 (等级 1–18)生命值和4.72–9.48 (等级 1–18)法力值。",
+            "markup": "击杀一名敌人会回复<scaleLevel><number of=\"ChogathCarnivoreHeal\">18–52 (等级 1–18)</number></scaleLevel>生命值和<scaleLevel><number of=\"ChogathCarnivoreMana\">4.72–9.48 (等级 1–18)</number></scaleLevel>法力值。",
+            "formulas": {
+                "ChogathCarnivoreHeal": {
+                    "text": "18–52 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40,
+                                42,
+                                44,
+                                46,
+                                48,
+                                50,
+                                52
+                            ]
+                        }
+                    ]
+                },
+                "ChogathCarnivoreMana": {
+                    "text": "4.72–9.48 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4.72,
+                                5,
+                                5.28,
+                                5.56,
+                                5.84,
+                                6.12,
+                                6.4,
+                                6.68,
+                                6.96,
+                                7.24,
+                                7.52,
+                                7.8,
+                                8.08,
+                                8.36,
+                                8.64,
+                                8.92,
+                                9.2,
+                                9.48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Rupture",
+            "name": "破裂",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_spikeslam.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                950
+            ],
+            "summary": "使目标地面破裂，将敌人抛向空中，造成伤害并减速。",
+            "description": "科加斯使大地破裂，击飞敌人1秒，造成80/135/190/245/300 (+100% 法术强度)魔法伤害，并使敌人减速60%，持续1.5秒。",
+            "markup": "科加斯使大地破裂，<status>击飞</status>敌人1秒，造成<magicDamage><number of=\"TotalDamageTooltip\">80/135/190/245/300 (+100% 法术强度)</number>魔法伤害</magicDamage>，并使敌人<status>减速</status>60%，持续1.5秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/135/190/245/300 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340
+                        ],
+                        "SlowAmountPercentage": [
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "100/160/220/280/340 (+100% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 法术强度",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "科加斯使大地破裂，击飞敌人1秒，造成100/160/220/280/340 (+100% 法术强度)魔法伤害，并使敌人减速60%，持续1.5秒。",
+                    "markup": "科加斯使大地破裂，<status>击飞</status>敌人1秒，造成<magicDamage><number of=\"TotalDamageTooltip\">100/160/220/280/340 (+100% 法术强度)</number>魔法伤害</magicDamage>，并使敌人<status>减速</status>60%，持续1.5秒。"
+                }
+            },
+            "castTime": 0.672,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FeralScream",
+            "name": "野性尖叫",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feralscream.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 法力",
+            "range": [
+                300
+            ],
+            "summary": "科加斯向面前锥形区域施放恐怖声波，造成魔法伤害并沉默数秒。",
+            "description": "科加斯进行咆哮，沉默敌人1.6/1.7/1.8/1.9/2秒并造成80/130/180/230/280 (+70% 法术强度)魔法伤害。",
+            "markup": "科加斯进行咆哮，<status>沉默</status>敌人1.6/1.7/1.8/1.9/2秒并造成<magicDamage><number of=\"TotalDamageTooltip\">80/130/180/230/280 (+70% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "沉默时长",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/130/180/230/280 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.64166665,
+            "castRange": [
+                300
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VorpalSpikes",
+            "name": "恐惧之刺",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_chitinousexoplates.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 法力",
+            "recharge": [
+                6
+            ],
+            "range": [
+                40
+            ],
+            "summary": "科加斯的攻击会释放致命的尖刺，伤害并减速面前所有的敌人。",
+            "description": "科加斯的下三次攻击会发射尖刺，造成30/50/70/90/110 (+30% 法术强度)加上目标2.5/2.85/3.2/3.55/3.9% (+0.5%/层)最大生命值的魔法伤害并使敌人减速30/35/40/45/50%，减速效果会在1.5秒里持续衰减。",
+            "details": "盛宴层数会提升尖刺的宽度。每层盛宴也会造成额外的目标0.5%最大生命值的魔法伤害。\n对野怪的百分比生命值伤害被替换为80/110/140/170/200。",
+            "markup": "科加斯的下三次攻击会发射尖刺，造成<magicDamage><number of=\"FlatDamageCalc\">30/50/70/90/110 (+30% 法术强度)</number>加上目标<number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5%/层)</number>最大生命值的魔法伤害</magicDamage>并使敌人<status>减速</status><number of=\"SlowAmountPercentage\" unit=\"%\">30/35/40/45/50%</number>，减速效果会在<number of=\"SlowDuration\">1.5</number>秒里持续衰减。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "最大生命值伤害",
+                    "text": "2.5/2.85/3.2/3.55/3.9%"
+                },
+                {
+                    "name": "野怪伤害",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "减速",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "FeastStackMultiplier": [
+                    0.5
+                ],
+                "MaximumAttacks": [
+                    3
+                ],
+                "ModifiedMonsterCap": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCap": [
+                    200
+                ],
+                "PercentHealthDamage": [
+                    2.5,
+                    2.85,
+                    3.2,
+                    3.55,
+                    3.9
+                ],
+                "SlowAmountPercentage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "30/50/70/90/110 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthPercentCalc": {
+                    "text": "2.5/2.85/3.2/3.55/3.9% (+0.5%/层)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.0285,
+                                0.032,
+                                0.0355,
+                                0.039
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5%/层",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            32,
+                            44,
+                            56,
+                            68,
+                            80
+                        ],
+                        "SlowAmountPercentage": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "FlatDamageCalc": {
+                            "text": "32/44/56/68/80 (+30% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        32,
+                                        44,
+                                        56,
+                                        68,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 法术强度",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "科加斯的下三次攻击会发射尖刺，造成32/44/56/68/80 (+30% 法术强度)加上目标2.5/2.85/3.2/3.55/3.9% (+0.5%/层)最大生命值的魔法伤害并使敌人减速40/45/50/55/60%，减速效果会在1.5秒里持续衰减。",
+                    "markup": "科加斯的下三次攻击会发射尖刺，造成<magicDamage><number of=\"FlatDamageCalc\">32/44/56/68/80 (+30% 法术强度)</number>加上目标<number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5%/层)</number>最大生命值的魔法伤害</magicDamage>并使敌人<status>减速</status><number of=\"SlowAmountPercentage\" unit=\"%\">40/45/50/55/60%</number>，减速效果会在<number of=\"SlowDuration\">1.5</number>秒里持续衰减。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VorpalSpikesMissle",
+                    "speed": 1475,
+                    "width": 170,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle2",
+                    "speed": 1475,
+                    "width": 185,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle3",
+                    "speed": 1475,
+                    "width": 190,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle4",
+                    "speed": 1475,
+                    "width": 205,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle5",
+                    "speed": 1475,
+                    "width": 220,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle6",
+                    "speed": 1475,
+                    "width": 235,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle7",
+                    "speed": 1475,
+                    "width": 250,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                40
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Feast",
+            "name": "盛宴",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feast.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                70,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                175
+            ],
+            "summary": "吞噬一个敌方单位，造成高额真实伤害。若目标被吞噬致死，科加斯就会长大，提高最大生命值。",
+            "description": "科加斯贪婪地吞吃一名敌人，对英雄造成300/475/650 (+50% 法术强度) (+10% 额外生命值)真实伤害或对野怪和小兵造成1200 (+50% 法术强度) (+10% 额外生命值)真实伤害。如果这个技能击杀了敌方单位，那么科加斯会获得一层可叠加的效果，使他的体型变大且提供80/120/160最大生命值。通过吞吃小兵和非史诗级野怪的方式只能获得共6层效果。",
+            "details": "当前来自小兵和非史诗级野怪的层数：@f3@/6\n科加斯基于他的层数获得额外攻击距离和 盛宴施放距离：\n4.7/6.2/7.7攻击距离每层(最大距离为75)。\n2.5施放距离每层(最大距离为25)。",
+            "markup": "科加斯贪婪地吞吃一名敌人，对英雄造成<trueDamage><number of=\"RDamage\">300/475/650 (+50% 法术强度) (+10% 额外生命值)</number>真实伤害</trueDamage>或对野怪和小兵造成<trueDamage><number of=\"RMonsterDamage\">1200 (+50% 法术强度) (+10% 额外生命值)</number>真实伤害</trueDamage>。如果这个技能击杀了敌方单位，那么科加斯会获得一层可叠加的效果，使他的体型变大且提供<healing><number of=\"RHealthPerStack\">80/120/160</number>最大生命值</healing>。通过吞吃小兵和非史诗级野怪的方式只能获得共<number of=\"RMinionMaxStacks\">6</number>层效果。",
+            "levelUp": [
+                {
+                    "name": "英雄伤害",
+                    "text": "300/475/650"
+                },
+                {
+                    "name": "每层生命值",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "攻击距离每层",
+                    "text": "4.7/6.2/7.7"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "80/70/60"
+                }
+            ],
+            "values": {
+                "AttackRangePerStack": [
+                    4.7,
+                    6.2,
+                    7.7
+                ],
+                "CastRangePerStack": [
+                    2.5
+                ],
+                "MaxBonusAttackRange": [
+                    75
+                ],
+                "MaxBonusCastRange": [
+                    25
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ],
+                "RBaseMonsterDamage": [
+                    1200
+                ],
+                "RHealthPerStack": [
+                    80,
+                    120,
+                    160
+                ],
+                "RMinionMaxStacks": [
+                    6
+                ],
+                "RStoneplateRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BonusAttackRange": {
+                    "text": "4.7/6.2/7.7/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "4.7/6.2/7.7/层",
+                            "values": [
+                                4.7,
+                                6.2,
+                                7.7
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "300/475/650 (+50% 法术强度) (+10% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% 额外生命值",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "RMonsterDamage": {
+                    "text": "1200 (+50% 法术强度) (+10% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% 额外生命值",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9f798bd0}": {
+                    "text": "2.5/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2.5/层",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            300,
+                            450,
+                            600
+                        ]
+                    },
+                    "formulas": {
+                        "RDamage": {
+                            "text": "300/450/600 (+50% 法术强度) (+10% 额外生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% 额外生命值",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "科加斯贪婪地吞吃一名敌人，对英雄造成300/450/600 (+50% 法术强度) (+10% 额外生命值)真实伤害或对野怪和小兵造成1200 (+50% 法术强度) (+10% 额外生命值)真实伤害。如果这个技能击杀了敌方单位，那么科加斯会获得一层可叠加的效果，使他的体型变大且提供80/120/160最大生命值。通过吞吃小兵和非史诗级野怪的方式只能获得共6层效果。",
+                    "markup": "科加斯贪婪地吞吃一名敌人，对英雄造成<trueDamage><number of=\"RDamage\">300/450/600 (+50% 法术强度) (+10% 额外生命值)</number>真实伤害</trueDamage>或对野怪和小兵造成<trueDamage><number of=\"RMonsterDamage\">1200 (+50% 法术强度) (+10% 额外生命值)</number>真实伤害</trueDamage>。如果这个技能击杀了敌方单位，那么科加斯会获得一层可叠加的效果，使他的体型变大且提供<healing><number of=\"RHealthPerStack\">80/120/160</number>最大生命值</healing>。通过吞吃小兵和非史诗级野怪的方式只能获得共<number of=\"RMinionMaxStacks\">6</number>层效果。"
+                }
+            },
+            "live": [
+                "f3"
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                175
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐久",
+        "控制"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02524
+        },
+        {
+            "position": "TOP",
+            "share": 0.01427
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ChogathBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "ChogathCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "ChogathBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

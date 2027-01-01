@@ -1,0 +1,880 @@
+{
+    "id": 888,
+    "alias": "Renata",
+    "name": "Renata Glasc",
+    "title": "a Baronesa da Química",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 545,
+        "healthPerLevel": 94,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenataPassive",
+            "name": "Financiamento",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_p.png",
+            "ranks": 1,
+            "summary": "Os Ataques de Renata causam dano adicional e marcam inimigos. Os aliados de Renata podem atacar inimigos marcados para causar dano adicional.",
+            "description": "Os Ataques de Renata marcam os inimigos por 6s e causam 1–3.3% (Nível 1–18) (+2% / 100 PdH) da Vida máxima do alvo como Dano Mágico adicional se eles não estiverem marcados.\nOs Ataques ou Habilidades de Campeões aliados consomem a marca, causando 1–3.3% (Nível 1–18) (+2% / 100 PdH) da Vida máxima do alvo como Dano Mágico.\nRenata só pode marcar um alvo por vez.",
+            "markup": "Os Ataques de Renata marcam os inimigos por <number of=\"PassiveDuration\">6</number>s e causam <magicDamage><number of=\"PercentAmpCalcSelf\" times=\"100\" unit=\"%\">1–3.3% (Nível 1–18) (+2% / 100 PdH)</number> da Vida máxima do alvo como Dano Mágico</magicDamage> adicional se eles não estiverem marcados.<br><br>Os Ataques ou Habilidades de Campeões aliados consomem a marca, causando <magicDamage><number of=\"PercentAmpCalc\" times=\"100\" unit=\"%\">1–3.3% (Nível 1–18) (+2% / 100 PdH)</number> da Vida máxima do alvo como Dano Mágico</magicDamage>.<br><br><rules>Renata só pode marcar um alvo por vez.</rules>",
+            "values": {
+                "APToPercentRatio": [
+                    0.0002
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "PassiveDuration": [
+                    6
+                ],
+                "PercentAmp": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "PercentAmpCalc": {
+                    "text": "1–3.3% (Nível 1–18) (+2% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 PdH",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "PercentAmpCalcSelf": {
+                    "text": "1–3.3% (Nível 1–18) (+2% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 PdH",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "RenataPassiveBasicAttack",
+                    "speed": 1800
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RenataQ",
+            "name": "Negócio Fechado",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Renata envia um foguete que enraíza o primeiro inimigo atingido. Ela pode reconjurar a habilidade para arremessar a unidade em uma direção.",
+            "description": "Renata envia um foguete de seu braço, Enraizando o primeiro inimigo atingido por 1s e causando 80/125/170/215/260 (+80% PdH) de Dano Mágico.\nReconjuração: Renata Puxa o inimigo em uma direção, causando 80/125/170/215/260 (+80% PdH) de Dano Mágico aos inimigos atingidos e Atordoando por 0.5s se o inimigo arremessado for um Campeão.",
+            "markup": "Renata envia um foguete de seu braço, <status>Enraizando</status> o primeiro inimigo atingido por <number of=\"RootDuration\">1</number>s e causando <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% PdH)</number></magicDamage> <magicDamage>de Dano Mágico</magicDamage>.<br><br><recast>Reconjuração:</recast> Renata <status>Puxa</status> o inimigo em uma direção, causando <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% PdH)</number> de Dano Mágico</magicDamage> aos inimigos atingidos e <status>Atordoando</status> por <number of=\"StunDuration\">0.5</number>s se o inimigo arremessado for um Campeão.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "PullDistance": [
+                    275
+                ],
+                "RootDuration": [
+                    1
+                ],
+                "SelfSlow": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+90% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% PdH",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Renata envia um foguete de seu braço, Enraizando o primeiro inimigo atingido por 1s e causando 80/125/170/215/260 (+90% PdH) de Dano Mágico.\nReconjuração: Renata Puxa o inimigo em uma direção, causando 80/125/170/215/260 (+90% PdH) de Dano Mágico aos inimigos atingidos e Atordoando por 0.5s se o inimigo arremessado for um Campeão.",
+                    "markup": "Renata envia um foguete de seu braço, <status>Enraizando</status> o primeiro inimigo atingido por <number of=\"RootDuration\">1</number>s e causando <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% PdH)</number></magicDamage> <magicDamage>de Dano Mágico</magicDamage>.<br><br><recast>Reconjuração:</recast> Renata <status>Puxa</status> o inimigo em uma direção, causando <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% PdH)</number> de Dano Mágico</magicDamage> aos inimigos atingidos e <status>Atordoando</status> por <number of=\"StunDuration\">0.5</number>s se o inimigo arremessado for um Campeão."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataQ",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenataW",
+            "name": "Empréstimo",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_w.png",
+            "ranks": 5,
+            "cooldown": [
+                28,
+                27,
+                26,
+                25,
+                24
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Renata fortalece um Campeão aliado para lutar, atrasando a morte dele e salvando-o se ele conseguir uma eliminação.",
+            "description": "Renata infunde um Campeão aliado, concedendo a ele 10/15/20/25/30% (+1% / 100 PdH) de Velocidade de Ataque e 10/12.5/15/17.5/20% (+1% / 100 PdH) de Velocidade de Movimento em direção a inimigos, aumentado para 20/30/40/50/60% (+2% / 100 PdH) de Velocidade de Ataque e 20/25/30/35/40% (+2% / 100 PdH) de Velocidade de Movimento ao longo de 5s. Eliminações redefinem a duração do efeito.\nSe o aliado morrer, ele volta a ficar com a Vida cheia, decaindo ao longo de 3s.\nSe o aliado conseguir uma eliminação enquanto a Vida dele decai, ele ficará com 20% da Vida máxima e a Vida dele parará de decair.\nA morte do Campeão pode ser atrasada ao receber curas ou efeitos similares durante o decaimento, mas só pode ser evitada se o Campeão conseguir uma eliminação. Campeões só podem atrasar a própria morte uma vez.",
+            "markup": "Renata infunde um Campeão aliado, concedendo a ele <attackSpeed><number of=\"ASCalc\" times=\"100\" unit=\"%\">10/15/20/25/30% (+1% / 100 PdH)</number> de Velocidade de Ataque</attackSpeed> e <speed><number of=\"MSCalc\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20% (+1% / 100 PdH)</number> de Velocidade de Movimento</speed> em direção a inimigos, aumentado para <attackSpeed><number of=\"FinalASCalc\" times=\"100\" unit=\"%\">20/30/40/50/60% (+2% / 100 PdH)</number> de Velocidade de Ataque</attackSpeed> e <speed><number of=\"FinalMSCalc\" times=\"100\" unit=\"%\">20/25/30/35/40% (+2% / 100 PdH)</number> de Velocidade de Movimento</speed> ao longo de <number of=\"Duration\">5</number>s. Eliminações redefinem a duração do efeito.<br><br>Se o aliado morrer, ele volta a ficar com a Vida cheia, decaindo ao longo de 3s.<br><br>Se o aliado conseguir uma eliminação enquanto a Vida dele decai, ele ficará com <healing><number of=\"TriumphPercent\" unit=\"%\">20%</number> da Vida máxima</healing> e a Vida dele parará de decair.<br><br><rules>A morte do Campeão pode ser atrasada ao receber curas ou efeitos similares durante o decaimento, mas só pode ser evitada se o Campeão conseguir uma eliminação. Campeões só podem atrasar a própria morte uma vez.</rules>",
+            "levelUp": [
+                {
+                    "name": "Velocidade de Ataque",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "28/27/26/25/24"
+                }
+            ],
+            "values": {
+                "APToPercentRatio": [
+                    0.01
+                ],
+                "BonusAttackSpeed": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusMoveSpeed": [
+                    10,
+                    12.5,
+                    15,
+                    17.5,
+                    20
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStatMultiplier": [
+                    2
+                ],
+                "TagDuration": [
+                    6
+                ],
+                "TicksBeforeDeath": [
+                    10
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "TriumphPercent": [
+                    20
+                ]
+            },
+            "formulas": {
+                "ASCalc": {
+                    "text": "10/15/20/25/30% (+1% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 PdH",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "FinalASCalc": {
+                    "text": "20/30/40/50/60% (+2% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 PdH",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "FinalMSCalc": {
+                    "text": "20/25/30/35/40% (+2% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 PdH",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "MSCalc": {
+                    "text": "10/12.5/15/17.5/20% (+1% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 PdH",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "{85d7d7f0}": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenataE",
+            "name": "Programa de Fidelidade",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Renata envia um par de foguetes quimtec, concedendo Escudo aos aliados e causando dano e Lentidão aos inimigos atingidos.",
+            "description": "Renata envia um par de foguetes quimtec, causando 65/95/125/155/185 (+55% PdH) de Dano Mágico e 30% de Lentidão aos inimigos atravessados por 2s. Além disso, os foguetes concedem 50/65/80/95/110 (+50% PdH) de Escudo aos aliados atingidos por 3s.",
+            "markup": "Renata envia um par de foguetes quimtec, causando <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% PdH)</number> de Dano Mágico</magicDamage> e 30% de <status>Lentidão</status> aos inimigos atravessados por <number of=\"SlowDuration\">2</number>s. Além disso, os foguetes concedem <shield><number of=\"ShieldCalc\">50/65/80/95/110 (+50% PdH)</number> de Escudo</shield> aos aliados atingidos por <number of=\"ShieldDuration\">3</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Quantidade do escudo",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "EndAoE": [
+                    225
+                ],
+                "InitialAoE": [
+                    325
+                ],
+                "ShieldAPRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldValue": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    30
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/65/80/95/110 (+50% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+55% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PdH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{fe737c05}": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldCalc": {
+                            "text": "50/65/80/95/110 (+60% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PdH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Renata envia um par de foguetes quimtec, causando 65/95/125/155/185 (+55% PdH) de Dano Mágico e 30% de Lentidão aos inimigos atravessados por 2s. Além disso, os foguetes concedem 50/65/80/95/110 (+60% PdH) de Escudo aos aliados atingidos por 3s.",
+                    "markup": "Renata envia um par de foguetes quimtec, causando <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% PdH)</number> de Dano Mágico</magicDamage> e 30% de <status>Lentidão</status> aos inimigos atravessados por <number of=\"SlowDuration\">2</number>s. Além disso, os foguetes concedem <shield><number of=\"ShieldCalc\">50/65/80/95/110 (+60% PdH)</number> de Escudo</shield> aos aliados atingidos por <number of=\"ShieldDuration\">3</number>s."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataE",
+                    "speed": 1450,
+                    "width": 110,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenataR",
+            "name": "Apropriação Agressiva",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000
+            ],
+            "summary": "Renata envia uma onda de produtos químicos, fazendo com que inimigos atingidos entrem em estado de Berserk.",
+            "description": "Renata envia uma onda de produtos químicos em uma direção, fazendo com que todos os inimigos atingidos entrem em estado de Berserk por 1.25/1.75/2.25s e ataquem a unidade mais próxima, priorizando seus aliados.\nEnquanto estiverem em estado de Berserk, inimigos recebem 100% de Velocidade de Ataque.",
+            "markup": "Renata envia uma onda de produtos químicos em uma direção, fazendo com que todos os inimigos atingidos entrem em estado de <status>Berserk</status> por <number of=\"BerserkDuration\">1.25/1.75/2.25</number>s e ataquem a unidade mais próxima, priorizando seus aliados.<br><br>Enquanto estiverem em estado de <status>Berserk</status>, inimigos recebem <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">100%</number> de Velocidade de Ataque</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "Duração",
+                    "text": "1.25/1.75/2.25"
+                }
+            ],
+            "values": {
+                "BerserkDuration": [
+                    1.25,
+                    1.75,
+                    2.25
+                ],
+                "BonusAttackSpeed": [
+                    1
+                ]
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "RenataRMissile",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RenataRMissileSides",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Controle de Grupo",
+        "Proteção de aliado"
+    ],
+    "since": "12.4",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01027
+        }
+    ],
+    "attack": {
+        "castTime": 0.3008,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenataBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "RenataBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

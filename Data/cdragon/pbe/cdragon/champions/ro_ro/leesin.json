@@ -1,0 +1,903 @@
+{
+    "id": 64,
+    "alias": "LeeSin",
+    "name": "Lee Sin",
+    "title": "călugărul orb",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/64.png",
+    "resource": "Energie",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeeSinPassive",
+            "name": "Răbufnire",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinp.png",
+            "ranks": 1,
+            "summary": "După ce Lee Sin folosește o abilitate, următoarele 2 atacuri de bază ale sale primesc viteză de atac suplimentară și refac energie.",
+            "description": "Abilitățile lui Lee Sin îi oferă 40% viteză de atac pentru următoarele două atacuri. Primul atac îi reface 20/30/40 (Nivel 1/7/13) energie, iar cel de-al doilea 10/15/20 (Nivel 1/7/13) energie.",
+            "markup": "Abilitățile lui Lee Sin îi oferă <attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number> viteză de atac</attackSpeed> pentru următoarele două atacuri. Primul atac îi reface <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Nivel 1/7/13)</number> energie</keywordMajor>, iar cel de-al doilea <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Nivel 1/7/13)</number> energie</keywordMajor>.",
+            "values": {
+                "FirstHitEnergyMult": [
+                    2
+                ],
+                "PassiveAS": [
+                    40
+                ]
+            },
+            "formulas": {
+                "EnergyReturn": {
+                    "text": "10/15/20 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TTFirstHitEnergy": {
+                    "text": "20/30/40 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "PassiveAS": [
+                            50
+                        ]
+                    },
+                    "description": "Abilitățile lui Lee Sin îi oferă 50% viteză de atac pentru următoarele două atacuri. Primul atac îi reface 20/30/40 (Nivel 1/7/13) energie, iar cel de-al doilea 10/15/20 (Nivel 1/7/13) energie.",
+                    "markup": "Abilitățile lui Lee Sin îi oferă <attackSpeed><number of=\"PassiveAS\" unit=\"%\">50%</number> viteză de atac</attackSpeed> pentru următoarele două atacuri. Primul atac îi reface <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Nivel 1/7/13)</number> energie</keywordMajor>, iar cel de-al doilea <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Nivel 1/7/13)</number> energie</keywordMajor>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeeSinQOne",
+            "name": "Undă sonică / Lovitură rezonantă",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinq1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energie",
+            "range": [
+                1100
+            ],
+            "summary": "Undă sonică: pentru a-și depista inamicii, Lee Sin proiectează o undă sonică discordantă care-i provoacă daune fizice primului inamic pe care îl întâlnește. Dacă ''Unda sonică'' lovește un inamic, Lee Sin poate folosi ''Lovitura rezonantă'' în decurs de 3 secunde.\nLovitură rezonantă: Lee Sin se năpustește asupra inamicului lovit de ''Unda sonică'' și îi provoacă daune fizice în funcție de viața lipsă a țintei.",
+            "description": "Lee Sin proiectează o undă sonică discordantă, provocându-i 60/90/120/150/180 (+90% AD bonus) daune fizice primului inamic lovit, primind ''viziune supranaturală'' asupra acestuia și putând să refolosească abilitatea în următoarele 3 secunde.\nRefolosire: Lee Sin se năpustește spre inamicul lovit de unda sonică, provocându-i între 60/90/120/150/180 (+90% AD bonus) și 120/180/240/300/360 (+180% AD bonus) daune fizice, valoare ce crește în funcție de viața lipsă a țintei.",
+            "markup": "Lee Sin proiectează o undă sonică discordantă, provocându-i <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% AD bonus)</number> daune fizice</physicalDamage> primului inamic lovit, primind <keywordStealth>''viziune supranaturală''</keywordStealth> asupra acestuia și putând să <recast>refolosească</recast> abilitatea în următoarele <number of=\"ReactivateTime\">3</number> secunde.<br><br><recast>Refolosire</recast>: Lee Sin se năpustește spre inamicul lovit de unda sonică, provocându-i între <physicalDamage><number of=\"RecastDamage\">60/90/120/150/180 (+90% AD bonus)</number> și <number of=\"EmpoweredDamage\">120/180/240/300/360 (+180% AD bonus)</number> daune fizice</physicalDamage>, valoare ce crește în funcție de viața lipsă a țintei.",
+            "levelUp": [
+                {
+                    "name": "Daune ''Undă sonică''",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Daune de bază minime ''Lovitură rezonantă''",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Daune de bază maxime ''Lovitură rezonantă''",
+                    "text": "120/180/240/300/360"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "CherryBonusHaste": [
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "Q1ADRatio": [
+                    0.9
+                ],
+                "Q1BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2ADRatio": [
+                    0.9
+                ],
+                "Q2BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2MaxMissingHealthMod": [
+                    1
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "120/180/240/300/360 (+180% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% AD bonus",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "60/90/120/150/180 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "Q2BaseDamage": [
+                            80,
+                            120,
+                            160,
+                            200,
+                            240
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "160/240/320/400/480 (+180% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        160,
+                                        240,
+                                        320,
+                                        400,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "180% AD bonus",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecastDamage": {
+                            "text": "80/120/160/200/240 (+90% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% AD bonus",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin proiectează o undă sonică discordantă, provocându-i 60/90/120/150/180 (+90% AD bonus) daune fizice primului inamic lovit, primind ''viziune supranaturală'' asupra acestuia și putând să refolosească abilitatea în următoarele 3 secunde.\nRefolosire: Lee Sin se năpustește spre inamicul lovit de unda sonică, provocându-i între 80/120/160/200/240 (+90% AD bonus) și 160/240/320/400/480 (+180% AD bonus) daune fizice, valoare ce crește în funcție de viața lipsă a țintei.",
+                    "markup": "Lee Sin proiectează o undă sonică discordantă, provocându-i <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% AD bonus)</number> daune fizice</physicalDamage> primului inamic lovit, primind <keywordStealth>''viziune supranaturală''</keywordStealth> asupra acestuia și putând să <recast>refolosească</recast> abilitatea în următoarele <number of=\"ReactivateTime\">3</number> secunde.<br><br><recast>Refolosire</recast>: Lee Sin se năpustește spre inamicul lovit de unda sonică, provocându-i între <physicalDamage><number of=\"RecastDamage\">80/120/160/200/240 (+90% AD bonus)</number> și <number of=\"EmpoweredDamage\">160/240/320/400/480 (+180% AD bonus)</number> daune fizice</physicalDamage>, valoare ce crește în funcție de viața lipsă a țintei."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeeSinWOne",
+            "name": "Salvare / Voință de fier",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinw1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energie",
+            "range": [
+                700
+            ],
+            "summary": "''Salvare'': Lee Sin sare în ajutorul unui aliat-țintă și își creează un scut. Dacă aliatul este un campion, și acesta primește un scut. După ce folosește ''Salvare'', Lee Sin poate activa ''Voința de fier''.\n''Voință de fier'': Datorită pregătirii sale intense, Lee Sin este foarte priceput în luptă. Lee Sin primește omni-vampirism.",
+            "description": "Lee Sin se năpustește spre un aliat sau o gardă. Dacă ținta este un campion, Lee Sin se protejează pe el și pe acesta cu un scut în valoare de 60/105/150/195/240 (+80% AP) timp de 2 secunde. Lee Sin poate refolosi abilitatea în următoarele 3 secunde.\nRefolosire: Lee Sin primește 10/14/18/22/26% omni-vampirism timp de 4 secunde.",
+            "markup": "Lee Sin se năpustește spre un aliat sau o gardă. Dacă ținta este un campion, Lee Sin se protejează pe el și pe acesta cu un <shield>scut în valoare de <number of=\"ShieldAmount\">60/105/150/195/240 (+80% AP)</number></shield> timp de <number of=\"ShieldDuration\">2</number> secunde. Lee Sin poate <recast>refolosi</recast> abilitatea în următoarele <number of=\"W1ReactivateTime\">3</number> secunde.<br><br><recast>Refolosire:</recast> Lee Sin primește <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> omni-vampirism timp de <number of=\"LifestealAndSpellVampTime\">4</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Absorbție scut la Salvare",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "% omni-vampirism ''Voință de fier''",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "LifestealAndSpellVampTime": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldValue": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "W1CooldownRecovered": [
+                    0.5
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "60/105/150/195/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LifestealAndSpellVamp": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ],
+                        "ShieldValue": [
+                            70,
+                            140,
+                            210,
+                            280,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "70/140/210/280/350 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210,
+                                        280,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin se năpustește spre un aliat sau o gardă. Dacă ținta este un campion, Lee Sin se protejează pe el și pe acesta cu un scut în valoare de 70/140/210/280/350 (+80% AP) timp de 2 secunde. Lee Sin poate refolosi abilitatea în următoarele 3 secunde.\nRefolosire: Lee Sin primește 15/20/25/30/35% omni-vampirism timp de 4 secunde.",
+                    "markup": "Lee Sin se năpustește spre un aliat sau o gardă. Dacă ținta este un campion, Lee Sin se protejează pe el și pe acesta cu un <shield>scut în valoare de <number of=\"ShieldAmount\">70/140/210/280/350 (+80% AP)</number></shield> timp de <number of=\"ShieldDuration\">2</number> secunde. Lee Sin poate <recast>refolosi</recast> abilitatea în următoarele <number of=\"W1ReactivateTime\">3</number> secunde.<br><br><recast>Refolosire:</recast> Lee Sin primește <number of=\"LifestealAndSpellVamp\" unit=\"%\">15/20/25/30/35%</number> omni-vampirism timp de <number of=\"LifestealAndSpellVampTime\">4</number> secunde."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldValue": [
+                            140,
+                            200,
+                            260,
+                            320,
+                            380
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "140/200/260/320/380 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        200,
+                                        260,
+                                        320,
+                                        380
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin se năpustește spre un aliat sau o gardă. Dacă ținta este un campion, Lee Sin se protejează pe el și pe acesta cu un scut în valoare de 140/200/260/320/380 (+80% AP) timp de 2 secunde. Lee Sin poate refolosi abilitatea în următoarele 3 secunde.\nRefolosire: Lee Sin primește 10/14/18/22/26% omni-vampirism timp de 4 secunde.",
+                    "markup": "Lee Sin se năpustește spre un aliat sau o gardă. Dacă ținta este un campion, Lee Sin se protejează pe el și pe acesta cu un <shield>scut în valoare de <number of=\"ShieldAmount\">140/200/260/320/380 (+80% AP)</number></shield> timp de <number of=\"ShieldDuration\">2</number> secunde. Lee Sin poate <recast>refolosi</recast> abilitatea în următoarele <number of=\"W1ReactivateTime\">3</number> secunde.<br><br><recast>Refolosire:</recast> Lee Sin primește <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> omni-vampirism timp de <number of=\"LifestealAndSpellVampTime\">4</number> secunde."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeeSinEOne",
+            "name": "Cutremur / Vlăguire",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesine1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energie",
+            "range": [
+                450
+            ],
+            "summary": "Cutremur: Lee Sin izbește pământul și propagă o undă de șoc care dezvăluie unitățile inamice lovite și le provoacă daune magice. Dacă abilitatea lovește un inamic, Lee Sin poate folosi ''Vlăguirea''.\nVlăguire: Lee Sin reduce viteza de mișcare a inamicilor loviți de ''Cutremur''. Aceasta se reface treptat de-a lungul intervalului.",
+            "description": "Lee Sin izbește pământul și propagă o undă de șoc care dezvăluie unitățile inamice lovite timp de 4 secunde și le provoacă 35/60/85/110/135 (+90% AD) daune magice. Dacă abilitatea lovește un inamic, Lee Sin o poate refolosi în următoarele 3 secunde.\nRefolosire: Lee Sin încetinește inamicii din apropiere loviți de unda de șoc cu 35/45/55/65/75%, valoare ce scade de-a lungul a 4 secunde.",
+            "markup": "Lee Sin izbește pământul și propagă o undă de șoc care dezvăluie unitățile inamice lovite timp de <number of=\"SlowDuration\">4</number> secunde și le provoacă <magicDamage><number of=\"InitialDamage\">35/60/85/110/135 (+90% AD)</number> daune magice</magicDamage>. Dacă abilitatea lovește un inamic, Lee Sin o poate <recast>refolosi</recast> în următoarele <number of=\"ReactivateTime\">3</number> secunde.<br><br><recast>Refolosire:</recast> Lee Sin <status>încetinește</status> inamicii din apropiere loviți de unda de șoc cu <number of=\"SlowAmount\" unit=\"%\">35/45/55/65/75%</number>, valoare ce scade de-a lungul a <number of=\"SlowDuration\">4</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune ''Cutremur''",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Viteză de mișcare ''Vlăguire''",
+                    "text": "35/45/55/65/75%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/60/85/110/135 (+90% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% AD",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "E1Damage": [
+                            55,
+                            90,
+                            125,
+                            160,
+                            195
+                        ],
+                        "SlowAmount": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "55/90/125/160/195 (+90% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        90,
+                                        125,
+                                        160,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "90% AD",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin izbește pământul și propagă o undă de șoc care dezvăluie unitățile inamice lovite timp de 4 secunde și le provoacă 55/90/125/160/195 (+90% AD) daune magice. Dacă abilitatea lovește un inamic, Lee Sin o poate refolosi în următoarele 3 secunde.\nRefolosire: Lee Sin încetinește inamicii din apropiere loviți de unda de șoc cu 40/50/60/70/80%, valoare ce scade de-a lungul a 4 secunde.",
+                    "markup": "Lee Sin izbește pământul și propagă o undă de șoc care dezvăluie unitățile inamice lovite timp de <number of=\"SlowDuration\">4</number> secunde și le provoacă <magicDamage><number of=\"InitialDamage\">55/90/125/160/195 (+90% AD)</number> daune magice</magicDamage>. Dacă abilitatea lovește un inamic, Lee Sin o poate <recast>refolosi</recast> în următoarele <number of=\"ReactivateTime\">3</number> secunde.<br><br><recast>Refolosire:</recast> Lee Sin <status>încetinește</status> inamicii din apropiere loviți de unda de șoc cu <number of=\"SlowAmount\" unit=\"%\">40/50/60/70/80%</number>, valoare ce scade de-a lungul a <number of=\"SlowDuration\">4</number> secunde."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeeSinR",
+            "name": "Furia dragonului",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                85,
+                60
+            ],
+            "costText": "Fără cost",
+            "range": [
+                375
+            ],
+            "summary": "Lee Sin aplică o puternică lovitură de picior circulară, proiectându-și inamicul în spate și provocând daune fizice atât celui lovit direct, cât și celor pe care-i lovește acesta în cădere. Inamicii de care se izbește cel lovit de Lee Sin sunt proiectați în aer pentru scurt timp. Cel care l-a învățat tehnica este Jesse Perring, deși Lee Sin nu scoate jucătorii de pe hartă.",
+            "description": "Lee Sin execută o lovitură de picior circulară, care aruncă în spate un campion inamic și îi provoacă 150/350/550 (+200% AD bonus) daune fizice.\nInamicii de care se izbește ținta sunt aruncați în sus pentru scurt timp și suferă daune fizice în valoare de 150/350/550 (+200% AD bonus) plus 12/15/18% din viața bonus a țintei inițiale.",
+            "details": "Ținta este țintuită pe durata timpului de pregătire.",
+            "markup": "Lee Sin execută o lovitură de picior circulară, care <status>aruncă în spate</status> un campion inamic și îi provoacă <physicalDamage><number of=\"Damage\">150/350/550 (+200% AD bonus)</number> daune fizice</physicalDamage>.<br><br>Inamicii de care se izbește ținta sunt <status>aruncați în sus</status> pentru scurt timp și suferă <physicalDamage>daune fizice în valoare de <number of=\"Damage\">150/350/550 (+200% AD bonus)</number> plus <number of=\"PercentHPCarryThrough\" unit=\"%\">12/15/18%</number> din viața bonus a țintei inițiale</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "150/350/550"
+                },
+                {
+                    "name": "Daune bonus în funcție de viață",
+                    "text": "12/15/18%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "110/85/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    350,
+                    550
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/350/550 (+200% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                350,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% AD bonus",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

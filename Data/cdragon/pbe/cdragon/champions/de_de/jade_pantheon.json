@@ -1,0 +1,642 @@
+{
+    "id": 60080,
+    "alias": "Jade_Pantheon",
+    "name": "Pantheon",
+    "title": "Der Meister der Kriegskunst",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60080.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.9,
+        "attackDamage": 53.600002,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 150,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.95,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 87,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 244,
+        "manaPerLevel": 34,
+        "manaRegen": 1.4100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 175,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PantheonPassive",
+            "name": "Ägidenschutz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_aoz.png",
+            "ranks": 1,
+            "summary": "Nach jedem 4. Angriff oder gewirkter Fähigkeit erhält Pantheon Schutz vor dem nächsten Angriff.",
+            "description": "Pantheon erhält nach einigen Angriffen oder Fähigkeitsaktivierungen Schutz vor dem nächsten normalen Angriff oder Turmangriff.",
+            "details": "Nach jedem 4. Angriff oder gewirkter Fähigkeit erhält Pantheon Schutz vor dem nächsten Angriff.\nPantheon blockt nur Schaden, der 40–100 (Stufe 1–18) Vorabzugsschaden übersteigt.\nPantheon kann Angriffe von Champions, Türmen, Vasallen oder Monstern blocken.",
+            "values": {
+                "AttacksRequired": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{3499c457}": {
+                    "text": "40–100 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                43.5294,
+                                47.0588,
+                                50.5882,
+                                54.1176,
+                                57.6471,
+                                61.1765,
+                                64.7059,
+                                68.2353,
+                                71.7647,
+                                75.2941,
+                                78.8235,
+                                82.3529,
+                                85.8824,
+                                89.4118,
+                                92.9412,
+                                96.4706,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PantheonQ",
+            "name": "Speerwurf",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_spearshot.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon schleudert seinen Speer auf einen Gegner und verursacht Schaden.",
+            "description": "Pantheon schleudert seinen Speer auf einen Gegner und verursacht 65/105/145/185/225 (+140% zusätzlicher Angriffsschaden) normalen Schaden.",
+            "details": "Elegant, schlicht, perfekt …",
+            "markup": "Pantheon schleudert seinen Speer auf einen Gegner und verursacht <physicalDamage><number of=\"TotalDamage\">65/105/145/185/225 (+140% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "65/105/145/185/225"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "BonusADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/105/145/185/225 (+140% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_PantheonQ",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PantheonW",
+            "name": "Ägide von Zeonia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_leapbash.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon springt zu einem Gegner, schlägt ihn mit seinem Schild und betäubt ihn dadurch. Nach dem Angriff macht sich Pantheon bereit, den nächsten Angriff zu blocken.",
+            "description": "Pantheon springt zu dem anvisierten Gegner, fügt ihm 50/75/100/125/150 (+100% AP) magischen Schaden zu und betäubt ihn 1 Sekunde(n) lang. Pantheon setzt außerdem seinen Ägidenschutz sofort zurück.",
+            "markup": "Pantheon springt zu dem anvisierten Gegner, fügt ihm <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+100% AP)</number> magischen Schaden</magicDamage> zu und <status>betäubt</status> ihn <number of=\"StunDuration\">1</number> Sekunde(n) lang. Pantheon setzt außerdem seinen <spellName>Ägidenschutz</spellName> sofort zurück.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PantheonE",
+            "name": "Herzsucher-Schlag",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_hss.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Pantheon konzentriert sich und führt dann schnelle Schläge in den Bereich vor sich aus, wobei alle Champions erhöhten Schaden erleiden. Pantheon sieht zudem die verwundbaren Stellen der Gegner deutlich vor sich, wodurch er verwundete Gegner immer kritisch trifft.",
+            "description": "Passiv: Speerwurf, Herzsucher-Schlag und Pantheons normale Angriffe treffen Ziele mit weniger als 15% Leben kritisch.\nAktiv: Pantheon kanalisiert und führt 3 schnelle Hiebe in den Bereich vor sich aus, die pro Hieb 26/46/66/86/106 (+120% zusätzlicher Angriffsschaden) normalen Schaden verursachen (insgesamt 78/138/198/258/318 (+360% zusätzlicher Angriffsschaden)).",
+            "details": "Vasallen erleiden 50% weniger Schaden.",
+            "markup": "<spellPassive>Passiv:</spellPassive> <spellName>Speerwurf</spellName>, <spellName>Herzsucher-Schlag</spellName> und Pantheons normale Angriffe treffen Ziele mit weniger als <number of=\"PassiveCritThreshold\" times=\"100\" unit=\"%\">15%</number> Leben kritisch.<br><br><spellActive>Aktiv:</spellActive> Pantheon kanalisiert und führt <number of=\"NumberOfStrikes\">3</number> schnelle Hiebe in den Bereich vor sich aus, die pro Hieb <physicalDamage><number of=\"TotalDamage\">26/46/66/86/106 (+120% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursachen (insgesamt <physicalDamage><number of=\"{442d07f7}\">78/138/198/258/318 (+360% zusätzlicher Angriffsschaden)</number></physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "26/46/66/86/106"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    26,
+                    46,
+                    66,
+                    86,
+                    106
+                ],
+                "MinionDamageReduction": [
+                    0.5
+                ],
+                "NumberOfStrikes": [
+                    3
+                ],
+                "PassiveCritThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "26/46/66/86/106 (+120% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                26,
+                                46,
+                                66,
+                                86,
+                                106
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "78/138/198/258/318 (+360% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                78,
+                                138,
+                                198,
+                                258,
+                                318
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "360% zusätzlicher Angriffsschaden",
+                            "values": [
+                                3.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                1.5
+            ],
+            "displayRange": [
+                400
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PantheonR",
+            "name": "Großer Himmelssturz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_grandskyfall.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Pantheon sammelt sich und springt dann hoch in die Luft auf einen Zielort zu, wobei er alle Gegner in diesem Bereich trifft. Je näher ein Gegner dabei an Pantheons Zielort steht, desto mehr Schaden erleidet er.",
+            "description": "Pantheon sammelt seine Kräfte und springt dann hoch in die Luft, um ein paar Sekunden später im gewählten Bereich zu landen. Dort verursacht er bis zu 400/700/1000 (+100% AP) magischen Schaden bei Einheiten im Zentrum (am Rand nur 200/350/500 (+50% AP) magischen Schaden) und verlangsamt sie 1 Sekunde lang um 35%.",
+            "markup": "Pantheon sammelt seine Kräfte und springt dann hoch in die Luft, um ein paar Sekunden später im gewählten Bereich zu landen. Dort verursacht er bis zu <magicDamage><number of=\"MaxDamage\">400/700/1000 (+100% AP)</number> magischen Schaden</magicDamage> bei Einheiten im Zentrum (am Rand nur <magicDamage><number of=\"MinDamage\">200/350/500 (+50% AP)</number> magischen Schaden</magicDamage>) und <status>verlangsamt</status> sie <number of=\"SlowDuration\">1</number> Sekunde lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "400/700/1000"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    400,
+                    700,
+                    1000
+                ],
+                "CenterRadius": [
+                    250
+                ],
+                "EdgeDamageReduction": [
+                    0.5
+                ],
+                "ManaRefund": [
+                    0.65
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "UltimateRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "400/700/1000 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                400,
+                                700,
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "200/350/500 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "channel": [
+                5
+            ],
+            "castRange": [
+                5500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Stürmer",
+        "Duellant"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PantheonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PantheonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_PantheonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,955 @@
+{
+    "id": 101,
+    "alias": "Xerath",
+    "name": "زيراث",
+    "title": "الدجال الصاعد",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/101.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 106,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 22,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "XerathAscended2",
+            "name": "دفقة المانا",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_passive1.png",
+            "ranks": 1,
+            "summary": "تعيد هجمات زيراث الأساسية المانا بشكل دوري. كلما قتل زيراث وحدة ما، تتقلص فترة التبريد هذه.",
+            "description": "كل 16 ثانية، يستعيد هجوم زيراث التالي ضد بطل 60–390 (المستوى 1–18) مانا. يستعيد 30–195 (المستوى 1–18) مانا إذا هاجم الأتباع أو وحوش الأدغال أو الأبنية.\nكلما قتل زيراث وحدة ما، تتقلص فترة التبريد هذه بمقدار 3.5ث.",
+            "markup": "كل 16 ثانية، يستعيد هجوم زيراث التالي ضد بطل <scaleMana><number of=\"ChampionManaRestoreTT\">60–390 (المستوى 1–18)</number> مانا</scaleMana>. يستعيد <scaleMana><number of=\"MinionManaRestoreTT\">30–195 (المستوى 1–18)</number> مانا</scaleMana> إذا هاجم الأتباع أو وحوش الأدغال أو الأبنية.<br><br>كلما قتل زيراث وحدة ما، تتقلص فترة التبريد هذه بمقدار <number of=\"CooldownKillRefund\">3.5</number>ث.",
+            "values": {
+                "CooldownKillRefund": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "ChampionManaRestoreTT": {
+                    "text": "60–390 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                66,
+                                72,
+                                84,
+                                96,
+                                108,
+                                126,
+                                144,
+                                162,
+                                180,
+                                204,
+                                228,
+                                252,
+                                276,
+                                300,
+                                330,
+                                360,
+                                390
+                            ]
+                        }
+                    ]
+                },
+                "MinionManaRestoreTT": {
+                    "text": "30–195 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                33,
+                                36,
+                                42,
+                                48,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                102,
+                                114,
+                                126,
+                                138,
+                                150,
+                                165,
+                                180,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "XerathArcanopulseChargeUp",
+            "name": "نبضة غامضة",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 المانا",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                750
+            ],
+            "summary": "تطلق شعاع طاقة بعيد المدى، فيلحق ضرر السحر بكل الأهداف المصابة.",
+            "description": "بدء الشحن: زيراث يبدأ شحن شعاع طاقته الغامضة، ما يبطئ سرعته تدريجيًا وصولًا إلى 50%.\nإطلاق: يطلق زيراث الشعاع، فيلحق 70/110/150/190/230 (+90% قوة القدرة) ضرر سحر.. كلما زادت مدة الشحن، زاد نطاق الإطلاق.",
+            "details": "إن لم يطلق زيراث الشعاع، تُعوض نصف التكلفة.",
+            "markup": "<charge>بدء الشحن:</charge> زيراث يبدأ شحن شعاع طاقته الغامضة، ما <status>يبطئ</status> سرعته تدريجيًا وصولًا إلى 50%. <br><br><release>إطلاق:</release> يطلق زيراث الشعاع، فيلحق <magicDamage><number of=\"TooltipTotalDamage\">70/110/150/190/230 (+90% قوة القدرة)</number> ضرر سحر.</magicDamage>. كلما زادت مدة الشحن، زاد نطاق الإطلاق.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "ChargeTime": [
+                    4
+                ],
+                "ManaRefundFail": [
+                    0.5
+                ],
+                "RampingSlow": [
+                    0.1
+                ],
+                "RangeGrowthMult": [
+                    1.5
+                ],
+                "RectangleWidth": [
+                    145
+                ],
+                "StartRangePercent": [
+                    0.5
+                ],
+                "StartingSelfSlow": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/110/150/190/230 (+90% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% قوة القدرة",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ]
+                    },
+                    "formulas": {
+                        "TooltipTotalDamage": {
+                            "text": "100/140/180/220/260 (+90% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% قوة القدرة",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "بدء الشحن: زيراث يبدأ شحن شعاع طاقته الغامضة، ما يبطئ سرعته تدريجيًا وصولًا إلى 50%.\nإطلاق: يطلق زيراث الشعاع، فيلحق 100/140/180/220/260 (+90% قوة القدرة) ضرر سحر.. كلما زادت مدة الشحن، زاد نطاق الإطلاق.",
+                    "markup": "<charge>بدء الشحن:</charge> زيراث يبدأ شحن شعاع طاقته الغامضة، ما <status>يبطئ</status> سرعته تدريجيًا وصولًا إلى 50%. <br><br><release>إطلاق:</release> يطلق زيراث الشعاع، فيلحق <magicDamage><number of=\"TooltipTotalDamage\">100/140/180/220/260 (+90% قوة القدرة)</number> ضرر سحر.</magicDamage>. كلما زادت مدة الشحن، زاد نطاق الإطلاق."
+                }
+            },
+            "castTime": 0.005,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                750
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "XerathArcaneBarrage2",
+            "name": "عين الدمار",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "تستدعي وابلًا من الطاقة السحرية، مما يبطئ كل الأعداء في منطقة معينة ويلحق بهم ضرر سحر. تتلقى الأهداف في الوسط المزيد من الضرر وتأثير إبطاء أقوى.",
+            "description": "تستدعي زيراث دفقة من طاقة غامضة، فتلحق 50/85/120/155/190 (+65% قوة القدرة) ضرر سحر وتسبب إبطاء العدو بنسبة 25% لمدة 2.5ث. الأعداء في المنتصف يتلقون 83.35/141.7/200/258.39/316.73 (+108.36% قوة القدرة) ضرر سحر ويتعرضون إلى الإبطاء بنسبة 60/65/70/75/80% لمدة 2.5ث.",
+            "details": "الإبطاء المُعزّز يتلاشى ليصل إلى 25%.",
+            "markup": "تستدعي زيراث دفقة من طاقة غامضة، فتلحق <magicDamage><number of=\"TotalDamage\">50/85/120/155/190 (+65% قوة القدرة)</number> ضرر سحر</magicDamage> وتسبب <status>إبطاء</status> العدو بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number> لمدة <number of=\"SlowDuration\">2.5</number>ث. الأعداء في المنتصف يتلقون <magicDamage><number of=\"SweetSpotTotalDamage\">83.35/141.7/200/258.39/316.73 (+108.36% قوة القدرة)</number> ضرر سحر</magicDamage> ويتعرضون إلى <status>الإبطاء</status> بنسبة <number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> لمدة <number of=\"SlowDuration\">2.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "الحد الأقصى للإبطاء",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "DamageDelay": [
+                    0.5
+                ],
+                "MultiplicativeSlowDecayRate": [
+                    0.8
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SweetSpotMultiplier": [
+                    1.667
+                ],
+                "SweetSpotSlowAmount": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "SweetSpotTotalDamage": {
+                    "text": "83.35/141.7/200/258.39/316.73 (+108.36% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                83.35,
+                                141.695,
+                                200.04,
+                                258.385,
+                                316.73
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "108.36% قوة القدرة",
+                            "values": [
+                                1.08355
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+65% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% قوة القدرة",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "SweetSpotTotalDamage": {
+                            "text": "150/208.38/266.72/325.07/383.41 (+108.36% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150.03,
+                                        208.375,
+                                        266.72,
+                                        325.065,
+                                        383.41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108.36% قوة القدرة",
+                                    "values": [
+                                        1.08355
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+65% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% قوة القدرة",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تستدعي زيراث دفقة من طاقة غامضة، فتلحق 90/125/160/195/230 (+65% قوة القدرة) ضرر سحر وتسبب إبطاء العدو بنسبة 40% لمدة 2.5ث. الأعداء في المنتصف يتلقون 150/208.38/266.72/325.07/383.41 (+108.36% قوة القدرة) ضرر سحر ويتعرضون إلى الإبطاء بنسبة 60/65/70/75/80% لمدة 2.5ث.",
+                    "markup": "تستدعي زيراث دفقة من طاقة غامضة، فتلحق <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+65% قوة القدرة)</number> ضرر سحر</magicDamage> وتسبب <status>إبطاء</status> العدو بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> لمدة <number of=\"SlowDuration\">2.5</number>ث. الأعداء في المنتصف يتلقون <magicDamage><number of=\"SweetSpotTotalDamage\">150/208.38/266.72/325.07/383.41 (+108.36% قوة القدرة)</number> ضرر سحر</magicDamage> ويتعرضون إلى <status>الإبطاء</status> بنسبة <number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> لمدة <number of=\"SlowDuration\">2.5</number>ث."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "XerathMageSpear",
+            "name": "الكرة الصادمة",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                1050
+            ],
+            "summary": "تلحق ضرر السحر بأحد الأعداء وتصعقه.",
+            "description": "يطلق زيراث بلورة من السحر الخالص، تصعق أول عدو تصيبه لمدة تصل إلى 2.25 ثوان بحسب المسافة التي قطعتها، وتلحق 70/100/130/160/190 (+45% قوة القدرة) ضرر سحر.",
+            "details": "تبلغ أدنى مدة الصعق 0.75 ثانية.",
+            "markup": "يطلق زيراث بلورة من السحر الخالص، <status>تصعق</status> أول عدو تصيبه لمدة تصل إلى <number of=\"MaxStunDuration\">2.25</number> ثوان بحسب المسافة التي قطعتها، وتلحق <magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxStunDuration": [
+                    2.25
+                ],
+                "MinStunDuration": [
+                    0.75
+                ],
+                "Range": [
+                    1125
+                ],
+                "StunScaling_RoughAverageWillBeThisNumber_Every100RangeForTheAdditionalStun_AddedTo_5_": [
+                    0.17
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/100/130/160/190 (+45% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% قوة القدرة",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxStunDuration": [
+                            2.5
+                        ],
+                        "MinStunDuration": [
+                            1.25
+                        ]
+                    },
+                    "description": "يطلق زيراث بلورة من السحر الخالص، تصعق أول عدو تصيبه لمدة تصل إلى 2.5 ثوان بحسب المسافة التي قطعتها، وتلحق 70/100/130/160/190 (+45% قوة القدرة) ضرر سحر.",
+                    "markup": "يطلق زيراث بلورة من السحر الخالص، <status>تصعق</status> أول عدو تصيبه لمدة تصل إلى <number of=\"MaxStunDuration\">2.5</number> ثوان بحسب المسافة التي قطعتها، وتلحق <magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% قوة القدرة)</number> ضرر سحر</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "XerathMageSpearMissile",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "XerathLocusOfPower2",
+            "name": "الطقوس السحرية",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                5000
+            ],
+            "summary": "يثبت زيراث في مكانه ويكسب العديد من تأثيرات الوابل بعيد المدى.",
+            "description": "يرتقي زيراث إلى هيئته الحقيقية، ويقوم بالتحضير لمدة 10ث. خلال هذا الوقت، يمكنه إعادة الإلقاء حتى 4/5/6 من المرات.\nإعادة الإلقاء: يطلق زيراث قذيفة مدفعية سحرية، تلحق 170/220/270 (+45% قوة القدرة) ضرر سحر. لكل بطل يتم إصابته، تلحق القذيفة المدفعية 20/25/30 (+5% قوة القدرة) ضرر سحر إضافيًا.",
+            "details": "إذا لم يفعّل زيراث إعادة الإلقاء مطلقًا، يتم تقليص فترة تبريد هذه القدرة بنسبة 50%.",
+            "markup": "يرتقي زيراث إلى هيئته الحقيقية، ويقوم بالتحضير لمدة <number of=\"Duration\">10</number>ث. خلال هذا الوقت، يمكنه <recast>إعادة الإلقاء</recast> حتى <number of=\"NumberOfShots\">4/5/6</number> من المرات.<br><br><recast>إعادة الإلقاء:</recast> يطلق زيراث قذيفة مدفعية سحرية، تلحق <magicDamage><number of=\"TooltipTotalDamage\">170/220/270 (+45% قوة القدرة)</number> ضرر سحر</magicDamage>. لكل بطل يتم إصابته، تلحق القذيفة المدفعية <magicDamage><number of=\"RampDamageCalc\">20/25/30 (+5% قوة القدرة)</number> ضرر سحر</magicDamage> إضافيًا.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "170/220/270"
+                },
+                {
+                    "name": "عدد الرميات",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "ضرر إضافي متعاقب",
+                    "text": "20/25/30"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    200
+                ],
+                "BaseDamage": [
+                    170,
+                    220,
+                    270
+                ],
+                "CDPerShot": [
+                    0.6
+                ],
+                "Duration": [
+                    10
+                ],
+                "FailCastRefund": [
+                    0.5
+                ],
+                "NumberOfShots": [
+                    4,
+                    5,
+                    6
+                ],
+                "RampBaseDamage": [
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "RampDamageCalc": {
+                    "text": "20/25/30 (+5% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% قوة القدرة",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TooltipTotalDamage": {
+                    "text": "170/220/270 (+45% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% قوة القدرة",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            250,
+                            300,
+                            350
+                        ],
+                        "RampBaseDamage": [
+                            30,
+                            35,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RampDamageCalc": {
+                            "text": "30/35/40 (+5% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% قوة القدرة",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipTotalDamage": {
+                            "text": "250/300/350 (+45% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        250,
+                                        300,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% قوة القدرة",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يرتقي زيراث إلى هيئته الحقيقية، ويقوم بالتحضير لمدة 10ث. خلال هذا الوقت، يمكنه إعادة الإلقاء حتى 4/5/6 من المرات.\nإعادة الإلقاء: يطلق زيراث قذيفة مدفعية سحرية، تلحق 250/300/350 (+45% قوة القدرة) ضرر سحر. لكل بطل يتم إصابته، تلحق القذيفة المدفعية 30/35/40 (+5% قوة القدرة) ضرر سحر إضافيًا.",
+                    "markup": "يرتقي زيراث إلى هيئته الحقيقية، ويقوم بالتحضير لمدة <number of=\"Duration\">10</number>ث. خلال هذا الوقت، يمكنه <recast>إعادة الإلقاء</recast> حتى <number of=\"NumberOfShots\">4/5/6</number> من المرات.<br><br><recast>إعادة الإلقاء:</recast> يطلق زيراث قذيفة مدفعية سحرية، تلحق <magicDamage><number of=\"TooltipTotalDamage\">250/300/350 (+45% قوة القدرة)</number> ضرر سحر</magicDamage>. لكل بطل يتم إصابته، تلحق القذيفة المدفعية <magicDamage><number of=\"RampDamageCalc\">30/35/40 (+5% قوة القدرة)</number> ضرر سحر</magicDamage> إضافيًا."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "missiles": [
+                {
+                    "spell": "XerathLocusPulse",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "بعيد المدى",
+        "تأثير منطقة"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01826
+        },
+        {
+            "position": "UTILITY",
+            "share": 0.01401
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

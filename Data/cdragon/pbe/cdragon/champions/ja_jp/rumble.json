@@ -1,0 +1,943 @@
+{
+    "id": 68,
+    "alias": "Rumble",
+    "name": "ランブル",
+    "title": "戦慄の機甲兵",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/68.png",
+    "resource": "ヒート",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.85,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.55,
+        "mana": 150,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RumbleHeatSystem",
+            "name": "ポンコツタイタン",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_junkyardtitan1.png",
+            "ranks": 1,
+            "summary": "スキルを使用するたび、ヒートが溜まっていく。ヒートゲージが50%に達すると「デンジャーゾーン」に突入し、すべての通常スキルに追加効果が付与される。100%に達すると「オーバーヒート」し、攻撃速度が増加して通常攻撃に追加ダメージがつくが、数秒間スキルを使えなくなる。",
+            "description": "スキルを使用すると、ヒートが溜まっていく。50ヒート以上になると「デンジャーゾーン」に入り、通常スキルが追加効果を獲得する。150ヒートになると4秒間オーバーヒートする。\nオーバーヒート中は自身がサイレンス効果を受けるが、攻撃速度が30–100% (レベル 1–18)増加し、通常攻撃が5–40 (レベル 1–18) (+25% 魔力) + 最大体力の4%の魔法ダメージを追加で与えるようになる。\n最大体力に応じたダメージは、モンスターには90–175 (レベル 1–18)ダメージが上限となる。",
+            "markup": "スキルを使用すると、<keywordMajor>ヒート</keywordMajor>が溜まっていく。<keywordMajor><number of=\"DangerZoneHeat\">50</number>ヒート</keywordMajor>以上になると<keywordMajor>「デンジャーゾーン」</keywordMajor>に入り、通常スキルが追加効果を獲得する。<keywordMajor><number of=\"OverheatingHeat\">150</number>ヒート</keywordMajor>になると<number of=\"OverheatDuration\">4</number>秒間オーバーヒートする。<br><br>オーバーヒート中は自身が<status>サイレンス効果</status>を受けるが、<attackSpeed>攻撃速度が<number of=\"OverheatAS\" times=\"100\" unit=\"%\">30–100% (レベル 1–18)</number></attackSpeed>増加し、通常攻撃が<magicDamage><number of=\"TotalBaseDamage\">5–40 (レベル 1–18) (+25% 魔力)</number> + 最大体力の<number of=\"OverheatPercBonusDamage\" times=\"100\" unit=\"%\">4%</number>の魔法ダメージ</magicDamage>を追加で与えるようになる。<br><br><rules>最大体力に応じたダメージは、モンスターには<number of=\"MonsterCapScaling\">90–175 (レベル 1–18)</number>ダメージが上限となる。</rules>",
+            "values": {
+                "DangerZoneHeat": [
+                    50
+                ],
+                "HeatDecayPerS": [
+                    -10
+                ],
+                "MonsterCap": [
+                    80
+                ],
+                "OverheatDuration": [
+                    4
+                ],
+                "OverheatPercBonusDamage": [
+                    0.04
+                ],
+                "OverheatingHeat": [
+                    150
+                ]
+            },
+            "formulas": {
+                "MonsterCapScaling": {
+                    "text": "90–175 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                93.6,
+                                97.375,
+                                101.325,
+                                105.45,
+                                109.75,
+                                114.225,
+                                118.875,
+                                123.7,
+                                128.7,
+                                133.875,
+                                139.225,
+                                144.75,
+                                150.45,
+                                156.325,
+                                162.375,
+                                168.6,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "OverheatAS": {
+                    "text": "30–100% (レベル 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.329647,
+                                0.360735,
+                                0.393265,
+                                0.427235,
+                                0.462647,
+                                0.4995,
+                                0.537794,
+                                0.577529,
+                                0.618706,
+                                0.661324,
+                                0.705382,
+                                0.750882,
+                                0.797824,
+                                0.846206,
+                                0.896029,
+                                0.947294,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalBaseDamage": {
+                    "text": "5–40 (レベル 1–18) (+25% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.05882,
+                                9.11765,
+                                11.1765,
+                                13.2353,
+                                15.2941,
+                                17.3529,
+                                19.4118,
+                                21.4706,
+                                23.5294,
+                                25.5882,
+                                27.6471,
+                                29.7059,
+                                31.7647,
+                                33.8235,
+                                35.8824,
+                                37.9412,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RumbleFlameThrower",
+            "name": "スピットファイア",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_flamespitter.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 ヒート",
+            "range": [
+                600
+            ],
+            "summary": "扇状の範囲を3秒間にわたって焼き払い魔法ダメージを与える。「デンジャーゾーン」突入時はダメージが増加する。",
+            "description": "火炎放射器から火を放ち、3秒かけて50/75/100/125/150 (+105% 魔力) + 最大体力の6/6.5/7/7.5/8%の魔法ダメージを与える。ミニオンに対してはダメージが70%に低下する。\nデンジャーゾーン: ダメージが75/112.5/150/187.5/225 (+157.5% 魔力) + 最大体力の9/9.75/10.5/11.25/12%に増加する。\n最大体力に応じたダメージは、モンスターには65–300 (レベル 1–18)ダメージが上限となる。",
+            "markup": "火炎放射器から火を放ち、<number of=\"FlamespitterDuration\">3</number>秒かけて<magicDamage><number of=\"FlatDamage\">50/75/100/125/150 (+105% 魔力)</number> + 最大体力の<number of=\"HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8%</number>の魔法ダメージ</magicDamage>を与える。ミニオンに対してはダメージが<attention><number of=\"MinionMod\" times=\"100\" unit=\"%\">70%</number></attention>に低下する。<br><br><keywordMajor>デンジャーゾーン:</keywordMajor> ダメージが<magicDamage><number of=\"EmpoweredDamage\">75/112.5/150/187.5/225 (+157.5% 魔力)</number> + 最大体力の<number of=\"EmpoweredHealth\" times=\"100\" unit=\"%\">9/9.75/10.5/11.25/12%</number></magicDamage>に増加する。<br><br><rules>最大体力に応じたダメージは、モンスターには<number of=\"MonsterCap\">65–300 (レベル 1–18)</number>ダメージが上限となる。</rules>",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "最大体力割合",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BurnDuration": [
+                    0.6
+                ],
+                "DebuffTicks": [
+                    3
+                ],
+                "FlamespitterDuration": [
+                    3
+                ],
+                "HealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "InitialHeatCost": [
+                    20
+                ],
+                "MinionMod": [
+                    0.7
+                ],
+                "OverheatMulti": [
+                    1.5
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TotalTicks": [
+                    12
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "75/112.5/150/187.5/225 (+157.5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "157.5% 魔力",
+                            "values": [
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealth": {
+                    "text": "9/9.75/10.5/11.25/12%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09,
+                                0.0975,
+                                0.105,
+                                0.1125,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamage": {
+                    "text": "50/75/100/125/150 (+105% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% 魔力",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "35/52.5/70/87.5/105 (+73.5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                52.5,
+                                70,
+                                87.5,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "73.5% 魔力",
+                            "values": [
+                                0.735
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "65–300 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                74.9529,
+                                85.3897,
+                                96.3103,
+                                107.715,
+                                119.603,
+                                131.975,
+                                144.831,
+                                158.171,
+                                171.994,
+                                186.301,
+                                201.093,
+                                216.368,
+                                232.126,
+                                248.369,
+                                265.096,
+                                282.306,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RumbleShield",
+            "name": "ジャンクシールド",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_scrapshield.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 ヒート",
+            "range": [
+                20
+            ],
+            "summary": "シールドを発生させてダメージを防ぎ、さらに移動速度が一瞬増加する。「デンジャーゾーン」突入時はシールド耐久値と、増加移動速度が増加する。",
+            "description": "バリア装置を起動して、1.5秒間耐久値25/55/85/115/145 (+30% 魔力) (+4% 最大体力)のシールドを獲得し、1秒間移動速度が10/15/20/25/30%増加する。\nデンジャーゾーン: 代わりに耐久値37.5/82.5/127.5/172.5/217.5 (+45% 魔力) (+6% 最大体力)のシールドを獲得し、移動速度が15/22.5/30/37.5/45%増加する。",
+            "markup": "バリア装置を起動して、<number of=\"ShieldDuration\">1.5</number>秒間<shield>耐久値<number of=\"TotalShield\">25/55/85/115/145 (+30% 魔力) (+4% 最大体力)</number>のシールド</shield>を獲得し、<number of=\"MoveSpeedDuration\">1</number>秒間<speed>移動速度が<number of=\"MoveSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></speed>増加する。<br><br><keywordMajor>デンジャーゾーン:</keywordMajor> 代わりに<shield>耐久値<number of=\"EmpoweredShield\">37.5/82.5/127.5/172.5/217.5 (+45% 魔力) (+6% 最大体力)</number>のシールド</shield>を獲得し、<speed>移動速度が<number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">15/22.5/30/37.5/45%</number></speed>増加する。",
+            "levelUp": [
+                {
+                    "name": "シールド量",
+                    "text": "25/55/85/115/145"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "10/15/20/25/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseShield": [
+                    25,
+                    55,
+                    85,
+                    115,
+                    145
+                ],
+                "HealthShield": [
+                    0.04
+                ],
+                "HeatCost": [
+                    20
+                ],
+                "MoveSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "15/22.5/30/37.5/45%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.225,
+                                0.3,
+                                0.375,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredShield": {
+                    "text": "37.5/82.5/127.5/172.5/217.5 (+45% 魔力) (+6% 最大体力)",
+                    "parts": [
+                        {
+                            "values": [
+                                37.5,
+                                82.5,
+                                127.5,
+                                172.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔力",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% 最大体力",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/55/85/115/145 (+30% 魔力) (+4% 最大体力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                55,
+                                85,
+                                115,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% 最大体力",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RumbleGrenade",
+            "name": "エレクトロハープーン",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_electroharpoon.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 ヒート",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                6
+            ],
+            "range": [
+                850
+            ],
+            "summary": "銛を発射し、対象を感電させて魔法ダメージとスロウ効果を与え、魔法防御を低下させる。2発まで発射できる。「デンジャーゾーン」突入時はダメージとスロウ効果が増加する。",
+            "description": "帯電した銛を発射して55/80/105/130/155 (+50% 魔力)の魔法ダメージを与え、2秒間15/20/25/30/35%のスロウ効果を付与し、4秒間敵の魔法防御を10/12/14/16/18%低下させる。\nこのスキルによるスロウ効果を受けている敵に命中すると、スロウ効果が30/40/50/60/70%に増加し、敵の魔法防御を20/24/28/32/36%低下させる。\nデンジャーゾーン: 銛が82.5/120/157.5/195/232.5 (+75% 魔力)の魔法ダメージを与え、スロウ効果と魔法防御低下効果が50%増加する。",
+            "markup": "帯電した銛を発射して<magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2</number>秒間<number of=\"BaseSlowAmount\" unit=\"%\">15/20/25/30/35%</number>の<status>スロウ効果</status>を付与し、<number of=\"ShredDuration\">4</number>秒間敵の<scaleMR>魔法防御</scaleMR>を<number of=\"PercMagicPen\" times=\"100\" unit=\"%\">10/12/14/16/18%</number>低下させる。<br><br>このスキルによる<status>スロウ効果</status>を受けている敵に命中すると、<status>スロウ効果</status>が<number of=\"EmpoweredSlowAmount\" unit=\"%\">30/40/50/60/70%</number>に増加し、敵の<scaleMR>魔法防御</scaleMR>を<number of=\"EnhancedMagicPen\" times=\"100\" unit=\"%\">20/24/28/32/36%</number>低下させる。<br><br><keywordMajor>デンジャーゾーン:</keywordMajor> 銛が<magicDamage><number of=\"EmpDamage\">82.5/120/157.5/195/232.5 (+75% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<status>スロウ効果</status>と<scaleMR>魔法防御</scaleMR>低下効果が50%増加する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "魔法防御低下量",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BaseSlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "EmpoweredSlowAmount": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "EnhancedMagicPen": [
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36
+                ],
+                "FirstCastHeatCost": [
+                    20
+                ],
+                "PercMagicPen": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "SecondCastHeatCost": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpDamage": {
+                    "text": "82.5/120/157.5/195/232.5 (+75% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                82.5,
+                                120,
+                                157.5,
+                                195,
+                                232.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RumbleGrenadeMissile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "RumbleGrenadeMissileDangerZone",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RumbleCarpetBomb",
+            "name": "イコライザー",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                105,
+                80
+            ],
+            "costText": "コスト無し",
+            "range": [
+                1750
+            ],
+            "summary": "複数のロケット弾を投下し、その地点を炎上させて敵にダメージとスロウ効果を与える。",
+            "description": "ロケットを一列に発射して、4.5秒間着弾地点を炎上させ、35%のスロウ効果を付与し、毎秒120/200/280 (+48% 魔力)の魔法ダメージを与える。\nこのスキルは使用中にクリックしてドラッグすると、ロケットの着弾方向を変えられる。",
+            "markup": "ロケットを一列に発射して、<number of=\"TrailDuration\">4.5</number>秒間着弾地点を炎上させ、<number of=\"SlowAmount\" unit=\"%\">35%</number>の<status>スロウ効果</status>を付与し、毎秒<magicDamage><number of=\"DamagePerSecond\">120/200/280 (+48% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>このスキルは使用中にクリックしてドラッグすると、ロケットの着弾方向を変えられる。",
+            "levelUp": [
+                {
+                    "name": "毎秒ダメージ",
+                    "text": "120/200/280"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "130/105/80"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    120,
+                    200,
+                    280
+                ],
+                "BurnLingerTime": [
+                    1
+                ],
+                "MaxBurnSeconds": [
+                    5
+                ],
+                "NumMissiles": [
+                    6
+                ],
+                "SlowAmount": [
+                    35
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "120/200/280 (+48% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% 魔力",
+                            "values": [
+                                0.48
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "540/900/1260 (+216% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                540,
+                                900,
+                                1260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "216% 魔力",
+                            "values": [
+                                2.16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RumbleCarpetBombMissile",
+                    "speed": 1600,
+                    "width": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1700
+            ],
+            "displayRange": [
+                1750
+            ],
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "継続ダメージ",
+        "バトルキャスター"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00759
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RumbleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RumbleCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RumbleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,755 @@
+{
+    "id": 161,
+    "alias": "Velkoz",
+    "name": "벨코즈",
+    "title": "공허의 눈",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/161.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.1415927,
+        "attackRange": 525,
+        "attackSpeed": 0.643,
+        "attackSpeedPerLevel": 1.59,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 102,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VelkozPassive",
+            "name": "유기물 분해",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_passive.png",
+            "ranks": 1,
+            "summary": "벨코즈가 스킬을 적중시키면 대상에게 유기물 분해 중첩이 쌓입니다. 3회 중첩 시 대상은 큰 고정 피해를 입습니다.",
+            "description": "벨코즈가 스킬을 적중시키면 7초 동안 분해 중첩이 쌓입니다. 중첩이 3회 쌓인 적은 중첩이 모두 소모되어 35–205 (레벨 1–18) (+65% 주문력)의 고정 피해를 입습니다.\n기본 공격 시 분해 지속시간이 초기화되지만 새 중첩은 쌓이지 않습니다.",
+            "markup": "벨코즈가 스킬을 적중시키면 <number of=\"Duration\">7</number>초 동안 <keywordMajor>분해</keywordMajor> 중첩이 쌓입니다. 중첩이 3회 쌓인 적은 중첩이 모두 소모되어 <trueDamage><number of=\"TotalDamage\">35–205 (레벨 1–18) (+65% 주문력)</number>의 고정 피해</trueDamage>를 입습니다.<br><br>기본 공격 시 <keywordMajor>분해</keywordMajor> 지속시간이 초기화되지만 새 중첩은 쌓이지 않습니다.",
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35–205 (레벨 1–18) (+65% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                165,
+                                175,
+                                185,
+                                195,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 주문력",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VelkozQ",
+            "name": "플라즈마 분열",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 마나",
+            "range": [
+                1050
+            ],
+            "summary": "벨코즈가 플라즈마 광선을 발사하고 나서 스킬을 재사용하거나 적에게 맞으면 광선이 둘로 갈라집니다. 이 광선은 적중 시 둔화를 적용하고 피해를 입힙니다.",
+            "description": "벨코즈가 플라즈마 광선을 발사해 80/120/160/200/240 (+90% 주문력)의 마법 피해를 입히고 70% 둔화시킵니다. 둔화 효과는 1/1.4/1.8/2.2/2.6초에 걸쳐 사라집니다. 사거리 끝에 도달하거나, 대상을 맞히거나, 광선을 재사용하면 새로운 두 개의 광선이 90도 각도로 갈라져 발사됩니다.\n플라즈마 분열로 유닛 처치 시 마나를 20/22.5/25/27.5/30 회복합니다.",
+            "markup": "벨코즈가 플라즈마 광선을 발사해 <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+90% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">70%</number> <status>둔화</status>시킵니다. 둔화 효과는 <number of=\"SlowDuration\">1/1.4/1.8/2.2/2.6</number>초에 걸쳐 사라집니다. 사거리 끝에 도달하거나, 대상을 맞히거나, 광선을 <recast>재사용</recast>하면 새로운 두 개의 광선이 90도 각도로 갈라져 발사됩니다.<br><br>플라즈마 분열로 유닛 처치 시 <scaleMana>마나를 <number of=\"TooltipManaRefund\">20/22.5/25/27.5/30</number></scaleMana> 회복합니다.",
+            "levelUp": [
+                {
+                    "name": "총 피해량",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "둔화 지속시간",
+                    "text": "1/1.4/1.8/2.2/2.6"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1,
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6
+                ],
+                "SplitTelegraphTime": [
+                    0.25
+                ],
+                "TooltipManaRefund": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+90% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "VelkozQSplitActivate",
+                    "name": "플라즈마 분열",
+                    "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q2.png",
+                    "ranks": 5,
+                    "range": [
+                        300
+                    ],
+                    "summary": "다시 시전하면 탄도체가 90도 각도로 갈라집니다.",
+                    "description": "다시 시전하면 탄도체가 90도 각도로 갈라집니다.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "VelkozQMissile",
+                            "speed": 1300,
+                            "width": 50,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "VelkozQMissileSplit",
+                            "speed": 2100,
+                            "width": 45,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.251,
+            "missiles": [
+                {
+                    "spell": "VelkozQMissile",
+                    "speed": 1300,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "VelkozQMissileSplit",
+                    "speed": 2100,
+                    "width": 45,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VelkozW",
+            "name": "공허 균열",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                1050
+            ],
+            "summary": "벨코즈가 공허로 통하는 균열을 열어 최초 피해를 입힌 다음, 잠시 시간이 지난 후 두 번째 폭발로 피해를 가합니다.",
+            "description": "벨코즈가 공허로 통하는 균열을 열어 30/50/70/90/110 (+20% 주문력)의 마법 피해를 입힙니다. 이후 균열이 폭발하며 45/75/105/135/165 (+25% 주문력)의 마법 피해를 입힙니다.\n이 스킬은 2회까지 충전됩니다. (18/17/16/15/14초마다 충전)",
+            "markup": "벨코즈가 공허로 통하는 균열을 열어 <magicDamage><number of=\"InitialDamage\">30/50/70/90/110 (+20% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 이후 균열이 폭발하며 <magicDamage><number of=\"SecondaryDamage\">45/75/105/135/165 (+25% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>이 스킬은 2회까지 충전됩니다. (18/17/16/15/14초마다 충전)",
+            "levelUp": [
+                {
+                    "name": "최초 피해량",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "2차 피해량",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "재충전 시간",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseInitialDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BaseSecondaryDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "30/50/70/90/110 (+20% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 주문력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "45/75/105/135/165 (+25% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 주문력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VelkozWMissile",
+                    "speed": 1700,
+                    "width": 87.5,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VelkozE",
+            "name": "지각 붕괴",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                810
+            ],
+            "summary": "벨코즈가 일정 범위를 폭발시켜 적을 띄우고, 가까이 있는 적들은 약간 멀리 밀어냅니다.",
+            "description": "벨코즈가 가까운 지면을 붕괴시켜 폭발을 일으키며 0.75초 동안 공중으로 띄워 올리고 70/100/130/160/190 (+30% 주문력)의 마법 피해를 입힙니다. 벨코즈와 가까이 있는 적은 공중으로 떠오르는 대신 뒤로 밀려납니다.",
+            "markup": "벨코즈가 가까운 지면을 붕괴시켜 폭발을 일으키며 <number of=\"StunDuration\">0.75</number>초 동안 <status>공중으로 띄워 올리고</status> <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+30% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 벨코즈와 가까이 있는 적은 <status>공중으로 떠오르는</status> 대신 <status>뒤로 밀려납니다</status>.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxDetonationTime": [
+                    0.55
+                ],
+                "MinDetonationTime": [
+                    0.25
+                ],
+                "MoveDistance": [
+                    225
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VelkozEMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                810
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VelkozR",
+            "name": "생물 분해 광선",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1575
+            ],
+            "summary": "벨코즈가 정신을 집중하고 광선을 발사하면, 광선이 2.5초 동안 커서 위치를 따라가며 마법 피해를 입히고 적을 둔화시킵니다. 유기물 분해 연구가 완료된 적 챔피언은 마법 피해 대신 고정 피해를 입습니다.",
+            "description": "벨코즈가 정신을 집중하여 마우스 커서를 따라가는 에너지 광선을 발사합니다. 이때 2.5초에 걸쳐 총 450/700/950 (+125% 주문력)의 마법 피해를 입히고 20% 둔화시킵니다. 최근 유기물 분해 스킬로 피해를 입은 적에게는 고정 피해를 입힙니다.\n광선에 맞은 적에게는 주기적으로 분해 중첩이 쌓입니다.",
+            "markup": "벨코즈가 정신을 집중하여 마우스 커서를 따라가는 에너지 광선을 발사합니다. 이때 2.5초에 걸쳐 총 <magicDamage><number of=\"TotalDamage\">450/700/950 (+125% 주문력)</number>의 마법 피해</magicDamage>를 입히고 20% <status>둔화</status>시킵니다. 최근 <spellName>유기물 분해</spellName> 스킬로 피해를 입은 적에게는 <trueDamage>고정 피해</trueDamage>를 입힙니다.<br><br>광선에 맞은 적에게는 주기적으로 <keywordMajor>분해</keywordMajor> 중첩이 쌓입니다.",
+            "levelUp": [
+                {
+                    "name": "총 피해량",
+                    "text": "450/700/950"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "PassiveStacksToAddPerTick": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "450/700/950 (+125% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                450,
+                                700,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 주문력",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2.6
+            ],
+            "castRange": [
+                1550
+            ],
+            "displayRange": [
+                1575
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "장거리",
+        "광역"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01739
+        }
+    ],
+    "attack": {
+        "castTime": 0.31104198
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VelkozBasicAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "VelkozCritAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack2",
+            "spellSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack3",
+            "spellSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

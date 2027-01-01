@@ -1,0 +1,943 @@
+{
+    "id": 68,
+    "alias": "Rumble",
+    "name": "蓝宝",
+    "title": "武装机兵",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/68.png",
+    "resource": "热能",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.85,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.55,
+        "mana": 150,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RumbleHeatSystem",
+            "name": "泰坦热能",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_junkyardtitan1.png",
+            "ranks": 1,
+            "summary": "蓝宝使用技能时会产生热能。当他到达 50% 热能时，会启动危险禁区，使他的基础技能获得额外效果。当他到达 100% 热能时，会启动系统过热，获得额外攻速并使他的普攻造成额外伤害，但他会有几秒无法施放技能。",
+            "description": "蓝宝的技能会产生热能。在50热能以上时，他会进入危险禁区，使基础技能获得额外效果。当他到达150热能时，会进入持续4秒的过热状态。\n在过热状态下，蓝宝会沉默自身，但会获得30–100% (等级 1–18)攻击速度并使普攻额外造成5–40 (等级 1–18) (+25% 法术强度)外加4%最大生命值的魔法伤害。\n百分比伤害对野怪的上限为90–175 (等级 1–18)。",
+            "markup": "蓝宝的技能会产生<keywordMajor>热能</keywordMajor>。在<keywordMajor><number of=\"DangerZoneHeat\">50</number>热能</keywordMajor>以上时，他会进入<keywordMajor>危险禁区</keywordMajor>，使基础技能获得额外效果。当他到达<keywordMajor><number of=\"OverheatingHeat\">150</number>热能</keywordMajor>时，会进入持续<number of=\"OverheatDuration\">4</number>秒的过热状态。<br><br>在过热状态下，蓝宝会<status>沉默</status>自身，但会获得<attackSpeed><number of=\"OverheatAS\" times=\"100\" unit=\"%\">30–100% (等级 1–18)</number>攻击速度</attackSpeed>并使普攻额外造成<magicDamage><number of=\"TotalBaseDamage\">5–40 (等级 1–18) (+25% 法术强度)</number>外加<number of=\"OverheatPercBonusDamage\" times=\"100\" unit=\"%\">4%</number>最大生命值的魔法伤害</magicDamage>。<br><br><rules>百分比伤害对野怪的上限为<number of=\"MonsterCapScaling\">90–175 (等级 1–18)</number>。</rules>",
+            "values": {
+                "DangerZoneHeat": [
+                    50
+                ],
+                "HeatDecayPerS": [
+                    -10
+                ],
+                "MonsterCap": [
+                    80
+                ],
+                "OverheatDuration": [
+                    4
+                ],
+                "OverheatPercBonusDamage": [
+                    0.04
+                ],
+                "OverheatingHeat": [
+                    150
+                ]
+            },
+            "formulas": {
+                "MonsterCapScaling": {
+                    "text": "90–175 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                93.6,
+                                97.375,
+                                101.325,
+                                105.45,
+                                109.75,
+                                114.225,
+                                118.875,
+                                123.7,
+                                128.7,
+                                133.875,
+                                139.225,
+                                144.75,
+                                150.45,
+                                156.325,
+                                162.375,
+                                168.6,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "OverheatAS": {
+                    "text": "30–100% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.329647,
+                                0.360735,
+                                0.393265,
+                                0.427235,
+                                0.462647,
+                                0.4995,
+                                0.537794,
+                                0.577529,
+                                0.618706,
+                                0.661324,
+                                0.705382,
+                                0.750882,
+                                0.797824,
+                                0.846206,
+                                0.896029,
+                                0.947294,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalBaseDamage": {
+                    "text": "5–40 (等级 1–18) (+25% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.05882,
+                                9.11765,
+                                11.1765,
+                                13.2353,
+                                15.2941,
+                                17.3529,
+                                19.4118,
+                                21.4706,
+                                23.5294,
+                                25.5882,
+                                27.6471,
+                                29.7059,
+                                31.7647,
+                                33.8235,
+                                35.8824,
+                                37.9412,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 法术强度",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RumbleFlameThrower",
+            "name": "火焰喷射器",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_flamespitter.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20热能",
+            "range": [
+                600
+            ],
+            "summary": "蓝宝对面前的敌人使用火焰喷射器，造成范围内魔法伤害，持续 3 秒。危险禁区启动时伤害增加。",
+            "description": "蓝宝点燃火焰喷射器，3秒内造成50/75/100/125/150 (+105% 法术强度)外加6/6.5/7/7.5/8%最大生命值的魔法伤害，目标为士兵时伤害降至70%。\n危险禁区：伤害提升至75/112.5/150/187.5/225 (+157.5% 法术强度)外加9/9.75/10.5/11.25/12%最大生命值。\n百分比伤害对野怪的上限为65–300 (等级 1–18)。",
+            "markup": "蓝宝点燃火焰喷射器，<number of=\"FlamespitterDuration\">3</number>秒内造成<magicDamage><number of=\"FlatDamage\">50/75/100/125/150 (+105% 法术强度)</number>外加<number of=\"HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8%</number>最大生命值的魔法伤害</magicDamage>，目标为士兵时伤害降至<attention><number of=\"MinionMod\" times=\"100\" unit=\"%\">70%</number></attention>。<br><br><keywordMajor>危险禁区：</keywordMajor>伤害提升至<magicDamage><number of=\"EmpoweredDamage\">75/112.5/150/187.5/225 (+157.5% 法术强度)</number>外加<number of=\"EmpoweredHealth\" times=\"100\" unit=\"%\">9/9.75/10.5/11.25/12%</number>最大生命值</magicDamage>。<br><br><rules>百分比伤害对野怪的上限为<number of=\"MonsterCap\">65–300 (等级 1–18)</number>。</rules>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "最大生命百分比",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BurnDuration": [
+                    0.6
+                ],
+                "DebuffTicks": [
+                    3
+                ],
+                "FlamespitterDuration": [
+                    3
+                ],
+                "HealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "InitialHeatCost": [
+                    20
+                ],
+                "MinionMod": [
+                    0.7
+                ],
+                "OverheatMulti": [
+                    1.5
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TotalTicks": [
+                    12
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "75/112.5/150/187.5/225 (+157.5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "157.5% 法术强度",
+                            "values": [
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealth": {
+                    "text": "9/9.75/10.5/11.25/12%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09,
+                                0.0975,
+                                0.105,
+                                0.1125,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamage": {
+                    "text": "50/75/100/125/150 (+105% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% 法术强度",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "35/52.5/70/87.5/105 (+73.5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                52.5,
+                                70,
+                                87.5,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "73.5% 法术强度",
+                            "values": [
+                                0.735
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "65–300 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                74.9529,
+                                85.3897,
+                                96.3103,
+                                107.715,
+                                119.603,
+                                131.975,
+                                144.831,
+                                158.171,
+                                171.994,
+                                186.301,
+                                201.093,
+                                216.368,
+                                232.126,
+                                248.369,
+                                265.096,
+                                282.306,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RumbleShield",
+            "name": "铁屑电磁盾",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_scrapshield.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20热能",
+            "range": [
+                20
+            ],
+            "summary": "蓝宝展开电磁护盾，保护自己受到伤害同时获得紧急加速。当危险禁区启动时，护盾的强度与加速上升。",
+            "description": "蓝宝开启一道屏障，获得1.5秒的25/55/85/115/145 (+30% 法术强度) (+4% 最大生命值)护盾和10/15/20/25/30%移动速度，持续1秒。\n危险禁区：屏障转而提供37.5/82.5/127.5/172.5/217.5 (+45% 法术强度) (+6% 最大生命值)护盾和15/22.5/30/37.5/45%移动速度。",
+            "markup": "蓝宝开启一道屏障，获得<number of=\"ShieldDuration\">1.5</number>秒的<shield><number of=\"TotalShield\">25/55/85/115/145 (+30% 法术强度) (+4% 最大生命值)</number>护盾</shield>和<speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number>移动速度</speed>，持续<number of=\"MoveSpeedDuration\">1</number>秒。<br><br><keywordMajor>危险禁区：</keywordMajor>屏障转而提供<shield><number of=\"EmpoweredShield\">37.5/82.5/127.5/172.5/217.5 (+45% 法术强度) (+6% 最大生命值)</number>护盾</shield>和<speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">15/22.5/30/37.5/45%</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "25/55/85/115/145"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "10/15/20/25/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseShield": [
+                    25,
+                    55,
+                    85,
+                    115,
+                    145
+                ],
+                "HealthShield": [
+                    0.04
+                ],
+                "HeatCost": [
+                    20
+                ],
+                "MoveSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "15/22.5/30/37.5/45%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.225,
+                                0.3,
+                                0.375,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredShield": {
+                    "text": "37.5/82.5/127.5/172.5/217.5 (+45% 法术强度) (+6% 最大生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                37.5,
+                                82.5,
+                                127.5,
+                                172.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% 最大生命值",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/55/85/115/145 (+30% 法术强度) (+4% 最大生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                55,
+                                85,
+                                115,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% 最大生命值",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RumbleGrenade",
+            "name": "高压电鱼叉",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_electroharpoon.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 热能",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                6
+            ],
+            "range": [
+                850
+            ],
+            "summary": "蓝宝发射高压电鱼叉，电击目标造成魔法伤害及缓速，并减少他们的魔法防御。蓝宝可以同时携带两只鱼叉。当危险禁区启动时，提升伤害及缓速的百分比。",
+            "description": "蓝宝发射一枚高压电鱼叉，造成55/80/105/130/155 (+50% 法术强度)魔法伤害，使敌人减速15/20/25/30/35%，持续2秒，并降低其10/12/14/16/18%魔法防御，持续4秒。\n命中一名已被此技能减速的敌人时，会转而将减速效果提升至30/40/50/60/70% 并降低其20/24/28/32/36%魔法防御。\n危险禁区：鱼叉改为造成82.5/120/157.5/195/232.5 (+75% 法术强度)魔法伤害，且减速及魔法防御降低效果提升50%。",
+            "markup": "蓝宝发射一枚高压电鱼叉，造成<magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+50% 法术强度)</number>魔法伤害</magicDamage>，使敌人<status>减速</status><number of=\"BaseSlowAmount\" unit=\"%\">15/20/25/30/35%</number>，持续<number of=\"SlowDuration\">2</number>秒，并降低其<number of=\"PercMagicPen\" times=\"100\" unit=\"%\">10/12/14/16/18%</number><scaleMR>魔法防御</scaleMR>，持续<number of=\"ShredDuration\">4</number>秒。<br><br>命中一名已被此技能<status>减速</status>的敌人时，会转而将<status>减速</status>效果提升至<number of=\"EmpoweredSlowAmount\" unit=\"%\">30/40/50/60/70%</number> 并降低其<number of=\"EnhancedMagicPen\" times=\"100\" unit=\"%\">20/24/28/32/36%</number><scaleMR>魔法防御</scaleMR>。<br><br><keywordMajor>危险禁区：</keywordMajor>鱼叉改为造成<magicDamage><number of=\"EmpDamage\">82.5/120/157.5/195/232.5 (+75% 法术强度)</number>魔法伤害</magicDamage>，且<status>减速</status>及<scaleMR>魔法防御</scaleMR>降低效果提升50%。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "缓速",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "魔法防御减免",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BaseSlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "EmpoweredSlowAmount": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "EnhancedMagicPen": [
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36
+                ],
+                "FirstCastHeatCost": [
+                    20
+                ],
+                "PercMagicPen": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "SecondCastHeatCost": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpDamage": {
+                    "text": "82.5/120/157.5/195/232.5 (+75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                82.5,
+                                120,
+                                157.5,
+                                195,
+                                232.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RumbleGrenadeMissile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "RumbleGrenadeMissileDangerZone",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RumbleCarpetBomb",
+            "name": "等离子飞弹",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                105,
+                80
+            ],
+            "costText": "无消耗",
+            "range": [
+                1750
+            ],
+            "summary": "蓝宝发射一连串等离子飞弹，并产生火墙使敌方受到缓速与伤害。",
+            "description": "蓝宝发射一连串火箭，创造一道持续4.5秒的燃烧小径，减速35%并每秒造成120/200/280 (+48% 法术强度)魔法伤害。\n蓝宝可以在施放这个技能时，通过点击并拖曳鼠标来控制燃烧小径的方向。",
+            "markup": "蓝宝发射一连串火箭，创造一道持续<number of=\"TrailDuration\">4.5</number>秒的燃烧小径，<status>减速</status><number of=\"SlowAmount\" unit=\"%\">35%</number>并每秒造成<magicDamage><number of=\"DamagePerSecond\">120/200/280 (+48% 法术强度)</number>魔法伤害</magicDamage>。<br><br>蓝宝可以在施放这个技能时，通过点击并拖曳鼠标来控制燃烧小径的方向。",
+            "levelUp": [
+                {
+                    "name": "每秒造成伤害",
+                    "text": "120/200/280"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "130/105/80"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    120,
+                    200,
+                    280
+                ],
+                "BurnLingerTime": [
+                    1
+                ],
+                "MaxBurnSeconds": [
+                    5
+                ],
+                "NumMissiles": [
+                    6
+                ],
+                "SlowAmount": [
+                    35
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "120/200/280 (+48% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% 法术强度",
+                            "values": [
+                                0.48
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "540/900/1260 (+216% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                540,
+                                900,
+                                1260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "216% 法术强度",
+                            "values": [
+                                2.16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RumbleCarpetBombMissile",
+                    "speed": 1600,
+                    "width": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1700
+            ],
+            "displayRange": [
+                1750
+            ],
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "持续输出",
+        "全武装机兵"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00759
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RumbleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RumbleCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RumbleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

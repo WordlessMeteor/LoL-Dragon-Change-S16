@@ -1,0 +1,879 @@
+{
+    "id": 22,
+    "alias": "Ashe",
+    "name": "Ashe",
+    "title": "ศรเยือกแข็ง",
+    "roles": [
+        "marksman",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/22.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 1,
+        "health": 610,
+        "healthPerLevel": 101,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AshePassive",
+            "name": "Frost Shot",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_p.png",
+            "ranks": 1,
+            "summary": "การโจมตีของ Ashe จะทำให้ศัตรูโดนสโลว์ และทำให้เธอสามารถสร้างความเสียหายกับศัตรูที่กำลังสโลว์เหล่านี้ได้เพิ่มขึ้น\nการโจมตีคริติคอลของ Ashe จะไม่สร้างความเสียหายเพิ่ม แต่มันจะทำให้สโลว์มากยิ่งขึ้น",
+            "description": "การโจมตีปกติและสกิลของ Ashe จะทำให้เป้าหมายติดสโลว์ 20–30% (เลเวล 1–18) เป็นเวลา 2 วินาที การโจมตีจะสร้างความเสียหาย 100% (+100% × โอกาสคริติคอล) (+100% × โบนัสความเสียหายคริติคอล × โอกาสคริติคอล)\nการโจมตีคริติคอลของ Ashe จะไม่สร้างความเสียหายเพิ่มเติม แต่จะทำให้ผลสโลว์เพิ่มขึ้นเป็น 40–60% (เลเวล 1–18) ที่จะค่อย ๆ ลดลงตามช่วงเวลาของเอฟเฟกต์",
+            "details": "สเกลโบนัสความเสียหายด้วยโอกาสคริติคอลและโบนัสความเสียหายคริติคอล",
+            "markup": "การโจมตีปกติและสกิลของ Ashe จะทำให้เป้าหมายติด<status>สโลว์</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20–30% (เลเวล 1–18)</number> เป็นเวลา <number of=\"SlowDuration\">2</number> วินาที การโจมตีจะสร้างความเสียหาย <number of=\"DamageBonus\" times=\"100\" unit=\"%\">100% (+100% × โอกาสคริติคอล) (+100% × โบนัสความเสียหายคริติคอล × โอกาสคริติคอล)</number><br><br>การโจมตีคริติคอลของ Ashe จะไม่สร้างความเสียหายเพิ่มเติม แต่จะทำให้ผล<status>สโลว์</status>เพิ่มขึ้นเป็น <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">40–60% (เลเวล 1–18)</number> ที่จะค่อย ๆ ลดลงตามช่วงเวลาของเอฟเฟกต์",
+            "values": {
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageBonus": {
+                    "text": "100% (+100% × โอกาสคริติคอล) (+100% × โบนัสความเสียหายคริติคอล × โอกาสคริติคอล)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "100% × โบนัสความเสียหายคริติคอล × โอกาสคริติคอล",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "100% × โอกาสคริติคอล",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredSlowAmount": {
+                    "text": "40–60% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.411765,
+                                0.423529,
+                                0.435294,
+                                0.447059,
+                                0.458824,
+                                0.470588,
+                                0.482353,
+                                0.494118,
+                                0.505882,
+                                0.517647,
+                                0.529412,
+                                0.541176,
+                                0.552941,
+                                0.564706,
+                                0.576471,
+                                0.588235,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmount": {
+                    "text": "20–30% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.205882,
+                                0.211765,
+                                0.217647,
+                                0.223529,
+                                0.229412,
+                                0.235294,
+                                0.241176,
+                                0.247059,
+                                0.252941,
+                                0.258824,
+                                0.264706,
+                                0.270588,
+                                0.276471,
+                                0.282353,
+                                0.288235,
+                                0.294118,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{da9201cc}": {
+                    "text": "10000% / 100 พลังโจมตี (+10000% / 100 พลังโจมตี × โอกาสคริติคอล) (+10000% / 100 พลังโจมตี × โบนัสความเสียหายคริติคอล × โอกาสคริติคอล)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10000% / 100 พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage*crit chance",
+                            "text": "10000% / 100 พลังโจมตี × โบนัสความเสียหายคริติคอล × โอกาสคริติคอล",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "10000% / 100 พลังโจมตี × โอกาสคริติคอล",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowDuration": [
+                            1.5
+                        ]
+                    },
+                    "description": "การโจมตีปกติและสกิลของ Ashe จะทำให้เป้าหมายติดสโลว์ 20–30% (เลเวล 1–18) เป็นเวลา 1.5 วินาที การโจมตีจะสร้างความเสียหาย 100% (+100% × โอกาสคริติคอล) (+100% × โบนัสความเสียหายคริติคอล × โอกาสคริติคอล)\nการโจมตีคริติคอลของ Ashe จะไม่สร้างความเสียหายเพิ่มเติม แต่จะทำให้ผลสโลว์เพิ่มขึ้นเป็น 40–60% (เลเวล 1–18) ที่จะค่อย ๆ ลดลงตามช่วงเวลาของเอฟเฟกต์",
+                    "markup": "การโจมตีปกติและสกิลของ Ashe จะทำให้เป้าหมายติด<status>สโลว์</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20–30% (เลเวล 1–18)</number> เป็นเวลา <number of=\"SlowDuration\">1.5</number> วินาที การโจมตีจะสร้างความเสียหาย <number of=\"DamageBonus\" times=\"100\" unit=\"%\">100% (+100% × โอกาสคริติคอล) (+100% × โบนัสความเสียหายคริติคอล × โอกาสคริติคอล)</number><br><br>การโจมตีคริติคอลของ Ashe จะไม่สร้างความเสียหายเพิ่มเติม แต่จะทำให้ผล<status>สโลว์</status>เพิ่มขึ้นเป็น <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">40–60% (เลเวล 1–18)</number> ที่จะค่อย ๆ ลดลงตามช่วงเวลาของเอฟเฟกต์"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AsheQ",
+            "name": "Ranger's Focus",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_q.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 มานา",
+            "summary": "Ashe สะสมสแตค Focus จากการโจมตี เมื่อ Focus เต็ม Ashe จะสามารถกดใช้ Ranger's Focus ใช้สแตคสะสมทั้งหมดของ Focus เพื่อบัฟตัวเองเป็นเวลาครู่หนึ่ง มันจะช่วยเพิ่มความเร็วการโจมตี และเปลี่ยนการโจมตีปกติให้กลายเป็นการโจมตีที่รุนแรงมากขึ้น",
+            "description": "ติดตัว: การโจมตีของ Ashe จะเก็บสะสมสแตคเป็นเวลา 4 วินาที เมื่อมี 4 สแตค เธอจะสามารถใช้งานสกิลนี้ได้\nกดใช้: Ashe ได้รับความเร็วโจมตี 20/30/40/50/60% และการโจมตีของเธอจะสร้างความเสียหาย 110/115/120/125/130% พลังโจมตี หน่วยแทน เป็นเวลา 6 วินาที",
+            "details": "การโจมตีแบบเสริมพลังจะประกอบไปด้วยลูกธนูขนาดเล็ก 5 ลูก การโจมตีจะติดเอฟเฟกต์การโจมตีปกติเพียงครั้งเดียวต่อการโจมตี",
+            "markup": "<spellPassive>ติดตัว: </spellPassive>การโจมตีของ Ashe จะเก็บสะสมสแตคเป็นเวลา <number of=\"StackDuration\">4</number> วินาที เมื่อมี <number of=\"MaxStacks\">4</number> สแตค เธอจะสามารถใช้งานสกิลนี้ได้<br><br><spellPassive>กดใช้:</spellPassive> Ashe ได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"BonusAS\" unit=\"%\">20/30/40/50/60%</number></attackSpeed> และการโจมตีของเธอจะสร้าง<physicalDamage>ความเสียหาย <number of=\"EmpoweredDamage\">110/115/120/125/130% พลังโจมตี</number> หน่วย</physicalDamage>แทน เป็นเวลา <number of=\"BuffDuration\">6</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "อัตราความแรงช่วงกระหน่ำยิง",
+                    "text": "110/115/120/125/130%"
+                }
+            ],
+            "values": {
+                "BonusAS": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamagePerStrike": [
+                    1.1,
+                    1.15,
+                    1.2,
+                    1.25,
+                    1.3
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "ShotsPerStrike": [
+                    5
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackFalloffDuration": [
+                    1
+                ],
+                "TimerDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "110/115/120/125/130% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110/115/120/125/130% พลังโจมตี",
+                            "values": [
+                                1.1,
+                                1.15,
+                                1.2,
+                                1.25,
+                                1.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AsheQAttack",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AsheQAttackNoOnHit",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "W",
+            "spell": "Volley",
+            "name": "Volley",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                14.5,
+                11,
+                7.5,
+                4
+            ],
+            "cost": [
+                75,
+                70,
+                65,
+                60,
+                55
+            ],
+            "costText": "75/70/65/60/55 มานา",
+            "range": [
+                1200
+            ],
+            "summary": "Ashe ยิงธนูออกไปเป็นรูปกรวยด้วยความแรงที่เพิ่มมากขึ้น อีกทั้งยังส่งผลของ Frost Shot ได้ด้วย",
+            "description": "Ashe ยิงลูกธนูกระจายออกไป 7/8/9/10/11 ดอก ที่จะสร้างความเสียหายกายภาพ 60/95/130/165/200 (+100% โบนัสพลังโจมตี) หน่วย ศัตรูสามารถโดนลูกธนูจาก Volley ได้พร้อมกันหลายลูก แต่จะได้รับความเสียหายเฉพาะลูกแรกที่โดนเท่านั้น",
+            "details": "แชมเปี้ยนที่โดนจะถูกนับเสมือนโดนคริติคอลตามผลของ Frost Shot",
+            "markup": "Ashe ยิงลูกธนูกระจายออกไป <number of=\"NumberOfArrowsTooltip\">7/8/9/10/11</number> ดอก ที่จะสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">60/95/130/165/200 (+100% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ศัตรูสามารถโดนลูกธนูจาก Volley ได้พร้อมกันหลายลูก แต่จะได้รับความเสียหายเฉพาะลูกแรกที่โดนเท่านั้น",
+            "levelUp": [
+                {
+                    "name": "จำนวนลูกธนูที่ยิงออกไป",
+                    "text": "7/8/9/10/11"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "18/14.5/11/7.5/4"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "75/70/65/60/55"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "NumberOfArrowsTooltip": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1.2
+                        ],
+                        "BaseDamage": [
+                            65,
+                            105,
+                            145,
+                            185,
+                            225
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "65/105/145/185/225 (+120% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        105,
+                                        145,
+                                        185,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ashe ยิงลูกธนูกระจายออกไป 7/8/9/10/11 ดอก ที่จะสร้างความเสียหายกายภาพ 65/105/145/185/225 (+120% โบนัสพลังโจมตี) หน่วย ศัตรูสามารถโดนลูกธนูจาก Volley ได้พร้อมกันหลายลูก แต่จะได้รับความเสียหายเฉพาะลูกแรกที่โดนเท่านั้น",
+                    "markup": "Ashe ยิงลูกธนูกระจายออกไป <number of=\"NumberOfArrowsTooltip\">7/8/9/10/11</number> ดอก ที่จะสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">65/105/145/185/225 (+120% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ศัตรูสามารถโดนลูกธนูจาก Volley ได้พร้อมกันหลายลูก แต่จะได้รับความเสียหายเฉพาะลูกแรกที่โดนเท่านั้น"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VolleyAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyAttackWithSound",
+                    "speed": 1500,
+                    "width": 1,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyCenterAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyRightAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AsheSpiritOfTheHawk",
+            "name": "Hawkshot",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_e.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "Ashe ส่งวิญญาณเหยี่ยวออกไปสอดแนมพื้นที่ใดก็ได้ในแผนที่",
+            "description": "Ashe ส่งเหยี่ยวไปที่ไหนก็ได้บนแผนที่เพื่อมอบวิสัยทัศน์เป็นเวลา 5 วินาที นอกจากนี้ยังเผยให้เห็นบริเวณรอบ ๆ ขณะที่มันบินไปด้วย\nสกิลนี้สามารถเก็บสะสมได้ 2 ชาร์จ (แต่ละชาร์จมีคูลดาวน์ 90/80/70/60/50 วินาที)",
+            "markup": "Ashe ส่งเหยี่ยวไปที่ไหนก็ได้บนแผนที่เพื่อมอบวิสัยทัศน์เป็นเวลา 5 วินาที นอกจากนี้ยังเผยให้เห็นบริเวณรอบ ๆ ขณะที่มันบินไปด้วย<br><br>สกิลนี้สามารถเก็บสะสมได้ 2 ชาร์จ (แต่ละชาร์จมีคูลดาวน์ <number of=\"ChargeCooldown\">90/80/70/60/50</number> วินาที)",
+            "levelUp": [
+                {
+                    "name": "ระยะเวลารีชาร์จ",
+                    "text": "90/80/70/60/50"
+                }
+            ],
+            "values": {
+                "BaseCooldown": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "VisionDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "ChargeCooldown": {
+                    "text": "90/80/70/60/50",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                80,
+                                70,
+                                60,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AsheSpiritOfTheHawk",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EnchantedCrystalArrow",
+            "name": "Enchanted Crystal Arrow",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                25000
+            ],
+            "summary": "Ashe ยิงลูกธนูผลึกน้ำแข็งขนาดใหญ่ออกไปเป็นเส้นตรง หากลูกธนูปะทะกับแชมเปี้ยนศัตรู มันจะสร้างความเสียหาย พร้อมทั้งสตันแชมเปี้ยนศัตรูตัวนั้น โดยระยะเวลาสตันจะเพิ่มขึ้นตามระยะทางที่ลูกธนูลอยไป พร้อมทั้งศัตรูที่อยู่รอบ ๆ ก็โดนความเสียหาย และถูกลดความเร็วเคลื่อนที่ด้วย",
+            "description": "Ashe ยิงธนูคริสตัลน้ำแข็งออกไปที่จะสตันแชมเปี้ยนศัตรูตัวแรกที่โดน และสร้างความเสียหายเวท 200/400/600 (+120% พลังเวท) หน่วย ระยะเวลาสตันจะขึ้นอยู่กับระยะทางที่ธนูลอยไป สูงสุดที่ 3.5 วินาที ศัตรูใกล้เคียงจะถูกสโลว์ตามผลของ Frost Shot",
+            "details": "ระยะเวลาสตันต่ำสุดอยู่ที่ 1 วินาที",
+            "markup": "Ashe ยิงธนูคริสตัลน้ำแข็งออกไปที่จะ<status>สตัน</status>แชมเปี้ยนศัตรูตัวแรกที่โดน และสร้าง<magicDamage>ความเสียหายเวท <number of=\"RMainDamage\">200/400/600 (+120% พลังเวท)</number> หน่วย</magicDamage> ระยะเวลา<status>สตัน</status>จะขึ้นอยู่กับระยะทางที่ธนูลอยไป สูงสุดที่ <number of=\"MaxStunDuration\">3.5</number> วินาที ศัตรูใกล้เคียงจะถูก<status>สโลว์</status>ตามผลของ <spellName>Frost Shot</spellName>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "AoECoefficient": [
+                    1
+                ],
+                "MaxStunDuration": [
+                    3.5
+                ],
+                "MinStunDuration": [
+                    1
+                ],
+                "RBaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "SlowRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "RMainDamage": {
+                    "text": "200/400/600 (+120% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% พลังเวท",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{6b932875}": {
+                    "text": "200/400/600 (+120% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% พลังเวท",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            2
+                        ],
+                        "MaxStunDuration": [
+                            4.5
+                        ],
+                        "MinStunDuration": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "RMainDamage": {
+                            "text": "200/400/600 (+200% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% พลังเวท",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{6b932875}": {
+                            "text": "200/400/600 (+200% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% พลังเวท",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ashe ยิงธนูคริสตัลน้ำแข็งออกไปที่จะสตันแชมเปี้ยนศัตรูตัวแรกที่โดน และสร้างความเสียหายเวท 200/400/600 (+200% พลังเวท) หน่วย ระยะเวลาสตันจะขึ้นอยู่กับระยะทางที่ธนูลอยไป สูงสุดที่ 4.5 วินาที ศัตรูใกล้เคียงจะถูกสโลว์ตามผลของ Frost Shot",
+                    "markup": "Ashe ยิงธนูคริสตัลน้ำแข็งออกไปที่จะ<status>สตัน</status>แชมเปี้ยนศัตรูตัวแรกที่โดน และสร้าง<magicDamage>ความเสียหายเวท <number of=\"RMainDamage\">200/400/600 (+200% พลังเวท)</number> หน่วย</magicDamage> ระยะเวลา<status>สตัน</status>จะขึ้นอยู่กับระยะทางที่ธนูลอยไป สูงสุดที่ <number of=\"MaxStunDuration\">4.5</number> วินาที ศัตรูใกล้เคียงจะถูก<status>สโลว์</status>ตามผลของ <spellName>Frost Shot</spellName>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EnchantedCrystalArrow",
+                    "movement": "accelerating",
+                    "speed": 1500,
+                    "width": 130,
+                    "minSpeed": 1500,
+                    "maxSpeed": 2100,
+                    "acceleration": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "โจมตีปกติ",
+        "ควบคุมการเคลื่อนไหว"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.03242
+        }
+    ],
+    "attack": {
+        "castTime": 0.33328003,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AsheBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "AsheCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "AsheBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

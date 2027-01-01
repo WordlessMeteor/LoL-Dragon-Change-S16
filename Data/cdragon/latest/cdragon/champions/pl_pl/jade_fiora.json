@@ -1,0 +1,617 @@
+{
+    "id": 60114,
+    "alias": "Jade_Fiora",
+    "name": "Fiora",
+    "title": "Mistrzyni Fechtunku",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60114.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.7,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.672,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.672,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 535,
+        "healthPerLevel": 85,
+        "healthRegen": 1.26,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FioraPassive",
+            "name": "Fechtunek",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_duelist.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "Fiora regeneruje zdrowie w czasie, gdy zadaje obrażenia. Trafianie bohaterów sprawia, że efekt ten wielokrotnie się kumuluje.",
+            "description": "Fiora regeneruje 8–25 (Poziom 1–18) pkt. zdrowia w ciągu 6 sek. za każdym razem, gdy zada obrażenia fizyczne.\nTrafianie bohaterów sprawia, że efekt ten kumuluje się do 4 razy.",
+            "markup": "Fiora regeneruje <healing><number of=\"PassiveHealAmount\">8–25 (Poziom 1–18)</number> pkt. zdrowia</healing> w ciągu <number of=\"HealDuration\">6</number> sek. za każdym razem, gdy zada <physicalDamage>obrażenia fizyczne</physicalDamage>.<br><br>Trafianie bohaterów sprawia, że efekt ten kumuluje się do <number of=\"MaxHealStacks\">4</number> razy.",
+            "values": {
+                "HealDuration": [
+                    6
+                ],
+                "MaxHealStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveHealAmount": {
+                    "text": "8–25 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FioraQ",
+            "name": "Wypad",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_lunge.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Fiora doskakuje do przodu, by uderzyć swój cel, zadając obrażenia fizyczne. W ciągu kilku sekund Fiora może wykonać drugi doskok, który nie kosztuje many.",
+            "description": "Fiora doskakuje do przodu, by uderzyć swój cel, zadając 40/65/90/115/140 (+60% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych.\nFiora może ponownie użyć tej umiejętności, by wykonać doskok w ciągu 4 sek., nie ponosząc kosztu many.",
+            "markup": "Fiora doskakuje do przodu, by uderzyć swój cel, zadając <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+60% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br>Fiora może <recast>ponownie użyć</recast> tej umiejętności, by wykonać doskok w ciągu <number of=\"RecastWindow\">4</number> sek., nie ponosząc kosztu <scaleMana>many</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DashMovespeedBonus": [
+                    1200
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "RecastWindow": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+60% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FioraW",
+            "name": "Riposta",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_parry.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Obrażenia od ataku Fiory zostają zwiększone. Po użyciu Fiora paruje następny atak podstawowy i odbija go do atakującego jako obrażenia magiczne. Działa to przeciwko bohaterom, potworom i dużym stworom.",
+            "description": "Biernie: Obrażenia od ataku Fiory wzrastają o 10/15/20/25/30 pkt.\nUżycie: Fiora paruje następny atak w ciągu 1.5 sek. i odbija 60/110/160/210/260 (+100% mocy umiejętności) pkt. obrażeń magicznych w atakującego. Działa przeciwko bohaterom, potworom i dużym stworom.",
+            "markup": "<spellPassive>Biernie: </spellPassive><physicalDamage>Obrażenia od ataku</physicalDamage> Fiory wzrastają o <physicalDamage><number of=\"BonusAD\">10/15/20/25/30</number> pkt.</physicalDamage><br><br><spellActive>Użycie: </spellActive>Fiora paruje następny atak w ciągu <number of=\"ParryDuration\">1.5</number> sek. i odbija <magicDamage><number of=\"{ec09df95}\">60/110/160/210/260 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> w atakującego. Działa przeciwko bohaterom, potworom i dużym stworom.",
+            "levelUp": [
+                {
+                    "name": "Dodatkowe obrażenia od ataku",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ParryDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{ec09df95}": {
+                    "text": "60/110/160/210/260 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraW_Missile",
+                    "speed": 1400,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FioraE",
+            "name": "Zwinność Szermierza",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_burstofspeed.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Fiora tymczasowo zyskuje dodatkową prędkość ataku. Każdy atak lub Wypad, którym trafi w tym czasie, zwiększa jej prędkość ruchu. Zabicie bohatera odświeża czas odnowienia tej umiejętności.",
+            "description": "Fiora zyskuje 60/75/90/105/120% prędkości ataku na 3 sek. Każdy udany atak lub Wypad w tym czasie zapewnia Fiorze 7/9/11/13/15% prędkości ruchu na 3 sek. Efekt kumuluje się do 3 razy.\nZabicie bohatera odświeża czas odnowienia tej umiejętności. (Asysty skracają czas odnowienia o 7.5/7/6.5/6/5.5 sek.).",
+            "markup": "Fiora zyskuje <attackSpeed><number of=\"ASBonus\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> prędkości ataku</attackSpeed> na <number of=\"BuffDuration\">3</number> sek. Każdy udany atak lub <spellName>Wypad</spellName> w tym czasie zapewnia Fiorze <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">7/9/11/13/15%</number> prędkości ruchu</speed> na <number of=\"BuffDuration\">3</number> sek. Efekt kumuluje się do <number of=\"MaxStacks\">3</number> razy.<br><br>Zabicie bohatera odświeża czas odnowienia tej umiejętności. (Asysty skracają czas odnowienia o <number of=\"HalfCooldown\">7.5/7/6.5/6/5.5</number> sek.).",
+            "levelUp": [
+                {
+                    "name": "Prędkość ataku",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "7/9/11/13/15%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "HalfCooldown": [
+                    7.5,
+                    7,
+                    6.5,
+                    6,
+                    5.5
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FioraR",
+            "name": "Taniec Ostrzy",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_danceofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Fiora robi doskoki po polu bitwy, zadając obrażenia fizyczne wrogim bohaterom. Kolejne trafienia tego samego celu zadają mniejsze obrażenia.",
+            "description": "Fiora robi doskoki po polu bitwy, 5 razy uderzając losowych bohaterów i zadając im 125/255/385 (+85% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych. Kolejne ataki wymierzone w ten sam cel zadają 50/102/154 (+34% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych.\nPierwszy i ostatni atak zostaną wymierzone w ten sam cel. Każdy atak nakłada efekty przy trafieniu.",
+            "markup": "Fiora robi doskoki po polu bitwy, 5 razy uderzając losowych bohaterów i zadając im <physicalDamage><number of=\"TotalDamage\">125/255/385 (+85% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Kolejne ataki wymierzone w ten sam cel zadają <physicalDamage><number of=\"{819bcbb6}\">50/102/154 (+34% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br>Pierwszy i ostatni atak zostaną wymierzone w ten sam cel. Każdy atak nakłada efekty przy trafieniu.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "125/255/385"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "150/130/110"
+                }
+            ],
+            "values": {
+                "AttackRadius": [
+                    600
+                ],
+                "Damage": [
+                    125,
+                    255,
+                    385
+                ],
+                "ExtraHitDmgAmount": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "125/255/385 (+85% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                255,
+                                385
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "{819bcbb6}": {
+                    "text": "50/102/154 (+34% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                102,
+                                154
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "34% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.34
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraR_Strike"
+                }
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Pojedynkowicz",
+        "Mobilny"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

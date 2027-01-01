@@ -1,0 +1,876 @@
+{
+    "id": 60236,
+    "alias": "Jade_Lucian",
+    "name": "Lucian",
+    "title": "Kleryk Broni",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60236.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 18,
+        "armorPerLevel": 3,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 271,
+        "manaPerLevel": 41,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LucianPassive",
+            "name": "Miotacz Światła",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_passive.png",
+            "ranks": 1,
+            "summary": "Za każdym razem, gdy Lucian użyje umiejętności, jego następny atak będzie podwójnym strzałem.",
+            "description": "Po użyciu każdego zaklęcia następny atak podstawowy Luciana w ciągu 6 sek. będzie podwójnym strzałem.\nDrugi strzał zadaje 50% obrażeń od ataku pkt. obrażeń fizycznych wrogim bohaterom i budowlom oraz nakłada efekty przy trafieniu. Stwory i potwory otrzymują 100% obrażeń od ataku pkt. obrażeń od drugiego strzału.",
+            "markup": "Po użyciu każdego zaklęcia następny atak podstawowy Luciana w ciągu <number of=\"OnhitPassiveDuration\">6</number> sek. będzie podwójnym strzałem.<br><br>Drugi strzał zadaje <physicalDamage><number of=\"TotalDamage\">50% obrażeń od ataku</number> pkt. obrażeń fizycznych</physicalDamage> wrogim bohaterom i budowlom oraz nakłada efekty przy trafieniu. Stwory i potwory otrzymują <physicalDamage><number of=\"MinionDamage\">100% obrażeń od ataku</number> pkt.</physicalDamage> obrażeń od drugiego strzału.",
+            "values": {
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "100% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LucianQ",
+            "name": "Przebijające Światło",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Lucian wystrzeliwuje promień światła, które przebija cel.",
+            "description": "Lucian wystrzeliwuje promień światła, które przebija wrogą jednostkę, zadając wrogom w linii 80/110/140/170/200 (+60/75/90/105/120% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych. Zadaje 60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% dodatkowych obrażeń od ataku) pkt. obrażeń stworom.",
+            "markup": "Lucian wystrzeliwuje promień światła, które przebija wrogą jednostkę, zadając wrogom w linii <physicalDamage><number of=\"TotalDamage\">80/110/140/170/200 (+60/75/90/105/120% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Zadaje <physicalDamage><number of=\"{341aec2a}\">60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% dodatkowych obrażeń od ataku)</number> pkt. obrażeń</physicalDamage> stworom.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Dodatkowe obrażenia od ataku",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BonusADRatio": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "MinionPenalty": [
+                    0.75
+                ],
+                "Range": [
+                    1150
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+60/75/90/105/120% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/75/90/105/120% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.6,
+                                0.75,
+                                0.9,
+                                1.05,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                82.5,
+                                105,
+                                127.5,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45/56.25/67.5/78.75/90% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.45,
+                                0.5625,
+                                0.675,
+                                0.7875,
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LucianW",
+            "name": "Płomienny Wybuch",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Lucian wystrzeliwuje pocisk, który wybucha w kształcie gwiazdy, oznaczając wrogów. Lucian zyskuje prędkość ruchu za atakowanie oznaczonych wrogów.",
+            "description": "Wystrzeliwuje pocisk, który wybucha po trafieniu we wroga lub osiągnięciu maksymalnego zasięgu. Eksplozja zadaje 60/100/140/180/220 (+90% mocy umiejętności) (+60% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych i oznacza wrogów na 6 sek.\nZadanie obrażeń oznaczonym celom zapewnia Lucianowi 40 jedn. prędkości ruchu na 2 sek.",
+            "markup": "Wystrzeliwuje pocisk, który wybucha po trafieniu we wroga lub osiągnięciu maksymalnego zasięgu. Eksplozja zadaje <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+90% mocy umiejętności) (+60% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage> i oznacza wrogów na <number of=\"DebuffDuration\">6</number> sek.<br><br>Zadanie obrażeń oznaczonym celom zapewnia Lucianowi <speed><number of=\"MoveSpeedAmount\">40</number> jedn. prędkości ruchu</speed> na <number of=\"BuffDuration\">2</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "CrossWidth": [
+                    110
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MinimumRange": [
+                    350
+                ],
+                "MoveSpeedAmount": [
+                    40
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+90% mocy umiejętności) (+60% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% mocy umiejętności",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "Jade_LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LucianE",
+            "name": "Bezwzględny Pościg",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                45,
+                30,
+                15,
+                0
+            ],
+            "costText": "60/45/30/15/0 Mana",
+            "range": [
+                445
+            ],
+            "summary": "Lucian robi krótki doskok, usuwając wszystkie efekty spowolnienia.",
+            "description": "Lucian robi krótki doskok, usuwając wszystkie efekty spowolnienia. Jeśli Lucian zdobędzie zabójstwo w trakcie trwania Rzezi, czas odnowienia Bezwzględnego Pościgu resetuje się.",
+            "markup": "Lucian robi krótki doskok, usuwając wszystkie efekty <status>spowolnienia</status>. Jeśli Lucian zdobędzie zabójstwo w trakcie trwania <spellName>Rzezi</spellName>, czas odnowienia <spellName>Bezwzględnego Pościgu</spellName> resetuje się.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/45/30/15/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LucianR",
+            "name": "Rzeź",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                75,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1400
+            ],
+            "summary": "Lucian ostrzeliwuje wroga gradem pocisków ze swoich broni.",
+            "description": "Lucian porusza się bez ograniczeń, szybko strzelając w jednym kierunku przez 3 sek. Strzały trafiają pierwszego wroga na swojej drodze, a każdy z nich zadaje 40/50/60 (+10% mocy umiejętności) (+25% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych. Liczba strzałów skaluje się z prędkością ataku.\nCałkowite obrażenia po 12.44/13.42/14.41 (+4.93/5.92/6.91 × dodatkowa prędkość ataku) strzałach: 497.4/671.1/864.54 (+124.35/134.22/144.09% mocy umiejętności) (+310.88/335.55/360.23% dodatkowych obrażeń od ataku) (+197.4/296.1/414.54 × dodatkowa prędkość ataku) (+49.35/59.22/69.09% mocy umiejętności × dodatkowa prędkość ataku) (+123.38/148/172.73% dodatkowych obrażeń od ataku × dodatkowa prędkość ataku) pkt. obrażeń fizycznych.\nRzeź zadaje 400% obrażeń stworom.",
+            "details": "W trakcie Rzezi Lucian może użyć Bezwzględnego Pościgu.\nAby przerwać umiejętność, użyj Rzezi ponownie.",
+            "markup": "Lucian porusza się bez ograniczeń, szybko strzelając w jednym kierunku przez <number of=\"Duration\">3</number> sek. Strzały trafiają pierwszego wroga na swojej drodze, a każdy z nich zadaje <physicalDamage><number of=\"DamagePerBullet\">40/50/60 (+10% mocy umiejętności) (+25% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych.</physicalDamage> Liczba strzałów skaluje się z <attackSpeed>prędkością ataku</attackSpeed>.<br><br>Całkowite obrażenia po <number of=\"TotalNumShots\">12.44/13.42/14.41 (+4.93/5.92/6.91 × dodatkowa prędkość ataku)</number> strzałach: <physicalDamage><number of=\"TotalDamage\">497.4/671.1/864.54 (+124.35/134.22/144.09% mocy umiejętności) (+310.88/335.55/360.23% dodatkowych obrażeń od ataku) (+197.4/296.1/414.54 × dodatkowa prędkość ataku) (+49.35/59.22/69.09% mocy umiejętności × dodatkowa prędkość ataku) (+123.38/148/172.73% dodatkowych obrażeń od ataku × dodatkowa prędkość ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. <br><spellName>Rzeź</spellName> zadaje <attention><number of=\"PercentDamageAmpToMinions\" unit=\"%\">400%</number></attention> obrażeń stworom.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "40/50/60"
+                },
+                {
+                    "name": "Skalowanie prędkości ataku",
+                    "text": "2.5/3/3.5"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "ASConstant": [
+                    2.5
+                ],
+                "ASScaling": [
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "BaseDamage": [
+                    40,
+                    50,
+                    60
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.1
+                ],
+                "Duration": [
+                    3
+                ],
+                "LegacyUltAttackSpeed": [
+                    0.658
+                ],
+                "PercentDamageAmpToMinions": [
+                    400
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "UltiAS": [
+                    3
+                ],
+                "VisionBubbleDuration": [
+                    0.25
+                ],
+                "VisionBubbleRadius": [
+                    125
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "40/50/60 (+10% mocy umiejętności) (+25% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "ShotsPerSecond": {
+                    "text": "4.14/4.47/4.8 (+1.65/1.97/2.3 × dodatkowa prędkość ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                4.145,
+                                4.474,
+                                4.803
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.65/1.97/2.3 × dodatkowa prędkość ataku",
+                            "values": [
+                                1.645,
+                                1.974,
+                                2.303
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "497.4/671.1/864.54 (+124.35/134.22/144.09% mocy umiejętności) (+310.88/335.55/360.23% dodatkowych obrażeń od ataku) (+197.4/296.1/414.54 × dodatkowa prędkość ataku) (+49.35/59.22/69.09% mocy umiejętności × dodatkowa prędkość ataku) (+123.38/148/172.73% dodatkowych obrażeń od ataku × dodatkowa prędkość ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                497.4,
+                                671.1,
+                                864.54
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "124.35/134.22/144.09% mocy umiejętności",
+                            "values": [
+                                1.2435,
+                                1.3422,
+                                1.4409
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus attack speed",
+                            "text": "49.35/59.22/69.09% mocy umiejętności × dodatkowa prędkość ataku",
+                            "values": [
+                                0.4935,
+                                0.5922,
+                                0.6909
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "310.88/335.55/360.23% dodatkowych obrażeń od ataku",
+                            "values": [
+                                3.10875,
+                                3.3555,
+                                3.60225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus attack speed",
+                            "text": "123.38/148/172.73% dodatkowych obrażeń od ataku × dodatkowa prędkość ataku",
+                            "values": [
+                                1.23375,
+                                1.4805,
+                                1.72725
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "197.4/296.1/414.54 × dodatkowa prędkość ataku",
+                            "values": [
+                                197.4,
+                                296.1,
+                                414.54
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "12.44/13.42/14.41 (+4.93/5.92/6.91 × dodatkowa prędkość ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                12.435,
+                                13.422,
+                                14.409
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "4.93/5.92/6.91 × dodatkowa prędkość ataku",
+                            "values": [
+                                4.935,
+                                5.922,
+                                6.909
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1400
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilny",
+        "Obrażenia eksplozywne"
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianPassiveAttack",
+            "probability": 0,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LucianPassiveAttack",
+            "probability": 0,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

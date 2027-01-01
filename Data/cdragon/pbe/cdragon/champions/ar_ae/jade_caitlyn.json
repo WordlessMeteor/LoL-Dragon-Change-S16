@@ -1,0 +1,719 @@
+{
+    "id": 60051,
+    "alias": "Jade_Caitlyn",
+    "name": "كايتلين",
+    "title": "مأمورة بيلتوفر",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60051.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 16.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 650,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 35,
+        "manaRegen": 1.41,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_CaitlynPassive",
+            "name": "إصابة في الرأس",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_headshot.png",
+            "ranks": 1,
+            "summary": "كل بضع هجمات أساسية، تطلق كايتلين إصابة في الرأس تلحق ضررًا إضافيًا.",
+            "description": "كل 8/7/6 (المستوى 1/7/13) من الهجمات (تُحتسب الهجمات في الأعشاب مضاعفة)، تطلق كايتلين إصابة في الرأس تلحق 150% ضرر الهجوم ضرر مادي بالأبطال أو 250% ضرر الهجوم ضرر مادي بالأعداء الآخرين.",
+            "markup": "كل <number of=\"{369702ce}\">8/7/6 (المستوى 1/7/13)</number> من الهجمات (تُحتسب الهجمات في الأعشاب مضاعفة)، تطلق كايتلين <keywordMajor>إصابة في الرأس</keywordMajor> تلحق <physicalDamage><number of=\"{bf146a92}\">150% ضرر الهجوم</number> ضرر مادي</physicalDamage> بالأبطال أو <physicalDamage><number of=\"{3598dd78}\">250% ضرر الهجوم</number> ضرر مادي</physicalDamage> بالأعداء الآخرين.",
+            "values": {
+                "BrushStackBonus": [
+                    1
+                ],
+                "CritChanceMultiplier": [
+                    1.25
+                ],
+                "HeadshotChampCritTimes": [
+                    1.25
+                ],
+                "HeadshotChampNoCritTimes": [
+                    1.5
+                ],
+                "HeadshotNonChampCritTimes": [
+                    1.75
+                ],
+                "HeadshotNonChampNoCritTimes": [
+                    2.5
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{3598dd78}": {
+                    "text": "250% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "250% ضرر الهجوم",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{369702ce}": {
+                    "text": "8/7/6 (المستوى 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "{bf146a92}": {
+                    "text": "150% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "150% ضرر الهجوم",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynHeadshotMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_CaitlynQ",
+            "name": "صانعة سلام بيلتوفر",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_piltoverpeacemaker.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 المانا",
+            "range": [
+                1250
+            ],
+            "summary": "تطلق كايتلين طلقة مخترقة تلحق الضرر بجميع الأعداء في خط مستقيم.",
+            "description": "تطلق كايتلين طلقة مخترقة تلحق 20/60/100/140/180 (+130% ضرر الهجوم) ضرر مادي، يتقلص بنسبة 10% لكل عدو لاحق وصولًا إلى حد أدنى يبلغ 10/30/50/70/90 (+65% ضرر الهجوم).",
+            "markup": "تطلق كايتلين طلقة مخترقة تلحق <physicalDamage><number of=\"InitialDamage\">20/60/100/140/180 (+130% ضرر الهجوم)</number> ضرر مادي</physicalDamage>، يتقلص بنسبة <number of=\"ExtraHitPercentReduction\" times=\"100\" unit=\"%\">10%</number> لكل عدو لاحق وصولًا إلى حد أدنى يبلغ <physicalDamage><number of=\"{c529f643}\">10/30/50/70/90 (+65% ضرر الهجوم)</number></physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "20/60/100/140/180"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    20,
+                    60,
+                    100,
+                    140,
+                    180
+                ],
+                "CastTime": [
+                    1
+                ],
+                "ExtraHitPercentReduction": [
+                    0.1
+                ],
+                "MinimumDamagePercent": [
+                    0.5
+                ],
+                "SecondaryMult": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "20/60/100/140/180 (+130% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                60,
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% ضرر الهجوم",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "{c529f643}": {
+                    "text": "10/30/50/70/90 (+65% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                30,
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% ضرر الهجوم",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynQ",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_CaitlynW",
+            "name": "مصيدة اليوردل",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_yordlesnaptrap.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                17,
+                14,
+                11,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                800
+            ],
+            "summary": "تنصب كايتلين فخًا للعثور على المتسللين من اليوردل. عند تفعيله من قبل بطل، يشل الفخ حركته ويكشفه ويلحق به الضرر لفترة قصيرة.",
+            "description": "تنصب كايتلين فخًا لمدة 4د يتم تفعيله على الأبطال الأعداء، مما يثبتهم ويلحق 80/130/180/230/280 (+60% قوة القدرة) ضرر سحر على مدار 1.5ث، ويكشفهم لمدة 8ث.\nيمكن تفعيل 3 من الفخاخ فقط في الوقت نفسه.",
+            "markup": "تنصب كايتلين فخًا لمدة <number of=\"Duration\">4</number>د يتم تفعيله على الأبطال الأعداء، مما <status>يثبتهم</status> ويلحق <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> على مدار <number of=\"RootDuration\">1.5</number>ث، ويكشفهم لمدة <number of=\"VisibilityDuration\">8</number>ث.<br><br>يمكن تفعيل <number of=\"MaxTraps\">3</number> من الفخاخ فقط في الوقت نفسه.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "20/17/14/11/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "DOTTime": [
+                    1.5
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxTraps": [
+                    3
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "VisibilityDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_CaitlynE",
+            "name": "شبكة عيار 90",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_90calibernet.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 المانا",
+            "range": [
+                950
+            ],
+            "summary": "تطلق كايتلين شبكة ثقيلة لإبطاء هدفها. يطيح الارتداد بكايتلين إلى الخلف.",
+            "description": "تطير كايتلين إلى الخلف أثناء إطلاقها شبكة تلحق 80/130/180/230/280 (+80% قوة القدرة) ضرر سحر كما تبطئ أول عدو تصيبه بنسبة 50% لمدة 1/1.25/1.5/1.75/2ث.",
+            "markup": "تطير كايتلين إلى الخلف أثناء إطلاقها شبكة تلحق <magicDamage><number of=\"NetDamage\">80/130/180/230/280 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> كما <status>تبطئ</status> أول عدو تصيبه بنسبة <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">50%</number> لمدة <number of=\"SlowDuration\">1/1.25/1.5/1.75/2</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "مدة الإبطاء",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynEMissile",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_CaitlynR",
+            "name": "الإبادة الحتمية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_aceinthehole.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "تستغرق كايتلين بعض الوقت لتصويب الطلقة المثالية، فتلحق ضررًا هائلًا ببطلٍ معادٍ على بعد كبير. يستطيع الأبطال المعادون الآخرون اعتراض الرصاصة نيابة عن حليفهم.",
+            "description": "تستغرق كايتلين برهة لتصويب الطلقة المثالية على بطلٍ معاد، فتلحق 250/475/700 (+200% ضرر الهجوم الإضافي) ضرر مادي ضمن نطاق 2000/2500/3000. يستطيع أبطال العدو اعتراض الرصاصة.",
+            "markup": "تستغرق كايتلين برهة لتصويب الطلقة المثالية على بطلٍ معاد، فتلحق <physicalDamage><number of=\"RTotalDamage\">250/475/700 (+200% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> ضمن نطاق 2000/2500/3000. يستطيع أبطال العدو اعتراض الرصاصة.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "250/475/700"
+                },
+                {
+                    "name": "المدى",
+                    "text": "2000/2500/3000"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "RADRatio": [
+                    2
+                ],
+                "RBaseDamage": [
+                    250,
+                    475,
+                    700
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "250/475/700 (+200% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                475,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% ضرر الهجوم الإضافي",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "هجوم تلقائي",
+        "دفقات ضرر"
+    ],
+    "attack": {
+        "castTime": 0.28333333,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

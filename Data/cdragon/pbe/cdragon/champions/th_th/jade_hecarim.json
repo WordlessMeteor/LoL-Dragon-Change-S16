@@ -1,0 +1,1060 @@
+{
+    "id": 60120,
+    "alias": "Jade_Hecarim",
+    "name": "Hecarim",
+    "title": "เงามืดแห่งสงคราม",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60120.png",
+    "resource": "มานา",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 535,
+        "healthPerLevel": 95,
+        "healthRegen": 1.75,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 40,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_HecarimPassive",
+            "name": "Warpath",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_passive.png",
+            "ranks": 1,
+            "summary": "Hecarim จะได้รับพลังโจมตีเพิ่มเท่ากับสัดส่วนของโบนัสความเร็วเคลื่อนที่ของเขา",
+            "description": "Hecarim สามารถเดินทะลุผ่านยูนิต และได้รับพลังโจมตี 10–25% (เลเวล 1–18) โบนัสความเร็วเคลื่อนที่ หน่วย",
+            "details": "ยูนิตที่มีสถานะ Ghost สามารถเดินทะลุผ่านยูนิตอื่นได้",
+            "markup": "Hecarim สามารถ<status>เดินทะลุผ่านยูนิต</status> และได้รับ<physicalDamage>พลังโจมตี <number of=\"BonusAD\">10–25% (เลเวล 1–18) โบนัสความเร็วเคลื่อนที่</number> หน่วย</physicalDamage>",
+            "formulas": {
+                "ADPercent": {
+                    "text": "10–25% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "BonusAD": {
+                    "text": "10–25% (เลเวล 1–18) โบนัสความเร็วเคลื่อนที่",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "10–25% (เลเวล 1–18) โบนัสความเร็วเคลื่อนที่",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_HecarimQ",
+            "name": "Rampage",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_rampage.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                24,
+                28,
+                32,
+                36,
+                40
+            ],
+            "costText": "24/28/32/36/40 มานา",
+            "range": [
+                350
+            ],
+            "summary": "Hecarim ฟันกวาดโจมตีศัตรูใกล้เคียง สร้างความเสียหายกายภาพ",
+            "description": "Hecarim ฟันกวาดโจมตีศัตรูใกล้เคียง สร้างความเสียหายกายภาพ 60/95/130/165/200 (+60% โบนัสพลังโจมตี) หน่วย\nหาก Hecarim สร้างความเสียหายแก่ศัตรูอย่างน้อยหนึ่งตัว เขาจะได้รับสแตค Rampage หนึ่งสแตค ซึ่งช่วยลดคูลดาวน์ของสกิลนี้ลง 1 วินาทีเป็นเวลาสั้น ๆ เอฟเฟกต์นี้สามารถสแตคได้สูงสุด 2 ครั้ง",
+            "details": "สร้างความเสียหาย 66% แก่มินเนี่ยนและมอนสเตอร์",
+            "markup": "Hecarim ฟันกวาดโจมตีศัตรูใกล้เคียง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">60/95/130/165/200 (+60% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage><br><br>หาก Hecarim สร้างความเสียหายแก่ศัตรูอย่างน้อยหนึ่งตัว เขาจะได้รับสแตค <spellName>Rampage</spellName> หนึ่งสแตค ซึ่งช่วยลดคูลดาวน์ของสกิลนี้ลง <number of=\"RampageCooldownReduction\">1</number> วินาทีเป็นเวลาสั้น ๆ เอฟเฟกต์นี้สามารถสแตคได้สูงสุด <attention><number of=\"MaxStacks\">2</number></attention> ครั้ง",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "24/28/32/36/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "BaseDamageBonusAD": [
+                    0.6
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    2
+                ],
+                "MinionDamageRatio": [
+                    0.66
+                ],
+                "RampageBonusRatio": [
+                    0
+                ],
+                "RampageCooldownReduction": [
+                    1
+                ],
+                "RampageDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "39.6/62.7/85.8/108.9/132 (+39.6% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                39.6,
+                                62.7,
+                                85.8,
+                                108.9,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "39.6% โบนัสพลังโจมตี",
+                            "values": [
+                                0.396
+                            ]
+                        }
+                    ]
+                },
+                "RampageBonusDamagePerc": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% โบนัสพลังโจมตี",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "MinionDamage": {
+                            "text": "46.2/62.7/79.2/95.7/112.2 (+39.6% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        46.2,
+                                        62.7,
+                                        79.2,
+                                        95.7,
+                                        112.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "39.6% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.396
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim ฟันกวาดโจมตีศัตรูใกล้เคียง สร้างความเสียหายกายภาพ 70/95/120/145/170 (+60% โบนัสพลังโจมตี) หน่วย\nหาก Hecarim สร้างความเสียหายแก่ศัตรูอย่างน้อยหนึ่งตัว เขาจะได้รับสแตค Rampage หนึ่งสแตค ซึ่งช่วยลดคูลดาวน์ของสกิลนี้ลง 1 วินาทีเป็นเวลาสั้น ๆ เอฟเฟกต์นี้สามารถสแตคได้สูงสุด 2 ครั้ง",
+                    "markup": "Hecarim ฟันกวาดโจมตีศัตรูใกล้เคียง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">70/95/120/145/170 (+60% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage><br><br>หาก Hecarim สร้างความเสียหายแก่ศัตรูอย่างน้อยหนึ่งตัว เขาจะได้รับสแตค <spellName>Rampage</spellName> หนึ่งสแตค ซึ่งช่วยลดคูลดาวน์ของสกิลนี้ลง <number of=\"RampageCooldownReduction\">1</number> วินาทีเป็นเวลาสั้น ๆ เอฟเฟกต์นี้สามารถสแตคได้สูงสุด <attention><number of=\"MaxStacks\">2</number></attention> ครั้ง"
+                },
+                "URF": {
+                    "values": {
+                        "RampageCooldownReduction": [
+                            0
+                        ]
+                    },
+                    "description": "Hecarim ฟันกวาดโจมตีศัตรูใกล้เคียง สร้างความเสียหายกายภาพ 60/95/130/165/200 (+60% โบนัสพลังโจมตี) หน่วย\nหาก Hecarim สร้างความเสียหายแก่ศัตรูอย่างน้อยหนึ่งตัว เขาจะได้รับสแตค Rampage หนึ่งสแตค ซึ่งช่วยลดคูลดาวน์ของสกิลนี้ลง 0 วินาทีเป็นเวลาสั้น ๆ เอฟเฟกต์นี้สามารถสแตคได้สูงสุด 2 ครั้ง",
+                    "markup": "Hecarim ฟันกวาดโจมตีศัตรูใกล้เคียง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">60/95/130/165/200 (+60% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage><br><br>หาก Hecarim สร้างความเสียหายแก่ศัตรูอย่างน้อยหนึ่งตัว เขาจะได้รับสแตค <spellName>Rampage</spellName> หนึ่งสแตค ซึ่งช่วยลดคูลดาวน์ของสกิลนี้ลง <number of=\"RampageCooldownReduction\">0</number> วินาทีเป็นเวลาสั้น ๆ เอฟเฟกต์นี้สามารถสแตคได้สูงสุด <attention><number of=\"MaxStacks\">2</number></attention> ครั้ง"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_HecarimW",
+            "name": "Spirit of Dread",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_spiritofdread.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 มานา",
+            "range": [
+                525
+            ],
+            "summary": "Hecarim สร้างความเสียหายเวทแก่ศัตรูใกล้เคียงเป็นเวลาสั้น ๆ และเขาจะได้รับพลังชีวิตตามสัดส่วนความเสียหายที่ศัตรูได้รับ",
+            "description": "Hecarim สร้างความเสียหายเวท 80/120/160/200/240 (+80% พลังเวท) หน่วยในช่วงเวลา 4 วินาที แก่ศัตรูใกล้เคียงทั้งหมด และฮีล 10/15/20/25/30% จากความเสียหายทุกอย่างที่ศัตรูเหล่านี้ได้รับ",
+            "details": "Hecarim ไม่สามารถฮีลเกินกว่า 60/90/120/150/180 หน่วยจากมินเนี่ยนหรือมอนสเตอร์",
+            "markup": "Hecarim สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/120/160/200/240 (+80% พลังเวท)</number> หน่วย</magicDamage>ในช่วงเวลา <number of=\"BuffDuration\">4</number> วินาที แก่ศัตรูใกล้เคียงทั้งหมด และ<healing>ฮีล</healing> <attention><number of=\"DamageLeechPerc\" unit=\"%\">10/15/20/25/30%</number></attention> จากความเสียหายทุกอย่างที่ศัตรูเหล่านี้ได้รับ",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "ฮีลสูงสุด",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageLeechPerc": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "HealBonusADRatio": [
+                    0
+                ],
+                "MinionHealCap": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NonSelfLeechRatio": [
+                    1
+                ],
+                "ResistAmount": [
+                    0
+                ],
+                "TickTime": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AllyTooltipLeachValue": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "LeechAmount": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "DamageLeechPerc": [
+                            35
+                        ],
+                        "HealBonusADRatio": [
+                            0.03
+                        ]
+                    },
+                    "formulas": {
+                        "AllyTooltipLeachValue": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeechAmount": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+120% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% พลังเวท",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim สร้างความเสียหายเวท 80/120/160/200/240 (+120% พลังเวท) หน่วยในช่วงเวลา 4 วินาที แก่ศัตรูใกล้เคียงทั้งหมด และฮีล 35% จากความเสียหายทุกอย่างที่ศัตรูเหล่านี้ได้รับ",
+                    "markup": "Hecarim สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/120/160/200/240 (+120% พลังเวท)</number> หน่วย</magicDamage>ในช่วงเวลา <number of=\"BuffDuration\">4</number> วินาที แก่ศัตรูใกล้เคียงทั้งหมด และ<healing>ฮีล</healing> <attention><number of=\"DamageLeechPerc\" unit=\"%\">35%</number></attention> จากความเสียหายทุกอย่างที่ศัตรูเหล่านี้ได้รับ"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_HecarimE",
+            "name": "Devastating Charge",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_devastingcharge.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 มานา",
+            "range": [
+                300
+            ],
+            "summary": "Hecarim จะได้รับความเร็วเคลื่อนที่เพิ่มขึ้นเป็นเวลาสั้น ๆ โดยการโจมตีปกติครั้งต่อไปของเขาจะกระแทกศัตรูให้กระเด็นออกไป พร้อมกับสร้างความเสียหายกายภาพเพิ่มเติมตามระยะทางที่เขาเคลื่อนที่ตั้งแต่เริ่มใช้สกิลนี้",
+            "description": "Hecarim ได้รับความเร็วเคลื่อนที่เพิ่มขึ้น (25 ถึง 75%) เป็นเวลา 4 วินาที จากนั้นการโจมตีครั้งถัดไปจะกระแทกเป้าหมายไปด้านหลัง สร้างความเสียหายกายภาพ 40/75/110/145/180 (+50% โบนัสพลังโจมตี) ถึง 80/150/220/290/360 (+100% โบนัสพลังโจมตี) หน่วยขึ้นอยู่กับระยะทางที่ Hecarim เคลื่อนที่ระหว่างใช้ Devastating Charge",
+            "markup": "Hecarim ได้รับ<speed>ความเร็วเคลื่อนที่</speed>เพิ่มขึ้น (<number of=\"MinMoveSpeed\" times=\"100\">25</number> ถึง <number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">75%</number>) เป็นเวลา <number of=\"Duration\">4</number> วินาที จากนั้นการโจมตีครั้งถัดไปจะ<status>กระแทก</status>เป้าหมายไปด้านหลัง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"MinDamage\">40/75/110/145/180 (+50% โบนัสพลังโจมตี)</number> ถึง <number of=\"MaxDamage\">80/150/220/290/360 (+100% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>ขึ้นอยู่กับระยะทางที่ Hecarim เคลื่อนที่ระหว่างใช้ <spellName>Devastating Charge</spellName>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายขั้นต่ำ",
+                    "text": "40/75/110/145/180"
+                },
+                {
+                    "name": "ความเสียหายสูงสุด",
+                    "text": "80/150/220/290/360"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "DistanceToMaxDamage": [
+                    1200
+                ],
+                "Duration": [
+                    4
+                ],
+                "Knockback": [
+                    300
+                ],
+                "MaxBaseDamage": [
+                    80,
+                    150,
+                    220,
+                    290,
+                    360
+                ],
+                "MaxMoveSpeed": [
+                    0.75
+                ],
+                "MinBaseDamage": [
+                    40,
+                    75,
+                    110,
+                    145,
+                    180
+                ],
+                "MinMoveSpeed": [
+                    0.25
+                ],
+                "TimeToMaxMoveSpeed": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "80/150/220/290/360 (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                150,
+                                220,
+                                290,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "40/75/110/145/180 (+50% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                75,
+                                110,
+                                145,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% โบนัสพลังโจมตี",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.6
+                        ],
+                        "MaxBaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ],
+                        "MinBaseDamage": [
+                            50,
+                            65,
+                            80,
+                            95,
+                            110
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "100/130/160/190/220 (+120% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "50/65/80/95/110 (+60% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim ได้รับความเร็วเคลื่อนที่เพิ่มขึ้น (25 ถึง 75%) เป็นเวลา 4 วินาที จากนั้นการโจมตีครั้งถัดไปจะกระแทกเป้าหมายไปด้านหลัง สร้างความเสียหายกายภาพ 50/65/80/95/110 (+60% โบนัสพลังโจมตี) ถึง 100/130/160/190/220 (+120% โบนัสพลังโจมตี) หน่วยขึ้นอยู่กับระยะทางที่ Hecarim เคลื่อนที่ระหว่างใช้ Devastating Charge",
+                    "markup": "Hecarim ได้รับ<speed>ความเร็วเคลื่อนที่</speed>เพิ่มขึ้น (<number of=\"MinMoveSpeed\" times=\"100\">25</number> ถึง <number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">75%</number>) เป็นเวลา <number of=\"Duration\">4</number> วินาที จากนั้นการโจมตีครั้งถัดไปจะ<status>กระแทก</status>เป้าหมายไปด้านหลัง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"MinDamage\">50/65/80/95/110 (+60% โบนัสพลังโจมตี)</number> ถึง <number of=\"MaxDamage\">100/130/160/190/220 (+120% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>ขึ้นอยู่กับระยะทางที่ Hecarim เคลื่อนที่ระหว่างใช้ <spellName>Devastating Charge</spellName>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_HecarimR",
+            "name": "Onslaught of Shadows",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_onslaughtofshadows.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                50000
+            ],
+            "summary": "Hecarim เรียกวิญญาณทหารม้าแล้วพุ่งทะลวงไปด้านหน้า สร้างความเสียหายเวทในเส้นทาง เมื่อเขาหยุด จะปลดปล่อยคลื่นกระแทกออกมารอบ ๆ ทำให้ศัตรูต้องหนีด้วยความหวาดกลัว",
+            "description": "Hecarim เรียกทหารม้าวิญญาณแล้วพุ่งทะลวงไปด้านหน้า สร้างความเสียหายเวท 150/250/350 (+100% พลังเวท) หน่วยแก่เป้าหมายทุกตัวที่โดน\nเมื่อ Hecarim ถึงจุดหมาย เขาจะปลดปล่อยคลื่นกระแทกออกมารอบ ๆ ทำให้ศัตรูใกล้เคียงหวาดกลัวเป็นเวลา 1 วินาที",
+            "details": "Hecarim จะพุ่งไปยังตำแหน่งเป้าหมายเท่านั้น ส่วนเหล่าทหารม้าจะเคลื่อนที่ไปจนสุดระยะเสมอ",
+            "markup": "Hecarim เรียกทหารม้าวิญญาณแล้วพุ่งทะลวงไปด้านหน้า สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">150/250/350 (+100% พลังเวท)</number> หน่วย</magicDamage>แก่เป้าหมายทุกตัวที่โดน<br><br>เมื่อ Hecarim ถึงจุดหมาย เขาจะปลดปล่อยคลื่นกระแทกออกมารอบ ๆ ทำให้ศัตรูใกล้เคียง<status>หวาดกลัว</status>เป็นเวลา <number of=\"FearDuration\">1</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DashSpeed": [
+                    1100
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "MaxDashRange": [
+                    1000
+                ],
+                "RangeForMaxFearDuration": [
+                    950
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+130% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% พลังเวท",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim เรียกทหารม้าวิญญาณแล้วพุ่งทะลวงไปด้านหน้า สร้างความเสียหายเวท 150/250/350 (+130% พลังเวท) หน่วยแก่เป้าหมายทุกตัวที่โดน\nเมื่อ Hecarim ถึงจุดหมาย เขาจะปลดปล่อยคลื่นกระแทกออกมารอบ ๆ ทำให้ศัตรูใกล้เคียงหวาดกลัวเป็นเวลา 1 วินาที",
+                    "markup": "Hecarim เรียกทหารม้าวิญญาณแล้วพุ่งทะลวงไปด้านหน้า สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">150/250/350 (+130% พลังเวท)</number> หน่วย</magicDamage>แก่เป้าหมายทุกตัวที่โดน<br><br>เมื่อ Hecarim ถึงจุดหมาย เขาจะปลดปล่อยคลื่นกระแทกออกมารอบ ๆ ทำให้ศัตรูใกล้เคียง<status>หวาดกลัว</status>เป็นเวลา <number of=\"FearDuration\">1</number> วินาที"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_HecarimRMissile",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrab",
+                    "speed": 1200,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrabEmpty",
+                    "speed": 1200,
+                    "width": 180,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4Audio",
+                    "speed": 1100,
+                    "width": 280,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4C",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                50000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "คล่องตัวสูง",
+        "ไดฟ์"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_HecarimBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_HecarimCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_HecarimBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,693 @@
+{
+    "id": 75,
+    "alias": "Nasus",
+    "name": "納瑟斯",
+    "title": "沙漠死神",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/75.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 34,
+        "armorPerLevel": 4.7,
+        "attackDamage": 67,
+        "attackDamagePerLevel": 4.1,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 109,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 326,
+        "manaPerLevel": 62,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NasusPassive",
+            "name": "食魂者",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_passive.png",
+            "ranks": 1,
+            "summary": "納瑟斯吸取敵方生命能量，讓自己獲得額外普攻吸血。",
+            "description": "納瑟斯獲得額外 10/15/20% (等級 1/7/13) 普攻吸血。",
+            "markup": "納瑟斯獲得額外 <number of=\"LifestealTooltip\" unit=\"%\">10/15/20% (等級 1/7/13)</number> 普攻吸血。",
+            "formulas": {
+                "LifestealTooltip": {
+                    "text": "10/15/20 (等級 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NasusQ",
+            "name": "虹吸打擊",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7.5,
+                6.5,
+                5.5,
+                4.5,
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 魔力",
+            "range": [
+                255
+            ],
+            "summary": "納瑟斯打擊他的敵人，造成傷害。若擊殺該單位的話虹吸打擊的傷害則永久提高。",
+            "description": "納瑟斯的下一次普攻造成30/50/70/90/110 (+100% 物理攻擊) (+1/層)物理傷害。以此普攻擊殺敵人，會使其永久增加4傷害；若目標為英雄、大型士兵及大型野怪，則增加10傷害。",
+            "details": "此技能會在造成傷害時觸發技能效果。\n此技能可以暴擊，造成60/100/140/180/220 (+200% 物理攻擊) (+1/層)物理傷害。",
+            "markup": "納瑟斯的下一次普攻造成<physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% 物理攻擊) (+1/層)</number>物理傷害</physicalDamage>。以此普攻擊殺敵人，會使其永久增加<number of=\"BasicStacks\">4</number>傷害；若目標為英雄、大型士兵及大型野怪，則增加<number of=\"BigStacks\">10</number>傷害。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "7.5/6.5/5.5/4.5/3.5"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    4
+                ],
+                "BigStacks": [
+                    10
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "BuffDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "60/100/140/180/220 (+200% 物理攻擊) (+1/層)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1/層",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% 物理攻擊) (+1/層)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1/層",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "納瑟斯的下一次普攻造成30/50/70/90/110 (+100% 物理攻擊) (+1/層)物理傷害。以此普攻擊殺敵人，會使其永久增加6傷害；若目標為英雄、大型士兵及大型野怪，則增加24傷害。",
+                    "markup": "納瑟斯的下一次普攻造成<physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% 物理攻擊) (+1/層)</number>物理傷害</physicalDamage>。以此普攻擊殺敵人，會使其永久增加<number of=\"BasicStacks\">6</number>傷害；若目標為英雄、大型士兵及大型野怪，則增加<number of=\"BigStacks\">24</number>傷害。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "納瑟斯的下一次普攻造成30/50/70/90/110 (+100% 物理攻擊) (+1/層)物理傷害。以此普攻擊殺敵人，會使其永久增加6傷害；若目標為英雄、大型士兵及大型野怪，則增加24傷害。",
+                    "markup": "納瑟斯的下一次普攻造成<physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% 物理攻擊) (+1/層)</number>物理傷害</physicalDamage>。以此普攻擊殺敵人，會使其永久增加<number of=\"BasicStacks\">6</number>傷害；若目標為英雄、大型士兵及大型野怪，則增加<number of=\"BigStacks\">24</number>傷害。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NasusW",
+            "name": "枯萎",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                700
+            ],
+            "summary": "納瑟斯使一名敵方英雄衰老，隨時間降低其跑速和攻速。",
+            "description": "納瑟斯使一名英雄衰老，受到 35% 緩速，並在 5 秒內提升至 47/59/71/83/95%。目標的攻速也會被減緩，幅度等同於該緩速效果的 75%。",
+            "markup": "納瑟斯使一名英雄衰老，受到 <number of=\"SlowBase\" unit=\"%\">35%</number> <status>緩速</status>，並在 <number of=\"Duration\">5</number> 秒內提升至 <number of=\"MaxSlowTooltipOnly\" unit=\"%\">47/59/71/83/95%</number>。目標的<attackSpeed>攻速</attackSpeed>也會被減緩，幅度等同於該<status>緩速</status>效果的 <number of=\"AttackSpeedSlowMult\" times=\"100\" unit=\"%\">75%</number>。",
+            "levelUp": [
+                {
+                    "name": "最大緩速",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.75
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ],
+                "SlowPerTick": [
+                    3,
+                    6,
+                    9,
+                    12,
+                    15
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NasusE",
+            "name": "靈魂烈焰",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                650
+            ],
+            "summary": "納瑟斯在該地點釋放一股靈魂烈焰，造成傷害並且降低在該區域敵方單位的物理防禦。",
+            "description": "納瑟斯點燃一股靈魂烈焰，造成50/80/110/140/170 (+60% 魔法攻擊)魔法傷害。區域內的敵軍會失去30/35/40/45/50%物防，並在5秒內受到50/80/110/140/170 (+60% 魔法攻擊)魔法傷害。",
+            "markup": "納瑟斯點燃一股靈魂烈焰，造成<magicDamage><number of=\"InitialDamage\">50/80/110/140/170 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。區域內的敵軍會失去<scaleArmor><number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>物防</scaleArmor>，並在<number of=\"Duration\">5</number>秒內受到<magicDamage><number of=\"TotalDotDamage\">50/80/110/140/170 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "起始傷害",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "每秒造成傷害",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "物理防禦降低 %",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "DamagePerTick": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "Duration": [
+                    5
+                ],
+                "InitialHitDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "50/80/110/140/170 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NasusR",
+            "name": "死神降臨",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "summary": "納瑟斯釋放一股巨大的沙漠風暴攻擊附近敵人，風暴咆嘯時他會獲得額外生命和攻擊距離，同時虹吸打擊的冷卻時間會減少。納瑟斯也會獲得額外物防及魔防。",
+            "description": "納瑟斯在沙漠風暴之中變得無比強大，持續 15 秒，獲得300/450/600 最大生命、40/55/70 物理防禦及魔法防禦。\n風暴呼嘯時，對附近敵人造成每秒 3/4/5% (+1% / 100 魔法攻擊) 最大生命的魔法傷害並使虹吸打擊的冷卻時間減少 50%。",
+            "details": "風暴最大造成每秒 240 傷害。",
+            "markup": "納瑟斯在沙漠風暴之中變得無比強大，持續 15 秒，獲得<healing><number of=\"BonusHealth\">300/450/600</number> 最大生命</healing>、<number of=\"InitialResistGain\">40/55/70</number> <scaleArmor>物理防禦</scaleArmor>及<scaleMR>魔法防禦</scaleMR>。<br><br>風暴呼嘯時，對附近敵人造成每秒 <magicDamage><number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 魔法攻擊)</number> 最大生命的魔法傷害</magicDamage>並使<spellName>虹吸打擊</spellName>的冷卻時間減少 <number of=\"QCDR\" times=\"100\" unit=\"%\">50%</number>。",
+            "levelUp": [
+                {
+                    "name": "額外生命",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "最大生命百分比",
+                    "text": "3/4/5%"
+                },
+                {
+                    "name": "額外物理防禦與魔法防禦",
+                    "text": "40/55/70"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseAoERadius": [
+                    376
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "Duration": [
+                    15
+                ],
+                "InitialResistGain": [
+                    40,
+                    55,
+                    70
+                ],
+                "MaxDamageCap": [
+                    240
+                ],
+                "MinAoERadius": [
+                    400
+                ],
+                "QCDR": [
+                    0.5
+                ],
+                "SizeIncreasePercent": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 魔法攻擊",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐戰型",
+        "超級主C"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01618
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

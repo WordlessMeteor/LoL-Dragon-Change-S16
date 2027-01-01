@@ -1,0 +1,841 @@
+{
+    "id": 895,
+    "alias": "Nilah",
+    "name": "نيلا",
+    "title": "متعة بلا حدود",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/895.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 27,
+        "armorPerLevel": 4.2,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2,
+        "attackRange": 225,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 1.25,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 101,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 35,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NilahPassive",
+            "name": "بهجة بلا نهاية",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahp.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "تكتسب نيلا خبرة متزايدة عند توجيه الضربة القاضية للأتباع، إلى جانب القدرة على تحسين ومشاركة العلاج والتدريع من حلفائها القريبين.",
+            "description": "عندما تقتل نيلا تابعًا، تكسب هي وأقرب حليف لها 50% من الخبرة التي كان من الممكن أن يفقدوها بشكل طبيعي عند مشاركة عملية القتل.\nتكسب نيلا 7.5% ازدياد فعالية من العلاج و 15% من التدريع المعطى لها من قبل قدرات الأبطال الحلفاء. إذا قام أحد الحلفاء بعلاجها أو تدريعها، فسيكسب أيضًا ازدياد في مقدار التدريع أو العلاج لنفسه. إذا قام أحد الحلفاء بتدريع أو علاج نفسه، تكسب نيلا ذلك التأثير الإضافي أيضًا.",
+            "details": "تمتلك الدروع المشاركة من نيلا مدة تصل إلى 4 ثوان بحد أقصى.",
+            "markup": "عندما تقتل نيلا تابعًا، تكسب هي وأقرب حليف لها <number of=\"ExperiencePercentage\" times=\"100\" unit=\"%\">50%</number> من الخبرة التي كان من الممكن أن يفقدوها بشكل طبيعي عند مشاركة عملية القتل.<br><br>تكسب نيلا <healing><number of=\"HealingIncrease\" times=\"100\" unit=\"%\">7.5%</number> ازدياد فعالية من العلاج</healing> و <shield><number of=\"ShieldIncrease\" times=\"100\" unit=\"%\">15%</number> من التدريع</shield> المعطى لها من قبل قدرات الأبطال الحلفاء. إذا قام أحد الحلفاء بعلاجها أو تدريعها، فسيكسب أيضًا ازدياد في مقدار التدريع أو العلاج لنفسه. إذا قام أحد الحلفاء بتدريع أو علاج نفسه، تكسب نيلا ذلك التأثير الإضافي أيضًا.",
+            "values": {
+                "ExperiencePercentage": [
+                    0.5
+                ],
+                "HealDistance": [
+                    1000
+                ],
+                "HealingIncrease": [
+                    0.075
+                ],
+                "ShieldIncrease": [
+                    0.15
+                ],
+                "ShieldMaxDuration": [
+                    4
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "NilahPMissile",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "NilahPMissileSmall",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "NilahQ",
+            "name": "السيف عديم الشكل",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 المانا",
+            "range": [
+                600
+            ],
+            "summary": "بضربة من سوطها الحاد، تلحق نيلا الضرر بكل الأعداء الذين تصيبهم في خط مستقيم ضمن الاتجاه الذي تختاره. يوسع هذا الفعل من نطاق هجومها لفترة وجيزة.",
+            "description": "تأثير كامن: تكسب نيلا 30% × فرصة الضربة الحرجة اختراق دروع، وتستعيد هجماتها ضد الأبطال 20% × فرصة الضربة الحرجة من الضرر الملحق كصحة. يتم تحويل العلاج الزائد إلى دروع لمدة 4ث.\nتأثير نشط: تضرب نيلا بسوطها الحاد فتلحق 0/10/20/30/40 (+100% ضرر الهجوم) (+0/7/14/21/28 × فرصة الضربة الحرجة) (+70% ضرر الهجوم × فرصة الضربة الحرجة) ضرر مادي. إذا أصابت وحدة معادية أو بناءً، تكسب نيلا 125 مدى هجوم و 10–60% (المستوى 1–18) سرعة هجوم وتصيب هجماتها بشكل مخروطي لمدة 4ث.",
+            "details": "يزداد الضرر مع فرصة الضربة الحرجة وضرر الضربة الحرجة لديها بنسبة فعالية تبلغ 70%.\nإذا تم الإلقاء أثناء قدرة المجرى المائي، تُنشئ نيلا موجة ماءٍ تصيب جميع الأعداء على طول مسارها.\nتلحق هجمات المنطقة 33% من الضرر بالأتباع و 100% من الضرر بالوحوش.\nتجهز هذه القدرة على الأتباع ذوي الصحة المنخفضة.",
+            "markup": "<spellPassive>تأثير كامن</spellPassive>: تكسب نيلا <number of=\"CritArmorPen\" times=\"100\" unit=\"%\">30% × فرصة الضربة الحرجة</number> اختراق دروع، وتستعيد هجماتها ضد الأبطال <healing><number of=\"CritLifesteal\" times=\"100\" unit=\"%\">20% × فرصة الضربة الحرجة</number> من الضرر الملحق كصحة</healing>. يتم تحويل العلاج الزائد إلى <shield>دروع</shield> لمدة <number of=\"ShieldDuration\">4</number>ث.<br><br><spellActive>تأثير نشط</spellActive>: تضرب نيلا بسوطها الحاد فتلحق <physicalDamage><number of=\"DamageCalc\">0/10/20/30/40 (+100% ضرر الهجوم) (+0/7/14/21/28 × فرصة الضربة الحرجة) (+70% ضرر الهجوم × فرصة الضربة الحرجة)</number> ضرر مادي</physicalDamage>. إذا أصابت وحدة معادية أو بناءً، تكسب نيلا 125 مدى هجوم و <attackSpeed><number of=\"BonusAttackSpeedCalc\" unit=\"%\">10–60% (المستوى 1–18)</number> سرعة هجوم</attackSpeed> وتصيب هجماتها بشكل مخروطي لمدة <number of=\"BuffDuration\">4</number>ث.<br>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "0/10/20/30/40"
+                }
+            ],
+            "values": {
+                "ActiveCritScaling": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CastRange": [
+                    600
+                ],
+                "CheatingThreshold": [
+                    20
+                ],
+                "CritArmorPenScalar": [
+                    0.3
+                ],
+                "CritDamageRatio": [
+                    0
+                ],
+                "CritHealScalar": [
+                    0.2
+                ],
+                "MinionMod": [
+                    0.33
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "QADRatio": [
+                    1
+                ],
+                "RangeIncrease": [
+                    125
+                ],
+                "ShieldDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackTotalDamageTooltip": {
+                    "text": "100% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeedCalc": {
+                    "text": "10–60 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.9412,
+                                15.8824,
+                                18.8235,
+                                21.7647,
+                                24.7059,
+                                27.6471,
+                                30.5882,
+                                33.5294,
+                                36.4706,
+                                39.4118,
+                                42.3529,
+                                45.2941,
+                                48.2353,
+                                51.1765,
+                                54.1176,
+                                57.0588,
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "CritArmorPen": {
+                    "text": "30% × فرصة الضربة الحرجة",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "30% × فرصة الضربة الحرجة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "CritLifesteal": {
+                    "text": "20% × فرصة الضربة الحرجة",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "20% × فرصة الضربة الحرجة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DamageCalc": {
+                    "text": "0/10/20/30/40 (+100% ضرر الهجوم) (+0/7/14/21/28 × فرصة الضربة الحرجة) (+70% ضرر الهجوم × فرصة الضربة الحرجة)",
+                    "parts": [
+                        {
+                            "values": [
+                                0,
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-70% ضرر الهجوم × فرصة الضربة الحرجة",
+                            "values": [
+                                -0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "140% ضرر الهجوم × فرصة الضربة الحرجة",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "0/-7/-14/-21/-28 × فرصة الضربة الحرجة",
+                            "values": [
+                                0,
+                                -7,
+                                -14,
+                                -21,
+                                -28
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "0/14/28/42/56 × فرصة الضربة الحرجة",
+                            "values": [
+                                0,
+                                7,
+                                14,
+                                21,
+                                28
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NilahEQMis",
+                    "speed": 2400,
+                    "width": 125,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NilahW",
+            "name": "ستار البهجة",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahw.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                25,
+                24,
+                23,
+                22
+            ],
+            "cost": [
+                60,
+                45,
+                30,
+                15,
+                0
+            ],
+            "costText": "60/45/30/15/0 المانا",
+            "range": [
+                150
+            ],
+            "summary": "تُغلّفُ نيلا نفسها بالضباب، مما يزيد من سرعة حركتها ويسمح لها بتفادي جميع الهجمات القادمة بشكل جيد. ويكسب أي حليف هذا التأثير أيضًا إذا لمسته خلال فترة الضباب.",
+            "description": "تُغلّفُ نيلا نفسها بالضباب لمدة 2.25 ثوان، وتصبح شبحًا، وتكسب 15/17.5/20/22.5/25% سرعة حركة وتتفادى الهجمات وتقلص ضرر السحر المتلقى بنسبة 25%.\nأثناء التنشيط، يُغلّفُ أبطال الحلفاء الذين لمستهم بالضباب، ويُمنحون ذات المنافع لمدة 1.5 ثوان.",
+            "details": "يمكن للوحدات الشبحية المرور عبر الوحدات الأخرى.",
+            "markup": "تُغلّفُ نيلا نفسها بالضباب لمدة <number of=\"BaseDuration\">2.25</number> ثوان، وتصبح شبحًا، وتكسب <speed><number of=\"MoveSpeedPercent\" times=\"100\" unit=\"%\">15/17.5/20/22.5/25%</number> سرعة حركة</speed> وتتفادى الهجمات وتقلص <magicDamage>ضرر السحر</magicDamage> المتلقى بنسبة <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25%</number>.<br><br>أثناء التنشيط، يُغلّفُ أبطال الحلفاء الذين لمستهم بالضباب، ويُمنحون ذات المنافع لمدة <number of=\"ShareBaseDuration\">1.5</number> ثوان.<br>",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "26/25/24/23/22"
+                },
+                {
+                    "name": "سرعة الحركة",
+                    "text": "15/17.5/20/22.5/25%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/45/30/15/0"
+                }
+            ],
+            "values": {
+                "AreaTriggerSize": [
+                    150
+                ],
+                "BaseDuration": [
+                    2.25
+                ],
+                "ExtensionBonus": [
+                    0.75
+                ],
+                "MagicDamageReduction": [
+                    0.25
+                ],
+                "MoveSpeedPercent": [
+                    0.15,
+                    0.175,
+                    0.2,
+                    0.225,
+                    0.25
+                ],
+                "ShareBaseDuration": [
+                    1.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                150
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "NilahE",
+            "name": "المجرى المائي",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahe.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                26,
+                22.5,
+                19,
+                15.5,
+                12
+            ],
+            "range": [
+                550
+            ],
+            "summary": "تندفع نيلا بحماس نحو هدفها، فتلحق الضرر بكل الأعداء الذين تمر عبرهم في طريقها.",
+            "description": "تندفع نيلا عبر وحدة، فتلحق 60/70/80/90/100 (+20% ضرر الهجوم الإضافي) ضرر مادي بكل الأعداء الذين تمر عبرهم.",
+            "markup": "تندفع نيلا عبر وحدة، فتلحق <physicalDamage><number of=\"DashDamage\">60/70/80/90/100 (+20% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بكل الأعداء الذين تمر عبرهم.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "فترة إعادة الشحن",
+                    "text": "26/22.5/19/15.5/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "DashSpeed": [
+                    2200
+                ],
+                "DashTotalDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "DashDamage": {
+                    "text": "60/70/80/90/100 (+20% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NilahE",
+                    "movement": "time",
+                    "travelTime": 0.065,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "target",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NilahR",
+            "name": "التمجيد",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "summary": "ملوحةً بسوطها الحاد بفرحة غامرة، تلحق نيلا الضرر بالأعداء من حولها قبل سحبهم نحوها بواسطة سلاحها.",
+            "description": "تُلوح نيلا بسوطها الحاد، فتلحق 60/100/140 (+40% ضرر الهجوم الإضافي) ضرر مادي على مدار 1 ثانية، ثم تنهي الهجمة بدفقة تُلحق 125/225/325 (+100% ضرر الهجوم الإضافي) ضرر مادي تؤدي أيضًا إلى جذب الأعداء القريبين إليها.\nتعالج قدرة التمجيد نيلا والحلفاء القريبين منها بنسبة 20% (+10% × فرصة الضربة الحرجة) (+20% × فرصة الضربة الحرجة السيف عديم الشكل) من الضرر الملحق بأبطال العدو، وتُحول أي مقدار علاج زائد إلى درع لمدة 6ث.",
+            "details": "يتم تقليص العلاج إلى 10% ضد غير الأبطال.",
+            "markup": "تُلوح نيلا بسوطها الحاد، فتلحق <physicalDamage><number of=\"DamagePerTickCalcTooltip\">60/100/140 (+40% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> على مدار 1 ثانية، ثم تنهي الهجمة بدفقة تُلحق <physicalDamage><number of=\"DamageCalc\">125/225/325 (+100% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> تؤدي أيضًا إلى <status>جذب</status> الأعداء القريبين إليها.<br><br>تعالج قدرة التمجيد نيلا والحلفاء القريبين منها بنسبة <healing><number of=\"ChampHealingPercent\" times=\"100\" unit=\"%\">20% (+10% × فرصة الضربة الحرجة)</number> (+<number of=\"NilahQ:CritLifesteal\" times=\"100\" unit=\"%\">20% × فرصة الضربة الحرجة</number> السيف عديم الشكل) من الضرر الملحق</healing> بأبطال العدو، وتُحول أي مقدار علاج زائد إلى <shield>درع</shield> لمدة <number of=\"Duration\">6</number>ث.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "110/95/80"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "125/225/325"
+                },
+                {
+                    "name": "الضرر بمرور الوقت",
+                    "text": "60/100/140"
+                }
+            ],
+            "values": {
+                "DamageBase": [
+                    125,
+                    225,
+                    325
+                ],
+                "DamagePerTick": [
+                    15,
+                    25,
+                    35
+                ],
+                "Duration": [
+                    6
+                ],
+                "Microslow": [
+                    -0.1
+                ],
+                "NumTicks": [
+                    6
+                ],
+                "OtherHealingPercent": [
+                    0.1
+                ],
+                "ShieldBase": [
+                    65,
+                    115,
+                    165
+                ],
+                "TickDelay": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ChampHealingPercent": {
+                    "text": "20% (+10% × فرصة الضربة الحرجة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10% × فرصة الضربة الحرجة",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "DamageCalc": {
+                    "text": "125/225/325 (+100% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                225,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTickCalc": {
+                    "text": "15/25/35 (+10% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTickCalcTooltip": {
+                    "text": "60/100/140 (+40% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "NilahQ:CritLifesteal": {
+                    "text": "20% × فرصة الضربة الحرجة",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "20% × فرصة الضربة الحرجة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "65/115/165 (+100% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                115,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "هجوم تلقائي",
+        "تأثير منطقة"
+    ],
+    "since": "12.13",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.00524
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NilahBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "NilahCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "NilahCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "NilahBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

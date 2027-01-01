@@ -1,0 +1,1177 @@
+{
+    "id": 21,
+    "alias": "MissFortune",
+    "name": "Miss Fortune",
+    "title": "La Cazarrecompensas",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/21.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.4,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MissFortunePassive",
+            "name": "Cachete",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_w.png",
+            "ranks": 1,
+            "summary": "Miss Fortune inflige daño físico adicional cada vez que golpea con un ataque básico a un nuevo objetivo.",
+            "description": "Los ataques de Miss Fortune infligen 50/60/70/80/90/100% (Nivel 1/4/7/9/11/13) DA de daño físico adicional cuando ataca a un nuevo objetivo.\nLa activación de Cachete reduce el enfriamiento de Alarde en 2 s.",
+            "details": "Inflige 25/30/35/40/45/50% (Nivel 1/4/7/9/11/13) DA de daño a los súbditos.",
+            "markup": "Los ataques de Miss Fortune infligen <physicalDamage><number of=\"TotalDamage\">50/60/70/80/90/100% (Nivel 1/4/7/9/11/13) DA</number> de daño físico</physicalDamage> adicional cuando ataca a un nuevo objetivo. <br><br>La activación de <spellName>Cachete</spellName> reduce el enfriamiento de <spellName>Alarde</spellName> en <number of=\"MissFortuneViciousStrikes:LoveTapRefund\">2</number> s.",
+            "formulas": {
+                "MinionDamage": {
+                    "text": "25/30/35/40/45/50% (Nivel 1/4/7/9/11/13) DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "25/30/35/40/45/50% (Nivel 1/4/7/9/11/13) DA",
+                            "levels": [
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.4,
+                                0.4,
+                                0.45,
+                                0.45,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MissFortuneViciousStrikes:LoveTapRefund": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/60/70/80/90/100% (Nivel 1/4/7/9/11/13) DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/60/70/80/90/100% (Nivel 1/4/7/9/11/13) DA",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.9,
+                                0.9,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MissFortunePassiveAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        554.1
+                    ]
+                },
+                {
+                    "spell": "MissFortunePassiveAttack2",
+                    "speed": 2000,
+                    "castRange": [
+                        554.1
+                    ]
+                },
+                {
+                    "spell": "MissFortunePassiveAttackCrit",
+                    "speed": 2000,
+                    "castRange": [
+                        554.1
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MissFortuneRicochetShot",
+            "name": "Redoble",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "range": [
+                650
+            ],
+            "summary": "Miss Fortune dispara una bala a un enemigo que daña a este y a un objetivo que esté detrás. Ambos golpes pueden aplicar los efectos de Cachete.",
+            "description": "Miss Fortune efectúa un disparo que rebota e inflige 20/45/70/95/120 (+100% DA) (+35% PH) de daño físico a un enemigo y a otro detrás de él.\nEl segundo disparo puede asestar impactos críticos, que infligen 30/67.5/105/142.5/180 (+150% DA) (+52.5% PH) de daño físico. Siempre es un golpe crítico si el primer disparo asesina al objetivo.",
+            "details": "Ambos ataques aplican efectos de impacto.",
+            "markup": "Miss Fortune efectúa un disparo que rebota e inflige <physicalDamage><number of=\"TotalDamageTooltip\">20/45/70/95/120 (+100% DA) (+35% PH)</number> de daño físico</physicalDamage> a un enemigo y a otro detrás de él.<br><br>El segundo disparo puede asestar impactos críticos, que infligen <physicalDamage><number of=\"TotalDamageCrit\">30/67.5/105/142.5/180 (+150% DA) (+52.5% PH)</number> de daño físico</physicalDamage>. Siempre es un golpe crítico si el primer disparo asesina al objetivo.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Daño",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "BounceCriticalMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageCrit": {
+                    "text": "30/67.5/105/142.5/180 (+150% DA) (+52.5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                22.5,
+                                35,
+                                47.5,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% DA",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% DA",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "17.5% PH",
+                            "values": [
+                                0.175
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "35% PH",
+                            "values": [
+                                0.175
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/45/70/95/120",
+                            "values": [
+                                10,
+                                22.5,
+                                35,
+                                47.5,
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "20/45/70/95/120 (+100% DA) (+35% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{5a1fd353}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageCrit": {
+                            "text": "30/67.5/105/142.5/180 (+150% DA) (+105% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        22.5,
+                                        35,
+                                        47.5,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% DA",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "100% DA",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% PH",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "20/45/70/95/120",
+                                    "values": [
+                                        10,
+                                        22.5,
+                                        35,
+                                        47.5,
+                                        60
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTooltip": {
+                            "text": "20/45/70/95/120 (+100% DA) (+70% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% DA",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Miss Fortune efectúa un disparo que rebota e inflige 20/45/70/95/120 (+100% DA) (+70% PH) de daño físico a un enemigo y a otro detrás de él.\nEl segundo disparo puede asestar impactos críticos, que infligen 30/67.5/105/142.5/180 (+150% DA) (+105% PH) de daño físico. Siempre es un golpe crítico si el primer disparo asesina al objetivo.",
+                    "markup": "Miss Fortune efectúa un disparo que rebota e inflige <physicalDamage><number of=\"TotalDamageTooltip\">20/45/70/95/120 (+100% DA) (+70% PH)</number> de daño físico</physicalDamage> a un enemigo y a otro detrás de él.<br><br>El segundo disparo puede asestar impactos críticos, que infligen <physicalDamage><number of=\"TotalDamageCrit\">30/67.5/105/142.5/180 (+150% DA) (+105% PH)</number> de daño físico</physicalDamage>. Siempre es un golpe crítico si el primer disparo asesina al objetivo."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MissFortuneRShotExtra",
+                    "speed": 1400,
+                    "castRange": [
+                        575
+                    ]
+                },
+                {
+                    "spell": "MissFortuneRicochetShot",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "MissFortuneRicochetShotDud",
+                    "speed": 400,
+                    "width": 60,
+                    "castRange": [
+                        176
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MissFortuneViciousStrikes",
+            "name": "Alarde",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_passive.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Si no la atacan, Miss Fortune recibe velocidad de movimiento de forma pasiva. Esta habilidad puede activarse para aumentar la velocidad de ataque durante un breve periodo de tiempo. Mientras está en enfriamiento, Cachete reduce el enfriamiento restante de Alarde.",
+            "description": "Pasiva: Tras 4 s sin recibir daño, Miss Fortune obtiene 30/35/40/45/50 de velocidad de movimiento. Tras otros 3 s, aumenta hasta 60/70/80/90/100.\nActiva: Obtiene el efecto pasivo completo de velocidad de movimiento adicional y un 40/55/70/85/100% de velocidad de ataque durante 4 s.\nCachete reduce el enfriamiento de esta habilidad en 2 s.",
+            "markup": "<passive>Pasiva:</passive> Tras <number of=\"PassiveBaseMSOOC\">4</number> s sin recibir daño, Miss Fortune obtiene <speed><number of=\"PassiveBaseMS\">30/35/40/45/50</number> de velocidad de movimiento</speed>. Tras otros <number of=\"PassiveMaxMSExtraOOC\">3</number> s, aumenta hasta <speed><number of=\"PassiveMaxMS\">60/70/80/90/100</number></speed>.<br><br><active>Activa:</active> Obtiene el efecto pasivo completo de <speed>velocidad de movimiento</speed> adicional y un <attackSpeed><number of=\"ActiveAS\" times=\"100\" unit=\"%\">40/55/70/85/100%</number> de velocidad de ataque</attackSpeed> durante <number of=\"ActiveDuration\">4</number> s.<br><br><spellName>Cachete</spellName> reduce el enfriamiento de esta habilidad en <number of=\"LoveTapRefund\">2</number> s.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "40/55/70/85/100%"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Velocidad de movimiento máxima",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "ActiveAS": [
+                    0.4,
+                    0.55,
+                    0.7,
+                    0.85,
+                    1
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "LoveTapBaseRefund": [
+                    2
+                ],
+                "PassiveBaseMS": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "PassiveBaseMSOOC": [
+                    4
+                ],
+                "PassiveMaxMS": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "PassiveMaxMSExtraOOC": [
+                    3
+                ]
+            },
+            "formulas": {
+                "LoveTapRefund": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MissFortuneScattershot",
+            "name": "Que llueva",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Miss Fortune revela una zona con una lluvia de balas, infligiendo oleadas de daño a los oponentes y ralentizándolos.",
+            "description": "Miss Fortune revela una zona con una lluvia de balas, lo que ralentiza un 40% (+6% / 100 PH) e inflige 45/60/75/90/105 (+60% PH) de daño mágico por segundo durante 2 s (90/120/150/180/210 (+120% PH) de daño mágico total).",
+            "markup": "Miss Fortune revela una zona con una lluvia de balas, lo que <status>ralentiza</status> un <number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">40% (+6% / 100 PH)</number> e inflige <magicDamage><number of=\"TotalDamagePerSecond\">45/60/75/90/105 (+60% PH)</number> de daño mágico</magicDamage> por segundo durante <number of=\"BaseDuration\">2</number> s (<magicDamage><number of=\"TotalDamage\">90/120/150/180/210 (+120% PH)</number> de daño mágico total</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Daño por segundo",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.6
+                ],
+                "BaseDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "BaseDuration": [
+                    2
+                ],
+                "BaseSlowAmount": [
+                    0.4
+                ],
+                "CastDelay": [
+                    0.25
+                ],
+                "SlowPer100AP": [
+                    0.0006
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/120/150/180/210 (+120% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                120,
+                                150,
+                                180,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% PH",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePerSecond": {
+                    "text": "45/60/75/90/105 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "40% (+6% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 PH",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "90/120/150/180/210 (+180% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        120,
+                                        150,
+                                        180,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "180% PH",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePerSecond": {
+                            "text": "45/60/75/90/105 (+90% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% PH",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Miss Fortune revela una zona con una lluvia de balas, lo que ralentiza un 40% (+6% / 100 PH) e inflige 45/60/75/90/105 (+90% PH) de daño mágico por segundo durante 2 s (90/120/150/180/210 (+180% PH) de daño mágico total).",
+                    "markup": "Miss Fortune revela una zona con una lluvia de balas, lo que <status>ralentiza</status> un <number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">40% (+6% / 100 PH)</number> e inflige <magicDamage><number of=\"TotalDamagePerSecond\">45/60/75/90/105 (+90% PH)</number> de daño mágico</magicDamage> por segundo durante <number of=\"BaseDuration\">2</number> s (<magicDamage><number of=\"TotalDamage\">90/120/150/180/210 (+180% PH)</number> de daño mágico total</magicDamage>)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MissFortuneBulletTime",
+            "name": "Lluvia de balas",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                25000
+            ],
+            "summary": "Miss Fortune canaliza una lluvia de balas en un cono frente a ella, infligiendo una gran cantidad de daño a los enemigos. Cada oleada de Lluvia de balas puede asestar impactos críticos.",
+            "description": "Miss Fortune canaliza una lluvia de balas que dispara 14/16/18 oleadas a lo largo de 3 s e inflige 20/30/40 (+60% DA) (+25% PH) de daño físico por oleada (total: 280/480/720 (+840/960/1080% DA) (+350/400/450% PH) de daño físico).\nCada oleada puede asestar impactos críticos que infligen 29/43.5/58 (+87% DA) (+36.25% PH) de daño físico.",
+            "markup": "Miss Fortune canaliza una lluvia de balas que dispara <number of=\"BaseWaves\">14/16/18</number> oleadas a lo largo de <number of=\"BaseChannelDuration\">3</number> s e inflige <physicalDamage><number of=\"PhysicalDamagePerWave\">20/30/40 (+60% DA) (+25% PH)</number> de daño físico</physicalDamage> por oleada (total: <physicalDamage><number of=\"TotalPhysicalDamage\">280/480/720 (+840/960/1080% DA) (+350/400/450% PH)</number> de daño físico</physicalDamage>).<br><br>Cada oleada puede asestar impactos críticos que infligen  <physicalDamage><number of=\"CritDamagePerWave\">29/43.5/58 (+87% DA) (+36.25% PH)</number> de daño físico</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Andanada de balas",
+                    "text": "14/16/18"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "BaseChannelDuration": [
+                    3
+                ],
+                "BaseDamage": [
+                    20,
+                    30,
+                    40
+                ],
+                "BaseWaves": [
+                    14,
+                    16,
+                    18
+                ],
+                "CritDamageMultiplier": [
+                    0.45
+                ],
+                "tADRatio": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "CritDamagePerWave": {
+                    "text": "29/43.5/58 (+87% DA) (+36.25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                16.5,
+                                22
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "33% DA",
+                            "values": [
+                                0.33
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "54% DA",
+                            "values": [
+                                0.27
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "13.75% PH",
+                            "values": [
+                                0.1375
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "22.5% PH",
+                            "values": [
+                                0.1125
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "18/27/36",
+                            "values": [
+                                9,
+                                13.5,
+                                18
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamagePerWave": {
+                    "text": "20/30/40 (+60% DA) (+25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% DA",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalPhysicalDamage": {
+                    "text": "280/480/720 (+840/960/1080% DA) (+350/400/450% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                280,
+                                480,
+                                720
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "840/960/1080% DA",
+                            "values": [
+                                8.4,
+                                9.6,
+                                10.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "350/400/450% PH",
+                            "values": [
+                                3.5,
+                                4,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamagePerWave": {
+                            "text": "29/43.5/58 (+87% DA) (+58% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        11,
+                                        16.5,
+                                        22
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "33% DA",
+                                    "values": [
+                                        0.33
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "54% DA",
+                                    "values": [
+                                        0.27
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "22% PH",
+                                    "values": [
+                                        0.22
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "36% PH",
+                                    "values": [
+                                        0.18
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "18/27/36",
+                                    "values": [
+                                        9,
+                                        13.5,
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "PhysicalDamagePerWave": {
+                            "text": "20/30/40 (+60% DA) (+40% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "60% DA",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalPhysicalDamage": {
+                            "text": "280/480/720 (+840/960/1080% DA) (+560/640/720% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        280,
+                                        480,
+                                        720
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "840/960/1080% DA",
+                                    "values": [
+                                        8.4,
+                                        9.6,
+                                        10.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "560/640/720% PH",
+                                    "values": [
+                                        5.6,
+                                        6.4,
+                                        7.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Miss Fortune canaliza una lluvia de balas que dispara 14/16/18 oleadas a lo largo de 3 s e inflige 20/30/40 (+60% DA) (+40% PH) de daño físico por oleada (total: 280/480/720 (+840/960/1080% DA) (+560/640/720% PH) de daño físico).\nCada oleada puede asestar impactos críticos que infligen 29/43.5/58 (+87% DA) (+58% PH) de daño físico.",
+                    "markup": "Miss Fortune canaliza una lluvia de balas que dispara <number of=\"BaseWaves\">14/16/18</number> oleadas a lo largo de <number of=\"BaseChannelDuration\">3</number> s e inflige <physicalDamage><number of=\"PhysicalDamagePerWave\">20/30/40 (+60% DA) (+40% PH)</number> de daño físico</physicalDamage> por oleada (total: <physicalDamage><number of=\"TotalPhysicalDamage\">280/480/720 (+840/960/1080% DA) (+560/640/720% PH)</number> de daño físico</physicalDamage>).<br><br>Cada oleada puede asestar impactos críticos que infligen  <physicalDamage><number of=\"CritDamagePerWave\">29/43.5/58 (+87% DA) (+58% PH)</number> de daño físico</physicalDamage>."
+                }
+            },
+            "castTime": 0.001,
+            "missiles": [
+                {
+                    "spell": "MissFortuneBulletEMPTY",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "MissFortuneBullets",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Área de efecto",
+        "Daño explosivo"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.03652
+        }
+    ],
+    "attack": {
+        "castTime": 0.22561988,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MissFortuneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "MissFortuneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "MissFortuneBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

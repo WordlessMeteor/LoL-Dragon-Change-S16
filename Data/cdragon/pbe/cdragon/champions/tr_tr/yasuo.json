@@ -1,0 +1,730 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "Yasuo",
+    "title": "Günahkâr Kılıç",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "Akış",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.9,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "Avarenin Yolu",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "Yasuo'nun kritik vuruş ihtimali artar. Ayrıca Yasuo, hareket ederken bir yandan da kalkan oluşturur. Bir şampiyondan ya da canavardan hasar aldığında, kalkan devreye girer.",
+            "description": "Akıbet: Hareket etmek, Yasuo'nun kaynak göstergesinden de takip edilebilen Akış etkisini sağlar. Hızlı hareket etmek kazanılan Akış miktarını arttırır. Akış azami miktardayken bir şampiyon veya canavardan hasar almak kısa süreliğine 125–600 (Seviye 1–18) Kalkan kazandırır.\nNiyet: Yasuo'nun kritik vuruş ihtimali %100 artar ancak kritik vuruş hasarı azalarak 200% olur. %100'ün üstündeki her %1 Kritik Vuruş İhtimali başına 0.5 İlave Saldırı Gücü kazanır.",
+            "details": "Niyet kritik vuruş ihtimalini değiştiren diğer etkilerden sonra hesaplanır.\nMevcut İlave: %@f2@ Kritik Vuruş İhtimali, @f3@ İlave Saldırı Gücü",
+            "markup": "<spellPassive>Akıbet:</spellPassive> Hareket etmek, Yasuo'nun kaynak göstergesinden de takip edilebilen <keywordMajor>Akış</keywordMajor> etkisini sağlar. Hızlı hareket etmek kazanılan <keywordMajor>Akış</keywordMajor> miktarını arttırır. <keywordMajor>Akış</keywordMajor> azami miktardayken bir şampiyon veya canavardan hasar almak kısa süreliğine <shield><number of=\"ShieldValue\">125–600 (Seviye 1–18)</number> Kalkan</shield> kazandırır.<br><br><spellPassive>Niyet:</spellPassive> Yasuo'nun kritik vuruş ihtimali %<number of=\"CritChanceMultiplier\" times=\"100\">100</number> artar ancak kritik vuruş hasarı azalarak <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number> olur. %100'ün üstündeki her %1 Kritik Vuruş İhtimali başına <physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> İlave Saldırı Gücü</physicalDamage> kazanır.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (Seviye 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "Çelik Fırtına",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                475
+            ],
+            "summary": "İleri fırlayarak bir hat üstündeki tüm rakiplere hasar verir.\nİsabet halinde, birkaç saniyeliğine bir Yaklaşan Kasırga yükü verir. 2 yük biriktiğinde, Çelik Fırtına'nın yolladığı hortum havaya savurur.\nÇelik Fırtına normal saldırı muamelesi görür ve normal saldırıları güçlendiren her şeyle birlikte güçlenir.",
+            "description": "Yasuo kılıcını saplayarak 20/45/70/95/120 (+100% SG) Fiziksel Hasar verir. Saldırı bir rakibe isabet ederse 6 saniyeliğine bir yük kazanır. 2 yüke sahipken bu yeteneği kullanmak, aynı miktarda hasar veren ve rakipleri 1 saniyeliğine havaya savuran bir hortum gönderir.\nAtılırken kullanıldığında, Yasuo kılıcını ileri saplamak yerine etrafında dönerek daire şeklindeki bir alanın içindeki rakiplere saldırır.",
+            "details": "Bu yetenek bir saldırı sayılır: Kritik vuruş yaparak 20/45/70/95/120 (+200% SG) Fiziksel Hasar verebilir, isabet alan ilk rakibe isabet etkilerini ve can çalma etkisi uygular, kitle kontrolü etkileriyle engellenebilir ve bekleme süresi ile kullanım süresi saldırı hızıyla azalır.",
+            "markup": "Yasuo kılıcını saplayarak <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% SG)</number> Fiziksel Hasar</physicalDamage> verir. Saldırı bir rakibe isabet ederse <number of=\"GatheringStormDuration\">6</number> saniyeliğine bir yük kazanır. 2 yüke sahipken bu yeteneği kullanmak, aynı miktarda hasar veren ve rakipleri <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> saniyeliğine <status>havaya savuran</status> bir hortum gönderir.<br><br>Atılırken kullanıldığında, Yasuo kılıcını ileri saplamak yerine etrafında dönerek daire şeklindeki bir alanın içindeki rakiplere saldırır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "Rüzgâr Duvarı",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                400
+            ],
+            "summary": "Oluşturduğu hareketli duvar, 4 saniyeliğine rakiplerden gelen tüm atışları engeller.",
+            "description": "Yasuo'nun oluşturduğu, ileri doğru kayan rüzgâr duvarı 4 saniyeliğine rakiplerden gelen tüm atışları engeller.",
+            "details": "Kule atışları ve ışınlar engellenmez.",
+            "levelUp": [
+                {
+                    "name": "Genişlik",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "Atılgan Kılıç",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                475
+            ],
+            "summary": "Hedef rakibi deşip geçerek ona büyü hasarı verir. Yeteneğin her kullanımı sonraki atılmanın hasarını belli bir miktara kadar arttırır.\nAynı rakip üstünde birkaç saniye boyunca yeniden kullanılamaz.\nÇelik Fırtına yeteneği atılma esnasında kullanılırsa daire biçiminde bir alana isabet eder.",
+            "description": "Yasuo bir hedefi deşip geçerek ona 70/85/100/115/130 (+60% YG) (+20% ilave SG) Büyü Hasarı verir. Bu yeteneğin her kullanımı, sonraki kullanımlara 5 saniyeliğine 17.5/21.25/25/28.75/32.5 (+15% YG) (+5% ilave SG) İlave Hasar sağlar. Bu etki en fazla 4 defa birikir.\nBu yeteneğin hedef başına 10/9/8/7/6 saniyelik bir bekleme süresi vardır.",
+            "markup": "Yasuo bir hedefi deşip geçerek ona <magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% YG) (+20% ilave SG)</number> Büyü Hasarı</magicDamage> verir. Bu yeteneğin her kullanımı, sonraki kullanımlara <number of=\"StackDuration\">5</number> saniyeliğine <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% YG) (+5% ilave SG)</number></magicDamage> İlave Hasar sağlar. Bu etki en fazla <number of=\"MaxStacks\">4</number> defa birikir.<br><br>Bu yeteneğin hedef başına <number of=\"PerTargetCooldown\">10/9/8/7/6</number> saniyelik bir bekleme süresi vardır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "Birim Başına Bekleme Süresi",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% YG) (+5% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% YG",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% ilave SG",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% YG) (+20% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% ilave SG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "Son Nefes",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                1400
+            ],
+            "summary": "Havadaki bir rakip şampiyonun yanında belirerek ona fiziksel hasar verir ve bölgede bulunan tüm havadaki rakipleri havada tutar. Azami Akış verir ama Yaklaşan Kasırga'nın tüm yüklerini sıfırlar.\nBunun ardından, Yasuo'nun kritik vuruşları ortalama bir süre boyunca önemli miktarda ilave zırh delme elde eder.",
+            "description": "Yasuo havadaki bir rakip şampiyonun yanında belirerek ona 200/350/500 (+150% ilave SG) Fiziksel Hasar verir ve yakında bulunan tüm havadaki rakipleri 1 saniye daha havada tutar. Ayrıca Yasuo azami Akış miktarda kazanır, fakat tüm Çelik Fırtına yüklerini kaybeder.\nBundan sonra Yasuo'nun kritik vuruşları, 15 saniyeliğine hedeflerin ilave zırhlarının %60 kadarını yok sayar.",
+            "markup": "Yasuo <status>havadaki</status> bir rakip şampiyonun yanında belirerek ona <physicalDamage><number of=\"Damage\">200/350/500 (+150% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve yakında bulunan tüm <status>havadaki</status> rakipleri <number of=\"RKnockupDuration\">1</number> saniye daha havada tutar. Ayrıca Yasuo azami <keywordMajor>Akış</keywordMajor> miktarda kazanır, fakat tüm <spellName>Çelik Fırtına</spellName> yüklerini kaybeder.<br><br>Bundan sonra Yasuo'nun kritik vuruşları, <number of=\"RBuffDuration\">15</number> saniyeliğine hedeflerin <scaleArmor>ilave zırhlarının %<number of=\"RPercentArmorPen\">60</number> kadarını</scaleArmor> yok sayar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% ilave SG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Düellocu",
+        "Hareketli"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04124
+        },
+        {
+            "position": "TOP",
+            "share": 0.01565
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01434
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

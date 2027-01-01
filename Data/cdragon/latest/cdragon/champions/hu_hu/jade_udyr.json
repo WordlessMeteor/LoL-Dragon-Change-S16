@@ -1,0 +1,690 @@
+{
+    "id": 60077,
+    "alias": "Jade_Udyr",
+    "name": "Udyr",
+    "title": "Az állati lélek",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60077.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 18.75,
+        "armorPerLevel": 4,
+        "attackDamage": 56.11,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.67,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 526,
+        "healthPerLevel": 99,
+        "healthRegen": 1.64,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 30,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_UdyrPassive",
+            "name": "Majomügyesség",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_p.png",
+            "ranks": 1,
+            "summary": "Alakváltáskor rövid időre halmozódó támadási sebességre és mozgási sebességre tesz szert.",
+            "description": "Alakváltáskor Udyr 5 másodpercre 10% támadási sebességet és 5 mozgási sebességet kap. Ez a hatás legfeljebb 3 alkalommal halmozódik.",
+            "markup": "Alakváltáskor Udyr <number of=\"StackDuration\">5</number> másodpercre <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">10%</number> támadási sebességet</attackSpeed> és <speed><number of=\"MoveSpeedPerStack\">5</number> mozgási sebességet</speed> kap. Ez a hatás legfeljebb <number of=\"MaxStacks\">3</number> alkalommal halmozódik.",
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.1
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "MoveSpeedPerStack": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_UdyrQ",
+            "name": "Tigris alak",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Udyr támadási sebességre tesz szert. Tigris alakban a támadásai bónusz sebzést okoznak, az első támadása pedig sebet ejt.",
+            "description": "Alak: Udyr támadásai 115% sebzés fizikai sebzést okoznak. Az első támadása 2 másodperc alatt további 30/80/130/180/230 (+120/130/140/150/160% sebzés) fizikai sebzést okoz.\nAktiválás: Udyr 5 másodpercig 30/40/50/60/70% támadási sebességre tesz szert.",
+            "markup": "<spellPassive>Alak:</spellPassive> Udyr támadásai <physicalDamage><number of=\"TotalAttackDamage\">115% sebzés</number> fizikai sebzést</physicalDamage> okoznak. Az első támadása <number of=\"DotDuration\">2</number> másodperc alatt további <physicalDamage><number of=\"TotalDamage\">30/80/130/180/230 (+120/130/140/150/160% sebzés)</number> fizikai sebzést</physicalDamage> okoz.<br><br><spellActive>Aktiválás:</spellActive> Udyr <number of=\"AttackSpeedDuration\">5</number> másodpercig <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> támadási sebességre</attackSpeed> tesz szert.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "30/80/130/180/230"
+                },
+                {
+                    "name": "Támadási sebesség",
+                    "text": "30/40/50/60/70%"
+                },
+                {
+                    "name": "Sebzésnövekedés",
+                    "text": "120/130/140/150/160%"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5,
+                    1.6
+                ],
+                "AttackSpeed": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    30,
+                    80,
+                    130,
+                    180,
+                    230
+                ],
+                "BonusHitADRatio": [
+                    0.15
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BonusHitDamage": {
+                    "text": "15% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "15% sebzés",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackDamage": {
+                    "text": "115% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "115% sebzés",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/80/130/180/230 (+120/130/140/150/160% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                80,
+                                130,
+                                180,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120/130/140/150/160% sebzés",
+                            "values": [
+                                1.2,
+                                1.3,
+                                1.4,
+                                1.5,
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_UdyrW",
+            "name": "Teknős alak",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_w.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Udyr pajzsot von maga köré. Teknős alakban életlopásra tesz szert.",
+            "description": "Alak: Udyr 10/12/14/16/18% életlopásra tesz szert.\nAktiválás: Udyr 5 másodpercre 60/100/140/180/220 (+50% varázserő) erejű pajzsra tesz szert.",
+            "markup": "<spellPassive>Alak:</spellPassive> Udyr <healing><number of=\"LifeSteal\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> életlopásra</healing> tesz szert.<br><br><spellActive>Aktiválás:</spellActive> Udyr <number of=\"ShieldDuration\">5</number> másodpercre <shield><number of=\"TotalShield\">60/100/140/180/220 (+50% varázserő)</number> erejű pajzsra</shield> tesz szert.",
+            "levelUp": [
+                {
+                    "name": "Manaköltség",
+                    "text": "47/44/41/38/35"
+                },
+                {
+                    "name": "Pajzserő",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Életlopás",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseShield": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ],
+                "LifeSteal": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "60/100/140/180/220 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_UdyrE",
+            "name": "Medve alak",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_e.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Udyr mozgási sebessége megnő, és nem ütközik más egységekkel. Medve alakban a támadásai elkábítják az ellenfeleket.",
+            "description": "Alak: Udyr támadásai 1 másodpercre elkábítják a célpontot. Egy célpontot 5 másodpercenként csak egyszer lehet elkábítani.\nAktiválás: Udyr 2/2.25/2.5/2.75/3 másodpercre 15/20/25/30/35% mozgási sebességre tesz szert, és anyagtalanná válik.",
+            "details": "Az anyagtalanná vált egységek áthaladhatnak más egységeken.",
+            "markup": "<spellPassive>Alak:</spellPassive> Udyr támadásai <number of=\"StunDuration\">1</number> másodpercre <status>elkábítják</status> a célpontot. Egy célpontot <number of=\"StunLockout\">5</number> másodpercenként csak egyszer lehet <status>elkábítani</status>.<br><br><spellActive>Aktiválás:</spellActive> Udyr <number of=\"MoveSpeedDuration\">2/2.25/2.5/2.75/3</number> másodpercre <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> mozgási sebességre</speed> tesz szert, és <status>anyagtalanná válik</status>.",
+            "levelUp": [
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Időtartam",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "GlobalCooldown": [
+                    1.5
+                ],
+                "LungeSpeedMultiplier": [
+                    1.5
+                ],
+                "MoveSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MoveSpeedDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "StunLockout": [
+                    5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_UdyrR",
+            "name": "Főnix alak",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_r.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Udyr megégeti a közeli ellenfeleket. Főnix alakban az első és az ismételt támadásaival tüzet okád.",
+            "description": "Alak: Udyr első támadása, és utána minden 3. támadása megégeti az előtte álló ellenfeleket, és 40/80/120/160/200 (+45% varázserő) varázssebzést okoz nekik.\nAktiválás: Udyr 5 másodpercen keresztül 1 másodpercenként 15/25/35/45/55 (+25% varázserő) varázssebzést okoz a közeli ellenfeleknek (maximum 75/125/175/225/275 (+125% varázserő) varázssebzést).",
+            "markup": "<spellPassive>Alak:</spellPassive> Udyr első támadása, és utána minden <number of=\"AttacksPerCone\">3</number>. támadása megégeti az előtte álló ellenfeleket, és <magicDamage><number of=\"ConeDamage\">40/80/120/160/200 (+45% varázserő)</number> varázssebzést</magicDamage> okoz nekik.<br><br><spellActive>Aktiválás:</spellActive> Udyr <number of=\"AuraDuration\">5</number> másodpercen keresztül <number of=\"AuraTickInterval\">1</number> másodpercenként <magicDamage><number of=\"DamagePerTick\">15/25/35/45/55 (+25% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek (maximum <magicDamage><number of=\"{977dbd13}\">75/125/175/225/275 (+125% varázserő)</number> varázssebzést</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Másodpercenkénti sebzés",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "AttacksPerCone": [
+                    3
+                ],
+                "AuraAPRatio": [
+                    1.25
+                ],
+                "AuraDuration": [
+                    5
+                ],
+                "AuraRadius": [
+                    325
+                ],
+                "AuraTickInterval": [
+                    1
+                ],
+                "BaseAuraDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "BaseConeDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "ConeAPRatio": [
+                    0.45
+                ],
+                "ConeAngle": [
+                    24.76
+                ],
+                "ConeRange": [
+                    625
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "ConeDamage": {
+                    "text": "40/80/120/160/200 (+45% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% varázserő",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTick": {
+                    "text": "15/25/35/45/55 (+25% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% varázserő",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{977dbd13}": {
+                    "text": "75/125/175/225/275 (+125% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% varázserő",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Alaptámadás",
+        "Szívós"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_UdyrBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_UdyrBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UdyrBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,668 @@
+{
+    "id": 60102,
+    "alias": "Jade_Shyvana",
+    "name": "Shyvana",
+    "title": "Demi-dragon",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60102.png",
+    "resource": "Fureur",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25.35,
+        "armorPerLevel": 3.35,
+        "attackDamage": 58.4,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 95,
+        "healthRegen": 1.61,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 100,
+        "moveSpeed": 350,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShyvanaPassive",
+            "name": "Fureur d'enfant de dragon",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanareinforcedscales.png",
+            "ranks": 1,
+            "summary": "Les attaques de base de Shyvana renforcent ses compétences.",
+            "description": "Les attaques de base de Shyvana renforcent ses compétences.\nMorsure double : réduit le délai de récupération de 0.5 sec.\nCombustion : prolonge la durée de 1 sec, jusqu'à 6 sec supplémentaires.\nSouffle de flammes : inflige 15% des dégâts magiques de la compétence aux cibles affaiblies.\nVol du dragon : les attaques génèrent 2 de fureur et Shyvana gagne 1 de fureur toutes les 1.5 sec en forme humaine.",
+            "markup": "Les attaques de base de Shyvana renforcent ses compétences.<br><br><spellName>Morsure double :</spellName> réduit le délai de récupération de <number of=\"TwinBite_CDR_Reduction\">0.5</number> sec.<br><spellName>Combustion :</spellName> prolonge la durée de <number of=\"Burnout_Duration_Increase\">1</number> sec, jusqu'à <number of=\"Burnout_Duration_MaxIncrease\">6</number> sec supplémentaires.<br><spellName>Souffle de flammes :</spellName> inflige <number of=\"Flamebreath_Damage_Percent\" times=\"100\" unit=\"%\">15%</number> des <magicDamage>dégâts magiques</magicDamage> de la compétence aux cibles affaiblies.<br><spellName>Vol du dragon :</spellName> les attaques génèrent <keywordMajor><number of=\"Ult_Attack_Rage_Generation\">2</number> de fureur</keywordMajor> et Shyvana gagne <keywordMajor><number of=\"Ult_Passive_Rage_Generation\">1</number> de fureur</keywordMajor> toutes les <number of=\"Ult_Passive_Rage_Generation_Tick\">1.5</number> sec en forme humaine.",
+            "values": {
+                "Burnout_Duration_Increase": [
+                    1
+                ],
+                "Burnout_Duration_MaxIncrease": [
+                    6
+                ],
+                "Flamebreath_Damage_Percent": [
+                    0.15
+                ],
+                "TwinBite_CDR_Reduction": [
+                    0.5
+                ],
+                "Ult_Attack_Rage_Generation": [
+                    2
+                ],
+                "Ult_Passive_Rage_Generation": [
+                    1
+                ],
+                "Ult_Passive_Rage_Generation_Tick": [
+                    1.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShyvanaQ",
+            "name": "Morsure double",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanatwinbite.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                25000
+            ],
+            "summary": "Shyvana frappe deux fois à sa prochaine attaque. Les attaques de base réduisent le délai de récupération de Morsure double. Forme de dragon : Morsure double blesse toutes les unités devant Shyvana.",
+            "description": "Shyvana frappe deux fois à sa prochaine attaque, infligeant 80/85/90/95/100% AD pts de dégâts physiques sur le deuxième coup. Les attaques réduisent de 0.5 sec le délai de récupération de Morsure double.\nForme de dragon : Morsure double blesse toutes les unités devant Shyvana.",
+            "markup": "Shyvana frappe deux fois à sa prochaine attaque, infligeant <physicalDamage><number of=\"{747d5218}\">80/85/90/95/100% AD</number> pts de dégâts physiques</physicalDamage> sur le deuxième coup. Les attaques réduisent de <number of=\"Cooldown_Reduction\">0.5</number> sec le délai de récupération de <spellName>Morsure double</spellName>.<br><br><keywordMajor>Forme de dragon : </keywordMajor><spellName>Morsure double</spellName> blesse toutes les unités devant Shyvana.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Ratio de dégâts d'attaque totaux",
+                    "text": "80/85/90/95/100%"
+                }
+            ],
+            "values": {
+                "BonusDamage_Ratio": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "Cooldown_Reduction": [
+                    0.5
+                ],
+                "DragonQRadius": [
+                    325
+                ],
+                "EnhanceDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{747d5218}": {
+                    "text": "80/85/90/95/100% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "80/85/90/95/100% AD",
+                            "values": [
+                                0.8,
+                                0.85,
+                                0.9,
+                                0.95,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShyvanaW",
+            "name": "Combustion",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanascorchedearth.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                350
+            ],
+            "summary": "Shyvana s'enveloppe de feu, infligeant des dégâts magiques par seconde aux ennemis proches et se déplaçant brièvement plus rapidement. Le bonus de vitesse de déplacement diminue progressivement. Les attaques de base prolongent la durée de Combustion. Forme de dragon : Combustion brûle le sol et les ennemis qui se trouvent dessus continuent de subir des dégâts.",
+            "description": "Shyvana inflige 25/40/55/70/85 (+20% dégâts d'attaque supplémentaires) pts de dégâts magiques par seconde aux ennemis à proximité et gagne 30/35/40/45/50% de vitesse de déplacement pendant 3 sec. Le bonus de vitesse de déplacement diminue sur la durée. Les attaques de base prolongent la durée de Combustion de 1 sec, jusqu'à un maximum de 6 sec.\nForme de dragon : Combustion embrase le sol, infligeant des dégâts continus aux ennemis qui restent dans la zone.",
+            "markup": "Shyvana inflige <magicDamage><number of=\"Damage\">25/40/55/70/85 (+20% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> par seconde aux ennemis à proximité et gagne <speed><number of=\"BaseMoveSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> de vitesse de déplacement</speed> pendant <number of=\"MoveSpeedDuration\">3</number> sec. Le bonus de <speed>vitesse de déplacement</speed> diminue sur la durée. Les attaques de base prolongent la durée de <spellName>Combustion</spellName> de <number of=\"DurationIncreasePerHit\">1</number> sec, jusqu'à un maximum de <number of=\"MaxDurationIncrease\">6</number> sec.<br><br><keywordMajor>Forme de dragon : </keywordMajor><spellName>Combustion</spellName> embrase le sol, infligeant des dégâts continus aux ennemis qui restent dans la zone.",
+            "levelUp": [
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "25/40/55/70/85"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BaseMoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "DragonAoEDuration": [
+                    2.5
+                ],
+                "DragonAoETick": [
+                    0.75
+                ],
+                "Duration": [
+                    3
+                ],
+                "DurationIncreasePerHit": [
+                    1
+                ],
+                "MaxDurationIncrease": [
+                    6
+                ],
+                "MoveSpeedDuration": [
+                    3
+                ],
+                "MoveSpeedReductionPerSec": [
+                    0.85
+                ],
+                "Radius": [
+                    325
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/40/55/70/85 (+20% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShyvanaE",
+            "name": "Souffle de flammes",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanaflamebreath.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                925
+            ],
+            "summary": "Shyvana lance une boule de feu qui blesse tous les ennemis touchés et laisse des cendres sur les cibles, les marquant brièvement. Les attaques de base infligées aux cibles marquées infligent des dégâts à l'impact équivalents à un pourcentage de leurs PV max. Forme de dragon : Souffle de flammes engloutit toutes les unités dans un cône devant elle.",
+            "description": "Shyvana lance une boule de feu qui inflige 80/125/170/215/260 (+60% AP) pts de dégâts magiques aux cibles touchées, les affaiblissant et réduisant leur armure de 15% pendant 4 sec. Les attaques de base contre des cibles affaiblies infligent 12/18.75/25.5/32.25/39 (+9% AP) pts de dégâts magiques à l'impact.\nForme de dragon : Shyvana lance Souffle de flammes en cône devant elle.",
+            "markup": "Shyvana lance une boule de feu qui inflige <magicDamage><number of=\"Damage\">80/125/170/215/260 (+60% AP)</number> pts de dégâts magiques</magicDamage> aux cibles touchées, les affaiblissant et réduisant leur <scaleArmor>armure</scaleArmor> de <number of=\"ArmorShred\" times=\"100\" unit=\"%\">15%</number> pendant <number of=\"DebuffDuration\">4</number> sec. Les attaques de base contre des cibles affaiblies infligent <magicDamage><number of=\"BonusDamage\">12/18.75/25.5/32.25/39 (+9% AP)</number> pts de dégâts magiques</magicDamage> à l'impact.<br><br><keywordMajor>Forme de dragon : </keywordMajor>Shyvana lance <spellName>Souffle de flammes</spellName> en cône devant elle.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxDamageToMinions": [
+                    100
+                ],
+                "SeasonOneDamagePercent": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "12/18.75/25.5/32.25/39 (+9% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                18.75,
+                                25.5,
+                                32.25,
+                                39
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% AP",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "80/125/170/215/260 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShyvanaE",
+                    "speed": 1200,
+                    "width": 60,
+                    "castRange": [
+                        925
+                    ]
+                },
+                {
+                    "spell": "Jade_ShyvanaE_Dragon_Missile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        850
+                    ]
+                },
+                {
+                    "spell": "Jade_ShyvanaE_Dragon_Sound_Missile",
+                    "speed": 1700,
+                    "width": 60,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShyvanaR",
+            "name": "Vol du dragon",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanadragonsdescent.png",
+            "ranks": 3,
+            "costText": "Pas de coût",
+            "range": [
+                950
+            ],
+            "summary": "Shyvana se transforme en dragon et s'envole vers le lieu ciblé. Les ennemis sur son chemin subissent des dégâts et sont repoussés vers l'endroit ciblé. Shyvana gagne passivement de l'armure et de la résistance magique. Les bonus défensifs sont doublés lorsque Shyvana est en forme de dragon.",
+            "description": "Actif : Shyvana se transforme en dragon et s'envole vers le lieu ciblé. Les ennemis sur son chemin subissent 200/300/400 (+70% AP) pts de dégâts magiques et sont repoussés vers l'endroit ciblé.\nPassif : Shyvana renforce ses écailles, augmentant son armure et sa résistance magique de 15/20/25. Les bonus défensifs sont doublés lorsque Shyvana est en forme de dragon.\nLes compétences de Shyvana bénéficient d'effets supplémentaires lorsqu'elle est en forme de dragon.",
+            "markup": "<spellActive>Actif : </spellActive>Shyvana se transforme en dragon et s'envole vers le lieu ciblé. Les ennemis sur son chemin subissent <magicDamage><number of=\"Damage\">200/300/400 (+70% AP)</number> pts de dégâts magiques</magicDamage> et sont repoussés vers l'endroit ciblé.<br><br><spellPassive>Passif :</spellPassive> Shyvana renforce ses écailles, augmentant son <scaleArmor>armure</scaleArmor> et sa <scaleMR>résistance magique</scaleMR> de <number of=\"SeasonOne_ArmorMRGain\">15/20/25</number>. Les bonus défensifs sont doublés lorsque Shyvana est en <keywordMajor>forme de dragon</keywordMajor>.<br><br>Les compétences de Shyvana bénéficient d'effets supplémentaires lorsqu'elle est en <keywordMajor>forme de dragon</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Armure et résistance magique",
+                    "text": "15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "FuryDrainPerSecond": [
+                    6
+                ],
+                "FuryGainPerHit": [
+                    2
+                ],
+                "Fury_Generation": [
+                    0.66666
+                ],
+                "JumpDampening": [
+                    70
+                ],
+                "JumpDelay": [
+                    0.15
+                ],
+                "JumpForwardMultiplier": [
+                    100
+                ],
+                "JumpGravity": [
+                    10
+                ],
+                "MinCastRange": [
+                    100
+                ],
+                "SeasonOne_ArmorMRGain": [
+                    15,
+                    20,
+                    25
+                ],
+                "TargetMoveGravity": [
+                    10
+                ],
+                "TargetMoveSpeed": [
+                    1000
+                ],
+                "Width": [
+                    200
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/300/400 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "1100",
+                    "parts": [
+                        {
+                            "values": [
+                                1100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShyvanaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShyvanaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShyvanaDragonCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaDragonBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaDragonBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaQAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaQAttackDragon",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

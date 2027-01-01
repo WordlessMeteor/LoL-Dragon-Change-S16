@@ -1,0 +1,1017 @@
+{
+    "id": 555,
+    "alias": "Pyke",
+    "name": "파이크",
+    "title": "핏빛 항구의 학살자",
+    "roles": [
+        "support",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/555.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 150,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 415,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PykePassive",
+            "name": "가라앉은 자들의 축복",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykepassive.png",
+            "ranks": 1,
+            "description": "파이크는 적 챔피언에게 받는 피해량의 9% (+20% / 100 물리 관통력), 주변에 적이 둘 이상 있을 때는 최대 40% (+40% / 100 물리 관통력)만큼을 체력으로 비축합니다. 최대 80 (+800% 추가 공격력)까지 비축되며 적에게 보이지 않는 상태가 되면 비축한 만큼 체력을 빠르게 회복합니다.\n또한 파이크가 최대 체력을 모두 공격력으로 전환합니다. 전환 비율은 체력 14당 공격력 1입니다.",
+            "details": "추가 공격력: 공격력 @f1@",
+            "markup": "파이크는 적 챔피언에게 받는 피해량의 <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">9% (+20% / 100 물리 관통력)</number>, 주변에 적이 둘 이상 있을 때는 최대 <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">40% (+40% / 100 물리 관통력)</number>만큼을 체력으로 비축합니다. 최대 <number of=\"DamageStorageMax\">80 (+800% 추가 공격력)</number>까지 비축되며 적에게 <unique>보이지 않는</unique> 상태가 되면 비축한 만큼 체력을 빠르게 회복합니다.<br><br>또한 파이크가 최대 체력을 모두 공격력으로 전환합니다. 전환 비율은 <healing>체력 14</healing>당 <physicalDamage>공격력 1</physicalDamage>입니다.",
+            "values": {
+                "AdditionalBonus": [
+                    0.4
+                ],
+                "AmmoCooldown": [
+                    30
+                ],
+                "BonusADGain": [
+                    0
+                ],
+                "BonusDamagePercent": [
+                    0
+                ],
+                "BonusDamagePercentPerLevel": [
+                    0
+                ],
+                "CooldownPerChamp": [
+                    1
+                ],
+                "DamageStoreMaxBonusADRatio": [
+                    8
+                ],
+                "HPPerBAD": [
+                    14
+                ],
+                "OneEnemy": [
+                    0.09
+                ]
+            },
+            "formulas": {
+                "AdditionalBonusCalc": {
+                    "text": "40% (+40% / 100 물리 관통력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "40% / 100 물리 관통력",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                },
+                "DamageStorageMax": {
+                    "text": "80 (+800% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "800% 추가 공격력",
+                            "values": [
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "OneEnemyCalc": {
+                    "text": "9% (+20% / 100 물리 관통력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "20% / 100 물리 관통력",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonus": [
+                            0.6
+                        ],
+                        "OneEnemy": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalBonusCalc": {
+                            "text": "60% (+40% / 100 물리 관통력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "40% / 100 물리 관통력",
+                                    "values": [
+                                        0.004
+                                    ]
+                                }
+                            ]
+                        },
+                        "OneEnemyCalc": {
+                            "text": "30% (+20% / 100 물리 관통력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "20% / 100 물리 관통력",
+                                    "values": [
+                                        0.002
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "파이크는 적 챔피언에게 받는 피해량의 30% (+20% / 100 물리 관통력), 주변에 적이 둘 이상 있을 때는 최대 60% (+40% / 100 물리 관통력)만큼을 체력으로 비축합니다. 최대 80 (+800% 추가 공격력)까지 비축되며 적에게 보이지 않는 상태가 되면 비축한 만큼 체력을 빠르게 회복합니다.\n또한 파이크가 최대 체력을 모두 공격력으로 전환합니다. 전환 비율은 체력 14당 공격력 1입니다.",
+                    "markup": "파이크는 적 챔피언에게 받는 피해량의 <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">30% (+20% / 100 물리 관통력)</number>, 주변에 적이 둘 이상 있을 때는 최대 <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">60% (+40% / 100 물리 관통력)</number>만큼을 체력으로 비축합니다. 최대 <number of=\"DamageStorageMax\">80 (+800% 추가 공격력)</number>까지 비축되며 적에게 <unique>보이지 않는</unique> 상태가 되면 비축한 만큼 체력을 빠르게 회복합니다.<br><br>또한 파이크가 최대 체력을 모두 공격력으로 전환합니다. 전환 비율은 <healing>체력 14</healing>당 <physicalDamage>공격력 1</physicalDamage>입니다."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PykeQ",
+            "name": "뼈 작살",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykeq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 마나",
+            "summary": "파이크가 앞에 있는 적을 공격하거나 끌어당깁니다.",
+            "description": "짧게 누를 때: 파이크가 공격해 처음 적중한 적에게 100/150/200/250/300 (+75% 추가 공격력)의 물리 피해를 입힙니다. (챔피언 우선) 적중한 적은 1초 동안 90% 둔화됩니다.\n길게 누를 때: 파이크가 작살을 던져 처음 적중한 적에게 100/150/200/250/300 (+75% 추가 공격력)의 물리 피해를 입히고 자신 앞으로 끌어당깁니다. 적중한 적은 1초 동안 90% 둔화됩니다.\n정신 집중이 성공적으로 끝나지 않거나 스킬이 적 챔피언에게 적중하면 소모한 마나의 75%를 돌려받습니다.",
+            "markup": "<tap>짧게 누를 때:</tap> 파이크가 공격해 처음 적중한 적에게 <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. (챔피언 우선) 적중한 적은 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> <status>둔화</status>됩니다.<br><br><hold>길게 누를 때: </hold>파이크가 작살을 던져 처음 적중한 적에게 <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 자신 앞으로 <status>끌어당깁니다</status>. 적중한 적은 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> <status>둔화</status>됩니다.<br><br>정신 집중이 성공적으로 끝나지 않거나 스킬이 적 챔피언에게 적중하면 소모한 마나의 <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number>를 돌려받습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "ChargeTimeToGetMaxRange": [
+                    1
+                ],
+                "ManaRefund": [
+                    0.75
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxRangeDistance": [
+                    1100
+                ],
+                "MinChargeTime": [
+                    0.5
+                ],
+                "MinRangeDistance": [
+                    500
+                ],
+                "PullDistance": [
+                    500
+                ],
+                "SelfSlow": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.9
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+75% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 추가 공격력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            120,
+                            175,
+                            230,
+                            285,
+                            340
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "120/175/230/285/340 (+75% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        175,
+                                        230,
+                                        285,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% 추가 공격력",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "짧게 누를 때: 파이크가 공격해 처음 적중한 적에게 120/175/230/285/340 (+75% 추가 공격력)의 물리 피해를 입힙니다. (챔피언 우선) 적중한 적은 1초 동안 90% 둔화됩니다.\n길게 누를 때: 파이크가 작살을 던져 처음 적중한 적에게 120/175/230/285/340 (+75% 추가 공격력)의 물리 피해를 입히고 자신 앞으로 끌어당깁니다. 적중한 적은 1초 동안 90% 둔화됩니다.\n정신 집중이 성공적으로 끝나지 않거나 스킬이 적 챔피언에게 적중하면 소모한 마나의 75%를 돌려받습니다.",
+                    "markup": "<tap>짧게 누를 때:</tap> 파이크가 공격해 처음 적중한 적에게 <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. (챔피언 우선) 적중한 적은 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> <status>둔화</status>됩니다.<br><br><hold>길게 누를 때: </hold>파이크가 작살을 던져 처음 적중한 적에게 <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 자신 앞으로 <status>끌어당깁니다</status>. 적중한 적은 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> <status>둔화</status>됩니다.<br><br>정신 집중이 성공적으로 끝나지 않거나 스킬이 적 챔피언에게 적중하면 소모한 마나의 <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number>를 돌려받습니다."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "PykeQRange",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PykeW",
+            "name": "유령 잠수",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykew.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 마나",
+            "range": [
+                600
+            ],
+            "summary": "파이크가 위장 상태가 되며 이동 속도가 크게 증가합니다. 이동 속도는 시간이 지남에 따라 원래대로 감소합니다.",
+            "description": "파이크가 위장 상태에 돌입하고 이동 속도가 45% (+200% / 100 물리 관통력) 증가합니다. 이동 속도는 5초에 걸쳐 원래대로 돌아옵니다.",
+            "details": "이동 속도는 물리 관통력에 비례합니다.\n위장 상태일 때는 적 챔피언의 감지 범위 안에 들어가지 않는 한 시야에 보이지 않습니다.",
+            "markup": "파이크가 <keywordStealth>위장</keywordStealth> 상태에 돌입하고 <speed>이동 속도가 <number of=\"MoveSpeed\" unit=\"%\">45% (+200% / 100 물리 관통력)</number></speed> 증가합니다. 이동 속도는 <number of=\"CamoDuration\">5</number>초에 걸쳐 원래대로 돌아옵니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseHealCap": [
+                    80
+                ],
+                "BaseMoveSpeed": [
+                    45
+                ],
+                "CamoDuration": [
+                    5
+                ],
+                "CooldownPerChamp": [
+                    0
+                ],
+                "HealADRatio": [
+                    8
+                ],
+                "HealRampBase": [
+                    0.01
+                ],
+                "HealRampPerTick": [
+                    1.15
+                ],
+                "MaxHPHealCap": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "45 (+200% 물리 관통력)",
+                    "parts": [
+                        {
+                            "values": [
+                                45
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "200% 물리 관통력",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{601654a1}": {
+                    "text": "25–50% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.25,
+                                0.28,
+                                0.31,
+                                0.33,
+                                0.35,
+                                0.37,
+                                0.39,
+                                0.4,
+                                0.41,
+                                0.42,
+                                0.43,
+                                0.44,
+                                0.45,
+                                0.46,
+                                0.47,
+                                0.48,
+                                0.49,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "PykeE",
+            "name": "망자의 물살",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykee.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                550
+            ],
+            "summary": "파이크가 돌진하며 원래 있던 자리에 유령을 남깁니다. 이 유령은 파이크에게 돌아오면서 경로상의 모든 적 챔피언을 기절시킵니다.",
+            "description": "파이크가 돌진하며, 돌진을 시작했던 지점에 유령이 생성됩니다. 유령은 1.25 (+1% 물리 관통력)초 동안 적 챔피언을 기절시키고 100/150/200/250/300 (+100% 추가 공격력)의 물리 피해를 입힙니다.",
+            "details": "기절 지속시간은 물리 관통력에 비례합니다.",
+            "markup": "파이크가 돌진하며, 돌진을 시작했던 지점에 유령이 생성됩니다. 유령은 <number of=\"StunDuration\">1.25 (+1% 물리 관통력)</number>초 동안 적 챔피언을 <status>기절</status>시키고 <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BaseStunDuration": [
+                    1.25
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "ELethalityRatio": [
+                    0.01
+                ],
+                "StunDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.25 (+1% 물리 관통력)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "1% 물리 관통력",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 추가 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.275,
+            "missiles": [
+                {
+                    "spell": "PykeEMissile",
+                    "speed": 3000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PykeR",
+            "name": "깊은 바다의 처형",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pyker.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                750
+            ],
+            "summary": "파이크가 체력이 낮은 적에게 순간적으로 이동하여 처형하고 스킬을 다시 사용할 수 있게 됩니다. 또한 처치에 관여한 아군에게 추가 골드를 줍니다.",
+            "description": "파이크가 X 모양의 영역 내에 있는 모든 적 챔피언에게 피해를 주며, 체력이 250–550 (레벨 1–18) (+80% 추가 공격력) (+150% 물리 관통력) 미만인 적에게 순간이동하여 처형합니다. 체력이 기준 이상인 챔피언과 챔피언이 아닌 대상의 경우, 해당 수치의 50%(125–275 (레벨 1–18) (+40% 추가 공격력) (+75% 물리 관통력))에 해당하는 물리 피해를 입습니다.\n적 챔피언이 X 구역 안에서 처치되면 20초 안에 이 스킬을 재사용할 수 있습니다. 해당 챔피언을 파이크가 처치했다면 마지막으로 처치를 도운 아군에게도 챔피언 처치 골드가 주어집니다. 파이크가 아니라 아군이 처치했어도 파이크에게 챔피언 처치 골드가 주어집니다.",
+            "details": "아군에게 나눠준 골드: @f9@\n혼자 획득한 골드: @f10@",
+            "markup": "파이크가 X 모양의 영역 내에 있는 모든 적 챔피언에게 피해를 주며, 체력이 <scaleAD><number of=\"RDamage\">250–550 (레벨 1–18) (+80% 추가 공격력) (+150% 물리 관통력)</number></scaleAD> 미만인 적에게 순간이동하여 <danger>처형</danger>합니다. 체력이 기준 이상인 챔피언과 챔피언이 아닌 대상의 경우, 해당 수치의 <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number>(<physicalDamage><number of=\"ReducedDamageFinal\">125–275 (레벨 1–18) (+40% 추가 공격력) (+75% 물리 관통력)</number></physicalDamage>)에 해당하는 물리 피해를 입습니다. <br><br>적 챔피언이 X 구역 안에서 처치되면 <number of=\"RRecastDuration\">20</number>초 안에 이 스킬을 <recast>재사용</recast>할 수 있습니다. 해당 챔피언을 파이크가 처치했다면 마지막으로 처치를 도운 아군에게도 챔피언 처치 골드가 주어집니다. 파이크가 아니라 아군이 처치했어도 파이크에게 챔피언 처치 골드가 주어집니다.<br>",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "DamageCap": [
+                    0.5
+                ],
+                "RRecastDuration": [
+                    20
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "RADDamage": {
+                    "text": "80% 추가 공격력",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 추가 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "RBaseDamage": {
+                    "text": "250–550 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "250–550 (레벨 1–18) (+80% 추가 공격력) (+150% 물리 관통력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 추가 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "150% 물리 관통력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "RLethalityDamage": {
+                    "text": "150% 물리 관통력",
+                    "parts": [
+                        {
+                            "by": "lethality",
+                            "text": "150% 물리 관통력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "ReducedDamageFinal": {
+                    "text": "125–275 (레벨 1–18) (+40% 추가 공격력) (+75% 물리 관통력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                145,
+                                165,
+                                185,
+                                200,
+                                215,
+                                225,
+                                235,
+                                245,
+                                255,
+                                265,
+                                270,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 추가 공격력",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "75% 물리 관통력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ReducedDamage": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ReducedDamageFinal": {
+                            "text": "150–330 (레벨 1–18) (+48% 추가 공격력) (+90% 물리 관통력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        174,
+                                        198,
+                                        222,
+                                        240,
+                                        258,
+                                        270,
+                                        282,
+                                        294,
+                                        306,
+                                        318,
+                                        324,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "48% 추가 공격력",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "90% 물리 관통력",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "파이크가 X 모양의 영역 내에 있는 모든 적 챔피언에게 피해를 주며, 체력이 250–550 (레벨 1–18) (+80% 추가 공격력) (+150% 물리 관통력) 미만인 적에게 순간이동하여 처형합니다. 체력이 기준 이상인 챔피언과 챔피언이 아닌 대상의 경우, 해당 수치의 60%(150–330 (레벨 1–18) (+48% 추가 공격력) (+90% 물리 관통력))에 해당하는 물리 피해를 입습니다.\n적 챔피언이 X 구역 안에서 처치되면 20초 안에 이 스킬을 재사용할 수 있습니다. 해당 챔피언을 파이크가 처치했다면 마지막으로 처치를 도운 아군에게도 챔피언 처치 골드가 주어집니다. 파이크가 아니라 아군이 처치했어도 파이크에게 챔피언 처치 골드가 주어집니다.",
+                    "markup": "파이크가 X 모양의 영역 내에 있는 모든 적 챔피언에게 피해를 주며, 체력이 <scaleAD><number of=\"RDamage\">250–550 (레벨 1–18) (+80% 추가 공격력) (+150% 물리 관통력)</number></scaleAD> 미만인 적에게 순간이동하여 <danger>처형</danger>합니다. 체력이 기준 이상인 챔피언과 챔피언이 아닌 대상의 경우, 해당 수치의 <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">60%</number>(<physicalDamage><number of=\"ReducedDamageFinal\">150–330 (레벨 1–18) (+48% 추가 공격력) (+90% 물리 관통력)</number></physicalDamage>)에 해당하는 물리 피해를 입습니다. <br><br>적 챔피언이 X 구역 안에서 처치되면 <number of=\"RRecastDuration\">20</number>초 안에 이 스킬을 <recast>재사용</recast>할 수 있습니다. 해당 챔피언을 파이크가 처치했다면 마지막으로 처치를 도운 아군에게도 챔피언 처치 골드가 주어집니다. 파이크가 아니라 아군이 처치했어도 파이크에게 챔피언 처치 골드가 주어집니다.<br>"
+                }
+            },
+            "live": [
+                "f9",
+                "f10"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "PykeRSpellPassive",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "PykeRTrail",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "기동력",
+        "은신"
+    ],
+    "since": "8.11",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02966
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PykeBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "PykeCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "PykeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

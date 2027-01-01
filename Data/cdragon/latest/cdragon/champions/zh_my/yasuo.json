@@ -1,0 +1,730 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "犽宿",
+    "title": "放逐浪人",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "剑意",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.6,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "浪人之道",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "犽宿的暴击机率提升。此外，犽宿在移动时会为一个护盾累积能量。护盾会在他受到来自英雄或野怪的伤害时触发。",
+            "description": "刚毅决心：移动时会获得剑意，剑意值将在犽宿的资源栏显示。加速移动会获得更多剑意。剑意达到上限时，受到来自英雄或野怪的伤害即可短暂获得125–600 (等级 1–18)护盾。\n一心一意：犽宿的暴击机率提升100%，但暴击伤害减少至200%。超过100%以上的暴击机率，每1%可获得0.5额外物理攻击。",
+            "details": "一心一意的计算顺序处在其它暴击机率修正效果之后。\n当前加成：@f2@%暴击机率，@f3@额外物理攻击。",
+            "markup": "<spellPassive>刚毅决心：</spellPassive>移动时会获得<keywordMajor>剑意</keywordMajor>，剑意值将在犽宿的资源栏显示。加速移动会获得更多<keywordMajor>剑意</keywordMajor>。<keywordMajor>剑意</keywordMajor>达到上限时，受到来自英雄或野怪的伤害即可短暂获得<shield><number of=\"ShieldValue\">125–600 (等级 1–18)</number>护盾</shield>。<br><br><spellPassive>一心一意：</spellPassive>犽宿的暴击机率提升<number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>，但暴击伤害减少至<number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>。超过100%以上的暴击机率，每1%可获得<physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number>额外物理攻击</physicalDamage>。",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "钢铁暴雪",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "无消耗",
+            "range": [
+                475
+            ],
+            "summary": "向前突刺，伤害前方直线上的所有敌人。\n命中敌人后，获得一层天寒地冻叠加效果，持续数秒。达 2 层时，钢铁暴雪会击出一道旋风，并对命中的敌人造成滞空。\n钢铁暴雪被视为普攻的一种，效果机制全部跟普攻一样。",
+            "description": "犽宿进行戳刺，造成 20/45/70/95/120 (+100% 攻击力) 物理伤害。如果他命中，他会获得 1 层持续 6 秒的叠层。当他拥有 2 层叠层时，此技能的下次施放将会放出一道远程龙卷风，造成等值伤害和持续 1 秒的击飞效果。\n如果在冲刺期间施放，此技能会向圆形范围进行打击而非直接戳刺。",
+            "details": "此技能的运作方式如同普攻：它可以暴击并造成 20/45/70/95/120 (+200% 攻击力) 物理伤害；它可以对击中的第一名敌人附加 命中效果及普攻吸血效果；它可以被控场效果打断；且它的冷却时间和施放时间会根据攻速而缩短。",
+            "markup": "犽宿进行戳刺，造成 <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% 攻击力)</number> 物理伤害</physicalDamage>。如果他命中，他会获得 1 层持续 <number of=\"GatheringStormDuration\">6</number> 秒的叠层。当他拥有 2 层叠层时，此技能的下次施放将会放出一道远程龙卷风，造成等值伤害和持续 <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> 秒的<status>击飞</status>效果。<br><br>如果在冲刺期间施放，此技能会向圆形范围进行打击而非直接戳刺。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "风墙铁壁",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "无消耗",
+            "range": [
+                400
+            ],
+            "summary": "制造一道移动墙面阻挡所有敌方火力，持续 4 秒。",
+            "description": "犽宿创造一道持续 4 秒的漂移风墙来阻挡敌方的飞射物。",
+            "details": "无法阻挡防御塔的子弹与光束。",
+            "levelUp": [
+                {
+                    "name": "宽度",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "刃敌千军",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "无消耗",
+            "range": [
+                475
+            ],
+            "summary": "犽宿向目标敌人冲刺，造成魔法伤害。每次施放都会增加下次冲刺的基础伤害，直至达到上限。\n数秒内无法对同一目标重复施放。\n如果在冲刺期间施放钢铁暴雪，则会以圆圈形式攻击敌人。",
+            "description": "犽宿向目标敌人冲刺，造成70/85/100/115/130 (+60% 法术强度) (+20% 额外攻击力)魔法伤害。每次施放此技能后，会使5秒内下一次施放造成17.5/21.25/25/28.75/32.5 (+15% 法术强度) (+5% 额外攻击力)额外伤害，最多叠加4层。\n此技能对每个目标拥有10/9/8/7/6秒的冷却时间。",
+            "markup": "犽宿向目标敌人冲刺，造成<magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% 法术强度) (+20% 额外攻击力)</number>魔法伤害</magicDamage>。每次施放此技能后，会使<number of=\"StackDuration\">5</number>秒内下一次施放造成<magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% 法术强度) (+5% 额外攻击力)</number></magicDamage>额外伤害，最多叠加<number of=\"MaxStacks\">4</number>层。<br><br>此技能对每个目标拥有<number of=\"PerTargetCooldown\">10/9/8/7/6</number>秒的冷却时间。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "每单位冷却时间",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% 法术强度) (+5% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% 额外攻击力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% 法术强度) (+20% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 额外攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "夺命气息",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "无消耗",
+            "range": [
+                1400
+            ],
+            "summary": "瞬间移动至滞空的敌方英雄身边，延长所有目标的滞空时间。剑意回满但重置钢铁暴雪的叠层。\n之后一段时间内，犽宿的暴击获得显著的额外物理穿透效果。",
+            "description": "犽宿传送到一名滞空的敌方英雄身边，造成 200/350/500 (+150% 额外攻击力) 物理伤害并使所有附近滞空的敌人们维持此状态最多 1 秒。犽宿还会获得满额的剑意，但会失去所有 钢铁暴雪 层数。\n此后，犽宿的暴击会无视 60% 额外物理防御，持续 15 秒。",
+            "markup": "犽宿传送到一名<status>滞空</status>的敌方英雄身边，造成 <physicalDamage><number of=\"Damage\">200/350/500 (+150% 额外攻击力)</number> 物理伤害</physicalDamage>并使所有附近<status>滞空</status>的敌人们维持此状态最多 <number of=\"RKnockupDuration\">1</number> 秒。犽宿还会获得满额的<keywordMajor>剑意</keywordMajor>，但会失去所有 <spellName>钢铁暴雪</spellName> 层数。<br><br>此后，犽宿的暴击会无视 <scaleArmor><number of=\"RPercentArmorPen\" unit=\"%\">60%</number> 额外物理防御</scaleArmor>，持续 <number of=\"RBuffDuration\">15</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 额外攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "决斗型",
+        "机动型"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04021
+        },
+        {
+            "position": "TOP",
+            "share": 0.016
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01316
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

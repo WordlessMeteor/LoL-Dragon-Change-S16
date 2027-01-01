@@ -1,0 +1,1509 @@
+{
+    "id": 145,
+    "alias": "Kaisa",
+    "name": "Kai'Sa",
+    "title": "Fille du Néant",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/145.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.8,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 102,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 345,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaisaPassive",
+            "name": "Seconde peau",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_passive.png",
+            "ranks": 1,
+            "summary": "Les attaques de base de Kai'Sa appliquent des effets Plasma, infligeant de plus en plus de dégâts magiques supplémentaires. Les effets immobilisants des alliés appliquent aussi des effets Plasma. De plus, les objets achetés par Kai'Sa améliorent ses sorts de base en leur offrant des propriétés plus puissantes.",
+            "description": "Les attaques de Kai'Sa appliquent des effets Plasma pendant 4 sec et infligent 4–30 (Niveau 1–18) (+12% AP) (plus 1–8 (Niveau 1–18) (+3% AP) par effet) pts de dégâts magiques supplémentaires. Attaquer un ennemi portant 4 effets cumulés consomme le Plasma, ce qui inflige 15% (+6% / 100 AP) des PV manquants en dégâts magiques. Les alliés à proximité appliquent 1 effet cumulable aux champions qu'ils immobilisent.\nLe symbiote de Kai'Sa fait évoluer ses compétences de base en fonction de ses stats.\nPluie d'Icathia : @f1.1@/100 dégâts d'attaque bonus.\nRayon du Néant : @f2.1@/100 puissance.\nSurpresseur : @f3.1@%/100% de vitesse d'attaque bonus.",
+            "details": "Consommer du Plasma inflige un maximum de 400 pts de dégâts magiques aux monstres.\nLes dégâts d'attaque et la vitesse d'attaque obtenus à chaque gain de niveau font progresser l'évolution de Pluie d'Icathia et de Surpresseur, respectivement.",
+            "markup": "Les attaques de Kai'Sa appliquent des effets <keywordMajor>Plasma</keywordMajor> pendant <number of=\"PDuration\">4</number> sec et infligent <magicDamage><number of=\"PBaseDamage\">4–30 (Niveau 1–18) (+12% AP)</number> (plus <number of=\"PCurrentPerStackDamage\">1–8 (Niveau 1–18) (+3% AP)</number> par effet) pts de dégâts magiques</magicDamage> supplémentaires. Attaquer un ennemi portant <number of=\"PMaxStacks\">4</number> effets cumulés consomme le <keywordMajor>Plasma</keywordMajor>, ce qui inflige <magicDamage><number of=\"PExecutePercentage\" times=\"100\" unit=\"%\">15% (+6% / 100 AP)</number> des PV manquants en dégâts magiques</magicDamage>. Les alliés à proximité appliquent <number of=\"PAllyStacks\">1</number> effet cumulable aux champions qu'ils <status>immobilisent</status>.<br><br>Le symbiote de Kai'Sa fait évoluer ses compétences de base en fonction de ses stats.<br><spellName>Pluie d'Icathia</spellName> : <physicalDamage>@f1.1@/<number of=\"KaisaQ:ADThreshold\">100</number> dégâts d'attaque bonus.</physicalDamage><br><spellName>Rayon du Néant</spellName> : <scaleAP>@f2.1@/<number of=\"KaisaW:APThreshold\">100</number> puissance.</scaleAP><br><spellName>Surpresseur</spellName> : <attackSpeed>@f3.1@%/<number of=\"KaisaE:EvolutionAttackSpeedThreshold\" unit=\"%\">100%</number> de vitesse d'attaque bonus</attackSpeed>.",
+            "values": {
+                "PAPRatioBase": [
+                    0.12
+                ],
+                "PAPRatioPerStack": [
+                    0.03
+                ],
+                "PAllyStacks": [
+                    1
+                ],
+                "PCoefficient": [
+                    0.25
+                ],
+                "PDamageCap": [
+                    400
+                ],
+                "PDuration": [
+                    4
+                ],
+                "PExecuteAPRatio": [
+                    0.0006
+                ],
+                "PExecuteRatio": [
+                    0.15
+                ],
+                "PMaxStacks": [
+                    4
+                ],
+                "PTotalDamageMultiplier_ForModesBalance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "KaisaE:EvolutionAttackSpeedThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "KaisaQ:ADThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "KaisaW:APThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "PBaseDamage": {
+                    "text": "4–30 (Niveau 1–18) (+12% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% AP",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "PCurrentPerStackDamage": {
+                    "text": "1–8 (Niveau 1–18) (+3% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.41176,
+                                1.82353,
+                                2.23529,
+                                2.64706,
+                                3.05882,
+                                3.47059,
+                                3.88235,
+                                4.29412,
+                                4.70588,
+                                5.11765,
+                                5.52941,
+                                5.94118,
+                                6.35294,
+                                6.76471,
+                                7.17647,
+                                7.58824,
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% AP",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PExecutePercentage": {
+                    "text": "15% (+6% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 AP",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.1",
+                "f2.1",
+                "f3.1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KaisaPAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KaisaQ",
+            "name": "Pluie d'Icathia",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Kai'Sa tire une volée de projectiles qui traquent les cibles proches.\nArme vivante : Pluie d'Icathia est améliorée pour tirer davantage de projectiles.",
+            "description": "Kai'Sa tire 6 projectiles qui se répartissent également entre les ennemis proches, chacun infligeant 35/50/65/80/95 (+15% AP) (+55% dégâts d'attaque supplémentaires) pts de dégâts physiques (max 78.75/112.5/146.25/180/213.75 (+33.75% AP) (+123.75% dégâts d'attaque supplémentaires) pts de dégâts physiques). Les projectiles supplémentaires sur un même champion ou un même monstre infligent 25% de dégâts.\nÉvolution : Kai'Sa tire à la place 12 projectiles.\nActuellement : @f11.1@/100 dégâts d'attaque bonus.",
+            "details": "Les sbires ayant moins de 35% de leurs PV subissent 200% de dégâts.",
+            "markup": "Kai'Sa tire <number of=\"QTotalMissiles2\">6</number> projectiles qui se répartissent également entre les ennemis proches, chacun infligeant <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% AP) (+55% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> (max <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% AP) (+123.75% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques). Les projectiles supplémentaires sur un même champion ou un même monstre infligent <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> de dégâts.<br><br><keywordMajor>Évolution</keywordMajor> : Kai'Sa tire à la place <number of=\"QTotalMissiles7\">12</number> projectiles.<br>Actuellement : <physicalDamage>@f11.1@/<number of=\"ADThreshold\">100</number> dégâts d'attaque bonus</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Dégâts par projectile",
+                    "text": "35/50/65/80/95"
+                }
+            ],
+            "values": {
+                "ADThreshold": [
+                    100
+                ],
+                "APRatio": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "BaseDamage1": [
+                    35,
+                    40,
+                    65,
+                    80,
+                    95
+                ],
+                "BonusADRatio": [
+                    0.55
+                ],
+                "ExtraHitReduction": [
+                    0.25
+                ],
+                "MaxDamage": [
+                    78.75,
+                    112.5,
+                    146.25,
+                    180,
+                    213.75
+                ],
+                "MaxDamageEvolved": [
+                    131.25,
+                    187.5,
+                    243.75,
+                    300,
+                    356.25
+                ],
+                "MaxDamageEvolvedNL": [
+                    187.5,
+                    243.75,
+                    300,
+                    356.25,
+                    412.5
+                ],
+                "MaxDamageNL": [
+                    112.5,
+                    146.25,
+                    180,
+                    213.75,
+                    247.5
+                ],
+                "MinionDamageMultiplier": [
+                    2
+                ],
+                "MinionHPThreshold": [
+                    0.35
+                ],
+                "QTotalMissiles2": [
+                    6
+                ],
+                "QTotalMissiles7": [
+                    12
+                ]
+            },
+            "formulas": {
+                "MaxDamageDisplay": {
+                    "text": "78.75/112.5/146.25/180/213.75 (+33.75% AP) (+123.75% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                78.75,
+                                112.5,
+                                146.25,
+                                180,
+                                213.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33.75% AP",
+                            "values": [
+                                0.3375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "123.75% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.2375
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTotal": {
+                    "text": "78.75/112.5/146.25/180/213.75 (+33.75% AP) (+123.75% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                78.75,
+                                112.5,
+                                146.25,
+                                180,
+                                213.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33.75% AP",
+                            "values": [
+                                0.3375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "123.75% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.2375
+                            ]
+                        }
+                    ]
+                },
+                "TotalIndividualMissileDamage": {
+                    "text": "35/50/65/80/95 (+15% AP) (+55% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{b2bd0d2f}": {
+                    "text": "131.25/187.5/243.75/300/356.25 (+56.25% AP) (+206.25% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                131.25,
+                                187.5,
+                                243.75,
+                                300,
+                                356.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "56.25% AP",
+                            "values": [
+                                0.5625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "206.25% dégâts d'attaque supplémentaires",
+                            "values": [
+                                2.0625
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageDisplay": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% AP) (+146.25% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% AP",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTotal": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% AP) (+146.25% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% AP",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalIndividualMissileDamage": {
+                            "text": "35/50/65/80/95 (+15% AP) (+65% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% AP",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b2bd0d2f}": {
+                            "text": "131.25/187.5/243.75/300/356.25 (+56.25% AP) (+243.75% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        131.25,
+                                        187.5,
+                                        243.75,
+                                        300,
+                                        356.25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "56.25% AP",
+                                    "values": [
+                                        0.5625
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "243.75% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        2.4375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kai'Sa tire 6 projectiles qui se répartissent également entre les ennemis proches, chacun infligeant 35/50/65/80/95 (+15% AP) (+65% dégâts d'attaque supplémentaires) pts de dégâts physiques (max 78.75/112.5/146.25/180/213.75 (+33.75% AP) (+146.25% dégâts d'attaque supplémentaires) pts de dégâts physiques). Les projectiles supplémentaires sur un même champion ou un même monstre infligent 25% de dégâts.\nÉvolution : Kai'Sa tire à la place 12 projectiles.\nActuellement : @f11.1@/100 dégâts d'attaque bonus.",
+                    "markup": "Kai'Sa tire <number of=\"QTotalMissiles2\">6</number> projectiles qui se répartissent également entre les ennemis proches, chacun infligeant <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% AP) (+65% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> (max <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% AP) (+146.25% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques). Les projectiles supplémentaires sur un même champion ou un même monstre infligent <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> de dégâts.<br><br><keywordMajor>Évolution</keywordMajor> : Kai'Sa tire à la place <number of=\"QTotalMissiles7\">12</number> projectiles.<br>Actuellement : <physicalDamage>@f11.1@/<number of=\"ADThreshold\">100</number> dégâts d'attaque bonus</physicalDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageDisplay": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% AP) (+146.25% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% AP",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTotal": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% AP) (+146.25% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% AP",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalIndividualMissileDamage": {
+                            "text": "35/50/65/80/95 (+15% AP) (+65% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% AP",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b2bd0d2f}": {
+                            "text": "131.25/187.5/243.75/300/356.25 (+56.25% AP) (+243.75% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        131.25,
+                                        187.5,
+                                        243.75,
+                                        300,
+                                        356.25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "56.25% AP",
+                                    "values": [
+                                        0.5625
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "243.75% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        2.4375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kai'Sa tire 6 projectiles qui se répartissent également entre les ennemis proches, chacun infligeant 35/50/65/80/95 (+15% AP) (+65% dégâts d'attaque supplémentaires) pts de dégâts physiques (max 78.75/112.5/146.25/180/213.75 (+33.75% AP) (+146.25% dégâts d'attaque supplémentaires) pts de dégâts physiques). Les projectiles supplémentaires sur un même champion ou un même monstre infligent 25% de dégâts.\nÉvolution : Kai'Sa tire à la place 12 projectiles.\nActuellement : @f11.1@/100 dégâts d'attaque bonus.",
+                    "markup": "Kai'Sa tire <number of=\"QTotalMissiles2\">6</number> projectiles qui se répartissent également entre les ennemis proches, chacun infligeant <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% AP) (+65% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> (max <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% AP) (+146.25% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques). Les projectiles supplémentaires sur un même champion ou un même monstre infligent <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> de dégâts.<br><br><keywordMajor>Évolution</keywordMajor> : Kai'Sa tire à la place <number of=\"QTotalMissiles7\">12</number> projectiles.<br>Actuellement : <physicalDamage>@f11.1@/<number of=\"ADThreshold\">100</number> dégâts d'attaque bonus</physicalDamage>."
+                }
+            },
+            "live": [
+                "f11.1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KaisaQLeftMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile5",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile6",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile5",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile6",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaisaW",
+            "name": "Rayon du Néant",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18.5,
+                17,
+                15.5,
+                14
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Kai'Sa tire un projectile à longue portée, marquant les ennemis avec sa compétence passive.\nArme vivante : Rayon du Néant est amélioré pour appliquer davantage de marques passives et pour réduire son délai de récupération contre les champions.",
+            "description": "Kai'Sa tire un rayon qui inflige 30/55/80/105/130 (+130% AD) (+45% AP) pts de dégâts magiques, applique 2 effets cumulables de Plasma et octroie une vision pure du premier ennemi touché pendant 4 sec.\nÉvolution : Kai'Sa applique à la place 3 effets cumulables de Plasma et toucher un champion réduit le délai de récupération de 75%.\nActuellement : @f2.1@/100 puissance.",
+            "details": "Le Plasma appliqué par cette compétence inflige les dégâts de Seconde peau.",
+            "markup": "Kai'Sa tire un rayon qui inflige <magicDamage><number of=\"TotalDamage\">30/55/80/105/130 (+130% AD) (+45% AP)</number> pts de dégâts magiques</magicDamage>, applique <number of=\"PassiveStacksToApply4\">2</number> effets cumulables de <keywordMajor>Plasma</keywordMajor> et octroie une <keywordStealth>vision pure</keywordStealth> du premier ennemi touché pendant <number of=\"KaisaPassive:PDuration\">4</number> sec.<br><br><keywordMajor>Évolution</keywordMajor> : Kai'Sa applique à la place <number of=\"PassiveStacksToApply5\">3</number> effets cumulables de <keywordMajor>Plasma</keywordMajor> et toucher un champion réduit le délai de récupération de <number of=\"CDRefund\" unit=\"%\">75%</number>.<br>Actuellement : <scaleAP>@f2.1@/<number of=\"APThreshold\">100</number> puissance</scaleAP>.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "20/18.5/17/15.5/14"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Coût en mana",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APThreshold": [
+                    100
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "CDRefund": [
+                    75
+                ],
+                "PassiveStacksToApply4": [
+                    2
+                ],
+                "PassiveStacksToApply5": [
+                    3
+                ]
+            },
+            "formulas": {
+                "KaisaPassive:PDuration": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+130% AD) (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% AD",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1"
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KaisaW",
+                    "speed": 1750,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaisaE",
+            "name": "Surpresseur",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Kai'Sa augmente brièvement sa vitesse de déplacement, puis augmente sa vitesse d'attaque.\nArme vivante : Surpresseur est amélioré pour octroyer une brève invisibilité.",
+            "description": "Kai'Sa suralimente son énergie du néant, gagnant 55/60/65/70/75% (+55/60/65/70/75% × vitesse d'attaque supplémentaire) de vitesse de déplacement et devenant fantomatique pendant la charge, puis elle gagne 40/50/60/70/80% de vitesse d'attaque pendant 4 sec.\nLes attaques de Kai'Sa réduisent de 0.5 sec le délai de récupération de cette compétence.\nÉvolution : Kai'Sa devient également invisible pendant 0.5 sec.\nActuellement : @f10.1@%/100% de vitesse d'attaque bonus.",
+            "details": "Les unités fantomatiques traversent les autres unités.\nLes unités invisibles ne peuvent pas être révélées, sauf par les tourelles ou par la vision pure.\nLa durée de la charge diminue à mesure que la vitesse d'attaque augmente (actuellement : 1.2 (-0.4 × vitesse d'attaque)).",
+            "markup": "Kai'Sa suralimente son énergie du néant, gagnant <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">55/60/65/70/75% (+55/60/65/70/75% × vitesse d'attaque supplémentaire)</number> de vitesse de déplacement</speed> et devenant fantomatique pendant la charge, puis elle gagne <attackSpeed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> de vitesse d'attaque</attackSpeed> pendant <number of=\"ASDuration\">4</number> sec.<br><br>Les attaques de Kai'Sa réduisent de <number of=\"CDRefundPerAuto\">0.5</number> sec le délai de récupération de cette compétence.<br><br><keywordMajor>Évolution</keywordMajor> : Kai'Sa devient également <keywordStealth>invisible</keywordStealth> pendant <number of=\"StealthDuration\">0.5</number> sec.<br>Actuellement : <attackSpeed>@f10.1@%/<number of=\"EvolutionAttackSpeedThreshold\" unit=\"%\">100%</number> de vitesse d'attaque bonus</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "55/60/65/70/75%"
+                },
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "ASDuration": [
+                    4
+                ],
+                "AttackSpeedBonus": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "CDRefundPerAuto": [
+                    0.5
+                ],
+                "ChargeDurationSeconds": [
+                    1.2
+                ],
+                "ChargeMSDebuff": [
+                    0.55,
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75
+                ],
+                "EvolutionAttackSpeedThreshold": [
+                    100
+                ],
+                "MinimumChargeDuration": [
+                    0.6
+                ],
+                "StealthDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalCastTime": {
+                    "text": "1.2 (-0.4 × vitesse d'attaque)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "-0.4 × vitesse d'attaque",
+                            "values": [
+                                -0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalMovespeed": {
+                    "text": "55/60/65/70/75% (+55/60/65/70/75% × vitesse d'attaque supplémentaire)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.55,
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "55/60/65/70/75% × vitesse d'attaque supplémentaire",
+                            "values": [
+                                0.55,
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f10.1"
+            ],
+            "castTime": 1.5,
+            "missiles": [
+                {
+                    "spell": "KaisaEAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack2",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack3",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack4",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack5",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack2",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack3",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack4",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack5",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEPAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaisaR",
+            "name": "Instinct meurtrier",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                100,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Kai'Sa effectue une ruée jusqu'à un champion ennemi.",
+            "description": "Kai'Sa se projette à proximité d'un champion ennemi affecté par Plasma et gagne un bouclier de 100/150/200 (+90/135/180% AD) (+120% AP) PV pendant 2 sec.",
+            "markup": "Kai'Sa se projette à proximité d'un champion ennemi affecté par <keywordMajor>Plasma</keywordMajor> et gagne un <shield>bouclier de <number of=\"RCalculatedShieldValue\">100/150/200 (+90/135/180% AD) (+120% AP)</number> PV</shield> pendant <number of=\"RShieldDuration\">2</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Portée",
+                    "text": "2000/2500/3000"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "130/100/70"
+                },
+                {
+                    "name": "PV du bouclier",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Ratio de dégâts d'attaque",
+                    "text": "90/135/180%"
+                }
+            ],
+            "values": {
+                "RAPRatio": [
+                    1.2
+                ],
+                "RBaseValue": [
+                    100,
+                    150,
+                    200
+                ],
+                "RRange": [
+                    2000,
+                    2500,
+                    3000
+                ],
+                "RShieldDuration": [
+                    2
+                ],
+                "RTotalADRatio": [
+                    0.9,
+                    1.35,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "RCalculatedShieldValue": {
+                    "text": "100/150/200 (+90/135/180% AD) (+120% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90/135/180% AD",
+                            "values": [
+                                0.9,
+                                1.35,
+                                1.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% AP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Dive",
+        "Attaque auto"
+    ],
+    "since": "8.5",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0878
+        }
+    ],
+    "attack": {
+        "castTime": 0.25012806,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaisaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.552,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack2",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack3",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack4",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack5",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack2",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack3",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack4",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack5",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaPAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEPAttack",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

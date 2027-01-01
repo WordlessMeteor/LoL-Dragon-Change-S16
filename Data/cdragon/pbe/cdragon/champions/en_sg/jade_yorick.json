@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "Yorick",
+    "title": "The Gravedigger",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "Unholy Covenant",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "Yorick's takes reduced damage and his basic attacks deal more damage for each summon that is active. Meanwhile, Yorick's ghouls scale off Yorick's Attack Damage and Health.",
+            "description": "Yorick's basic abilities summon Ghouls who have 35% AD Attack Damage, 35% max health Health, and 0/40/90/150 (level 1/6/9/12) bonus move speed.\nYorick takes 5% reduced damage and his basic attacks deal 5% more damage for each active Ghoul.",
+            "details": "Ghouls lose 20% max Health per second.\nGhouls take 50% damage from area of effect abilities.\nGhouls are immune to slows.",
+            "markup": "Yorick's basic abilities summon <keywordMajor>Ghouls</keywordMajor> who have <physicalDamage><number of=\"{6a50b248}\">35% AD</number> Attack Damage</physicalDamage>, <scaleHealth><number of=\"{1b1dbaeb}\">35% max health</number> Health</scaleHealth>, and <speed><number of=\"{72c6b852}\">0/40/90/150 (level 1/6/9/12)</number> bonus move speed</speed>.<br><br>Yorick takes <number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number> reduced damage and his basic attacks deal <number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number> more damage for each active <keywordMajor>Ghoul</keywordMajor>.",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% max health",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% max health",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% AD",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (level 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "Omen of War",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Yorick's next attack will deal bonus damage and summon a Spectral Ghoul that deals additional damage and moves faster than Yorick's other ghouls. While the Spectral Ghoul is alive, Yorick moves faster as well.",
+            "description": "Yorick's next attack will deal 30/60/90/120/150 (+120% AD) physical damage and summon a Spectral Ghoul for 5 seconds.\nSpectral Ghouls have 8/16/24/32/40 bonus Attack Damage and 15/20/25/30/35% bonus Move Speed. While the ghoul is active, Yorick also gains 15/20/25/30/35% Move Speed.",
+            "details": "30/60/90/120/150 (+240% AD) physical damage dealt on a critical strike",
+            "markup": "Yorick's next attack will deal <scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% AD)</number> physical damage</scaleAD> and summon a <keywordMajor>Spectral Ghoul</keywordMajor> for <number of=\"GhoulTime\">5</number> seconds.<br><br><keywordMajor>Spectral Ghouls</keywordMajor> have <scaleAD><number of=\"BaseSpectralAD\">8/16/24/32/40</number> bonus Attack Damage</scaleAD> and <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> bonus Move Speed</speed>. While the ghoul is active, Yorick also gains <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> Move Speed</speed>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Spectral Attack Damage",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% AD",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% AD",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "Omen of Pestilence",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick summons a Decaying Ghoul that arrives with a violent explosion, damaging and slowing nearby enemies. The Decaying Ghoul slows nearby enemies.",
+            "description": "Yorick causes a violent explosion that deals 60/95/130/165/200 (+100% AP) magic damage and Slows enemies in the area by 20/25/30/35/40% for 1.5 seconds, and summons a Decaying Ghoul for 5 seconds.\nDecaying Ghouls Slow nearby enemies by 10/12.5/15/17.5/20%.",
+            "markup": "Yorick causes a violent explosion that deals <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% AP)</number> magic damage</magicDamage> and <status>Slows</status> enemies in the area by <number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> for <number of=\"ActiveSlowDuration\">1.5</number> seconds, and summons a <keywordMajor>Decaying Ghoul</keywordMajor> for <number of=\"GhoulTime\">5</number> seconds.<br><br><keywordMajor>Decaying Ghouls</keywordMajor> <status>Slow</status> nearby enemies by <number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Initial Slow",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Persistent Slow",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "Omen of Famine",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick steals life from his target and summons a Ravenous Ghoul that heals Yorick for the damage it deals.",
+            "description": "Yorick deals 55/85/115/145/175 (+100% bonus AD) magic damage and Heals for up to 40% of the damage dealt. A Ravenous Ghoul is summoned behind his target for up to 5 seconds.\nRavenous Ghouls heal Yorick for 40% of the damage they deal. Healing is only 50% effective against minions.",
+            "markup": "Yorick deals <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% bonus AD)</number> magic damage</magicDamage> and <healing>Heals</healing> for up to <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> of the damage dealt. A <keywordMajor>Ravenous Ghoul</keywordMajor> is summoned behind his target for up to <number of=\"GhoulTime\">5</number> seconds.<br><br><keywordMajor>Ravenous Ghouls</keywordMajor> heal Yorick for <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> of the damage they deal. Healing is only <number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number> effective against minions.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonus AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "Omen of Death",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Yorick conjures a revenant in the image of one of his allies. If his ally dies while its revenant is alive, the revenant sacrifices itself to reanimate them and give them time to enact vengeance.",
+            "description": "Yorick conjures a revenant in the image of an allied champion, which deals 45/60/75% of target ally's Attack Damage and lasts for 10 seconds. If his ally dies while their revenant is alive, the revenant sacrifices itself to reanimate them for 10 seconds.\nThe revenant can be controlled by holding the alt key and using the right mouse button or by reactivating this ability.",
+            "markup": "Yorick conjures a revenant in the image of an allied champion, which deals <scaleAD><number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number> of target ally's Attack Damage</scaleAD> and lasts for <number of=\"CloneDuration\">10</number> seconds. If his ally dies while their revenant is alive, the revenant sacrifices itself to reanimate them for <number of=\"ReviveDuration\">10</number> seconds.<br><br>The revenant can be controlled by holding the alt key and using the right mouse button or by reactivating this ability.",
+            "levelUp": [
+                {
+                    "name": "Damage Percent",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Summon",
+        "Duelist"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

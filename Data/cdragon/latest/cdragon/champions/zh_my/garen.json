@@ -1,0 +1,783 @@
+{
+    "id": 86,
+    "alias": "Garen",
+    "name": "盖伦",
+    "title": "蒂玛西亚之力",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.65,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 690,
+        "healthPerLevel": 98,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "moveSpeed": 340,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GarenPassive",
+            "name": "坚韧",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_passive.png",
+            "ranks": 1,
+            "summary": "如果盖伦近期内未受到伤害或是被敌人的技能影响的话，每秒将会回复一定比例的总生命。",
+            "description": "盖伦每 5 秒回复 1.5–10.1% (等级 1–18) 最大生命，只要他在之前的 8 秒内未受到伤害或被敌方技能命中。",
+            "details": "小兵和非史诗级野怪的伤害不会中断这个回复。",
+            "markup": "盖伦每 5 秒回复 <healing><number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (等级 1–18)</number> 最大生命</healing>，只要他在之前的 <number of=\"DamageTimer\">8</number> 秒内未受到伤害或被敌方技能命中。",
+            "values": {
+                "DamageTimer": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RegenCalc": {
+                    "text": "1.5–10.1% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023,
+                                0.025,
+                                0.033,
+                                0.041,
+                                0.049,
+                                0.057,
+                                0.065,
+                                0.073,
+                                0.081,
+                                0.085,
+                                0.089,
+                                0.093,
+                                0.097,
+                                0.101
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageTimer": [
+                            4
+                        ]
+                    },
+                    "description": "盖伦每 5 秒回复 1.5–10.1% (等级 1–18) 最大生命，只要他在之前的 4 秒内未受到伤害或被敌方技能命中。",
+                    "markup": "盖伦每 5 秒回复 <healing><number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (等级 1–18)</number> 最大生命</healing>，只要他在之前的 <number of=\"DamageTimer\">4</number> 秒内未受到伤害或被敌方技能命中。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GarenQ",
+            "name": "致命打击",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "无消耗",
+            "range": [
+                300
+            ],
+            "summary": "盖伦的移动速度获得大量提升，并解除身上的所有缓速效果。他的下一次普攻会重伤敌人，造成额外伤害并将其沉默。",
+            "description": "盖伦移除身上的所有缓速效果并获得 35% 移动速度，持续 1.4/1.95/2.5/3.05/3.6 秒。\n他的下次攻击会使目标沉默 1.5 秒并造成 30/60/90/120/150 (+150% 攻击力) 物理伤害。",
+            "details": "强化普攻会在 4.5 秒后失效。\n此技能会在造成伤害时触发技能效果。",
+            "markup": "盖伦移除身上的所有<status>缓速</status>效果并获得 <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> 移动速度</speed>，持续 <number of=\"MovementSpeedDuration\">1.4/1.95/2.5/3.05/3.6</number> 秒。<br><br>他的下次攻击会使目标<status>沉默</status> <number of=\"SilenceDuration\">1.5</number> 秒并造成 <physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+150% 攻击力)</number> 物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "移动速度持续时间",
+                    "text": "1.4/1.95/2.5/3.05/3.6"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.4,
+                    1.95,
+                    2.5,
+                    3.05,
+                    3.6
+                ],
+                "SilenceDuration": [
+                    1.5
+                ],
+                "tADRatio": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+150% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% 攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GarenW",
+            "name": "勇气",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19.5,
+                17,
+                14.5,
+                12
+            ],
+            "costText": "无消耗",
+            "summary": "盖伦通过击杀敌人可被动提升自身物理防御和魔法防御。他也可以主动施放该技能，短时间内获得护盾与韧性加成，随后获得持续时间更长但强度较低的伤害减免效果。",
+            "description": "被动：盖伦有0.2/层额外物理防御与0.2/层额外魔法防御。永久击杀单位获得0.2防御，最高至30。\n主动：盖伦以钢铁般的意志强化他的勇气4秒，使即将受到的伤害降低25/29/33/37/41%。此外，还会获得65/85/105/125/145% (+18% / 100 额外生命值)护盾和60%韧性，持续0.75秒。",
+            "markup": "<spellPassive>被动：</spellPassive>盖伦有<scaleArmor><number of=\"ResistsForTooltip\">0.2/层</number>额外物理防御</scaleArmor>与<scaleMR><number of=\"ResistsForTooltip\">0.2/层</number>额外魔法防御</scaleMR>。永久击杀单位获得<attention><number of=\"ResistGainOnKillTooltip\">0.2</number>防御</attention>，最高至<attention><number of=\"ResistMax\">30</number></attention>。<br><br><spellActive>主动：</spellActive>盖伦以钢铁般的意志强化他的勇气<number of=\"DRDuration\">4</number>秒，使即将受到的伤害降低<number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>。此外，还会获得<shield><number of=\"TotalShield\" unit=\"%\">65/85/105/125/145% (+18% / 100 额外生命值)</number>护盾</shield>和<slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number>韧性</slow>，持续<number of=\"UpfrontDuration\">0.75</number>秒。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "伤害减免",
+                    "text": "25/29/33/37/41%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "22/19.5/17/14.5/12"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BuffCounterPerKill": [
+                    1
+                ],
+                "DRDuration": [
+                    4
+                ],
+                "DRPercent": [
+                    0.25,
+                    0.29,
+                    0.33,
+                    0.37,
+                    0.41
+                ],
+                "EpicMonsterStacks": [
+                    1
+                ],
+                "LargeMonsterStacks": [
+                    1
+                ],
+                "NormalResistKillValue": [
+                    0
+                ],
+                "ResistGainOnKill": [
+                    0.2
+                ],
+                "ResistGainOnKillTooltip": [
+                    0.2
+                ],
+                "ResistMax": [
+                    30
+                ],
+                "ShieldHealthRatio": [
+                    0.18
+                ],
+                "UpfrontDuration": [
+                    0.75
+                ],
+                "UpfrontTenacity": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "ResistsForTooltip": {
+                    "text": "0.2/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.2/层",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "65/85/105/125/145 (+18% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "18% 额外生命值",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.4
+                        ]
+                    },
+                    "description": "被动：盖伦有0.2/层额外物理防御与0.2/层额外魔法防御。永久击杀单位获得0.4防御，最高至30。\n主动：盖伦以钢铁般的意志强化他的勇气4秒，使即将受到的伤害降低25/29/33/37/41%。此外，还会获得65/85/105/125/145% (+18% / 100 额外生命值)护盾和60%韧性，持续0.75秒。",
+                    "markup": "<spellPassive>被动：</spellPassive>盖伦有<scaleArmor><number of=\"ResistsForTooltip\">0.2/层</number>额外物理防御</scaleArmor>与<scaleMR><number of=\"ResistsForTooltip\">0.2/层</number>额外魔法防御</scaleMR>。永久击杀单位获得<attention><number of=\"ResistGainOnKillTooltip\">0.4</number>防御</attention>，最高至<attention><number of=\"ResistMax\">30</number></attention>。<br><br><spellActive>主动：</spellActive>盖伦以钢铁般的意志强化他的勇气<number of=\"DRDuration\">4</number>秒，使即将受到的伤害降低<number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>。此外，还会获得<shield><number of=\"TotalShield\" unit=\"%\">65/85/105/125/145% (+18% / 100 额外生命值)</number>护盾</shield>和<slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number>韧性</slow>，持续<number of=\"UpfrontDuration\">0.75</number>秒。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "ResistGainOnKill": [
+                            0.5
+                        ],
+                        "ResistGainOnKillTooltip": [
+                            0.5
+                        ],
+                        "ResistMax": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "ResistsForTooltip": {
+                            "text": "0.5/层",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5/层",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：盖伦有0.5/层额外物理防御与0.5/层额外魔法防御。永久击杀单位获得0.5防御，最高至60。\n主动：盖伦以钢铁般的意志强化他的勇气4秒，使即将受到的伤害降低25/29/33/37/41%。此外，还会获得65/85/105/125/145% (+18% / 100 额外生命值)护盾和60%韧性，持续0.75秒。",
+                    "markup": "<spellPassive>被动：</spellPassive>盖伦有<scaleArmor><number of=\"ResistsForTooltip\">0.5/层</number>额外物理防御</scaleArmor>与<scaleMR><number of=\"ResistsForTooltip\">0.5/层</number>额外魔法防御</scaleMR>。永久击杀单位获得<attention><number of=\"ResistGainOnKillTooltip\">0.5</number>防御</attention>，最高至<attention><number of=\"ResistMax\">60</number></attention>。<br><br><spellActive>主动：</spellActive>盖伦以钢铁般的意志强化他的勇气<number of=\"DRDuration\">4</number>秒，使即将受到的伤害降低<number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>。此外，还会获得<shield><number of=\"TotalShield\" unit=\"%\">65/85/105/125/145% (+18% / 100 额外生命值)</number>护盾</shield>和<slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number>韧性</slow>，持续<number of=\"UpfrontDuration\">0.75</number>秒。"
+                },
+                "KIWI": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.75
+                        ],
+                        "ShieldHealthRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "65/85/105/125/145 (+20% 额外生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "20% 额外生命值",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：盖伦有0.2/层额外物理防御与0.2/层额外魔法防御。永久击杀单位获得0.75防御，最高至30。\n主动：盖伦以钢铁般的意志强化他的勇气4秒，使即将受到的伤害降低25/29/33/37/41%。此外，还会获得65/85/105/125/145% (+20% / 100 额外生命值)护盾和60%韧性，持续0.75秒。",
+                    "markup": "<spellPassive>被动：</spellPassive>盖伦有<scaleArmor><number of=\"ResistsForTooltip\">0.2/层</number>额外物理防御</scaleArmor>与<scaleMR><number of=\"ResistsForTooltip\">0.2/层</number>额外魔法防御</scaleMR>。永久击杀单位获得<attention><number of=\"ResistGainOnKillTooltip\">0.75</number>防御</attention>，最高至<attention><number of=\"ResistMax\">30</number></attention>。<br><br><spellActive>主动：</spellActive>盖伦以钢铁般的意志强化他的勇气<number of=\"DRDuration\">4</number>秒，使即将受到的伤害降低<number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>。此外，还会获得<shield><number of=\"TotalShield\" unit=\"%\">65/85/105/125/145% (+20% / 100 额外生命值)</number>护盾</shield>和<slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number>韧性</slow>，持续<number of=\"UpfrontDuration\">0.75</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GarenE",
+            "name": "审判",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "无消耗",
+            "range": [
+                325
+            ],
+            "summary": "盖伦在他的身边迅速旋转大剑，对附近敌人造成物理伤害。",
+            "description": "盖伦快速旋舞巨剑3秒，造成@f1@次打击，每次造成4/7/10/13/16 (+40/43/46/49/52% 攻击力)物理伤害。距离最近的敌人承受25%额外伤害。被6次打击命中的英雄损失25%物理防御，持续6秒。\n重施技能：盖伦提前结束此技能。",
+            "details": "通过道具和等级每获得25%攻速，获得一次打击。\n可触发暴击，造成5.2/9.1/13/16.9/20.8 (+52/55.9/59.8/63.7/67.6% 攻击力)物理伤害。",
+            "markup": "盖伦快速旋舞巨剑<number of=\"Duration\">3</number>秒，造成@f1@次打击，每次造成<physicalDamage><number of=\"TotalDamage\">4/7/10/13/16 (+40/43/46/49/52% 攻击力)</number>物理伤害</physicalDamage>。距离最近的敌人承受<physicalDamage><number of=\"NearestEnemyBonus\" times=\"100\" unit=\"%\">25%</number>额外伤害</physicalDamage>。被<number of=\"StacksToShred\">6</number>次打击命中的英雄损失<scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">25%</number>物理防御</scaleArmor>，持续<number of=\"ShredDuration\">6</number>秒。<br><br><recast>重施技能</recast>：盖伦提前结束此技能。",
+            "levelUp": [
+                {
+                    "name": "每次打击基础伤害",
+                    "text": "4/7/10/13/16"
+                },
+                {
+                    "name": "每一次旋转的物理攻击成长",
+                    "text": "40/43/46/49/52%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "9/8.25/7.5/6.75/6"
+                }
+            ],
+            "values": {
+                "ADRatioPerTick": [
+                    0.4,
+                    0.43,
+                    0.46,
+                    0.49,
+                    0.52
+                ],
+                "ASPerTick": [
+                    0.25
+                ],
+                "BaseDamagePerTick": [
+                    4,
+                    7,
+                    10,
+                    13,
+                    16
+                ],
+                "CritMod": [
+                    0.3
+                ],
+                "Duration": [
+                    3
+                ],
+                "NearestEnemyBonus": [
+                    0.25
+                ],
+                "NumTicks": [
+                    7
+                ],
+                "ShredAmount": [
+                    0.25
+                ],
+                "ShredDuration": [
+                    6
+                ],
+                "StacksToShred": [
+                    6
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "5.2/9.1/13/16.9/20.8 (+52/55.9/59.8/63.7/67.6% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                2.8,
+                                4.9,
+                                7,
+                                9.1,
+                                11.2
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "28/30.1/32.2/34.3/36.4% 攻击力",
+                            "values": [
+                                0.28,
+                                0.301,
+                                0.322,
+                                0.343,
+                                0.364
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "24/25.8/27.6/29.4/31.2% 攻击力",
+                            "values": [
+                                0.12,
+                                0.129,
+                                0.138,
+                                0.147,
+                                0.156
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.4/4.2/6/7.8/9.6",
+                            "values": [
+                                1.2,
+                                2.1,
+                                3,
+                                3.9,
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "NumberOfStrikes": {
+                    "text": "7",
+                    "parts": [
+                        {
+                            "values": [
+                                7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/7/10/13/16 (+40/43/46/49/52% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10,
+                                13,
+                                16
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40/43/46/49/52% 攻击力",
+                            "values": [
+                                0.4,
+                                0.43,
+                                0.46,
+                                0.49,
+                                0.52
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "GarenECancel",
+                    "name": "取消审判",
+                    "icon": "game/assets/characters/garen/hud/icons2d/garen_e2.png",
+                    "ranks": 5,
+                    "costText": "无消耗",
+                    "description": "盖伦停止施放这个技能。",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GarenR",
+            "name": "蒂玛西亚制裁",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "无消耗",
+            "summary": "盖伦召唤蒂玛西亚之力，试图处决一名敌方英雄。",
+            "description": "盖伦召唤蒂玛西亚之力来斩杀他的敌人，造成 125/200/275 外加25/30/35% 已损失生命的真实伤害。",
+            "markup": "盖伦召唤蒂玛西亚之力来斩杀他的敌人，造成 <trueDamage><number of=\"BaseDamage\">125/200/275</number> 外加<number of=\"ExecuteDamage\" times=\"100\" unit=\"%\">25/30/35%</number> 已损失生命的真实伤害</trueDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "伤害",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "失去生命百分比伤害",
+                    "text": "25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "ExecuteDamage": [
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐战型",
+        "持续伤害"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

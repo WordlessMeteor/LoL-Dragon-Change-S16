@@ -1,0 +1,1046 @@
+{
+    "id": 904,
+    "alias": "Zaahen",
+    "name": "Zaahen",
+    "title": "Nerozpolcený",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/904.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 4.1,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 119,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 55,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZaahenPassive",
+            "name": "Válečný rozvoj",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenp.png",
+            "ranks": 1,
+            "cooldown": [
+                100
+            ],
+            "summary": "Zaahen používáním útoků a schopností proti nepřátelským šampionům získává stupně efektu Odhodlání, které mu poskytují bonus k útočnému poškození. Když Odhodlání dosáhne maxima, zvýší se Zaahenovi útočné poškození a může se oživit.",
+            "description": "Zasahováním nepřátelských šampionů útoky či schopnostmi získává Zaahen stupně Odhodlání (max. 12). Za každý stupeň dostává 1.5–2.8% (Úroveň 1–18) k útočnému poškození.\nKdyž si Zaahen Odhodlání zcela zaplní, bonus k útočnému poškození se mu zdvojnásobí, a pokud by měl zemřít, ocitne se místo toho na 4 sek. ve stázi a následně se oživí s 30/45/60/75% (Úroveň 1/6/11/16) maximálního zdraví.\nZaahenovo oživení má přebíjecí dobu 300/240/180/120 (Úroveň 1/6/11/16) sek.",
+            "details": "Jednotky ve stázi se nemohou pohybovat ani provádět žádné akce, zároveň jsou ale nezranitelné a nezaměřitelné.",
+            "markup": "Zasahováním nepřátelských šampionů útoky či schopnostmi získává Zaahen stupně <keyword>Odhodlání</keyword> (max. <number of=\"MaxStacks\">12</number>). Za každý stupeň dostává <physicalDamage><number of=\"PercentBonusADCalc\" times=\"100\" unit=\"%\">1.5–2.8% (Úroveň 1–18)</number> k útočnému poškození</physicalDamage>.<br><br>Když si Zaahen <keyword>Odhodlání</keyword> zcela zaplní, bonus k <physicalDamage>útočnému poškození</physicalDamage> se mu zdvojnásobí, a pokud by měl zemřít, ocitne se místo toho na <number of=\"ReviveDuration\">4</number> sek. ve stázi a následně se oživí s <healing><number of=\"RevivePercentCalc\" times=\"100\" unit=\"%\">30/45/60/75% (Úroveň 1/6/11/16)</number> maximálního zdraví</healing>.<br><br>Zaahenovo oživení má přebíjecí dobu <number of=\"ReviveCooldownCalc\">300/240/180/120 (Úroveň 1/6/11/16)</number> sek.<br>",
+            "values": {
+                "FallOffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    12
+                ],
+                "MaxStacksMultiplier": [
+                    2
+                ],
+                "NumberOfTicks": [
+                    32
+                ],
+                "PBonusADMax": [
+                    0.028
+                ],
+                "PBonusADMin": [
+                    0.015
+                ],
+                "PercentBonusAD": [
+                    0.025
+                ],
+                "ReviveAdditionalBonusAtThisLevel": [
+                    0.15
+                ],
+                "ReviveBonusPerLevel": [
+                    0
+                ],
+                "ReviveBonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "ReviveDuration": [
+                    4
+                ],
+                "ReviveLevel1Value": [
+                    0.3
+                ],
+                "RevivePercent": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "PercentBonusADCalc": {
+                    "text": "1.5–2.8% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.0157647,
+                                0.0165294,
+                                0.0172941,
+                                0.0180588,
+                                0.0188235,
+                                0.0195882,
+                                0.0203529,
+                                0.0211176,
+                                0.0218824,
+                                0.0226471,
+                                0.0234118,
+                                0.0241765,
+                                0.0249412,
+                                0.0257059,
+                                0.0264706,
+                                0.0272353,
+                                0.028
+                            ]
+                        }
+                    ]
+                },
+                "ReviveCooldownCalc": {
+                    "text": "300/240/180/120 (Úroveň 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                300,
+                                300,
+                                300,
+                                300,
+                                300,
+                                240,
+                                240,
+                                240,
+                                240,
+                                240,
+                                180,
+                                180,
+                                180,
+                                180,
+                                180,
+                                120,
+                                120,
+                                120
+                            ]
+                        }
+                    ]
+                },
+                "RevivePercentCalc": {
+                    "text": "30/45/60/75% (Úroveň 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.75,
+                                0.75,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PBonusADMax": [
+                            0.01
+                        ],
+                        "PBonusADMin": [
+                            0.01
+                        ],
+                        "ReviveAdditionalBonusAtThisLevel": [
+                            0.05
+                        ],
+                        "ReviveLevel1Value": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "PercentBonusADCalc": {
+                            "text": "1%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "RevivePercentCalc": {
+                            "text": "30/35/40/45% (Úroveň 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.45,
+                                        0.45,
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zasahováním nepřátelských šampionů útoky či schopnostmi získává Zaahen stupně Odhodlání (max. 12). Za každý stupeň dostává 1% k útočnému poškození.\nKdyž si Zaahen Odhodlání zcela zaplní, bonus k útočnému poškození se mu zdvojnásobí, a pokud by měl zemřít, ocitne se místo toho na 4 sek. ve stázi a následně se oživí s 30/35/40/45% (Úroveň 1/6/11/16) maximálního zdraví.\nZaahenovo oživení má přebíjecí dobu 300/240/180/120 (Úroveň 1/6/11/16) sek.",
+                    "markup": "Zasahováním nepřátelských šampionů útoky či schopnostmi získává Zaahen stupně <keyword>Odhodlání</keyword> (max. <number of=\"MaxStacks\">12</number>). Za každý stupeň dostává <physicalDamage><number of=\"PercentBonusADCalc\" times=\"100\" unit=\"%\">1%</number> k útočnému poškození</physicalDamage>.<br><br>Když si Zaahen <keyword>Odhodlání</keyword> zcela zaplní, bonus k <physicalDamage>útočnému poškození</physicalDamage> se mu zdvojnásobí, a pokud by měl zemřít, ocitne se místo toho na <number of=\"ReviveDuration\">4</number> sek. ve stázi a následně se oživí s <healing><number of=\"RevivePercentCalc\" times=\"100\" unit=\"%\">30/35/40/45% (Úroveň 1/6/11/16)</number> maximálního zdraví</healing>.<br><br>Zaahenovo oživení má přebíjecí dobu <number of=\"ReviveCooldownCalc\">300/240/180/120 (Úroveň 1/6/11/16)</number> sek.<br>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ZaahenQ",
+            "name": "Darkinská gléva",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Zaahen při svém příštím útoku dvakrát sekne, čímž způsobí bonusové poškození a vyléčí se. Pokud tuto schopnost sešle znovu, způsobí příštím útokem bonusové poškození a vyhodí cíl do vzduchu.",
+            "description": "Zaahen při svém příštím útoku dvakrát sekne, čímž způsobí 15/30/45/60/75 (+20/25/30/35/40% bonusového ÚP) bodů bonusového fyzického poškození a obnoví si 5/6/7/8/9% maximálního zdraví.\nOpětovné seslání: Zaahenův příští útok způsobí 30/60/90/120/150 (+20/25/30/35/40% bonusového ÚP) bodů bonusového fyzického poškození a vyhodí cíl na 0.75 sek. do vzduchu.",
+            "details": "Při použití proti jiným jednotkám než šampionům se účinnost léčení snižuje na 50%.\nPříšerám tato schopnost způsobuje 100% bonusové poškození.",
+            "markup": "Zaahen při svém příštím útoku dvakrát sekne, čímž způsobí <physicalDamage><number of=\"InitialDamage\">15/30/45/60/75 (+20/25/30/35/40% bonusového ÚP)</number> bodů bonusového fyzického poškození</physicalDamage> a obnoví si <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">5/6/7/8/9%</number> maximálního zdraví</healing>.<br><br><recast>Opětovné seslání</recast>: Zaahenův příští útok způsobí <physicalDamage><number of=\"SecondHitDamage\">30/60/90/120/150 (+20/25/30/35/40% bonusového ÚP)</number> bodů bonusového fyzického poškození</physicalDamage> a vyhodí cíl na <number of=\"KnockUpDuration\">0.75</number> sek. <status>do vzduchu</status>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Poškození při opětovném seslání",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Procento léčení",
+                    "text": "5/6/7/8/9%"
+                },
+                {
+                    "name": "Závislost na bonusovém ÚP",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "HealPercent": [
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "MinionHealPercent": [
+                    0.5
+                ],
+                "MonsterDamagePercent": [
+                    1
+                ],
+                "Q1BaseDamage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "Q2BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "QBonusRange": [
+                    25
+                ],
+                "QCoeff": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "RecastWindow": [
+                    4
+                ],
+                "TimeBetweenAttacks": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "15/30/45/60/75 (+20/25/30/35/40% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45,
+                                60,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20/25/30/35/40% bonusového ÚP",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamage": {
+                    "text": "30/60/90/120/150 (+20/25/30/35/40% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20/25/30/35/40% bonusového ÚP",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealPercent": [
+                            0.03,
+                            0.04,
+                            0.05,
+                            0.06,
+                            0.07
+                        ],
+                        "QCoeff": [
+                            0.1,
+                            0.175,
+                            0.25,
+                            0.325,
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "15/30/45/60/75 (+10/17.5/25/32.5/40% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        30,
+                                        45,
+                                        60,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10/17.5/25/32.5/40% bonusového ÚP",
+                                    "values": [
+                                        0.1,
+                                        0.175,
+                                        0.25,
+                                        0.325,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondHitDamage": {
+                            "text": "30/60/90/120/150 (+10/17.5/25/32.5/40% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        60,
+                                        90,
+                                        120,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10/17.5/25/32.5/40% bonusového ÚP",
+                                    "values": [
+                                        0.1,
+                                        0.175,
+                                        0.25,
+                                        0.325,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zaahen při svém příštím útoku dvakrát sekne, čímž způsobí 15/30/45/60/75 (+10/17.5/25/32.5/40% bonusového ÚP) bodů bonusového fyzického poškození a obnoví si 3/4/5/6/7% maximálního zdraví.\nOpětovné seslání: Zaahenův příští útok způsobí 30/60/90/120/150 (+10/17.5/25/32.5/40% bonusového ÚP) bodů bonusového fyzického poškození a vyhodí cíl na 0.75 sek. do vzduchu.",
+                    "markup": "Zaahen při svém příštím útoku dvakrát sekne, čímž způsobí <physicalDamage><number of=\"InitialDamage\">15/30/45/60/75 (+10/17.5/25/32.5/40% bonusového ÚP)</number> bodů bonusového fyzického poškození</physicalDamage> a obnoví si <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">3/4/5/6/7%</number> maximálního zdraví</healing>.<br><br><recast>Opětovné seslání</recast>: Zaahenův příští útok způsobí <physicalDamage><number of=\"SecondHitDamage\">30/60/90/120/150 (+10/17.5/25/32.5/40% bonusového ÚP)</number> bodů bonusového fyzického poškození</physicalDamage> a vyhodí cíl na <number of=\"KnockUpDuration\">0.75</number> sek. <status>do vzduchu</status>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZaahenW",
+            "name": "Obávaný návrat",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Zaahen bodne zvoleným směrem, poškodí zasažené nepřátele a přitáhne si je k sobě.",
+            "description": "Zaahen bodne zvoleným směrem, způsobí zasaženým nepřátelům 40/60/80/100/120 (+50% bonusového ÚP) bodů fyzického poškození a přitáhne si je, čímž jim způsobí 30/50/70/90/110 (+30% bonusového ÚP) bodů fyzického poškození.",
+            "markup": "Zaahen bodne zvoleným směrem, způsobí zasaženým nepřátelům <physicalDamage><number of=\"InitialDamage\">40/60/80/100/120 (+50% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a <status>přitáhne</status> si je, čímž jim způsobí <physicalDamage><number of=\"SecondaryDamage\">30/50/70/90/110 (+30% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "InitialBaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MaximumPullDistance": [
+                    225
+                ],
+                "PullSpeed": [
+                    900
+                ],
+                "SecondaryBaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "40/60/80/100/120 (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "30/50/70/90/110 (+30% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% bonusového ÚP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ZaahenW",
+                    "speed": 2900,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZaahenE",
+            "name": "Zlatavý nával",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahene.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Zaahen se přeběhem přesune na zvolenou pozici a sekne kolem sebe.",
+            "description": "Zaahen popoběhne, sekne kolem sebe a způsobí okolním nepřátelům 40/60/80/100/120 (+50% bonusového ÚP) bodů fyzického poškození.\nNepřátelé, kteří se nacházejí na okraji seknutí, utrpí místo uvedené hodnoty 60/90/120/150/180 (+75% bonusového ÚP) bodů fyzického poškození + magické poškození ve výši 4/4.5/5/5.5/6% svého maximálního zdraví.",
+            "details": "Příšerám tato schopnost způsobuje navíc 50 bodů bonusového fyzického poškození.\nDodatečné poškození příšerám odvislé od maximálního zdraví nemůže být vyšší než 400 bodů.",
+            "markup": "Zaahen popoběhne, sekne kolem sebe a způsobí okolním nepřátelům <physicalDamage><number of=\"BaseDamageCalc\">40/60/80/100/120 (+50% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.<br><br>Nepřátelé, kteří se nacházejí na okraji seknutí, utrpí místo uvedené hodnoty <physicalDamage><number of=\"BonusDamageCalc\">60/90/120/150/180 (+75% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> <magicDamage>+ magické poškození ve výši <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6%</number> svého maximálního zdraví</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Základní poškození",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Poškození okrajem",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Poškození dle procenta zdraví",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "DamageBonusBase": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Damage_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DashDistance": [
+                    350
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MaximumRadius": [
+                    375
+                ],
+                "MinimumRadius": [
+                    200
+                ],
+                "MonsterDamageBonus": [
+                    50
+                ],
+                "MonsterDamageCap": [
+                    400
+                ],
+                "PercentHPDamage": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "SweetSpotDamageMod": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BaseDamageCalc": {
+                    "text": "40/60/80/100/120 (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamageCalc": {
+                    "text": "60/90/120/150/180 (+75% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bonusového ÚP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "ZaahenR",
+            "name": "Chmurné vykoupení",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Zaahen se vznese do vzduchu, bodne pod sebe, poškodí zasažené nepřátele a sám se vyléčí v určité výši způsobeného poškození.",
+            "description": "Pasivní efekt: Zaahen získá 10/20/30% k průraznosti brněním.\nAktivace: Zaahen se vznese do vzduchu a po dobu sesílání získá 50% ke snížení poškození.\nPoté bodne pod sebe, způsobí 250/400/550 (+200% bonusového ÚP) bodů fyzického poškození a obnoví si zdraví ve výši 33% poškození způsobeného nepřátelským šampionům.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Zaahen získá <armorPen><number of=\"ArmorPen\" times=\"100\" unit=\"%\">10/20/30%</number> k  průraznosti brněním</armorPen>.<br><br><spellActive>Aktivace</spellActive>: Zaahen se vznese do vzduchu a po dobu sesílání získá <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number> ke snížení poškození.<br><br>Poté bodne pod sebe, způsobí <physicalDamage><number of=\"DamageEndCalc\">250/400/550 (+200% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a obnoví si <healing>zdraví ve výši <number of=\"HealPercent\" times=\"100\" unit=\"%\">33%</number> poškození způsobeného nepřátelským šampionům</healing>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "110/95/80"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "Průraznost brněním",
+                    "text": "10/20/30%"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    550
+                ],
+                "ArmorPen": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "BonusADDamageRatio": [
+                    2
+                ],
+                "DamageReduction": [
+                    0.5
+                ],
+                "DashMaxDistance": [
+                    600
+                ],
+                "DashMinDistance": [
+                    10
+                ],
+                "DashSpeed": [
+                    2800
+                ],
+                "EndDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "HealPercent": [
+                    0.33
+                ]
+            },
+            "formulas": {
+                "DamageEndCalc": {
+                    "text": "250/400/550 (+200% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% bonusového ÚP",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorPen": [
+                            0.05,
+                            0.15,
+                            0.25
+                        ],
+                        "BonusADDamageRatio": [
+                            1.5
+                        ],
+                        "EndDamage": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "DamageEndCalc": {
+                            "text": "200/350/500 (+150% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% bonusového ÚP",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Zaahen získá 5/15/25% k průraznosti brněním.\nAktivace: Zaahen se vznese do vzduchu a po dobu sesílání získá 50% ke snížení poškození.\nPoté bodne pod sebe, způsobí 200/350/500 (+150% bonusového ÚP) bodů fyzického poškození a obnoví si zdraví ve výši 33% poškození způsobeného nepřátelským šampionům.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Zaahen získá <armorPen><number of=\"ArmorPen\" times=\"100\" unit=\"%\">5/15/25%</number> k  průraznosti brněním</armorPen>.<br><br><spellActive>Aktivace</spellActive>: Zaahen se vznese do vzduchu a po dobu sesílání získá <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number> ke snížení poškození.<br><br>Poté bodne pod sebe, způsobí <physicalDamage><number of=\"DamageEndCalc\">200/350/500 (+150% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a obnoví si <healing>zdraví ve výši <number of=\"HealPercent\" times=\"100\" unit=\"%\">33%</number> poškození způsobeného nepřátelským šampionům</healing>."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "since": "15.23",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZaahenBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ZaahenCritAttack",
+            "castTime": 0.32,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ZaahenBasicAttack2",
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "extra",
+            "spell": "ZaahenBasicAttack3",
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

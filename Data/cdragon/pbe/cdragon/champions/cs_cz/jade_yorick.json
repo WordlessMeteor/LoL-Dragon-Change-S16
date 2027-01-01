@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "Yorick",
+    "title": "Hrobník",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "Bezbožný pakt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "Za každé aktivní vyvolané stvoření se Yorickovi snižuje utrpěné poškození a zvyšuje síla jeho základních útoků. Síla Yorickových ghúlů se odvíjí od jeho útočného poškození a zdraví.",
+            "description": "Yorickovy základní schopnosti vyvolávají ghúly, kteří mají 35% ÚP bodů útočného poškození, 35% maximálního zdraví zdraví a 0/40/90/150 (Úroveň 1/6/9/12) bonusové rychlosti pohybu.\nZa každého aktivního ghúla se Yorickovi snižuje utrpěné poškození o 5% a poškození jeho základních útoků se naopak o 5% zvyšuje.",
+            "details": "Ghúlové ztrácejí každou sekundu 20% svého maximálního zdraví.\nSchopnosti s plošným efektem způsobují ghúlům 50% poškození.\nGhúlové jsou imunní vůči zpomalení.",
+            "markup": "Yorickovy základní schopnosti vyvolávají <keywordMajor>ghúly</keywordMajor>, kteří mají <physicalDamage><number of=\"{6a50b248}\">35% ÚP</number> bodů útočného poškození</physicalDamage>, <scaleHealth><number of=\"{1b1dbaeb}\">35% maximálního zdraví</number> zdraví</scaleHealth> a <speed><number of=\"{72c6b852}\">0/40/90/150 (Úroveň 1/6/9/12)</number> bonusové rychlosti pohybu</speed>.<br><br>Za každého aktivního <keywordMajor>ghúla</keywordMajor> se Yorickovi snižuje utrpěné poškození o <number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number> a poškození jeho základních útoků se naopak o <number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number> zvyšuje.",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% maximálního zdraví",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% maximálního zdraví",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% ÚP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (Úroveň 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "Předzvěst války",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Yorickův další útok způsobí bonusové poškození a vyvolá Přízračného ghúla, který způsobuje dodatečné poškození a pohybuje se rychleji než ostatní Yorickovi ghúlové. Dokud je Přízračný ghúl naživu, pohybuje se zvýšenou rychlostí i Yorick.",
+            "description": "Yorickův příští útok způsobí 30/60/90/120/150 (+120% ÚP) bodů fyzického poškození a na 5 sek. vyvolá Přízračného ghúla.\nPřízrační ghúlové mají bonus 8/16/24/32/40 bodů k útočnému poškození a 15/20/25/30/35% bonus k rychlosti pohybu. Dokud je ghúl aktivní, má 15/20/25/30/35% bonus k rychlosti pohybu i Yorick.",
+            "details": "Při kritickém zásahu způsobí 30/60/90/120/150 (+240% ÚP) bodů fyzického poškození.",
+            "markup": "Yorickův příští útok způsobí <scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% ÚP)</number> bodů fyzického poškození</scaleAD> a na <number of=\"GhoulTime\">5</number> sek. vyvolá <keywordMajor>Přízračného ghúla</keywordMajor>.<br><br><keywordMajor>Přízrační ghúlové</keywordMajor> mají <scaleAD>bonus <number of=\"BaseSpectralAD\">8/16/24/32/40</number> bodů k útočnému poškození</scaleAD> a <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> bonus k rychlosti pohybu</speed>. Dokud je ghúl aktivní, má <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> bonus k rychlosti pohybu</speed> i Yorick.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Útočné poškození přízraku",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% ÚP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% ÚP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% ÚP",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% ÚP",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "Předzvěst zhouby",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick vyvolá Hnilobného ghúla. Ten na bojiště dorazí s ničivým výbuchem, který poškodí a zpomalí okolní nepřátele. Hnilobný ghúl zpomaluje okolní nepřátele.",
+            "description": "Yorick způsobí silnou explozi, která zasaženým nepřátelům v dané oblasti udělí 60/95/130/165/200 (+100% SS) bodů magického poškození a na 1.5 sek. je zpomalí o 20/25/30/35/40%. Zároveň na 5 sek. vyvolá Hnilobného ghúla.\nHnilobní ghúlové zpomalují okolní nepřátele o 10/12.5/15/17.5/20%.",
+            "markup": "Yorick způsobí silnou explozi, která zasaženým nepřátelům v dané oblasti udělí <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"ActiveSlowDuration\">1.5</number> sek. je <status>zpomalí</status> o <number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>. Zároveň na <number of=\"GhoulTime\">5</number> sek. vyvolá <keywordMajor>Hnilobného ghúla</keywordMajor>.<br><br><keywordMajor>Hnilobní ghúlové</keywordMajor> <status>zpomalují</status> okolní nepřátele o <number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Úvodní zpomalení",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Trvalé zpomalení",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "Předzvěst hladomoru",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick ukradne svému cíli část zdraví a vyvolá Hladového ghúla, který Yoricka léčí způsobovaným poškozením.",
+            "description": "Yorick způsobí 55/85/115/145/175 (+100% bonusového ÚP) bodů magického poškození a vyléčí se ve výši až 40% způsobeného poškození. Za cílem vyvolá na až 5 sek. Hladového ghúla.\nHladoví ghúlové léčí Yoricka ve výši 40% poškození, které způsobí. Léčení je proti poskokům účinné jen z 50%.",
+            "markup": "Yorick způsobí <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% bonusového ÚP)</number> bodů magického poškození</magicDamage> a <healing>vyléčí se</healing> ve výši až <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> způsobeného poškození. Za cílem vyvolá na až <number of=\"GhoulTime\">5</number> sek. <keywordMajor>Hladového ghúla</keywordMajor>.<br><br><keywordMajor>Hladoví ghúlové</keywordMajor> léčí Yoricka ve výši <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> poškození, které způsobí. Léčení je proti poskokům účinné jen z <number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "Předzvěst smrti",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Yorick vyvolá nemrtvého s podobou některého ze svých spojenců. Pokud tento spojenec zemře, zatímco nemrtvý bude naživu, tak se stvoření místo něj obětuje, aby mohla daná jednotka na určitou dobu opět žít a pomstít se.",
+            "description": "Yorick vyvolá nemrtvého v podobě spojeneckého šampiona, který způsobuje poškození ve výši 45/60/75% útočného poškození cílového spojence a vydrží 10 sek. Pokud Yorickův spojenec zemře, zatímco je naživu příslušný nemrtvý, nemrtvý se obětuje a spojenec se na 10 sek. znovu oživí.\nNemrtvého lze ovládat podržením klávesy Alt a klikáním pravým tlačítkem myši, případně opětovnou aktivací této schopnosti.",
+            "markup": "Yorick vyvolá nemrtvého v podobě spojeneckého šampiona, který způsobuje poškození ve výši <scaleAD><number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number> útočného poškození cílového spojence</scaleAD> a vydrží <number of=\"CloneDuration\">10</number> sek. Pokud Yorickův spojenec zemře, zatímco je naživu příslušný nemrtvý, nemrtvý se obětuje a spojenec se na <number of=\"ReviveDuration\">10</number> sek. znovu oživí.<br><br>Nemrtvého lze ovládat podržením klávesy Alt a klikáním pravým tlačítkem myši, případně opětovnou aktivací této schopnosti.",
+            "levelUp": [
+                {
+                    "name": "Procento poškození",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Vyvolávání",
+        "Duelista"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

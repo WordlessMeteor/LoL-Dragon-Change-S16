@@ -1,0 +1,604 @@
+{
+    "id": 60091,
+    "alias": "Jade_Talon",
+    "name": "塔隆",
+    "title": "神影刺客",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60091.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.6684492,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.6684492,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TalonPassive",
+            "name": "憐憫之殺",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonp.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "塔隆的普攻對受到特定控場效果影響的敵軍造成額外傷害。",
+            "description": "塔隆的普攻對受到緩速、暈眩、定身或壓制效果的敵軍，造成10%額外傷害。",
+            "markup": "塔隆的普攻對受到<status>緩速</status>、<status>暈眩</status>、<status>定身</status>或<status>壓制</status>效果的敵軍，造成<physicalDamage><number of=\"BonusDamage\" times=\"100\" unit=\"%\">10%</number>額外傷害</physicalDamage>。",
+            "values": {
+                "BonusDamage": [
+                    0.1
+                ]
+            },
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TalonQ",
+            "name": "諾城王道",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 魔力",
+            "range": [
+                300
+            ],
+            "summary": "塔隆下一次普攻會造成額外傷害，對敵方英雄造成流血效果，並揭露其位置。",
+            "description": "塔隆在5秒內的下一次普攻會造成30/60/90/120/150 (+100% 物理攻擊) (+30% 額外物理攻擊)物理傷害。\n命中英雄時，還會在5秒內造成12/24/36/48/60 (+100% 額外物理攻擊)物理傷害，並揭露其位置，持續6秒。",
+            "markup": "塔隆在<number of=\"ReadyDuration\">5</number>秒內的下一次普攻會造成<physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% 物理攻擊) (+30% 額外物理攻擊)</number>物理傷害</physicalDamage>。<br><br>命中英雄時，還會在<number of=\"BleedDuration\">5</number>秒內造成<physicalDamage><number of=\"TotalBleedDamage\">12/24/36/48/60 (+100% 額外物理攻擊)</number>物理傷害</physicalDamage>，並揭露其位置，持續<number of=\"RevealDuration\">6</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "流血傷害",
+                    "text": "12/24/36/48/60"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BleedBaseDamage": [
+                    12,
+                    24,
+                    36,
+                    48,
+                    60
+                ],
+                "BleedBonusADRatio": [
+                    1
+                ],
+                "BleedDuration": [
+                    5
+                ],
+                "BonusADRatio": [
+                    0.3
+                ],
+                "ReadyDuration": [
+                    5
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% 物理攻擊) (+30% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 額外物理攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalBleedDamage": {
+                    "text": "12/24/36/48/60 (+100% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                24,
+                                36,
+                                48,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+30% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 額外物理攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TalonW",
+            "name": "迴力匕首",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                650
+            ],
+            "summary": "塔隆投擲會返回自身的刀刃，去回都會對敵軍造成傷害和緩速效果。",
+            "description": "塔隆投擲會快速返回自身的刀刃，去回都會造成30/55/80/105/130 (+60% 額外物理攻擊)物理傷害和20/25/30/35/40%緩速效果，持續2秒。",
+            "markup": "塔隆投擲會快速返回自身的刀刃，去回都會造成<physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% 額外物理攻擊)</number>物理傷害</physicalDamage>和<scaleBonus><number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></scaleBonus><status>緩速</status>效果，持續<number of=\"WSlowDuration\">2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "緩速",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WSlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 額外物理攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TalonE",
+            "name": "割喉暗殺",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talone.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 魔力",
+            "range": [
+                600
+            ],
+            "summary": "塔隆瞬移到目標背後，沉默敵軍，並提升對他們的殺傷力。",
+            "description": "塔隆瞬移到目標背後。若目標為敵軍，使其沉默，持續1秒，且對目標的殺傷力提升3/6/9/12/15%，持續3秒。",
+            "markup": "塔隆瞬移到目標背後。若目標為敵軍，使其<status>沉默</status>，持續<number of=\"SilenceDuration\">1</number>秒，且對目標的殺傷力提升<scaleBonus><number of=\"DamageAmp\" times=\"100\" unit=\"%\">3/6/9/12/15%</number></scaleBonus>，持續<number of=\"AmpDuration\">3</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害提升",
+                    "text": "3/6/9/12/15%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AmpDuration": [
+                    3
+                ],
+                "DamageAmp": [
+                    0.03,
+                    0.06,
+                    0.09,
+                    0.12,
+                    0.15
+                ],
+                "SilenceDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TalonR",
+            "name": "暗影突襲",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonr.png",
+            "ranks": 3,
+            "cooldown": [
+                75,
+                65,
+                55
+            ],
+            "cost": [
+                80,
+                90,
+                100
+            ],
+            "costText": "80/90/100 魔力",
+            "range": [
+                600
+            ],
+            "summary": "塔隆散射出刀刃，進入潛隱狀態並提升跑速。重新現身時，刀刃會返回自身。",
+            "description": "塔隆散射出刀刃，造成120/170/220 (+75% 額外物理攻擊)物理傷害，並進入潛隱狀態，獲得40%跑速，持續2.5秒。\n潛隱結束時，刀刃會返回，再次造成120/170/220 (+75% 額外物理攻擊)物理傷害。\n重施技能、普攻或使用技能會提前結束潛隱。",
+            "markup": "塔隆散射出刀刃，造成<physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% 額外物理攻擊)</number>物理傷害</physicalDamage>，並進入<keywordStealth>潛隱</keywordStealth>狀態，獲得<speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40%</number>跑速</speed>，持續<number of=\"RStealthDuration\">2.5</number>秒。<br><br>潛隱結束時，刀刃會返回，再次造成<physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% 額外物理攻擊)</number>物理傷害</physicalDamage>。<br><br><recast>重施技能</recast>、普攻或使用技能會提前結束潛隱。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "120/170/220"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "75/65/55"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    170,
+                    220
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "MoveSpeed": [
+                    0.4
+                ],
+                "RStealthDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220 (+75% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 額外物理攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "高機動性",
+        "爆發"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TalonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TalonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TalonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

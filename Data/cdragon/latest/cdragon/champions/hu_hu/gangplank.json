@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "Gangplank",
+    "title": "a sósvízi veszedelem",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "Tűzkeresztség",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "Gangplank közelharci támadásai néhány másodpercenként lángra lobbantják a célpontot.",
+            "description": "Gangplank közelharci támadásai meggyújtják a célpontot, 2.5 másodperc alatt 50–250 (Szint 1–18) (+100% bónusz sebzés) tényleges sebzést okozva, továbbá Gangplank 2 másodpercre 15–30% (Szint 1–18) mozgási sebességet kap.\nA lőporos hordók elpusztítása újratölti ezt a hatást, és ugyanannyi mozgási sebességet biztosít Gangplank számára.",
+            "details": "50% sebzést okoz tornyok ellen.\nA Lő, aztán kérdez nem alkalmazza ennek a képességnek a bónusz sebzését.",
+            "markup": "Gangplank közelharci támadásai meggyújtják a célpontot, <number of=\"DoTDuration\">2.5</number> másodperc alatt <trueDamage><number of=\"TotalDamage\">50–250 (Szint 1–18) (+100% bónusz sebzés)</number> tényleges sebzést</trueDamage> okozva, továbbá Gangplank <number of=\"MoveSpeedDuration\">2</number> másodpercre <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (Szint 1–18)</number> mozgási sebességet</speed> kap.<br><br>A <keywordMajor>lőporos hordók</keywordMajor> elpusztítása újratölti ezt a hatást, és ugyanannyi <speed>mozgási sebességet</speed> biztosít Gangplank számára.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (Szint 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (Szint 1–18) (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "Lő, aztán kérdez",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Rálő a célpontra, és minden megölt ellenséges egység után aranyat zsákmányol.",
+            "description": "Gangplank kilő egy lövedéket, amely 10/40/70/100/130 (+100% sebzés) fizikai sebzést okoz. Ha a lövedék végez a célponttal, Gangplank további 3/4/5/6/7 aranyat és 4/5/6/7/8 ezüstkígyót kap.\nGangplank a boltban költheti el az ezüstkígyókat, amelyekkel fejlesztéseket vásárolhat a Zárótűz képességéhez.",
+            "details": "A lövés alkalmazza a találati hatásokat (kivéve: Tűzkeresztség), és kritikus csapást okozhat, 20/80/140/200/260 (+200% sebzés) fizikai sebzéssel.",
+            "markup": "Gangplank kilő egy lövedéket, amely <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% sebzés)</number> fizikai sebzést</physicalDamage> okoz. Ha a lövedék végez a célponttal, Gangplank további 3/4/5/6/7 aranyat és 4/5/6/7/8 ezüstkígyót kap.<br><br>Gangplank a boltban költheti el az ezüstkígyókat, amelyekkel fejlesztéseket vásárolhat a <spellName>Zárótűz</spellName> képességéhez.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Zsákmányolt arany",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Zsákmányolt ezüstkígyó",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% sebzés)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Gangplank kilő egy lövedéket, amely 10/40/70/100/130 (+100% sebzés) fizikai sebzést okoz. Gangplank a hősöknek okozott sebzés 7%-ával egyenlő aranyra és ezüstkígyóra tesz szert. Ha a lövedék végez a célponttal, Gangplank további 3/4/5/6/7 aranyat és 4/5/6/7/8 ezüstkígyót kap.\nGangplank a boltban költheti el az ezüstkígyókat, amelyekkel fejlesztéseket vásárolhat a Zárótűz képességéhez.",
+                    "markup": "Gangplank kilő egy lövedéket, amely <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% sebzés)</number> fizikai sebzést</physicalDamage> okoz. Gangplank a hősöknek okozott sebzés <number of=\"CherryRatio\" times=\"100\" unit=\"%\">7%</number>-ával egyenlő aranyra és ezüstkígyóra tesz szert. Ha a lövedék végez a célponttal, Gangplank további 3/4/5/6/7 aranyat és 4/5/6/7/8 ezüstkígyót kap.<br><br>Gangplank a boltban költheti el az ezüstkígyókat, amelyekkel fejlesztéseket vásárolhat a <spellName>Zárótűz</spellName> képességéhez."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "A skorbut ellenszere",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "summary": "Gangplank elfogyaszt némi citrusfélét, ami eltávolít róla minden tömegirányító hatást és gyógyítja őt.",
+            "description": "Gangplank elfogyaszt egy nagy adag citrusfélét. Ez eltávolít róla minden bénító hatást, és visszatölt 45/70/95/120/145 (+90% varázserő) + a hiányzó életereje 13%-ával egyenlő életerőt.",
+            "markup": "Gangplank elfogyaszt egy nagy adag citrusfélét. Ez eltávolít róla minden <status>bénító</status> hatást, és visszatölt <healing><number of=\"BaseHealth\">45/70/95/120/145 (+90% varázserő)</number> + a hiányzó életereje <number of=\"PercentHeal\" unit=\"%\">13%</number>-ával egyenlő életerőt</healing>.",
+            "levelUp": [
+                {
+                    "name": "Gyógyítás",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "Lőporos hordó",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "Nincs költsége",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Gangplank előkészít egy lőporos hordót a célhelyen. Ha megtámadja, a hordó felrobban, a támadás sebzése pedig minden ellenfelet elér a területen, és le is lassítja őket.",
+            "description": "Gangplank elhelyez egy lőporos hordót, amelyet 25 másodpercig Gangplank és az ellenséges hősök is megtámadhatnak. Ha egy ellenfél elpusztítja, a hordónak nincs semmilyen hatása. Ha Gangplank pusztítja el, akkor felrobban, 2 másodpercre 40/50/60/70/80%-os lassítást okoz, továbbá beviszi a támadás sebzését, figyelmen kívül hagyva 40% páncélt. A hősök további 75/95/115/135/155 fizikai sebzést szenvednek el.\nA hordók életereje 2/1/0.5 (Szint 1/7/13) másodpercenként magától csökken. Ha egy hordó robbanásának területén további hordók vannak, szintén felrobbannak, de ugyanaz a célpont csak egyetlen robbanástól szenvedhet el sebzést. Ha egy hordó robbanását a Lő, aztán kérdez váltja ki, a megölt ellenfelek után jár a bónusz arany.",
+            "details": "A hordó életerejének csökkenési sebessége a 7. és 13. szinten tovább nő.",
+            "markup": "Gangplank elhelyez egy lőporos hordót, amelyet <number of=\"BarrelDuration\">25</number> másodpercig Gangplank és az ellenséges hősök is megtámadhatnak. Ha egy ellenfél elpusztítja, a hordónak nincs semmilyen hatása. Ha Gangplank pusztítja el, akkor felrobban, <number of=\"DebuffDuration\">2</number> másodpercre <number of=\"FinalSlowAmount\" unit=\"%\">40/50/60/70/80%</number>-os <status>lassítást</status> okoz, továbbá beviszi a <physicalDamage>támadás sebzését</physicalDamage>, figyelmen kívül hagyva <number of=\"BarrelArmorPenetration\" unit=\"%\">40%</number> páncélt. A hősök további <physicalDamage><number of=\"BonusDamageToChampions\">75/95/115/135/155</number> fizikai sebzést</physicalDamage> szenvednek el.<br><br>A hordók életereje <number of=\"BarrelDecayTime\">2/1/0.5 (Szint 1/7/13)</number> másodpercenként magától csökken. Ha egy hordó robbanásának területén további hordók vannak, szintén felrobbannak, de ugyanaz a célpont csak egyetlen robbanástól szenvedhet el sebzést. Ha egy hordó robbanását a <spellName>Lő, aztán kérdez</spellName> váltja ki, a megölt ellenfelek után jár a bónusz arany.",
+            "levelUp": [
+                {
+                    "name": "Hősök elleni bónusz sebzés",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Maximális töltet",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Újratöltési idő",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (Szint 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "Zárótűz",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                30000
+            ],
+            "summary": "Gangplank jelez a hajójának, amely tűz alá veszi az adott területet, ezzel lassítja és megsebzi az ott tartózkodó ellenfeleket.",
+            "description": "Gangplank jelzésére a hajója 12 hullámban ágyúgolyókat zúdít a térkép bármely pontjára 8 másodperc alatt. Mindegyik hullám 0.5 másodpercre 30%-kal lelassítja az ellenfeleket, és 40/70/100 (+10% varázserő) varázssebzést okoz. Maximális sebzés: 480/840/1200 (+120% varázserő)\nEz a képesség fejleszthető a boltban a Lő, aztán kérdez képességgel.\nMindenre, ami mozog: további 6 hullámnyi ágyúgolyót lő ki.\nA Végzet Leánya: kilő egy hatalmas ágyúgolyót, amely 120/210/300 (+30% varázserő) tényleges sebzést és 1 másodpercre 75%-os lassítást okoz.\nMorálnövelés: A Zárótűzben tartózkodó szövetségesek mozgási sebessége 2 másodpercre 40%-kal megnő.",
+            "markup": "Gangplank jelzésére a hajója <number of=\"TotalWavesTooltip\">12</number> hullámban ágyúgolyókat zúdít a térkép bármely pontjára <number of=\"ZoneDuration\">8</number> másodperc alatt. Mindegyik hullám <number of=\"SlowDuration\">0.5</number> másodpercre <number of=\"SlowPercent\" unit=\"%\">30%</number>-kal <status>lelassítja</status> az ellenfeleket, és <magicDamage><number of=\"OneWaveDamage\">40/70/100 (+10% varázserő)</number> varázssebzést</magicDamage> okoz. Maximális sebzés: <number of=\"TotalDamageTooltip\">480/840/1200 (+120% varázserő)</number><br><br>Ez a képesség fejleszthető a boltban a <spellName>Lő, aztán kérdez</spellName> képességgel.<br><br><spellName>Mindenre, ami mozog</spellName>: további 6 hullámnyi ágyúgolyót lő ki.<br><spellName>A Végzet Leánya</spellName>: kilő egy hatalmas ágyúgolyót, amely <trueDamage><number of=\"DeathsDaughterDamage\">120/210/300 (+30% varázserő)</number> tényleges sebzést</trueDamage> és <number of=\"DeathsDaughterSlowDuration\">1</number> másodpercre <number of=\"DeathsDaughterSlow\" unit=\"%\">75%</number>-os <status>lassítást</status> okoz.<br><spellName>Morálnövelés</spellName>: A Zárótűzben tartózkodó szövetségesek <speed>mozgási sebessége <number of=\"RaiseMoraleHasteDuration\">2</number> másodpercre <number of=\"RaiseMoraleHaste\" unit=\"%\">40%</number>-kal</speed> megnő.",
+            "levelUp": [
+                {
+                    "name": "Sebzés hullámonként",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% varázserő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% varázserő",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Területre ható képesség",
+        "Hirtelen sebzés"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02443
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

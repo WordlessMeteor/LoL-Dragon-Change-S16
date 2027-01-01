@@ -1,0 +1,1010 @@
+{
+    "id": 412,
+    "alias": "Thresh",
+    "name": "スレッシュ",
+    "title": "縛鎖の看守",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/412.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 33,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.2,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 36,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 120,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.55,
+        "mana": 274,
+        "manaPerLevel": 44,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ThreshPassiveSouls",
+            "name": "魂の束縛",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_passive.png",
+            "ranks": 1,
+            "summary": "近くで倒れた敵の魂を集め、物理防御と魔力を永続的に獲得する。",
+            "description": "倒れた敵に近づくと「魂」を刈り取る。「魂」1つにつき1の物理防御と1の魔力を獲得する。",
+            "details": "現在の「魂」のボーナス: 魔力1/スタック、物理防御1/スタック\nチャンピオンと大型ミニオンからは必ず「魂」を回収できるが、小型ミニオンとジャングルモンスターからは回収できないこともある。エピックジャングルモンスターからは「魂」を2つ回収できる。",
+            "markup": "倒れた敵に近づくと<keywordMajor>「魂」</keywordMajor>を刈り取る。<keywordMajor>「魂」</keywordMajor>1つにつき<scaleArmor><number of=\"StatValuePerSoul\">1</number>の物理防御</scaleArmor>と<scaleAP><number of=\"StatValuePerSoul\">1</number>の魔力</scaleAP>を獲得する。",
+            "values": {
+                "SoulsToGainOnPickUp": [
+                    1
+                ],
+                "StatValuePerSoul": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CurrentSoulBonus": {
+                    "text": "1/スタック",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1/スタック",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "BRAWL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "NEXUSBLITZ": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ONEFORALL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ULTBOOK": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ThreshQ",
+            "name": "死の宣告",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q.png",
+            "ranks": 5,
+            "cooldown": [
+                19,
+                16.5,
+                14,
+                11.5,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 マナ",
+            "range": [
+                1075
+            ],
+            "summary": "敵に鎖を投げ、命中した対象をそばに引き寄せる。もう一度発動すると、つないだ鎖をたぐって対象まで移動する。",
+            "description": "鎌を投げて、最初に命中したユニットを1.5秒間スタンさせ、自身の方向に引き寄せる。鎌は100/150/200/250/300 (+90% 魔力)の魔法ダメージを与え、効果時間中は対象の真の視界を得る。\nこのスキルを再発動すると、自身を敵の方向に引き寄せる。\nこのスキルは命中すると、クールダウンが2秒短縮される。",
+            "markup": "鎌を投げて、最初に命中したユニットを<number of=\"TauntLength\">1.5</number>秒間<status>スタン</status>させ、自身の方向に<status>引き寄せる</status>。鎌は<magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% 魔力)</number>の魔法ダメージ</magicDamage>を与え、効果時間中は対象の<keywordStealth>真の視界</keywordStealth>を得る。<br><br>このスキルを<recast>再発動</recast>すると、自身を敵の方向に引き寄せる。<br><br>このスキルは命中すると、クールダウンが<number of=\"HitBonusCooldown\">2</number>秒短縮される。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "19/16.5/14/11.5/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "HitBonusCooldown": [
+                    2
+                ],
+                "SlowPercent": [
+                    75
+                ],
+                "TauntLength": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200/250/300 (+130% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% 魔力",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "鎌を投げて、最初に命中したユニットを1.5秒間スタンさせ、自身の方向に引き寄せる。鎌は100/150/200/250/300 (+130% 魔力)の魔法ダメージを与え、効果時間中は対象の真の視界を得る。\nこのスキルを再発動すると、自身を敵の方向に引き寄せる。\nこのスキルは命中すると、クールダウンが2秒短縮される。",
+                    "markup": "鎌を投げて、最初に命中したユニットを<number of=\"TauntLength\">1.5</number>秒間<status>スタン</status>させ、自身の方向に<status>引き寄せる</status>。鎌は<magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+130% 魔力)</number>の魔法ダメージ</magicDamage>を与え、効果時間中は対象の<keywordStealth>真の視界</keywordStealth>を得る。<br><br>このスキルを<recast>再発動</recast>すると、自身を敵の方向に引き寄せる。<br><br>このスキルは命中すると、クールダウンが<number of=\"HitBonusCooldown\">2</number>秒短縮される。"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "ThreshQLeap",
+                    "name": "デスリープ",
+                    "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q3.png",
+                    "ranks": 5,
+                    "range": [
+                        975
+                    ],
+                    "description": "捕らえた獲物のそばに自身が移動する。",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "ThreshQMissile",
+                            "speed": 1900,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "ThreshQPullMissile",
+                            "speed": 1000,
+                            "width": 85,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ThreshQMissile",
+                    "speed": 1900,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "ThreshQPullMissile",
+                    "speed": 1000,
+                    "width": 85,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ThreshW",
+            "name": "嘆きの魂灯",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_w.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                950
+            ],
+            "summary": "ランタンを投げて、その周囲にいる味方チャンピオンにシールドを付与する。ランタンをクリックした味方チャンピオンは、スレッシュの元に素早く移動できる。",
+            "description": "ランタンを投げる。味方はランタンをクリックすると、スレッシュのところまでダッシュする。\nまた、ランタンは自身および最初にそれを利用した味方チャンピオン1体に4秒間、耐久値50/70/90/110/130 (+2/スタック)のシールドを付与する。",
+            "details": "シールドの耐久値は回収した「魂」の数に応じて増加する。スレッシュはランタンを使って「魂」を回収できる。",
+            "markup": "ランタンを投げる。味方はランタンをクリックすると、スレッシュのところまでダッシュする。<br><br>また、ランタンは自身および最初にそれを利用した味方チャンピオン1体に<number of=\"ShieldDuration\">4</number>秒間、<shield>耐久値<number of=\"TotalShield\">50/70/90/110/130 (+2/スタック)</number>のシールド</shield>を付与する。",
+            "levelUp": [
+                {
+                    "name": "シールド量",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseShieldValue": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "LanternDuration": [
+                    6
+                ],
+                "ShieldDuration": [
+                    4
+                ],
+                "ShieldPerSoul": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/70/90/110/130 (+2/スタック)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "2/スタック",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ThreshWLanternOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "ThreshWLanternReturn",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ThreshE",
+            "name": "絶望の鎖",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.25,
+                11.5,
+                10.75,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 マナ",
+            "range": [
+                500
+            ],
+            "summary": "前回の通常攻撃から経過した時間に応じて次の通常攻撃が強化される。発動すると鎖を投げ、範囲内の敵ユニットを鎖が投げられた方向へ弾き飛ばす。",
+            "description": "自動効果: 通常攻撃が前回の通常攻撃から経過した時間に応じて、1.7/スタック - 90/120/150/180/210% 攻撃力 (+1.7/スタック)の魔法ダメージを追加で与える。\n発動効果: 鎖を振り、振った方向に敵を引き寄せるか押し出す。さらに、命中した敵には1秒間20/25/30/35/40%のスロウ効果を付与し、65/110/155/200/245 (+60% 魔力)の魔法ダメージを与える。",
+            "details": "自動効果のダメージは回収した「魂」の数に応じて増加する。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 通常攻撃が前回の通常攻撃から経過した時間に応じて、<magicDamage><number of=\"PAttackDamageMin\">1.7/スタック</number></magicDamage> - <magicDamage><number of=\"PAttackDamageMax\">90/120/150/180/210% 攻撃力 (+1.7/スタック)</number>の魔法ダメージ</magicDamage>を追加で与える。<br><br><spellActive>発動効果:</spellActive> 鎖を振り、振った方向に敵を<status>引き寄せる</status>か<status>押し出す</status>。さらに、命中した敵には<number of=\"SlowDuration\">1</number>秒間<number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number>の<status>スロウ効果</status>を付与し、<magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "自動効果ダメージ",
+                    "text": "90/120/150/180/210%"
+                },
+                {
+                    "name": "発動効果ダメージ",
+                    "text": "65/110/155/200/245"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "13/12.25/11.5/10.75/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ActiveBaseDamage": [
+                    65,
+                    110,
+                    155,
+                    200,
+                    245
+                ],
+                "ActiveSlowPercentage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "DmgPerSoul": [
+                    1.7
+                ],
+                "FullChargeDuration": [
+                    10
+                ],
+                "Icon1ThresholdPercentage": [
+                    0.3
+                ],
+                "Icon2ThresholdPercentage": [
+                    0.6
+                ],
+                "Icon3ThresholdPercentage": [
+                    0.975
+                ],
+                "PassiveADRatio": [
+                    90,
+                    120,
+                    150,
+                    180,
+                    210
+                ],
+                "PassiveADRatioTT": [
+                    0.9,
+                    1.2,
+                    1.5,
+                    1.8,
+                    2.1
+                ],
+                "PassiveDmgPerSoul": [
+                    1.5
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "PAttackDamageMax": {
+                    "text": "90/120/150/180/210% 攻撃力 (+1.7/スタック)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "90/120/150/180/210% 攻撃力",
+                            "values": [
+                                0.9,
+                                1.2,
+                                1.5,
+                                1.8,
+                                2.1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1.7/スタック",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "PAttackDamageMin": {
+                    "text": "1.7/スタック",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1.7/スタック",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/110/155/200/245 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                110,
+                                155,
+                                200,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "FullChargeDuration": [
+                            5
+                        ],
+                        "PassiveADRatio": [
+                            100,
+                            150,
+                            200,
+                            250,
+                            300
+                        ],
+                        "PassiveADRatioTT": [
+                            1,
+                            1.5,
+                            2,
+                            2.5,
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "PAttackDamageMax": {
+                            "text": "100/150/200/250/300% 攻撃力 (+1.7/スタック)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "100/150/200/250/300% 攻撃力",
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2,
+                                        2.5,
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "1.7/スタック",
+                                    "values": [
+                                        1.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+90% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 魔力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 通常攻撃が前回の通常攻撃から経過した時間に応じて、1.7/スタック - 100/150/200/250/300% 攻撃力 (+1.7/スタック)の魔法ダメージを追加で与える。\n発動効果: 鎖を振り、振った方向に敵を引き寄せるか押し出す。さらに、命中した敵には1秒間20/25/30/35/40%のスロウ効果を付与し、65/110/155/200/245 (+90% 魔力)の魔法ダメージを与える。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> 通常攻撃が前回の通常攻撃から経過した時間に応じて、<magicDamage><number of=\"PAttackDamageMin\">1.7/スタック</number></magicDamage> - <magicDamage><number of=\"PAttackDamageMax\">100/150/200/250/300% 攻撃力 (+1.7/スタック)</number>の魔法ダメージ</magicDamage>を追加で与える。<br><br><spellActive>発動効果:</spellActive> 鎖を振り、振った方向に敵を<status>引き寄せる</status>か<status>押し出す</status>。さらに、命中した敵には<number of=\"SlowDuration\">1</number>秒間<number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number>の<status>スロウ効果</status>を付与し、<magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+90% 魔力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0.3889,
+            "missiles": [
+                {
+                    "spell": "ThreshEMissile1",
+                    "speed": 2000,
+                    "width": 110,
+                    "castRange": [
+                        1075
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ThreshRPenta",
+            "name": "魂の牢獄",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                450
+            ],
+            "summary": "牢獄の壁を出現させる。壁を壊した者にダメージを与えスロウ効果を付与する。",
+            "description": "霊体の壁による牢獄を出現させて、2秒間チャンピオンに99%のスロウ効果を付与し、200/350/500 (+100% 魔力)の魔法ダメージを与える。接触されると壁は壊れ、残りの壁はダメージを与えず、スロウの効果時間が半減する。",
+            "markup": "霊体の壁による牢獄を出現させて、<number of=\"SlowDuration\">2</number>秒間チャンピオンに<number of=\"SlowAmount\" unit=\"%\">99%</number>の<status>スロウ効果</status>を付与し、<magicDamage><number of=\"TotalDamage\">200/350/500 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与える。接触されると壁は壊れ、残りの壁はダメージを与えず、<status>スロウ</status>の効果時間が半減する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "SlowAmount": [
+                    99
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "ThreshRCageRadius": [
+                    400
+                ],
+                "ThreshRWallLength": [
+                    470.228
+                ],
+                "ThreshRWallThickness": [
+                    30
+                ],
+                "WallDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ],
+                        "Damage": [
+                            350,
+                            500,
+                            650
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/500/650 (+130% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        500,
+                                        650
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% 魔力",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "霊体の壁による牢獄を出現させて、2秒間チャンピオンに99%のスロウ効果を付与し、350/500/650 (+130% 魔力)の魔法ダメージを与える。接触されると壁は壊れ、残りの壁はダメージを与えず、スロウの効果時間が半減する。",
+                    "markup": "霊体の壁による牢獄を出現させて、<number of=\"SlowDuration\">2</number>秒間チャンピオンに<number of=\"SlowAmount\" unit=\"%\">99%</number>の<status>スロウ効果</status>を付与し、<magicDamage><number of=\"TotalDamage\">350/500/650 (+130% 魔力)</number>の魔法ダメージ</magicDamage>を与える。接触されると壁は壊れ、残りの壁はダメージを与えず、<status>スロウ</status>の効果時間が半減する。"
+                }
+            },
+            "castTime": 0.45,
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "イニシエーター",
+        "味方保護"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0675
+        }
+    ],
+    "attack": {
+        "castTime": 0.38333333
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ThreshBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "ThreshBasicAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1M",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1S",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1SFast"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2M",
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

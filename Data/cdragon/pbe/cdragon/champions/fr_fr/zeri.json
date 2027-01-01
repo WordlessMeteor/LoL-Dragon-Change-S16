@@ -1,0 +1,1515 @@
+{
+    "id": 221,
+    "alias": "Zeri",
+    "name": "Zeri",
+    "title": "Étincelle de Zaun",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/221.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 40,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 110,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 250,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZeriPassive",
+            "name": "Batterie vivante",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriqpassivecharged.png",
+            "ranks": 1,
+            "summary": "Les attaques de Zeri infligent des dégâts magiques et sont traitées comme des compétences. Se déplacer et lancer Rafale stocke de l'énergie dans le Paquetage ionique de Zeri. Lorsqu'elle est chargée à bloc, sa prochaine attaque inflige des dégâts supplémentaires.",
+            "description": "Les attaques de Zeri sont traitées comme des compétences plutôt que comme des attaques. Elle peut les charger en se déplaçant et en lançant Rafale. Les attaques non chargées consomment une petite partie de la charge, infligent 10–25 (Niveau 1–18) (+3% AP) pts de dégâts magiques et exécutent les ennemis qui ont moins de 70–160 (Niveau 1–18) (+20% AP) PV. Une attaque chargée à bloc inflige 75–160 (Niveau 1–18) (+110% AP) + 1–11% (Niveau 1–18) des PV max de la cible en dégâts magiques et consomme toute la charge.",
+            "details": "Contre les monstres de la jungle, les dégâts selon les PV max sont limités à 300.",
+            "markup": "Les attaques de Zeri sont traitées comme des compétences plutôt que comme des attaques. Elle peut les charger en se déplaçant et en lançant <spellName>Rafale</spellName>. Les attaques non chargées consomment une petite partie de la charge, infligent <magicDamage><number of=\"ZeriQ:MinDamage\">10–25 (Niveau 1–18) (+3% AP)</number> pts de dégâts magiques</magicDamage> et <danger>exécutent</danger> les ennemis qui ont moins de <attention><number of=\"ZeriQ:PassiveExecuteThreshold\">70–160 (Niveau 1–18) (+20% AP)</number> PV</attention>. Une attaque chargée à bloc inflige <magicDamage><number of=\"ZeriQ:PassiveMaxDamage\">75–160 (Niveau 1–18) (+110% AP)</number> + <number of=\"ZeriQ:PassiveMaxChargePercentHealth\" times=\"100\" unit=\"%\">1–11% (Niveau 1–18)</number> des PV max de la cible en dégâts magiques</magicDamage> et consomme toute la charge.",
+            "values": {
+                "ChampHitHasteDuration": [
+                    1.5
+                ],
+                "EnergizedDuration": [
+                    2
+                ],
+                "HastePercent": [
+                    0.1
+                ],
+                "PercentShieldSteal": [
+                    0.45
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PassiveAttackSpeed": {
+                    "text": "0.2/0.25/0.3 (Niveau 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:MinDamage": {
+                    "text": "10–25 (Niveau 1–18) (+3% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% AP",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveExecuteThreshold": {
+                    "text": "70–160 (Niveau 1–18) (+20% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (Niveau 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxDamage": {
+                    "text": "75–160 (Niveau 1–18) (+110% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% AP",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriPShieldMissile",
+                    "movement": "time",
+                    "travelTime": 0.3,
+                    "castRange": [
+                        80000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "ZeriQ",
+            "name": "Rafale",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriq.png",
+            "ranks": 5,
+            "costText": "Pas de coût",
+            "range": [
+                700
+            ],
+            "summary": "Rafale tire 7 balles qui infligent les dégâts d'attaque de Zeri au premier ennemi touché. Cette compétence est traitée comme une attaque.",
+            "description": "Zeri tire une rafale de 7 balles qui inflige 22/26/30/34/38 (+102/104/106/108/110% AD) pts de dégâts physiques au premier ennemi touché. Cette compétence est traitée comme une attaque.",
+            "details": "Cette compétence peut infliger des coups critiques, appliquer des effets à l'impact une fois par cible et toucher tout ce qu'une attaque peut toucher. Le délai de récupération et la durée d'incantation diminuent à mesure que la vitesse d'attaque augmente (max : 1.5 attaques par seconde). 60% de la vitesse d'attaque en surplus sont convertis en dégâts d'attaque.",
+            "markup": "Zeri tire une rafale de <number of=\"NumberOfMissiles\">7</number> balles qui inflige <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+102/104/106/108/110% AD)</number> pts de dégâts physiques</physicalDamage> au premier ennemi touché. Cette compétence est traitée comme une attaque.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "22/26/30/34/38"
+                },
+                {
+                    "name": "Ratio de dégâts d'attaque totaux",
+                    "text": "102/104/106/108/110%"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    1.02,
+                    1.04,
+                    1.06,
+                    1.08,
+                    1.1
+                ],
+                "ActivePercentDamageToTowers": [
+                    1
+                ],
+                "AttackSpeedCap": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    22,
+                    26,
+                    30,
+                    34,
+                    38
+                ],
+                "ChargeDistanceMultiplier": [
+                    0.025
+                ],
+                "ChargePerAttack": [
+                    10
+                ],
+                "EnergizedMissiles": [
+                    3
+                ],
+                "ExcessAttackSpeedToADMult": [
+                    0.6
+                ],
+                "MaxPercentHealthToMonsters": [
+                    300
+                ],
+                "MinCooldown": [
+                    0.5
+                ],
+                "NumberOfMissiles": [
+                    7
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "ActiveDamageThatCanCrit": {
+                    "text": "22/26/30/34/38 (+102/104/106/108/110% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                26,
+                                30,
+                                34,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "102/104/106/108/110% AD",
+                            "values": [
+                                1.02,
+                                1.04,
+                                1.06,
+                                1.08,
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "CurrentCritDamage": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "10–25 (Niveau 1–18) (+3% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% AP",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PassiveExecuteThreshold": {
+                    "text": "70–160 (Niveau 1–18) (+20% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (Niveau 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxDamage": {
+                    "text": "75–160 (Niveau 1–18) (+110% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% AP",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveADRatio": [
+                            1.07,
+                            1.09,
+                            1.11,
+                            1.13,
+                            1.15
+                        ],
+                        "ExcessAttackSpeedToADMult": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamageThatCanCrit": {
+                            "text": "22/26/30/34/38 (+107/109/111/113/115% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        26,
+                                        30,
+                                        34,
+                                        38
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "107/109/111/113/115% AD",
+                                    "values": [
+                                        1.07,
+                                        1.09,
+                                        1.11,
+                                        1.13,
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri tire une rafale de 7 balles qui inflige 22/26/30/34/38 (+107/109/111/113/115% AD) pts de dégâts physiques au premier ennemi touché. Cette compétence est traitée comme une attaque.",
+                    "markup": "Zeri tire une rafale de <number of=\"NumberOfMissiles\">7</number> balles qui inflige <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+107/109/111/113/115% AD)</number> pts de dégâts physiques</physicalDamage> au premier ennemi touché. Cette compétence est traitée comme une attaque."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriQMis",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpowered",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierce",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        825
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierce",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZeriW",
+            "name": "Laser électrocuteur",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Zeri lance une impulsion électrique qui ralentit et blesse le premier ennemi touché. Si l'impulsion touche un mur, elle se transforme en laser à longue portée.",
+            "description": "Zeri émet une impulsion électrique qui inflige 30/70/110/150/190 (+100% AD) (+50% AP) pts de dégâts physiques au premier ennemi touché et le ralentit de 30/35/40/45/50% pendant 2 sec.\nSi l'impulsion frappe un obstacle, elle se transforme en laser qui applique les mêmes effets dans une zone et inflige des coups critiques équivalents à 45/105/165/225/285 (+150% AD) (+75% AP) pts de dégâts physiques aux champions et aux monstres.",
+            "details": "Le délai d'incantation de cette compétence est proportionnel à la vitesse d'attaque de Zeri.\nLes dégâts renforcés sont proportionnels aux dégâts de coup critique, avec une efficacité de 50%.",
+            "markup": "Zeri émet une impulsion électrique qui inflige <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% AD) (+50% AP)</number> pts de dégâts physiques</physicalDamage> au premier ennemi touché et le <status>ralentit</status> de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> pendant <number of=\"SlowDuration\">2</number> sec.<br><br>Si l'impulsion frappe un obstacle, elle se transforme en laser qui applique les mêmes effets dans une zone et inflige des coups critiques équivalents à <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% AD) (+75% AP)</number> pts de dégâts physiques</physicalDamage> aux champions et aux monstres.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "30/70/110/150/190"
+                },
+                {
+                    "name": "Ralentissement",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "ASpeedCastTimeScalarPerHundrethSecond": [
+                    0.09
+                ],
+                "BaseCastTime": [
+                    0.55
+                ],
+                "BeamCastTime": [
+                    0.85
+                ],
+                "BeamWidth": [
+                    200
+                ],
+                "CriticalEffectiveness": [
+                    0.5
+                ],
+                "Damage": [
+                    30,
+                    70,
+                    110,
+                    150,
+                    190
+                ],
+                "MinCastTime": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "WallBeamRange": [
+                    1500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/70/110/150/190 (+100% AD) (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                70,
+                                110,
+                                150,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "WallDamage": {
+                    "text": "45/105/165/225/285 (+150% AD) (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% AD",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% AD",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "50% AP",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "30/70/110/150/190",
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30/70/110/150/190 (+100% AD) (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        70,
+                                        110,
+                                        150,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% AD",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "WallDamage": {
+                            "text": "45/105/165/225/285 (+150% AD) (+150% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% AD",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "100% AD",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "100% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "30/70/110/150/190",
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri émet une impulsion électrique qui inflige 30/70/110/150/190 (+100% AD) (+100% AP) pts de dégâts physiques au premier ennemi touché et le ralentit de 30/35/40/45/50% pendant 2 sec.\nSi l'impulsion frappe un obstacle, elle se transforme en laser qui applique les mêmes effets dans une zone et inflige des coups critiques équivalents à 45/105/165/225/285 (+150% AD) (+150% AP) pts de dégâts physiques aux champions et aux monstres.",
+                    "markup": "Zeri émet une impulsion électrique qui inflige <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% AD) (+100% AP)</number> pts de dégâts physiques</physicalDamage> au premier ennemi touché et le <status>ralentit</status> de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> pendant <number of=\"SlowDuration\">2</number> sec.<br><br>Si l'impulsion frappe un obstacle, elle se transforme en laser qui applique les mêmes effets dans une zone et inflige des coups critiques équivalents à <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% AD) (+150% AP)</number> pts de dégâts physiques</physicalDamage> aux champions et aux monstres."
+                }
+            },
+            "castTime": 0.55,
+            "missiles": [
+                {
+                    "spell": "ZeriW",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "wallDetection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZeriE",
+            "name": "Charge ionique",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerie.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "cost": [
+                90,
+                85,
+                80,
+                75,
+                70
+            ],
+            "costText": "90/85/80/75/70 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Zeri effectue une courte ruée et renforce Rafale, qui devient perforante. Elle bondit par-dessus tous les obstacles qu'elle touche.",
+            "description": "Zeri effectue une courte ruée et bondit par-dessus les obstacles qu'elle touche, ce qui augmente considérablement la distance parcourue. Pendant les 5 prochaines secondes, ses tirs de Rafale sont perforants et infligent 80/85/90/95/100% de dégâts aux ennemis au-delà du premier. Ils infligent également 22/24/26/28/30 (+20% AP) (+22/24/26/28/30 × chances de coup critique) (+20% AP × chances de coup critique) pts de dégâts magiques bonus à l'impact à la première cible touchée.\nToucher un ennemi avec une attaque réduit de 0.5 sec le délai de récupération de cette compétence. Les coups critiques réduisent de 1.5 sec le délai de récupération.",
+            "details": "Les dégâts à l'impact augmentent en fonction des chances de coup critique et des dégâts de coup critique de Zeri, avec une efficacité de 100%.\nLes dégâts perforants peuvent être critiques, mais n'appliquent pas d'effets à l'impact.",
+            "markup": "Zeri effectue une courte ruée et bondit par-dessus les obstacles qu'elle touche, ce qui augmente considérablement la distance parcourue. Pendant les <number of=\"BuffDuration\">5</number> prochaines secondes, ses tirs de <spellName>Rafale</spellName> sont perforants et infligent <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number> de dégâts aux ennemis au-delà du premier. Ils infligent également <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+20% AP) (+22/24/26/28/30 × chances de coup critique) (+20% AP × chances de coup critique)</number> pts de dégâts magiques</magicDamage> bonus à l'impact à la première cible touchée. <br><br>Toucher un ennemi avec une attaque réduit de <number of=\"CDReductionPerHit\">0.5</number> sec le délai de récupération de cette compétence. Les coups critiques réduisent de <number of=\"CritCDReductionPerHit\">1.5</number> sec le délai de récupération.",
+            "levelUp": [
+                {
+                    "name": "Pourcentage des dégâts",
+                    "text": "80/85/90/95/100%"
+                },
+                {
+                    "name": "Dégâts de base",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "24/22.5/21/19.5/18"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "90/85/80/75/70"
+                }
+            ],
+            "values": {
+                "BonusAPRatio": [
+                    0.2
+                ],
+                "BonusDamageBase": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CDReductionModNonChamp": [
+                    1
+                ],
+                "CDReductionPerHit": [
+                    0.5
+                ],
+                "CritCDReductionPerHit": [
+                    1.5
+                ],
+                "CritScalingMod": [
+                    1
+                ],
+                "IndicatorRevealTime": [
+                    0.75
+                ],
+                "MaxDistance": [
+                    300
+                ],
+                "MaxDistanceOverWalls": [
+                    3000
+                ],
+                "MediumHopAnimCutoff": [
+                    550
+                ],
+                "NumberOfPierceShots": [
+                    3
+                ],
+                "PenDamagePercent": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "RevealRangeOverWalls": [
+                    1500
+                ],
+                "ShortHopAnimCutoff": [
+                    250
+                ]
+            },
+            "formulas": {
+                "BonusDamageTotal": {
+                    "text": "22/24/26/28/30 (+20% AP) (+22/24/26/28/30 × chances de coup critique) (+20% AP × chances de coup critique)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-20% AP × chances de coup critique",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "40% AP × chances de coup critique",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22/-24/-26/-28/-30 × chances de coup critique",
+                            "values": [
+                                -22,
+                                -24,
+                                -26,
+                                -28,
+                                -30
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44/48/52/56/60 × chances de coup critique",
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "600 (+100% vitesse de déplacement)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% vitesse de déplacement",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{93e3e1a0}": {
+                    "text": "600 (+100% vitesse de déplacement)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% vitesse de déplacement",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAPRatio": [
+                            0.3
+                        ],
+                        "CDReductionPerHit": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTotal": {
+                            "text": "22/24/26/28/30 (+30% AP) (+22/24/26/28/30 × chances de coup critique) (+30% AP × chances de coup critique)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-30% AP × chances de coup critique",
+                                    "values": [
+                                        -0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "60% AP × chances de coup critique",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22/-24/-26/-28/-30 × chances de coup critique",
+                                    "values": [
+                                        -22,
+                                        -24,
+                                        -26,
+                                        -28,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "44/48/52/56/60 × chances de coup critique",
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri effectue une courte ruée et bondit par-dessus les obstacles qu'elle touche, ce qui augmente considérablement la distance parcourue. Pendant les 5 prochaines secondes, ses tirs de Rafale sont perforants et infligent 80/85/90/95/100% de dégâts aux ennemis au-delà du premier. Ils infligent également 22/24/26/28/30 (+30% AP) (+22/24/26/28/30 × chances de coup critique) (+30% AP × chances de coup critique) pts de dégâts magiques bonus à l'impact à la première cible touchée.\nToucher un ennemi avec une attaque réduit de 1 sec le délai de récupération de cette compétence. Les coups critiques réduisent de 1.5 sec le délai de récupération.",
+                    "markup": "Zeri effectue une courte ruée et bondit par-dessus les obstacles qu'elle touche, ce qui augmente considérablement la distance parcourue. Pendant les <number of=\"BuffDuration\">5</number> prochaines secondes, ses tirs de <spellName>Rafale</spellName> sont perforants et infligent <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number> de dégâts aux ennemis au-delà du premier. Ils infligent également <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+30% AP) (+22/24/26/28/30 × chances de coup critique) (+30% AP × chances de coup critique)</number> pts de dégâts magiques</magicDamage> bonus à l'impact à la première cible touchée. <br><br>Toucher un ennemi avec une attaque réduit de <number of=\"CDReductionPerHit\">1</number> sec le délai de récupération de cette compétence. Les coups critiques réduisent de <number of=\"CritCDReductionPerHit\">1.5</number> sec le délai de récupération."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "wallDetection",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZeriR",
+            "name": "Éruption électrique",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerir.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                75,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Zeri provoque une nova d'électricité et se surcharge : elle inflige plus de dégâts et gagne un bonus cumulable en vitesse d'attaque qui s'actualise et augmente à chaque fois qu'elle touche un champion ennemi. Lorsque Zeri est surchargée, Rafale devient un triple tir plus rapide qui crée une chaîne d'éclairs entre les ennemis.",
+            "description": "Zeri provoque une nova d'électricité, infligeant 150/250/350 (+110% AP) (+60% dégâts d'attaque supplémentaires) pts de dégâts magiques aux ennemis proches. Si elle touche un champion ennemi, Zeri gagne +30% de vitesse d'attaque et +15% de vitesse de déplacement pendant 5 sec. Toucher un champion ennemi avec une attaque ou une compétence prolonge la durée de cette compétence et ajoute un effet Surcharge pendant 2.5 sec. Les coups critiques ajoutent 2 effets supplémentaires. Chaque effet octroie +1.5% de vitesse de déplacement.\nPendant cette période, Rafale devient un triple tir plus rapide qui crée une chaîne d'éclairs infligeant 40% AD pts de dégâts physiques aux ennemis proches.",
+            "details": "La vitesse d'attaque augmente également la vitesse d'attaque max de Zeri. La chaîne d'éclairs peut infliger des coups critiques, mais n'applique pas d'effets à l'impact. Les attaques non chargées n'actualisent pas cette compétence et n'ajoutent pas ses effets.\nLa prolongation de la durée de cette compétence ne peut excéder sa durée initiale de 5 sec.",
+            "markup": "Zeri provoque une nova d'électricité, infligeant <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% AP) (+60% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> aux ennemis proches. Si elle touche un champion ennemi, Zeri gagne <attackSpeed>+<number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> de vitesse d'attaque</attackSpeed> et <speed>+<number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">15%</number> de vitesse de déplacement</speed> pendant <number of=\"RDuration\">5</number> sec. Toucher un champion ennemi avec une attaque ou une compétence prolonge la durée de cette compétence et ajoute un effet Surcharge pendant <number of=\"MaxHyperchargeDuration\">2.5</number> sec. Les coups critiques ajoutent 2 effets supplémentaires. Chaque effet octroie <speed>+<number of=\"MSPercent\" times=\"100\" unit=\"%\">1.5%</number> de vitesse de déplacement</speed>.<br><br>Pendant cette période, <spellName>Rafale</spellName> devient un triple tir plus rapide qui crée une chaîne d'éclairs infligeant <physicalDamage><number of=\"ChainPhysicalDamage\">40% AD</number> pts de dégâts physiques</physicalDamage> aux ennemis proches.<br><br>",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "1.5%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "80/75/70"
+                }
+            ],
+            "values": {
+                "ActiveDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BaseASPercent": [
+                    0.3
+                ],
+                "BaseBonusMS": [
+                    0.15
+                ],
+                "BonusMagicDamage": [
+                    5,
+                    10,
+                    15
+                ],
+                "ChainADRatio": [
+                    0.4
+                ],
+                "DurationIncreasePerHit": [
+                    2.5
+                ],
+                "MSPercent": [
+                    0.015
+                ],
+                "MaxChainTargets": [
+                    5
+                ],
+                "MaxHyperchargeDuration": [
+                    2.5
+                ],
+                "MaxStacks": [
+                    100000
+                ],
+                "NovaRange": [
+                    825
+                ],
+                "RDuration": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StacksPerHit": [
+                    0
+                ]
+            },
+            "formulas": {
+                "ChainPhysicalDamage": {
+                    "text": "40% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% AD",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalActiveDamage": {
+                    "text": "150/250/350 (+110% AP) (+60% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% AP",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "5/10/15 (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseBonusMS": [
+                            0.2
+                        ],
+                        "MSPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "Zeri provoque une nova d'électricité, infligeant 150/250/350 (+110% AP) (+60% dégâts d'attaque supplémentaires) pts de dégâts magiques aux ennemis proches. Si elle touche un champion ennemi, Zeri gagne +30% de vitesse d'attaque et +20% de vitesse de déplacement pendant 5 sec. Toucher un champion ennemi avec une attaque ou une compétence prolonge la durée de cette compétence et ajoute un effet Surcharge pendant 2.5 sec. Les coups critiques ajoutent 2 effets supplémentaires. Chaque effet octroie +2% de vitesse de déplacement.\nPendant cette période, Rafale devient un triple tir plus rapide qui crée une chaîne d'éclairs infligeant 40% AD pts de dégâts physiques aux ennemis proches.",
+                    "markup": "Zeri provoque une nova d'électricité, infligeant <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% AP) (+60% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> aux ennemis proches. Si elle touche un champion ennemi, Zeri gagne <attackSpeed>+<number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> de vitesse d'attaque</attackSpeed> et <speed>+<number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">20%</number> de vitesse de déplacement</speed> pendant <number of=\"RDuration\">5</number> sec. Toucher un champion ennemi avec une attaque ou une compétence prolonge la durée de cette compétence et ajoute un effet Surcharge pendant <number of=\"MaxHyperchargeDuration\">2.5</number> sec. Les coups critiques ajoutent 2 effets supplémentaires. Chaque effet octroie <speed>+<number of=\"MSPercent\" times=\"100\" unit=\"%\">2%</number> de vitesse de déplacement</speed>.<br><br>Pendant cette période, <spellName>Rafale</spellName> devient un triple tir plus rapide qui crée une chaîne d'éclairs infligeant <physicalDamage><number of=\"ChainPhysicalDamage\">40% AD</number> pts de dégâts physiques</physicalDamage> aux ennemis proches.<br><br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3
+    },
+    "tags": [
+        "Mobile",
+        "Burst"
+    ],
+    "since": "12.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02488
+        }
+    ],
+    "attack": {
+        "castTime": 0.237462
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

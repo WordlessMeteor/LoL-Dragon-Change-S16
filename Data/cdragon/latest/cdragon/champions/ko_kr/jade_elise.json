@@ -1,0 +1,1155 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "엘리스",
+    "title": "거미 여왕",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "거미 여왕",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "인간 형태: 스킬을 맞히면 휴면 상태의 새끼 거미를 저장합니다. 거미 형태: 기본 공격 시 추가 마법 피해를 입히고, 새끼 거미가 전투를 돕습니다.",
+            "description": "인간 형태: 스킬을 맞히면 휴면 상태의 새끼 거미를 얻습니다. (최대 2/3/4/5마리)\n거미 형태: 기본 공격 시 10/20/30/40 (+30% 주문력)의 추가 마법 피해를 입히고, 새끼 거미가 주변의 적을 공격해 각각 10/20/30/40 (+10% 주문력)의 물리 피해를 입힙니다.",
+            "details": "새끼 거미는 90–260 (레벨 1–18)의 체력, 30/50/70/90의 방어력, 50/70/90/110의 마법 저항력을 가지며 광역 공격으로 75%의 피해만을 받습니다.",
+            "markup": "<keywordMajor>인간 형태</keywordMajor>: 스킬을 맞히면 휴면 상태의 <keywordMajor>새끼 거미</keywordMajor>를 얻습니다. (최대 <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus>마리)<br><br><keywordMajor>거미 형태</keywordMajor>: 기본 공격 시 <magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% 주문력)</number>의 추가 마법 피해</magicDamage>를 입히고, <keywordMajor>새끼 거미</keywordMajor>가 주변의 적을 공격해 각각 <physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% 주문력)</number>의 물리 피해</physicalDamage>를 입힙니다.",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "신경독 / 독이빨",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 마나",
+            "range": [
+                615
+            ],
+            "summary": "인간 형태: 적의 현재 체력에 비례해 피해량이 증가합니다. 거미 형태: 적에게 돌진해, 잃은 체력에 비례하는 피해를 입힙니다.",
+            "description": "인간 형태: 신경독을 내뱉어, 40/80/120/160/200+대상 현재 체력의 8% (+3% / 100 주문력)에 해당하는 마법 피해를 입힙니다. 몬스터에게 입히는 체력 비례 피해는 최대 60/120/180/240/300입니다.",
+            "details": "거미 형태: 적에게 돌진해, 60/110/160/210/260+대상이 잃은 체력의 8% (+3% / 100 주문력)에 해당하는 마법 피해를 입힙니다. 몬스터에게 입히는 체력 비례 피해는 최대 60/120/180/240/300입니다.",
+            "markup": "<keywordMajor>인간 형태</keywordMajor>: 신경독을 내뱉어, <magicDamage><number of=\"BaseDamage\">40/80/120/160/200</number>+대상 현재 체력의 <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 주문력)</number>에 해당하는 마법 피해</magicDamage>를 입힙니다. 몬스터에게 입히는 체력 비례 피해는 최대 <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus>입니다.",
+            "levelUp": [
+                {
+                    "name": "신경독 피해량",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "신경독 몬스터 대상 최대 피해량",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "독이빨 피해량",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "독이빨 몬스터 대상 최대 피해량",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 주문력",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% 대상의 현재 체력) (+0.03% 주문력 × 대상의 현재 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% 주문력 × 대상의 현재 체력",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% 대상의 현재 체력",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "독이빨 / 신경독",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "적에게 돌진해, 잃은 체력에 비례하는 피해를 입힙니다.",
+                    "description": "거미 형태: 적에게 돌진해, 60/110/160/210/260+대상이 잃은 체력의 8% (+3% / 100 주문력)에 해당하는 마법 피해를 입힙니다. 몬스터에게 입히는 체력 비례 피해는 최대 60/120/180/240/300입니다.",
+                    "details": "인간 형태: 신경독을 내뱉어, 40/80/120/160/200+대상 현재 체력의 8% (+3% / 100 주문력)에 해당하는 마법 피해를 입힙니다. 몬스터에게 입히는 체력 비례 피해는 최대 60/120/180/240/300입니다.",
+                    "markup": "<keywordMajor>거미 형태</keywordMajor>: 적에게 돌진해, <magicDamage><number of=\"BaseDamage\">60/110/160/210/260</number>+대상이 잃은 체력의 <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 주문력)</number>에 해당하는 마법 피해</magicDamage>를 입힙니다. 몬스터에게 입히는 체력 비례 피해는 최대 <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus>입니다.",
+                    "levelUp": [
+                        {
+                            "name": "신경독 피해량",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "신경독 몬스터 대상 최대 피해량",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "마나 소모량",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "독이빨 피해량",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "독이빨 몬스터 대상 최대 피해량",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 주문력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 주문력",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% 대상의 잃은 체력) (+0.03% 주문력 × 대상의 잃은 체력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% 주문력 × 대상의 잃은 체력",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% 대상의 잃은 체력",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "위험한 새끼 거미 / 광란의 질주",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 마나",
+            "range": [
+                950
+            ],
+            "summary": "폭발하는 새끼 거미를 소환해 주변의 적을 추적하게 합니다.",
+            "description": "인간 형태: 새끼 거미를 소환해 주변의 적을 추적하게 합니다. 새끼 거미는 적과 접촉하거나 3초가 지나면 폭발하여 75/125/175/225/275 (+80% 주문력)의 마법 피해를 입힙니다.",
+            "details": "거미 형태 기본 지속 효과: 새끼 거미가 5/10/15/20/25%의 공격 속도를 얻습니다.\n사용 시: 자신과 새끼 거미에게 3초 동안 60/80/100/120/140%의 공격 속도를 부여합니다. 그동안 자신과 새끼 거미의 기본 공격으로 4 (+4% 주문력)의 체력을 회복합니다.",
+            "markup": "<keywordMajor>인간 형태</keywordMajor>: 새끼 거미를 소환해 주변의 적을 추적하게 합니다. 새끼 거미는 적과 접촉하거나 <number of=\"TimeToExplode\">3</number>초가 지나면 폭발하여 <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "위험한 새끼 거미 피해량",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "위험한 새끼 거미 마나 소모량",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "새끼 거미 기본 공격 속도",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "광란의 질주 공격 속도",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "광란의 질주",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "새끼 거미가 기본 지속 효과로 공격 속도를 얻습니다. 사용 시 엘리스와 새끼 거미의 공격 속도가 증가하고, 공격 시 엘리스가 체력을 회복합니다.",
+                    "description": "거미 형태 기본 지속 효과: 새끼 거미가 5/10/15/20/25%의 공격 속도를 얻습니다.\n사용 시: 자신과 새끼 거미에게 3초 동안 60/80/100/120/140%의 공격 속도를 부여합니다. 그동안 자신과 새끼 거미의 기본 공격으로 4 (+4% 주문력)의 체력을 회복합니다.",
+                    "details": "인간 형태: 새끼 거미를 소환해 주변의 적을 추적하게 합니다. 새끼 거미는 적과 접촉하거나 3초가 지나면 폭발하여 75/125/175/225/275 (+80% 주문력)의 마법 피해를 입힙니다.",
+                    "markup": "<keywordMajor>거미 형태</keywordMajor> <spellPassive>기본 지속 효과:</spellPassive> <keywordMajor>새끼 거미</keywordMajor>가 <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number>의 공격 속도</attackSpeed>를 얻습니다.<br><br><spellActive>사용 시: </spellActive> 자신과 <keywordMajor>새끼 거미</keywordMajor>에게 <number of=\"SpiderWDuration\">3</number>초 동안 <attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number>의 공격 속도</attackSpeed>를 부여합니다. 그동안 자신과 새끼 거미의 기본 공격으로 <healing><number of=\"TotalHealing\">4 (+4% 주문력)</number>의 체력</healing>을 회복합니다.",
+                    "levelUp": [
+                        {
+                            "name": "위험한 새끼 거미 피해량",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "위험한 새끼 거미 마나 소모량",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "새끼 거미 기본 공격 속도",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "광란의 질주 공격 속도",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% 주문력",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "고치 / 줄타기",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                1075
+            ],
+            "summary": "고치를 던져 처음 적중한 적을 기절시키고, 대상이 시야에 보인다면 위치를 드러냅니다.",
+            "description": "인간 형태: 고치를 던져, 대상을 1.5초 동안 기절시키고 위치를 드러냅니다.",
+            "details": "고치는 투명 상태인 유닛을 드러내지 않습니다.",
+            "markup": "<keywordMajor>인간 형태</keywordMajor>: 고치를 던져, 대상을 <number of=\"HumanEDuration\">1.5</number>초 동안 <status>기절</status>시키고 <status>위치를 드러냅니다</status>.",
+            "levelUp": [
+                {
+                    "name": "고치 재사용 대기시간",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "줄타기 재사용 대기시간",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "줄타기 / 고치",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "새끼 거미들과 함께 공중으로 올라가 대상 지정 불가 상태가 된 뒤, 적에게 하강하여 덮칩니다.",
+                    "description": "거미 형태: 새끼 거미들과 함께 공중으로 올라가, 대상 지정 불가 상태가 되고 주변 적의 위치를 드러냅니다. 재사용 시 지정한 적에게 하강하여 덮칩니다.",
+                    "details": "인간 형태: 고치를 던져, 대상을 1.5초 동안 기절시키고 위치를 드러냅니다.",
+                    "markup": "<keywordMajor>거미 형태</keywordMajor>: <keywordMajor>새끼 거미</keywordMajor>들과 함께 공중으로 올라가, 대상 지정 불가 상태가 되고 주변 적의 위치를 드러냅니다. <recast>재사용</recast> 시 지정한 적에게 하강하여 덮칩니다.",
+                    "levelUp": [
+                        {
+                            "name": "고치 재사용 대기시간",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "줄타기 재사용 대기시간",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "거미 형태",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "거미 형태로 변신해 근접 챔피언이 됩니다. 또한 이동 속도를 얻고, 스킬 구성이 변경되며, 저장한 새끼 거미를 소환합니다.",
+            "description": "거미 형태로 변신해 근접 챔피언이 되고, 10/20/30/40 (+30% 주문력)의 추가 마법 피해를 입히는 적중 시 효과를 얻습니다. 또한 공격 시 각각 10/20/30/40 (+10% 주문력)의 물리 피해를 입히는 저장된 새끼 거미를 소환합니다.",
+            "details": "인간 형태로 돌아갑니다. 새끼 거미가 휴면 상태에 돌입합니다.",
+            "markup": "<keywordMajor>거미 형태</keywordMajor>로 변신해 근접 챔피언이 되고, <magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% 주문력)</number>의 추가 마법 피해</magicDamage>를 입히는 적중 시 효과를 얻습니다. 또한 공격 시 각각 <physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% 주문력)</number>의 물리 피해</physicalDamage>를 입히는 저장된 <keywordMajor>새끼 거미</keywordMajor>를 소환합니다.",
+            "levelUp": [
+                {
+                    "name": "거미 형태 공격력",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "새끼 거미 공격력",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "최대 새끼 거미 수",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "새끼 거미 방어력",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "새끼 거미 마법 저항력",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "인간 형태",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "인간 형태로 돌아가, 다음 변신까지 새끼 거미를 저장합니다.",
+                    "description": "인간 형태로 돌아갑니다. 새끼 거미가 휴면 상태에 돌입합니다.",
+                    "details": "거미 형태로 변신해 근접 챔피언이 되고, 10/20/30/40 (+30% 주문력)의 추가 마법 피해를 입히는 적중 시 효과를 얻습니다. 또한 공격 시 각각 10/20/30/40 (+10% 주문력)의 물리 피해를 입히는 저장된 새끼 거미를 소환합니다.",
+                    "markup": "<keywordMajor>인간 형태</keywordMajor>로 돌아갑니다. <keywordMajor>새끼 거미</keywordMajor>가 휴면 상태에 돌입합니다.",
+                    "levelUp": [
+                        {
+                            "name": "거미 형태 공격력",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "새끼 거미 공격력",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "최대 새끼 거미 수",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "새끼 거미 방어력",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "새끼 거미 마법 저항력",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "변신",
+        "폭발적 피해"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,890 @@
+{
+    "id": 15,
+    "alias": "Sivir",
+    "name": "Sivir",
+    "title": "la Señora de la Batalla",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 104,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SivirPassive",
+            "name": "Pies Ligeros",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_passive.png",
+            "ranks": 1,
+            "summary": "Sivir obtiene un pequeño aumento de velocidad de movimiento cuando ataca a un campeón enemigo.",
+            "description": "Los ataques y habilidades de Sivir le otorgan una ráfaga de 55/60/65/70/75 (Nivel 1/6/11/16/18) de Velocidad de Movimiento que decae durante 1.5 seg al infligir daño a campeones enemigos.",
+            "markup": "Los ataques y habilidades de Sivir le otorgan una ráfaga de <speed><number of=\"FlatMS\">55/60/65/70/75 (Nivel 1/6/11/16/18)</number> de Velocidad de Movimiento que decae</speed> durante <number of=\"HasteDuration\">1.5</number> seg al infligir daño a campeones enemigos.<br>",
+            "values": {
+                "HasteDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatMS": {
+                    "text": "55/60/65/70/75 (Nivel 1/6/11/16/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                65,
+                                65,
+                                65,
+                                65,
+                                65,
+                                70,
+                                70,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SivirQ",
+            "name": "Cuchilla Búmeran",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Maná",
+            "range": [
+                1200
+            ],
+            "summary": "Sivir arroja su navaja en cruz como un búmeran, causando daño tanto a la ida como a la vuelta.",
+            "description": "Sivir lanza su espada en forma de cruz como un búmeran, lo que inflige 60/85/110/135/160 (+60% PH) (+70% DA adicional) (+24/34/44/54/64 × probabilidad de golpe crítico) (+24% PH × probabilidad de golpe crítico) (+28% DA adicional × probabilidad de golpe crítico) a todos los enemigos que atraviesa. Impactar a las unidades que no son campeones reduce el daño a los objetivos siguientes, hasta un mínimo de un 40%.",
+            "details": "La disminución del daño se restablece al iniciar su regreso.\nEl daño aumenta con la probabilidad de golpe crítico y el daño de golpe crítico con una efectividad de un 40%.\nEl tiempo de lanzamiento disminuye con la velocidad de ataque.",
+            "markup": "Sivir lanza su espada en forma de cruz como un búmeran, lo que inflige <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% PH) (+70% DA adicional) (+24/34/44/54/64 × probabilidad de golpe crítico) (+24% PH × probabilidad de golpe crítico) (+28% DA adicional × probabilidad de golpe crítico)</number></physicalDamage> a todos los enemigos que atraviesa. Impactar a las unidades que no son campeones reduce el daño a los objetivos siguientes, hasta un mínimo de un <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "CritRatio": [
+                    0.4
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.15
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.5
+                ],
+                "QBaseCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritScaling": {
+                    "text": "40% × probabilidad de golpe crítico",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "40% × probabilidad de golpe crítico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PreCritDamage": {
+                    "text": "60/85/110/135/160 (+60% PH) (+70% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% DA adicional",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% PH) (+70% DA adicional) (+24/34/44/54/64 × probabilidad de golpe crítico) (+24% PH × probabilidad de golpe crítico) (+28% DA adicional × probabilidad de golpe crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-24% PH × probabilidad de golpe crítico",
+                            "values": [
+                                -0.24
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "48% PH × probabilidad de golpe crítico",
+                            "values": [
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% DA adicional",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-28% DA adicional × probabilidad de golpe crítico",
+                            "values": [
+                                -0.28
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "56% DA adicional × probabilidad de golpe crítico",
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-24/-34/-44/-54/-64 × probabilidad de golpe crítico",
+                            "values": [
+                                -24,
+                                -34,
+                                -44,
+                                -54,
+                                -64
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "48/68/88/108/128 × probabilidad de golpe crítico",
+                            "values": [
+                                24,
+                                34,
+                                44,
+                                54,
+                                64
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/85/110/135/160 (+80% PH) (+70% DA adicional) (+24/34/44/54/64 × probabilidad de golpe crítico) (+32% PH × probabilidad de golpe crítico) (+28% DA adicional × probabilidad de golpe crítico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% PH",
+                                    "values": [
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-32% PH × probabilidad de golpe crítico",
+                                    "values": [
+                                        -0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "64% PH × probabilidad de golpe crítico",
+                                    "values": [
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% DA adicional",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-28% DA adicional × probabilidad de golpe crítico",
+                                    "values": [
+                                        -0.28
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "56% DA adicional × probabilidad de golpe crítico",
+                                    "values": [
+                                        0.28
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-24/-34/-44/-54/-64 × probabilidad de golpe crítico",
+                                    "values": [
+                                        -24,
+                                        -34,
+                                        -44,
+                                        -54,
+                                        -64
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "48/68/88/108/128 × probabilidad de golpe crítico",
+                                    "values": [
+                                        24,
+                                        34,
+                                        44,
+                                        54,
+                                        64
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir lanza su espada en forma de cruz como un búmeran, lo que inflige 60/85/110/135/160 (+80% PH) (+70% DA adicional) (+24/34/44/54/64 × probabilidad de golpe crítico) (+32% PH × probabilidad de golpe crítico) (+28% DA adicional × probabilidad de golpe crítico) a todos los enemigos que atraviesa. Impactar a las unidades que no son campeones reduce el daño a los objetivos siguientes, hasta un mínimo de un 40%.",
+                    "markup": "Sivir lanza su espada en forma de cruz como un búmeran, lo que inflige <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+80% PH) (+70% DA adicional) (+24/34/44/54/64 × probabilidad de golpe crítico) (+32% PH × probabilidad de golpe crítico) (+28% DA adicional × probabilidad de golpe crítico)</number></physicalDamage> a todos los enemigos que atraviesa. Impactar a las unidades que no son campeones reduce el daño a los objetivos siguientes, hasta un mínimo de un <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SivirQMissile",
+                    "speed": 1450,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SivirW",
+            "name": "Rebote",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                20
+            ],
+            "summary": "Los siguientes ataques básicos de Sivir obtienen velocidad de ataque adicional y rebotan contra los objetivos cercanos, lo que inflige daño reducido al rebotar.",
+            "description": "Durante los siguientes 4 seg, Sivir obtiene un 20/25/30/35/40% de Velocidad de Ataque y sus autoataques se potencian para rebotar contra enemigos adicionales cercanos. Cada rebote inflige 40/42.5/45/47.5/50% DA de daño físico con un máximo de 8 rebotes.\nEstos rebotes realizan golpes críticos si el ataque que los genera también lo hace.",
+            "details": "Los rebotes darán prioridad a los objetivos nuevos antes de regresar a objetivos que ya fueron impactados. Solo puede impactar a cada objetivo un máximo de dos veces.\nLos rebotes infligen un 65% de daño a súbditos.\nEsta habilidad ejecuta a súbditos con poca vida.",
+            "markup": "Durante los siguientes <number of=\"BuffDuration\">4</number> seg, Sivir obtiene un <attackSpeed><number of=\"RicochetAttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> de Velocidad de Ataque</attackSpeed> y sus autoataques se potencian para rebotar contra enemigos adicionales cercanos. Cada rebote inflige <physicalDamage><number of=\"BounceDamage\">40/42.5/45/47.5/50% DA</number> de daño físico</physicalDamage> con un máximo de <number of=\"MaxBounces\">8</number> rebotes.<br><br>Estos rebotes realizan golpes críticos si el ataque que los genera también lo hace.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Tasa de DA total",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "BounceADRatio": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "BounceAttacks": [
+                    3
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "MaxBounces": [
+                    8
+                ],
+                "MinionDamageMod": [
+                    0.65
+                ],
+                "RicochetAttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BounceDamage": {
+                    "text": "40/42.5/45/47.5/50% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/42.5/45/47.5/50% DA",
+                            "values": [
+                                0.4,
+                                0.425,
+                                0.45,
+                                0.475,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FirstTargetDamage": {
+                    "text": "100% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "420/440/460/480/500% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "420/440/460/480/500% DA",
+                            "values": [
+                                4.2,
+                                4.4,
+                                4.6,
+                                4.8,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "SivirE",
+            "name": "Escudo Antihechizos",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Crea una barrera mágica que bloquea la habilidad de un solo enemigo lanzada contra Sivir. Recibe vida y un aumento de velocidad de movimiento si se bloquea un hechizo.",
+            "description": "Sivir crea una barrera mágica durante 1.5 seg que bloquea la siguiente habilidad recibida de un enemigo. Si se bloquea una habilidad, Sivir restaura 60/65/70/75/80% DA (+50% PH) de Vida y activa Pies Ligeros.",
+            "details": "Este escudo bloquea habilidades de campeones y objetos.",
+            "markup": "Sivir crea una barrera mágica durante <number of=\"SpellShieldDuration\">1.5</number> seg que bloquea la siguiente habilidad recibida de un enemigo. Si se bloquea una habilidad, Sivir restaura <healing><number of=\"TotalHeal\">60/65/70/75/80% DA (+50% PH)</number> de Vida</healing> y activa Pies Ligeros.",
+            "levelUp": [
+                {
+                    "name": "Tasa de DA total",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "24/22.5/21/19.5/18"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.5
+                ],
+                "HealRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "SpellShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "60/65/70/75/80% DA (+50% PH)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/65/70/75/80% DA",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "60/65/70/75/80% DA (+120% PH)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "60/65/70/75/80% DA",
+                                    "values": [
+                                        0.6,
+                                        0.65,
+                                        0.7,
+                                        0.75,
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% PH",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir crea una barrera mágica durante 1.5 seg que bloquea la siguiente habilidad recibida de un enemigo. Si se bloquea una habilidad, Sivir restaura 60/65/70/75/80% DA (+120% PH) de Vida y activa Pies Ligeros.",
+                    "markup": "Sivir crea una barrera mágica durante <number of=\"SpellShieldDuration\">1.5</number> seg que bloquea la siguiente habilidad recibida de un enemigo. Si se bloquea una habilidad, Sivir restaura <healing><number of=\"TotalHeal\">60/65/70/75/80% DA (+120% PH)</number> de Vida</healing> y activa Pies Ligeros."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SivirR",
+            "name": "Cazadora",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Sivir lidera a sus aliados en la batalla, lo que les otorga un aumento de velocidad de movimiento por un periodo de tiempo. Además, los ataques de Sivir reducen los enfriamientos de sus hechizos.",
+            "description": "Sivir lidera a sus aliados cercanos, lo que les otorga 20/25/30% de Velocidad de movimiento durante 8/10/12 seg.\nLos ataques de Sivir contra campeones mientras Cazadora está activa reducen el enfriamiento de sus habilidades básicas en 0.5 seg.\nLos derribos de enemigos dañados recientemente reinician la duración de Cacería.",
+            "markup": "Sivir lidera a sus aliados cercanos, lo que les otorga <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">20/25/30%</number> de Velocidad de movimiento</speed> durante <number of=\"UltDuration\">8/10/12</number> seg.<br><br>Los ataques de Sivir contra campeones mientras Cazadora está activa reducen el enfriamiento de sus habilidades básicas en <number of=\"AttackCooldownRefund\">0.5</number> seg.<br><br>Los derribos de enemigos dañados recientemente reinician la duración de Cacería.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Velocidad de movimiento máx.",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "Duración",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "AttackCooldownRefund": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "BuffExtension": [
+                    8,
+                    10,
+                    12
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "HuntAttackSpeed": [
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "MaxMS": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MaxMSDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "MinMS": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "UltDuration": [
+                    8,
+                    10,
+                    12
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Área de efecto",
+        "Autoataque"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02147
+        }
+    ],
+    "attack": {
+        "castTime": 0.192,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SivirCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack4"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

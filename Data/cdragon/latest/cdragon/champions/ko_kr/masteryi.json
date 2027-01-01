@@ -1,0 +1,1036 @@
+{
+    "id": 11,
+    "alias": "MasterYi",
+    "name": "마스터 이",
+    "title": "우주 검사",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/11.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 251,
+        "manaPerLevel": 42,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MasterYiPassive",
+            "name": "2연속 공격",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_passive1.png",
+            "ranks": 1,
+            "summary": "마스터 이는 몇 차례 연속으로 기본 공격을 한 이후에 2번 연속 공격합니다.",
+            "description": "매 4번째 기본 공격마다 마스터 이가 2번 연속 공격합니다. 연속 공격의 두 번째 공격은 50% 공격력의 물리 피해를 입힙니다.",
+            "details": "두 번째 공격은 기본 공격으로 간주되어 치명타가 적용되고 적중 시 효과가 발동됩니다.",
+            "markup": "매 <number of=\"AttackCount\">4</number>번째 기본 공격마다 마스터 이가 2번 연속 공격합니다. 연속 공격의 두 번째 공격은 <physicalDamage><number of=\"TotalDamage\">50% 공격력</number>의 물리 피해</physicalDamage>를 입힙니다.",
+            "values": {
+                "AttackCount": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AlphaStrike",
+            "name": "일격 필살",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_q.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19.5,
+                19,
+                18.5,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                600
+            ],
+            "summary": "마스터 이가 전장을 순식간에 가로질러 여러 명의 적 유닛에게 물리 피해를 입히며, 그동안 대상으로 지정할 수 없는 상태가 됩니다. 일격 필살은 치명타가 발동하며 몬스터에게 추가 물리 피해를 입힐 수 있습니다. 기본 공격을 하면 일격 필살의 재사용 대기시간이 감소합니다.",
+            "description": "마스터 이가 대상으로 지정할 수 없는 상태가 되어 순간이동한 후 대상 주변 적들을 순식간에 공격합니다. 공격이 4회 적중한 후 적중하는 모든 공격은 적에게 20/40/60/80/100 (+60% 공격력)의 물리 피해를 입힙니다.\n이 스킬은 다른 대상이 없으면 같은 적을 연속으로 공격하며 추가 타격으로 25%(5/10/15/20/25 (+15% 공격력))의 피해를 입힙니다. 단일 대상은 최대 35/70/105/140/175 (+105% 공격력)의 물리 피해를 입습니다.",
+            "details": "피해량 75%의 적중 시 효과를 적용합니다. 추가 타격은 이 수치의 25%만큼 적중 시 효과를 적용합니다.\n치명타가 적용될 수 있으며 이 경우에는 20/40/60/80/100 (+60% 공격력)의 물리 피해를 추가로 입힙니다. 추가 타격은 이 수치의 25%에 해당하는 피해를 입힙니다. (단일 대상 최대 피해량 70/140/210/280/350 (+210% 공격력))\n정글 몬스터에게는 타격당 60/85/110/135/160의 추가 피해를 입힙니다.\n기본 공격 시 스킬의 재사용 대기시간이 1초 감소합니다.\n일격 필살을 통한 타격으로는 이 스킬의 재사용 대기시간이 줄어들거나 2연속 공격의 적중 시 효과가 중첩되지 않습니다.\n공격이 끝나면 처음 지정한 대상 주변에 다시 나타납니다.",
+            "markup": "마스터 이가 대상으로 지정할 수 없는 상태가 되어 순간이동한 후 대상 주변 적들을 순식간에 공격합니다. 공격이 <number of=\"AlphaStrikeBounces\">4</number>회 적중한 후 적중하는 모든 공격은 적에게 <physicalDamage><number of=\"TotalDamage\">20/40/60/80/100 (+60% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. <br><br>이 스킬은 다른 대상이 없으면 같은 적을 연속으로 공격하며 추가 타격으로 <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number>(<physicalDamage><number of=\"SubesquentDamage\">5/10/15/20/25 (+15% 공격력)</number></physicalDamage>)의 피해를 입힙니다. 단일 대상은 최대 <physicalDamage><number of=\"SingleTotalDamage\">35/70/105/140/175 (+105% 공격력)</number>의 물리 피해</physicalDamage>를 입습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "추가 몬스터 피해량",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "20/19.5/19/18.5/18"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AlphaStrikeBounces": [
+                    4
+                ],
+                "AttackDamageRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "BaseOnHitMultiplier": [
+                    0.75
+                ],
+                "BasicAttackCDR": [
+                    1
+                ],
+                "BonusCritDamageRatio": [
+                    1
+                ],
+                "BonusMonsterDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "SubsequentHitMultiplier": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritBonus": {
+                    "text": "20/40/60/80/100 (+60% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                -20,
+                                -40,
+                                -60,
+                                -80,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-60% 공격력",
+                            "values": [
+                                -0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "120% 공격력",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "40/80/120/160/200",
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "SingleCritTotalDamage": {
+                    "text": "70/140/210/280/350 (+210% 공격력)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% 공격력",
+                            "values": [
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "70/140/210/280/350",
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "SingleTotalDamage": {
+                    "text": "35/70/105/140/175 (+105% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 공격력",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "SubesquentDamage": {
+                    "text": "5/10/15/20/25 (+15% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% 공격력",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/40/60/80/100 (+60% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% 공격력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{b0f66055}": {
+                    "text": "5/10/15/20/25 (+15% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                -5,
+                                -10,
+                                -15,
+                                -20,
+                                -25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-15% 공격력",
+                            "values": [
+                                -0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "30% 공격력",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10/20/30/40/50",
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackDamageRatio": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            20,
+                            45,
+                            70,
+                            95,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "CritBonus": {
+                            "text": "20/45/70/95/120 (+40% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -20,
+                                        -45,
+                                        -70,
+                                        -95,
+                                        -120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-40% 공격력",
+                                    "values": [
+                                        -0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "80% 공격력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "40/90/140/190/240",
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleCritTotalDamage": {
+                            "text": "70/157.5/245/332.5/420 (+140% 공격력)",
+                            "parts": [
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "140% 공격력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "70/157.5/245/332.5/420",
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleTotalDamage": {
+                            "text": "35/78.75/122.5/166.25/210 (+70% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70% 공격력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "SubesquentDamage": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10% 공격력",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "20/45/70/95/120 (+40% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% 공격력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b0f66055}": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -5,
+                                        -11.25,
+                                        -17.5,
+                                        -23.75,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-10% 공격력",
+                                    "values": [
+                                        -0.1
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "20% 공격력",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "10/22.5/35/47.5/60",
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "마스터 이가 대상으로 지정할 수 없는 상태가 되어 순간이동한 후 대상 주변 적들을 순식간에 공격합니다. 공격이 4회 적중한 후 적중하는 모든 공격은 적에게 20/45/70/95/120 (+40% 공격력)의 물리 피해를 입힙니다.\n이 스킬은 다른 대상이 없으면 같은 적을 연속으로 공격하며 추가 타격으로 25%(5/11.25/17.5/23.75/30 (+10% 공격력))의 피해를 입힙니다. 단일 대상은 최대 35/78.75/122.5/166.25/210 (+70% 공격력)의 물리 피해를 입습니다.",
+                    "markup": "마스터 이가 대상으로 지정할 수 없는 상태가 되어 순간이동한 후 대상 주변 적들을 순식간에 공격합니다. 공격이 <number of=\"AlphaStrikeBounces\">4</number>회 적중한 후 적중하는 모든 공격은 적에게 <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+40% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. <br><br>이 스킬은 다른 대상이 없으면 같은 적을 연속으로 공격하며 추가 타격으로 <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number>(<physicalDamage><number of=\"SubesquentDamage\">5/11.25/17.5/23.75/30 (+10% 공격력)</number></physicalDamage>)의 피해를 입힙니다. 단일 대상은 최대 <physicalDamage><number of=\"SingleTotalDamage\">35/78.75/122.5/166.25/210 (+70% 공격력)</number>의 물리 피해</physicalDamage>를 입습니다."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AlphaStrikeBounce",
+                    "movement": "time",
+                    "travelTime": 0.18,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissile",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissileReturn",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "MasterYi_Q_Reposition",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Meditate",
+            "name": "명상",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "마나 40 (+초당 최대 마나의 6%)",
+            "range": [
+                20
+            ],
+            "summary": "마스터 이가 정신을 집중하며 체력을 회복해, 짧은 시간 동안 받는 피해량이 감소합니다. 정신을 집중하는 동안 매초 2연속 공격 중첩을 얻고 최후의 전사와 우주류 검술의 남은 지속시간이 일시 정지됩니다.",
+            "description": "마스터 이가 정신을 집중해 4초 동안 120/200/280/360/440 (+100% 주문력)의 체력을 회복합니다. 회복량은 마스터 이가 잃은 체력에 비례해 최대 100%까지 증가합니다.\n정신을 집중하고 이후 0.5초까지 마스터 이가 입는 피해량이 70% 감소합니다. 0.5초가 지나면 45/47.5/50/52.5/55%까지 감소합니다.",
+            "details": "2연속 공격 중첩을 얻습니다.\n피해량 감소 효과가 포탑 상대로는 절반으로 감소합니다.",
+            "markup": "마스터 이가 정신을 집중해 <number of=\"HealDuration\">4</number>초 동안 <healing><number of=\"TotalHeal\">120/200/280/360/440 (+100% 주문력)</number>의 체력</healing>을 회복합니다. 회복량은 마스터 이가 잃은 체력에 비례해 최대 <number of=\"MaxMissingHealthPercent\" times=\"100\" unit=\"%\">100%</number>까지 증가합니다.<br><br>정신을 집중하고 이후 <number of=\"DRLinger\">0.5</number>초까지 마스터 이가 입는 피해량이 <number of=\"InitialDR\" times=\"100\" unit=\"%\">70%</number> 감소합니다. <number of=\"InitialExtraDRDuration\">0.5</number>초가 지나면 <number of=\"DamageReduction\" times=\"100\" unit=\"%\">45/47.5/50/52.5/55%</number>까지 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "체력 회복량",
+                    "text": "120/200/280/360/440"
+                },
+                {
+                    "name": "피해량 감소",
+                    "text": "45/47.5/50/52.5/55%"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    120,
+                    200,
+                    280,
+                    360,
+                    440
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DRLinger": [
+                    0.5
+                ],
+                "DamageReduction": [
+                    0.45,
+                    0.475,
+                    0.5,
+                    0.525,
+                    0.55
+                ],
+                "DamageReductionTowerMod": [
+                    0.5
+                ],
+                "HealDuration": [
+                    4
+                ],
+                "InitialExtraDR": [
+                    0.25,
+                    0.225,
+                    0.2,
+                    0.175,
+                    0.15
+                ],
+                "InitialExtraDRDuration": [
+                    0.5
+                ],
+                "MaxMissingHealthPercent": [
+                    1
+                ],
+                "PercentManaCostPerSecond": [
+                    0.06
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "InitialDR": {
+                    "text": "70%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "120/200/280/360/440 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280,
+                                360,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WujuStyle",
+            "name": "우주류 검술",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                20
+            ],
+            "summary": "기본 공격에 추가 고정 피해가 적용됩니다.",
+            "description": "마스터 이의 기본 공격이 5초 동안 20/25/30/35/40 (+35% 추가 공격력)의 고정 피해를 추가로 입힙니다.",
+            "details": "일격 필살과 명상 사용 중에는 우주류 검술의 지속시간이 줄어들지 않습니다.",
+            "markup": "마스터 이의 기본 공격이 <number of=\"Duration\">5</number>초 동안 <trueDamage><number of=\"TotalDamage\">20/25/30/35/40 (+35% 추가 공격력)</number>의 고정 피해</trueDamage>를 추가로 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "Duration": [
+                    5
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/25/30/35/40 (+35% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% 추가 공격력",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "15/20/25/30/35 (+20% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 추가 공격력",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "마스터 이의 기본 공격이 5초 동안 15/20/25/30/35 (+20% 추가 공격력)의 고정 피해를 추가로 입힙니다.",
+                    "markup": "마스터 이의 기본 공격이 <number of=\"Duration\">5</number>초 동안 <trueDamage><number of=\"TotalDamage\">15/20/25/30/35 (+20% 추가 공격력)</number>의 고정 피해</trueDamage>를 추가로 입힙니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Highlander",
+            "name": "최후의 전사",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_r.png",
+            "ranks": 3,
+            "cooldown": [
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1
+            ],
+            "summary": "마스터 이가 엄청난 속도로 이동하며 순간적으로 자신의 이동 속도와 공격 속도를 높이고 모든 둔화 효과에 대해 면역이 됩니다. 스킬이 활성화된 동안 적 챔피언을 처치하거나 어시스트를 올리면 최후의 전사 지속시간이 늘어납니다. 적 챔피언을 처치하거나 어시스트를 올리면 기본 지속 효과로 다른 스킬들의 재사용 대기시간이 감소합니다.",
+            "description": "기본 지속 효과: 챔피언 처치 관여 시 기본 스킬의 남은 재사용 대기시간이 70% 감소합니다.\n사용 시: 마스터 이가 무아지경에 빠져 7초 동안 이동 속도 40/50/60%, 공격 속도 25/45/65%를 얻고 둔화 효과에 면역됩니다. 챔피언 처치 관여 시 스킬 지속시간이 7초 늘어납니다.",
+            "details": "일격 필살과 명상 사용 중에는 최후의 전사의 지속시간이 줄어들지 않습니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 챔피언 처치 관여 시 기본 스킬의 남은 재사용 대기시간이 <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">70%</number> 감소합니다.<br><br><spellActive>사용 시:</spellActive> 마스터 이가 무아지경에 빠져 <number of=\"RDuration\">7</number>초 동안 <speed>이동 속도 <number of=\"RMSBonus\" unit=\"%\">40/50/60%</number></speed>, <attackSpeed>공격 속도 <number of=\"RASBonus\" unit=\"%\">25/45/65%</number></attackSpeed>를 얻고 <status>둔화</status> 효과에 면역됩니다. 챔피언 처치 관여 시 스킬 지속시간이 <number of=\"RKillAssistExtension\">7</number>초 늘어납니다.",
+            "levelUp": [
+                {
+                    "name": "공격 속도",
+                    "text": "25/45/65%"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    25,
+                    45,
+                    65
+                ],
+                "RCooldownRefund": [
+                    0.7
+                ],
+                "RDuration": [
+                    7
+                ],
+                "RKillAssistExtension": [
+                    7
+                ],
+                "RMSBonus": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RCooldownRefund": [
+                            0.5
+                        ],
+                        "RDuration": [
+                            5
+                        ],
+                        "RKillAssistExtension": [
+                            5
+                        ]
+                    },
+                    "description": "기본 지속 효과: 챔피언 처치 관여 시 기본 스킬의 남은 재사용 대기시간이 50% 감소합니다.\n사용 시: 마스터 이가 무아지경에 빠져 5초 동안 이동 속도 40/50/60%, 공격 속도 25/45/65%를 얻고 둔화 효과에 면역됩니다. 챔피언 처치 관여 시 스킬 지속시간이 5초 늘어납니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 챔피언 처치 관여 시 기본 스킬의 남은 재사용 대기시간이 <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">50%</number> 감소합니다.<br><br><spellActive>사용 시:</spellActive> 마스터 이가 무아지경에 빠져 <number of=\"RDuration\">5</number>초 동안 <speed>이동 속도 <number of=\"RMSBonus\" unit=\"%\">40/50/60%</number></speed>, <attackSpeed>공격 속도 <number of=\"RASBonus\" unit=\"%\">25/45/65%</number></attackSpeed>를 얻고 <status>둔화</status> 효과에 면역됩니다. 챔피언 처치 관여 시 스킬 지속시간이 <number of=\"RKillAssistExtension\">5</number>초 늘어납니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "기본 공격",
+        "하이퍼캐리"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "Tryndamere",
+    "title": "il re barbaro",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "Furia",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 5.1,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "Furia guerriera",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "Gli attacchi di Tryndamere gli conferiscono 5 Furia o 10 Furia quando infligge un colpo critico, e 10 Furia quando uccide un'unità. Dopo essere stato fuori dal combattimento per 8 secondi, Tryndamere perde 5 Furia ogni secondo.\nOgni punto di Furia conferisce il 0.5% di probabilità di colpo critico.",
+            "markup": "Gli attacchi di Tryndamere gli conferiscono <keywordMajor>5 Furia</keywordMajor> o <keywordMajor>10 Furia</keywordMajor> quando infligge un colpo critico, e <keywordMajor>10 Furia</keywordMajor> quando uccide un'unità. Dopo essere stato fuori dal combattimento per 8 secondi, Tryndamere perde <keywordMajor>5 Furia</keywordMajor> ogni secondo.<br><br>Ogni punto di <keywordMajor>Furia</keywordMajor> conferisce il <number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number> di probabilità di colpo critico.",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "Sete di sangue",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Nessun costo",
+            "summary": "Tryndamere si nutre del brivido del combattimento, aumentando l'attacco fisico man mano che viene ferito. Può lanciare Sete di sangue per consumare la sua Furia e curarsi.",
+            "description": "Passiva: Tryndamere è assetato di sangue e ottiene fino a 20/35/50/65/80 attacco fisico in base alla sua salute mancante.\nAttiva: Tryndamere consuma la sua Furia, ripristinando 30/40/50/60/70 (+30% potere magico) più 0.5/0.95/1.4/1.85/2.3 (+1.2% potere magico) salute per Furia (massimo: 30/40/50/60/70 (+30% potere magico) (+50/95/140/185/230% mana massimo) (+1.2% potere magico × mana massimo)).",
+            "details": "Attacco fisico massimo ottenuto a un 10% di salute rimanente.",
+            "markup": "<spellPassive>Passiva</spellPassive>: Tryndamere è assetato di sangue e ottiene fino a <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> attacco fisico</scaleAD> in base alla sua salute mancante.<br><br><spellActive>Attiva:</spellActive> Tryndamere consuma la sua <keywordMajor>Furia</keywordMajor>, ripristinando <healing><number of=\"BaseHeal\">30/40/50/60/70 (+30% potere magico)</number> più <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% potere magico)</number> salute per Furia (massimo: <number of=\"MaximumHeal\">30/40/50/60/70 (+30% potere magico) (+50/95/140/185/230% mana massimo) (+1.2% potere magico × mana massimo)</number>)</healing>.",
+            "levelUp": [
+                {
+                    "name": "Danni massimi",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Guarigione",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Guarigione per Furia",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% potere magico",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% potere magico) (+50/95/140/185/230% mana massimo) (+1.2% potere magico × mana massimo)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% potere magico × mana massimo",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% mana massimo",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% potere magico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% potere magico",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% potere magico) (+100/175/250/325/400% mana massimo) (+2% potere magico × mana massimo)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% potere magico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% potere magico × mana massimo",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% mana massimo",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: Tryndamere è assetato di sangue e ottiene fino a 20/35/50/65/80 attacco fisico in base alla sua salute mancante.\nAttiva: Tryndamere consuma la sua Furia, ripristinando 60/80/100/120/140 (+50% potere magico) più 1/1.75/2.5/3.25/4 (+2% potere magico) salute per Furia (massimo: 60/80/100/120/140 (+50% potere magico) (+100/175/250/325/400% mana massimo) (+2% potere magico × mana massimo)).",
+                    "markup": "<spellPassive>Passiva</spellPassive>: Tryndamere è assetato di sangue e ottiene fino a <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> attacco fisico</scaleAD> in base alla sua salute mancante.<br><br><spellActive>Attiva:</spellActive> Tryndamere consuma la sua <keywordMajor>Furia</keywordMajor>, ripristinando <healing><number of=\"BaseHeal\">60/80/100/120/140 (+50% potere magico)</number> più <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% potere magico)</number> salute per Furia (massimo: <number of=\"MaximumHeal\">60/80/100/120/140 (+50% potere magico) (+100/175/250/325/400% mana massimo) (+2% potere magico × mana massimo)</number>)</healing>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "Urlo della distruzione",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                850
+            ],
+            "summary": "Tryndamere lancia un urlo di sfida, che diminuisce l'attacco fisico dei campioni circostanti. I nemici con la schiena voltata verso Tryndamere hanno anche la loro velocità di movimento ridotta.",
+            "description": "Tryndamere insulta gli avversari, riducendo l'attacco fisico dei campioni di 20/35/50/65/80 per 4 secondo/i e rallentandoli di un 30/35/40/45/50% mentre fuggono terrorizzati per 3.25 secondo/i.",
+            "markup": "Tryndamere insulta gli avversari, riducendo l'attacco fisico dei campioni di <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> per <number of=\"ReductionDuration\">4</number> secondo/i e <status>rallentandoli</status> di un <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> mentre fuggono terrorizzati per <number of=\"SlowDuration\">3.25</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Riduzione danni fisici",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "Attacco del turbine",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere rotea la sua spada verso l'unità bersaglio, infliggendo danni sulla sua traiettoria.",
+            "description": "Tryndamere rotea attraverso i nemici, infliggendo 80/120/160/200/240 (+80% potere magico) (+100% attacco fisico bonus) danni fisici e generando 2 Furia per ciascun nemico colpito, che aumenta a 5 Furia contro i campioni nemici.\nIl tempo di ricarica di questa abilità è ridotto di 0.75 secondo/i quando Tryndamere infligge colpi critici e di 1.5 secondo/i quando li infligge contro un campione.",
+            "markup": "Tryndamere rotea attraverso i nemici, infliggendo <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% potere magico) (+100% attacco fisico bonus)</number> danni fisici</physicalDamage> e generando <keywordMajor><number of=\"NonChampFuryGain\">2</number> Furia</keywordMajor> per ciascun nemico colpito, che aumenta a <keywordMajor><number of=\"ChampFuryGain\">5</number> Furia</keywordMajor> contro i campioni nemici.<br><br>Il tempo di ricarica di questa abilità è ridotto di <number of=\"NonChampCDRefund\">0.75</number> secondo/i quando Tryndamere infligge colpi critici e di <number of=\"ChampCDRefund\">1.5</number> secondo/i quando li infligge contro un campione.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% potere magico) (+100% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "Furore immortale",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Nessun costo",
+            "summary": "Il desiderio di battaglia di Tryndamere diventa così forte che è incapace di morire, non importa quanto sia ferito.",
+            "description": "Tryndamere diventa completamente immune alla morte per 5 secondi, rifiutandosi di essere ridotto sotto 30/50/70 di salute e guadagnando subito 50/75/100 di Furia.",
+            "details": "Questa abilità può essere usata anche se si è sotto un effetto di impedimento.",
+            "markup": "Tryndamere diventa completamente immune alla morte per <number of=\"TryndRDuration\">5</number> secondi, rifiutandosi di essere ridotto sotto <number of=\"TryndRMinHealth\">30/50/70</number> di salute e guadagnando subito <keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number> di Furia</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Salute minima",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Furia ottenuta",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duellante",
+        "Auto-attacco"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

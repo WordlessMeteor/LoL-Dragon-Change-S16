@@ -1,0 +1,903 @@
+{
+    "id": 64,
+    "alias": "LeeSin",
+    "name": "Lee Sin",
+    "title": "Kör Keşiş",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/64.png",
+    "resource": "Enerji",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeeSinPassive",
+            "name": "Artçı Rüzgâr",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinp.png",
+            "ranks": 1,
+            "summary": "Lee Sin'in bir yetenek kullandıktan sonraki 2 normal saldırısı, saldırı hızı kazandırır ve enerji iade eder.",
+            "description": "Lee Sin'in yetenekleri ona iki saldırı boyunca %40 Saldırı Hızı kazandırır. Bu saldırılardan ilki 20/30/40 (Seviye 1/7/13) Enerji yenilerken, ikincisi 10/15/20 (Seviye 1/7/13) Enerji yeniler.",
+            "markup": "Lee Sin'in yetenekleri ona iki saldırı boyunca <attackSpeed>%<number of=\"PassiveAS\">40</number> Saldırı Hızı</attackSpeed> kazandırır. Bu saldırılardan ilki <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Seviye 1/7/13)</number> Enerji</keywordMajor> yenilerken, ikincisi <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Seviye 1/7/13)</number> Enerji</keywordMajor> yeniler.",
+            "values": {
+                "FirstHitEnergyMult": [
+                    2
+                ],
+                "PassiveAS": [
+                    40
+                ]
+            },
+            "formulas": {
+                "EnergyReturn": {
+                    "text": "10/15/20 (Seviye 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TTFirstHitEnergy": {
+                    "text": "20/30/40 (Seviye 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "PassiveAS": [
+                            50
+                        ]
+                    },
+                    "description": "Lee Sin'in yetenekleri ona iki saldırı boyunca %50 Saldırı Hızı kazandırır. Bu saldırılardan ilki 20/30/40 (Seviye 1/7/13) Enerji yenilerken, ikincisi 10/15/20 (Seviye 1/7/13) Enerji yeniler.",
+                    "markup": "Lee Sin'in yetenekleri ona iki saldırı boyunca <attackSpeed>%<number of=\"PassiveAS\">50</number> Saldırı Hızı</attackSpeed> kazandırır. Bu saldırılardan ilki <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Seviye 1/7/13)</number> Enerji</keywordMajor> yenilerken, ikincisi <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Seviye 1/7/13)</number> Enerji</keywordMajor> yeniler."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeeSinQOne",
+            "name": "Ses Dalgası / Titreşim Darbesi",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinq1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Enerji",
+            "range": [
+                1100
+            ],
+            "summary": "Ses Dalgası: Lee Sin'in rakiplerinin yerini tespit etmek için yolladığı ses dalgası, çarptığı ilk rakibe fiziksel hasar verir. Ses Dalgası bir rakibe isabet ederse Lee Sin sonraki 3 saniye boyunca Titreşim Darbesi gerçekleştirebilir.\nTitreşim Darbesi: Lee Sin, Ses Dalgası'nın isabet ettiği rakibin üstüne atılıp rakibin eksik can miktarına bağlı olarak fiziksel hasar verir.",
+            "description": "Lee Sin isabet alan ilk rakibe 60/90/120/150/180 (+90% ilave SG) Fiziksel Hasar veren, bu rakibe yönelik Gerçek Görüş sağlayan ve Lee Sin'in sonraki 3 saniye içinde bu yeteneği yeniden kullanabilmesini sağlayan düzensiz bir ses dalgası gönderir.\nYeniden Kullanım: Lee Sin, dalganın isabet ettiği rakibin üstüne atılarak hedefin eksik canına bağlı olarak ona 60/90/120/150/180 (+90% ilave SG) ila 120/180/240/300/360 (+180% ilave SG) Fiziksel Hasar verir.",
+            "markup": "Lee Sin isabet alan ilk rakibe <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% ilave SG)</number> Fiziksel Hasar</physicalDamage> veren, bu rakibe yönelik <keywordStealth>Gerçek Görüş</keywordStealth> sağlayan ve Lee Sin'in sonraki <number of=\"ReactivateTime\">3</number> saniye içinde bu yeteneği <recast>yeniden kullanabilmesini</recast> sağlayan düzensiz bir ses dalgası gönderir.<br><br><recast>Yeniden Kullanım:</recast> Lee Sin, dalganın isabet ettiği rakibin üstüne atılarak hedefin eksik canına bağlı olarak ona <physicalDamage><number of=\"RecastDamage\">60/90/120/150/180 (+90% ilave SG)</number> ila <number of=\"EmpoweredDamage\">120/180/240/300/360 (+180% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Ses Dalgası Hasarı",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Asgari Titreşim Darbesi Taban Hasarı",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Azami Titreşim Darbesi Taban Hasarı",
+                    "text": "120/180/240/300/360"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "CherryBonusHaste": [
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "Q1ADRatio": [
+                    0.9
+                ],
+                "Q1BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2ADRatio": [
+                    0.9
+                ],
+                "Q2BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2MaxMissingHealthMod": [
+                    1
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "120/180/240/300/360 (+180% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% ilave SG",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+90% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% ilave SG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "60/90/120/150/180 (+90% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% ilave SG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "Q2BaseDamage": [
+                            80,
+                            120,
+                            160,
+                            200,
+                            240
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "160/240/320/400/480 (+180% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        160,
+                                        240,
+                                        320,
+                                        400,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "180% ilave SG",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecastDamage": {
+                            "text": "80/120/160/200/240 (+90% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% ilave SG",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin isabet alan ilk rakibe 60/90/120/150/180 (+90% ilave SG) Fiziksel Hasar veren, bu rakibe yönelik Gerçek Görüş sağlayan ve Lee Sin'in sonraki 3 saniye içinde bu yeteneği yeniden kullanabilmesini sağlayan düzensiz bir ses dalgası gönderir.\nYeniden Kullanım: Lee Sin, dalganın isabet ettiği rakibin üstüne atılarak hedefin eksik canına bağlı olarak ona 80/120/160/200/240 (+90% ilave SG) ila 160/240/320/400/480 (+180% ilave SG) Fiziksel Hasar verir.",
+                    "markup": "Lee Sin isabet alan ilk rakibe <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% ilave SG)</number> Fiziksel Hasar</physicalDamage> veren, bu rakibe yönelik <keywordStealth>Gerçek Görüş</keywordStealth> sağlayan ve Lee Sin'in sonraki <number of=\"ReactivateTime\">3</number> saniye içinde bu yeteneği <recast>yeniden kullanabilmesini</recast> sağlayan düzensiz bir ses dalgası gönderir.<br><br><recast>Yeniden Kullanım:</recast> Lee Sin, dalganın isabet ettiği rakibin üstüne atılarak hedefin eksik canına bağlı olarak ona <physicalDamage><number of=\"RecastDamage\">80/120/160/200/240 (+90% ilave SG)</number> ila <number of=\"EmpoweredDamage\">160/240/320/400/480 (+180% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeeSinWOne",
+            "name": "Koruma Güdüsü / Demir İrade",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinw1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Enerji",
+            "range": [
+                700
+            ],
+            "summary": "Koruma Güdüsü: Lee Sin hedef dost birime atılarak kalkan kazanır. Bu birim bir şampiyonsa o da kalkan kazanır. Lee Sin, Koruma Güdüsü'nü kullandıktan sonra Demir İrade'yi kullanabilir.\nDemir İrade: Lee Sin'in yoğun eğitimi, savaşta avantaj sağlar. Lee Sin mutlak sömürü kazanır.",
+            "description": "Lee Sin bir dost birime veya toteme atılır. Hedef bir şampiyonsa ona ve kendisine 2 saniyeliğine 60/105/150/195/240 (+80% YG) Kalkan sağlar. Lee Sin sonraki 3 saniye içinde bu yeteneği yeniden kullanabilir.\nYeniden Kullanım: Lee Sin 4 saniyeliğine %10/14/18/22/26 Mutlak Sömürü kazanır.",
+            "markup": "Lee Sin bir dost birime veya toteme atılır. Hedef bir şampiyonsa ona ve kendisine <number of=\"ShieldDuration\">2</number> saniyeliğine <shield><number of=\"ShieldAmount\">60/105/150/195/240 (+80% YG)</number> Kalkan</shield> sağlar. Lee Sin sonraki <number of=\"W1ReactivateTime\">3</number> saniye içinde bu yeteneği <recast>yeniden kullanabilir</recast>.<br><br><recast>Yeniden Kullanım:</recast> Lee Sin <number of=\"LifestealAndSpellVampTime\">4</number> saniyeliğine %<number of=\"LifestealAndSpellVamp\">10/14/18/22/26</number> Mutlak Sömürü kazanır.",
+            "levelUp": [
+                {
+                    "name": "Koruma Güdüsü Kalkan Miktarı",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Demir İrade Mutlak Sömürü Yüzdesi",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "LifestealAndSpellVampTime": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldValue": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "W1CooldownRecovered": [
+                    0.5
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "60/105/150/195/240 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LifestealAndSpellVamp": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ],
+                        "ShieldValue": [
+                            70,
+                            140,
+                            210,
+                            280,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "70/140/210/280/350 (+80% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210,
+                                        280,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% YG",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin bir dost birime veya toteme atılır. Hedef bir şampiyonsa ona ve kendisine 2 saniyeliğine 70/140/210/280/350 (+80% YG) Kalkan sağlar. Lee Sin sonraki 3 saniye içinde bu yeteneği yeniden kullanabilir.\nYeniden Kullanım: Lee Sin 4 saniyeliğine %15/20/25/30/35 Mutlak Sömürü kazanır.",
+                    "markup": "Lee Sin bir dost birime veya toteme atılır. Hedef bir şampiyonsa ona ve kendisine <number of=\"ShieldDuration\">2</number> saniyeliğine <shield><number of=\"ShieldAmount\">70/140/210/280/350 (+80% YG)</number> Kalkan</shield> sağlar. Lee Sin sonraki <number of=\"W1ReactivateTime\">3</number> saniye içinde bu yeteneği <recast>yeniden kullanabilir</recast>.<br><br><recast>Yeniden Kullanım:</recast> Lee Sin <number of=\"LifestealAndSpellVampTime\">4</number> saniyeliğine %<number of=\"LifestealAndSpellVamp\">15/20/25/30/35</number> Mutlak Sömürü kazanır."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldValue": [
+                            140,
+                            200,
+                            260,
+                            320,
+                            380
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "140/200/260/320/380 (+80% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        200,
+                                        260,
+                                        320,
+                                        380
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% YG",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin bir dost birime veya toteme atılır. Hedef bir şampiyonsa ona ve kendisine 2 saniyeliğine 140/200/260/320/380 (+80% YG) Kalkan sağlar. Lee Sin sonraki 3 saniye içinde bu yeteneği yeniden kullanabilir.\nYeniden Kullanım: Lee Sin 4 saniyeliğine %10/14/18/22/26 Mutlak Sömürü kazanır.",
+                    "markup": "Lee Sin bir dost birime veya toteme atılır. Hedef bir şampiyonsa ona ve kendisine <number of=\"ShieldDuration\">2</number> saniyeliğine <shield><number of=\"ShieldAmount\">140/200/260/320/380 (+80% YG)</number> Kalkan</shield> sağlar. Lee Sin sonraki <number of=\"W1ReactivateTime\">3</number> saniye içinde bu yeteneği <recast>yeniden kullanabilir</recast>.<br><br><recast>Yeniden Kullanım:</recast> Lee Sin <number of=\"LifestealAndSpellVampTime\">4</number> saniyeliğine %<number of=\"LifestealAndSpellVamp\">10/14/18/22/26</number> Mutlak Sömürü kazanır."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeeSinEOne",
+            "name": "Fırtına / Sakatla",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesine1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Enerji",
+            "range": [
+                450
+            ],
+            "summary": "Fırtına: Lee Sin yere vurarak büyü hasarı veren ve isabet ettiği rakip birimleri açığa çıkaran bir şok dalgası oluşturur. Fırtına bir rakibe isabet ederse Lee Sin, Sakatla yeteneğini kullanabilir.\nSakatla: Lee Sin, Fırtına'dan hasar alan yakındaki rakipleri sakatlayarak onların hareket hızını azaltır. Hareket hızı, etki süresi boyunca yavaş yavaş normale döner.",
+            "description": "Lee Sin yere vurarak 35/60/85/110/135 (+90% SG) Büyü Hasarı veren ve isabet ettiği rakipleri 4 saniyeliğine açığa çıkaran bir şok dalgası oluşturur. Yetenek bir rakibe isabet ederse Lee Sin sonraki 3 saniye içinde onu yeniden kullanabilir.\nYeniden Kullanım: Şok dalgasından isabet alan yakınındaki rakipleri 4 saniye içinde azalarak kaybolacak şekilde %35/45/55/65/75 yavaşlatır.",
+            "markup": "Lee Sin yere vurarak <magicDamage><number of=\"InitialDamage\">35/60/85/110/135 (+90% SG)</number> Büyü Hasarı</magicDamage> veren ve isabet ettiği rakipleri <number of=\"SlowDuration\">4</number> saniyeliğine açığa çıkaran bir şok dalgası oluşturur. Yetenek bir rakibe isabet ederse Lee Sin sonraki <number of=\"ReactivateTime\">3</number> saniye içinde onu <recast>yeniden kullanabilir</recast>.<br><br><recast>Yeniden Kullanım:</recast> Şok dalgasından isabet alan yakınındaki rakipleri <number of=\"SlowDuration\">4</number> saniye içinde azalarak kaybolacak şekilde %<number of=\"SlowAmount\">35/45/55/65/75</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Fırtına Hasarı",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Sakatla Yavaşlatması",
+                    "text": "35/45/55/65/75%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/60/85/110/135 (+90% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% SG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "E1Damage": [
+                            55,
+                            90,
+                            125,
+                            160,
+                            195
+                        ],
+                        "SlowAmount": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "55/90/125/160/195 (+90% SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        90,
+                                        125,
+                                        160,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "90% SG",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin yere vurarak 55/90/125/160/195 (+90% SG) Büyü Hasarı veren ve isabet ettiği rakipleri 4 saniyeliğine açığa çıkaran bir şok dalgası oluşturur. Yetenek bir rakibe isabet ederse Lee Sin sonraki 3 saniye içinde onu yeniden kullanabilir.\nYeniden Kullanım: Şok dalgasından isabet alan yakınındaki rakipleri 4 saniye içinde azalarak kaybolacak şekilde %40/50/60/70/80 yavaşlatır.",
+                    "markup": "Lee Sin yere vurarak <magicDamage><number of=\"InitialDamage\">55/90/125/160/195 (+90% SG)</number> Büyü Hasarı</magicDamage> veren ve isabet ettiği rakipleri <number of=\"SlowDuration\">4</number> saniyeliğine açığa çıkaran bir şok dalgası oluşturur. Yetenek bir rakibe isabet ederse Lee Sin sonraki <number of=\"ReactivateTime\">3</number> saniye içinde onu <recast>yeniden kullanabilir</recast>.<br><br><recast>Yeniden Kullanım:</recast> Şok dalgasından isabet alan yakınındaki rakipleri <number of=\"SlowDuration\">4</number> saniye içinde azalarak kaybolacak şekilde %<number of=\"SlowAmount\">40/50/60/70/80</number> <status>yavaşlatır</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeeSinR",
+            "name": "Ejderhanın Gazabı",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                85,
+                60
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                375
+            ],
+            "summary": "Lee Sin güçlü bir döner tekmeyle hedefini geri savururarak, hedefe ve çarptığı bütün rakiplere fiziksel hasar verir. Hedefin çarpıştığı hedefler de kısa süreliğine havaya savrulur. Lee Sin oyuncuları harita dışına tekmelemese de, bu tekniği Jesse Perring'den öğrenmiştir.",
+            "description": "Lee Sin güçlü bir döner tekmeyle bir rakip şampiyonu geri savurarak ona 150/350/550 (+200% ilave SG) Fiziksel Hasar verir.\nHedefin çarptığı rakipler de kısa süreliğine havaya savrulur ve 150/350/550 (+200% ilave SG) artı tekmelenen hedefin ilave canının %12/15/18 kadarına eşdeğer fiziksel hasar alır.",
+            "details": "Hedef, kullanım süresi boyunca sabitlenir.",
+            "markup": "Lee Sin güçlü bir döner tekmeyle bir rakip şampiyonu <status>geri savurarak</status> ona <physicalDamage><number of=\"Damage\">150/350/550 (+200% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>Hedefin çarptığı rakipler de kısa süreliğine <status>havaya savrulur</status> ve <physicalDamage><number of=\"Damage\">150/350/550 (+200% ilave SG)</number> artı tekmelenen hedefin ilave canının %<number of=\"PercentHPCarryThrough\">12/15/18</number> kadarına eşdeğer fiziksel hasar</physicalDamage> alır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "150/350/550"
+                },
+                {
+                    "name": "İlave Can Hasarı",
+                    "text": "12/15/18%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "110/85/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    350,
+                    550
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/350/550 (+200% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                350,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% ilave SG",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hareketli",
+        "Düellocu"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,631 @@
+{
+    "id": 60064,
+    "alias": "Jade_LeeSin",
+    "name": "Lee Sin",
+    "title": "El Monje Ciego",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60064.png",
+    "resource": "Energía",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.7,
+        "armorPerLevel": 3.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.39,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 350,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeeSinPassive",
+            "name": "Ráfaga",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leesinpassive.png",
+            "ranks": 1,
+            "summary": "Después de que Lee Sin use una habilidad, sus siguientes ataques básicos reciben velocidad de ataque y le restauran energía.",
+            "description": "Después de que Lee Sin use una habilidad, sus siguientes 2 ataques básicos reciben un 40% de velocidad de ataque y cada uno le restaura 15 de energía.",
+            "markup": "Después de que Lee Sin use una habilidad, sus siguientes <number of=\"TotalHits\">2</number> ataques básicos reciben un <attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number> de velocidad de ataque</attackSpeed> y cada uno le restaura <number of=\"EnergyPerHit\">15</number> de energía.",
+            "values": {
+                "EnergyPerHit": [
+                    15
+                ],
+                "PassiveAS": [
+                    40
+                ],
+                "TotalHits": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeeSinQOne",
+            "name": "Onda Sónica / Golpe Resonante",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkqone.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energía",
+            "range": [
+                1100
+            ],
+            "summary": "Onda Sónica: Lee Sin proyecta una onda discordante para localizar a sus enemigos, lo que inflige daño al primer enemigo que encuentra. Si Onda Sónica alcanza a un enemigo, Lee Sin puede lanzar Golpe Resonante.\nGolpe Resonante: Lee Sin se desplaza hacia el enemigo alcanzado por Onda Sónica, lo que inflige más daño físico y una parte de su vida faltante.",
+            "description": "Onda Sónica: Lee Sin proyecta una onda discordante para localizar a sus enemigos, lo que inflige 50/80/110/140/170 (+90% DA adicional) de daño físico al primer enemigo que encuentra. Si Onda Sónica alcanza a un enemigo, Lee Sin puede lanzar Golpe Resonante durante los siguientes 3 seg.\nGolpe Resonante: Lee Sin se desplaza hacia el enemigo alcanzado por la Onda Sónica, lo que inflige 50/80/110/140/170 (+90% DA adicional) de daño físico más un 8% de su Vida faltante.",
+            "details": "El daño a monstruos según la vida faltante tiene un límite de 400.",
+            "markup": "<spellName>Onda Sónica: </spellName>Lee Sin proyecta una onda discordante para localizar a sus enemigos, lo que inflige <physicalDamage><number of=\"InitialDamage\">50/80/110/140/170 (+90% DA adicional)</number> de daño físico</physicalDamage> al primer enemigo que encuentra. Si <spellName>Onda Sónica</spellName> alcanza a un enemigo, Lee Sin puede lanzar <spellName>Golpe Resonante</spellName> durante los siguientes 3 seg.<br><br><spellName>Golpe Resonante: </spellName>Lee Sin se desplaza hacia el enemigo alcanzado por la Onda Sónica, lo que inflige <physicalDamage><number of=\"RecastDamage\">50/80/110/140/170 (+90% DA adicional)</number> de daño físico</physicalDamage> más un <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">8%</number> de su Vida faltante.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxMonsterHealthDamage": [
+                    400
+                ],
+                "MissingHealthDamage": [
+                    0.08
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+90% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% DA adicional",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "50/80/110/140/170 (+90% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% DA adicional",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                1150
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeeSinWOne",
+            "name": "Salvaguarda / Voluntad de Hierro",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkwone.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energía",
+            "range": [
+                700
+            ],
+            "summary": "Salvaguarda: Lee Sin se desplaza hacia un aliado y ambos obtienen un escudo que absorbe daño. Después de utilizar Salvaguarda, Lee Sin puede lanzar Voluntad de Hierro.\nVoluntad de Hierro: El intenso entrenamiento de Lee Sin le permite prosperar en batalla, con lo que obtiene robo de vida, vampirismo de hechizo y armadura.",
+            "description": "Salvaguarda: Lee Sin se desplaza hacia un aliado y ambos obtienen un escudo que absorbe 40/80/120/160/200 (+80% PH) de daño durante 5 seg. Después de utilizar Salvaguarda, Lee Sin puede lanzar Voluntad de Hierro durante los próximos 3 seg.\nVoluntad de Hierro: El intenso entrenamiento de Lee Sin le permite prosperar en batalla. Durante 5 seg, Lee Sin obtiene un 5/9/13/17/21% de Robo de Vida y Vampirismo de Hechizo, y 10/15/20/25/30 de Armadura.",
+            "markup": "<spellName>Salvaguarda: </spellName>Lee Sin se desplaza hacia un aliado y ambos obtienen un <shield>escudo</shield> que absorbe <number of=\"ShieldAmount\">40/80/120/160/200 (+80% PH)</number> de daño durante <number of=\"ShieldDuration\">5</number> seg. Después de utilizar <spellName>Salvaguarda</spellName>, Lee Sin puede lanzar <spellName>Voluntad de Hierro</spellName> durante los próximos <number of=\"W1ReactivateTime\">3</number> seg.<br><br><spellName>Voluntad de Hierro: </spellName>El intenso entrenamiento de Lee Sin le permite prosperar en batalla. Durante <number of=\"LifestealAndSpellVampTime\">5</number> seg, Lee Sin obtiene un <number of=\"LifestealAndSpellVamp\" unit=\"%\">5/9/13/17/21%</number> de Robo de Vida y Vampirismo de Hechizo, y <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number> de Armadura</scaleArmor>.",
+            "levelUp": [
+                {
+                    "name": "Salvaguarda de Absorción de escudo",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Porcentaje de robo de vida y vampirismo de hechizo de Voluntad de Hierro",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "Armadura de Voluntad de Hierro",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    5,
+                    9,
+                    13,
+                    17,
+                    21
+                ],
+                "LifestealAndSpellVampTime": [
+                    5
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldValue": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "40/80/120/160/200 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeeSinEOne",
+            "name": "Tempestad / Incapacitar",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkeone.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energía",
+            "range": [
+                425
+            ],
+            "summary": "Tempestad: Lee Sin golpea el suelo, lo que envía una onda expansiva que inflige daño mágico y revela a las unidades enemigas alcanzadas. Si Tempestad alcanza a un enemigo, Lee Sin puede usar Incapacitar durante los próximos 3 seg.\nIncapacitar: Lee Sin incapacita a los enemigos cercanos que hayan sido revelados por Tempestad, lo que reduce su velocidad de movimiento y de ataque durante 4 seg. La velocidad de movimiento y de ataque se recupera gradualmente a lo largo del efecto.",
+            "description": "Tempestad: Lee Sin golpea el suelo, lo que envía una onda expansiva que inflige 60/95/130/165/200 (+100% DA adicional) de daño mágico y revela a las unidades enemigas alcanzadas durante 4 seg. Si Tempestad alcanza a un enemigo, Lee Sin puede lanzar Incapacitar durante los próximos 3 seg.\nIncapacitar: Lee Sin incapacita a los enemigos cercanos que hayan sido revelados por Tempestad durante 4 seg, lo que ralentiza su Velocidad de Movimiento y su Velocidad de Ataque en un 30/37.5/45/52.5/60%. La velocidad de movimiento y la velocidad de ataque se recuperan gradualmente a lo largo del efecto.",
+            "markup": "<spellName>Tempestad: </spellName>Lee Sin golpea el suelo, lo que envía una onda expansiva que inflige <magicDamage><number of=\"InitialDamage\">60/95/130/165/200 (+100% DA adicional)</number> de daño mágico</magicDamage> y revela a las unidades enemigas alcanzadas durante 4 seg. Si <spellName>Tempestad</spellName> alcanza a un enemigo, Lee Sin puede lanzar <spellName>Incapacitar</spellName> durante los próximos 3 seg.<br><br><spellName>Incapacitar: </spellName>Lee Sin incapacita a los enemigos cercanos que hayan sido revelados por <spellName>Tempestad</spellName> durante 4 seg, lo que <status>ralentiza</status> su <speed>Velocidad de Movimiento</speed> y su <attackSpeed>Velocidad de Ataque</attackSpeed> en un <number of=\"SlowAmount\" unit=\"%\">30/37.5/45/52.5/60%</number>. La <speed>velocidad de movimiento</speed> y la <attackSpeed>velocidad de ataque</attackSpeed> se recuperan gradualmente a lo largo del efecto.",
+            "levelUp": [
+                {
+                    "name": "Daño de Tempestad",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Porcentaje de reducción de velocidad de ataque y velocidad de movimiento de Incapacitar",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "E2PercentReducion": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    30,
+                    37.5,
+                    45,
+                    52.5,
+                    60
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60/95/130/165/200 (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinETwoMissile",
+                    "speed": 1600,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeeSinR",
+            "name": "Furia del Dragón",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkr.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "range": [
+                375
+            ],
+            "summary": "Lee Sin realiza una poderosa patada voladora que lanza a su objetivo hacia atrás, lo que inflige daño físico al objetivo y a los enemigos con los que impacta. Los enemigos con los que el objetivo impacta son lanzados por el aire por un breve momento. Esta técnica se la enseñó Jesse Perring, aunque la patada de Lee Sin no lanza a los jugadores fuera del mapa.",
+            "description": "Lee Sin realiza una poderosa patada volador que lanza a un campeón enemigo hacia atrás, lo que inflige 200/400/600 (+200% DA adicional) de daño físico al objetivo y a los enemigos con los que impacta. Los enemigos con los que el objetivo impacta son lanzados por el aire por un breve momento.",
+            "details": "Pateando cuerpos como si ese fuera su destino.",
+            "markup": "Lee Sin realiza una poderosa patada volador que <status>lanza a un campeón enemigo hacia atrás</status>, lo que inflige <physicalDamage><number of=\"Damage\">200/400/600 (+200% DA adicional)</number> de daño físico</physicalDamage> al objetivo y a los enemigos con los que impacta. Los enemigos con los que el objetivo impacta son <status>lanzados por el aire</status> por un breve momento.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+200% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% DA adicional",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Móvil",
+        "Duelista"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

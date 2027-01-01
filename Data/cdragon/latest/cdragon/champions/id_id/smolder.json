@@ -1,0 +1,1173 @@
+{
+    "id": 901,
+    "alias": "Smolder",
+    "name": "Smolder",
+    "title": "the Fiery Fledgling",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/901.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SmolderP",
+            "name": "Dragon Practice",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_passive.png",
+            "ranks": 1,
+            "summary": "Menyerang champion dengan Ability dan membunuh musuh dengan Super Scorcher Breath memberikan stack Dragon Practice. Stack meningkatkan damage Ability dasar Smolder.",
+            "description": "Mengenai champion dengan Ability dan membunuh musuh dengan Super Scorcher Breath memberikan stack Dragon Practice, yang meningkatkan Ability dasar Smolder.\n• Super Scorcher Breath: Memberikan 0.25 per stack (+0.35 × critical strike chance per stack) magic damage tambahan dan mendapat efek baru pada stack ke-25, 125, dan 225.\n• Achooo!: Ledakan memberikan 0.55 per stack magic damage tambahan.\n• Flap, Flap, Flap: Setiap hit memberikan 0.08 per stack (+0.06 × critical strike chance per stack) magic damage tambahan dan mendapat bolt tambahan setiap 100 stack.\nSmolder telah mendapatkan Dragon Practice: @f1.0@.",
+            "details": "Menyerang champion dengan Ability dan membunuh musuh dengan Super Scorcher Breath memberikan Smolder stack Dragon Practice. Stack meningkatkan damage Ability dasar Smolder.\n• Super Scorcher Breath: Memberikan tambahan 0.25 per stack (+0.35 × critical strike chance per stack) = (25% per stack * (1 + 140% per stack)) magic damage dan pada @Tier3_Breakpoint@ stack Dragon Practice efek burn menghasilkan tambahan @Q_tier3_bonus_burn@ true damage Health maksimum.\n• Achooo!: Ledakan memberikan tambahan 0.55 per stack magic damage.\n• Flap, Flap, Flap: Setiap serangan menghasilkan tambahan 0.08 per stack (+0.06 × critical strike chance per stack) magic damage.\nSmolder telah mendapatkan Dragon Practice: @f1.0@.",
+            "markup": "Mengenai champion dengan Ability dan membunuh musuh dengan <spellName>Super Scorcher Breath</spellName> memberikan stack <spellName>Dragon Practice</spellName>, yang meningkatkan Ability dasar Smolder.<br><li><spellName>Super Scorcher Breath</spellName>: Memberikan <magicDamage><number of=\"Passive_QDamageIncrease\">0.25 per stack (+0.35 × critical strike chance per stack)</number> magic damage</magicDamage> tambahan dan mendapat efek baru pada stack ke-<number of=\"SmolderQ:StackTier1\">25</number>, <number of=\"SmolderQ:StackTier2\">125</number>, dan <number of=\"SmolderQ:StackTier3\">225</number>.<li><spellName>Achooo!</spellName>: Ledakan memberikan <magicDamage><number of=\"Passive_WDamageIncrease\">0.55 per stack</number> magic damage</magicDamage> tambahan.<li><spellName>Flap, Flap, Flap</spellName>: Setiap hit memberikan <magicDamage><number of=\"EBonusDamage\">0.08 per stack (+0.06 × critical strike chance per stack)</number> magic damage</magicDamage> tambahan dan mendapat bolt tambahan setiap <number of=\"EStacksPerAttackTooltip\">100</number> stack.<br><br><rules>Smolder telah mendapatkan <font color='#c93c3c'>Dragon Practice:</font> <font color='#c93c3c'>@f1.0@</font>.</rules>",
+            "values": {
+                "EDamagePerStack": [
+                    0.08
+                ],
+                "EStacksPerAttackTooltip": [
+                    100
+                ],
+                "QCritRatio": [
+                    1.4
+                ],
+                "QDamagePerStack": [
+                    0.25
+                ],
+                "WDamagePerStack": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "EBonusDamage": {
+                    "text": "0.08 per stack (+0.06 × critical strike chance per stack)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × critical strike chance per stack",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × critical strike chance per stack",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08 per stack",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Passive_QDamageIncrease": {
+                    "text": "0.25 per stack (+0.35 × critical strike chance per stack)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × critical strike chance per stack",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × critical strike chance per stack",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25 per stack",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Passive_WDamageIncrease": {
+                    "text": "0.55 per stack",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55 per stack",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier1": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier2": {
+                    "text": "125",
+                    "parts": [
+                        {
+                            "values": [
+                                125
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier3": {
+                    "text": "225",
+                    "parts": [
+                        {
+                            "values": [
+                                225
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QCritMultiplier": {
+                    "text": "140% per stack",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "140% per stack",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QStacks": {
+                    "text": "25% per stack",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "25% per stack",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.0",
+                "Tier3_Breakpoint",
+                "Q_tier3_bonus_burn"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SmolderQ",
+            "name": "Super Scorcher Breath",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                5.5,
+                5,
+                4.5,
+                4,
+                3.5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Smolder menyemburkan api ke musuh. Semakin banyak stack, ability ini menjadi semakin kuat.",
+            "description": "Smolder menyemburkan api, memberikan 60/70/80/90/100 (+130% AD bonus) (+45/52.5/60/67.5/75 × critical strike chance) (+97.5% AD bonus × critical strike chance) physical damage + 0.25 per stack (+0.35 × critical strike chance per stack) magic damage. Jika target mati, Smolder mendapatkan kembali 15 Mana, satu kali per cast.\nBerdasarkan stack Dragon Practice, Ability ini berevolusi untuk mendapatkan efek berikut:\n• 25 Stack: Memberikan damage ke semua musuh di sekitar target.\n• 125 Stack: Mengirim 2 (+0.008 per stack) ledakan di luar target yang memberikan 50% dari damage Ability ini.\n• 225 Stack: Membakar target, memberikan 2.5% / 100 AD bonus (+0.005% per stack) true damage dari Health maksimum selama 3 detik. Champion musuh yang health-nya turun ke bawah 6.5% total health saat terbakar langsung mati.",
+            "details": "Super Scorcher Breath dianggap sebagai basic Attack, menerapkan efek On-Hit dan Life Steal dengan efektivitas 50%.\nDamage meningkat sebesar Critical Strike Chance dan Critical Strike Damage dengan efektivitas 75%.\nAbility ini hanya bisa menghasilkan damage ke target masing-masing satu kali per cast.",
+            "markup": "Smolder menyemburkan api, memberikan <physicalDamage><number of=\"TotalDamage\">60/70/80/90/100 (+130% AD bonus) (+45/52.5/60/67.5/75 × critical strike chance) (+97.5% AD bonus × critical strike chance)</number> physical damage</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_QDamageIncrease\">0.25 per stack (+0.35 × critical strike chance per stack)</number> magic damage</magicDamage>. Jika target mati, Smolder mendapatkan kembali <scaleMana><number of=\"ManaRestore\">15</number> Mana</scaleMana>, satu kali per cast.<br><br>Berdasarkan stack <spellName>Dragon Practice</spellName>, Ability ini berevolusi untuk mendapatkan efek berikut:<li><keywordMajor><number of=\"StackTier1\">25</number> Stack</keywordMajor>: Memberikan damage ke semua musuh di sekitar target.<li><keywordMajor><number of=\"StackTier2\">125</number> Stack</keywordMajor>: Mengirim <spellName><number of=\"Tier2_NumberOfBlowback\">2 (+0.008 per stack)</number></spellName> ledakan di luar target yang memberikan <number of=\"Tier2_BlowbackPercentageDamage\" unit=\"%\">50%</number> dari damage Ability ini.<li><keywordMajor><number of=\"StackTier3\">225</number> Stack</keywordMajor>: Membakar target, memberikan <trueDamage><number of=\"Tier3_Burn\" times=\"100\" unit=\"%\">2.5% / 100 AD bonus (+0.005% per stack)</number> true damage dari Health maksimum</trueDamage> selama <number of=\"Tier3_DotLength\">3</number> detik. Champion musuh yang health-nya turun ke bawah <trueDamage><number of=\"Tier3_ExecuteThreshold\" times=\"100\" unit=\"%\">6.5%</number></trueDamage> total health saat terbakar langsung mati.",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "5.5/5/4.5/4/3.5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "CritRatio": [
+                    0.75
+                ],
+                "LifestealMod": [
+                    0.5
+                ],
+                "ManaRestore": [
+                    15
+                ],
+                "StackTier1": [
+                    25
+                ],
+                "StackTier2": [
+                    125
+                ],
+                "StackTier3": [
+                    225
+                ],
+                "Tier1_ExplosionRadius": [
+                    285
+                ],
+                "Tier2_BlowbackAmountBase": [
+                    2
+                ],
+                "Tier2_BlowbackDistance": [
+                    500
+                ],
+                "Tier2_BlowbackExplosionRadius": [
+                    150
+                ],
+                "Tier2_BlowbackPercentageDamage": [
+                    50
+                ],
+                "Tier2_BlowbackSpreadAngle": [
+                    15
+                ],
+                "Tier3_Burn_Stack_Mult": [
+                    5e-05
+                ],
+                "Tier3_DotLength": [
+                    3
+                ],
+                "Tier3_ExecuteThresholdStart": [
+                    6.5
+                ],
+                "Tier3_MonsterCap": [
+                    300
+                ],
+                "Tier3_TrueDamagePercent": [
+                    0.01
+                ],
+                "minionmod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "SmolderP:Passive_QDamageIncrease": {
+                    "text": "0.25 per stack (+0.35 × critical strike chance per stack)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × critical strike chance per stack",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × critical strike chance per stack",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25 per stack",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Tier2_NumberOfBlowback": {
+                    "text": "2 (+0.008 per stack)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.008 per stack",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_Burn": {
+                    "text": "2.5% / 100 AD bonus (+0.005% per stack)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 AD bonus",
+                            "values": [
+                                0.00025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.005% per stack",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_ExecuteThreshold": {
+                    "text": "6.5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/70/80/90/100 (+130% AD bonus) (+45/52.5/60/67.5/75 × critical strike chance) (+97.5% AD bonus × critical strike chance)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "130% AD bonus",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-97.5% AD bonus × critical strike chance",
+                            "values": [
+                                -0.975
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "195% AD bonus × critical strike chance",
+                            "values": [
+                                0.975
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-45/-52.5/-60/-67.5/-75 × critical strike chance",
+                            "values": [
+                                -45,
+                                -52.5,
+                                -60,
+                                -67.5,
+                                -75
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "90/105/120/135/150 × critical strike chance",
+                            "values": [
+                                45,
+                                52.5,
+                                60,
+                                67.5,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SmolderQ",
+                    "speed": 1800,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileA",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileB",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.36,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileC",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.21,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SmolderW",
+            "name": "Achooo!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Smolder mengeluarkan bersin api yang meledak jika kena champion musuh.",
+            "description": "Smolder mengeluarkan bersin api yang menggemaskan, memberikan 60/70/80/90/100 (+60% AD bonus) physical damage dan efek Slow sebesar 35% selama 1.5 detik.\nMengenai champion menyebabkan ledakan, memberikan 25/50/75/100/125 (+80% AP) (+50% AD bonus) physical + 0.55 per stack magic damage.",
+            "details": "Setiap ledakan berturut-turut memberikan 75% damage.\nSmolder hanya bisa mendapat satu stack Dragon Practice per champion yang terkena hit.",
+            "markup": "Smolder mengeluarkan bersin api yang menggemaskan, memberikan <physicalDamage><number of=\"InitialDamage\">60/70/80/90/100 (+60% AD bonus)</number> physical damage</physicalDamage> dan efek <status>Slow</status> sebesar <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number> selama <number of=\"SlowDuration\">1.5</number> detik.<br><br>Mengenai champion menyebabkan ledakan, memberikan <physicalDamage><number of=\"ExplosionDamage\">25/50/75/100/125 (+80% AP) (+50% AD bonus)</number> physical</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_WDamageIncrease\">0.55 per stack</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Damage Ledakan",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "ExplosionBaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "ExplosionDamageMult": [
+                    1
+                ],
+                "ExplosionDamageMultihitPenalty": [
+                    0.75
+                ],
+                "ExplosionRadius": [
+                    385
+                ],
+                "HitADRatio": [
+                    0.6
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "25/50/75/100/125 (+80% AP) (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/70/80/90/100 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:Passive_WDamageIncrease": {
+                    "text": "0.55 per stack",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55 per stack",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SmolderW",
+                    "movement": "slowing",
+                    "speed": 2000,
+                    "width": 115,
+                    "minSpeed": 400,
+                    "maxSpeed": 2000,
+                    "acceleration": -1600,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SmolderE",
+            "name": "Flap, Flap, Flap",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Smolder terbang menembus medan dan menyerang musuh dengan Health terendah.",
+            "description": "Smolder terbang, mendapatkan 75% Move Speed dan mengabaikan medan selama 1.25 detik.\nSelama terbang, Smolder membombardir musuh dengan Health terendah sebanyak 5 (+0.01 per stack) kali (dibulatkan ke bawah), memberikan 10/15/20/25/30 (+30% AD) physical damage + 0.08 per stack (+0.06 × critical strike chance per stack) magic damage per hit.",
+            "details": "Ability ini memprioritaskan champion.\nSaat terbang, Smolder mendapat jarak pandang yang lebih luas.",
+            "markup": "Smolder terbang, mendapatkan <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">75%</number> Move Speed</speed> dan mengabaikan medan selama <number of=\"Duration\">1.25</number> detik.<br><br>Selama terbang, Smolder membombardir musuh dengan Health terendah sebanyak <spellName><number of=\"TotalNumberOfAttacks\">5 (+0.01 per stack)</number></spellName> kali (dibulatkan ke bawah), memberikan <physicalDamage><number of=\"DamagePerHit\">10/15/20/25/30 (+30% AD)</number> physical damage</physicalDamage> + <magicDamage><number of=\"SmolderP:EBonusDamage\">0.08 per stack (+0.06 × critical strike chance per stack)</number> magic damage</magicDamage> per hit.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "24/22/20/18/16"
+                },
+                {
+                    "name": "Damage Dasar",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    1.25
+                ],
+                "MoveSpeed": [
+                    0.75
+                ],
+                "NumAttackStackRatio": [
+                    0.01
+                ],
+                "NumOfAttacksBase": [
+                    5
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "DamagePerHit": {
+                    "text": "10/15/20/25/30 (+30% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% AD",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:EBonusDamage": {
+                    "text": "0.08 per stack (+0.06 × critical strike chance per stack)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × critical strike chance per stack",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × critical strike chance per stack",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08 per stack",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumberOfAttacks": {
+                    "text": "5 (+0.01 per stack)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.01 per stack",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SmolderEAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SmolderR",
+            "name": "MMOOOMMMM!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                4200
+            ],
+            "summary": "Smolder memanggil ibunya untuk menyemburkan api dari atas, memberikan damage ekstra dan slow pada musuh yang berada di tengah api.",
+            "description": "Mama Smolder menyemburkan api dari atas, menghasilkan 150/250/350 (+100% AP) (+100% AD bonus) physical damage. Musuh di tengah area menerima 225/375/525 (+150% AP) (+150% AD bonus) physical damage dan mendapat efek Slow sebesar 40% selama 2 detik.\nMama Smolder memberi heal pada anaknya sebesar 100/175/250 (+75% AP) (+75% AD bonus) Health jika mengenainya.",
+            "details": "Menghasilkan 50% damage pada minion dan monster.",
+            "markup": "Mama Smolder menyemburkan api dari atas, menghasilkan <physicalDamage><number of=\"TotalDamage\">150/250/350 (+100% AP) (+100% AD bonus)</number> physical damage</physicalDamage>. Musuh di tengah area menerima <physicalDamage><number of=\"TooltipOnly_TotalSweetspotDamage\">225/375/525 (+150% AP) (+150% AD bonus)</number> physical damage</physicalDamage> dan mendapat efek <status>Slow</status> sebesar <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> selama <number of=\"SlowDuration\">2</number> detik.<br><br>Mama Smolder memberi heal pada anaknya sebesar <healing><number of=\"MomHealCalc\">100/175/250 (+75% AP) (+75% AD bonus)</number> Health</healing> jika mengenainya.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Heal",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "LingeringSimmerSoundAmount": [
+                    3
+                ],
+                "LingeringSimmerSoundDebug": [
+                    0
+                ],
+                "LingeringSimmerSoundDelay": [
+                    1
+                ],
+                "LingeringSimmerSoundOffset": [
+                    1500
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "MissileLandingSound": [
+                    500
+                ],
+                "MomDistBehindOffset": [
+                    600
+                ],
+                "MomHeal": [
+                    100,
+                    175,
+                    250
+                ],
+                "MomSpawnDelay": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SoundDistanceBehindSmolder": [
+                    100
+                ],
+                "SoundDistanceBehindSmolderSelfOnly": [
+                    1000
+                ],
+                "SweetspotPercentageIncrease": [
+                    1.5
+                ],
+                "VFXNorthAngleReplacement": [
+                    90
+                ]
+            },
+            "formulas": {
+                "MomHealCalc": {
+                    "text": "100/175/250 (+75% AP) (+75% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% AD bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_TotalSweetspotDamage": {
+                    "text": "225/375/525 (+150% AP) (+150% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% AD bonus",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% AP) (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "SmolderRMomMissile",
+                    "speed": 1700,
+                    "width": 300,
+                    "castRange": [
+                        4250
+                    ]
+                },
+                {
+                    "spell": "SmolderRMomMissileSweetspot",
+                    "speed": 1700,
+                    "width": 125,
+                    "castRange": [
+                        4250
+                    ]
+                }
+            ],
+            "castRange": [
+                4200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "AoE"
+    ],
+    "since": "14.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02904
+        }
+    ],
+    "attack": {
+        "castTime": 0.2500635,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SmolderBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "SmolderCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "SmolderBasicAttack2",
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

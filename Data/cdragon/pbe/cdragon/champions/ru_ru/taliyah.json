@@ -1,0 +1,923 @@
+{
+    "id": 163,
+    "alias": "Taliyah",
+    "name": "Талия",
+    "title": "Прядущая камни",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/163.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 470,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaliyahPassive",
+            "name": "Катание на камнях",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_passive.png",
+            "ranks": 1,
+            "summary": "Скорость передвижения Талии увеличивается при прохождении рядом со стенами.",
+            "description": "Скорость передвижения Талии увеличивается на 10/15/25/40% (Уровень 1/9/12/15), когда она не участвует в бою и находится около стены как минимум 3 сек.",
+            "markup": "<speed>Скорость передвижения</speed> Талии увеличивается на <number of=\"TotalMS\" times=\"100\" unit=\"%\">10/15/25/40% (Уровень 1/9/12/15)</number>, когда она не участвует в бою и находится около стены как минимум <number of=\"FallOffTime\">3</number> сек.",
+            "values": {
+                "FallOffTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalMS": {
+                    "text": "10/15/25/40% (Уровень 1/9/12/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaliyahQ",
+            "name": "Плетеный залп",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Талия выпускает в выбранном направлении залп из камней и не утрачивает при этом способность передвигаться. Земля в этой области становится разработанной. Если Талия вновь использует Плетеный залп на разработанной земле, та исчезает, а Талия выпускает один большой камень, который замедляет врагов.",
+            "description": "Талия бросает 5 камней. Каждый наносит 55/72.5/90/107.5/125 (+50% силы умений) ед. маг. урона в области вокруг 1-го пораженного врага. Земля в этой области становится разработанной. Последующие попадания по тому же врагу наносят на 60% меньше урона.\nПри применении этого умения на разработанной земле оно расходует 10 маны, а его перезарядка сокращается на 50%. Земля перестает быть разработанной, а Талия бросает большой камень, замедляющий пораженных врагов на 20/25/30/35/40% на 1.5 сек. и наносящий 99/130.5/162/193.5/225 (+90% силы умений) ед. маг. урона основной цели. Монстры, пораженные большим камнем, оглушаются на 3 сек.",
+            "details": "Пока Талия бросает камни, она может передвигаться и применять другие умения.\nМинимальное значение, до которого сокращается время перезарядки этого умения при его применении на разработанной земле, – 0.75 сек.\nМаксимальный урон одиночной цели: 143/188.5/234/279.5/325 (+130% силы умений).\nКаждый камень наносит монстрам 20/25/30/35/40 дополнительного урона.",
+            "markup": "Талия бросает 5 камней. Каждый наносит <magicDamage><number of=\"RockDamage\">55/72.5/90/107.5/125 (+50% силы умений)</number> ед. маг. урона</magicDamage> в области вокруг 1-го пораженного врага. Земля в этой области становится разработанной. Последующие попадания по тому же врагу наносят на <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> меньше урона.<br><br>При применении этого умения на разработанной земле оно расходует <number of=\"BigRockManaCost\">10</number> маны, а его перезарядка сокращается на <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number>. Земля перестает быть разработанной, а Талия бросает большой камень, <status>замедляющий</status> пораженных врагов на <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> на <number of=\"SlowDuration\">1.5</number> сек. и наносящий <magicDamage><number of=\"BigRockDamage\">99/130.5/162/193.5/225 (+90% силы умений)</number> ед. маг. урона</magicDamage> основной цели. Монстры, пораженные большим камнем, <status>оглушаются</status> на <number of=\"MonsterStunDuration\">3</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "55/72.5/90/107.5/125"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Урон монстрам",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AoERadius": [
+                    175
+                ],
+                "AoERadiusBig": [
+                    225
+                ],
+                "BaseDamage": [
+                    55,
+                    72.5,
+                    90,
+                    107.5,
+                    125
+                ],
+                "BigRockDamageMult": [
+                    1.8
+                ],
+                "BigRockManaCost": [
+                    10
+                ],
+                "ExtraMissileReducedDamagePercent": [
+                    60
+                ],
+                "GroundExhaustDuration": [
+                    30
+                ],
+                "GroundExhaustRadius": [
+                    400
+                ],
+                "MinimumWorkedGroundCD": [
+                    0.75
+                ],
+                "MinionExecuteThreshold": [
+                    0
+                ],
+                "MonsterBonusFlatDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "MonsterStunDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercent": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WorkedGroundCDR": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BigRockDamage": {
+                    "text": "99/130.5/162/193.5/225 (+90% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                99,
+                                130.5,
+                                162,
+                                193.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% силы умений",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTooltip": {
+                    "text": "143/188.5/234/279.5/325 (+130% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                143,
+                                188.5,
+                                234,
+                                279.5,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% силы умений",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "RockDamage": {
+                    "text": "55/72.5/90/107.5/125 (+50% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                72.5,
+                                90,
+                                107.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusFlatMonsterDamage": {
+                    "text": "20/25/30/35/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "{c363b92e}": {
+                    "text": "36/45/54/63/72",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                45,
+                                54,
+                                63,
+                                72
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "BigRockDamage": {
+                            "text": "126/162/198/234/270 (+108% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        126,
+                                        162,
+                                        198,
+                                        234,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108% силы умений",
+                                    "values": [
+                                        1.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTooltip": {
+                            "text": "182/234/286/338/390 (+156% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        182,
+                                        234,
+                                        286,
+                                        338,
+                                        390
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "156% силы умений",
+                                    "values": [
+                                        1.56
+                                    ]
+                                }
+                            ]
+                        },
+                        "RockDamage": {
+                            "text": "70/90/110/130/150 (+60% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% силы умений",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Талия бросает 5 камней. Каждый наносит 70/90/110/130/150 (+60% силы умений) ед. маг. урона в области вокруг 1-го пораженного врага. Земля в этой области становится разработанной. Последующие попадания по тому же врагу наносят на 60% меньше урона.\nПри применении этого умения на разработанной земле оно расходует 10 маны, а его перезарядка сокращается на 50%. Земля перестает быть разработанной, а Талия бросает большой камень, замедляющий пораженных врагов на 20/25/30/35/40% на 1.5 сек. и наносящий 126/162/198/234/270 (+108% силы умений) ед. маг. урона основной цели. Монстры, пораженные большим камнем, оглушаются на 3 сек.",
+                    "markup": "Талия бросает 5 камней. Каждый наносит <magicDamage><number of=\"RockDamage\">70/90/110/130/150 (+60% силы умений)</number> ед. маг. урона</magicDamage> в области вокруг 1-го пораженного врага. Земля в этой области становится разработанной. Последующие попадания по тому же врагу наносят на <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> меньше урона.<br><br>При применении этого умения на разработанной земле оно расходует <number of=\"BigRockManaCost\">10</number> маны, а его перезарядка сокращается на <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number>. Земля перестает быть разработанной, а Талия бросает большой камень, <status>замедляющий</status> пораженных врагов на <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> на <number of=\"SlowDuration\">1.5</number> сек. и наносящий <magicDamage><number of=\"BigRockDamage\">126/162/198/234/270 (+108% силы умений)</number> ед. маг. урона</magicDamage> основной цели. Монстры, пораженные большим камнем, <status>оглушаются</status> на <number of=\"MonsterStunDuration\">3</number> сек."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahQMis",
+                    "movement": "accelerating",
+                    "speed": 3600,
+                    "width": 100,
+                    "minSpeed": 1500,
+                    "maxSpeed": 3600,
+                    "acceleration": -5000,
+                    "castRange": [
+                        4000
+                    ]
+                },
+                {
+                    "spell": "TaliyahQMisBig",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaliyahWVC",
+            "name": "Подземный толчок",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 Мана",
+            "range": [
+                900
+            ],
+            "summary": "Талия выталкивает выбранный кусок земли, подбрасывая находящихся на ней врагов и отбрасывая их в выбранном направлении.",
+            "description": "Талия поднимает землю в указанном месте, отбрасывая пораженных врагов в выбранном направлении.",
+            "markup": "Талия поднимает землю в указанном месте, <status>отбрасывая</status> пораженных врагов в выбранном направлении.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "14/12.5/11/9.5/8"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "40/30/20/10/0"
+                }
+            ],
+            "values": {
+                "KnockupDelay": [
+                    0.5
+                ],
+                "ThrowDistance": [
+                    400
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaliyahE",
+            "name": "Вздыбленная земля",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Мана",
+            "range": [
+                950
+            ],
+            "summary": "Талия создает замедляющее поле из каменных глыб. Задевая эти глыбы во время рывка или отбрасывания, враги взрывают их и оглушаются.",
+            "description": "Талия создает поле из камней, которые замедляют пораженных врагов на 20% и наносят им 70/115/160/205/250 (+70% силы умений) магического урона. Задевая камни во время рывка или отбрасывания, враги взрывают их. При этом они оглушаются на время, равное оставшейся продолжительности перемещения плюс 0.75 сек., и получают 30/45/60/75/90 (+30% силы умений) магического урона.",
+            "details": "Максимальная продолжительность оглушения: 2 сек. Каждого врага можно оглушить лишь раз за применение умения. Продолжительность оглушения монстров всегда максимальна.\nВсе камни после первого наносят на 25% меньше урона.\nМаксимальный урон от взрыва: 75/112.5/150/187.5/225 (+75% силы умений)\nЭто умение наносит 225% урона монстрам.",
+            "markup": "Талия создает поле из камней, которые <status>замедляют</status> пораженных врагов на <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20%</number> и наносят им <magicDamage><number of=\"ScatterDamage\">70/115/160/205/250 (+70% силы умений)</number> магического урона</magicDamage>. Задевая камни во время рывка или <status>отбрасывания</status>, враги взрывают их. При этом они <status>оглушаются</status> на время, равное оставшейся продолжительности перемещения плюс <number of=\"StunDuration\">0.75</number> сек., и получают <magicDamage><number of=\"DetonationDamage\">30/45/60/75/90 (+30% силы умений)</number> магического урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Урон от взрыва",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseDetonationDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DelayBetweenRows": [
+                    0.17
+                ],
+                "MaxStunDuration": [
+                    2
+                ],
+                "MineDamageFalloff": [
+                    0.25
+                ],
+                "MineLifetime": [
+                    4
+                ],
+                "MineRadius": [
+                    85
+                ],
+                "MonsterModPercent": [
+                    2.25
+                ],
+                "SlowPercent": [
+                    0.2
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "DetonationDamage": {
+                    "text": "30/45/60/75/90 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDetonationDamageTooltip": {
+                    "text": "75/112.5/150/187.5/225 (+75% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% силы умений",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ScatterDamage": {
+                    "text": "70/115/160/205/250 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahESoundBlowupMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "TaliyahESoundMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaliyahR",
+            "name": "Стена Пряхи",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                2500,
+                4500,
+                6500
+            ],
+            "summary": "Талия создает очень длинную стену, затем скользит по ней.",
+            "description": "Талия создает длинную земляную стену на 4 сек. Если Талия сразу повторно применяет это умение, она начинает перемещаться с растущей стеной. При передвижении или обездвиживании она спрыгивает со стены.\nЭто умение нельзя применять в течение 3 сек. после получения урона от чемпионов или строений.",
+            "details": "Когда стена полностью сформирована, Талия может повторно применить это умение, чтобы разрушить ее раньше времени.",
+            "markup": "Талия создает длинную земляную стену на <number of=\"WallDuration\">4</number> сек. Если Талия сразу <recast>повторно применяет</recast> это умение, она начинает перемещаться с растущей стеной. При передвижении или обездвиживании она спрыгивает со стены.<br><br>Это умение нельзя применять в течение <number of=\"DamageLockoutTime\">3</number> сек. после получения урона от чемпионов или строений.",
+            "levelUp": [
+                {
+                    "name": "Длина стены",
+                    "text": "2500/4500/6500"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "DCapPassive": [
+                    0.1
+                ],
+                "DamageLockoutTime": [
+                    3
+                ],
+                "ManaCost": [
+                    100
+                ],
+                "MaxJumpRange": [
+                    700
+                ],
+                "MaxJumpRangeOverWalls": [
+                    1000
+                ],
+                "MinJumpRange": [
+                    150
+                ],
+                "MissileSpeed": [
+                    2000
+                ],
+                "WallDuration": [
+                    4
+                ],
+                "WallLength": [
+                    2500,
+                    4500,
+                    6500
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageLockoutTime": [
+                            1
+                        ]
+                    },
+                    "description": "Талия создает длинную земляную стену на 4 сек. Если Талия сразу повторно применяет это умение, она начинает перемещаться с растущей стеной. При передвижении или обездвиживании она спрыгивает со стены.\nЭто умение нельзя применять в течение 1 сек. после получения урона от чемпионов или строений.",
+                    "markup": "Талия создает длинную земляную стену на <number of=\"WallDuration\">4</number> сек. Если Талия сразу <recast>повторно применяет</recast> это умение, она начинает перемещаться с растущей стеной. При передвижении или обездвиживании она спрыгивает со стены.<br><br>Это умение нельзя применять в течение <number of=\"DamageLockoutTime\">1</number> сек. после получения урона от чемпионов или строений."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "TaliyahRBlowUpSoundMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRNoClick",
+                    "speed": 2000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRPreMis",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2500,
+                4500,
+                6500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Контроль",
+        "УпП"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.012
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01072
+        }
+    ],
+    "attack": {
+        "castTime": 0.2453774,
+        "missileSpeed": 2100
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaliyahBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2100,
+            "missileSpeed": 2100
+        },
+        {
+            "kind": "critical",
+            "spell": "TaliyahCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

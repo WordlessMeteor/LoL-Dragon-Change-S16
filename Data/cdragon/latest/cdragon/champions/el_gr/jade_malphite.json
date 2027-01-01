@@ -1,0 +1,574 @@
+{
+    "id": 60054,
+    "alias": "Jade_Malphite",
+    "name": "Μάλφαϊτ",
+    "title": "Το Θραύσμα του Μονόλιθου",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60054.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 513,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalphiteShield",
+            "name": "Ασπίδα από Γρανίτη",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_graniteshield.png",
+            "ranks": 1,
+            "summary": "Ο Μάλφαϊτ προστατεύεται από ένα στρώμα πέτρας που απορροφά ζημιά. Αν δεν έχει δεχτεί κάποιο χτύπημα πρόσφατα, η επίδραση ανανεώνεται.",
+            "description": "Κάθε φορά που περνάνε 10 δευτερόλεπτα χωρίς να δεχθεί ζημιά, ο Μάλφαϊτ δημιουργεί μια πέτρινη ασπίδα που απορροφά 10% μέγιστης Ζωής ζημιά.",
+            "markup": "Κάθε φορά που περνάνε <number of=\"PassiveCooldown\">10</number> δευτερόλεπτα χωρίς να δεχθεί ζημιά, ο Μάλφαϊτ δημιουργεί μια πέτρινη ασπίδα που απορροφά <shield><number of=\"TotalShield\">10% μέγιστης Ζωής</number> ζημιά</shield>.",
+            "values": {
+                "PassiveCooldown": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "10% μέγιστης Ζωής",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% μέγιστης Ζωής",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalphiteSeismicShard",
+            "name": "Σεισμικό Θραύσμα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_seismicshard.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Μάνα",
+            "range": [
+                625
+            ],
+            "summary": "Χρησιμοποιώντας την αρχέγονη μαγεία των στοιχείων, ο Μάλφαϊτ στέλνει στον εχθρό του ένα κομμάτι γης μέσα από το έδαφος, το οποίο προκαλεί ζημιά κατά την πρόσκρουση και κλέβει Ταχύτητα Κίνησης.",
+            "description": "Προκαλεί 70/120/170/220/270 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά και κλέβει 14/17/20/23/26% Ταχύτητα Κίνησης από τον στόχο για 4 δευτ.",
+            "markup": "Προκαλεί <magicDamage><number of=\"QDamageCalc\">70/120/170/220/270 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και κλέβει <speed><number of=\"SpeedSteal\" unit=\"%\">14/17/20/23/26%</number> Ταχύτητα Κίνησης</speed> από τον στόχο για <number of=\"SlowDuration\">4</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Ταχύτητα Κίνησης",
+                    "text": "14/17/20/23/26%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    4
+                ],
+                "SpeedSteal": [
+                    14,
+                    17,
+                    20,
+                    23,
+                    26
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalphiteSeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalphiteObduracy",
+            "name": "Βάναυσα Χτυπήματα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_brutalstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Μάνα",
+            "summary": "Ο Μάλφαϊτ αρχίζει να χτυπάει με τόση δύναμη που οι επιθέσεις του προκαλούν ζημιά σε όλες τις μονάδες μπροστά του. Όταν ενεργοποιούνται τα Βάναυσα Χτυπήματα, η Θωράκιση και η Ζημιά Επίθεσης αυξάνονται σημαντικά για σύντομο χρονικό διάστημα.",
+            "description": "Παθητική: Οι βασικές επιθέσεις του Μάλφαϊτ χτυπούν τις μονάδες κοντά στον στόχο του και προκαλούν ζημιά ίση με το 30/38/46/54/62% της Ζημιάς Επίθεσής του.\nΕνεργή: Η Θωράκιση και η Ζημιά Επίθεσης του Μάλφαϊτ αυξάνονται κατά 20/25/30/35/40% για 6 δευτερόλεπτα.",
+            "markup": "<spellPassive>Παθητική: </spellPassive>Οι βασικές επιθέσεις του Μάλφαϊτ χτυπούν τις μονάδες κοντά στον στόχο του και προκαλούν ζημιά ίση με το <number of=\"Jade_MalphiteObduracyPercentDamage\" times=\"100\" unit=\"%\">30/38/46/54/62%</number> της <physicalDamage>Ζημιάς Επίθεσής</physicalDamage> του.<br><br><spellActive>Ενεργή: </spellActive>Η <scaleArmor>Θωράκιση</scaleArmor> και η <physicalDamage>Ζημιά Επίθεσης</physicalDamage> του Μάλφαϊτ αυξάνονται κατά <number of=\"ArmorBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> για <number of=\"BuffDuration\">6</number> δευτερόλεπτα.",
+            "levelUp": [
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Ποσοστό Σάρωσης",
+                    "text": "30/38/46/54/62%"
+                },
+                {
+                    "name": "Ποσοστό Μπόνους Ζημιάς Επίθεσης",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Επιπλέον Θωράκιση",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "ADBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ArmorBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Jade_MalphiteObduracyPercentDamage": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalphiteLandslide",
+            "name": "Κοπάνημα Εδάφους",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_groundslam.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Μάνα",
+            "summary": "Ο Μάλφαϊτ χτυπά το έδαφος και δημιουργεί ωστικό κύμα που προκαλεί Μαγική Ζημιά ανάλογα με τη Θωράκισή του και μειώνει την Ταχύτητα Επίθεσης των εχθρών για μικρό χρονικό διάστημα.",
+            "description": "Ο Μάλφαϊτ χτυπά το έδαφος προκαλώντας 60/100/140/180/220 (+20% Ισχύος Ικανότητας) (+30% Θωράκισης) Μαγική Ζημιά στους γύρω εχθρούς και μειώνοντας την Ταχύτητα Επίθεσής τους κατά 30/35/40/45/50% για 3 δευτ.\nΗ ζημιά αυτής της ικανότητας αυξάνεται κατά το 30% της Θωράκισης του Μάλφαϊτ.",
+            "markup": "Ο Μάλφαϊτ χτυπά το έδαφος προκαλώντας <magicDamage><number of=\"EDamageCalc\">60/100/140/180/220 (+20% Ισχύος Ικανότητας) (+30% Θωράκισης)</number> Μαγική Ζημιά</magicDamage> στους γύρω εχθρούς και μειώνοντας την Ταχύτητα Επίθεσής τους κατά <number of=\"ASReduction\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> για <number of=\"Duration\">3</number> δευτ.<br><br>Η ζημιά αυτής της ικανότητας αυξάνεται κατά το <number of=\"ArmorScaling_Jade\" times=\"100\" unit=\"%\">30%</number> της Θωράκισης του Μάλφαϊτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Μείωση ταχύτητας επίθεσης",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APScaling_Jade": [
+                    0.2
+                ],
+                "ASReduction": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "ArmorScaling_Jade": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/100/140/180/220 (+20% Ισχύος Ικανότητας) (+30% Θωράκισης)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% Θωράκισης",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalphiteUFSlash",
+            "name": "Ασταμάτητη Δύναμη",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_unstoppableforce.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                1000
+            ],
+            "summary": "Ο Μάλφαϊτ επιτίθεται με μανία σε μια τοποθεσία, προκαλώντας ζημιά στους εχθρούς και εκτοξεύοντάς τους στον αέρα.",
+            "description": "Ο Μάλφαϊτ ορμάει προς την στοχευμένη περιοχή, προκαλώντας 200/300/400 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά και Εκτοξεύοντας τους εχθρούς στον αέρα για 1.5 δευτερόλεπτα.",
+            "markup": "Ο Μάλφαϊτ ορμάει προς την στοχευμένη περιοχή, προκαλώντας <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Εκτοξεύοντας</status> τους εχθρούς στον αέρα για <number of=\"KnockupDuration\">1.5</number> δευτερόλεπτα.",
+            "levelUp": [
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Ζημιά",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Πρώτος στη Μάχη",
+        "Καταστολή Πλήθους"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

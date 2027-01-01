@@ -1,0 +1,996 @@
+{
+    "id": 40,
+    "alias": "Janna",
+    "name": "ジャンナ",
+    "title": "嵐の怒り",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/40.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 28,
+        "armorPerLevel": 4.5,
+        "attackDamage": 47,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TailwindSelf",
+            "name": "テイルウィンド",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannap.png",
+            "ranks": 1,
+            "range": [
+                1200
+            ],
+            "summary": "ジャンナに向かって移動する際、味方チャンピオンは移動速度が増加する。\n通常攻撃時効果および「ゼファー」で、増加移動速度の一定割合にあたる追加魔法ダメージを与える。",
+            "description": "ジャンナに向かって移動する際、味方チャンピオンは移動速度が6%増加する。\n通常攻撃時効果および「ゼファー」で、30% 増加移動速度の追加魔法ダメージを与える。",
+            "markup": "ジャンナに向かって移動する際、味方チャンピオンは<speed>移動速度が<number of=\"MSPercentAlly\" times=\"100\" unit=\"%\">6%</number></speed>増加する。<br><br> <OnHit>通常攻撃時効果</OnHit>および<keywordMajor>「ゼファー」</keywordMajor>で、<magicDamage><number of=\"BonusDamage\">30% 増加移動速度</number>の追加魔法ダメージ</magicDamage>を与える。",
+            "values": {
+                "MSBonusMagicDamage": [
+                    0.3
+                ],
+                "MSPercentAlly": [
+                    0.06
+                ],
+                "MSPercentSelf": [
+                    0
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30% 増加移動速度",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% 増加移動速度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MSToOnHitConversionRate": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSBonusMagicDamage": [
+                            0.4
+                        ],
+                        "MSPercentAlly": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "40% 増加移動速度",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% 増加移動速度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MSToOnHitConversionRate": {
+                            "text": "40%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ジャンナに向かって移動する際、味方チャンピオンは移動速度が8%増加する。\n通常攻撃時効果および「ゼファー」で、40% 増加移動速度の追加魔法ダメージを与える。",
+                    "markup": "ジャンナに向かって移動する際、味方チャンピオンは<speed>移動速度が<number of=\"MSPercentAlly\" times=\"100\" unit=\"%\">8%</number></speed>増加する。<br><br> <OnHit>通常攻撃時効果</OnHit>および<keywordMajor>「ゼファー」</keywordMajor>で、<magicDamage><number of=\"BonusDamage\">40% 増加移動速度</number>の追加魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castRange": [
+                1200
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "HowlingGale",
+            "name": "ハウリングゲイル",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 マナ",
+            "range": [
+                1075
+            ],
+            "summary": "大気を操り、小さな竜巻を生み出す。竜巻は時間とともに成長し、時間がたつか再度このスキルを使うことで指定方向へ直進して、進路上の敵ユニットにダメージとノックアップを与える。",
+            "description": "竜巻を召喚する。竜巻は3秒かけて成長し、その後進路上にいる敵に55/90/125/160/195 (+50% 魔力) - 85/135/185/235/285 (+80% 魔力)の魔法ダメージを与えて、0.5 - 1.25秒間ノックアップさせる。移動距離、ダメージ、ノックアップ時間は竜巻の成長に応じて増加する。再発動すると、即座に竜巻を送り出せる。",
+            "details": "成長時間1秒ごとに魔法ダメージが10/15/20/25/30 (+10% 魔力)、ノックアップ時間が0.25秒、移動距離が20%増加する。竜巻は常に目的地まで1.25秒で到達する。",
+            "markup": "竜巻を召喚する。竜巻は<number of=\"MaxDuration\">3</number>秒かけて成長し、その後進路上にいる敵に<magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% 魔力)</number> - <number of=\"MaxDamage\">85/135/185/235/285 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与えて、<number of=\"BaseKnockup\">0.5</number> - <number of=\"MaxKnockup\">1.25</number>秒間<status>ノックアップ</status>させる。移動距離、ダメージ、<status>ノックアップ</status>時間は竜巻の成長に応じて増加する。<recast>再発動</recast>すると、即座に竜巻を送り出せる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "55/90/125/160/195"
+                },
+                {
+                    "name": "チャージ時毎秒増加ダメージ",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "BaseKnockup": [
+                    0.5
+                ],
+                "BaseRange": [
+                    1100
+                ],
+                "BonusDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusRatio": [
+                    0.1
+                ],
+                "ChargeDistancePercent": [
+                    20
+                ],
+                "ChargeKnockup": [
+                    0.25
+                ],
+                "MaxDuration": [
+                    3
+                ],
+                "MinDamage": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "MinimumRatio": [
+                    0.5
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "MissileTravelTime": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "ExtraDamagePerSecondCharged": {
+                    "text": "10/15/20/25/30 (+10% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "85/135/185/235/285 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "MaxKnockup": {
+                    "text": "1.25",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "MinimumDamage": {
+                    "text": "55/90/125/160/195 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamage": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "BonusRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "ExtraDamagePerSecondCharged": {
+                            "text": "20/25/30/35/40 (+20% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 魔力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "115/165/215/265/315 (+110% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        115,
+                                        165,
+                                        215,
+                                        265,
+                                        315
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% 魔力",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "竜巻を召喚する。竜巻は3秒かけて成長し、その後進路上にいる敵に55/90/125/160/195 (+50% 魔力) - 115/165/215/265/315 (+110% 魔力)の魔法ダメージを与えて、0.5 - 1.25秒間ノックアップさせる。移動距離、ダメージ、ノックアップ時間は竜巻の成長に応じて増加する。再発動すると、即座に竜巻を送り出せる。",
+                    "markup": "竜巻を召喚する。竜巻は<number of=\"MaxDuration\">3</number>秒かけて成長し、その後進路上にいる敵に<magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% 魔力)</number> - <number of=\"MaxDamage\">115/165/215/265/315 (+110% 魔力)</number>の魔法ダメージ</magicDamage>を与えて、<number of=\"BaseKnockup\">0.5</number> - <number of=\"MaxKnockup\">1.25</number>秒間<status>ノックアップ</status>させる。移動距離、ダメージ、<status>ノックアップ</status>時間は竜巻の成長に応じて増加する。<recast>再発動</recast>すると、即座に竜巻を送り出せる。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "HowlingGaleSpell",
+                    "speed": 667.667,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "isChannel": true
+        },
+        {
+            "slot": "W",
+            "spell": "SowTheWind",
+            "name": "ゼファー",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                -1
+            ],
+            "summary": "風の精霊を召喚し、自動効果として移動速度が増加すると同時に、ユニットをすり抜けるようになる。発動すると対象に風の精霊を飛ばして、ダメージとスロウ効果を与える。",
+            "description": "自動効果: 移動速度が6/7/8/9/10% (+2% / 100 魔力)増加し、ゴースト化する。\n発動効果: エレメントの力で敵を攻撃して2秒間20/24/28/32/36% (+6% / 100 魔力)のスロウ効果を付与し、55/85/115/145/175 (+50% 魔力) + 30% 増加移動速度の魔法ダメージを与える。",
+            "details": "ゴースト化したユニットは他のユニットをすり抜けて移動する。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <speed>移動速度が<number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 魔力)</number></speed>増加し、ゴースト化する。<br><br><spellActive>発動効果:</spellActive> エレメントの力で敵を攻撃して<number of=\"SlowDuration\">2</number>秒間<number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 魔力)</number>の<status>スロウ効果</status>を付与し、<magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% 魔力)</number> + <number of=\"TailwindSelf:BonusDamage\">30% 増加移動速度</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "自動効果による増加移動速度",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "MSAPRatio": [
+                    0.0002
+                ],
+                "MSPercent": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ]
+            },
+            "formulas": {
+                "TailwindSelf:BonusDamage": {
+                    "text": "30% 増加移動速度",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% 増加移動速度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "6/7/8/9/10% (+2% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔力",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "20/24/28/32/36% (+6% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 魔力",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "TailwindSelf:BonusDamage": {
+                            "text": "40% 増加移動速度",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% 増加移動速度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 移動速度が6/7/8/9/10% (+2% / 100 魔力)増加し、ゴースト化する。\n発動効果: エレメントの力で敵を攻撃して2秒間20/24/28/32/36% (+6% / 100 魔力)のスロウ効果を付与し、55/85/115/145/175 (+50% 魔力) + 40% 増加移動速度の魔法ダメージを与える。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> <speed>移動速度が<number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 魔力)</number></speed>増加し、ゴースト化する。<br><br><spellActive>発動効果:</spellActive> エレメントの力で敵を攻撃して<number of=\"SlowDuration\">2</number>秒間<number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 魔力)</number>の<status>スロウ効果</status>を付与し、<magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% 魔力)</number> + <number of=\"TailwindSelf:BonusDamage\">40% 増加移動速度</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0.245,
+            "missiles": [
+                {
+                    "spell": "SowTheWind",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                -1
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EyeOfTheStorm",
+            "name": "ストームブレス",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannae.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "range": [
+                800
+            ],
+            "summary": "対象に魔法の風を呼び寄せる。風はシールドとなって味方チャンピオンやタワーをダメージから守ると同時に、攻撃力を増加させる。",
+            "description": "味方のチャンピオンまたはタワーに4秒間、耐久値80/120/160/200/240 (+55% 魔力)のシールドを付与する。シールド展開中の対象は攻撃力が10/15/20/25/30 (+10% 魔力)増加する。\n敵チャンピオンにスキルで移動妨害効果を与えるたびにクールダウンが20%短縮される。",
+            "markup": "味方のチャンピオンまたはタワーに<number of=\"ShieldDuration\">4</number>秒間、<shield>耐久値<number of=\"TotalShield\">80/120/160/200/240 (+55% 魔力)</number>のシールド</shield>を付与する。シールド展開中の対象は<scaleAD>攻撃力が<number of=\"TotalAD\">10/15/20/25/30 (+10% 魔力)</number></scaleAD>増加する。<br><br>敵チャンピオンにスキルで移動妨害効果を与えるたびにクールダウンが<number of=\"ECDRefundforCC\" times=\"100\" unit=\"%\">20%</number>短縮される。",
+            "levelUp": [
+                {
+                    "name": "シールド量",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "攻撃力",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADAPRatio": [
+                    0.1
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DecayGracePeriod": [
+                    4
+                ],
+                "ECDRefundforCC": [
+                    0.2
+                ],
+                "EmpowerDuration": [
+                    5
+                ],
+                "EmpowerPercent": [
+                    0
+                ],
+                "ShieldAPRatio": [
+                    0.55
+                ],
+                "ShieldDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalAD": {
+                    "text": "10/15/20/25/30 (+10% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/120/160/200/240 (+55% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔力",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ReapTheWhirlwind",
+            "name": "モンスーン",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannar.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                725
+            ],
+            "summary": "魔法の嵐に包まれ、周囲の敵を吹き飛ばす。その後詠唱を続け、癒しの風によって範囲内の味方の体力を回復する。",
+            "description": "魔法の嵐を召喚して、周囲の敵をノックバックさせ、3秒かけて周囲の味方の体力を300/450/600 (+150% 魔力)回復する。移動するかスキルを使用すると嵐が早めに終了する。",
+            "details": "壁を越えて敵をノックバックさせることはできない。",
+            "markup": "魔法の嵐を召喚して、周囲の敵を<status>ノックバック</status>させ、<number of=\"Duration\">3</number>秒かけて周囲の味方の<healing>体力を<number of=\"TotalHeal\">300/450/600 (+150% 魔力)</number></healing>回復する。移動するかスキルを使用すると嵐が早めに終了する。",
+            "levelUp": [
+                {
+                    "name": "毎秒体力回復量",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "HealBasePerSecond": [
+                    100,
+                    150,
+                    200
+                ],
+                "KnockbackBaseRange": [
+                    875
+                ],
+                "KnockbackDuration": [
+                    0.5
+                ],
+                "KnockbackGravity": [
+                    10
+                ],
+                "KnockbackSpeed": [
+                    1200
+                ],
+                "MaxKnockback": [
+                    875
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "HealPerSecond": {
+                    "text": "100/150/200 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "300/450/600 (+150% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 魔力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "行動妨害",
+        "味方保護"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01818
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JannaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "JannaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "JannaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

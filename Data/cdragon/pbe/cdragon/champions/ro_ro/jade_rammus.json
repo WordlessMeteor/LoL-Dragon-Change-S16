@@ -1,0 +1,549 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "Rammus",
+    "title": "tatuul cu armură",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "Carapace cu țepi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "Rammus câștigă un plus de forță în atac când carapacea sa este întărită, transformând o parte din armura sa în daune din atac.",
+            "description": "Rammus transformă 25% din armura sa în daune din atac.\nDaune bonus din atac: @f1@",
+            "markup": "Rammus transformă <number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number> din armura sa în <physicalDamage>daune din atac</physicalDamage>.<br><br><physicalDamage>Daune bonus din atac: @f1@</physicalDamage>",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% armură",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% armură",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "Mingea puterii",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mană",
+            "range": [
+                300
+            ],
+            "summary": "Rammus se năpustește asupra inamicilor sub formă de minge, provocându-le daune și încetinind țintele afectate de impact.",
+            "description": "Rammus accelerează sub formă de minge timp de 7 sec. către inamicii săi, provocându-le 100/150/200/250/300 (+100% AP) daune magice inamicilor din apropiere la impact și încetinindu-i cu 20/25/30/35/40% timp de 3 sec.\nRefolosește ca să elimini acest efect.",
+            "details": "OK",
+            "markup": "Rammus accelerează sub formă de minge timp de <number of=\"Duration\">7</number> sec. către inamicii săi, provocându-le <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% AP)</number> daune magice</magicDamage> inamicilor din apropiere la impact și <status>încetinindu-i</status> cu <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> timp de <number of=\"SlowDuration\">3</number> sec.<br><br><recast>Refolosește</recast> ca să elimini acest efect.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "Ghem defensiv",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                300
+            ],
+            "summary": "Rammus adoptă o formă defensivă care îi amplifică armura și rezistența la magie. În plus, dacă e lovit de un atac în acest timp, atacatorul suferă și el o parte din daune.",
+            "description": "Rammus adoptă o formă defensivă timp de 6 sec., crescându-și armura și rezistența la magie cu 40/60/80/100/120. În plus, dacă e lovit de un atac în acest timp, atacatorul suferă și el 15/25/35/45/55 (+10% armură) daune magice.\nRefolosește ca să elimini acest efect.",
+            "details": "OK",
+            "markup": "Rammus adoptă o formă defensivă timp de <number of=\"Duration\">6</number> sec., crescându-și <scaleArmor>armura</scaleArmor> și <scaleMR>rezistența la magie</scaleMR> cu <number of=\"Armour\">40/60/80/100/120</number>. În plus, dacă e lovit de un atac în acest timp, atacatorul suferă și el <magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% armură)</number> daune magice</magicDamage>.<br><br><recast>Refolosește</recast> ca să elimini acest efect.",
+            "levelUp": [
+                {
+                    "name": "Daune la întoarcere",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Bonus armură",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Bonus rezistență la magie",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% armură)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% armură",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "Provocare amăgitoare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mană",
+            "range": [
+                325
+            ],
+            "summary": "Rammus provoacă un campion sau un monstru inamic să-i atace carapacea dură și îi reduce acestuia temporar armura.",
+            "description": "Rammus provoacă un campion inamic sau un monstru într-un asalt riscant, reducându-i armura cu 10/15/20/25/30 și forțându-l să-l atace pe Rammus timp de 1/1.5/2/2.5/3 sec.",
+            "details": "OK",
+            "markup": "<mainText>Rammus <status>provoacă</status> un campion inamic sau un monstru într-un asalt riscant, reducându-i armura cu <number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number> și forțându-l să-l atace pe Rammus timp de <number of=\"Duration\">1/1.5/2/2.5/3</number> sec.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Durată",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Reducere armură",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "Trepidații",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Mană",
+            "range": [
+                25000
+            ],
+            "summary": "Rammus creează unde seismice distrugătoare, provocându-le daune unităților și structurilor de lângă el.",
+            "description": "Rammus creează trepidații sub el, provocându-le 65/130/195 (+30% AP) daune magice în fiecare secundă unităților și structurilor din apropiere timp de 8 sec.",
+            "details": "OK",
+            "markup": "Rammus creează trepidații sub el, provocându-le <magicDamage><number of=\"TotalDamage\">65/130/195 (+30% AP)</number> daune magice</magicDamage> în fiecare secundă unităților și structurilor din apropiere timp de <number of=\"Duration\">8</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Controlul maselor"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

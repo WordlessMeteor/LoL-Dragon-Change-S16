@@ -1,0 +1,641 @@
+{
+    "id": 60029,
+    "alias": "Jade_Twitch",
+    "name": "Twitch",
+    "title": "Die Seuchenratte",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60029.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 21,
+        "armorPerLevel": 3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 455,
+        "healthPerLevel": 81,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 120,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwitchPassive",
+            "name": "Tödliches Gift",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_deadlyvenom_temp.png",
+            "ranks": 1,
+            "summary": "Twitchs normale Angriffe infizieren das Ziel und fügen ihm zusätzlichen Schaden über Zeit zu.",
+            "description": "Twitchs normale Angriffe vergiften sein Ziel, wodurch dieses 6 Sekunden lang 2/4/6/8 (Stufe 1/6/11/16) Schaden pro Sekunde erleidet, bis zu 6-mal steigerbar.",
+            "markup": "<mainText>Twitchs normale Angriffe vergiften sein Ziel, wodurch dieses <number of=\"Duration\">6</number> Sekunden lang <trueDamage><number of=\"DamagePerSecond\">2/4/6/8 (Stufe 1/6/11/16)</number> Schaden pro Sekunde</trueDamage> erleidet, bis zu <number of=\"MaxStacks\">6</number>-mal steigerbar.</mainText>",
+            "values": {
+                "Duration": [
+                    6
+                ],
+                "MaxStacks": [
+                    6
+                ]
+            },
+            "formulas": {
+                "DamageMaxTotal": {
+                    "text": "72/144/216/288 (Stufe 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                72,
+                                72,
+                                72,
+                                72,
+                                72,
+                                144,
+                                144,
+                                144,
+                                144,
+                                144,
+                                216,
+                                216,
+                                216,
+                                216,
+                                216,
+                                288,
+                                288,
+                                288
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "2/4/6/8 (Stufe 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecondMax": {
+                    "text": "12/24/36/48 (Stufe 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                24,
+                                24,
+                                24,
+                                24,
+                                24,
+                                36,
+                                36,
+                                36,
+                                36,
+                                36,
+                                48,
+                                48,
+                                48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwitchQ",
+            "name": "Hinterhalt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_alterego.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Twitch wird mehrere Sekunden lang unsichtbar und erhält erhöhtes Lauftempo. Wenn er seine Unsichtbarkeit verlässt, erhält er Angriffstempo.",
+            "description": "Nachdem Twitch 1.25 Sekunden lang keinen Schaden erlitten hat oder nach 3 Sekunden, wird er 4/5/6/7/8 Sekunden lang unsichtbar und erhält 20% Lauftempo.\nWenn Twitch seine Unsichtbarkeit verlässt, erhält er 5 Sekunden lang 30/40/50/60/70% Angriffstempo.",
+            "markup": "Nachdem Twitch <number of=\"MaxFadeTime\">1.25</number> Sekunden lang keinen Schaden erlitten hat oder nach <number of=\"MaxDelayTime\">3</number> Sekunden, wird er <number of=\"StealthDuration\">4/5/6/7/8</number> Sekunden lang <keywordStealth>unsichtbar</keywordStealth> und erhält <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20%</number> Lauftempo</speed>.<br><br>Wenn Twitch seine <keywordStealth>Unsichtbarkeit</keywordStealth> verlässt, erhält er <number of=\"AttackSpeedDuration\">5</number> Sekunden lang <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> Angriffstempo</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Unsichtbarkeitsdauer",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Angriffstempo",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "AttackSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxDelayTime": [
+                    3
+                ],
+                "MaxFadeTime": [
+                    1.25
+                ],
+                "MoveSpeedMod": [
+                    0.2
+                ],
+                "StealthDuration": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwitchW",
+            "name": "Giftflasche",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_venomcask.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Twitch wirft eine explodierende Giftflasche, die Gegnern im Wirkungsbereich „Tödliches Gift“ zufügt und sie verlangsamt.",
+            "description": "Twitch wirft ein explodierende Giftflasche, die Gegnern 2 Steigerungen von Tödliches Gift zufügt und sie 3 Sekunden lang um 25/30/35/40/45% verlangsamt.",
+            "markup": "Twitch wirft ein explodierende Giftflasche, die Gegnern <number of=\"StacksAdded\">2</number> Steigerungen von <keywordMajor>Tödliches Gift</keywordMajor> zufügt und sie <number of=\"Duration\">3</number> Sekunden lang um <number of=\"BaseSlowAmount\" unit=\"%\">25/30/35/40/45%</number> <status>verlangsamt</status>.",
+            "levelUp": [
+                {
+                    "name": "Verlangsamung",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    275
+                ],
+                "BaseSlowAmount": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "Duration": [
+                    3
+                ],
+                "StacksAdded": [
+                    2
+                ]
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchWMissile",
+                    "speed": 1300,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwitchE",
+            "name": "Kontaminieren",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_expunge_old.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Alle Gegner in der Nähe scheiden Twitchs giftige Toxine aus ihren Körpern aus und erleiden für jede Steigerung Schaden.",
+            "description": "Twitch fügt allen markierten Gegnern in der Nähe 20/35/50/65/80 normalen Schaden plus 15/20/25/30/35 (+20% AP) (+25% zusätzlicher Angriffsschaden) pro Steigerung von Tödliches Gift zu.",
+            "markup": "Twitch fügt allen markierten Gegnern in der Nähe <physicalDamage><number of=\"BaseDamage\">20/35/50/65/80</number> normalen Schaden</physicalDamage> plus <physicalDamage><number of=\"{b8a38f76}\">15/20/25/30/35 (+20% AP) (+25% zusätzlicher Angriffsschaden)</number></physicalDamage> pro Steigerung von <keywordMajor>Tödliches Gift</keywordMajor> zu.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Schaden pro Steigerung",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatioPerStack": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BasePhysicalDamagePerStack": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "bADRatioPerStack": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "{b8a38f76}": {
+                    "text": "15/20/25/30/35 (+20% AP) (+25% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwitchR",
+            "name": "Feuern und beten",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_clone.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Twitch schließt seine Augen und verschießt mit seiner Armbrust mächtige, durchdringende Bolzen.",
+            "description": "Twitch erhält 7 Sekunden lang 300 Angriffsreichweite und 20/28/36 zusätzlichen Angriffsschaden. Seine normalen Angriffe werden zu durchdringenden Bolzen, die bei weiteren Treffern jeweils 20% weniger Schaden verursachen, mindestens jedoch 40%.",
+            "markup": "Twitch erhält <number of=\"Duration\">7</number> Sekunden lang <number of=\"BonusRange\">300</number> Angriffsreichweite und <physicalDamage><number of=\"BonusAD\">20/28/36</number> zusätzlichen Angriffsschaden</physicalDamage>. Seine normalen Angriffe werden zu durchdringenden Bolzen, die bei weiteren Treffern jeweils <number of=\"FallOffDamage\" times=\"100\" unit=\"%\">20%</number> weniger Schaden verursachen, mindestens jedoch <number of=\"MinimumFallOffDamage\" times=\"100\" unit=\"%\">40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Angriffsschaden",
+                    "text": "20/28/36"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "100/125/150"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BonusAD": [
+                    20,
+                    28,
+                    36
+                ],
+                "BonusRange": [
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "FallOffDamage": [
+                    0.2
+                ],
+                "MinimumFallOffDamage": [
+                    0.4
+                ],
+                "OvershootMin": [
+                    250
+                ],
+                "OvershootMult": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchR_Attack",
+                    "speed": 4000,
+                    "width": 60,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Tarnung"
+    ],
+    "attack": {
+        "castTime": 0.3068632,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwitchBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwitchCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack3",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

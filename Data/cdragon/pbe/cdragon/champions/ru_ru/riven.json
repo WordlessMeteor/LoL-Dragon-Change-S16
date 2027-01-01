@@ -1,0 +1,622 @@
+{
+    "id": 92,
+    "alias": "Riven",
+    "name": "Ривен",
+    "title": "Изгнанница",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/92.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RivenPassive",
+            "name": "Рунический клинок",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenrunicblades.png",
+            "ranks": 1,
+            "summary": "Применяя умения, Ривен заряжает свой клинок. Ее автоатаки расходуют заряды и наносят дополнительный урон.",
+            "description": "При применении умения Ривен получает заряд на 6 сек. (максимум зарядов - 3). Ее автоатаки расходуют заряды, дополнительно нанося 30–45% (Уровень 1–18) силы атаки физического урона.",
+            "details": "Дополнительный урон может быть критическим.\nДополнительно наносит 50 ед. урона монстрам.",
+            "markup": "При применении умения Ривен получает заряд на 6 сек. (максимум зарядов - <number of=\"Charges\">3</number>). Ее автоатаки расходуют заряды, дополнительно нанося <physicalDamage><number of=\"TotalDamage\">30–45% (Уровень 1–18) силы атаки</number> физического урона</physicalDamage>.",
+            "values": {
+                "Charges": [
+                    3
+                ],
+                "MonsterBonusDamage": [
+                    50
+                ],
+                "TowerRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–45% (Уровень 1–18) силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30–45% (Уровень 1–18) силы атаки",
+                            "levels": [
+                                0.3,
+                                0.308824,
+                                0.317647,
+                                0.326471,
+                                0.335294,
+                                0.344118,
+                                0.352941,
+                                0.361765,
+                                0.370588,
+                                0.379412,
+                                0.388235,
+                                0.397059,
+                                0.405882,
+                                0.414706,
+                                0.423529,
+                                0.432353,
+                                0.441176,
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RivenTriCleave",
+            "name": "Сломанные крылья",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbrokenwings.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                275
+            ],
+            "summary": "Ривен начинает серию ударов. Это умение можно активировать трижды в течение короткого промежутка времени, при этом третий удар отбрасывает врагов.",
+            "description": "Ривен совершает рывок вперед, нанося врагам 45/75/105/135/165 (+60/65/70/75/80% доп. силы атаки) физического урона. Затем она может повторно применить это умение два раза. Первое повторное применение аналогично изначальному рывку, а второе обладает другими эффектами:\nПовторное применение: Ривен прыгает вперед и совершает мощный удар, нанося врагам поблизости 45/75/105/135/165 (+60/65/70/75/80% доп. силы атаки) физического урона и подбрасывая их на 0.75 сек.",
+            "details": "Ривен может преодолевать элементы ландшафта лишь с помощью последнего применения умения.\nРивен выбирает целью бойца, над которым находится курсор, или совершает рывок вперед, если цель отсутствует.",
+            "markup": "Ривен совершает рывок вперед, нанося врагам <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% доп. силы атаки)</number> физического урона</physicalDamage>. Затем она может <recast>повторно применить</recast> это умение два раза. Первое <recast>повторное применение</recast> аналогично изначальному рывку, а второе обладает другими эффектами:<br><br><recast>Повторное применение</recast>: Ривен прыгает вперед и совершает мощный удар, нанося врагам поблизости <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% доп. силы атаки)</number> физического урона</physicalDamage> и <status>подбрасывая</status> их на 0.75 сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Коэффициент урона от силы атаки",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "FirstSlashDamage": {
+                    "text": "45/75/105/135/165 (+60/65/70/75/80% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/65/70/75/80% доп. силы атаки",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                275
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RivenMartyr",
+            "name": "Всплеск Ци",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenkishout.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                260
+            ],
+            "summary": "Ривен излучает энергию Ци, нанося урон всем окружающим врагам и оглушая их.",
+            "description": "Ривен выпускает вокруг себя руническую энергию, наносящую врагам 65/95/125/155/185 (+100% доп. силы атаки) ед. физ. урона и оглушающую их на 0.75 сек.",
+            "markup": "Ривен выпускает вокруг себя руническую энергию, наносящую врагам <physicalDamage><number of=\"TotalDamage\">65/95/125/155/185 (+100% доп. силы атаки)</number> ед. физ. урона</physicalDamage> и <status>оглушающую</status> их на <number of=\"StunDuration\">0.75</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2667,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                260
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RivenFeint",
+            "name": "Доблесть",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenpathoftheexile.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                250
+            ],
+            "summary": "Ривен совершает рывок вперед и получает щит, поглощающий урон.",
+            "description": "Ривен совершает быстрый рывок и получает щит прочностью 70/95/120/145/170 (+110% доп. силы атаки) на 1.5 сек.",
+            "details": "С помощью этого умения нельзя преодолевать элементы ландшафта.",
+            "markup": "Ривен совершает быстрый рывок и получает <shield>щит прочностью <number of=\"TotalShield\">70/95/120/145/170 (+110% доп. силы атаки)</number></shield> на 1.5 сек.",
+            "levelUp": [
+                {
+                    "name": "Прочность щита",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/95/120/145/170 (+110% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% доп. силы атаки",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RivenFengShuiEngine",
+            "name": "Клинок Изгнанницы",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbladeoftheexile.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                200
+            ],
+            "summary": "Ривен заряжает свой меч энергией, увеличивая дальность и силу атаки, а также дальность поражения атакующих умений. Кроме того, пока меч усилен, она может один раз использовать мощное дальнобойное умение - Удар ветра.",
+            "description": "Ривен заряжает свой меч энергией, получая 20% силы атаки силы атаки, а также увеличивая дальность наносящих урон умений и автоатак на 15 сек. Кроме того, в течение этого времени она может повторно применить это умение.\nПовторное применение: Ривен выпускает ударную волну, которая наносит от 100/150/200 (+55% доп. силы атаки) до 300/450/600 (+165% доп. силы атаки) физического урона в зависимости от недостающего здоровья целей.",
+            "details": "Увеличивает дальности атаки на 75.",
+            "markup": "Ривен заряжает свой меч энергией, получая <physicalDamage><number of=\"BonusAD\">20% силы атаки</number> силы атаки</physicalDamage>, а также увеличивая дальность наносящих урон умений и автоатак на <number of=\"Duration\">15</number> сек. Кроме того, в течение этого времени она может <recast>повторно применить</recast> это умение.<br><br><recast>Повторное применение:</recast> Ривен выпускает ударную волну, которая наносит <physicalDamage>от <number of=\"MinDamage\">100/150/200 (+55% доп. силы атаки)</number> до <number of=\"MaxDamage\">300/450/600 (+165% доп. силы атаки)</number> физического урона</physicalDamage> в зависимости от недостающего здоровья целей.",
+            "levelUp": [
+                {
+                    "name": "Минимальный урон Удара ветра",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Максимальный урон Удара ветра",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/90/60"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    15
+                ],
+                "MaxBase": [
+                    300,
+                    450,
+                    600
+                ],
+                "MinBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentBonusAD": [
+                    0.2
+                ],
+                "TooltipAttackRange": [
+                    75
+                ]
+            },
+            "formulas": {
+                "BonusAD": {
+                    "text": "20% силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% силы атаки",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "300/450/600 (+165% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% доп. силы атаки",
+                            "values": [
+                                1.65
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "100/150/200 (+55% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% доп. силы атаки",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Подвижность",
+        "Дуэлянт"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01422
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RivenBasicAttack",
+            "probability": 0.34,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RivenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack3",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

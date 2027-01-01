@@ -1,0 +1,639 @@
+{
+    "id": 60017,
+    "alias": "Jade_Teemo",
+    "name": "Τίμο",
+    "title": "Ο Αεικίνητος Ανιχνευτής",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60017.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 21.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 47.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TeemoPassive",
+            "name": "Καμουφλάζ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_camouflage.png",
+            "ranks": 1,
+            "summary": "Αν ο Τίμο σταθεί ακίνητος και δεν κάνει τίποτα για ένα σύντομο χρονικό διάστημα, γίνεται Αόρατος για απεριόριστο χρονικό διάστημα. Μόλις πάψει να είναι Αόρατος, ο Τίμο κερδίζει το Στοιχείο του Αιφνιδιασμού, αυξάνοντας την Ταχύτητα Επίθεσής του για μερικά δευτερόλεπτα.",
+            "description": "Αν ο Τίμο σταθεί ακίνητος για 2 δευτ., χωρίς να δεχτεί ζημιά, γίνεται Αόρατος μέχρι να κινηθεί.\nΜόλις πάψει να είναι Αόρατος, ο Τίμο αποκτά 40% Ταχύτητα Επίθεσης για 3 δευτερόλεπτα.",
+            "details": "Οι Αόρατες μονάδες μπορούν να αποκαλυφθούν μόνο από Πύργους ή μονάδες που έχουν Ενόραση.",
+            "markup": "Αν ο Τίμο σταθεί ακίνητος για <number of=\"StealthCooldownDuration\">2</number> δευτ., χωρίς να δεχτεί ζημιά, γίνεται <keywordStealth>Αόρατος</keywordStealth> μέχρι να κινηθεί.<br><br>Μόλις πάψει να είναι <keywordStealth>Αόρατος</keywordStealth>, ο Τίμο αποκτά <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">40%</number> Ταχύτητα Επίθεσης</attackSpeed> για <number of=\"AttackSpeedDuration\">3</number> δευτερόλεπτα.",
+            "values": {
+                "AttackSpeedBonus": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "StealthCooldownDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TeemoQ",
+            "name": "Βελάκι Τύφλωσης",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_tranquilizingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Μάνα",
+            "range": [
+                680
+            ],
+            "summary": "Εμποδίζει την όραση ενός εχθρού με ένα πανίσχυρο δηλητήριο, προκαλώντας ζημιά στη στοχευμένη μονάδα και τυφλώνοντάς την όσο διαρκεί.",
+            "description": "Προκαλεί 80/125/170/215/260 (+70% Ισχύος Ικανότητας) Μαγική Ζημιά και Τυφλώνει τον στόχο για 1.5/1.75/2/2.25/2.5 δευτ.",
+            "markup": "<mainText>Προκαλεί <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Τυφλώνει</status> τον στόχο για <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> δευτ. </mainText>",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Διάρκεια",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% Ισχύος Ικανότητας",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TeemoW",
+            "name": "Γρήγορη Κίνηση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_movequick.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Μάνα",
+            "summary": "Ο Τίμο τρέχει γύρω-γύρω αυξάνοντας παθητικά την Ταχύτητα Κίνησής του, έως ότου δεχθεί χτύπημα από έναν αντίπαλο Ήρωα ή πύργο. Ο Τίμο μπορεί να τρέξει για να αποκτήσει μπόνους Ταχύτητα Κίνησης, η οποία για μικρό χρονικό διάστημα δεν σταματά αν δεχτεί χτύπημα.",
+            "description": "Παθητική: Η Ταχύτητα Κίνησης του Τίμο αυξάνεται κατά 10/14/18/22/26% εκτός και αν έχει δεχτεί ζημιά από εχθρικό Ήρωα ή πύργο τα τελευταία 5 δευτ.\nΕνεργή: Ο Τίμο τρέχει γρήγορα αποκτώντας 20/28/36/44/52% Ταχύτητα Κίνησης για 3 δευτ. Αυτό το μπόνους δεν χάνεται αν δεχτεί χτύπημα.",
+            "markup": "<mainText><spellPassive>Παθητική: </spellPassive>Η <speed>Ταχύτητα Κίνησης</speed> του Τίμο αυξάνεται κατά <number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> εκτός και αν έχει δεχτεί ζημιά από εχθρικό Ήρωα ή πύργο τα τελευταία <number of=\"PassiveCooldownOnDamageTaken\">5</number> δευτ.<br><br><spellActive>Ενεργή: </spellActive>Ο Τίμο τρέχει γρήγορα αποκτώντας <speed><number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> Ταχύτητα Κίνησης</speed> για <number of=\"ActiveMoveSpeedBuffDuration\">3</number> δευτ. Αυτό το μπόνους δεν χάνεται αν δεχτεί χτύπημα.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Παθητική Ταχύτητα Κίνησης",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Ενεργή Ταχύτητα Κίνησης",
+                    "text": "20/28/36/44/52%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TeemoE",
+            "name": "Τοξική Βολή",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_poisoneddart.png",
+            "ranks": 5,
+            "range": [
+                680
+            ],
+            "summary": "Κάθε επίθεση του Τίμο δηλητηριάζει τον στόχο, προκαλώντας ζημιά κατά το χτύπημα και σταδιακά με την πάροδο του χρόνου.",
+            "description": "Οι βασικές επιθέσεις του Τίμο δηλητηριάζουν τον στόχο τους και προκαλούν 10/20/30/40/50 (+30% Ισχύος Ικανότητας) Μαγική Ζημιά κατά το χτύπημα και 6/12/18/24/30 (+10% Ισχύος Ικανότητας)Μαγική Ζημιά κάθε δευτ. για 4 δευτ.",
+            "markup": "Οι βασικές επιθέσεις του Τίμο δηλητηριάζουν τον στόχο τους και προκαλούν <magicDamage><number of=\"ImpactCalculatedDamage\">10/20/30/40/50 (+30% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> κατά το χτύπημα και <magicDamage><number of=\"TickCalculatedDamage\">6/12/18/24/30 (+10% Ισχύος Ικανότητας)</number>Μαγική Ζημιά</magicDamage> κάθε δευτ. για <number of=\"PoisonDuration\">4</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά σύγκρουσης",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Ζημιά ανά δευτερόλεπτο",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "MonsterMod": [
+                    1.45
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "10/20/30/40/50 (+30% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% Ισχύος Ικανότητας",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% Ισχύος Ικανότητας",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Attack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Crit",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TeemoR",
+            "name": "Δηλητηριώδης Παγίδα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_archersmark.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                75,
+                100,
+                125
+            ],
+            "costText": "75/100/125 Μάνα",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                35,
+                31,
+                27
+            ],
+            "range": [
+                230
+            ],
+            "summary": "Ο Τίμο τοποθετεί μια εκρηκτική δηλητηριώδη παγίδα χρησιμοποιώντας ένα από τα μανιτάρια που έχει στο σακίδιο του. Αν κάποιος εχθρός πατήσει στην παγίδα, αυτή απελευθερώνει ένα δηλητηριώδες νέφος που επιβραδύνει τους εχθρούς και προκαλεί ζημιά με την πάροδο του χρόνου.",
+            "description": "Ο Τίμο φυτεύει μια μανιταροπαγίδα που ανατινάζεται όταν κάποιος πατήσει επάνω της. Οι παγίδες Επιβραδύνουν κατά 30/40/50% και προκαλούν 200/325/450 (+50% Ισχύος Ικανότητας) Μαγική Ζημιά μέσα σε 4 δευτ. Οι εχθροί αποκαλύπτονται για το ίδιο χρονικό διάστημα.\nΟι παγίδες διαρκούν 10 λεπτά και είναι αόρατες. Αυτή η ικανότητα έχει 3 φορτίσεις (ανανέωση κάθε35/31/27 δευτ.)",
+            "markup": "Ο Τίμο φυτεύει μια μανιταροπαγίδα που ανατινάζεται όταν κάποιος πατήσει επάνω της. Οι παγίδες <status>Επιβραδύνουν</status> κατά <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> και προκαλούν <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> μέσα σε <number of=\"DebuffDuration\">4</number> δευτ. Οι εχθροί αποκαλύπτονται για το ίδιο χρονικό διάστημα.<br><br>Οι παγίδες διαρκούν <number of=\"MushroomDuration\">10</number> λεπτά και είναι αόρατες. Αυτή η ικανότητα έχει 3 φορτίσεις (ανανέωση κάθε35/31/27 δευτ.)",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "75/100/125"
+                },
+                {
+                    "name": "Αναπλήρωση Πυρομαχικών",
+                    "text": "35/31/27"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxAmmo": [
+                    3
+                ],
+                "MushroomDuration": [
+                    10
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                230
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Ζημιά σε Βάθος Χρόνου",
+        "Απόκρυψη"
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1300
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1300
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

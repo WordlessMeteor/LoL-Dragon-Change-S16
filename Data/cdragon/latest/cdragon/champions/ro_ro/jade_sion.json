@@ -1,0 +1,583 @@
+{
+    "id": 60014,
+    "alias": "Jade_Sion",
+    "name": "Sion",
+    "title": "campionul neînsuflețit",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60014.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 58.7075,
+        "attackDamagePerLevel": 3.1875,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.63,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 507,
+        "healthPerLevel": 104,
+        "healthRegen": 1.77,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SionPassive",
+            "name": "Fără durere",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_feelnopain.png",
+            "ranks": 1,
+            "summary": "Sion are șanse să ignore o parte din daune la fiecare atac suferit.",
+            "description": "Sion are 40% șanse de a reduce daunele din atac suferite cu 30/40/50 (Nivel 1/7/13).",
+            "markup": "Sion are <number of=\"PassiveBlockChance\" unit=\"%\">40%</number> șanse de a reduce <physicalDamage>daunele din atac</physicalDamage> suferite cu <number of=\"{6c3efacf}\">30/40/50 (Nivel 1/7/13)</number>.",
+            "values": {
+                "PassiveBlockChance": [
+                    40
+                ]
+            },
+            "formulas": {
+                "{6c3efacf}": {
+                    "text": "30/40/50 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SionQ",
+            "name": "Privire ascunsă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_crypticgaze.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Privirea lui Sion terifiază inamic, provocându-i daune și amețindu-l.",
+            "description": "Sion lovește un inamic, provocându-i 70/125/180/240/300 (+90% AP) daune magice și amețindu-l timp de 1.5 secunde.",
+            "markup": "Sion lovește un inamic, provocându-i <magicDamage><number of=\"TotalDamage\">70/125/180/240/300 (+90% AP)</number> daune magice</magicDamage> și <status>amețindu-l</status> timp de <number of=\"StunDuration\">1.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/125/180/240/300"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    125,
+                    180,
+                    240,
+                    300
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/125/180/240/300 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                125,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SionQ",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SionW",
+            "name": "Mângâierea morții",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_deathscaress.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mană",
+            "range": [
+                100
+            ],
+            "summary": "Sion se înconjoară cu un scut care absoarbe daune. Dacă scutul nu este distrus, va exploda și va provoca daune inamicilor din jur. Sion poate reactiva abilitatea pentru a detona scutul mai devreme.",
+            "description": "Sion se înconjoară cu un scut care absoarbe 100/150/200/250/300 (+90% AP) daune. Dacă scutul nu este distrus, va exploda după 10 secunde, provocându-le 100/150/200/250/300 (+90% AP) daune magice inamicilor din apropiere.\nRefolosește abilitatea după 4 secunde pentru a detona manual scutul.",
+            "markup": "Sion se înconjoară cu un scut care absoarbe <shield><number of=\"TotalShield\">100/150/200/250/300 (+90% AP)</number> daune</shield>. Dacă scutul nu este distrus, va exploda după <number of=\"ShieldDuration\">10</number> secunde, provocându-le <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% AP)</number> daune magice</magicDamage> inamicilor din apropiere.<br><br><recast>Refolosește</recast> abilitatea după <number of=\"RecastDelay\">4</number> secunde pentru a detona manual scutul.",
+            "levelUp": [
+                {
+                    "name": "Valoarea scutului",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Damage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "RecastDelay": [
+                    4
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/150/200/250/300 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SionE",
+            "name": "Turbare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_spiritrage.png",
+            "ranks": 5,
+            "costText": "Costă 6/8/10/12/14 viață per atac",
+            "summary": "Când e activă, Sion primește, la fiecare atac de bază, daune din atac în schimbul unei cantități de viață. În plus, își mărește viața maximă în mod permanent de fiecare dată când ucide o unitate.",
+            "description": "La activare: daunele din atac ale lui Sion cresc cu 25/35/45/55/65 și acesta primește permanent 1/1.5/2/2.5/3 viață maximă per ucidere. Acest bonus se dublează în cazul campionilor, minionilor mari și monștrilor mari.\nViață primită în total: +@f1@",
+            "markup": "<toggle>La activare: </toggle><physicalDamage>daunele din atac</physicalDamage> ale lui Sion cresc cu <number of=\"BonusDamage\">25/35/45/55/65</number> și acesta primește permanent <scaleHealth><number of=\"HPGainReduced\">1/1.5/2/2.5/3</number> viață maximă</scaleHealth> per ucidere. Acest bonus se dublează în cazul campionilor, minionilor mari și monștrilor mari.<br><br><scaleHealth>Viață primită în total: +@f1@</scaleHealth>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Viață per ucidere",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Cost de viață",
+                    "text": "6/8/10/12/14"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "HPGainBase": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "HPGainReduced": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "HealthCost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ]
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SionR",
+            "name": "Canibalism",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_cannibalism.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                100
+            ],
+            "summary": "Sion consumă o parte din forța vitală a inamicilor săi la fiecare atac, sorbind viața în folosul propriu și al aliaților din apropiere. Mirosul cărnii face sângele lui Sion să fiarbă în vene, mărindu-i viteza de atac.",
+            "description": "Sion primește 50/75/100% furt de viață și 50% viteză de atac timp de 20 secunde. În plus, atacurile de bază ale lui Sion vindecă aliații din jur în valoare de 25/37.5/50% din daunele provocate.",
+            "markup": "Sion primește <lifeSteal><number of=\"LifestealPercent\" times=\"100\" unit=\"%\">50/75/100%</number> furt de viață</lifeSteal> și <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">50%</number> viteză de atac</attackSpeed> timp de <number of=\"BuffDuration\">20</number> secunde. În plus, atacurile de bază ale lui Sion <healing>vindecă</healing> aliații din jur în valoare de <number of=\"HealPercent\" times=\"100\" unit=\"%\">25/37.5/50%</number> din daunele provocate.",
+            "levelUp": [
+                {
+                    "name": "Vindecare aliat",
+                    "text": "25/37.5/50%"
+                },
+                {
+                    "name": "Furt de viață",
+                    "text": "50/75/100%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    20
+                ],
+                "HealPercent": [
+                    0.25,
+                    0.375,
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.5,
+                    0.75,
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Rezistent",
+        "Controlul maselor"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SionBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SionCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower2",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

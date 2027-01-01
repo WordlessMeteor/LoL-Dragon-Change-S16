@@ -1,0 +1,690 @@
+{
+    "id": 60077,
+    "alias": "Jade_Udyr",
+    "name": "우디르",
+    "title": "야수의 혼",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60077.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 18.75,
+        "armorPerLevel": 4,
+        "attackDamage": 56.11,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.67,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 526,
+        "healthPerLevel": 99,
+        "healthRegen": 1.64,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 30,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_UdyrPassive",
+            "name": "원숭이의 민첩성",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_p.png",
+            "ranks": 1,
+            "summary": "태세 변환 시 잠시 중첩되는 공격 속도 및 이동 속도를 얻습니다.",
+            "description": "우디르가 태세 변환 시 5초 동안 10%의 공격 속도와 5의 이동 속도를 얻습니다. 이 효과는 최대 3회 중첩됩니다.",
+            "markup": "우디르가 태세 변환 시 <number of=\"StackDuration\">5</number>초 동안 <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">10%</number>의 공격 속도</attackSpeed>와 <speed><number of=\"MoveSpeedPerStack\">5</number>의 이동 속도</speed>를 얻습니다. 이 효과는 최대 <number of=\"MaxStacks\">3</number>회 중첩됩니다.",
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.1
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "MoveSpeedPerStack": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_UdyrQ",
+            "name": "호랑이 태세",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 마나",
+            "range": [
+                600
+            ],
+            "summary": "우디르가 공격 속도를 얻습니다. 호랑이 태세에서는 기본 공격 시 추가 피해를 입히고, 처음 기본 공격을 가하면 상처를 남깁니다.",
+            "description": "태세: 우디르의 기본 공격이 115% 공격력의 물리 피해를 입힙니다. 처음 기본 공격을 가하면 2초에 걸쳐 30/80/130/180/230 (+120/130/140/150/160% 공격력)의 물리 피해를 추가로 입힙니다.\n사용 시: 우디르가 5초 동안 30/40/50/60/70%의 공격 속도를 얻습니다.",
+            "markup": "<spellPassive>태세:</spellPassive> 우디르의 기본 공격이 <physicalDamage><number of=\"TotalAttackDamage\">115% 공격력</number>의 물리 피해</physicalDamage>를 입힙니다. 처음 기본 공격을 가하면 <number of=\"DotDuration\">2</number>초에 걸쳐 <physicalDamage><number of=\"TotalDamage\">30/80/130/180/230 (+120/130/140/150/160% 공격력)</number>의 물리 피해</physicalDamage>를 추가로 입힙니다.<br><br><spellActive>사용 시:</spellActive> 우디르가 <number of=\"AttackSpeedDuration\">5</number>초 동안 <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/40/50/60/70%</number>의 공격 속도</attackSpeed>를 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "30/80/130/180/230"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "30/40/50/60/70%"
+                },
+                {
+                    "name": "공격력 성장",
+                    "text": "120/130/140/150/160%"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5,
+                    1.6
+                ],
+                "AttackSpeed": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    30,
+                    80,
+                    130,
+                    180,
+                    230
+                ],
+                "BonusHitADRatio": [
+                    0.15
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BonusHitDamage": {
+                    "text": "15% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "15% 공격력",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackDamage": {
+                    "text": "115% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "115% 공격력",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/80/130/180/230 (+120/130/140/150/160% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                80,
+                                130,
+                                180,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120/130/140/150/160% 공격력",
+                            "values": [
+                                1.2,
+                                1.3,
+                                1.4,
+                                1.5,
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_UdyrW",
+            "name": "거북이 태세",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_w.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 마나",
+            "range": [
+                600
+            ],
+            "summary": "우디르가 보호막을 얻습니다. 거북이 태세에서는 생명력 흡수를 획득합니다.",
+            "description": "태세: 우디르가 10/12/14/16/18%의 생명력 흡수를 얻습니다.\n사용 시: 우디르가 5초 동안 60/100/140/180/220 (+50% 주문력)의 보호막을 얻습니다.",
+            "markup": "<spellPassive>태세:</spellPassive> 우디르가 <healing><number of=\"LifeSteal\" times=\"100\" unit=\"%\">10/12/14/16/18%</number>의 생명력 흡수</healing>를 얻습니다.<br><br><spellActive>사용 시:</spellActive> 우디르가 <number of=\"ShieldDuration\">5</number>초 동안 <shield><number of=\"TotalShield\">60/100/140/180/220 (+50% 주문력)</number>의 보호막</shield>을 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "마나 소모량",
+                    "text": "47/44/41/38/35"
+                },
+                {
+                    "name": "보호막 흡수량",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "생명력 흡수",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseShield": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ],
+                "LifeSteal": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "60/100/140/180/220 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_UdyrE",
+            "name": "곰 태세",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_e.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 마나",
+            "range": [
+                600
+            ],
+            "summary": "우디르가 이동 속도를 얻고 유닛과 충돌하지 않게 됩니다. 곰 태세에서는 기본 공격 시 적을 기절시킵니다.",
+            "description": "태세: 우디르의 기본 공격이 대상을 1초 동안 기절시킵니다. 각각의 적은 5초에 한 번씩만 기절시킬 수 있습니다.\n사용 시: 우디르가 2/2.25/2.5/2.75/3초 동안 15/20/25/30/35%의 이동 속도를 얻고 유체화 상태가 됩니다.",
+            "details": "유체화 상태인 유닛은 다른 유닛과 충돌하지 않습니다.",
+            "markup": "<spellPassive>태세:</spellPassive> 우디르의 기본 공격이 대상을 <number of=\"StunDuration\">1</number>초 동안 <status>기절</status>시킵니다. 각각의 적은 <number of=\"StunLockout\">5</number>초에 한 번씩만 <status>기절</status>시킬 수 있습니다.<br><br><spellActive>사용 시:</spellActive> 우디르가 <number of=\"MoveSpeedDuration\">2/2.25/2.5/2.75/3</number>초 동안 <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>의 이동 속도</speed>를 얻고 <status>유체화</status> 상태가 됩니다.",
+            "levelUp": [
+                {
+                    "name": "이동 속도",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "지속시간",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "GlobalCooldown": [
+                    1.5
+                ],
+                "LungeSpeedMultiplier": [
+                    1.5
+                ],
+                "MoveSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MoveSpeedDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "StunLockout": [
+                    5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_UdyrR",
+            "name": "불사조 태세",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_r.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 마나",
+            "range": [
+                600
+            ],
+            "summary": "우디르가 주변 적을 불태웁니다. 불사조 태세에서는 첫 기본 공격을 가할 때와 이후 수차례의 기본 공격을 가할 때마다 불길을 내뿜습니다.",
+            "description": "태세: 우디르가 첫 기본 공격 및 이후에 3회의 기본 공격을 가할 때마다 전방의 적을 불태워, 40/80/120/160/200 (+45% 주문력)의 마법 피해를 입힙니다.\n사용 시: 우디르가 5초 동안 주변 적을 불태워, 1초마다 15/25/35/45/55 (+25% 주문력)의 마법 피해를 입힙니다. (총 75/125/175/225/275 (+125% 주문력)의 마법 피해)",
+            "markup": "<spellPassive>태세:</spellPassive> 우디르가 첫 기본 공격 및 이후에 <number of=\"AttacksPerCone\">3</number>회의 기본 공격을 가할 때마다 전방의 적을 불태워, <magicDamage><number of=\"ConeDamage\">40/80/120/160/200 (+45% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><spellActive>사용 시:</spellActive> 우디르가 <number of=\"AuraDuration\">5</number>초 동안 주변 적을 불태워, <number of=\"AuraTickInterval\">1</number>초마다 <magicDamage><number of=\"DamagePerTick\">15/25/35/45/55 (+25% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. (총 <magicDamage><number of=\"{977dbd13}\">75/125/175/225/275 (+125% 주문력)</number>의 마법 피해</magicDamage>)",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "초당 피해량",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "AttacksPerCone": [
+                    3
+                ],
+                "AuraAPRatio": [
+                    1.25
+                ],
+                "AuraDuration": [
+                    5
+                ],
+                "AuraRadius": [
+                    325
+                ],
+                "AuraTickInterval": [
+                    1
+                ],
+                "BaseAuraDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "BaseConeDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "ConeAPRatio": [
+                    0.45
+                ],
+                "ConeAngle": [
+                    24.76
+                ],
+                "ConeRange": [
+                    625
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "ConeDamage": {
+                    "text": "40/80/120/160/200 (+45% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 주문력",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTick": {
+                    "text": "15/25/35/45/55 (+25% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 주문력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{977dbd13}": {
+                    "text": "75/125/175/225/275 (+125% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 주문력",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "기본 공격",
+        "내구성"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_UdyrBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_UdyrBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UdyrBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

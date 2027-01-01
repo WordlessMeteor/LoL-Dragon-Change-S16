@@ -1,0 +1,792 @@
+{
+    "id": 60082,
+    "alias": "Jade_Mordekaiser",
+    "name": "Мордекайзер",
+    "title": "Мастер металла",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60082.png",
+    "resource": "Щит",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 501,
+        "healthPerLevel": 80,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 120,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MordekaiserPassive",
+            "name": "Железный человек",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_ironman.png",
+            "ranks": 1,
+            "summary": "Доля нанесенного урона от умений преобразуется во временный щит, поглощающий урон.",
+            "description": "Мордекайзер преобразует 35% наносимого урона от его умений во временный щит (макс. прочность 120–630 (Уровень 1–18)). Щит ослабевает на 3.6–18.9 (Уровень 1–18) в секунду.",
+            "details": "Эффективность против миньонов – 17.5%.",
+            "markup": "Мордекайзер преобразует <number of=\"SiphonValue\" times=\"100\" unit=\"%\">35%</number> наносимого урона от его умений во временный <shield>щит (макс. прочность <number of=\"MaxShield\">120–630 (Уровень 1–18)</number>)</shield>. Щит ослабевает на <number of=\"{d4885602}\">3.6–18.9 (Уровень 1–18)</number> в секунду.",
+            "values": {
+                "Decay": [
+                    0.03
+                ],
+                "MinionSiphon": [
+                    0.175
+                ],
+                "SiphonValue": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MaxShield": {
+                    "text": "120–630 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                150,
+                                180,
+                                210,
+                                240,
+                                270,
+                                300,
+                                330,
+                                360,
+                                390,
+                                420,
+                                450,
+                                480,
+                                510,
+                                540,
+                                570,
+                                600,
+                                630
+                            ]
+                        }
+                    ]
+                },
+                "{d4885602}": {
+                    "text": "3.6–18.9 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.6,
+                                4.5,
+                                5.4,
+                                6.3,
+                                7.2,
+                                8.1,
+                                9,
+                                9.9,
+                                10.8,
+                                11.7,
+                                12.6,
+                                13.5,
+                                14.4,
+                                15.3,
+                                16.2,
+                                17.1,
+                                18,
+                                18.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MordekaiserQ",
+            "name": "Гремящая палица",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisermaceofspades.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "25/32/39/46/53 здоровья",
+            "range": [
+                25000
+            ],
+            "summary": "Следующая автоатака Мордекайзера настолько мощна, что расходится, поражая еще 3 цели поблизости и нанося урон плюс доп. урон. Если поражается только 1 цель, она получит доп. урон.",
+            "description": "Следующая автоатака Мордекайзера настолько мощна, что расходится, поражая еще 3 цели поблизости и нанося 80/110/140/170/200 (+100% доп. силы атаки) (+40% доп. силы умений) ед. маг. урона.\nЕсли поражается только 1 цель, вместо этого она получит 132/181.5/231/280.5/330 (+165% доп. силы атаки) (+66% доп. силы умений) ед. маг. урона.",
+            "markup": "Следующая автоатака Мордекайзера настолько мощна, что расходится, поражая еще 3 цели поблизости и нанося <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% доп. силы атаки) (+40% доп. силы умений)</number> ед. маг. урона</magicDamage>.<br><br>Если поражается только 1 цель, вместо этого она получит <magicDamage><number of=\"{a650e555}\">132/181.5/231/280.5/330 (+165% доп. силы атаки) (+66% доп. силы умений)</number> ед. маг. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Затраты здоровья",
+                    "text": "25/32/39/46/53"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "HealthCost": [
+                    25,
+                    32,
+                    39,
+                    46,
+                    53
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+100% доп. силы атаки) (+40% доп. силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "40% доп. силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a650e555}": {
+                    "text": "132/181.5/231/280.5/330 (+165% доп. силы атаки) (+66% доп. силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                132,
+                                181.5,
+                                231,
+                                280.5,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% доп. силы атаки",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "66% доп. силы умений",
+                            "values": [
+                                0.66
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserQ_Charge",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MordekaiserW",
+            "name": "Ползущая смерть",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisercreepingdeath.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "costText": "26/32/38/44/50 здоровья",
+            "range": [
+                750
+            ],
+            "summary": "Мордекайзер создает вокруг союзника защитное облако из кусков металла, повышающее броню и сопр. магии и наносящее период. урон врагам в нем.",
+            "description": "На 6 сек. создает вокруг союзника защитное облако из кусков металла, давая ему 10/15/20/25/30 брони и 10/15/20/25/30 сопр. магии и за время действия нанося врагам поблизости 144/228/312/396/480 (+120% силы умений) ед. маг. урона.",
+            "markup": "На <number of=\"Duration\">6</number> сек. создает вокруг союзника защитное облако из кусков металла, давая ему <scaleArmor><number of=\"DefenseStats\">10/15/20/25/30</number> брони</scaleArmor> и <scaleMR><number of=\"DefenseStats\">10/15/20/25/30</number> сопр. магии</scaleMR> и за время действия нанося врагам поблизости <magicDamage><number of=\"TotalDamage\">144/228/312/396/480 (+120% силы умений)</number> ед. маг. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "144/228/312/396/480"
+                },
+                {
+                    "name": "Броня и сопротивление магии",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Затраты здоровья",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    144,
+                    228,
+                    312,
+                    396,
+                    480
+                ],
+                "DefenseStats": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthCost": [
+                    26,
+                    32,
+                    38,
+                    44,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "144/228/312/396/480 (+120% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                144,
+                                228,
+                                312,
+                                396,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% силы умений",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserW",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_MordekaiserWCast",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MordekaiserE",
+            "name": "Область поражения",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisersiphonofdestruction.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "costText": "24/36/48/60/72 здоровья",
+            "range": [
+                700
+            ],
+            "summary": "Мордекайзер наносит урон врагам в конусе перед ним.",
+            "description": "Мордекайзер наносит 70/115/160/205/250 (+60% силы умений) ед. маг. урона врагам в конусе перед ним.",
+            "markup": "Мордекайзер наносит <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% силы умений)</number> ед. маг. урона врагам в конусе перед ним.</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Затраты здоровья",
+                    "text": "24/36/48/60/72"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "HealthCost": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.32,
+            "castRange": [
+                700
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MordekaiserR",
+            "name": "Дети могилы",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                850
+            ],
+            "summary": "Мордекайзер проклинает врага, крадя часть его здоровья (сразу и в течение некоторого срока). Если цель погибает во время действия проклятия, ее душа попадает в рабство и следует за Мордекайзером в виде призрака в течение 30 сек.",
+            "description": "Мордекайзер крадет 24/29/34% (+4% / 100 силы умений) макс. здоровья выбранного целью чемпиона в виде маг. урона.\nЕсли цель погибает во время действия проклятия, ее душа попадает в рабство и следует за Мордекайзером в виде призрака в течение 30 сек. Мордекайзер получает 20% от его силы умений и силы атаки, показатели призрака растут.",
+            "details": "Изнач. доля урона – 50%, а 50% наносится в течение 10 сек.\nПризраком можно управлять, удерживая клавишу Alt и используя ПКМ или повторно активировав это умение.",
+            "markup": "Мордекайзер крадет <magicDamage><number of=\"TotalDamage\" unit=\"%\">24/29/34% (+4% / 100 силы умений)</number> макс. здоровья выбранного целью чемпиона в виде маг. урона</magicDamage>.<br><br>Если цель погибает во время действия проклятия, ее душа попадает в рабство и следует за Мордекайзером в виде призрака в течение <number of=\"GhostDuration\">30</number> сек. Мордекайзер получает 20% от его <magicDamage>силы умений</magicDamage> и <physicalDamage>силы атаки, показатели призрака растут</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Похищаемое здоровье",
+                    "text": "24/29/34%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "AdditionalArmor": [
+                    4
+                ],
+                "CloneADRatio": [
+                    0.75
+                ],
+                "CloneAPRatio": [
+                    0.75
+                ],
+                "DOTPercent": [
+                    0.5
+                ],
+                "DamageBasePercent": [
+                    24,
+                    29,
+                    34
+                ],
+                "GhostDuration": [
+                    30
+                ],
+                "InhibitorMultiplier": [
+                    1.75
+                ],
+                "InitialPercent": [
+                    0.5
+                ],
+                "StatMultiplier": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TickDamage": {
+                    "text": "1.2/1.45/1.7 (+0.2% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2,
+                                1.45,
+                                1.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.2% силы умений",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "24/29/34 (+4% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                29,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% силы умений",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "{034055fb}": {
+                    "text": "12/14.5/17 (+2% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% силы умений",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{8eed1af7}": {
+                    "text": "12/14.5/17 (+2% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% силы умений",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{d80a3bd9}": {
+                    "text": "1200/1450/1700% макс. здоровья цели (+2% силы умений × макс. здоровья цели)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "2% силы умений × макс. здоровья цели",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1200/1450/1700% макс. здоровья цели",
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_MordekaiserR_Guide",
+                    "name": "Приказ Детям могилы",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg_r.png",
+                    "ranks": 3,
+                    "range": [
+                        20000
+                    ],
+                    "summary": "Мордекайзер проклинает врага, крадя часть его здоровья (сразу и в течение некоторого срока). Если цель погибает во время действия проклятия, ее душа попадает в рабство и следует за Мордекайзером в виде призрака в течение 30 сек.",
+                    "description": "Приказывает призраку переместиться в указанную точку или атаковать выбранного целью врага.\nПризрак следует за Мордекайзером 30 сек. Мордекайзер получает 20% от его силы умений и силы атаки.\nПризраком также можно управлять с помощью Alt + ПКМ.",
+                    "markup": "<mainText>Приказывает призраку переместиться в указанную точку или атаковать выбранного целью врага.<br><br>Призрак следует за Мордекайзером 30 сек. Мордекайзер получает 20% от его силы умений и силы атаки.<br><br><font color='#99FF99'>Призраком также можно управлять с помощью Alt + ПКМ.</font></mainText>",
+                    "levelUp": [
+                        {
+                            "name": "Перезарядка",
+                            "text": "0"
+                        }
+                    ],
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                850
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Дуэлянт",
+        "Стаб. урон"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MordekaiserBasicAttack",
+            "probability": 1.2,
+            "castTime": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MordekaiserBasicAttack2",
+            "castTime": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

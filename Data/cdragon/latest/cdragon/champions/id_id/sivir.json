@@ -1,0 +1,890 @@
+{
+    "id": 15,
+    "alias": "Sivir",
+    "name": "Sivir",
+    "title": "the Battle Mistress",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 104,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SivirPassive",
+            "name": "Fleet of Foot",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_passive.png",
+            "ranks": 1,
+            "summary": "Sivir mendapatkan burst Move Speed singkat ketika menyerang champion musuh.",
+            "description": "Serangan dan Ability Sivir memberi dia burst 55/60/65/70/75 (Level 1/6/11/16/18) Move Speed Sementara selama 1.5 detik ketika memberikan damage ke champion musuh.",
+            "markup": "Serangan dan Ability Sivir memberi dia burst <speed><number of=\"FlatMS\">55/60/65/70/75 (Level 1/6/11/16/18)</number> Move Speed Sementara</speed> selama <number of=\"HasteDuration\">1.5</number> detik ketika memberikan damage ke champion musuh.<br>",
+            "values": {
+                "HasteDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatMS": {
+                    "text": "55/60/65/70/75 (Level 1/6/11/16/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                65,
+                                65,
+                                65,
+                                65,
+                                65,
+                                70,
+                                70,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SivirQ",
+            "name": "Boomerang Blade",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Sivir melempar crossblade seperti bumerang, menghasilkan damage sepanjang jalan.",
+            "description": "Sivir melempar crossblade seperti bumerang, menghasilkan 60/85/110/135/160 (+60% AP) (+70% AD bonus) (+24/34/44/54/64 × critical strike chance) (+24% AP × critical strike chance) (+28% AD bonus × critical strike chance) ke semua musuh yang terkena. Jika mengenai non-champion, damage pada target berikutnya akan berkurang ke minimum 40%.",
+            "details": "Penurunan damage direset ketika serangan kembali.\nDamage meningkat sesuai Critical Strike Chance dan Critical Strike Damage dengan efektivitas 40%.\nWaktu cast berkurang sesuai Attack Speed",
+            "markup": "Sivir melempar crossblade seperti bumerang, menghasilkan <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% AP) (+70% AD bonus) (+24/34/44/54/64 × critical strike chance) (+24% AP × critical strike chance) (+28% AD bonus × critical strike chance)</number></physicalDamage> ke semua musuh yang terkena. Jika mengenai non-champion, damage pada target berikutnya akan berkurang ke minimum <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Biaya Mana",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "CritRatio": [
+                    0.4
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.15
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.5
+                ],
+                "QBaseCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritScaling": {
+                    "text": "40% × critical strike chance",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "40% × critical strike chance",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PreCritDamage": {
+                    "text": "60/85/110/135/160 (+60% AP) (+70% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% AD bonus",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% AP) (+70% AD bonus) (+24/34/44/54/64 × critical strike chance) (+24% AP × critical strike chance) (+28% AD bonus × critical strike chance)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-24% AP × critical strike chance",
+                            "values": [
+                                -0.24
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "48% AP × critical strike chance",
+                            "values": [
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% AD bonus",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-28% AD bonus × critical strike chance",
+                            "values": [
+                                -0.28
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "56% AD bonus × critical strike chance",
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-24/-34/-44/-54/-64 × critical strike chance",
+                            "values": [
+                                -24,
+                                -34,
+                                -44,
+                                -54,
+                                -64
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "48/68/88/108/128 × critical strike chance",
+                            "values": [
+                                24,
+                                34,
+                                44,
+                                54,
+                                64
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/85/110/135/160 (+80% AP) (+70% AD bonus) (+24/34/44/54/64 × critical strike chance) (+32% AP × critical strike chance) (+28% AD bonus × critical strike chance)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-32% AP × critical strike chance",
+                                    "values": [
+                                        -0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "64% AP × critical strike chance",
+                                    "values": [
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% AD bonus",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-28% AD bonus × critical strike chance",
+                                    "values": [
+                                        -0.28
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "56% AD bonus × critical strike chance",
+                                    "values": [
+                                        0.28
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-24/-34/-44/-54/-64 × critical strike chance",
+                                    "values": [
+                                        -24,
+                                        -34,
+                                        -44,
+                                        -54,
+                                        -64
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "48/68/88/108/128 × critical strike chance",
+                                    "values": [
+                                        24,
+                                        34,
+                                        44,
+                                        54,
+                                        64
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir melempar crossblade seperti bumerang, menghasilkan 60/85/110/135/160 (+80% AP) (+70% AD bonus) (+24/34/44/54/64 × critical strike chance) (+32% AP × critical strike chance) (+28% AD bonus × critical strike chance) ke semua musuh yang terkena. Jika mengenai non-champion, damage pada target berikutnya akan berkurang ke minimum 40%.",
+                    "markup": "Sivir melempar crossblade seperti bumerang, menghasilkan <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+80% AP) (+70% AD bonus) (+24/34/44/54/64 × critical strike chance) (+32% AP × critical strike chance) (+28% AD bonus × critical strike chance)</number></physicalDamage> ke semua musuh yang terkena. Jika mengenai non-champion, damage pada target berikutnya akan berkurang ke minimum <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SivirQMissile",
+                    "speed": 1450,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SivirW",
+            "name": "Ricochet",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Sejumlah basic attack Sivir berikutnya mendapatkan attack speed tambahan dan memantul ke sekitar target, menghasilkan damage yang berkurang ketika memantul.",
+            "description": "Untuk 4 detik berikutnya, Sivir mendapatkan 20/25/30/35/40% Attack Speed dan auto attack-nya meningkat menambahkan pantulan ke musuh di sekitar menghasilkan 40/42.5/45/47.5/50% AD physical damage setiap pantulan hingga 8 pantulan.\nPantulan tersebut berupa critical strike jika serangan awalnya critical.",
+            "details": "Pantulan mengutamakan target baru sebelum kembali ke target yang sudah kena sebelumnya. Hanya bisa mengenai target maksimum dua kali.\nPantulan menghasilkan 65% damage ke minion.\nAbility ini langsung membunuh minion Health rendah.",
+            "markup": "Untuk <number of=\"BuffDuration\">4</number> detik berikutnya, Sivir mendapatkan <attackSpeed><number of=\"RicochetAttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> Attack Speed</attackSpeed> dan auto attack-nya meningkat menambahkan pantulan ke musuh di sekitar menghasilkan <physicalDamage><number of=\"BounceDamage\">40/42.5/45/47.5/50% AD</number> physical damage</physicalDamage> setiap pantulan hingga <number of=\"MaxBounces\">8</number> pantulan.<br><br>Pantulan tersebut berupa critical strike jika serangan awalnya critical.",
+            "levelUp": [
+                {
+                    "name": "Attack Speed",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Rasio Total AD",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "BounceADRatio": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "BounceAttacks": [
+                    3
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "MaxBounces": [
+                    8
+                ],
+                "MinionDamageMod": [
+                    0.65
+                ],
+                "RicochetAttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BounceDamage": {
+                    "text": "40/42.5/45/47.5/50% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/42.5/45/47.5/50% AD",
+                            "values": [
+                                0.4,
+                                0.425,
+                                0.45,
+                                0.475,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FirstTargetDamage": {
+                    "text": "100% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "420/440/460/480/500% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "420/440/460/480/500% AD",
+                            "values": [
+                                4.2,
+                                4.4,
+                                4.6,
+                                4.8,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "SivirE",
+            "name": "Spell Shield",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Membuat barrier magic yang menahan satu cast ability musuh kepada Sivir. Dia menerima health dan burst movement speed jika spell ditahan.",
+            "description": "Sivir membuat barrier magic selama 1.5 detik yang menahan Ability musuh. Jika ability ditahan, Sivir memulihkan 60/65/70/75/80% AD (+50% AP) health dan mengaktifkan Fleet of Foot.",
+            "details": "Shield ini menahan Ability champion dan item.",
+            "markup": "Sivir membuat barrier magic selama <number of=\"SpellShieldDuration\">1.5</number> detik yang menahan Ability musuh. Jika ability ditahan, Sivir memulihkan <healing><number of=\"TotalHeal\">60/65/70/75/80% AD (+50% AP)</number> health</healing> dan mengaktifkan Fleet of Foot.",
+            "levelUp": [
+                {
+                    "name": "Rasio Total AD",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "24/22.5/21/19.5/18"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.5
+                ],
+                "HealRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "SpellShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "60/65/70/75/80% AD (+50% AP)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/65/70/75/80% AD",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "60/65/70/75/80% AD (+120% AP)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "60/65/70/75/80% AD",
+                                    "values": [
+                                        0.6,
+                                        0.65,
+                                        0.7,
+                                        0.75,
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% AP",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir membuat barrier magic selama 1.5 detik yang menahan Ability musuh. Jika ability ditahan, Sivir memulihkan 60/65/70/75/80% AD (+120% AP) health dan mengaktifkan Fleet of Foot.",
+                    "markup": "Sivir membuat barrier magic selama <number of=\"SpellShieldDuration\">1.5</number> detik yang menahan Ability musuh. Jika ability ditahan, Sivir memulihkan <healing><number of=\"TotalHeal\">60/65/70/75/80% AD (+120% AP)</number> health</healing> dan mengaktifkan Fleet of Foot."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SivirR",
+            "name": "On The Hunt",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Sivir memimpin sekutu dalam combat, memberi mereka lonjakan Move Speed untuk sesaat. Selain itu, Serangan Sivir mengurangi cooldown spell-nya.",
+            "description": "Sivir mengumpulkan sekutu di sekitar, memberi mereka 20/25/30% Move Speed selama 8/10/12 detik.\nSerangan Sivir ke champion saat On The Hunt akan mengurangi cooldown ability dasarnya sebanyak 0.5 detik.\nTakedown pada musuh yang baru saja terkena damage akan memperbarui durasi hunt.",
+            "markup": "Sivir mengumpulkan sekutu di sekitar, memberi mereka <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">20/25/30%</number> Move Speed</speed> selama <number of=\"UltDuration\">8/10/12</number> detik.<br><br>Serangan Sivir ke champion saat On The Hunt akan mengurangi cooldown ability dasarnya sebanyak <number of=\"AttackCooldownRefund\">0.5</number> detik.<br><br>Takedown pada musuh yang baru saja terkena damage akan memperbarui durasi hunt.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Move Speed Maksimum",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "Durasi",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "AttackCooldownRefund": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "BuffExtension": [
+                    8,
+                    10,
+                    12
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "HuntAttackSpeed": [
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "MaxMS": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MaxMSDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "MinMS": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "UltDuration": [
+                    8,
+                    10,
+                    12
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "AoE",
+        "Auto-attack"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0212
+        }
+    ],
+    "attack": {
+        "castTime": 0.192,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SivirCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack4"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

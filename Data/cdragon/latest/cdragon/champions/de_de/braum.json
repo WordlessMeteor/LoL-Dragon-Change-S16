@@ -1,0 +1,1037 @@
+{
+    "id": 201,
+    "alias": "Braum",
+    "name": "Braum",
+    "title": "das Herz Freljords",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/201.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 610,
+        "healthPerLevel": 112,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 311,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BraumPassive",
+            "name": "Erschütternde Hiebe",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_passive.png",
+            "ranks": 1,
+            "summary": "Braums normale Angriffe erzeugen „Erschütternde Hiebe“. Sobald die erste Steigerung erzeugt ist, bauen auch die normalen Angriffe Verbündeter Steigerungen von „Erschütternde Hiebe“ auf.\nSind 4 Steigerungen erreicht, wird das Ziel betäubt und erleidet magischen Schaden. In den nächsten Sekunden erhält es keine weiteren Steigerungen und erleidet zusätzlichen magischen Schaden durch Braums Angriffe.",
+            "description": "Braums Angriffe belegen das Ziel 4 Sekunden lang mit Erschütternde Hiebe. Von Erschütternde Hiebe betroffene Gegner erhalten zusätzliche Steigerungen durch Angriffe von Braums Verbündeten.\nBei 4 Steigerungen wird das Ziel 1.25/1.5/1.75 (Stufe 1/7/13) Sekunden lang betäubt und erleidet 26–196 (Stufe 1–18) magischen Schaden. In den nächsten 8/6/4 (Stufe 1/6/11) Sekunden erhält das Ziel keine weiteren Steigerungen, erleidet aber durch Braums Angriffe 10.4–78.4 (Stufe 1–18) zusätzlichen magischen Schaden.",
+            "markup": "Braums Angriffe belegen das Ziel <number of=\"StackDuration\">4</number> Sekunden lang mit <keywordMajor>Erschütternde Hiebe</keywordMajor>. Von <keywordMajor>Erschütternde Hiebe</keywordMajor> betroffene Gegner erhalten zusätzliche Steigerungen durch Angriffe von Braums Verbündeten.<br><br>Bei <number of=\"StackCap\">4</number> Steigerungen wird das Ziel <number of=\"StunDuration\">1.25/1.5/1.75 (Stufe 1/7/13)</number> Sekunden lang <status>betäubt</status> und erleidet <magicDamage><number of=\"TotalDamage\">26–196 (Stufe 1–18)</number> magischen Schaden</magicDamage>. In den nächsten <number of=\"StunCD\">8/6/4 (Stufe 1/6/11)</number> Sekunden erhält das Ziel keine weiteren Steigerungen, erleidet aber durch Braums Angriffe <magicDamage><number of=\"OnHitDamage\">10.4–78.4 (Stufe 1–18)</number> zusätzlichen magischen Schaden</magicDamage>.",
+            "values": {
+                "AlreadyStunnedDamageAmp": [
+                    0.4
+                ],
+                "StackCap": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "10.4–78.4 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10.4,
+                                14.4,
+                                18.4,
+                                22.4,
+                                26.4,
+                                30.4,
+                                34.4,
+                                38.4,
+                                42.4,
+                                46.4,
+                                50.4,
+                                54.4,
+                                58.4,
+                                62.4,
+                                66.4,
+                                70.4,
+                                74.4,
+                                78.4
+                            ]
+                        }
+                    ]
+                },
+                "StunCD": {
+                    "text": "8/6/4 (Stufe 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "StunDuration": {
+                    "text": "1.25/1.5/1.75 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "26–196 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                26,
+                                36,
+                                46,
+                                56,
+                                66,
+                                76,
+                                86,
+                                96,
+                                106,
+                                116,
+                                126,
+                                136,
+                                146,
+                                156,
+                                166,
+                                176,
+                                186,
+                                196
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AlreadyStunnedDamageAmp": [
+                            0.25
+                        ]
+                    },
+                    "formulas": {
+                        "OnHitDamage": {
+                            "text": "6.5–49 (Stufe 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        6.5,
+                                        9,
+                                        11.5,
+                                        14,
+                                        16.5,
+                                        19,
+                                        21.5,
+                                        24,
+                                        26.5,
+                                        29,
+                                        31.5,
+                                        34,
+                                        36.5,
+                                        39,
+                                        41.5,
+                                        44,
+                                        46.5,
+                                        49
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Braums Angriffe belegen das Ziel 4 Sekunden lang mit Erschütternde Hiebe. Von Erschütternde Hiebe betroffene Gegner erhalten zusätzliche Steigerungen durch Angriffe von Braums Verbündeten.\nBei 4 Steigerungen wird das Ziel 1.25/1.5/1.75 (Stufe 1/7/13) Sekunden lang betäubt und erleidet 26–196 (Stufe 1–18) magischen Schaden. In den nächsten 8/6/4 (Stufe 1/6/11) Sekunden erhält das Ziel keine weiteren Steigerungen, erleidet aber durch Braums Angriffe 6.5–49 (Stufe 1–18) zusätzlichen magischen Schaden.",
+                    "markup": "Braums Angriffe belegen das Ziel <number of=\"StackDuration\">4</number> Sekunden lang mit <keywordMajor>Erschütternde Hiebe</keywordMajor>. Von <keywordMajor>Erschütternde Hiebe</keywordMajor> betroffene Gegner erhalten zusätzliche Steigerungen durch Angriffe von Braums Verbündeten.<br><br>Bei <number of=\"StackCap\">4</number> Steigerungen wird das Ziel <number of=\"StunDuration\">1.25/1.5/1.75 (Stufe 1/7/13)</number> Sekunden lang <status>betäubt</status> und erleidet <magicDamage><number of=\"TotalDamage\">26–196 (Stufe 1–18)</number> magischen Schaden</magicDamage>. In den nächsten <number of=\"StunCD\">8/6/4 (Stufe 1/6/11)</number> Sekunden erhält das Ziel keine weiteren Steigerungen, erleidet aber durch Braums Angriffe <magicDamage><number of=\"OnHitDamage\">6.5–49 (Stufe 1–18)</number> zusätzlichen magischen Schaden</magicDamage>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BraumQ",
+            "name": "Winterbiss",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Braum feuert von seinem Schild gefrierendes Eis ab, verlangsamt und verursacht magischen Schaden.\nErzeugt 1 Steigerung „Erschütternde Hiebe“.",
+            "description": "Braum feuert von seinem Schild gefrorenes Eis ab, das dem ersten getroffenen Gegner 75/120/165/210/255 (+2.5% maximales Leben) magischen Schaden zufügt und ihn um 70% verlangsamt. Dieser Effekt fällt im Verlauf von 2 Sekunden ab.\nErzeugt eine Steigerung von Erschütternde Hiebe.",
+            "markup": "Braum feuert von seinem Schild gefrorenes Eis ab, das dem ersten getroffenen Gegner <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+2.5% maximales Leben)</number> magischen Schaden</magicDamage> zufügt und ihn um <number of=\"InitialSlow\" unit=\"%\">70%</number> <status>verlangsamt</status>. Dieser Effekt fällt im Verlauf von <number of=\"SlowDuration\">2</number> Sekunden ab.<br><br>Erzeugt eine Steigerung von <keywordMajor>Erschütternde Hiebe</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "InitialSlow": [
+                    70
+                ],
+                "MaxHPDamageValue": [
+                    0.025
+                ],
+                "MinSlow": [
+                    30
+                ],
+                "MissileRange": [
+                    1050
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+2.5% maximales Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "2.5% maximales Leben",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPDamageValue": [
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/120/165/210/255 (+5% maximales Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        120,
+                                        165,
+                                        210,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "5% maximales Leben",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Braum feuert von seinem Schild gefrorenes Eis ab, das dem ersten getroffenen Gegner 75/120/165/210/255 (+5% maximales Leben) magischen Schaden zufügt und ihn um 70% verlangsamt. Dieser Effekt fällt im Verlauf von 2 Sekunden ab.\nErzeugt eine Steigerung von Erschütternde Hiebe.",
+                    "markup": "Braum feuert von seinem Schild gefrorenes Eis ab, das dem ersten getroffenen Gegner <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+5% maximales Leben)</number> magischen Schaden</magicDamage> zufügt und ihn um <number of=\"InitialSlow\" unit=\"%\">70%</number> <status>verlangsamt</status>. Dieser Effekt fällt im Verlauf von <number of=\"SlowDuration\">2</number> Sekunden ab.<br><br>Erzeugt eine Steigerung von <keywordMajor>Erschütternde Hiebe</keywordMajor>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BraumQMissile",
+                    "speed": 1700,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                200000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BraumW",
+            "name": "Stell dich hinter mich",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Braum springt zu einem anvisierten verbündeten Champion oder Vasallen. Nach der Landung erhalten er und der Verbündete einige Sekunden lang Rüstung und Magieresistenz.",
+            "description": "Braum springt zu einem verbündeten Champion oder Vasallen. Bei der Landung gewährt Braum dem Ziel 3 Sekunden lang 20/25/30/35/40 (+12% zusätzliche Rüstung) Rüstung und 20/25/30/35/40 (+12% zusätzliche Magieresistenz) Magieresistenz. Braum selbst erhält währenddessen 20/25/30/35/40 (+36% zusätzliche Rüstung) Rüstung und 20/25/30/35/40 (+36% zusätzliche Magieresistenz) Magieresistenz.",
+            "markup": "Braum springt zu einem verbündeten Champion oder Vasallen. Bei der Landung gewährt Braum dem Ziel <number of=\"Duration\">3</number> Sekunden lang <scaleArmor><number of=\"GrantedAllyArmor\">20/25/30/35/40 (+12% zusätzliche Rüstung)</number> Rüstung</scaleArmor> und <scaleMR><number of=\"GrantedAllyMR\">20/25/30/35/40 (+12% zusätzliche Magieresistenz)</number> Magieresistenz</scaleMR>. Braum selbst erhält währenddessen <scaleArmor><number of=\"GrantedBraumArmor\">20/25/30/35/40 (+36% zusätzliche Rüstung)</number> Rüstung</scaleArmor> und <scaleMR><number of=\"GrantedBraumMR\">20/25/30/35/40 (+36% zusätzliche Magieresistenz)</number> Magieresistenz</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Grundresistenzen",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "AllyArmorPercent": [
+                    0.12
+                ],
+                "BaseResists": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "BonusDashSpeed": [
+                    750
+                ],
+                "BraumArmorPercent": [
+                    0.36
+                ],
+                "Duration": [
+                    3
+                ],
+                "RangedDamageThreshold": [
+                    400
+                ]
+            },
+            "formulas": {
+                "GrantedAllyArmor": {
+                    "text": "20/25/30/35/40 (+12% zusätzliche Rüstung)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "12% zusätzliche Rüstung",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "GrantedAllyMR": {
+                    "text": "20/25/30/35/40 (+12% zusätzliche Magieresistenz)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "12% zusätzliche Magieresistenz",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "GrantedBraumArmor": {
+                    "text": "20/25/30/35/40 (+36% zusätzliche Rüstung)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "36% zusätzliche Rüstung",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "GrantedBraumMR": {
+                    "text": "20/25/30/35/40 (+36% zusätzliche Magieresistenz)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "36% zusätzliche Magieresistenz",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AllyArmorPercent": [
+                            0.16
+                        ],
+                        "BaseResists": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "BraumArmorPercent": [
+                            0.45
+                        ]
+                    },
+                    "formulas": {
+                        "GrantedAllyArmor": {
+                            "text": "20/30/40/50/60 (+16% zusätzliche Rüstung)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "16% zusätzliche Rüstung",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedAllyMR": {
+                            "text": "20/30/40/50/60 (+16% zusätzliche Magieresistenz)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "16% zusätzliche Magieresistenz",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedBraumArmor": {
+                            "text": "20/30/40/50/60 (+45% zusätzliche Rüstung)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "45% zusätzliche Rüstung",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedBraumMR": {
+                            "text": "20/30/40/50/60 (+45% zusätzliche Magieresistenz)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "45% zusätzliche Magieresistenz",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Braum springt zu einem verbündeten Champion oder Vasallen. Bei der Landung gewährt Braum dem Ziel 3 Sekunden lang 20/30/40/50/60 (+16% zusätzliche Rüstung) Rüstung und 20/30/40/50/60 (+16% zusätzliche Magieresistenz) Magieresistenz. Braum selbst erhält währenddessen 20/30/40/50/60 (+45% zusätzliche Rüstung) Rüstung und 20/30/40/50/60 (+45% zusätzliche Magieresistenz) Magieresistenz.",
+                    "markup": "Braum springt zu einem verbündeten Champion oder Vasallen. Bei der Landung gewährt Braum dem Ziel <number of=\"Duration\">3</number> Sekunden lang <scaleArmor><number of=\"GrantedAllyArmor\">20/30/40/50/60 (+16% zusätzliche Rüstung)</number> Rüstung</scaleArmor> und <scaleMR><number of=\"GrantedAllyMR\">20/30/40/50/60 (+16% zusätzliche Magieresistenz)</number> Magieresistenz</scaleMR>. Braum selbst erhält währenddessen <scaleArmor><number of=\"GrantedBraumArmor\">20/30/40/50/60 (+45% zusätzliche Rüstung)</number> Rüstung</scaleArmor> und <scaleMR><number of=\"GrantedBraumMR\">20/30/40/50/60 (+45% zusätzliche Magieresistenz)</number> Magieresistenz</scaleMR>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BraumE",
+            "name": "Unverwüstlich",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Braum hebt seinen Schild einige Sekunden lang in eine Richtung und fängt alle Geschosse ab, die ihn daraufhin treffen und zerstört werden. Er negiert den Schaden des ersten Angriffs vollständig und verringert den Schaden aller nachfolgenden Angriffe aus dieser Richtung.",
+            "description": "Braum hebt 3/3.25/3.5/3.75/4 Sekunden lang seinen Schild und fängt gegnerische Geschosse aus der gewählten Richtung ab, wodurch sie Braum treffen und danach zerstört werden. Das erste von Braum geblockte Geschoss verursacht keinen Schaden, weitere Geschosse verursachen um 35/40/45/50/55% verringerten Schaden.\nBraum erhält 10% Lauftempo, während sein Schild angehoben ist.",
+            "markup": "Braum hebt <number of=\"ShieldHoldDuration\">3/3.25/3.5/3.75/4</number> Sekunden lang seinen Schild und fängt gegnerische Geschosse aus der gewählten Richtung ab, wodurch sie Braum treffen und danach zerstört werden. Das erste von Braum geblockte Geschoss verursacht keinen Schaden, weitere Geschosse verursachen um <number of=\"ShieldFacingDRAmount\" unit=\"%\">35/40/45/50/55%</number> verringerten Schaden.<br><br>Braum erhält <speed><number of=\"MoveSpeedPercent\" unit=\"%\">10%</number> Lauftempo</speed>, während sein Schild angehoben ist.",
+            "levelUp": [
+                {
+                    "name": "Dauer",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "Schadensverringerung",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "MoveSpeedPercent": [
+                    10
+                ],
+                "RangedReflect": [
+                    0.15
+                ],
+                "ShieldFacingDRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "ShieldHoldDuration": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BraumRWrapper",
+            "name": "Gletscherspalte",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Braum rammt seinen Schild in den Boden und schleudert Gegner in der Nähe hoch, die in einer Linie vor ihm stehen. Vor ihm bleibt ein Riss im Boden zurück, der Gegner verlangsamt.",
+            "description": "Braum schlägt auf den Boden und sendet einen Riss aus, der Gegner auf seinem Weg und in der Nähe von Braum hochschleudert und 150/250/350 (+60% AP) magischen Schaden verursacht. Das erste getroffene Ziel wird 0.6 bis 1/1.5/2 Sekunden lang hochgeschleudert (die Dauer erhöht sich mit der Entfernung von Braum). Alle anderen getroffenen Ziele werden 0.6 Sekunden lang hochgeschleudert.\nDer Riss erzeugt außerdem einen Bereich, der 4 Sekunden lang bestehen bleibt und Gegner um 40/50/60% verlangsamt.",
+            "markup": "Braum schlägt auf den Boden und sendet einen Riss aus, der Gegner auf seinem Weg und in der Nähe von Braum <status>hochschleudert</status> und <magicDamage><number of=\"TotalDamage\">150/250/350 (+60% AP)</number> magischen Schaden</magicDamage> verursacht. Das erste getroffene Ziel wird <number of=\"MinKnockup\">0.6</number> bis <number of=\"MaxKnockup\">1/1.5/2</number> Sekunden lang <status>hochgeschleudert</status> (die Dauer erhöht sich mit der Entfernung von Braum). Alle anderen getroffenen Ziele werden <number of=\"MinKnockup\">0.6</number> Sekunden lang <status>hochgeschleudert</status>.<br><br>Der Riss erzeugt außerdem einen Bereich, der <number of=\"SlowZoneDuration\">4</number> Sekunden lang bestehen bleibt und Gegner um <number of=\"MoveSpeedMod\" unit=\"%\">40/50/60%</number> <status>verlangsamt</status>.<br>",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Dauer des Hochschleuderns",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "FirstKnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "MaxKnockup": [
+                    1,
+                    1.5,
+                    2
+                ],
+                "MaxKnockupRatio": [
+                    0.9
+                ],
+                "MinKnockup": [
+                    0.6
+                ],
+                "MoveSpeedMod": [
+                    40,
+                    50,
+                    60
+                ],
+                "SlowDebuffDuration": [
+                    0.25
+                ],
+                "SlowZoneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            200,
+                            400,
+                            600
+                        ],
+                        "MoveSpeedMod": [
+                            50,
+                            60,
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "200/400/600 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Braum schlägt auf den Boden und sendet einen Riss aus, der Gegner auf seinem Weg und in der Nähe von Braum hochschleudert und 200/400/600 (+60% AP) magischen Schaden verursacht. Das erste getroffene Ziel wird 0.6 bis 1/1.5/2 Sekunden lang hochgeschleudert (die Dauer erhöht sich mit der Entfernung von Braum). Alle anderen getroffenen Ziele werden 0.6 Sekunden lang hochgeschleudert.\nDer Riss erzeugt außerdem einen Bereich, der 4 Sekunden lang bestehen bleibt und Gegner um 50/60/70% verlangsamt.",
+                    "markup": "Braum schlägt auf den Boden und sendet einen Riss aus, der Gegner auf seinem Weg und in der Nähe von Braum <status>hochschleudert</status> und <magicDamage><number of=\"TotalDamage\">200/400/600 (+60% AP)</number> magischen Schaden</magicDamage> verursacht. Das erste getroffene Ziel wird <number of=\"MinKnockup\">0.6</number> bis <number of=\"MaxKnockup\">1/1.5/2</number> Sekunden lang <status>hochgeschleudert</status> (die Dauer erhöht sich mit der Entfernung von Braum). Alle anderen getroffenen Ziele werden <number of=\"MinKnockup\">0.6</number> Sekunden lang <status>hochgeschleudert</status>.<br><br>Der Riss erzeugt außerdem einen Bereich, der <number of=\"SlowZoneDuration\">4</number> Sekunden lang bestehen bleibt und Gegner um <number of=\"MoveSpeedMod\" unit=\"%\">50/60/70%</number> <status>verlangsamt</status>.<br>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BraumRMissile",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Zäh",
+        "Massenkontrolle"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02383
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BraumBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackShieldOverride",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackPassiveOverride",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackTower",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

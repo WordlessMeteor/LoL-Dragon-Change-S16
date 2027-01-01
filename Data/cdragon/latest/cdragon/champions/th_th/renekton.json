@@ -1,0 +1,866 @@
+{
+    "id": 58,
+    "alias": "Renekton",
+    "name": "Renekton",
+    "title": "มือเชือดแห่งทะเลทราย",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/58.png",
+    "resource": "Fury",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.15,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 660,
+        "healthPerLevel": 111,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenektonPredator",
+            "name": "Reign of Anger",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_passive.png",
+            "ranks": 1,
+            "summary": "การโจมตีของ Renekton จะเพิ่มค่า Fury และจะเพิ่มมากขึ้นหากเขามีพลังชีวิตต่ำ ค่า Fury จะเพิ่มโบนัสเอฟเฟกต์ความสามารถให้กับสกิลต่าง ๆ ของเขา",
+            "description": "Renekton ได้รับค่าพิโรธ 5 หน่วยต่อการโจมตี ในขณะที่มีค่าพิโรธ 50 หน่วยหรือมากกว่า การใช้สกิลครั้งถัดไปจะใช้แต้มค่าพิโรธเพื่อเสริมพลังให้กับมัน ค่าพิโรธจะค่อย ๆ ลดลงเมื่อไม่ได้ทำการต่อสู้\nในขณะที่มีพลังชีวิตต่ำกว่า 50% Renekton จะได้รับค่าพิโรธเพิ่ม 50%",
+            "markup": "Renekton ได้รับ<keywordMajor>ค่าพิโรธ <number of=\"FuryPerAttack\">5</number> หน่วย</keywordMajor>ต่อการโจมตี ในขณะที่มี<keywordMajor>ค่าพิโรธ <number of=\"FuryCost\">50</number> หน่วย</keywordMajor>หรือมากกว่า การใช้สกิลครั้งถัดไปจะใช้แต้มค่าพิโรธเพื่อเสริมพลังให้กับมัน <keywordMajor>ค่าพิโรธ</keywordMajor>จะค่อย ๆ ลดลงเมื่อไม่ได้ทำการต่อสู้<br><br>ในขณะที่มีพลังชีวิตต่ำกว่า <number of=\"LowHealthPercentThreshold\" times=\"100\" unit=\"%\">50%</number> Renekton จะได้รับ<keywordMajor>ค่าพิโรธ</keywordMajor>เพิ่ม <number of=\"FuryIncreasePercent\" times=\"100\" unit=\"%\">50%</number>",
+            "values": {
+                "FuryCost": [
+                    50
+                ],
+                "FuryIncreasePercent": [
+                    0.5
+                ],
+                "FuryPerAttack": [
+                    5
+                ],
+                "InCombatDuration": [
+                    12
+                ],
+                "LowHealthPercentThreshold": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RenektonCleave",
+            "name": "Cull the Meek",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                325
+            ],
+            "summary": "Renekton แกว่งดาบของเขาไปรอบตัว สร้างความเสียหายแก่ศัตรูที่อยู่รอบตัวเขา พร้อมทั้งช่วยฮีลพลังชีวิตเล็กน้อยตามความเสียหายที่สร้างได้ ถ้าหากเขามี Fury มากกว่า 50 Fury ความเสียหายและการฮีลพลังชีวิตจะเพิ่มมากขึ้น",
+            "description": "Renekton ควงดาบของเขา สร้างความเสียหายกายภาพ 60/90/120/150/180 (+100% โบนัสพลังโจมตี) หน่วย และฟื้นฟูพลังชีวิต 2/3/4/5/6 (+2% โบนัสพลังโจมตี) หน่วยต่อยูนิตที่ไม่ใช่แชมเปี้ยน และฮีล 12/20/28/36/44 (+17% โบนัสพลังโจมตี) หน่วยต่อแชมเปี้ยนที่โดน เขายังสามารถสร้าง Fury 2.5 หน่วย ต่อยูนิตที่ไม่ใช่แชมเปี้ยน และ Fury 10 หน่วยต่อแชมเปี้ยนที่โดน\nโบนัส Fury: ความเสียหายเพิ่มขึ้นเป็นความเสียหายกายภาพ 90/135/180/225/270 (+140% โบนัสพลังโจมตี) หน่วย และการฮีลเพิ่มขึ้นเป็น 6/9/12/15/18 (+6% โบนัสพลังโจมตี) หน่วยกับยูนิตที่ไม่ใช่แชมเปี้ยน และ 36/60/84/108/132 (+51% โบนัสพลังโจมตี) หน่วยกับแชมเปี้ยน ไม่เพิ่มค่า Fury",
+            "details": "จำกัดที่ Fury 30 หน่วยต่อการร่าย\nฟื้นฟูพลังชีวิตได้สูงสุด 50/75/100/125/150 หน่วยสำหรับการร่ายแบบปกติ\nฟื้นฟูพลังชีวิตได้สูงสุด 200/300/400/500/600 หน่วยสำหรับการร่ายแบบเสริมพลัง",
+            "markup": "Renekton ควงดาบของเขา สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BasicDamage\">60/90/120/150/180 (+100% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และฟื้นฟู<healing>พลังชีวิต <number of=\"NonChampHealing\">2/3/4/5/6 (+2% โบนัสพลังโจมตี)</number> หน่วย</healing>ต่อยูนิตที่ไม่ใช่แชมเปี้ยน และฮีล<healing> <number of=\"ChampHealing\">12/20/28/36/44 (+17% โบนัสพลังโจมตี)</number> หน่วย</healing>ต่อแชมเปี้ยนที่โดน เขายังสามารถสร้าง <keywordMajor>Fury <number of=\"MinionFuryGain\">2.5</number> หน่วย</keywordMajor> ต่อยูนิตที่ไม่ใช่แชมเปี้ยน และ <keywordMajor>Fury <number of=\"ChampionFuryGain\">10</number> หน่วย</keywordMajor>ต่อแชมเปี้ยนที่โดน<br><br><keywordMajor>โบนัส Fury</keywordMajor>: ความเสียหายเพิ่มขึ้นเป็น<physicalDamage>ความเสียหายกายภาพ <number of=\"EmpDamage\">90/135/180/225/270 (+140% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และการฮีลเพิ่มขึ้นเป็น <healing><number of=\"EmpNonChampHealing\">6/9/12/15/18 (+6% โบนัสพลังโจมตี)</number> หน่วย</healing>กับยูนิตที่ไม่ใช่แชมเปี้ยน และ <healing><number of=\"EmpChampHealing\">36/60/84/108/132 (+51% โบนัสพลังโจมตี)</number> หน่วย</healing>กับแชมเปี้ยน ไม่เพิ่มค่า <keywordMajor>Fury</keywordMajor>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "การฮีลต่อแชมเปี้ยน",
+                    "text": "12/20/28/36/44"
+                },
+                {
+                    "name": "การฮีลต่อยูนิตที่ไม่ใช่แชมเปี้ยน",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "ฮีลสูงสุด",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseMinionHeal": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "BasicHealCap": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampHeal": [
+                    12,
+                    20,
+                    28,
+                    36,
+                    44
+                ],
+                "ChampionFuryGain": [
+                    10
+                ],
+                "ChampionHealADRatio": [
+                    0.17
+                ],
+                "EmpoweredADRatio": [
+                    1.4
+                ],
+                "EmpoweredBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ],
+                "EmpoweredHealCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600
+                ],
+                "EmpoweredHealMultiplier": [
+                    3
+                ],
+                "FuryGainCap": [
+                    30
+                ],
+                "MinionFuryGain": [
+                    2.5
+                ],
+                "MinionHealADRatio": [
+                    0.02
+                ],
+                "Range": [
+                    400
+                ],
+                "UltimateRangeMod": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "60/90/120/150/180 (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ChampHealing": {
+                    "text": "12/20/28/36/44 (+17% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                20,
+                                28,
+                                36,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "17% โบนัสพลังโจมตี",
+                            "values": [
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "EmpChampHealing": {
+                    "text": "36/60/84/108/132 (+51% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                60,
+                                84,
+                                108,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% โบนัสพลังโจมตี",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "90/135/180/225/270 (+140% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% โบนัสพลังโจมตี",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "EmpNonChampHealing": {
+                    "text": "6/9/12/15/18 (+6% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                9,
+                                12,
+                                15,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "6% โบนัสพลังโจมตี",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "NonChampHealing": {
+                    "text": "2/3/4/5/6 (+2% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% โบนัสพลังโจมตี",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenektonPreExecute",
+            "name": "Ruthless Predator",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_w.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                300
+            ],
+            "summary": "Renekton ฟันเป้าหมายของเขาสองครั้ง สร้างความเสียหายกายภาพระดับกลาง และสตันพวกเขาเป็นเวลา 0.75 วินาที หาก Renekton มีมากกว่า 50 Fury เขาจะฟันเป้าหมายของเขาสามครั้ง ทำลายโล่ป้องกันความเสียหายบนเป้าหมาย สร้างความเสียหายกายภาพอย่างหนัก และสตันพวกเขาเป็นเวลา 1.5 วินาที",
+            "description": "การโจมตีครั้งถัดไปของ Renekton จะโจมตีสองครั้ง และสตันศัตรูเป็นเวลา 0.75 วินาที พร้อมทั้งสร้างความเสียหายกายภาพทั้งหมด 10/40/70/100/130 (+150% พลังโจมตี) หน่วย การโจมตีแชมเปี้ยนจะเพิ่ม Fury 10 หน่วยเพิ่มเติม\nโบนัส Fury: Renekton จะโจมตี 3 ครั้งแทน และทำลายโล่ป้องกันก่อนที่จะสร้างความเสียหายกายภาพ 15/60/105/150/195 (+225% พลังโจมตี) หน่วย พร้อมทั้งสตันศัตรูเป็นเวลา 1.5 วินาที ไม่เพิ่มค่า Fury",
+            "details": "การโจมตีทั้งหมดจะส่งเอฟเฟกต์ On-Hit ในแต่ละครั้ง\nไม่ทำให้โล่ป้องกันบนตัวมอนสเตอร์หายไป",
+            "markup": "การโจมตีครั้งถัดไปของ Renekton จะโจมตีสองครั้ง และ<status>สตัน</status>ศัตรูเป็นเวลา <number of=\"StunDuration\">0.75</number> วินาที พร้อมทั้งสร้าง<physicalDamage>ความเสียหายกายภาพทั้งหมด <number of=\"BasicTotalDamage\">10/40/70/100/130 (+150% พลังโจมตี)</number> หน่วย</physicalDamage> การโจมตีแชมเปี้ยนจะเพิ่ม<keywordMajor> Fury <number of=\"BonusFuryVsChamps\">10</number> หน่วย</keywordMajor>เพิ่มเติม<br><br><keywordMajor>โบนัส Fury</keywordMajor>: Renekton จะโจมตี 3 ครั้งแทน และทำลาย<shield>โล่ป้องกัน</shield>ก่อนที่จะสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"EmpTotalDamage\">15/60/105/150/195 (+225% พลังโจมตี)</number> หน่วย</physicalDamage> พร้อมทั้ง<status>สตัน</status>ศัตรูเป็นเวลา <number of=\"EnragedStunDuration\">1.5</number> วินาที ไม่เพิ่มค่า <keywordMajor>Fury</keywordMajor>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "ความเสียหายแบบเสริมพลัง",
+                    "text": "15/60/105/150/195"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamagePerHit": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "BonusFuryVsChamps": [
+                    10
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "EnragedStunDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    0.75
+                ],
+                "TotalADPerHit": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "BasicTotalDamage": {
+                    "text": "10/40/70/100/130 (+150% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% พลังโจมตี",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "EmpTotalDamage": {
+                    "text": "15/60/105/150/195 (+225% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                60,
+                                105,
+                                150,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "225% พลังโจมตี",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "HitDamage": {
+                    "text": "5/20/35/50/65 (+75% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% พลังโจมตี",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenektonSliceAndDice",
+            "name": "Slice and Dice",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                450
+            ],
+            "summary": "Renekton พุ่งจู่โจมสร้างความเสียหายแก่ศัตรูทุกตัวที่ขวางทาง อีกทั้ง Renekton จะสร้างความเสียหายได้มากขึ้น และลดเกราะของศัตรูที่โดนด้วย",
+            "description": "Renekton พุ่งไปข้างหน้า สร้างความเสียหายกายภาพ 40/70/100/130/160 (+90% โบนัสพลังโจมตี) หน่วย เขาสามารถสร้าง Fury 2 หน่วยต่อยูนิตที่ไม่ใช่แชมเปี้ยน และ Fury 10 หน่วยต่อแชมเปี้ยนที่โดน หากใช้สกิลนี้โดนศัตรูอย่างน้อยหนึ่งตัว จะทำให้ Renekton กดใช้ซ้ำสกิลนี้ได้อีกครั้งภายในเวลา 4 วินาที\nโบนัส Fury: การกดใช้ซ้ำจะพุ่งไปข้างหน้า สร้างความเสียหายกายภาพ 70/115/160/205/250 (+135% โบนัสพลังโจมตี) หน่วยแทน และจะลบเกราะ 25/27.5/30/32.5/35% เป็นเวลา 4 วินาที ไม่เพิ่มค่า Fury",
+            "details": "จำกัดที่ Fury 30 หน่วยต่อการร่าย",
+            "markup": "Renekton พุ่งไปข้างหน้า สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BasicDamage\">40/70/100/130/160 (+90% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> เขาสามารถสร้าง <keywordMajor>Fury <number of=\"MinionRageGeneration\">2</number> หน่วย</keywordMajor>ต่อยูนิตที่ไม่ใช่แชมเปี้ยน และ <keywordMajor>Fury <number of=\"ChampionRageGeneration\">10</number> หน่วย</keywordMajor>ต่อแชมเปี้ยนที่โดน หากใช้สกิลนี้โดนศัตรูอย่างน้อยหนึ่งตัว จะทำให้ Renekton <recast>กดใช้ซ้ำ</recast>สกิลนี้ได้อีกครั้งภายในเวลา <number of=\"DiceTimer\">4</number> วินาที <br><br><keywordMajor>โบนัส Fury</keywordMajor>: การ<recast>กดใช้ซ้ำ</recast>จะพุ่งไปข้างหน้า สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"EmpDamage\">70/115/160/205/250 (+135% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>แทน และจะลบ<scaleArmor>เกราะ <number of=\"EnragedArmorShred\" unit=\"%\">25/27.5/30/32.5/35%</number></scaleArmor> เป็นเวลา <number of=\"ShredTimer\">4</number> วินาที ไม่เพิ่มค่า <keywordMajor>Fury</keywordMajor>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "ความเสียหายแบบเสริมพลัง",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "อัตราการลดเกราะ %",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "ChampionRageGeneration": [
+                    10
+                ],
+                "DiceTimer": [
+                    4
+                ],
+                "EnragedADRatio": [
+                    1.35
+                ],
+                "EnragedArmorShred": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "EnragedBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "FuryMax": [
+                    30
+                ],
+                "MinionRageGeneration": [
+                    2
+                ],
+                "ShredTimer": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "40/70/100/130/160 (+90% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% โบนัสพลังโจมตี",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "750 (+100% ความเร็วเคลื่อนที่)",
+                    "parts": [
+                        {
+                            "values": [
+                                750
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% ความเร็วเคลื่อนที่",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "70/115/160/205/250 (+135% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% โบนัสพลังโจมตี",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenektonReignOfTheTyrant",
+            "name": "Dominus",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                20
+            ],
+            "summary": "Renekton เปลี่ยนร่างกายให้ใหญ่โตขึ้น เพิ่มพลังชีวิตสูงสุด และสร้างความเสียหายแก่ศัตรูรอบ ๆ ในระหว่างสกิลมีผลอยู่ Renekton จะได้รับ Fury อย่างต่อเนื่อง",
+            "description": "Renekton ปกคลุมตนเองด้วยพลังแห่งความมืดเป็นเวลา 15 วินาที ได้รับพลังชีวิตสูงสุด 300/500/700 หน่วย และค่าพิโรธ 20 หน่วย ในขณะที่สกิลมีผลอยู่ เขาจะสร้างความเสียหายเวท 60/150/240 (+10% พลังเวท) (+10% โบนัสพลังโจมตี) หน่วย และได้รับค่าพิโรธ 5 หน่วยต่อวินาที",
+            "markup": "Renekton ปกคลุมตนเองด้วยพลังแห่งความมืดเป็นเวลา <number of=\"BuffDuration\">15</number> วินาที ได้รับ<healing>พลังชีวิตสูงสุด <number of=\"HealthGain\">300/500/700</number> หน่วย</healing> และ<keywordMajor>ค่าพิโรธ <number of=\"FuryOnCast\">20</number> หน่วย</keywordMajor> ในขณะที่สกิลมีผลอยู่ เขาจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamagePerSecond\">60/150/240 (+10% พลังเวท) (+10% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> และได้รับ<keywordMajor>ค่าพิโรธ <number of=\"FuryPerSecond\">5</number> หน่วย</keywordMajor>ต่อวินาที",
+            "levelUp": [
+                {
+                    "name": "โบนัสพลังชีวิต",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "ความเสียหายต่อวินาที",
+                    "text": "60/150/240"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AuraDamagePerSecond": [
+                    60,
+                    150,
+                    240
+                ],
+                "BuffDuration": [
+                    15
+                ],
+                "FuryOnCast": [
+                    20
+                ],
+                "FuryPerSecond": [
+                    5
+                ],
+                "HealthGain": [
+                    300,
+                    500,
+                    700
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamagePerSecond": {
+                    "text": "60/150/240 (+10% พลังเวท) (+10% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                150,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% โบนัสพลังโจมตี",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "นักดวล",
+        "ทนทาน"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02931
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenektonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RenektonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RenektonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

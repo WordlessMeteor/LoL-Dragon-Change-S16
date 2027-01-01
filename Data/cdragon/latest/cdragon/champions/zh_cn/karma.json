@@ -1,0 +1,837 @@
+{
+    "id": 43,
+    "alias": "Karma",
+    "name": "卡尔玛",
+    "title": "天启者",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/43.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 374,
+        "manaPerLevel": 40,
+        "manaRegen": 2.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KarmaPassive",
+            "name": "聚能之炎",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_passive.png",
+            "ranks": 1,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                300
+            ],
+            "summary": "卡尔玛的伤害型技能将缩短梵咒的冷却时间。",
+            "description": "卡尔玛在游戏开始时就会自带1级梵咒。\n她每用一个技能伤害到一名敌方英雄时，梵咒的冷却时间就会缩短4秒。",
+            "markup": "卡尔玛在游戏开始时就会自带1级<spellName>梵咒</spellName>。<br><br>她每用一个技能伤害到一名敌方英雄时，<spellName>梵咒</spellName>的冷却时间就会缩短<number of=\"SpellMantraRefund\">4</number>秒。",
+            "values": {
+                "BasicAttackMantraRefund": [
+                    0
+                ]
+            },
+            "formulas": {
+                "SpellMantraRefund": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KarmaQ",
+            "name": "心灵烈焰",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 法力",
+            "range": [
+                950
+            ],
+            "summary": "卡尔玛向前方发射一枚灵能法球。这枚法球会在命中第一个敌人时爆炸，并造成伤害。\n梵咒增效：除爆炸之外，梵咒还会提升她的心灵烈焰的破坏力，同时创造出一个火环，火环会在短暂的延时后造成伤害。",
+            "description": "卡尔玛发射一团能量，对命中的第一个目标及其周围的敌人们造成60/110/160/210/260 (+70% 法术强度)魔法伤害，以及持续1.5秒的40%减速。",
+            "details": "梵咒：卡尔玛释放一团毁灭性的爆裂，对命中的第一个目标及其周围的敌人们造成额外的40/100/160/220 (+30% 法术强度)魔法伤害。爆裂会留下一个持续1.5秒的区域，减速50%，然后它会爆炸，造成40/130/220/310 (+50% 法术强度)魔法伤害。",
+            "markup": "卡尔玛发射一团能量，对命中的第一个目标及其周围的敌人们造成<magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% 法术强度)</number>魔法伤害</magicDamage>，以及持续<number of=\"SlowDuration\">1.5</number>秒的<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">40%</number><status>减速</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "SlowAmount": [
+                    -0.4
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "IsEmpowered": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{087bc3ca}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{5d5198eb}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KarmaQMissile",
+                    "speed": 1700,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "KarmaQMissileMantra",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KarmaSpiritBind",
+            "name": "坚定不移",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                675
+            ],
+            "summary": "卡尔玛在她和目标敌人之间产生一条灵链，同时造成伤害，并使目标暴露。如果灵链在一段时间内没有被破坏，那么目标敌人就会被束缚在原地并再次受到伤害。\n梵咒增效：卡尔玛强化灵链，治疗自身并延长禁锢时长。",
+            "description": "卡尔玛用灵链来连接她和一名敌方英雄或野怪，造成40/65/90/115/140 (+45% 法术强度)魔法伤害并使其显形2秒。如果灵链一直未断裂，那么目标会再次受到40/65/90/115/140 (+45% 法术强度)魔法伤害并被禁锢1.6/1.7/1.8/1.9/2秒。",
+            "details": "梵咒：卡尔玛生成一个强化过的灵链，回复17% (+1% / 100 法术强度)已损失生命值，造成40/65/90/115/140 (+45% 法术强度)魔法伤害，并使目标显形2秒。如果灵链一直未断裂，那么卡尔玛会再次回复17% (+1% / 100 法术强度)已损失生命值，额外的0.5/0.75/1/1.25秒禁锢，并造成额外的40/65/90/115/140 (+45% 法术强度)魔法伤害。",
+            "markup": "卡尔玛用灵链来连接她和一名敌方英雄或野怪，造成<magicDamage><number of=\"InitialDamage\">40/65/90/115/140 (+45% 法术强度)</number>魔法伤害</magicDamage>并使其显形<number of=\"TetherDuration\">2</number>秒。如果灵链一直未断裂，那么目标会再次受到<magicDamage><number of=\"InitialDamage\">40/65/90/115/140 (+45% 法术强度)</number>魔法伤害</magicDamage>并被<status>禁锢</status><number of=\"RootDuration\">1.6/1.7/1.8/1.9/2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "禁锢时长",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "LeashBreakRange": [
+                    825
+                ],
+                "RootDuration": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "TetherDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "40/65/90/115/140 (+45% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KarmaSolKimShield",
+            "name": "鼓舞",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 法力",
+            "range": [
+                800
+            ],
+            "summary": "卡尔玛召唤一个防御性的护盾来吸收即将到来的伤害，并为目标友军提升移动速度。\n梵咒增效：能量从目标处向外辐射，强化初始护盾，并对附近的友方英雄施加鼓舞效果。",
+            "description": "卡尔玛为一名友方英雄提供持续2.5秒的80/130/180/230/280 (+60% 法术强度)护盾值和持续2秒的40%移动速度。",
+            "details": "梵咒：卡尔玛将她的能量集中起来，为一名友方英雄提供额外的45/85/125/165 (+45% 法术强度)护盾值。这个护盾的能量会满溢而出，为附近的所有友方英雄提供45/85/125/165 (+45% 法术强度)护盾值和15%移动速度。",
+            "markup": "卡尔玛为一名友方英雄提供持续<number of=\"ShieldDuration\">2.5</number>秒的<shield><number of=\"TotalShield\">80/130/180/230/280 (+60% 法术强度)</number>护盾值</shield>和持续<number of=\"MoveSpeedDuration\">2</number>秒的<speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40%</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveSpeed": [
+                    0.4
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldRatio": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "80/130/180/230/280 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ScarmaAwesomeWaveSpeed",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KarmaMantra",
+            "name": "梵咒",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_r.png",
+            "ranks": 4,
+            "cooldown": [
+                40,
+                38,
+                36,
+                34
+            ],
+            "costText": "无消耗",
+            "range": [
+                1100
+            ],
+            "summary": "卡尔玛的下个技能会获得强化，造成额外特效。梵咒在1级时就可以使用，并且不需要投入技能点。",
+            "description": "卡尔玛增强她在8秒内使用的下一个技能。\n• 心灵烈焰：造成额外的40/100/160/220 (+30% 法术强度)魔法伤害并留下一道烈焰圆环，减速敌人并造成额外的40/130/220/310 (+50% 法术强度)魔法伤害。\n• 坚定不移：卡尔玛将在灵链的开始和结束时回复17% (+1% / 100 法术强度)已损失生命值，并且禁锢延长0.5/0.75/1/1.25秒。\n• 鼓舞：卡尔玛为她的目标提供额外的45/85/125/165 (+45% 法术强度)护盾值，并且还会对目标附近的友军提供护盾，为他们提供45/85/125/165 (+45% 法术强度)护盾值和15%移动速度。",
+            "markup": "卡尔玛增强她在8秒内使用的下一个技能。<br><li><spellName>心灵烈焰</spellName>：造成额外的<magicDamage><number of=\"RQImpactDamage\">40/100/160/220 (+30% 法术强度)</number>魔法伤害</magicDamage>并留下一道烈焰圆环，<status>减速</status>敌人并造成额外的<magicDamage><number of=\"RQFieldDamage\">40/130/220/310 (+50% 法术强度)</number>魔法伤害</magicDamage>。<li><spellName>坚定不移</spellName>：卡尔玛将在灵链的开始和结束时回复<healing><number of=\"RWHealAmount\" times=\"100\" unit=\"%\">17% (+1% / 100 法术强度)</number>已损失生命值</healing>，并且<status>禁锢</status>延长<number of=\"RWBonusRoot\">0.5/0.75/1/1.25</number>秒。<li><spellName>鼓舞</spellName>：卡尔玛为她的目标提供<shield>额外的<number of=\"REBonusShield\">45/85/125/165 (+45% 法术强度)</number>护盾值</shield>，并且还会对目标附近的友军提供护盾，为他们提供<shield><number of=\"REBonusShieldArea\">45/85/125/165 (+45% 法术强度)</number>护盾值</shield>和<speed><number of=\"REMoveSpeed\" times=\"100\" unit=\"%\">15%</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "灵光闪耀 冲击伤害",
+                    "text": "40/100/160/220"
+                },
+                {
+                    "name": "灵光闪耀 圆环伤害",
+                    "text": "40/130/220/310"
+                },
+                {
+                    "name": "焕发 禁锢时长",
+                    "text": "0.5/0.75/1/1.25"
+                },
+                {
+                    "name": "蔑视 护盾值",
+                    "text": "45/85/125/165"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "40/38/36/34"
+                }
+            ],
+            "values": {
+                "EBonusShield": [
+                    45,
+                    85,
+                    125,
+                    165
+                ],
+                "EBonusShieldRatio": [
+                    0.45
+                ],
+                "QBonusAPRatio": [
+                    0.3
+                ],
+                "QBonusDamage": [
+                    40,
+                    100,
+                    160,
+                    220
+                ],
+                "QDetonationAPRatio": [
+                    0.5
+                ],
+                "QDetonationDamage": [
+                    40,
+                    130,
+                    220,
+                    310
+                ],
+                "REMoveSpeed": [
+                    0.15
+                ],
+                "RESharedRatio": [
+                    1
+                ],
+                "RQSlow": [
+                    -0.5
+                ],
+                "RQSlowDuration": [
+                    1.5
+                ],
+                "RWBaseHeal": [
+                    17
+                ],
+                "RWBonusRoot": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25
+                ],
+                "RWHealRatio": [
+                    0.01
+                ]
+            },
+            "formulas": {
+                "REBonusShield": {
+                    "text": "45/85/125/165 (+45% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                85,
+                                125,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "REBonusShieldArea": {
+                    "text": "45/85/125/165 (+45% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                85,
+                                125,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "RQFieldDamage": {
+                    "text": "40/130/220/310 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                130,
+                                220,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQImpactDamage": {
+                    "text": "40/100/160/220 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                100,
+                                160,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RWHealAmount": {
+                    "text": "17% (+1% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 法术强度",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "QBonusDamage": [
+                            40,
+                            90,
+                            140,
+                            190
+                        ]
+                    },
+                    "formulas": {
+                        "RQImpactDamage": {
+                            "text": "40/90/140/190 (+30% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        90,
+                                        140,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 法术强度",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡尔玛增强她在8秒内使用的下一个技能。\n• 心灵烈焰：造成额外的40/90/140/190 (+30% 法术强度)魔法伤害并留下一道烈焰圆环，减速敌人并造成额外的40/130/220/310 (+50% 法术强度)魔法伤害。\n• 坚定不移：卡尔玛将在灵链的开始和结束时回复17% (+1% / 100 法术强度)已损失生命值，并且禁锢延长0.5/0.75/1/1.25秒。\n• 鼓舞：卡尔玛为她的目标提供额外的45/85/125/165 (+45% 法术强度)护盾值，并且还会对目标附近的友军提供护盾，为他们提供45/85/125/165 (+45% 法术强度)护盾值和15%移动速度。",
+                    "markup": "卡尔玛增强她在8秒内使用的下一个技能。<br><li><spellName>心灵烈焰</spellName>：造成额外的<magicDamage><number of=\"RQImpactDamage\">40/90/140/190 (+30% 法术强度)</number>魔法伤害</magicDamage>并留下一道烈焰圆环，<status>减速</status>敌人并造成额外的<magicDamage><number of=\"RQFieldDamage\">40/130/220/310 (+50% 法术强度)</number>魔法伤害</magicDamage>。<li><spellName>坚定不移</spellName>：卡尔玛将在灵链的开始和结束时回复<healing><number of=\"RWHealAmount\" times=\"100\" unit=\"%\">17% (+1% / 100 法术强度)</number>已损失生命值</healing>，并且<status>禁锢</status>延长<number of=\"RWBonusRoot\">0.5/0.75/1/1.25</number>秒。<li><spellName>鼓舞</spellName>：卡尔玛为她的目标提供<shield>额外的<number of=\"REBonusShield\">45/85/125/165 (+45% 法术强度)</number>护盾值</shield>，并且还会对目标附近的友军提供护盾，为他们提供<shield><number of=\"REBonusShieldArea\">45/85/125/165 (+45% 法术强度)</number>护盾值</shield>和<speed><number of=\"REMoveSpeed\" times=\"100\" unit=\"%\">15%</number>移动速度</speed>。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KarmaMantra",
+                    "speed": 1300,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "友军保护",
+        "群体效果"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03558
+        }
+    ],
+    "attack": {
+        "castTime": 0.25833333,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KarmaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "KarmaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "KarmaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

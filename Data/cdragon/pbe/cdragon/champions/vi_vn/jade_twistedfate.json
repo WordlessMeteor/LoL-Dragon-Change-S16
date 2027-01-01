@@ -1,0 +1,635 @@
+{
+    "id": 60004,
+    "alias": "Jade_TwistedFate",
+    "name": "Twisted Fate",
+    "title": "Thần Bài",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60004.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "armor": 18.4,
+        "armorPerLevel": 3.15,
+        "attackDamage": 49.71,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 466,
+        "healthPerLevel": 82,
+        "healthRegen": 1.02,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 38,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwistedFateSecondSight",
+            "name": "Gian Lận",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_sealfate.png",
+            "ranks": 1,
+            "summary": "Twisted Fate và đồng minh nhận thêm 1 vàng với mỗi lần hạ gục.",
+            "description": "Twisted Fate và đồng minh nhận thêm 2 vàng với mỗi lần hạ gục.",
+            "markup": "Twisted Fate và đồng minh nhận thêm <gold><number of=\"GoldToGain\">2</number> vàng</gold> với mỗi lần hạ gục.",
+            "values": {
+                "GoldToGain": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwistedFateWildCards",
+            "name": "Phi Bài",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Năng Lượng",
+            "range": [
+                10000
+            ],
+            "summary": "Twisted Fate phóng ra 3 lá bài, gây sát thương cho mỗi đơn vị địch nó đi qua.",
+            "description": "Ném ba lá bài gây 60/110/160/210/260 (+65% SMPT) sát thương phép lên mỗi đơn vị địch nó lướt qua.",
+            "markup": "<mainText>Ném ba lá bài gây <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+65% SMPT)</number> sát thương phép</magicDamage> lên mỗi đơn vị địch nó lướt qua.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+65% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% SMPT",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwistedFatePickACard",
+            "name": "Chọn Bài",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "costText": "40/55/70/85/100 Năng Lượng",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate chọn một lá bài ma thuật trong bộ bài của mình, sử dụng nó trong đòn đánh kế tiếp, gây thêm hiệu ứng.",
+            "description": "Twisted Fate bắt đầu tráo bộ bài của mình, cho phép hắn Tái Kích Hoạt để chọn một trong ba loại bài và cường hóa Đòn Đánh tiếp theo.\nBài Xanh gây 40/60/80/100/120 (+100% SMCK) (+40% SMPT) sát thương phép và hồi lại 50/75/100/125/150 Năng Lượng.\nBài Đỏ gây 30/45/60/75/90 (+100% SMCK) (+40% SMPT) sát thương phép lên các đơn vị xung quanh mục tiêu và Làm Chậm 30/35/40/45/50% trong 2.5 giây.\nBài Vàng gây 15/22.5/30/37.5/45 (+100% SMCK) (+40% SMPT) sát thương phép và Làm Choáng trong 1/1.25/1.5/1.75/2 giây.",
+            "markup": "Twisted Fate bắt đầu tráo bộ bài của mình, cho phép hắn <recast>Tái Kích Hoạt</recast> để chọn một trong ba loại bài và cường hóa Đòn Đánh tiếp theo.<br><br><font color='#0000FF'>Bài Xanh</font> gây <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% SMCK) (+40% SMPT)</number> sát thương phép</magicDamage> và hồi lại <scaleMana><number of=\"ManaRestore\">50/75/100/125/150</number> Năng Lượng</scaleMana>.<br><br><font color='#FF0000'>Bài Đỏ</font> gây <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% SMCK) (+40% SMPT)</number> sát thương phép</magicDamage> lên các đơn vị xung quanh mục tiêu và <status>Làm Chậm</status> <number of=\"Slow\" unit=\"%\">30/35/40/45/50%</number> trong <number of=\"SlowDuration\">2.5</number> giây.<br><br><font color='#FFD700'>Bài Vàng</font> gây <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% SMCK) (+40% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Choáng</status> trong <number of=\"Stun\">1/1.25/1.5/1.75/2</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương Bài Xanh",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Hồi năng lượng Bài Xanh",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Sát thương Bài Đỏ",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "% làm chậm Bài Đỏ",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Sát thương Bài Vàng",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Thời gian choáng Bài Vàng",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "40/55/70/85/100"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "ManaRestore": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "Slow": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "Stun": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% SMCK) (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% SMCK) (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% SMCK) (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwistedFateE",
+            "name": "Cổng",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+            "ranks": 5,
+            "cooldown": [
+                135,
+                120,
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "range": [
+                20000
+            ],
+            "summary": "Sau khi vận sức, Twisted Fate Dịch Chuyển đến vị trí chỉ định bất kỳ.",
+            "description": "Sau khi vận sức trong 3 giây, Twisted Fate Dịch Chuyển đến vị trí chỉ định bất kỳ.",
+            "markup": "Sau khi vận sức trong <number of=\"ChannelDuration\">3</number> giây, Twisted Fate Dịch Chuyển đến vị trí chỉ định bất kỳ.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "135/120/105/90/75"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    3
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_TwistedFateEMarker",
+                    "name": "Cổng",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+                    "ranks": 5,
+                    "range": [
+                        20000
+                    ],
+                    "description": "Dịch chuyển Twisted Fate đến vị trí chỉ định trong 5 giây",
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwistedFateDestiny",
+            "name": "Định Mệnh",
+            "icon": "game/assets/ux/jade/s3icons/samesized/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                150,
+                125,
+                100
+            ],
+            "costText": "150/125/100 Năng Lượng",
+            "range": [
+                20000
+            ],
+            "summary": "Twisted Fate dự đoán vận mệnh của kẻ thù, làm lộ diện và làm chậm tất cả tướng địch. Thời gian vận sức của Cổng cũng được giảm trong thời gian này.",
+            "description": "Twisted Fate Làm Lộ Diện tất cả tướng địch và Làm Chậm chúng đi 30% trong 4/5/6 giây. Trong khi kích hoạt, thời gian vận sức của Cổng được giảm xuống còn 1.5 giây.",
+            "markup": "Twisted Fate <keywordStealth>Làm Lộ Diện</keywordStealth> tất cả tướng địch và <status>Làm Chậm</status> chúng đi <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30%</number> trong <number of=\"DebuffDuration\">4/5/6</number> giây. Trong khi kích hoạt, thời gian vận sức của <spellName>Cổng</spellName> được giảm xuống còn <number of=\"ReducedChannelTime\">1.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "180/150/120"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "150/125/100"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    4,
+                    5,
+                    6
+                ],
+                "ReducedChannelTime": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Dồn Sát Thương",
+        "Dùng Đòn Đánh Thường"
+    ],
+    "attack": {
+        "castTime": 0.30721965,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack3",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack4",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

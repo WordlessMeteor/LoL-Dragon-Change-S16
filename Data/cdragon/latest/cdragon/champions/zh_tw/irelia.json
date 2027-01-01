@@ -1,0 +1,1143 @@
+{
+    "id": 39,
+    "alias": "Irelia",
+    "name": "伊瑞莉雅",
+    "title": "舞劍靈使",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/39.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 200,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 115,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "IreliaPassive",
+            "name": "愛歐尼亞狂熱",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_passive.png",
+            "ranks": 1,
+            "summary": "伊瑞莉雅使用技能擊中敵人時獲得可以累加的攻速加成。達最大層數時將對目標造成額外傷害。",
+            "description": "伊瑞莉雅使用技能命中敵軍時，獲得1層堆層，持續6秒(最多4層)。每層給予10–25% (等級 1–18)攻速，滿層時，她的普攻會額外造成10–61 (等級 1–18) (+20% 額外物理攻擊)魔法傷害。\n對英雄、建築物或大型野怪進行普攻，會重置堆層的持續時間。伊瑞莉雅每命中一名英雄，或是命中至少一個非英雄單位的敵軍，都會獲得1層堆層。",
+            "details": "對建築物造成50%傷害。",
+            "markup": "伊瑞莉雅使用技能命中敵軍時，獲得1層堆層，持續<number of=\"BuffDuration\">6</number>秒(最多<number of=\"MaxStacks\">4</number>層)。每層給予<attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (等級 1–18)</number>攻速</attackSpeed>，滿層時，她的普攻會額外造成<magicDamage><number of=\"OnHitBonus\">10–61 (等級 1–18) (+20% 額外物理攻擊)</number>魔法傷害</magicDamage>。<br><br>對英雄、建築物或大型野怪進行普攻，會重置堆層的持續時間。伊瑞莉雅每命中一名英雄，或是命中至少一個非英雄單位的敵軍，都會獲得1層堆層。",
+            "values": {
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "OnHitBaseDamage": [
+                    10
+                ],
+                "OnHitPerLevel": [
+                    3
+                ],
+                "OnHitStructureMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "OnHitBonus": {
+                    "text": "10–61 (等級 1–18) (+20% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                13,
+                                16,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                43,
+                                46,
+                                49,
+                                52,
+                                55,
+                                58,
+                                61
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 額外物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SingleStackAS": {
+                    "text": "10–25 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.8824,
+                                11.7647,
+                                12.6471,
+                                13.5294,
+                                14.4118,
+                                15.2941,
+                                16.1765,
+                                17.0588,
+                                17.9412,
+                                18.8235,
+                                19.7059,
+                                20.5882,
+                                21.4706,
+                                22.3529,
+                                23.2353,
+                                24.1176,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitBaseDamage": [
+                            15
+                        ],
+                        "OnHitPerLevel": [
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "OnHitBonus": {
+                            "text": "15–100 (等級 1–18) (+20% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45,
+                                        50,
+                                        55,
+                                        60,
+                                        65,
+                                        70,
+                                        75,
+                                        80,
+                                        85,
+                                        90,
+                                        95,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 額外物理攻擊",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "伊瑞莉雅使用技能命中敵軍時，獲得1層堆層，持續6秒(最多4層)。每層給予10–25% (等級 1–18)攻速，滿層時，她的普攻會額外造成15–100 (等級 1–18) (+20% 額外物理攻擊)魔法傷害。\n對英雄、建築物或大型野怪進行普攻，會重置堆層的持續時間。伊瑞莉雅每命中一名英雄，或是命中至少一個非英雄單位的敵軍，都會獲得1層堆層。",
+                    "markup": "伊瑞莉雅使用技能命中敵軍時，獲得1層堆層，持續<number of=\"BuffDuration\">6</number>秒(最多<number of=\"MaxStacks\">4</number>層)。每層給予<attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (等級 1–18)</number>攻速</attackSpeed>，滿層時，她的普攻會額外造成<magicDamage><number of=\"OnHitBonus\">15–100 (等級 1–18) (+20% 額外物理攻擊)</number>魔法傷害</magicDamage>。<br><br>對英雄、建築物或大型野怪進行普攻，會重置堆層的持續時間。伊瑞莉雅每命中一名英雄，或是命中至少一個非英雄單位的敵軍，都會獲得1層堆層。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "IreliaQ",
+            "name": "利刃衝擊",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                15
+            ],
+            "costText": "15 魔力",
+            "range": [
+                600
+            ],
+            "summary": "伊瑞莉雅朝目標衝刺並造成傷害，同時使自身回復生命。若該目標已被標記或是死於利刃衝擊，此技能的冷卻時間將會刷新。",
+            "description": "伊瑞莉雅衝刺向一名敵人，造成 5/25/45/65/85 (+80% 物理攻擊) 物理傷害並回復自身 9/10/11/12/13% 物理攻擊 生命。如果該敵人死亡或帶有不穩狀態，冷卻時間將被刷新。\n對士兵造成 55–242/75–262/95–282/115–302/135–322 (等級 1–18) (+80% 物理攻擊) 傷害。",
+            "details": "這個技能會附加命中效果。",
+            "markup": "伊瑞莉雅衝刺向一名敵人，造成 <physicalDamage><number of=\"ChampionDamage\">5/25/45/65/85 (+80% 物理攻擊)</number> 物理傷害</physicalDamage>並回復自身 <healing><number of=\"HealAmount\">9/10/11/12/13% 物理攻擊</number> 生命</healing>。如果該敵人死亡或帶有<keywordMajor>不穩</keywordMajor>狀態，冷卻時間將被刷新。<br><br>對士兵造成 <number of=\"MinionDamage\">55–242/75–262/95–282/115–302/135–322 (等級 1–18) (+80% 物理攻擊)</number> 傷害。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "治療係數",
+                    "text": "9/10/11/12/13%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "DashSpeedBonus": [
+                    1400
+                ],
+                "HealTADCoefficient": [
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12,
+                    0.13
+                ]
+            },
+            "formulas": {
+                "ChampionDamage": {
+                    "text": "5/25/45/65/85 (+80% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% 物理攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "9/10/11/12/13% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "9/10/11/12/13% 物理攻擊",
+                            "values": [
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.13
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "55–242/75–262/95–282/115–302/135–322 (等級 1–18) (+80% 物理攻擊)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    55,
+                                    66,
+                                    77,
+                                    88,
+                                    99,
+                                    110,
+                                    121,
+                                    132,
+                                    143,
+                                    154,
+                                    165,
+                                    176,
+                                    187,
+                                    198,
+                                    209,
+                                    220,
+                                    231,
+                                    242
+                                ],
+                                [
+                                    75,
+                                    86,
+                                    97,
+                                    108,
+                                    119,
+                                    130,
+                                    141,
+                                    152,
+                                    163,
+                                    174,
+                                    185,
+                                    196,
+                                    207,
+                                    218,
+                                    229,
+                                    240,
+                                    251,
+                                    262
+                                ],
+                                [
+                                    95,
+                                    106,
+                                    117,
+                                    128,
+                                    139,
+                                    150,
+                                    161,
+                                    172,
+                                    183,
+                                    194,
+                                    205,
+                                    216,
+                                    227,
+                                    238,
+                                    249,
+                                    260,
+                                    271,
+                                    282
+                                ],
+                                [
+                                    115,
+                                    126,
+                                    137,
+                                    148,
+                                    159,
+                                    170,
+                                    181,
+                                    192,
+                                    203,
+                                    214,
+                                    225,
+                                    236,
+                                    247,
+                                    258,
+                                    269,
+                                    280,
+                                    291,
+                                    302
+                                ],
+                                [
+                                    135,
+                                    146,
+                                    157,
+                                    168,
+                                    179,
+                                    190,
+                                    201,
+                                    212,
+                                    223,
+                                    234,
+                                    245,
+                                    256,
+                                    267,
+                                    278,
+                                    289,
+                                    300,
+                                    311,
+                                    322
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% 物理攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "IreliaW",
+            "name": "不屈祕舞",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                825
+            ],
+            "summary": "伊瑞莉雅替劍刃充能，充能越久接下來造成的傷害越高。充能期間受到的物理傷害將大幅降低。",
+            "description": "開始蓄勁：伊瑞莉雅進入防禦姿態，持續最多 1.5 秒，期間無法進行其他行動，但可使承受的物理傷害減少 40–70% (等級 1–18) (+8% / 100 魔法攻擊)；承受的魔法傷害減少 20–35% (等級 1–18) (+4% / 100 魔法攻擊)。\n釋放：伊瑞莉雅以劍刃猛擊，造成 10/20/30/40/50 (+40% 物理攻擊) (+50% 魔法攻擊) 物理傷害，根據蓄勁時間可提升至最大 30/60/90/120/150 (+120% 物理攻擊) (+150% 魔法攻擊) 物理傷害。",
+            "details": "釋放將在蓄勁結束時自動發生並且無法被打斷。在蓄勁 0.75 秒後達到最大傷害提升。",
+            "markup": "<charge>開始蓄勁：</charge>伊瑞莉雅進入防禦姿態，持續最多 <number of=\"MaxDuration\">1.5</number> 秒，期間無法進行其他行動，但可使承受的物理傷害減少 <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (等級 1–18) (+8% / 100 魔法攻擊)</number>；承受的魔法傷害減少 <number of=\"FinalMagicDR\" unit=\"%\">20–35% (等級 1–18) (+4% / 100 魔法攻擊)</number>。<br><br><release>釋放：</release>伊瑞莉雅以劍刃猛擊，造成 <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% 物理攻擊) (+50% 魔法攻擊)</number> 物理傷害</physicalDamage>，根據蓄勁時間可提升至最大 <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% 物理攻擊) (+150% 魔法攻擊)</number> 物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BasePhysicalDR": [
+                    50
+                ],
+                "ChargeTimeForMax": [
+                    0.75
+                ],
+                "MRReductionAmount": [
+                    0.5
+                ],
+                "MaxBonusRatio": [
+                    2
+                ],
+                "MaxDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MaxDuration": [
+                    1.5
+                ],
+                "MinDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "FinalMagicDR": {
+                    "text": "20–35 (等級 1–18) (+4% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 魔法攻擊",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "FinalPhysicalDR": {
+                    "text": "40–70 (等級 1–18) (+8% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                41.7647,
+                                43.5294,
+                                45.2941,
+                                47.0588,
+                                48.8235,
+                                50.5882,
+                                52.3529,
+                                54.1176,
+                                55.8824,
+                                57.6471,
+                                59.4118,
+                                61.1765,
+                                62.9412,
+                                64.7059,
+                                66.4706,
+                                68.2353,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% 魔法攻擊",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "30/60/90/120/150 (+120% 物理攻擊) (+150% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% 物理攻擊",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 魔法攻擊",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "10/20/30/40/50 (+40% 物理攻擊) (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% 物理攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MRReductionAmount": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "FinalMagicDR": {
+                            "text": "30–52.5 (等級 1–18) (+6% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        31.3235,
+                                        32.6471,
+                                        33.9706,
+                                        35.2941,
+                                        36.6176,
+                                        37.9412,
+                                        39.2647,
+                                        40.5882,
+                                        41.9118,
+                                        43.2353,
+                                        44.5588,
+                                        45.8824,
+                                        47.2059,
+                                        48.5294,
+                                        49.8529,
+                                        51.1765,
+                                        52.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "6% 魔法攻擊",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "開始蓄勁：伊瑞莉雅進入防禦姿態，持續最多 1.5 秒，期間無法進行其他行動，但可使承受的物理傷害減少 40–70% (等級 1–18) (+8% / 100 魔法攻擊)；承受的魔法傷害減少 30–52.5% (等級 1–18) (+6% / 100 魔法攻擊)。\n釋放：伊瑞莉雅以劍刃猛擊，造成 10/20/30/40/50 (+40% 物理攻擊) (+50% 魔法攻擊) 物理傷害，根據蓄勁時間可提升至最大 30/60/90/120/150 (+120% 物理攻擊) (+150% 魔法攻擊) 物理傷害。",
+                    "markup": "<charge>開始蓄勁：</charge>伊瑞莉雅進入防禦姿態，持續最多 <number of=\"MaxDuration\">1.5</number> 秒，期間無法進行其他行動，但可使承受的物理傷害減少 <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (等級 1–18) (+8% / 100 魔法攻擊)</number>；承受的魔法傷害減少 <number of=\"FinalMagicDR\" unit=\"%\">30–52.5% (等級 1–18) (+6% / 100 魔法攻擊)</number>。<br><br><release>釋放：</release>伊瑞莉雅以劍刃猛擊，造成 <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% 物理攻擊) (+50% 魔法攻擊)</number> 物理傷害</physicalDamage>，根據蓄勁時間可提升至最大 <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% 物理攻擊) (+150% 魔法攻擊)</number> 物理傷害</physicalDamage>。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.5
+            ],
+            "missiles": [
+                {
+                    "spell": "IreliaW2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.05,
+                    "castRange": [
+                        775
+                    ]
+                }
+            ],
+            "castRange": [
+                775
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "IreliaE",
+            "name": "無瑕重刃",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                850
+            ],
+            "summary": "伊瑞莉雅朝指定位置射出兩把會飛向彼此的劍刃。對被兩把劍刃同時擊中的敵人造成傷害及暈眩效果，並使該目標受到標記。",
+            "description": "伊瑞莉雅丟出一把刀鋒到地上，並且最多可在 3.5 秒內重新施放。\n重新施放：伊瑞莉雅丟出第二把刀鋒，隨後兩把刀鋒會朝彼此飛行，對沿途的敵人造成 0.75 秒暈眩和 70/110/150/190/230 (+100% 魔法攻擊) 魔法傷害。英雄和大型野怪會進入不穩狀態，持續 5 秒。",
+            "details": "伊瑞莉雅在 3.5 秒後會在她所在的地點自動重新施放。",
+            "markup": "伊瑞莉雅丟出一把刀鋒到地上，並且最多可在 <number of=\"BuffDuration\">3.5</number> 秒內<recast>重新施放</recast>。<br><br><recast>重新施放：</recast>伊瑞莉雅丟出第二把刀鋒，隨後兩把刀鋒會朝彼此飛行，對沿途的敵人造成 <number of=\"StunDuration\">0.75</number> 秒<status>暈眩</status>和 <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+100% 魔法攻擊)</number> 魔法傷害</magicDamage>。英雄和大型野怪會進入<keywordMajor>不穩</keywordMajor>狀態，持續 <number of=\"MarkDuration\">5</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BuffDuration": [
+                    3.5
+                ],
+                "CDBetweenCast": [
+                    0.25
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "MaxRange": [
+                    775
+                ],
+                "MinRange": [
+                    50
+                ],
+                "RevTime": [
+                    0.35
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "IreliaEMissile",
+                    "movement": "time",
+                    "width": 90,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaEParticleMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaESecondary",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.1,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "IreliaR",
+            "name": "護劍化形",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_r.png",
+            "ranks": 3,
+            "cooldown": [
+                125,
+                105,
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                950
+            ],
+            "summary": "伊瑞莉雅朝指定方向射出大量劍刃，命中敵方英雄後朝周圍散開，對擊中的敵人造成傷害並標記他們。接著劍刃會在地上形成一道劍陣，傷害並緩速所有經過的敵人。",
+            "description": "伊瑞莉雅發射一道劍刃彈幕，造成125/200/275 (+100% 魔法攻擊)魔法傷害並使英雄與大型野怪陷入不穩狀態，持續5秒。劍刃彈幕會在命中第一位英雄後向外綻開成一座牢籠，持續2.5秒。牢籠會造成125/200/275 (+100% 魔法攻擊)魔法傷害並緩速敵軍90%，持續1.5秒。",
+            "details": "當劍刃彈幕綻開時，附近的敵人也會被命中。",
+            "markup": "伊瑞莉雅發射一道劍刃彈幕，造成<magicDamage><number of=\"MissileDamage\">125/200/275 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>並使英雄與大型野怪陷入<keywordMajor>不穩</keywordMajor>狀態，持續<number of=\"MarkDuration\">5</number>秒。劍刃彈幕會在命中第一位英雄後向外綻開成一座牢籠，持續<number of=\"ZoneDuration\">2.5</number>秒。牢籠會造成<magicDamage><number of=\"ZoneDamage\">125/200/275 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>並<status>緩速敵軍</status><number of=\"SlowAmount\" unit=\"%\">90%</number>，持續<number of=\"CCDuration\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "劍陣傷害",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "125/105/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseMissileDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseZoneDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "CooldownAmount": [
+                    0.5,
+                    1,
+                    1.5
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    90
+                ],
+                "ZoneDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "125/200/275 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ZoneDamage": {
+                    "text": "125/200/275 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "CooldownAmount": [
+                            1.5,
+                            2.5,
+                            3.5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "IreliaR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "IreliaR2",
+                    "movement": "time",
+                    "width": 150,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "高機動性",
+        "決鬥者"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02182
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01328
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "IreliaBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "IreliaCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

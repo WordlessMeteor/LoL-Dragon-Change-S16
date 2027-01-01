@@ -1,0 +1,1086 @@
+{
+    "id": 10,
+    "alias": "Kayle",
+    "name": "Kayle",
+    "title": "la Virtuosa",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/10.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 92,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 22,
+        "magicResistPerLevel": 1.3,
+        "mana": 330,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaylePassive",
+            "name": "Ascesa divina",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_p.png",
+            "ranks": 1,
+            "summary": "Gli attacchi di Kayle vengono potenziati dai cieli man mano che sale di livello e spende punti abilità. Le sue ali divampano mentre guadagna progressivamente velocità d'attacco, velocità di movimento, gittata d'attacco e ondate fiammeggianti durante gli attacchi.",
+            "description": "Gli attacchi di Kayle diventano più potenti man mano che lei sale di livello e spende punti abilità.\n• Livello 1 - Zelante: gli attacchi di Kayle conferiscono 6% velocità d'attacco per 5 secondi (5 cariche al massimo). Al massimo delle cariche Kayle diventa Gloriosa e ottiene 10% velocità di movimento.\n• Livello 6 - Elevata: la gittata d'attacco aumenta a 525.\n• Livello 11 - Infervorata: gli attacchi Gloriosi scagliano ondate fiammeggianti che infliggono 20–41 (Livello 1–18) (+25% potere magico) (+10% attacco fisico bonus) danni magici.\n• Livello 16 - Trascendente: Kayle diventa Gloriosa in modo permanente. La gittata d'attacco aumenta a 625.",
+            "details": "Le onde di fuoco applicano gli effetti delle abilità e possono mettere a segno colpi critici.",
+            "markup": "Gli attacchi di Kayle diventano più potenti man mano che lei sale di livello e spende punti abilità.<br><br><ul><li><scaleLevel>Livello <number of=\"LevelForPassiveRank0\">1</number> - Zelante:</scaleLevel> gli attacchi di Kayle conferiscono <attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number> velocità d'attacco</attackSpeed> per <number of=\"EnrageDuration\">5</number> secondi (5 cariche al massimo). Al massimo delle cariche Kayle diventa Gloriosa e ottiene <speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number> velocità di movimento</speed>.<br></li><li><scaleLevel>Livello <number of=\"LevelForPassiveRank1\">6</number> - Elevata: </scaleLevel>la gittata d'attacco aumenta a <number of=\"UpgradedAttackRange\">525</number>.<br></li><li><scaleLevel>Livello <number of=\"LevelForPassiveRank2\">11</number> - Infervorata:</scaleLevel> gli attacchi Gloriosi scagliano ondate fiammeggianti che infliggono <magicDamage><number of=\"PassiveWaveDamage\">20–41 (Livello 1–18) (+25% potere magico) (+10% attacco fisico bonus)</number> danni magici</magicDamage>.<br></li><li><scaleLevel>Livello <number of=\"LevelForPassiveRank3\">16</number> - Trascendente:</scaleLevel> Kayle diventa Gloriosa in modo permanente. La gittata d'attacco aumenta a <number of=\"FinalAttackRange\">625</number>.</li></ul>",
+            "values": {
+                "EnrageASPerStack": [
+                    6
+                ],
+                "EnrageDuration": [
+                    5
+                ],
+                "EnrageMaxStacks": [
+                    5
+                ],
+                "FinalAttackRange": [
+                    625
+                ],
+                "LevelForPassiveRank0": [
+                    1
+                ],
+                "LevelForPassiveRank1": [
+                    6
+                ],
+                "LevelForPassiveRank2": [
+                    11
+                ],
+                "LevelForPassiveRank3": [
+                    16
+                ],
+                "MSTowardsEnemy": [
+                    0.1
+                ],
+                "MSTowardsEnemyRadius": [
+                    2000
+                ],
+                "PassiveWaveAPRatio": [
+                    0.25
+                ],
+                "PassiveWaveBonusADRatio": [
+                    0.1
+                ],
+                "UpgradedAttackRange": [
+                    525
+                ]
+            },
+            "formulas": {
+                "EnrageTotalASPerStack": {
+                    "text": "6",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PassiveWaveDamage": {
+                    "text": "20–41 (Livello 1–18) (+25% potere magico) (+10% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                41
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% potere magico",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% attacco fisico bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveWaveAPRatio": [
+                            0.17
+                        ],
+                        "PassiveWaveBonusADRatio": [
+                            0.07
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveWaveDamage": {
+                            "text": "20–41 (Livello 1–18) (+17% potere magico) (+7% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        23,
+                                        26,
+                                        29,
+                                        32,
+                                        35,
+                                        38,
+                                        41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "17% potere magico",
+                                    "values": [
+                                        0.17
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% attacco fisico bonus",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Gli attacchi di Kayle diventano più potenti man mano che lei sale di livello e spende punti abilità.\n• Livello 1 - Zelante: gli attacchi di Kayle conferiscono 6% velocità d'attacco per 5 secondi (5 cariche al massimo). Al massimo delle cariche Kayle diventa Gloriosa e ottiene 10% velocità di movimento.\n• Livello 6 - Elevata: la gittata d'attacco aumenta a 525.\n• Livello 11 - Infervorata: gli attacchi Gloriosi scagliano ondate fiammeggianti che infliggono 20–41 (Livello 1–18) (+17% potere magico) (+7% attacco fisico bonus) danni magici.\n• Livello 16 - Trascendente: Kayle diventa Gloriosa in modo permanente. La gittata d'attacco aumenta a 625.",
+                    "markup": "Gli attacchi di Kayle diventano più potenti man mano che lei sale di livello e spende punti abilità.<br><br><ul><li><scaleLevel>Livello <number of=\"LevelForPassiveRank0\">1</number> - Zelante:</scaleLevel> gli attacchi di Kayle conferiscono <attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number> velocità d'attacco</attackSpeed> per <number of=\"EnrageDuration\">5</number> secondi (5 cariche al massimo). Al massimo delle cariche Kayle diventa Gloriosa e ottiene <speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number> velocità di movimento</speed>.<br></li><li><scaleLevel>Livello <number of=\"LevelForPassiveRank1\">6</number> - Elevata: </scaleLevel>la gittata d'attacco aumenta a <number of=\"UpgradedAttackRange\">525</number>.<br></li><li><scaleLevel>Livello <number of=\"LevelForPassiveRank2\">11</number> - Infervorata:</scaleLevel> gli attacchi Gloriosi scagliano ondate fiammeggianti che infliggono <magicDamage><number of=\"PassiveWaveDamage\">20–41 (Livello 1–18) (+17% potere magico) (+7% attacco fisico bonus)</number> danni magici</magicDamage>.<br></li><li><scaleLevel>Livello <number of=\"LevelForPassiveRank3\">16</number> - Trascendente:</scaleLevel> Kayle diventa Gloriosa in modo permanente. La gittata d'attacco aumenta a <number of=\"FinalAttackRange\">625</number>.</li></ul>"
+                }
+            },
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "KayleQ",
+            "name": "Luce incandescente",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Kayle evoca attraverso un portale una spada celestiale che trafigge i nemici rallentando, danneggiando e riducendo le resistenze di tutti i bersagli colpiti.",
+            "description": "Kayle scaglia una spada celestiale che si ferma al primo nemico colpito, infliggendo 60/90/120/150/180 (+50% potere magico) (+60% attacco fisico bonus) danni magici, rallentandolo del 25/30/35/40/45% per 2 secondi e rimuovendo 15% armatura e resistenza magica per 4 secondi dal bersaglio e dai nemici alle sue spalle.",
+            "markup": "Kayle scaglia una spada celestiale che si ferma al primo nemico colpito, infliggendo <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+50% potere magico) (+60% attacco fisico bonus)</number> danni magici</magicDamage>, <status>rallentandolo</status> del <number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number> per <number of=\"SlowDuration\">2</number> secondi e rimuovendo <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> armatura</scaleArmor> e <scaleMR>resistenza magica</scaleMR> per <number of=\"ShredDuration\">4</number> secondi dal bersaglio e dai nemici alle sue spalle.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "CastDelay": [
+                    0.25
+                ],
+                "Damage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ExplosionBackwardDist": [
+                    100
+                ],
+                "ExplosionCenterAoERadius": [
+                    100
+                ],
+                "ExplosionForwardBackWidth": [
+                    90
+                ],
+                "ExplosionForwardDist": [
+                    400
+                ],
+                "ExplosionForwardOffset": [
+                    100
+                ],
+                "ExplosionLeftRightDist": [
+                    150
+                ],
+                "ExplosionLeftRightWidth": [
+                    125
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MissileSpawnOffset": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "ShredPercent": [
+                    15
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+50% potere magico) (+60% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% attacco fisico bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Damage": [
+                            60,
+                            95,
+                            130,
+                            165,
+                            200
+                        ],
+                        "SlowPercent": [
+                            25,
+                            29,
+                            33,
+                            37,
+                            41
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/95/130/165/200 (+50% potere magico) (+60% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% potere magico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% attacco fisico bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle scaglia una spada celestiale che si ferma al primo nemico colpito, infliggendo 60/95/130/165/200 (+50% potere magico) (+60% attacco fisico bonus) danni magici, rallentandolo del 25/29/33/37/41% per 2 secondi e rimuovendo 15% armatura e resistenza magica per 4 secondi dal bersaglio e dai nemici alle sue spalle.",
+                    "markup": "Kayle scaglia una spada celestiale che si ferma al primo nemico colpito, infliggendo <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% potere magico) (+60% attacco fisico bonus)</number> danni magici</magicDamage>, <status>rallentandolo</status> del <number of=\"SlowPercent\" unit=\"%\">25/29/33/37/41%</number> per <number of=\"SlowDuration\">2</number> secondi e rimuovendo <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> armatura</scaleArmor> e <scaleMR>resistenza magica</scaleMR> per <number of=\"ShredDuration\">4</number> secondi dal bersaglio e dai nemici alle sue spalle."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KayleQMis",
+                    "speed": 1600,
+                    "width": 75,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KayleW",
+            "name": "Benedizione celestiale",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Con la benedizione divina, Kayle cura se stessa e l'alleato più vicino, aumentando la velocità di movimento di entrambi.",
+            "description": "Kayle infonde di luce se stessa e un campione alleato, ripristinando 55/80/105/130/155 (+25% potere magico) salute e conferendo 24/28/32/36/40% (+8% / 100 potere magico) velocità di movimento per 2 secondi.",
+            "details": "Se lanciata senza un bersaglio, questa abilità cura l'alleato più ferito a portata.",
+            "markup": "Kayle infonde di luce se stessa e un campione alleato, ripristinando <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% potere magico)</number> salute</healing> e conferendo <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/28/32/36/40% (+8% / 100 potere magico)</number> velocità di movimento</speed> per <number of=\"HasteDuration\">2</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Guarigione",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Haste": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "Heal": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "TotalHaste": {
+                    "text": "24/28/32/36/40% (+8% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% / 100 potere magico",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "55/80/105/130/155 (+25% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% potere magico",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Haste": [
+                            0.24,
+                            0.26,
+                            0.28,
+                            0.3,
+                            0.32
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHaste": {
+                            "text": "24/26/28/30/32% (+8% / 100 potere magico)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.24,
+                                        0.26,
+                                        0.28,
+                                        0.3,
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 potere magico",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle infonde di luce se stessa e un campione alleato, ripristinando 55/80/105/130/155 (+25% potere magico) salute e conferendo 24/26/28/30/32% (+8% / 100 potere magico) velocità di movimento per 2 secondi.",
+                    "markup": "Kayle infonde di luce se stessa e un campione alleato, ripristinando <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% potere magico)</number> salute</healing> e conferendo <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/26/28/30/32% (+8% / 100 potere magico)</number> velocità di movimento</speed> per <number of=\"HasteDuration\">2</number> secondi."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "targetOrLocation",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KayleE",
+            "name": "Lama di fuoco stellare",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_e.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                550
+            ],
+            "summary": "Passiva: la spada celestiale di Kayle, Virtù, infligge danni magici bonus ai nemici che attacca.\nAttiva: il prossimo attacco di Kayle avvolge il bersaglio nel fuoco celestiale, infliggendo danni bonus proporzionali alla sua salute mancante.",
+            "description": "Passiva: gli attacchi infliggono 15/20/25/30/35 (+20% potere magico) (+10% attacco fisico bonus) danni magici aggiuntivi.\nAttiva: l'attacco successivo di Kayle diventa a distanza e infligge 8/8.5/9/9.5/10% (+1.5% / 100 potere magico) della salute mancante in danni magici aggiuntivi. Questo attacco si potenzia quando Kayle raggiunge il livello 11 ed esplode quando colpisce il bersaglio, infliggendo danni ai nemici vicini.",
+            "details": "Questa abilità applica effetti sul colpo ed effetti delle abilità. Massimo 400 danni bonus contro i mostri della giungla.",
+            "markup": "<spellPassive>Passiva:</spellPassive> gli attacchi infliggono <magicDamage><number of=\"EPassiveTotalDamage\">15/20/25/30/35 (+20% potere magico) (+10% attacco fisico bonus)</number> danni magici</magicDamage> aggiuntivi.<br><br><spellActive>Attiva:</spellActive> l'attacco successivo di Kayle diventa a distanza e infligge <magicDamage><number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">8/8.5/9/9.5/10% (+1.5% / 100 potere magico)</number> della salute mancante in danni magici</magicDamage> aggiuntivi. Questo attacco si potenzia quando Kayle raggiunge il <scaleLevel>livello <number of=\"KaylePassive:LevelForPassiveRank2\">11</number></scaleLevel> ed esplode quando colpisce il bersaglio, infliggendo danni ai nemici vicini.",
+            "levelUp": [
+                {
+                    "name": "Danni passivi",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Danni salute mancante",
+                    "text": "8/8.5/9/9.5/10%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ActiveExecutePercent": [
+                    8,
+                    8.5,
+                    9,
+                    9.5,
+                    10
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "ExplosionRadius": [
+                    350
+                ],
+                "MaxExecuteVsMonsters": [
+                    400
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBonusADRatio": [
+                    0.1
+                ],
+                "PassiveDamage": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "formulas": {
+                "ActiveTotalExecuteDamage": {
+                    "text": "8/8.5/9/9.5/10% (+1.5% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.095,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 potere magico",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "EPassiveTotalDamage": {
+                    "text": "15/20/25/30/35 (+20% potere magico) (+10% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% attacco fisico bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "KaylePassive:LevelForPassiveRank2": {
+                    "text": "11",
+                    "parts": [
+                        {
+                            "values": [
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "{266027bf}": {
+                    "text": "100% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveExecutePercent": [
+                            6.5,
+                            7,
+                            7.5,
+                            8,
+                            8.5
+                        ],
+                        "PassiveAPRatio": [
+                            0.14
+                        ],
+                        "PassiveBonusADRatio": [
+                            0.07
+                        ],
+                        "PassiveDamage": [
+                            5,
+                            10,
+                            15,
+                            20,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveTotalExecuteDamage": {
+                            "text": "6.5/7/7.5/8/8.5% (+1.5% / 100 potere magico)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.065,
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 potere magico",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "EPassiveTotalDamage": {
+                            "text": "5/10/15/20/25 (+14% potere magico) (+7% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "14% potere magico",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% attacco fisico bonus",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: gli attacchi infliggono 5/10/15/20/25 (+14% potere magico) (+7% attacco fisico bonus) danni magici aggiuntivi.\nAttiva: l'attacco successivo di Kayle diventa a distanza e infligge 6.5/7/7.5/8/8.5% (+1.5% / 100 potere magico) della salute mancante in danni magici aggiuntivi. Questo attacco si potenzia quando Kayle raggiunge il livello 11 ed esplode quando colpisce il bersaglio, infliggendo danni ai nemici vicini.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> gli attacchi infliggono <magicDamage><number of=\"EPassiveTotalDamage\">5/10/15/20/25 (+14% potere magico) (+7% attacco fisico bonus)</number> danni magici</magicDamage> aggiuntivi.<br><br><spellActive>Attiva:</spellActive> l'attacco successivo di Kayle diventa a distanza e infligge <magicDamage><number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">6.5/7/7.5/8/8.5% (+1.5% / 100 potere magico)</number> della salute mancante in danni magici</magicDamage> aggiuntivi. Questo attacco si potenzia quando Kayle raggiunge il <scaleLevel>livello <number of=\"KaylePassive:LevelForPassiveRank2\">11</number></scaleLevel> ed esplode quando colpisce il bersaglio, infliggendo danni ai nemici vicini."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KayleR",
+            "name": "Giudizio divino",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100,
+                50,
+                0
+            ],
+            "costText": "100/50/0 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Kayle rende un alleato invulnerabile e richiama le passate Incarnazioni della Giustizia per purificare l'area attorno al bersaglio con una sacra pioggia di lame.",
+            "description": "Kayle rende invulnerabile un campione alleato per 2.5 secondi e purifica l'area che lo circonda, infiggendo 200/300/400 (+70% potere magico) (+100% attacco fisico bonus) danni magici ai nemici vicini.",
+            "markup": "Kayle rende invulnerabile un campione alleato per <number of=\"InvulnDuration\">2.5</number> secondi e purifica l'area che lo circonda, infiggendo <magicDamage><number of=\"TotalDamage\">200/300/400 (+70% potere magico) (+100% attacco fisico bonus)</number> danni magici</magicDamage> ai nemici vicini.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Dimensioni area",
+                    "text": "675/675/775"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "140/110/80"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "100/50/0"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    675,
+                    675,
+                    775
+                ],
+                "Damage": [
+                    200,
+                    300,
+                    400
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+70% potere magico) (+100% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            150,
+                            225,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/225/300 (+70% potere magico) (+100% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% potere magico",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% attacco fisico bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle rende invulnerabile un campione alleato per 2.5 secondi e purifica l'area che lo circonda, infiggendo 150/225/300 (+70% potere magico) (+100% attacco fisico bonus) danni magici ai nemici vicini.",
+                    "markup": "Kayle rende invulnerabile un campione alleato per <number of=\"InvulnDuration\">2.5</number> secondi e purifica l'area che lo circonda, infiggendo <magicDamage><number of=\"TotalDamage\">150/225/300 (+70% potere magico) (+100% attacco fisico bonus)</number> danni magici</magicDamage> ai nemici vicini."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                900
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Ipercarry",
+        "Auto-attacco"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0127
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KayleCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

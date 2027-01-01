@@ -1,0 +1,688 @@
+{
+    "id": 59,
+    "alias": "JarvanIV",
+    "name": "嘉文四世",
+    "title": "蒂瑪西亞楷模",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/59.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 104,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 55,
+        "manaRegen": 1.3,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JarvanIVMartialCadence",
+            "name": "戰爭律動",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivp.png",
+            "ranks": 1,
+            "summary": "嘉文的第一次普攻將會根據敵方現在的生命對他們造成額外物理傷害。此效果在數秒內，無法對同個敵人再次使用。",
+            "description": "嘉文的普攻造成額外 8% 當前生命的物理傷害。此效果對每個目標有 6/5/4/3 (等級 1/6/11/16) 秒冷卻時間。",
+            "details": "對非英雄單位的最小傷害為 20，最大傷害為 400。",
+            "markup": "嘉文的普攻造成額外 <physicalDamage><number of=\"TooltipCurrentHealthDamage\" times=\"100\" unit=\"%\">8%</number> 當前生命的物理傷害</physicalDamage>。此效果對每個目標有 <number of=\"TooltipCooldown\">6/5/4/3 (等級 1/6/11/16)</number> 秒冷卻時間。",
+            "values": {
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ],
+                "TooltipCurrentHealthDamage": [
+                    0.08
+                ]
+            },
+            "formulas": {
+                "TooltipCooldown": {
+                    "text": "6/5/4/3 (等級 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "JarvanIVDragonStrike",
+            "name": "滅龍一擊",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 魔力",
+            "range": [
+                770
+            ],
+            "summary": "嘉文四世延伸長槍，造成物理傷害，同時降低路徑上所有敵方的物理防禦。如果長槍碰到他的戰旗，會將嘉文四世拉到戰旗所在位置，並擊飛路徑中的敵人。",
+            "description": "嘉文延伸長槍，造成90/130/170/210/250 (+145% 額外物理攻擊)物理傷害，並移除10/14/18/22/26%物理防禦，持續3秒。\n如果長槍與帝國戰旗連結，那麼嘉文會將自己拉向它，擊飛路徑上的敵人0.75秒。",
+            "details": "嘉文即使在被硬控場時也可以將自己拉向戰旗。",
+            "markup": "嘉文延伸長槍，造成<physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+145% 額外物理攻擊)</number>物理傷害</physicalDamage>，並移除<scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number>物理防禦</scaleArmor>，持續3秒。<br><br>如果長槍與<spellName>帝國戰旗</spellName>連結，那麼嘉文會將自己拉向它，<status>擊飛</status>路徑上的敵人0.75秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "物理防禦降低",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseARShred": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+145% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "145% 額外物理攻擊",
+                            "values": [
+                                1.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+145% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "145% 額外物理攻擊",
+                                    "values": [
+                                        1.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "嘉文延伸長槍，造成70/110/150/190/230 (+145% 額外物理攻擊)物理傷害，並移除10/14/18/22/26%物理防禦，持續3秒。\n如果長槍與帝國戰旗連結，那麼嘉文會將自己拉向它，擊飛路徑上的敵人0.75秒。",
+                    "markup": "嘉文延伸長槍，造成<physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+145% 額外物理攻擊)</number>物理傷害</physicalDamage>，並移除<scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number>物理防禦</scaleArmor>，持續3秒。<br><br>如果長槍與<spellName>帝國戰旗</spellName>連結，那麼嘉文會將自己拉向它，<status>擊飛</status>路徑上的敵人0.75秒。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JarvanIVGoldenAegis",
+            "name": "光盾庇護",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 魔力",
+            "range": [
+                625
+            ],
+            "summary": "嘉文四世呼喚蒂瑪西亞的上古王者靈魂，鍛造出生命護盾，並且緩速周圍敵人。",
+            "description": "嘉文召喚一道聖盾，對鄰近敵軍造成持續2秒的15/20/25/30/35%緩速並給自身提供60/80/100/120/140 (+70% 額外物理攻擊)護盾，每命中一名敵方英雄則額外提供1.3% 最大生命護盾。",
+            "markup": "嘉文召喚一道聖盾，對鄰近敵軍造成持續2秒的<number of=\"BaseSlowAmount\" times=\"100\" unit=\"%\">15/20/25/30/35%</number><status>緩速</status>並給自身提供<shield><number of=\"TotalShield\">60/80/100/120/140 (+70% 額外物理攻擊)</number>護盾</shield>，每命中一名敵方英雄則額外提供<shield><number of=\"BonusShield\">1.3% 最大生命</number></shield>護盾。",
+            "levelUp": [
+                {
+                    "name": "護盾值",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "緩速",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseSlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "BonusShield": {
+                    "text": "1.3% 最大生命",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1.3% 最大生命",
+                            "values": [
+                                0.013
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/80/100/120/140 (+70% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% 額外物理攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JarvanIVDemacianStandard",
+            "name": "帝國戰旗",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 魔力",
+            "range": [
+                860
+            ],
+            "summary": "嘉文四世背負著象徵蒂瑪西亞的驕傲，被動的效果讓他獲得額外攻速，主動的效果讓他可以把戰旗豎立於地，對命中的目標造成魔法傷害，同時提高周圍友方英雄的攻速。",
+            "description": "被動：嘉文增加20/22.5/25/27.5/30%攻速。\n主動：嘉文將一面戰旗豎立於地，造成80/120/160/200/240 (+80% 魔法攻擊)魔法傷害，並為戰旗附近的隊友們提供20/22.5/25/27.5/30%攻速，持續8秒。",
+            "markup": "<spellPassive>被動：</spellPassive>嘉文增加<attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number>攻速</attackSpeed>。<br><br><spellActive>主動：</spellActive>嘉文將一面戰旗豎立於地，造成<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>，並為戰旗附近的隊友們提供<attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number>攻速</attackSpeed>，持續8秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "被動攻速",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "主動攻擊速度",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseAuraAS": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "EBehindJarvanCheck": [
+                    400
+                ],
+                "EDashSpeed": [
+                    1400
+                ],
+                "EKnockUpAoE": [
+                    180
+                ],
+                "PermanentAttackSpeed": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+140% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% 魔法攻擊",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：嘉文增加20/22.5/25/27.5/30%攻速。\n主動：嘉文將一面戰旗豎立於地，造成80/120/160/200/240 (+140% 魔法攻擊)魔法傷害，並為戰旗附近的隊友們提供20/22.5/25/27.5/30%攻速，持續8秒。",
+                    "markup": "<spellPassive>被動：</spellPassive>嘉文增加<attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number>攻速</attackSpeed>。<br><br><spellActive>主動：</spellActive>嘉文將一面戰旗豎立於地，造成<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+140% 魔法攻擊)</number>魔法傷害</magicDamage>，並為戰旗附近的隊友們提供<attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number>攻速</attackSpeed>，持續8秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JarvanIVCataclysm",
+            "name": "浩劫降臨",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                650
+            ],
+            "summary": "嘉文四世英勇的跳到目標身上，並且在目標周圍造成一個不可侵犯的競技場。範圍內的敵人都會在衝擊瞬間受到傷害。",
+            "description": "嘉文英勇的跳向目標一名敵方英雄，對目標及周圍的敵人造成 200/325/450 (+180% 額外物理攻擊) 物理傷害，並在在目標周圍造成一個無法穿越的競技場地形，持續 3.5 秒。\n嘉文可以重新施放來讓地形倒塌。",
+            "markup": "嘉文英勇的跳向目標一名敵方英雄，對目標及周圍的敵人造成 <physicalDamage><number of=\"DamageCalc\">200/325/450 (+180% 額外物理攻擊)</number> 物理傷害</physicalDamage>，並在在目標周圍造成一個無法穿越的競技場地形，持續 <number of=\"WallDuration\">3.5</number> 秒。<br><br>嘉文可以<recast>重新施放</recast>來讓地形倒塌。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+180% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% 額外物理攻擊",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "後排切入",
+        "控場"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

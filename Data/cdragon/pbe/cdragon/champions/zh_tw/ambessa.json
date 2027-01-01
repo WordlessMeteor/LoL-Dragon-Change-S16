@@ -1,0 +1,1359 @@
+{
+    "id": 799,
+    "alias": "Ambessa",
+    "name": "安比薩",
+    "title": "鐵血狼母",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+    "resource": "能量",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmbessaPassive",
+            "name": "龍犬詭步",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_passive.png",
+            "ranks": 1,
+            "range": [
+                350
+            ],
+            "summary": "在安比薩施放技能時輸入普攻或移動指令，她會在施展技能後衝刺一小段距離，擴大下一次普攻的範圍、提升傷害與攻速，以及返還能量。",
+            "description": "安比薩施放技能時，輸入移動或普攻指令能使她在技能結束後朝該方向衝刺。\n每次施放技能都會賦予她一層充能，持續4秒(最多3層)。擁有充能時，安比薩增加75攻擊距離和50%攻速。每次普攻會消耗掉一層充能，造成5–25 (等級 1–18) (+20% 額外物理攻擊)物理傷害並回復40/55/70 (等級 1/7/13)能量。",
+            "details": "在技能或普攻的施放或持續期間輸入的指令會儲存起來。在技能或普攻結束後，最後儲存的指令會執行。充能普攻的準備施放時間無法取消。技能施放期間，於輸入普攻指令後輸入停止指令，會取消安比薩的衝刺，但不會取消目標在範圍內的普攻。",
+            "markup": "安比薩施放技能時，輸入移動或普攻指令能使她在技能結束後朝該方向衝刺。<br><br>每次施放技能都會賦予她一層充能，持續<number of=\"Attack_Buff_Duration\">4</number>秒(最多<number of=\"Attack_Buff_Max_Stacks\">3</number>層)。擁有充能時，安比薩增加<attention><number of=\"Attack_Range_Amount\">75</number>攻擊距離</attention>和<attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">50%</number>攻速</attackSpeed>。每次普攻會消耗掉一層充能，造成<physicalDamage><number of=\"Calc_OnHit_Damage_Flat\">5–25 (等級 1–18) (+20% 額外物理攻擊)</number>物理傷害</physicalDamage>並回復<keywordMajor><number of=\"Calc_OnHit_Energy_Refund\">40/55/70 (等級 1/7/13)</number>能量</keywordMajor>。",
+            "values": {
+                "Attack_Buff_Duration": [
+                    4
+                ],
+                "Attack_Buff_Max_Stacks": [
+                    3
+                ],
+                "Attack_Range_Amount": [
+                    75
+                ],
+                "Attack_Range_Total": [
+                    200
+                ],
+                "Attack_Speed": [
+                    0.5
+                ],
+                "Buffer_Dash_Distance": [
+                    350
+                ],
+                "Buffer_Dash_Forgiveness_Window": [
+                    0.275
+                ],
+                "Buffer_Dash_Min_Distance": [
+                    175
+                ],
+                "Buffer_Dash_Time": [
+                    0.3
+                ],
+                "Buffer_Dash_W_Forgiveness_Window": [
+                    0.25
+                ],
+                "Buffer_Dash_Wall_Forgiveness": [
+                    500
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Damage_Flat": {
+                    "text": "5–25 (等級 1–18) (+20% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 額外物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Energy_Refund": {
+                    "text": "40/55/70 (等級 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70
+                            ]
+                        }
+                    ]
+                },
+                "{01a5d393}": {
+                    "text": "10–50 (等級 1–18) (+40% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*crit damage",
+                            "text": "40% 額外物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10–50 (等級 1–18)",
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "770/830/890/950 (等級 1/6/11/16) (+100% 跑速)",
+                    "parts": [
+                        {
+                            "levels": [
+                                770,
+                                770,
+                                770,
+                                770,
+                                770,
+                                830,
+                                830,
+                                830,
+                                830,
+                                830,
+                                890,
+                                890,
+                                890,
+                                890,
+                                890,
+                                950,
+                                950,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 跑速",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d87d470b}": {
+                    "text": "0",
+                    "parts": []
+                }
+            },
+            "castRange": [
+                350
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AmbessaQ",
+            "name": "暗襲／裂斬",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 能量",
+            "range": [
+                650
+            ],
+            "summary": "安比薩向前方半圓揮動她的龍犬雙刃，對雙刃擊中的敵軍造成額外傷害。此技能命中敵軍會短暫改變下次施放的方式，改為猛力揮砍龍犬雙刃，對前方直線區域造成傷害，且第一位命中的敵軍會受到額外傷害。",
+            "description": "暗襲：安比薩向前方揮動雙刃，對攻擊範圍邊緣的敵軍造成40/60/80/100/120 (+60% 額外物理攻擊) + 4/4.5/5/5.5/6% (+3% / 100 額外物理攻擊)最大生命的物理傷害。其他所有敵軍則受到50%傷害。命中敵軍即可施放裂斬。\n裂斬：安比薩往下重重揮舞雙刃，對第一位命中的敵軍造成50/75/100/125/150 (+90% 額外物理攻擊) + 4/4.5/5/5.5/6% (+4% / 100 額外物理攻擊)最大生命的物理傷害。其他所有敵軍則受到50%傷害。",
+            "details": "對野怪額外造成75物理傷害。\n對野怪的最大生命傷害比例上限為100–300 (等級 1–18)。",
+            "markup": "<spellActive>暗襲</spellActive>：安比薩向前方揮動雙刃，對攻擊範圍邊緣的敵軍造成<physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+60% 額外物理攻擊)</number> + <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+3% / 100 額外物理攻擊)</number>最大生命的物理傷害</physicalDamage>。其他所有敵軍則受到<number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>傷害。命中敵軍即可施放<spellActive>裂斬</spellActive>。<br><br><spellActive>裂斬</spellActive>：安比薩往下重重揮舞雙刃，對第一位命中的敵軍造成<physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+90% 額外物理攻擊)</number> + <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+4% / 100 額外物理攻擊)</number>最大生命的物理傷害</physicalDamage>。其他所有敵軍則受到<number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>傷害。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "暗襲|傷害",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "暗襲|最大生命傷害",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "裂斬|傷害",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "裂斬|最大生命傷害",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "Damage_1_BAD_Ratio": [
+                    0.6
+                ],
+                "Damage_1_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Damage_1_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_1_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Damage_2_BAD_Ratio": [
+                    0.9
+                ],
+                "Damage_2_Base": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Damage_2_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_2_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Swap_Duration": [
+                    4
+                ],
+                "Swap_Static_Cooldown": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_1_Max": {
+                    "text": "40/60/80/100/120 (+60% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 額外物理攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+3% / 100 額外物理攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 額外物理攻擊",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Max": {
+                    "text": "50/75/100/125/150 (+90% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 額外物理攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+4% / 100 額外物理攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 額外物理攻擊",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Flat_Bonus": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Percent_Cap": {
+                    "text": "100–300 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "{1442dbe0}": {
+                    "text": "2/2.25/2.5/2.75/3% (+2% / 100 額外物理攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 額外物理攻擊",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "{17768f39}": {
+                    "text": "2/2.25/2.5/2.75/3% (+1.5% / 100 額外物理攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.5% / 100 額外物理攻擊",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "{3ce89b9e}": {
+                    "text": "25/37.5/50/62.5/75 (+45% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                37.5,
+                                50,
+                                62.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% 額外物理攻擊",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{a7907b77}": {
+                    "text": "20/30/40/50/60 (+30% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 額外物理攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_1_BAD_Ratio": [
+                            0.45
+                        ],
+                        "Damage_1_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ],
+                        "Damage_2_BAD_Ratio": [
+                            0.7
+                        ],
+                        "Damage_2_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage_1_Max": {
+                            "text": "40/60/80/100/120 (+45% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "45% 額外物理攻擊",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_1_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+3% / 100 額外物理攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 額外物理攻擊",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Max": {
+                            "text": "50/75/100/125/150 (+70% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 額外物理攻擊",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+4% / 100 額外物理攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "4% / 100 額外物理攻擊",
+                                    "values": [
+                                        0.0004
+                                    ]
+                                }
+                            ]
+                        },
+                        "{1442dbe0}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+2% / 100 額外物理攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 額外物理攻擊",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "{17768f39}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+1.5% / 100 額外物理攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 額外物理攻擊",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "{3ce89b9e}": {
+                            "text": "25/37.5/50/62.5/75 (+35% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        37.5,
+                                        50,
+                                        62.5,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% 額外物理攻擊",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a7907b77}": {
+                            "text": "20/30/40/50/60 (+22.5% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "22.5% 額外物理攻擊",
+                                    "values": [
+                                        0.225
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "暗襲：安比薩向前方揮動雙刃，對攻擊範圍邊緣的敵軍造成40/60/80/100/120 (+45% 額外物理攻擊) + 2/2.75/3.5/4.25/5% (+3% / 100 額外物理攻擊)最大生命的物理傷害。其他所有敵軍則受到50%傷害。命中敵軍即可施放裂斬。\n裂斬：安比薩往下重重揮舞雙刃，對第一位命中的敵軍造成50/75/100/125/150 (+70% 額外物理攻擊) + 2/2.75/3.5/4.25/5% (+4% / 100 額外物理攻擊)最大生命的物理傷害。其他所有敵軍則受到50%傷害。",
+                    "markup": "<spellActive>暗襲</spellActive>：安比薩向前方揮動雙刃，對攻擊範圍邊緣的敵軍造成<physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+45% 額外物理攻擊)</number> + <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+3% / 100 額外物理攻擊)</number>最大生命的物理傷害</physicalDamage>。其他所有敵軍則受到<number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>傷害。命中敵軍即可施放<spellActive>裂斬</spellActive>。<br><br><spellActive>裂斬</spellActive>：安比薩往下重重揮舞雙刃，對第一位命中的敵軍造成<physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+70% 額外物理攻擊)</number> + <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+4% / 100 額外物理攻擊)</number>最大生命的物理傷害</physicalDamage>。其他所有敵軍則受到<number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>傷害。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AmbessaW",
+            "name": "鐵令",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 能量",
+            "range": [
+                325
+            ],
+            "summary": "安比薩獲得護盾，短暫擺出防禦架式，然後重擊地面，對鄰近敵軍造成傷害。若她在防禦期間擋住任何非士兵單位造成的傷害，此技能造成的傷害會提升。",
+            "description": "安比薩獲得50–320 (等級 1–18) (+150% 額外物理攻擊)護盾，持續1.5秒，並擺出防禦架式0.5秒。接著，她重擊地面，對鄰近敵軍造成50/75/100/125/150 (+50% 額外物理攻擊)物理傷害。如果她在遭到敵方英雄、大型野怪或建築物攻擊時成功保護自己不受傷害，則提升至75/112.5/150/187.5/225 (+75% 額外物理攻擊)物理傷害。",
+            "markup": "安比薩獲得<shield><number of=\"Calc_Shield\">50–320 (等級 1–18) (+150% 額外物理攻擊)</number>護盾</shield>，持續<number of=\"Shield_Duration\">1.5</number>秒，並擺出防禦架式<number of=\"Buff_Duration\">0.5</number>秒。接著，她重擊地面，對鄰近敵軍造成<physicalDamage><number of=\"Calc_Damage_Low\">50/75/100/125/150 (+50% 額外物理攻擊)</number>物理傷害</physicalDamage>。如果她在遭到敵方英雄、大型野怪或建築物攻擊時成功保護自己不受傷害，則提升至<physicalDamage><number of=\"Calc_Damage_High\">75/112.5/150/187.5/225 (+75% 額外物理攻擊)</number>物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "傷害",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Buff_Duration": [
+                    0.5
+                ],
+                "DamageADRatio": [
+                    0.5
+                ],
+                "Dash_Delay": [
+                    0.225
+                ],
+                "HighDamageMultiplier": [
+                    1.5
+                ],
+                "Shield_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_High": {
+                    "text": "75/112.5/150/187.5/225 (+75% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 額外物理攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Low": {
+                    "text": "50/75/100/125/150 (+50% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 額外物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "50–320 (等級 1–18) (+150% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65.8824,
+                                81.7647,
+                                97.6471,
+                                113.529,
+                                129.412,
+                                145.294,
+                                161.176,
+                                177.059,
+                                192.941,
+                                208.824,
+                                224.706,
+                                240.588,
+                                256.471,
+                                272.353,
+                                288.235,
+                                304.118,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 額外物理攻擊",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AmbessaE",
+            "name": "血戮",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 能量",
+            "range": [
+                325
+            ],
+            "summary": "安比薩向周圍揮動她的龍犬雙刃，傷害並緩速鄰近敵軍。此技能觸發的龍犬詭步會在衝刺結束後造成二次攻擊",
+            "description": "安比薩向四周揮舞鎖鏈，造成40/60/80/100/120 (+50% 額外物理攻擊)物理傷害，並使敵軍緩速99%，在1秒內衰減至失效。此技能觸發的龍犬詭步會造成一次額外攻擊。",
+            "markup": "安比薩向四周揮舞鎖鏈，造成<physicalDamage><number of=\"Calc_Damage_Flat\">40/60/80/100/120 (+50% 額外物理攻擊)</number>物理傷害</physicalDamage>，並使敵軍<status>緩速</status><status><number of=\"Slow_Amount\" times=\"100\" unit=\"%\">99%</number></status>，在<number of=\"Slow_Duration\">1</number>秒內衰減至失效。此技能觸發的<spellName>龍犬詭步</spellName>會造成一次額外攻擊。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "傷害",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "Damage_Flat_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Flat": {
+                    "text": "40/60/80/100/120 (+50% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 額外物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.225,
+            "castRange": [
+                325
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AmbessaR",
+            "name": "殛刑",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "costText": "無消耗",
+            "range": [
+                1250
+            ],
+            "summary": "安比薩閃現至所選方向上距離最遠的敵方英雄處，並壓制對方。接著將該名敵軍重摔到地上，造成傷害和暈眩",
+            "description": "被動：安比薩獲得10/20/30%物理穿透，且她的技能可回復自身相當於她造成傷害15/17.5/20% (+50% × 普攻吸血)的生命。\n主動：安比薩變得無法阻擋，閃現至所選方向上距離最遠的敵方英雄處，並壓制對方0.75秒，再將其重重摔到地上，造成150/250/350 (+80% 額外物理攻擊)物理傷害並使其暈眩0.4秒。",
+            "details": "針對士兵時治療效果為25%，針對野怪時治療效果為25%。",
+            "markup": "<spellPassive>被動</spellPassive>：安比薩獲得<armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">10/20/30%</number>物理穿透</armorPen>，且她的技能可<healing>回復自身相當於她造成傷害<number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × 普攻吸血)</number>的生命</healing>。<br><br><spellActive>主動</spellActive>：安比薩變得<attention>無法阻擋</attention>，閃現至所選方向上距離最遠的敵方英雄處，並<status>壓制</status>對方<number of=\"Suppress_Duration\">0.75</number>秒，再將其重重摔到地上，造成<physicalDamage><number of=\"Calc_Damage\">150/250/350 (+80% 額外物理攻擊)</number>物理傷害</physicalDamage>並使其<status>暈眩</status><number of=\"Stun_Duration\">0.4</number>秒。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "物理穿透",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "治療",
+                    "text": "15/17.5/20%"
+                },
+                {
+                    "name": "傷害",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "Armor_Penetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Omnivamp": [
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "Omnivamp_LifeStealScaling": [
+                    0.5
+                ],
+                "Omnivamp_MinionMod": [
+                    0.25
+                ],
+                "Omnivamp_MonsterMod": [
+                    0.25
+                ],
+                "Stun_Duration": [
+                    0.4
+                ],
+                "Suppress_Duration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "150/250/350 (+80% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 額外物理攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Omnivamp": {
+                    "text": "15/17.5/20% (+50% × 普攻吸血)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "life steal",
+                            "text": "50% × 普攻吸血",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ],
+                        "Armor_Penetration": [
+                            0.075,
+                            0.15,
+                            0.225
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "150/250/350 (+70% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 額外物理攻擊",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：安比薩獲得7.5/15/22.5%物理穿透，且她的技能可回復自身相當於她造成傷害15/17.5/20% (+50% × 普攻吸血)的生命。\n主動：安比薩變得無法阻擋，閃現至所選方向上距離最遠的敵方英雄處，並壓制對方0.75秒，再將其重重摔到地上，造成150/250/350 (+70% 額外物理攻擊)物理傷害並使其暈眩0.4秒。",
+                    "markup": "<spellPassive>被動</spellPassive>：安比薩獲得<armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">7.5/15/22.5%</number>物理穿透</armorPen>，且她的技能可<healing>回復自身相當於她造成傷害<number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × 普攻吸血)</number>的生命</healing>。<br><br><spellActive>主動</spellActive>：安比薩變得<attention>無法阻擋</attention>，閃現至所選方向上距離最遠的敵方英雄處，並<status>壓制</status>對方<number of=\"Suppress_Duration\">0.75</number>秒，再將其重重摔到地上，造成<physicalDamage><number of=\"Calc_Damage\">150/250/350 (+70% 額外物理攻擊)</number>物理傷害</physicalDamage>並使其<status>暈眩</status><number of=\"Stun_Duration\">0.4</number>秒。"
+                }
+            },
+            "castTime": 0.7,
+            "castRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "高機動性",
+        "後排切入"
+    ],
+    "since": "14.22",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01975
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmbessaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

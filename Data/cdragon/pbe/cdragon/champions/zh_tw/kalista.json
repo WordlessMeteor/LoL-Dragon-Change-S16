@@ -1,0 +1,829 @@
+{
+    "id": 429,
+    "alias": "Kalista",
+    "name": "克黎思妲",
+    "title": "復仇之矛",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/429.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 5.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4.75,
+        "attackRange": 525,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 4.5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 560,
+        "healthPerLevel": 114,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 45,
+        "manaRegen": 1.26,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KalistaPassiveBuff",
+            "name": "好戰突進",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_passive.png",
+            "ranks": 1,
+            "summary": "當克黎思妲在使用赦罪穿刺或進行普攻的途中獲得移動指令，她往該方向衝刺。",
+            "description": "當克黎思妲在進行普攻時，下達一個移動指令將使她在投擲長矛後往該方向衝刺一小段距離。\n克黎思妲還會在對戰開始時攜帶靈魂黑矛，允許她與一名友方英雄永久地成為血誓同盟的夥伴。",
+            "details": "克黎思妲的普攻無法被取消。\n衝刺距離會隨鞋子的等級而提升。",
+            "markup": "當克黎思妲在進行普攻時，下達一個移動指令將使她在投擲長矛後往該方向衝刺一小段距離。<br><br>克黎思妲還會在對戰開始時攜帶靈魂黑矛，允許她與一名友方英雄永久地成為<keywordMajor>血誓同盟</keywordMajor>的夥伴。",
+            "values": {
+                "DashSpeedDivisor": [
+                    1.5
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "ModesASCap": [
+                    6
+                ],
+                "ModesAStoADRatio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "MoveSpeedMultiplier": {
+                    "text": "0.28 (+0.2% 跑速)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "0.2% 跑速",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "{091295b4}": {
+                    "text": "1 × 攻擊速度",
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "1 × 攻擊速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5728f7e1}": {
+                    "text": "-420% (+70% × 攻擊速度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -4.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "70% × 攻擊速度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{c3169619}": {
+                    "text": "1.5 (+1.5 × 額外攻擊速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.5 × 額外攻擊速度",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "當克黎思妲在進行普攻時，下達一個移動指令將使她在投擲長矛後往該方向衝刺一小段距離。\n克黎思妲還會在對戰開始時攜帶靈魂黑矛，允許她與一名友方英雄永久地成為血誓同盟的夥伴。\n克黎思妲的攻擊速度上限為6。她會將超出的攻擊速度轉換為額外物理攻擊(目前：@f1.0@)。",
+                    "markup": "當克黎思妲在進行普攻時，下達一個移動指令將使她在投擲長矛後往該方向衝刺一小段距離。<br><br>克黎思妲還會在對戰開始時攜帶靈魂黑矛，允許她與一名友方英雄永久地成為<keywordMajor>血誓同盟</keywordMajor>的夥伴。<br><br><buffedStat>克黎思妲的<attackSpeed>攻擊速度</attackSpeed>上限為<number of=\"ModesASCap\">6</number>。她會將超出的<attackSpeed>攻擊速度</attackSpeed>轉換為額外<physicalDamage>物理攻擊</physicalDamage>(目前：<physicalDamage>@f1.0@</physicalDamage>)。</buffedStat>"
+                },
+                "URF": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "當克黎思妲在進行普攻時，下達一個移動指令將使她在投擲長矛後往該方向衝刺一小段距離。\n克黎思妲還會在對戰開始時攜帶靈魂黑矛，允許她與一名友方英雄永久地成為血誓同盟的夥伴。\n克黎思妲的攻擊速度上限為6。她會將超出的攻擊速度轉換為額外物理攻擊(目前：@f1.0@)。",
+                    "markup": "當克黎思妲在進行普攻時，下達一個移動指令將使她在投擲長矛後往該方向衝刺一小段距離。<br><br>克黎思妲還會在對戰開始時攜帶靈魂黑矛，允許她與一名友方英雄永久地成為<keywordMajor>血誓同盟</keywordMajor>的夥伴。<br><br><buffedStat>克黎思妲的<attackSpeed>攻擊速度</attackSpeed>上限為<number of=\"ModesASCap\">6</number>。她會將超出的<attackSpeed>攻擊速度</attackSpeed>轉換為額外<physicalDamage>物理攻擊</physicalDamage>(目前：<physicalDamage>@f1.0@</physicalDamage>)。</buffedStat>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KalistaAltarOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPAltarBuff",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPInvocation",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaPassiveDashTargeter",
+                    "width": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KalistaMysticShot",
+            "name": "赦罪穿刺",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                1150
+            ],
+            "summary": "拋出一個快速移動的飛矢並射穿它殺死的敵人。",
+            "description": "克黎思妲擲出一支長矛，對命中的第一個目標造成 10/75/140/205/270 (+105% 物理攻擊) 物理傷害。如果這個技能擊殺了目標，那麼長矛會繼續前進，將痛苦撕扯的累加效果傳遞給命中的下一個目標。\n克黎思妲可以在使用這個技能後使用 好戰突進 的衝刺。",
+            "markup": "克黎思妲擲出一支長矛，對命中的第一個目標造成 <physicalDamage><number of=\"TotalDamage\">10/75/140/205/270 (+105% 物理攻擊)</number> 物理傷害</physicalDamage>。如果這個技能擊殺了目標，那麼長矛會繼續前進，將<spellName>痛苦撕扯</spellName>的累加效果傳遞給命中的下一個目標。<br><br>克黎思妲可以在使用這個技能後使用 <spellName>好戰突進</spellName> 的衝刺。",
+            "levelUp": [
+                {
+                    "name": "魔力消耗",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "傷害",
+                    "text": "10/75/140/205/270"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    75,
+                    140,
+                    205,
+                    270
+                ],
+                "TotalADRatio": [
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/75/140/205/270 (+105% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                75,
+                                140,
+                                205,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 物理攻擊",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KalistaMysticShotMisTrue",
+                    "speed": 2400,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaMysticShotMissile",
+                    "speed": 3000,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KalistaW",
+            "name": "憎靈守衛",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30
+            ],
+            "costText": "無消耗",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "range": [
+                5000
+            ],
+            "summary": "克黎思妲和她的血誓同盟攻擊相同目標時造成額外傷害。\n啟動來派出亡魂守衛偵察指定路徑，並獲得鬼魂前方的視野。",
+            "description": "被動：克黎思妲和她的血誓同盟普攻相同目標時，她會造成相當於目標10/12/14/16/18%最大生命的魔法傷害。此效果在10秒內無法重複觸發於相同目標，對非英雄目標傷害上限為100/125/150/175/200。\n主動：派出一位憎靈守衛去巡邏一個區域三圈。途中所看到的英雄將現形4秒，此技能有2個充能(90/80/70/60/50秒充能時間)。",
+            "markup": "<spellPassive>被動：</spellPassive>克黎思妲和她的<keywordMajor>血誓同盟</keywordMajor>普攻相同目標時，她會造成相當於目標<magicDamage><number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">10/12/14/16/18%</number>最大生命的魔法傷害</magicDamage>。此效果在<number of=\"PerTargetCooldown\">10</number>秒內無法重複觸發於相同目標，對非英雄目標傷害上限為<number of=\"MaximumMonsterDamage\">100/125/150/175/200</number>。<br><br><spellPassive>主動：</spellPassive>派出一位憎靈守衛去巡邏一個區域三圈。途中所看到的英雄將現形4秒，此技能有2個充能(<number of=\"AmmoRechargeTooltip\">90/80/70/60/50</number>秒充能時間)。",
+            "levelUp": [
+                {
+                    "name": "最大生命傷害",
+                    "text": "10/12/14/16/18%"
+                },
+                {
+                    "name": "填充時間",
+                    "text": "90/80/70/60/50"
+                },
+                {
+                    "name": "對野怪最大傷害",
+                    "text": "100/125/150/175/200"
+                }
+            ],
+            "values": {
+                "AmmoRechargeTooltip": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "MaximumMonsterDamage": [
+                    100,
+                    125,
+                    150,
+                    175,
+                    200
+                ],
+                "PerTargetCooldown": [
+                    10
+                ],
+                "ProcDamage": [
+                    0
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "KalistaWAllyPassive",
+                    "speed": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KalistaExpungeWrapper",
+            "name": "痛苦撕扯",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_e.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "克黎思妲的長矛將會貫穿目標並停留在該處，發動技能將長矛扯出，造成緩速與逐漸增加的傷害。",
+            "description": "被動：克黎思妲的長矛停留在目標身上4秒，可以任意次數累加。\n主動：克黎思妲從附近敵人身上拔出長矛，造成5/15/25/35/45 (+70% 物理攻擊) (+65% 魔法攻擊)加上每根額外長矛7/14/21/28/35 (+20/27.5/35/42.5/50% 物理攻擊) (+50% 魔法攻擊)的物理傷害。緩速命中的敵人10/18/26/34/42% (+5% / 100 魔法攻擊)，持續2秒。\n如果此技能擊殺了至少一個目標，則重置冷卻時間並返還10/15/20/25/30魔力。",
+            "details": "這個技能對史詩級野怪造成 50% 傷害。",
+            "markup": "<spellPassive>被動：</spellPassive>克黎思妲的長矛停留在目標身上4秒，可以任意次數累加。<br><br><spellActive>主動：</spellActive>克黎思妲從附近敵人身上拔出長矛，造成<physicalDamage><number of=\"NormalDamage\">5/15/25/35/45 (+70% 物理攻擊) (+65% 魔法攻擊)</number></physicalDamage>加上每根額外長矛<physicalDamage><number of=\"AdditionalDamage\">7/14/21/28/35 (+20/27.5/35/42.5/50% 物理攻擊) (+50% 魔法攻擊)</number>的物理傷害</physicalDamage>。<status>緩速</status>命中的敵人<attention><number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">10/18/26/34/42% (+5% / 100 魔法攻擊)</number></attention>，持續<number of=\"SlowDuration\">2</number>秒。<br><br>如果此技能擊殺了至少一個目標，則重置冷卻時間並返還<scaleMana><number of=\"ManaRefund\">10/15/20/25/30</number>魔力</scaleMana>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "每一堆層傷害",
+                    "text": "7/14/21/28/35"
+                },
+                {
+                    "name": "每層物攻係數",
+                    "text": "20/27.5/35/42.5/50%"
+                },
+                {
+                    "name": "降低跑速",
+                    "text": "10/18/26/34/42%"
+                },
+                {
+                    "name": "返還魔力",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "AdditionalADRatio": [
+                    0.2,
+                    0.275,
+                    0.35,
+                    0.425,
+                    0.5
+                ],
+                "AdditionalAPRatio": [
+                    0.5
+                ],
+                "AdditionalBaseDamage": [
+                    7,
+                    14,
+                    21,
+                    28,
+                    35
+                ],
+                "BaseADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "EpicMonsterDamageMod": [
+                    0.5
+                ],
+                "FakedCooldown": [
+                    10,
+                    9.5,
+                    9,
+                    8.5,
+                    8
+                ],
+                "ManaRefund": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MaxSpears": [
+                    254
+                ],
+                "SlowAPRatio": [
+                    0.0005
+                ],
+                "SlowAmount": [
+                    0.1,
+                    0.18,
+                    0.26,
+                    0.34,
+                    0.42
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "7/14/21/28/35 (+20/27.5/35/42.5/50% 物理攻擊) (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                14,
+                                21,
+                                28,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/27.5/35/42.5/50% 物理攻擊",
+                            "values": [
+                                0.2,
+                                0.275,
+                                0.35,
+                                0.425,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "NormalDamage": {
+                    "text": "5/15/25/35/45 (+70% 物理攻擊) (+65% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% 物理攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔法攻擊",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "10/18/26/34/42% (+5% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.18,
+                                0.26,
+                                0.34,
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 魔法攻擊",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaExpungeParticle",
+                    "speed": 3000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KalistaRx",
+            "name": "命運呼喚",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "克黎思妲將血誓同盟的友軍傳送到自己身邊。他們可以衝到指定地點並且擊退敵人。",
+            "description": "克黎思妲使她的血誓同盟進入凝滯狀態並將其召喚到她的身邊，最多持續 4 秒。血誓同盟可以用滑鼠點擊來將自己投射出去，在命中第一名英雄時停止並擊退所有附近的敵人。如果血誓同盟命中一名英雄，會將自己放置於對該英雄的最遠攻擊距離。",
+            "markup": "克黎思妲使她的<keywordMajor>血誓同盟</keywordMajor>進入凝滯狀態並將其召喚到她的身邊，最多持續 4 秒。<keywordMajor>血誓同盟</keywordMajor>可以用滑鼠點擊來將自己投射出去，在命中第一名英雄時停止並<status>擊退</status>所有附近的敵人。如果<keywordMajor>血誓同盟</keywordMajor>命中一名英雄，會將自己放置於對該英雄的最遠攻擊距離。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "160/140/120"
+                },
+                {
+                    "name": "擊飛持續時間",
+                    "text": "1/1.5/2"
+                }
+            ],
+            "values": {
+                "KnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaRAlly",
+                    "speed": 700,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KalistaRMis",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "高機動性",
+        "普攻"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01843
+        }
+    ],
+    "attack": {
+        "castTime": 0.518732,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KalistaBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "KalistaCritAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "KalistaBasicAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

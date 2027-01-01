@@ -1,0 +1,792 @@
+{
+    "id": 60082,
+    "alias": "Jade_Mordekaiser",
+    "name": "Mordekaiser",
+    "title": "จ้าวแห่งเหล็กกล้า",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60082.png",
+    "resource": "โล่",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 501,
+        "healthPerLevel": 80,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 120,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MordekaiserPassive",
+            "name": "Iron Man",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_ironman.png",
+            "ranks": 1,
+            "summary": "เปลี่ยนเปอร์เซ็นต์ความเสียหายที่ทำได้จากสกิลให้เป็นโล่ป้องกันชั่วคราว เพื่อรับความเสียหายที่เข้ามา",
+            "description": "Mordekaiser แปลง 35% ของความเสียหายสกิลที่ทำได้ ให้กลายเป็นโล่ป้องกัน (สูงสุด 120–630 (เลเวล 1–18) หน่วย) ชั่วคราว และค่อย ๆ หายไป 3.6–18.9 (เลเวล 1–18) หน่วยต่อวินาที",
+            "details": "ส่งผลเพียง 17.5% เมื่อใช้กับมินเนี่ยน",
+            "markup": "Mordekaiser แปลง <number of=\"SiphonValue\" times=\"100\" unit=\"%\">35%</number> ของความเสียหายสกิลที่ทำได้ ให้กลายเป็น<shield>โล่ป้องกัน (สูงสุด <number of=\"MaxShield\">120–630 (เลเวล 1–18)</number> หน่วย)</shield> ชั่วคราว และค่อย ๆ หายไป <number of=\"{d4885602}\">3.6–18.9 (เลเวล 1–18)</number> หน่วยต่อวินาที",
+            "values": {
+                "Decay": [
+                    0.03
+                ],
+                "MinionSiphon": [
+                    0.175
+                ],
+                "SiphonValue": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MaxShield": {
+                    "text": "120–630 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                150,
+                                180,
+                                210,
+                                240,
+                                270,
+                                300,
+                                330,
+                                360,
+                                390,
+                                420,
+                                450,
+                                480,
+                                510,
+                                540,
+                                570,
+                                600,
+                                630
+                            ]
+                        }
+                    ]
+                },
+                "{d4885602}": {
+                    "text": "3.6–18.9 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.6,
+                                4.5,
+                                5.4,
+                                6.3,
+                                7.2,
+                                8.1,
+                                9,
+                                9.9,
+                                10.8,
+                                11.7,
+                                12.6,
+                                13.5,
+                                14.4,
+                                15.3,
+                                16.2,
+                                17.1,
+                                18,
+                                18.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MordekaiserQ",
+            "name": "Mace of Spades",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisermaceofspades.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "พลังชีวิต 25/32/39/46/53 หน่วย",
+            "range": [
+                25000
+            ],
+            "summary": "ในการโจมตีครั้งถัดไป Mordekaiser จะรุนแรงจนเกิดเสียงสะท้อน สร้างความเสียหายและโบนัสความ⁠เสียหายแก่เป้าหมายเพิ่มเติมที่อยู่ใกล้เคียงสูงสุด 3 เป้าหมาย หากเป้าหมายอยู่ตัวเดียว การ⁠โจมตีจะสร้างความเสียหายเพิ่มเติม",
+            "description": "ในการโจมตีครั้งถัดไป Mordekaiser จะรุนแรงจนเกิดเสียงสะท้อน สร้างความเสียหายเวท 80/110/140/170/200 (+100% โบนัสพลังโจมตี) (+40% โบนัสพลังเวท) หน่วยแก่เป้าหมายเพิ่มเติมที่อยู่ใกล้เคียงสูงสุด 3 เป้าหมาย\nหากเป้าหมายอยู่ตัวเดียว จะสร้างความเสียหายเวท 132/181.5/231/280.5/330 (+165% โบนัสพลังโจมตี) (+66% โบนัสพลังเวท) หน่วยแทน",
+            "markup": "ในการโจมตีครั้งถัดไป Mordekaiser จะรุนแรงจนเกิดเสียงสะท้อน สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/110/140/170/200 (+100% โบนัสพลังโจมตี) (+40% โบนัสพลังเวท)</number> หน่วย</magicDamage>แก่เป้าหมายเพิ่มเติมที่อยู่ใกล้เคียงสูงสุด 3 เป้าหมาย<br><br>หากเป้าหมายอยู่ตัวเดียว จะสร้าง<magicDamage>ความเสียหายเวท <number of=\"{a650e555}\">132/181.5/231/280.5/330 (+165% โบนัสพลังโจมตี) (+66% โบนัสพลังเวท)</number> หน่วย</magicDamage>แทน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "พลังชีวิตที่ใช้",
+                    "text": "25/32/39/46/53"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "HealthCost": [
+                    25,
+                    32,
+                    39,
+                    46,
+                    53
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+100% โบนัสพลังโจมตี) (+40% โบนัสพลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "40% โบนัสพลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a650e555}": {
+                    "text": "132/181.5/231/280.5/330 (+165% โบนัสพลังโจมตี) (+66% โบนัสพลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                132,
+                                181.5,
+                                231,
+                                280.5,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% โบนัสพลังโจมตี",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "66% โบนัสพลังเวท",
+                            "values": [
+                                0.66
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserQ_Charge",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MordekaiserW",
+            "name": "Creeping Death",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisercreepingdeath.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "costText": "พลังชีวิต 26/32/38/44/50 หน่วย",
+            "range": [
+                750
+            ],
+            "summary": "ปลดปล่อยควันเศษโลหะเพื่อปกป้องเพื่อนร่วมทีม เพิ่มเกราะและต้านทานเวท พร้อมกับสร้างความ⁠เสีย⁠หายแก่ศัตรูที่อยู่ในกลุ่มควันทุกวินาที",
+            "description": "ปลดปล่อยกลุ่มควันโลหะเพื่อปกป้องเพื่อนร่วมทีมเป็นเวลา 6 วินาที มอบเกราะ 10/15/20/25/30 หน่วย กับต้านทานเวท 10/15/20/25/30 หน่วยให้พวกเขา และสร้างความเสียหายเวท 144/228/312/396/480 (+120% พลังเวท) หน่วย แก่ศัตรูใกล้เคียงในช่วงเวลานั้น",
+            "markup": "ปลดปล่อยกลุ่มควันโลหะเพื่อปกป้องเพื่อนร่วมทีมเป็นเวลา <number of=\"Duration\">6</number> วินาที มอบ<scaleArmor>เกราะ <number of=\"DefenseStats\">10/15/20/25/30</number> หน่วย</scaleArmor> กับ<scaleMR>ต้านทานเวท <number of=\"DefenseStats\">10/15/20/25/30</number> หน่วย</scaleMR>ให้พวกเขา และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">144/228/312/396/480 (+120% พลังเวท)</number> หน่วย</magicDamage> แก่ศัตรูใกล้เคียงในช่วงเวลานั้น",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "144/228/312/396/480"
+                },
+                {
+                    "name": "เกราะและต้านทานเวท",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "พลังชีวิตที่ใช้",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    144,
+                    228,
+                    312,
+                    396,
+                    480
+                ],
+                "DefenseStats": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthCost": [
+                    26,
+                    32,
+                    38,
+                    44,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "144/228/312/396/480 (+120% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                144,
+                                228,
+                                312,
+                                396,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% พลังเวท",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserW",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_MordekaiserWCast",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MordekaiserE",
+            "name": "Siphon of Destruction",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisersiphonofdestruction.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "costText": "พลังชีวิต 24/36/48/60/72 หน่วย",
+            "range": [
+                700
+            ],
+            "summary": "Mordekaiser สร้างความเสียหายเวทแก่ศัตรูทุกตัวด้านหน้าเป็นรูปกรวย",
+            "description": "Mordekaiser สร้างความเสียหายเวทแก่ศัตรูทุกตัวด้านหน้าเป็นรูปกรวย สร้างความเสียหายเวท 70/115/160/205/250 (+60% พลังเวท) หน่วย",
+            "markup": "Mordekaiser สร้างความเสียหายเวทแก่ศัตรูทุกตัวด้านหน้าเป็นรูปกรวย สร้างความเสียหายเวท <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "พลังชีวิตที่ใช้",
+                    "text": "24/36/48/60/72"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "HealthCost": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.32,
+            "castRange": [
+                700
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MordekaiserR",
+            "name": "Children of the Grave",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                850
+            ],
+            "summary": "Mordekaiser สาปศัตรู แล้วขโมยพลังชีวิตจากศัตรูในช่วงต้น และทุก ๆ วินาทีต่อจากนั้น หาก⁠เป้า⁠หมายตายในขณะที่โดนสาป วิญญาณของพวกมันจะถูกจองจำและติดตาม Mordekaiser ใน⁠ฐา⁠นะวิญญาณรับใช้เป็นเวลา 30 วินาที",
+            "description": "Mordekaiser ขโมย 24/29/34% (+4% / 100 พลังเวท) ของพลังชีวิตสูงสุดเป็นความเสียหายเวท\nหากเป้าหมายถูกสังหารในขณะที่โดนสาป วิญญาณของพวกเขาจะถูกจองจำ และติดตาม Mordekaiser ต่อไปในฐานะวิญญาณรับใช้เป็นเวลา 30 วินาที โดย Mordekaiser จะได้รับ 20% จากพลังเวทและพลังโจมตีของวิญญาณ อีกทั้งเสริมพลังค่าสถานะของวิญญาณด้วย",
+            "details": "ความเสียหายจะถูกแบ่งเป็น 50% ในตอนแรก และอีก 50% จะเกิดขึ้นในช่วง 10 วินาที\nควบคุมวิญญาณรับใช้ได้ด้วยการกดปุ่ม Alt ค้างไว้และกดคลิกขวา หรือกดใช้สกิลนี้อีกครั้ง",
+            "markup": "Mordekaiser ขโมย <magicDamage><number of=\"TotalDamage\" unit=\"%\">24/29/34% (+4% / 100 พลังเวท)</number> ของพลังชีวิตสูงสุดเป็นความเสียหายเวท</magicDamage><br><br>หากเป้าหมายถูกสังหารในขณะที่โดนสาป วิญญาณของพวกเขาจะถูกจองจำ และติดตาม Mordekaiser ต่อไปในฐานะวิญญาณรับใช้เป็นเวลา <number of=\"GhostDuration\">30</number> วินาที โดย Mordekaiser จะได้รับ 20% จาก<magicDamage>พลังเวท</magicDamage>และ<physicalDamage>พลังโจมตี</physicalDamage>ของวิญญาณ อีกทั้งเสริมพลังค่าสถานะของวิญญาณด้วย",
+            "levelUp": [
+                {
+                    "name": "พลังชีวิตที่ขโมยไป",
+                    "text": "24/29/34%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "AdditionalArmor": [
+                    4
+                ],
+                "CloneADRatio": [
+                    0.75
+                ],
+                "CloneAPRatio": [
+                    0.75
+                ],
+                "DOTPercent": [
+                    0.5
+                ],
+                "DamageBasePercent": [
+                    24,
+                    29,
+                    34
+                ],
+                "GhostDuration": [
+                    30
+                ],
+                "InhibitorMultiplier": [
+                    1.75
+                ],
+                "InitialPercent": [
+                    0.5
+                ],
+                "StatMultiplier": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TickDamage": {
+                    "text": "1.2/1.45/1.7 (+0.2% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2,
+                                1.45,
+                                1.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.2% พลังเวท",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "24/29/34 (+4% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                29,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% พลังเวท",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "{034055fb}": {
+                    "text": "12/14.5/17 (+2% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% พลังเวท",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{8eed1af7}": {
+                    "text": "12/14.5/17 (+2% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% พลังเวท",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{d80a3bd9}": {
+                    "text": "1200/1450/1700% พลังชีวิตสูงสุดของเป้าหมาย (+2% พลังเวท × พลังชีวิตสูงสุดของเป้าหมาย)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "2% พลังเวท × พลังชีวิตสูงสุดของเป้าหมาย",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1200/1450/1700% พลังชีวิตสูงสุดของเป้าหมาย",
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_MordekaiserR_Guide",
+                    "name": "Command: Children of the Grave",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg_r.png",
+                    "ranks": 3,
+                    "range": [
+                        20000
+                    ],
+                    "summary": "Mordekaiser สาปศัตรู แล้วขโมยพลังชีวิตจากศัตรูในช่วงต้น และทุก ๆ วินาทีต่อจากนั้น หาก⁠เป้า⁠หมายตายในขณะที่โดนสาป วิญญาณของพวกมันจะถูกจองจำและติดตาม Mordekaiser ใน⁠ฐา⁠นะวิญญาณรับใช้เป็นเวลา 30 วินาที",
+                    "description": "สั่งการให้วิญญาณรับใช้เคลื่อนที่ไปยังตำแหน่งเป้าหมายหรือโจมตีศัตรูเป้าหมาย\nวิญญาณรับใช้จะติดตาม Mordekaiser เป็นเวลา 30 วินาที และ Mordekaiser ได้รับพลังเวทและพลังโจมตีของเป้าหมาย 20%\nควบคุมวิญญาณรับใช้ได้ด้วยการกดปุ่ม Alt ค้างไว้และกดคลิกขวา",
+                    "markup": "<mainText>สั่งการให้วิญญาณรับใช้เคลื่อนที่ไปยังตำแหน่งเป้าหมายหรือโจมตีศัตรูเป้าหมาย<br><br>วิญญาณรับใช้จะติดตาม Mordekaiser เป็นเวลา 30 วินาที และ Mordekaiser ได้รับพลังเวทและพลังโจมตีของเป้าหมาย 20%<br><br><font color='#99FF99'>ควบคุมวิญญาณรับใช้ได้ด้วยการกดปุ่ม Alt ค้างไว้และกดคลิกขวา</font></mainText>",
+                    "levelUp": [
+                        {
+                            "name": "คูลดาวน์",
+                            "text": "0"
+                        }
+                    ],
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                850
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "นักดวล",
+        "ความเสียหายตลอดไฟต์"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MordekaiserBasicAttack",
+            "probability": 1.2,
+            "castTime": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MordekaiserBasicAttack2",
+            "castTime": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

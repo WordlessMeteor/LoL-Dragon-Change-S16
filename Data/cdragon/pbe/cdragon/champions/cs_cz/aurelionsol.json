@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "Aurelion Sol",
+    "title": "Stvořitel hvězd",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "Kosmický stvořitel",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "Aurelion Solovy útočné schopnosti rozkládají nepřátele na hvězdný prach, který trvale vylepšuje každou z jeho schopností.",
+            "description": "Aurelion Solovy útočné schopnosti rozkládají nepřátele na hvězdný prach, který vylepšuje jeho schopnosti.\n• Dech světla: Zášlehy způsobují dodatečné magické poškození ve výši 0.031% za stupeň maximálního zdraví\n• Astrální let: Prodloužení vzdálenosti o @f2.1@ %.\n• Singularita: Zvětšení oblasti o @f3.1@ % a zvýšení hranice pro popravu o 0.026 za stupeň bodů.\n• Padající hvězda a Sestup nebes: Zvětšení oblasti o @f4.1@ %.\nHvězdný prach získaný Aurelion Solem: @f1@",
+            "markup": "Aurelion Solovy útočné schopnosti rozkládají nepřátele na <font color='#3458eb'>hvězdný prach</font>, který vylepšuje jeho schopnosti.<li><spellName>Dech světla</spellName>: Zášlehy způsobují dodatečné <magicDamage>magické poškození ve výši <number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031% za stupeň</number> maximálního zdraví</magicDamage></li><li><spellName>Astrální let</spellName>: Prodloužení vzdálenosti o @f2.1@ %.</li><li><spellName>Singularita</spellName>: Zvětšení oblasti o @f3.1@ % a <scaleHealth>zvýšení hranice pro popravu o <number of=\"EPassiveScalingExecute\">0.026 za stupeň</number> bodů</scaleHealth>.</li><li><spellName>Padající hvězda a Sestup nebes</spellName>: Zvětšení oblasti o @f4.1@ %.</li><br><rules><font color='#3458eb'>Hvězdný prach</font> získaný Aurelion Solem: <font color='#3458eb'>@f1@</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026 za stupeň",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026 za stupeň",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% maximálního zdraví cíle (+0.026% maximálního zdraví cíle za stupeň)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% maximálního zdraví cíle za stupeň",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% maximálního zdraví cíle",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031% za stupeň",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% za stupeň",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "Dech světla",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 many za sekundu",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol se několik sekund soustředí a chrlí dračí dech, čímž způsobuje poškození prvnímu zasaženému nepříteli a o něco nižší plošné poškození okolním protivníkům. Každou sekundu, kdy dech míří přímo na nepřítele, je dané jednotce způsobováno bonusové poškození, které se zvyšuje nasbíraným množstvím hvězdného prachu. Pokud byl cílem schopnosti šampion, získá z něj hvězdný prach.",
+            "description": "Aurelion Sol chrlí až 3.25/3.25/3.25/3.25/9999 sek. hvězdný oheň, který prvnímu zasaženému nepříteli způsobuje 45/60/75/90/105 (+55% SS) bodů magického poškození za sekundu a 50% tohoto poškození okolním nepřátelům.\nKaždou celou sekundu, kdy dech chrlí na téhož nepřítele, vyšle zášleh, který způsobí 60/70/80/90/100 (+30% SS) bodů magického poškození plus magické poškození ve výši 0.031% za stupeň maximálního zdraví, a jedná-li se o šampiona, pohltí Aurelion Sol 2 hvězdného prachu.",
+            "details": "Tato schopnost má dosah 750–920 (Úroveň 1–18).\nZrušením této schopnosti během 0,25 sek. od jejího seslání se na 1 sek. zablokuje možnost dalšího seslání.\nKaždé seslání stojí minimálně 30/35/40/45/50 many.\nProcentní poškození nemůže u příšer v džungli překročit hranici 300 bodů magického poškození.",
+            "markup": "Aurelion Sol chrlí až <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> sek. hvězdný oheň, který prvnímu zasaženému nepříteli způsobuje <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% SS)</number> bodů magického poškození</magicDamage> za sekundu a <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> tohoto poškození okolním nepřátelům.<br><br>Každou celou sekundu, kdy dech chrlí na téhož nepřítele, vyšle zášleh, který způsobí <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% SS)</number> bodů magického poškození</magicDamage> plus <magicDamage>magické poškození ve výši <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% za stupeň</number> maximálního zdraví</magicDamage>, a jedná-li se o šampiona, pohltí Aurelion Sol <font color='#3458eb'><number of=\"QMassStolen\">2</number> hvězdného prachu</font>.",
+            "levelUp": [
+                {
+                    "name": "Mana pro seslání",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Poškození za sekundu",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Poškození zášlehem",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Maximální trvání soustředění",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031% za stupeň",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% za stupeň",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% SS",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "Aurelion Sol chrlí až 3.25/3.25/3.25/3.25/9999 sek. hvězdný oheň, který prvnímu zasaženému nepříteli způsobuje 45/60/75/90/105 (+55% SS) bodů magického poškození za sekundu a 50% tohoto poškození okolním nepřátelům.\nKaždou celou sekundu, kdy dech chrlí na téhož nepřítele, vyšle zášleh, který způsobí 60/70/80/90/100 (+30% SS) bodů magického poškození plus magické poškození ve výši 0.031% za stupeň maximálního zdraví, a jedná-li se o šampiona, pohltí Aurelion Sol 4 hvězdného prachu.",
+                    "markup": "Aurelion Sol chrlí až <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> sek. hvězdný oheň, který prvnímu zasaženému nepříteli způsobuje <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% SS)</number> bodů magického poškození</magicDamage> za sekundu a <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> tohoto poškození okolním nepřátelům.<br><br>Každou celou sekundu, kdy dech chrlí na téhož nepřítele, vyšle zášleh, který způsobí <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% SS)</number> bodů magického poškození</magicDamage> plus <magicDamage>magické poškození ve výši <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% za stupeň</number> maximálního zdraví</magicDamage>, a jedná-li se o šampiona, pohltí Aurelion Sol <font color='#3458eb'><number of=\"QMassStolen\">4</number> hvězdného prachu</font>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SS",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aurelion Sol chrlí až 3.25/3.25/3.25/3.25/9999 sek. hvězdný oheň, který prvnímu zasaženému nepříteli způsobuje 45/60/75/90/105 (+60% SS) bodů magického poškození za sekundu a 50% tohoto poškození okolním nepřátelům.\nKaždou celou sekundu, kdy dech chrlí na téhož nepřítele, vyšle zášleh, který způsobí 60/70/80/90/100 (+30% SS) bodů magického poškození plus magické poškození ve výši 0.031% za stupeň maximálního zdraví, a jedná-li se o šampiona, pohltí Aurelion Sol 4 hvězdného prachu.",
+                    "markup": "Aurelion Sol chrlí až <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> sek. hvězdný oheň, který prvnímu zasaženému nepříteli způsobuje <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+60% SS)</number> bodů magického poškození</magicDamage> za sekundu a <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> tohoto poškození okolním nepřátelům.<br><br>Každou celou sekundu, kdy dech chrlí na téhož nepřítele, vyšle zášleh, který způsobí <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% SS)</number> bodů magického poškození</magicDamage> plus <magicDamage>magické poškození ve výši <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% za stupeň</number> maximálního zdraví</magicDamage>, a jedná-li se o šampiona, pohltí Aurelion Sol <font color='#3458eb'><number of=\"QMassStolen\">4</number> hvězdného prachu</font>."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "Astrální let",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Aurelion Sol přeletí zvoleným směrem přes terénní překážky. Během letu může sesílat své ostatní schopnosti. Dech světla nemá žádnou přebíjecí dobu ani maximální dobu soustředění a způsobuje zvýšené poškození.\nZbývající přebíjecí doba Astrálního letu se zkrátí, kdykoliv zemře nepřátelský šampion, kterému Aurelion Sol způsobil v poslední době nějaké poškození.\nHvězdný prach prodlužuje maximální dosah Astrálního letu.",
+            "description": "Aurelion Sol se rozletí zvoleným směrem. Během letu nemá schopnost Dech světla žádnou přebíjecí dobu ani maximální dobu soustředění a její konstantní poškození je o 8/9/10/11/12% vyšší.\nLikvidace šampionů provedené během 3 sek. od jejich poškození vrátí 90% přebíjecí doby této schopnosti.\nOpětovné seslání: Dojde k předčasnému ukončení letu.",
+            "details": "Sesláním schopnosti Dech světla během letu se sníží jeho rychlost o 50 %.\nRychlost letu je 340 (+100% rychlosti pohybu).",
+            "markup": "Aurelion Sol se rozletí zvoleným směrem. Během letu nemá schopnost <spellName>Dech světla</spellName> žádnou přebíjecí dobu ani maximální dobu soustředění a její konstantní poškození je o <number of=\"TrueDamageBonus\" times=\"100\" unit=\"%\">8/9/10/11/12%</number> vyšší.<br><br>Likvidace šampionů provedené během <number of=\"ResetWindow\">3</number> sek. od jejich poškození vrátí <number of=\"TooltipTakedownCooldownMultiplier\" unit=\"%\">90%</number> přebíjecí doby této schopnosti.<br><br><recast>Opětovné seslání:</recast> Dojde k předčasnému ukončení letu.",
+            "levelUp": [
+                {
+                    "name": "Procento bonusového magického poškození",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% rychlosti pohybu)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% rychlosti pohybu",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% rychlosti pohybu)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% rychlosti pohybu",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% rychlosti pohybu)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% rychlosti pohybu",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "Singularita",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol vyvolá černou díru, která způsobí nepřátelům poškození a zvolna je přitahuje ke svému středu. Tato schopnost uděluje hvězdný prach, kdykoliv v černé díře zemře nějaký nepřítel, a za každou sekundu, kdy je v ní lapený nepřátelský šampion. Střed černé díry popravuje nepřátele, kteří mají méně než určité procento svého maximálního zdraví. Hvězdný prach zvětšuje oblast, kterou Singularita pokrývá, a zvyšuje hranici pro popravení.",
+            "description": "Aurelion Sol vyvolá černou díru, která po dobu 5 sek. způsobuje 10/16/22/28/34 (+12/13/14/15/16% SS) bodů magického poškození za sekundu a přitahuje nepřátele do svého středu. Protivníci, kteří se nacházejí v jejím středu a mají méně než 5% (+0.026% za stupeň) maximálního zdraví, okamžitě zemřou.\nČerná díra pohlcuje hvězdný prach, když v ní nepřátelé zemřou, a také každou sekundu, kdy se v ní nachází nepřátelský šampion.",
+            "details": "Dosah pro seslání této schopnosti je 750–920 (Úroveň 1–18).\nLajnoví poskoci a příšery v džungli, nacházející se uvnitř, mají rychlost pohybu 0.\nEpické příšery nelze popravit.\nZe šampionů je pohlcováno 1 hvězdného prachu za sekundu.\nPohlcování hvězdného prachu z jednotek, které zemřou v černé díře:\n• Šampioni: 2 hvězdného prachu\n• Epické příšery: 2 hvězdného prachu\n• Velké příšery: 2 hvězdného prachu\n• Obléhací poskoci: 2 hvězdného prachu\n• Poskoci a malé příšery: 1 hvězdného prachu",
+            "markup": "Aurelion Sol vyvolá černou díru, která po dobu <number of=\"Duration\">5</number> sek. způsobuje <magicDamage><number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% SS)</number> bodů magického poškození</magicDamage> za sekundu a <status>přitahuje</status> nepřátele do svého středu. Protivníci, kteří se nacházejí v jejím středu a mají méně než <scaleHealth><number of=\"CurrentExecutionThreshold\" unit=\"%\">5% (+0.026% za stupeň)</number> maximálního zdraví</scaleHealth>, okamžitě zemřou.<br><br>Černá díra pohlcuje <font color='#3458eb'>hvězdný prach</font>, když v ní nepřátelé zemřou, a také každou sekundu, kdy se v ní nachází nepřátelský šampion.",
+            "levelUp": [
+                {
+                    "name": "Poškození za sekundu",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "Závislost na celkové síle schopností",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026 za stupeň)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026 za stupeň",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% SS",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48 za stupeň)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 za stupeň",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (Úroveň 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3 za stupeň)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3 za stupeň",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1 za stupeň)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 za stupeň",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "Padající hvězda / Sestup nebes",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Padající hvězda: Aurelion Sol nechá na zem prudce dopadnout hvězdu. Její náraz způsobí nepřátelům magické poškození a omráčí je a navíc udělí hvězdný prach za každého zasaženého nepřátelského šampiona. Po nasbírání dostatečného množství hvězdného prachu se příští Aurelion Solova Padající hvězda přemění na Sestup nebes.\nSestup nebes: Aurelion Sol stáhne z nebe obří hvězdu s větší oblastí dopadu a vyšším poškozením, která nepřátele místo omráčení vyhodí do vzduchu. Od okrajů oblasti dopadu se následně rozšíří tlaková vlna, která poškodí a zpomalí zasažené nepřátele. Hvězdný prach zvětšuje oblast dopadu Padající hvězdy i Sestupu nebes.",
+            "description": "Aurelion Sol utrhne z nebe hvězdu a nechá ji spadnout na zem, kde způsobí 150/250/350 (+75% SS) bodů magického poškození, omráčí nepřátele na 1 sek. a pohltí 5 hvězdného prachu za každého zasaženého šampiona.\nPo nasbírání 75 hvězdného prachu se příští Padající hvězda přemění na Sestup nebes.\nSestup nebes: Aurelion Sol přitáhne z vesmíru hněv o síle souhvězdí, způsobí tak 187.5/312.5/437.5 (+93.75% SS) bodů magického poškození ve větší oblasti, zasažené nepřátele vyhodí na 1 sek. do vzduchu a vyvolá mohutnou tlakovou vlnu, která šampionům a epickým příšerám způsobí 135/225/315 (+67.5% SS) bodů magického poškození a všechny zasažené nepřátele zpomalí na 1 sek. o 50%.",
+            "details": "Hvězdný prach nasbíraný pro Sestup nebes: @f1@/75.",
+            "markup": "Aurelion Sol utrhne z nebe hvězdu a nechá ji spadnout na zem, kde způsobí <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% SS)</number> bodů magického poškození</magicDamage>, <status>omráčí</status> nepřátele na <number of=\"StunDuration\">1</number> sek. a pohltí <font color='#3458eb'><number of=\"MassStolen\">5</number> hvězdného prachu</font> za každého zasaženého šampiona.<br><br>Po nasbírání <font color='#3458eb'><number of=\"CalamityStacks\">75</number> hvězdného prachu</font> se příští <spellName>Padající hvězda</spellName> přemění na <spellName>Sestup nebes</spellName>.<br><br><spellName>Sestup nebes</spellName>: Aurelion Sol přitáhne z vesmíru hněv o síle souhvězdí, způsobí tak <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% SS)</number> bodů magického poškození</magicDamage> ve větší oblasti, zasažené nepřátele vyhodí na <number of=\"StunDuration\">1</number> sek. <status>do vzduchu</status> a vyvolá mohutnou tlakovou vlnu, která šampionům a epickým příšerám způsobí <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% SS)</number> bodů magického poškození</magicDamage> a všechny zasažené nepřátele <status>zpomalí</status> na 1 sek. o <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Posílené poškození",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "Poškození tlakovou vlnou",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SS",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% SS",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% SS",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48 za stupeň)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 za stupeň",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "Aurelion Sol utrhne z nebe hvězdu a nechá ji spadnout na zem, kde způsobí 150/250/350 (+75% SS) bodů magického poškození, omráčí nepřátele na 1 sek. a pohltí 10 hvězdného prachu za každého zasaženého šampiona.\nPo nasbírání 75 hvězdného prachu se příští Padající hvězda přemění na Sestup nebes.\nSestup nebes: Aurelion Sol přitáhne z vesmíru hněv o síle souhvězdí, způsobí tak 187.5/312.5/437.5 (+93.75% SS) bodů magického poškození ve větší oblasti, zasažené nepřátele vyhodí na 1 sek. do vzduchu a vyvolá mohutnou tlakovou vlnu, která šampionům a epickým příšerám způsobí 135/225/315 (+67.5% SS) bodů magického poškození a všechny zasažené nepřátele zpomalí na 1 sek. o 50%.",
+                    "markup": "Aurelion Sol utrhne z nebe hvězdu a nechá ji spadnout na zem, kde způsobí <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% SS)</number> bodů magického poškození</magicDamage>, <status>omráčí</status> nepřátele na <number of=\"StunDuration\">1</number> sek. a pohltí <font color='#3458eb'><number of=\"MassStolen\">10</number> hvězdného prachu</font> za každého zasaženého šampiona.<br><br>Po nasbírání <font color='#3458eb'><number of=\"CalamityStacks\">75</number> hvězdného prachu</font> se příští <spellName>Padající hvězda</spellName> přemění na <spellName>Sestup nebes</spellName>.<br><br><spellName>Sestup nebes</spellName>: Aurelion Sol přitáhne z vesmíru hněv o síle souhvězdí, způsobí tak <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% SS)</number> bodů magického poškození</magicDamage> ve větší oblasti, zasažené nepřátele vyhodí na <number of=\"StunDuration\">1</number> sek. <status>do vzduchu</status> a vyvolá mohutnou tlakovou vlnu, která šampionům a epickým příšerám způsobí <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% SS)</number> bodů magického poškození</magicDamage> a všechny zasažené nepřátele <status>zpomalí</status> na 1 sek. o <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number>."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypertahoun",
+        "Plošné poškození"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00877
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

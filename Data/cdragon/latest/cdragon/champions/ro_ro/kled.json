@@ -1,0 +1,1175 @@
+{
+    "id": 240,
+    "alias": "Kled",
+    "name": "Kled",
+    "title": "călărețul cârcotaș",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/240.png",
+    "resource": "Curaj",
+    "stats": {
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 410,
+        "healthPerLevel": 84,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KledPassive",
+            "name": "Skaarl, șopârla sperioasă",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_p.png",
+            "ranks": 1,
+            "description": "Călare: Skaarl, animalul lui Kled, suferă daune în locul lui Kled. Când viața lui ajunge la zero, Kled descalecă.\nPe jos: Kled își înlocuiește abilitatea ''Lasou cu dinți'', primește 70–155 (Nivel 1–18) viteză de mișcare spre campioni inamici și primește 4 (+1% viață bonus) armură și rezistență la magie bonus, valoare crescută cu 30% pentru fiecare campion inamic din apropiere, până la cel mult 10 (+2.5% viață bonus). Când este pe jos, atacurile lui Kled provoacă 15/10/5/0% (Nivel 1/6/11/16) daune reduse împotriva campionilor.\nKled primește 15 curaj atacând campioni, 5 curaj atacând monștri epici și structuri și 5 curaj ucigând minioni. La nivelul maxim de curaj, Skaarl se întoarce cu 40/50/60/70% (Nivel 1/6/11/16) din viață, iar Kled încalecă din nou. Efectul se produce o dată la 30 secunde.",
+            "details": "Skaarl are 400–1400 (Nivel 1–18) viață plus 100% din viața bonus a lui Kled.\nCând Kled descalecă, se eliberează de toate efectele de control al maselor și devine imposibil de țintit pentru scurt timp.",
+            "markup": "<keywordMajor>Călare:</keywordMajor> Skaarl, animalul lui Kled, suferă daune în locul lui Kled. Când viața lui ajunge la zero, Kled descalecă.<br><br><keywordMajor>Pe jos:</keywordMajor> Kled își înlocuiește abilitatea <spellName>''Lasou cu dinți''</spellName>, primește <speed><number of=\"DismountedMS\">70–155 (Nivel 1–18)</number> viteză de mișcare</speed> spre campioni inamici și primește <number of=\"DismountedResistBonus\">4 (+1% viață bonus)</number> <scaleArmor>armură</scaleArmor> și <scaleMR>rezistență la magie</scaleMR> bonus, valoare crescută cu <number of=\"ResistBonusPerEnemy\" times=\"100\" unit=\"%\">30%</number> pentru fiecare campion inamic din apropiere, până la cel mult <number of=\"DismountedResistBonusMax\">10 (+2.5% viață bonus)</number>. Când este pe jos, atacurile lui Kled provoacă <number of=\"DismountedAttackPenalty\" times=\"100\" unit=\"%\">15/10/5/0% (Nivel 1/6/11/16)</number> daune reduse împotriva campionilor. <br><br>Kled primește <keywordMajor><number of=\"CourageVsChamps\">15</number> curaj</keywordMajor> atacând campioni, <keywordMajor><number of=\"CourageVsOther\">5</number> curaj</keywordMajor> atacând monștri epici și structuri și <keywordMajor><number of=\"CourageLastHit\">5</number> curaj</keywordMajor> ucigând minioni. La nivelul maxim de <keywordMajor>curaj</keywordMajor>, Skaarl se întoarce cu <number of=\"SkaarlRemountHealth\" times=\"100\" unit=\"%\">40/50/60/70% (Nivel 1/6/11/16)</number> din viață, iar Kled încalecă din nou. Efectul se produce o dată la <number of=\"MountCooldown\">30</number> secunde.",
+            "values": {
+                "CourageChampionTakedown": [
+                    0
+                ],
+                "CourageLastHit": [
+                    5
+                ],
+                "CourageVsChamps": [
+                    15
+                ],
+                "CourageVsOther": [
+                    5
+                ],
+                "DismountDistanceBase": [
+                    200
+                ],
+                "DismountDistancePerEnemyChamp": [
+                    0
+                ],
+                "DismountInvulnWindow": [
+                    0.5
+                ],
+                "DismountSpeedRadius": [
+                    1200
+                ],
+                "DismountedMSPenalty": [
+                    40
+                ],
+                "DismountedResistRatio": [
+                    0.01
+                ],
+                "MountCD": [
+                    30
+                ],
+                "MountReturnTime": [
+                    0.25
+                ],
+                "RemountDashDuration": [
+                    0.25
+                ],
+                "ResistBonusPerEnemy": [
+                    0.3
+                ],
+                "ResistBonusRange": [
+                    1400
+                ]
+            },
+            "formulas": {
+                "DismountedAttackPenalty": {
+                    "text": "15/10/5/0% (Nivel 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                -1.38778e-17,
+                                -1.38778e-17,
+                                -1.38778e-17
+                            ]
+                        }
+                    ]
+                },
+                "DismountedMS": {
+                    "text": "70–155 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155
+                            ]
+                        }
+                    ]
+                },
+                "DismountedResistBonus": {
+                    "text": "4 (+1% viață bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% viață bonus",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "DismountedResistBonusMax": {
+                    "text": "10 (+2.5% viață bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% viață bonus",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "MountCooldown": {
+                    "text": "30",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "SkaarlHealth": {
+                    "text": "400–1400 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                442.353,
+                                486.765,
+                                533.235,
+                                581.765,
+                                632.353,
+                                685,
+                                739.706,
+                                796.471,
+                                855.294,
+                                916.176,
+                                979.118,
+                                1044.12,
+                                1111.18,
+                                1180.29,
+                                1251.47,
+                                1324.71,
+                                1400
+                            ]
+                        }
+                    ]
+                },
+                "SkaarlRemountHealth": {
+                    "text": "40/50/60/70% (Nivel 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MountCD": [
+                            5
+                        ],
+                        "ResistBonusPerEnemy": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "MountCooldown": {
+                            "text": "5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Călare: Skaarl, animalul lui Kled, suferă daune în locul lui Kled. Când viața lui ajunge la zero, Kled descalecă.\nPe jos: Kled își înlocuiește abilitatea ''Lasou cu dinți'', primește 70–155 (Nivel 1–18) viteză de mișcare spre campioni inamici și primește 4 (+1% viață bonus) armură și rezistență la magie bonus, valoare crescută cu 40% pentru fiecare campion inamic din apropiere, până la cel mult 10 (+2.5% viață bonus). Când este pe jos, atacurile lui Kled provoacă 15/10/5/0% (Nivel 1/6/11/16) daune reduse împotriva campionilor.\nKled primește 15 curaj atacând campioni, 5 curaj atacând monștri epici și structuri și 5 curaj ucigând minioni. La nivelul maxim de curaj, Skaarl se întoarce cu 40/50/60/70% (Nivel 1/6/11/16) din viață, iar Kled încalecă din nou. Efectul se produce o dată la 5 secunde.",
+                    "markup": "<keywordMajor>Călare:</keywordMajor> Skaarl, animalul lui Kled, suferă daune în locul lui Kled. Când viața lui ajunge la zero, Kled descalecă.<br><br><keywordMajor>Pe jos:</keywordMajor> Kled își înlocuiește abilitatea <spellName>''Lasou cu dinți''</spellName>, primește <speed><number of=\"DismountedMS\">70–155 (Nivel 1–18)</number> viteză de mișcare</speed> spre campioni inamici și primește <number of=\"DismountedResistBonus\">4 (+1% viață bonus)</number> <scaleArmor>armură</scaleArmor> și <scaleMR>rezistență la magie</scaleMR> bonus, valoare crescută cu <number of=\"ResistBonusPerEnemy\" times=\"100\" unit=\"%\">40%</number> pentru fiecare campion inamic din apropiere, până la cel mult <number of=\"DismountedResistBonusMax\">10 (+2.5% viață bonus)</number>. Când este pe jos, atacurile lui Kled provoacă <number of=\"DismountedAttackPenalty\" times=\"100\" unit=\"%\">15/10/5/0% (Nivel 1/6/11/16)</number> daune reduse împotriva campionilor. <br><br>Kled primește <keywordMajor><number of=\"CourageVsChamps\">15</number> curaj</keywordMajor> atacând campioni, <keywordMajor><number of=\"CourageVsOther\">5</number> curaj</keywordMajor> atacând monștri epici și structuri și <keywordMajor><number of=\"CourageLastHit\">5</number> curaj</keywordMajor> ucigând minioni. La nivelul maxim de <keywordMajor>curaj</keywordMajor>, Skaarl se întoarce cu <number of=\"SkaarlRemountHealth\" times=\"100\" unit=\"%\">40/50/60/70% (Nivel 1/6/11/16)</number> din viață, iar Kled încalecă din nou. Efectul se produce o dată la <number of=\"MountCooldown\">5</number> secunde."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KledQ",
+            "name": "Lasou cu dinți",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Fără cost",
+            "range": [
+                800
+            ],
+            "summary": "Kled aruncă o capcană de urși care îi provoacă daune unui campion inamic și se atașează de el. Dacă ținta rămâne prinsă pe o perioadă scurtă, suferă daune fizice suplimentare și este trasă spre Kled.\nCând Kled este pe jos, această abilitate este înlocuită de ''Pistolet'', o rafală de gloanțe care îl propulsează în spate și îi redă curaj lui Skaarl.",
+            "description": "Călare: Kled aruncă o capcană de urși care provoacă 30/55/80/105/130 (+60% AD bonus) daune fizice și se atașează de primul campion inamic sau monstru mare din junglă lovit.\nÎn cazul în care Kled rămâne prins de inamic timp de 1.75 secunde, trage capcana spre el, provocându-i inamicului 60/110/160/210/260 (+120% AD bonus) daune fizice, trăgându-l spre el și încetinindu-l cu 30/35/40/45/50% timp de 2.5 secunde.",
+            "details": "Cât timp inamicul este prins în cârlig, Kled are ''viziune supranaturală'' asupra inamicului.\nProvoacă 150% daune împotriva minionilor.",
+            "markup": "<keywordMajor>Călare:</keywordMajor> Kled aruncă o capcană de urși care provoacă <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% AD bonus)</number> daune fizice</physicalDamage> și se atașează de primul campion inamic sau monstru mare din junglă lovit.<br><br>În cazul în care Kled rămâne prins de inamic timp de <number of=\"TetherPopTime\">1.75</number> secunde, trage capcana spre el, provocându-i inamicului <physicalDamage><number of=\"TotalYankDamage\">60/110/160/210/260 (+120% AD bonus)</number> daune fizice</physicalDamage>, <status>trăgându-l</status> spre el și <status>încetinindu-l</status> cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> timp de <number of=\"SlowDuration\">2.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune la aruncare",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Daune la smulgere",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "CouragePerPellet": [
+                    5
+                ],
+                "DismountedBaseDamage": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "FirstHitBaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    5
+                ],
+                "MinionDamageMultiplier": [
+                    1.5
+                ],
+                "MissileSpawnCheckRadius": [
+                    60
+                ],
+                "SlowAmount": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "TetherPopDamageMultiplier": [
+                    2
+                ],
+                "TetherPopTime": [
+                    1.75
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ],
+                "UnnamedEffectAmount3": [
+                    0
+                ]
+            },
+            "formulas": {
+                "DismountedQDamage": {
+                    "text": "35/50/65/80/95 (+65% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% AD bonus",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalYankDamage": {
+                    "text": "60/110/160/210/260 (+120% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% AD bonus",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "KledRiderQ",
+                    "name": "Pistolet",
+                    "icon": "game/assets/characters/kled/hud/icons2d/kled_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        3
+                    ],
+                    "costText": "1 glonț",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        20
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Kled trage o rafală de gloanțe și se propulsează în spate. Dacă lovește campioni inamici, câștigă ''curaj''.",
+                    "description": "Pe jos: Kled trage cu pușca, provocând 35/50/65/80/95 (+65% AD bonus) daune fizice și propulsându-se în spate. Gloanțele de după primul provoacă daune reduse.\nFiecare glonț care lovește un campion inamic sau un monstru epic îi redă lui Skaarl curaj.",
+                    "details": "Reface 5 curaj per lovitură împotriva campionilor și 2.5 împotriva monștrilor epici.\nProvoacă 20% daune per lovitură ulterioară primei.",
+                    "markup": "<keywordMajor>Pe jos:</keywordMajor> Kled trage cu pușca, provocând <physicalDamage><number of=\"TotalDamage\">35/50/65/80/95 (+65% AD bonus)</number> daune fizice</physicalDamage> și propulsându-se în spate. Gloanțele de după primul provoacă daune reduse.<br><br>Fiecare glonț care lovește un campion inamic sau un monstru epic îi redă lui Skaarl <keywordMajor>curaj</keywordMajor>.",
+                    "levelUp": [
+                        {
+                            "name": "Daune",
+                            "text": "35/50/65/80/95"
+                        },
+                        {
+                            "name": "Reîncărcare muniție",
+                            "text": "18/16/14/12/10"
+                        }
+                    ],
+                    "values": {
+                        "CouragePerPellet": [
+                            5
+                        ],
+                        "DismountedBaseDamage": [
+                            35,
+                            50,
+                            65,
+                            80,
+                            95
+                        ],
+                        "FalloffPerMissile": [
+                            0.2
+                        ],
+                        "KnockbackDistance": [
+                            300
+                        ],
+                        "MissileSpawnCheckRadius": [
+                            55
+                        ],
+                        "MountedBaseDamage": [
+                            30,
+                            55,
+                            80,
+                            105,
+                            130
+                        ],
+                        "RechargeTime": [
+                            18,
+                            16,
+                            14,
+                            12,
+                            10
+                        ],
+                        "UnnamedEffectAmount0": [
+                            0
+                        ]
+                    },
+                    "formulas": {
+                        "MountedQCalc": {
+                            "text": "30/55/80/105/130 (+60% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80,
+                                        105,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% AD bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TOOLTIPAmmoRecharge": {
+                            "text": "18/16/14/12/10",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18,
+                                        16,
+                                        14,
+                                        12,
+                                        10
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "35/50/65/80/95 (+65% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% AD bonus",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "KledRiderQMissile",
+                            "speed": 3000,
+                            "width": 40,
+                            "castRange": [
+                                700
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "location",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KledQMissile",
+                    "speed": 1600,
+                    "width": 45,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KledW",
+            "name": "Apucături violente",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Fără cost",
+            "summary": "Viteza de atac a lui Kled crește masiv timp de patru atacuri. Cel de-al patrulea atac provoacă mai multe daune.",
+            "description": "Pasivă: următorul atac al lui Kled îi oferă 150% viteză de atac pentru patru atacuri sau 4 secunde.\nAl patrulea atac provoacă daune fizice suplimentare în valoare de 20/30/40/50/60 plus 4.5/5/5.5/6/6.5% (+2% / 100 AD bonus) (+0.4% / 100 viață bonus) din viața maximă.",
+            "details": "Daunele în funcție de viața maximă sunt limitate la 200 daune fizice împotriva monștrilor.\nCât timp este în perioada de reactivare, atacurile reduc timpul de reactivare al acestei abilități cu 0.5 sec. Împotriva campionilor, reducerea timpului de reactivare crește la 1.5 sec.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> următorul atac al lui Kled îi oferă <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">150%</number> viteză de atac</attackSpeed> pentru patru atacuri sau <number of=\"ActiveDuration\">4</number> secunde.<br><br>Al patrulea atac provoacă <physicalDamage>daune fizice suplimentare în valoare de <number of=\"BaseFlatDamage\">20/30/40/50/60</number> plus <number of=\"PercentDamage\" times=\"100\" unit=\"%\">4.5/5/5.5/6/6.5% (+2% / 100 AD bonus) (+0.4% / 100 viață bonus)</number> din viața maximă</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune fixe",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Daune procentuale",
+                    "text": "4.5/5/5.5/6/6.5%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "4HitMaxHealthDamage": [
+                    4.5,
+                    5,
+                    5.5,
+                    6,
+                    6.5
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "AttackSpeed": [
+                    1.5
+                ],
+                "BaseFlatDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ChampCooldownRefund": [
+                    1.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "NonChampCooldownRefund": [
+                    0.5
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ],
+                "WCooldown": [
+                    13,
+                    12,
+                    11,
+                    10,
+                    9
+                ]
+            },
+            "formulas": {
+                "PercentDamage": {
+                    "text": "4.5/5/5.5/6/6.5% (+2% / 100 AD bonus) (+0.4% / 100 viață bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 AD bonus",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% / 100 viață bonus",
+                            "values": [
+                                4e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "KledE",
+            "name": "La turnir",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Fără cost",
+            "range": [
+                550
+            ],
+            "summary": "Kled se năpustește, provoacă daune fizice și primește un scurt bonus de viteză. Apoi, poate refolosi abilitatea pentru a se năpusti din nou prin ținta inițială, provocându-i aceleași daune.",
+            "description": "Kled se năpustește, provocându-le 35/60/85/110/135 (+55% AD bonus) daune fizice inamicilor prin care trece și trăgând minionii și monștrii mici spre el.\nDacă abilitatea lovește un campion inamic sau un monstru mare din junglă, Kled primește 50% viteză de mișcare timp de 1 sec. și o poate refolosi în decurs de 3 secunde pentru a se năpusti înapoi prin aceeași țintă.",
+            "details": "Kled primește ''viziune supranaturală'' asupra inamicilor prin care trece.",
+            "markup": "Kled se năpustește, provocându-le <physicalDamage><number of=\"TotalDamage\">35/60/85/110/135 (+55% AD bonus)</number> daune fizice</physicalDamage> inamicilor prin care trece și trăgând minionii și monștrii mici spre el.<br><br>Dacă abilitatea lovește un campion inamic sau un monstru mare din junglă, Kled primește <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">50%</number> viteză de mișcare</speed> timp de <number of=\"MoveSpeedDuration\">1</number> sec. și o poate <recast>refolosi</recast> în decurs de <number of=\"RecastWindow\">3</number> secunde pentru a se năpusti înapoi prin aceeași țintă.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "DashSpeed": [
+                    600
+                ],
+                "MoveSpeed": [
+                    0.5
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "PassthroughDistance": [
+                    350
+                ],
+                "RecastWindow": [
+                    3
+                ],
+                "TetherRange": [
+                    700
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+55% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% AD bonus",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KledR",
+            "name": "Înainteeee!!!",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                125,
+                110
+            ],
+            "costText": "Fără cost",
+            "range": [
+                3500,
+                4000,
+                4500
+            ],
+            "summary": "Kled și Skaarl se năpustesc către o locație-țintă, primesc un scut și le oferă aliaților din spatele lor un bonus la viteza de mișcare. Skaarl țintește primul inamic întâlnit și îl izbește.",
+            "description": "Kled se îndreaptă rapid într-o zonă, lăsând în urmă o potecă ce le oferă aliaților viteză de mișcare din ce în ce mai mare. În timpul avântului și timp de 2 secunde după, Kled primește un scut în valoare de până la 200/300/400 (+300% AD bonus). Skaarl izbește primul campion inamic întâlnit în cale, provocându-i daune magice în valoare de 4/6/8% (+3% / 100 AD bonus)-12/18/24% (+9% / 100 AD bonus) din viața maximă (în funcție de distanța parcursă) și aruncându-l în spate pentru scurt timp.",
+            "details": "Daunele, viteza de mișcare și scutul ating valorile maxime după un avânt de 3 sec.",
+            "markup": "Kled se îndreaptă rapid într-o zonă, lăsând în urmă o potecă ce le oferă aliaților <speed>viteză de mișcare</speed> din ce în ce mai mare. În timpul avântului și timp de 2 secunde după, Kled primește un <shield>scut în valoare de până la <number of=\"MaximumShield\">200/300/400 (+300% AD bonus)</number></shield>. Skaarl izbește primul campion inamic întâlnit în cale, provocându-i <magicDamage>daune magice în valoare de <number of=\"MinimumDamageTooltip\" times=\"100\" unit=\"%\">4/6/8% (+3% / 100 AD bonus)</number></magicDamage>-<magicDamage><number of=\"MaximumChargeDamage\" times=\"100\" unit=\"%\">12/18/24% (+9% / 100 AD bonus)</number> din viața maximă</magicDamage> (în funcție de distanța parcursă) și <status>aruncându-l în spate</status> pentru scurt timp.",
+            "levelUp": [
+                {
+                    "name": "Daune maxime",
+                    "text": "12/18/24%"
+                },
+                {
+                    "name": "Valoare maximă scut",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Rază",
+                    "text": "3500/4000/4500"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "140/125/110"
+                }
+            ],
+            "values": {
+                "AreaTriggerRadius": [
+                    500
+                ],
+                "BackwardsCheckRange": [
+                    150
+                ],
+                "DashAreaRange": [
+                    700
+                ],
+                "PercentHPBase": [
+                    4,
+                    6,
+                    8
+                ],
+                "SecondsToMaxPower": [
+                    3
+                ],
+                "ShieldCapBase": [
+                    200,
+                    300,
+                    400
+                ],
+                "TOOLTIPRange": [
+                    3500,
+                    4000,
+                    4500
+                ]
+            },
+            "formulas": {
+                "MaximumChargeDamage": {
+                    "text": "12/18/24% (+9% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.18,
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "9% / 100 AD bonus",
+                            "values": [
+                                0.0009
+                            ]
+                        }
+                    ]
+                },
+                "MaximumShield": {
+                    "text": "200/300/400 (+300% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "300% AD bonus",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MinimumDamageTooltip": {
+                    "text": "4/6/8% (+3% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 AD bonus",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{31b91b32}": {
+                    "text": "300% AD bonus",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "300% AD bonus",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{598e3ed3}": {
+                    "text": "4/6/8 (+3% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                6,
+                                8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% AD bonus",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondsToMaxPower": [
+                            1.5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                3500,
+                4000,
+                4500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Înaintare",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00819
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KledBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "KledCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "KledRiderCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "KledBasicAttack2",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledBasicAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledRiderBasicAttack",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledRiderBasicAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

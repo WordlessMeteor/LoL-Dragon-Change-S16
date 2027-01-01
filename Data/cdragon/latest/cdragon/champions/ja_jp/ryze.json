@@ -1,0 +1,819 @@
+{
+    "id": 13,
+    "alias": "Ryze",
+    "name": "ライズ",
+    "title": "ルーンの魔導師",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/13.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 124,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 300,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RyzePassive",
+            "name": "古代の呪術",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_p.png",
+            "ranks": 1,
+            "range": [
+                625
+            ],
+            "description": "最大マナが10% / 100 魔力増加する。スキルが増加マナに応じて追加ダメージを与える。",
+            "markup": "<scaleMana>最大マナが<number of=\"PassiveManaCalcTooltip\" unit=\"%\">10% / 100 魔力</number></scaleMana>増加する。スキルが<scaleMana>増加マナ</scaleMana>に応じて追加ダメージを与える。",
+            "values": {
+                "APAmount": [
+                    100
+                ],
+                "PercentManaIncrease": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PassiveManaCalcTooltip": {
+                    "text": "10% 魔力",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% 魔力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{92bc0080}": {
+                    "text": "5% 魔力",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "5% 魔力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentManaIncrease": [
+                            6.5
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveManaCalcTooltip": {
+                            "text": "6.5% 魔力",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "6.5% 魔力",
+                                    "values": [
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "最大マナが6.5% / 100 魔力増加する。スキルが増加マナに応じて追加ダメージを与える。",
+                    "markup": "<scaleMana>最大マナが<number of=\"PassiveManaCalcTooltip\" unit=\"%\">6.5% / 100 魔力</number></scaleMana>増加する。スキルが<scaleMana>増加マナ</scaleMana>に応じて追加ダメージを与える。"
+                }
+            },
+            "castRange": [
+                625
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "RyzeQWrapper",
+            "name": "オーバーロード",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                38,
+                36,
+                34,
+                32
+            ],
+            "costText": "40/38/36/34/32 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "自動効果: 他の通常スキルを使うと「オーバーロード」のクールダウンがリセットされ、「ルーン」がチャージされる。「ルーン」が2つチャージされた状態で「オーバーロード」を使用すると、少しの間移動速度が増加する。\n発動効果: 凝縮したエネルギー弾を直線上に発射して、最初に当たった敵にダメージを与える。すでに対象に「フラックス」が付与されていた場合、「オーバーロード」は追加ダメージを与え、周囲の敵に「フラックス」が波及する。",
+            "description": "自動効果: 「ルーンプリズン」と「スペルフラックス」はこのスキルのクールダウンを解消すると同時に、「ルーン」を4秒間チャージする(最大2ルーンまで)。\n発動効果: エネルギー弾を放ち、最初に命中した敵に75/95/115/135/155 (+60% 魔力) (+2% 増加マナ)の魔法ダメージを与える。対象に「フラックス」が付与されていた場合、それを消費してこのスキルのダメージを40/70/100%増加させ、周囲の敵に「フラックス」を波及させる。\n2ルーンがチャージされていた場合、全ルーンを放出して2秒間、移動速度が30/35/40/45/50%増加する。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <spellName>「ルーンプリズン」</spellName>と<spellName>「スペルフラックス」</spellName>はこのスキルのクールダウンを解消すると同時に、「ルーン」を<number of=\"RuneDuration\">4</number>秒間チャージする(最大<number of=\"MaximumRunes\">2</number>ルーンまで)。<br><br><spellActive>発動効果:</spellActive> エネルギー弾を放ち、最初に命中した敵に<magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% 魔力) (+2% 増加マナ)</number>の魔法ダメージ</magicDamage>を与える。対象に<keywordMajor>「フラックス」</keywordMajor>が付与されていた場合、それを消費してこのスキルのダメージを<number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">40/70/100%</number>増加させ、周囲の敵に<keywordMajor>「フラックス」</keywordMajor>を波及させる。<br><br><number of=\"MaximumRunes\">2</number>ルーンがチャージされていた場合、全ルーンを放出して<number of=\"MovementSpeedDuration\">2</number>秒間、<speed>移動速度が<number of=\"MovementSpeedAmount\" unit=\"%\">30/35/40/45/50%</number></speed>増加する。<br>",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/38/36/34/32"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "DamageAmp": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "MaximumRunes": [
+                    2
+                ],
+                "MovementSpeedAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "RuneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "75/95/115/135/155 (+60% 魔力) (+2% 増加マナ)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% 増加マナ",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "RyzeR:OverloadDamageBonus": {
+                    "text": "40/70/100",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MovementSpeedAmount": [
+                            24,
+                            28,
+                            32,
+                            36,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RyzeR:OverloadDamageBonus": {
+                            "text": "30/50/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 「ルーンプリズン」と「スペルフラックス」はこのスキルのクールダウンを解消すると同時に、「ルーン」を4秒間チャージする(最大2ルーンまで)。\n発動効果: エネルギー弾を放ち、最初に命中した敵に75/95/115/135/155 (+60% 魔力) (+2% 増加マナ)の魔法ダメージを与える。対象に「フラックス」が付与されていた場合、それを消費してこのスキルのダメージを30/50/70%増加させ、周囲の敵に「フラックス」を波及させる。\n2ルーンがチャージされていた場合、全ルーンを放出して2秒間、移動速度が24/28/32/36/40%増加する。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> <spellName>「ルーンプリズン」</spellName>と<spellName>「スペルフラックス」</spellName>はこのスキルのクールダウンを解消すると同時に、「ルーン」を<number of=\"RuneDuration\">4</number>秒間チャージする(最大<number of=\"MaximumRunes\">2</number>ルーンまで)。<br><br><spellActive>発動効果:</spellActive> エネルギー弾を放ち、最初に命中した敵に<magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% 魔力) (+2% 増加マナ)</number>の魔法ダメージ</magicDamage>を与える。対象に<keywordMajor>「フラックス」</keywordMajor>が付与されていた場合、それを消費してこのスキルのダメージを<number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">30/50/70%</number>増加させ、周囲の敵に<keywordMajor>「フラックス」</keywordMajor>を波及させる。<br><br><number of=\"MaximumRunes\">2</number>ルーンがチャージされていた場合、全ルーンを放出して<number of=\"MovementSpeedDuration\">2</number>秒間、<speed>移動速度が<number of=\"MovementSpeedAmount\" unit=\"%\">24/28/32/36/40%</number></speed>増加する。<br>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeQ",
+                    "speed": 1700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "RyzeQMissile",
+                    "speed": 1500,
+                    "width": 55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RyzeW",
+            "name": "ルーンプリズン",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_w.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 マナ",
+            "range": [
+                615
+            ],
+            "summary": "対象をルーンの檻に捕らえ、ダメージとスロウ効果を与える。対象に「フラックス」が付与されている場合は、スロウの代わりにスネア状態にする。",
+            "description": "60/90/120/150/180 (+70% 魔力) (+3% 増加マナ)の魔法ダメージを与え、1.5秒間50%のスロウ効果を付与する。対象に「フラックス」が付与されている場合は、それを消費して、スロウ効果の代わりにスネア効果を付与する。",
+            "markup": "<magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% 魔力) (+3% 増加マナ)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"CCDuration\">1.5</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>の<status>スロウ効果</status>を付与する。対象に<keywordMajor>「フラックス」</keywordMajor>が付与されている場合は、それを消費して、<status>スロウ効果</status>の代わりに<status>スネア効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "WDamageCalc": {
+                    "text": "60/90/120/150/180 (+70% 魔力) (+3% 増加マナ)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "3% 増加マナ",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDuration": [
+                            1.25
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "description": "60/90/120/150/180 (+70% 魔力) (+3% 増加マナ)の魔法ダメージを与え、1.25秒間40%のスロウ効果を付与する。対象に「フラックス」が付与されている場合は、それを消費して、スロウ効果の代わりにスネア効果を付与する。",
+                    "markup": "<magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% 魔力) (+3% 増加マナ)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"CCDuration\">1.25</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>の<status>スロウ効果</status>を付与する。対象に<keywordMajor>「フラックス」</keywordMajor>が付与されている場合は、それを消費して、<status>スロウ効果</status>の代わりに<status>スネア効果</status>を付与する。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RyzeE",
+            "name": "スペルフラックス",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_e.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5,
+                3.25,
+                3,
+                2.75,
+                2.5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 マナ",
+            "range": [
+                615
+            ],
+            "summary": "純粋な魔力を凝縮したオーブを発射して対象にダメージを与え、対象とその周囲のすべての敵にデバフを与える。ライズのスキルはデバフを受けた敵には追加効果を与える。",
+            "description": "オーブを発射して60/90/120/150/180 (+60% 魔力) (+2% 増加マナ)の魔法ダメージを与え、対象と周囲の敵に4秒間「フラックス」を付与する。敵がすでに「フラックス」を受けていた場合は「フラックス」がさらに拡散する。",
+            "markup": "オーブを発射して<magicDamage><number of=\"EDamageCalc\">60/90/120/150/180 (+60% 魔力) (+2% 増加マナ)</number>の魔法ダメージ</magicDamage>を与え、対象と周囲の敵に<number of=\"DebuffDuration\">4</number>秒間<keywordMajor>「フラックス」</keywordMajor>を付与する。敵がすでに<keywordMajor>「フラックス」</keywordMajor>を受けていた場合は<keywordMajor>「フラックス」</keywordMajor>がさらに拡散する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "3.5/3.25/3/2.75/2.5"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BounceRadius": [
+                    350
+                ],
+                "BounceRadiusLargeUnit": [
+                    400
+                ],
+                "BounceRadiusQLargeUnit": [
+                    500
+                ],
+                "BounceRadiusQSmallUnit": [
+                    350
+                ],
+                "DamageAmp": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/90/120/150/180 (+60% 魔力) (+2% 増加マナ)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% 増加マナ",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RyzeE",
+                    "speed": 4000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "RyzeEMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RyzeR",
+            "name": "ポータルワープ",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                3000
+            ],
+            "summary": "自動効果: 「フラックス」が付与された対象に「オーバーロード」で与える追加ダメージが増加する。\n発動効果: 近くにポータルを発生させる。数秒後、指定した場所にポータルの範囲内の味方をテレポートさせる。",
+            "description": "自動効果: 「フラックス」が付与された対象に対する「オーバーロード」の追加ダメージが40/70/100%に増加する。\n発動効果: 離れた場所にポータルを作り出す。2秒後、ポータルの近くにいるすべての味方が、その場所までテレポートする。",
+            "details": "自身が移動不能効果または行動不能効果を受けた場合は、ポータルがキャンセルされる。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <keywordMajor>「フラックス」</keywordMajor>が付与された対象に対する<spellName>「オーバーロード」</spellName>の追加ダメージが<number of=\"OverloadDamageBonus\" unit=\"%\">40/70/100%</number>に増加する。<br><br><spellActive>発動効果:</spellActive> 離れた場所にポータルを作り出す。<number of=\"ChargeTimeTooltip\">2</number>秒後、ポータルの近くにいるすべての味方が、その場所までテレポートする。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "180/160/140"
+                },
+                {
+                    "name": "「オーバーロード」のダメージ増加",
+                    "text": "40/70/100%"
+                }
+            ],
+            "values": {
+                "AllyIndicatorBuffDuration": [
+                    0.75
+                ],
+                "ChargeTime": [
+                    2.1
+                ],
+                "ChargeTimeTooltip": [
+                    2
+                ],
+                "HealPercentMinionMod": [
+                    0.33
+                ],
+                "MinimumCastRange": [
+                    1000
+                ],
+                "OverloadDamageBonus": [
+                    40,
+                    70,
+                    100
+                ],
+                "OverloadHealPercent": [
+                    20,
+                    25,
+                    30
+                ],
+                "TeleportTime": [
+                    0.65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OverloadDamageBonus": [
+                            30,
+                            50,
+                            70
+                        ]
+                    },
+                    "description": "自動効果: 「フラックス」が付与された対象に対する「オーバーロード」の追加ダメージが30/50/70%に増加する。\n発動効果: 離れた場所にポータルを作り出す。2秒後、ポータルの近くにいるすべての味方が、その場所までテレポートする。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> <keywordMajor>「フラックス」</keywordMajor>が付与された対象に対する<spellName>「オーバーロード」</spellName>の追加ダメージが<number of=\"OverloadDamageBonus\" unit=\"%\">30/50/70%</number>に増加する。<br><br><spellActive>発動効果:</spellActive> 離れた場所にポータルを作り出す。<number of=\"ChargeTimeTooltip\">2</number>秒後、ポータルの近くにいるすべての味方が、その場所までテレポートする。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeR2",
+                    "speed": 4000,
+                    "width": 55,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "バトルキャスター",
+        "サステインダメージ"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00879
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RyzeBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack4",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

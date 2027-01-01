@@ -1,0 +1,792 @@
+{
+    "id": 60082,
+    "alias": "Jade_Mordekaiser",
+    "name": "魔鬥凱薩",
+    "title": "金屬至尊",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60082.png",
+    "resource": "護盾",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 501,
+        "healthPerLevel": 80,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 120,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MordekaiserPassive",
+            "name": "鐵人",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_ironman.png",
+            "ranks": 1,
+            "summary": "魔鬥凱薩用他的技能造成傷害後，一定百分比的傷害值將轉化為一個臨時護盾，吸收傷害。",
+            "description": "魔鬥凱薩將35%的技能傷害轉化為暫時護盾(上限120–630 (等級 1–18))。護盾每秒衰減3.6–18.9 (等級 1–18)。",
+            "details": "對士兵只有17.5%的效果。",
+            "markup": "魔鬥凱薩將<number of=\"SiphonValue\" times=\"100\" unit=\"%\">35%</number>的技能傷害轉化為暫時<shield>護盾(上限<number of=\"MaxShield\">120–630 (等級 1–18)</number>)</shield>。護盾每秒衰減<number of=\"{d4885602}\">3.6–18.9 (等級 1–18)</number>。",
+            "values": {
+                "Decay": [
+                    0.03
+                ],
+                "MinionSiphon": [
+                    0.175
+                ],
+                "SiphonValue": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MaxShield": {
+                    "text": "120–630 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                150,
+                                180,
+                                210,
+                                240,
+                                270,
+                                300,
+                                330,
+                                360,
+                                390,
+                                420,
+                                450,
+                                480,
+                                510,
+                                540,
+                                570,
+                                600,
+                                630
+                            ]
+                        }
+                    ]
+                },
+                "{d4885602}": {
+                    "text": "3.6–18.9 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.6,
+                                4.5,
+                                5.4,
+                                6.3,
+                                7.2,
+                                8.1,
+                                9,
+                                9.9,
+                                10.8,
+                                11.7,
+                                12.6,
+                                13.5,
+                                14.4,
+                                15.3,
+                                16.2,
+                                17.1,
+                                18,
+                                18.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MordekaiserQ",
+            "name": "鏟擊之錘",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisermaceofspades.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "25/32/39/46/53生命",
+            "range": [
+                25000
+            ],
+            "summary": "魔鬥凱薩下次普攻的力量會強大到產生迴響，最多可擊中附近3位額外目標，造成傷害並附加額外傷害。若為孤立目標，該普攻會造成額外傷害。",
+            "description": "魔鬥凱薩下次普攻的力量會強大到產生迴響，最多可擊中附近3位額外目標，造成80/110/140/170/200 (+100% 額外物理攻擊) (+40% 額外魔法攻擊)魔法傷害。\n若為孤立目標，則造成132/181.5/231/280.5/330 (+165% 額外物理攻擊) (+66% 額外魔法攻擊)魔法傷害。",
+            "markup": "魔鬥凱薩下次普攻的力量會強大到產生迴響，最多可擊中附近3位額外目標，造成<magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% 額外物理攻擊) (+40% 額外魔法攻擊)</number>魔法傷害</magicDamage>。<br><br>若為孤立目標，則造成<magicDamage><number of=\"{a650e555}\">132/181.5/231/280.5/330 (+165% 額外物理攻擊) (+66% 額外魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "生命消耗",
+                    "text": "25/32/39/46/53"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "HealthCost": [
+                    25,
+                    32,
+                    39,
+                    46,
+                    53
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+100% 額外物理攻擊) (+40% 額外魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "40% 額外魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a650e555}": {
+                    "text": "132/181.5/231/280.5/330 (+165% 額外物理攻擊) (+66% 額外魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                132,
+                                181.5,
+                                231,
+                                280.5,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% 額外物理攻擊",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "66% 額外魔法攻擊",
+                            "values": [
+                                0.66
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserQ_Charge",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MordekaiserW",
+            "name": "死亡蔓延",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisercreepingdeath.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "costText": "26/32/38/44/50生命",
+            "range": [
+                750
+            ],
+            "summary": "釋放出一團防護性金屬風暴環繞友軍，提升其雙防，且每秒對風暴內的敵軍造成傷害。",
+            "description": "釋放出一團防護性金屬風暴環繞友軍6秒，賦予友軍10/15/20/25/30物防與10/15/20/25/30魔防，且在期間內對鄰近敵軍造成144/228/312/396/480 (+120% 魔法攻擊)魔法傷害。",
+            "markup": "釋放出一團防護性金屬風暴環繞友軍<number of=\"Duration\">6</number>秒，賦予友軍<scaleArmor><number of=\"DefenseStats\">10/15/20/25/30</number>物防</scaleArmor>與<scaleMR><number of=\"DefenseStats\">10/15/20/25/30</number>魔防</scaleMR>，且在期間內對鄰近敵軍造成<magicDamage><number of=\"TotalDamage\">144/228/312/396/480 (+120% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "144/228/312/396/480"
+                },
+                {
+                    "name": "物理防禦和魔法防禦",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "生命消耗",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    144,
+                    228,
+                    312,
+                    396,
+                    480
+                ],
+                "DefenseStats": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthCost": [
+                    26,
+                    32,
+                    38,
+                    44,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "144/228/312/396/480 (+120% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                144,
+                                228,
+                                312,
+                                396,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 魔法攻擊",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserW",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_MordekaiserWCast",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MordekaiserE",
+            "name": "毀滅虹吸",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisersiphonofdestruction.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "costText": "24/36/48/60/72生命",
+            "range": [
+                700
+            ],
+            "summary": "魔鬥凱薩對面前扇形範圍內的敵軍造成傷害。",
+            "description": "魔鬥凱薩對面前扇形範圍內的敵軍造成70/115/160/205/250 (+60% 魔法攻擊)魔法傷害。",
+            "markup": "魔鬥凱薩對面前扇形範圍內的敵軍造成<magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% 魔法攻擊)</number>魔法傷害。</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "生命消耗",
+                    "text": "24/36/48/60/72"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "HealthCost": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.32,
+            "castRange": [
+                700
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MordekaiserR",
+            "name": "死亡之子",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "costText": "無消耗",
+            "range": [
+                850
+            ],
+            "summary": "魔鬥凱薩詛咒一位敵軍，立即竊取其部分生命，且每秒持續偷取生命。若目標在技能發動期間死亡，其靈魂會被奴役，並以鬼魂的形態跟隨魔鬥凱薩30秒。",
+            "description": "魔鬥凱薩會竊取24/29/34% (+4% / 100 魔法攻擊)最大生命的魔法傷害。\n若目標在詛咒期間死亡，其靈魂會被奴役，並以鬼魂形態跟隨魔鬥凱薩30秒。魔鬥凱薩獲得其20%魔攻和物攻，鬼魂的能力值也會提升。",
+            "details": "傷害分為兩波，50%會立即造成，其餘50%則在10秒內持續造成。\n按住Alt鍵並點按滑鼠右鍵，或重施此技能可操控鬼魂。",
+            "markup": "魔鬥凱薩會竊取<magicDamage><number of=\"TotalDamage\" unit=\"%\">24/29/34% (+4% / 100 魔法攻擊)</number>最大生命的魔法傷害</magicDamage>。<br><br>若目標在詛咒期間死亡，其靈魂會被奴役，並以鬼魂形態跟隨魔鬥凱薩<number of=\"GhostDuration\">30</number>秒。魔鬥凱薩獲得其20%<magicDamage>魔攻</magicDamage>和<physicalDamage>物攻</physicalDamage>，鬼魂的能力值也會提升。",
+            "levelUp": [
+                {
+                    "name": "生命偷取",
+                    "text": "24/29/34%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "AdditionalArmor": [
+                    4
+                ],
+                "CloneADRatio": [
+                    0.75
+                ],
+                "CloneAPRatio": [
+                    0.75
+                ],
+                "DOTPercent": [
+                    0.5
+                ],
+                "DamageBasePercent": [
+                    24,
+                    29,
+                    34
+                ],
+                "GhostDuration": [
+                    30
+                ],
+                "InhibitorMultiplier": [
+                    1.75
+                ],
+                "InitialPercent": [
+                    0.5
+                ],
+                "StatMultiplier": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TickDamage": {
+                    "text": "1.2/1.45/1.7 (+0.2% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2,
+                                1.45,
+                                1.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.2% 魔法攻擊",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "24/29/34 (+4% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                29,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 魔法攻擊",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "{034055fb}": {
+                    "text": "12/14.5/17 (+2% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% 魔法攻擊",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{8eed1af7}": {
+                    "text": "12/14.5/17 (+2% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% 魔法攻擊",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{d80a3bd9}": {
+                    "text": "1200/1450/1700% 目標最大生命 (+2% 魔法攻擊 × 目標最大生命)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "2% 魔法攻擊 × 目標最大生命",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1200/1450/1700% 目標最大生命",
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_MordekaiserR_Guide",
+                    "name": "操控：死亡之子",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg_r.png",
+                    "ranks": 3,
+                    "range": [
+                        20000
+                    ],
+                    "summary": "魔鬥凱薩詛咒一位敵軍，立即竊取其部分生命，且每秒持續偷取生命。若目標在技能發動期間死亡，其靈魂會被奴役，並以鬼魂的形態跟隨魔鬥凱薩30秒。",
+                    "description": "指揮鬼魂前往目標位置或攻擊目標敵軍。\n鬼魂會跟隨魔鬥凱薩30秒，魔鬥凱薩獲得其20%魔攻和物攻。\n按住Alt鍵同時點按滑鼠右鍵可控制鬼魂。",
+                    "markup": "<mainText>指揮鬼魂前往目標位置或攻擊目標敵軍。<br><br>鬼魂會跟隨魔鬥凱薩30秒，魔鬥凱薩獲得其20%魔攻和物攻。<br><br><font color='#99FF99'>按住Alt鍵同時點按滑鼠右鍵可控制鬼魂。</font></mainText>",
+                    "levelUp": [
+                        {
+                            "name": "冷卻時間",
+                            "text": "0"
+                        }
+                    ],
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                850
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "決鬥者",
+        "持續輸出"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MordekaiserBasicAttack",
+            "probability": 1.2,
+            "castTime": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MordekaiserBasicAttack2",
+            "castTime": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

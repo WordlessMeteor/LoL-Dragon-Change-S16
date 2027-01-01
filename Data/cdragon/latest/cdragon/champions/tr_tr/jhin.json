@@ -1,0 +1,1071 @@
+{
+    "id": 202,
+    "alias": "Jhin",
+    "name": "Jhin",
+    "title": "Virtüöz",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/202.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4.4,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedRatio": 0,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JhinPassive",
+            "name": "Suflör",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_p.png",
+            "ranks": 1,
+            "description": "Jhin'in taşıdığı silahın saldırı hızı sabittir ve 4 defa ateşlendikten sonra yeniden doldurulması gerekir. 4. atış her zaman kritik vuruş yapar ve hedefin eksik canının 15/20/25% (Seviye 1/6/11) kadarına eşdeğer fazladan fiziksel hasar verir.\nAyrıca:\n• Jhin 4–44% (Seviye 1–18) (+30% × ilave Saldırı Hızı) (+35% × Kritik Vuruş İhtimali) İlave Saldırı Gücü kazanır.\n• Jhin'in gerçekleştirdiği kritik vuruşlar %25 daha az hasar verir ama ona 2 saniyeliğine 14% (+44% × ilave Saldırı Hızı) Hareket Hızı kazandırır.",
+            "details": "Saldırı gücü, kritik vuruş ihtimali ve ilave saldırı hızına bağlı olarak artar.\nHareket hızı, ilave saldırı hızına bağlı olarak artar.\nCanavarlara karşı eksik cana bağlı hasar sınırı en fazla 800 olabilir.",
+            "markup": "Jhin'in taşıdığı silahın saldırı hızı sabittir ve <number of=\"MaxAmmo\">4</number> defa ateşlendikten sonra yeniden doldurulması gerekir. <number of=\"MaxAmmo\">4</number>. atış her zaman kritik vuruş yapar ve hedefin eksik canının <physicalDamage><number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (Seviye 1/6/11)</number> kadarına eşdeğer fazladan fiziksel hasar</physicalDamage> verir.<br><br>Ayrıca:<li>Jhin <physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (Seviye 1–18) (+30% × ilave Saldırı Hızı) (+35% × Kritik Vuruş İhtimali)</number> İlave Saldırı Gücü</physicalDamage> kazanır.<li>Jhin'in gerçekleştirdiği kritik vuruşlar %<number of=\"CritReductionPercent\" times=\"100\">25</number> daha az hasar verir ama ona <number of=\"HasteDuration\">2</number> saniyeliğine <speed><number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+44% × ilave Saldırı Hızı)</number> Hareket Hızı</speed> kazandırır.<br><br>",
+            "values": {
+                "BaseAttackSpeed": [
+                    0.625
+                ],
+                "CritMoveSpeedPercentASRatio": [
+                    0.44
+                ],
+                "CritReductionPercent": [
+                    0.25
+                ],
+                "FourthShotDamageMult": [
+                    1.5
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "MaxAmmo": [
+                    4
+                ],
+                "OutOfCombatTimeBeforeReload": [
+                    8
+                ],
+                "PercentAttackSpeedPerLevel": [
+                    0.03
+                ],
+                "ReloadTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CritMoveSpeedPercent": {
+                    "text": "14% (+44% × ilave Saldırı Hızı)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "44% × ilave Saldırı Hızı",
+                            "values": [
+                                0.44
+                            ]
+                        }
+                    ]
+                },
+                "FourthShotExecutePercent": {
+                    "text": "15/20/25% (Seviye 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalADPercent": {
+                    "text": "4–44% (Seviye 1–18) (+30% × ilave Saldırı Hızı) (+35% × Kritik Vuruş İhtimali)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.14,
+                                0.16,
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "30% × ilave Saldırı Hızı",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "35% × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CritMoveSpeedPercentASRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "CritMoveSpeedPercent": {
+                            "text": "14% (+60% × ilave Saldırı Hızı)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "60% × ilave Saldırı Hızı",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin'in taşıdığı silahın saldırı hızı sabittir ve 4 defa ateşlendikten sonra yeniden doldurulması gerekir. 4. atış her zaman kritik vuruş yapar ve hedefin eksik canının 15/20/25% (Seviye 1/6/11) kadarına eşdeğer fazladan fiziksel hasar verir.\nAyrıca:\n• Jhin 4–44% (Seviye 1–18) (+30% × ilave Saldırı Hızı) (+35% × Kritik Vuruş İhtimali) İlave Saldırı Gücü kazanır.\n• Jhin'in gerçekleştirdiği kritik vuruşlar %25 daha az hasar verir ama ona 2 saniyeliğine 14% (+60% × ilave Saldırı Hızı) Hareket Hızı kazandırır.",
+                    "markup": "Jhin'in taşıdığı silahın saldırı hızı sabittir ve <number of=\"MaxAmmo\">4</number> defa ateşlendikten sonra yeniden doldurulması gerekir. <number of=\"MaxAmmo\">4</number>. atış her zaman kritik vuruş yapar ve hedefin eksik canının <physicalDamage><number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (Seviye 1/6/11)</number> kadarına eşdeğer fazladan fiziksel hasar</physicalDamage> verir.<br><br>Ayrıca:<li>Jhin <physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (Seviye 1–18) (+30% × ilave Saldırı Hızı) (+35% × Kritik Vuruş İhtimali)</number> İlave Saldırı Gücü</physicalDamage> kazanır.<li>Jhin'in gerçekleştirdiği kritik vuruşlar %<number of=\"CritReductionPercent\" times=\"100\">25</number> daha az hasar verir ama ona <number of=\"HasteDuration\">2</number> saniyeliğine <speed><number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+60% × ilave Saldırı Hızı)</number> Hareket Hızı</speed> kazandırır.<br><br>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "JhinPassiveAttack",
+                    "speed": 3000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JhinQ",
+            "name": "İlham Ateşi",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Jhin rakibine büyülü bir fişek atar. Fişek en fazla dört hedefe isabet eder ve verdiği hasar, katlettiği her hedef başına artar.",
+            "description": "Jhin'in attığı fişek 44/69/94/119/144 (+44/51.5/59/66.5/74% SG) (+60% YG) Fiziksel Hasar verir ve yakınındaki henüz isabet almamış başka bir rakibe seker.\nFişek en fazla 4 hedefe isabet edebilir. İsabet aldıktan kısa bir süre sonra katledilen rakipler, fişeğin sonraki isabetlerinin verdiği hasar miktarını %35 arttırır.",
+            "markup": "Jhin'in attığı fişek <physicalDamage> <number of=\"TotalDamage\">44/69/94/119/144 (+44/51.5/59/66.5/74% SG) (+60% YG)</number> Fiziksel Hasar</physicalDamage> verir ve yakınındaki henüz isabet almamış başka bir rakibe seker.<br><br>Fişek en fazla <number of=\"TooltipMaxTargetsHit\">4</number> hedefe isabet edebilir. İsabet aldıktan kısa bir süre sonra katledilen rakipler, fişeğin sonraki isabetlerinin verdiği hasar miktarını %<number of=\"PercentAmpOnKill\" times=\"100\">35</number> arttırır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "44/69/94/119/144"
+                },
+                {
+                    "name": "Toplam SG Oranı",
+                    "text": "44/51.5/59/66.5/74%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.44,
+                    0.515,
+                    0.59,
+                    0.665,
+                    0.74
+                ],
+                "BaseDamage": [
+                    44,
+                    69,
+                    94,
+                    119,
+                    144
+                ],
+                "BounceRange": [
+                    450
+                ],
+                "NumberOfBounces": [
+                    3
+                ],
+                "PercentAmpOnKill": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "TooltipMaxTargetsHit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "44/69/94/119/144 (+44/51.5/59/66.5/74% SG) (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                44,
+                                69,
+                                94,
+                                119,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "44/51.5/59/66.5/74% SG",
+                            "values": [
+                                0.44,
+                                0.515,
+                                0.59,
+                                0.665,
+                                0.74
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7,
+                            0.8,
+                            0.9,
+                            1,
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            65,
+                            110,
+                            155,
+                            200,
+                            245
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+70/80/90/100/110% SG) (+60% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70/80/90/100/110% SG",
+                                    "values": [
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% YG",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin'in attığı fişek 65/110/155/200/245 (+70/80/90/100/110% SG) (+60% YG) Fiziksel Hasar verir ve yakınındaki henüz isabet almamış başka bir rakibe seker.\nFişek en fazla 4 hedefe isabet edebilir. İsabet aldıktan kısa bir süre sonra katledilen rakipler, fişeğin sonraki isabetlerinin verdiği hasar miktarını %35 arttırır.",
+                    "markup": "Jhin'in attığı fişek <physicalDamage> <number of=\"TotalDamage\">65/110/155/200/245 (+70/80/90/100/110% SG) (+60% YG)</number> Fiziksel Hasar</physicalDamage> verir ve yakınındaki henüz isabet almamış başka bir rakibe seker.<br><br>Fişek en fazla <number of=\"TooltipMaxTargetsHit\">4</number> hedefe isabet edebilir. İsabet aldıktan kısa bir süre sonra katledilen rakipler, fişeğin sonraki isabetlerinin verdiği hasar miktarını %<number of=\"PercentAmpOnKill\" times=\"100\">35</number> arttırır."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinQ",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "JhinQMisBounce",
+                    "movement": "accelerating",
+                    "speed": 600,
+                    "minSpeed": 600,
+                    "maxSpeed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JhinW",
+            "name": "Trajedi",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Jhin bastonunu savurarak muazzam menzile sahip bir atış yapar. Atışı minyon ve canavarları deşip geçse de isabet ettiği ilk şampiyonda durur. Kısa süre önce Jhin'in takım arkadaşlarının saldırısına uğrayan, Nilüfer Kapanlarına yakalanan veya Jhin'den hasar alan hedefler yere sabitlenir.",
+            "description": "Jhin'in yaptığı uzun menzilli atış, isabet ettiği ilk şampiyona ve yoluna çıkan diğer rakiplere 70/105/140/175/210 (+50% SG) Fiziksel Hasar verir.\nBu yetenek son 4 saniye içinde takım arkadaşlarından hasar almış bir şampiyona isabet ederse, onu 1.25/1.5/1.75/2/2.25 saniyeliğine sabitler ve Jhin'e Suflör'ün hareket hızı ilavesini kazandırır.",
+            "details": "Bu yetenek minyonlara %75 Hasar verir.\nEsaret Çiçeği kapanına basan rakipler de sabitlenebilir.",
+            "markup": "Jhin'in yaptığı uzun menzilli atış, isabet ettiği ilk şampiyona ve yoluna çıkan diğer rakiplere <physicalDamage><number of=\"TotalDamage\">70/105/140/175/210 (+50% SG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>Bu yetenek son <number of=\"SpottingDuration\">4</number> saniye içinde takım arkadaşlarından hasar almış bir şampiyona isabet ederse, onu <number of=\"RootDuration\">1.25/1.5/1.75/2/2.25</number> saniyeliğine <status>sabitler</status> ve Jhin'e <spellName>Suflör</spellName>'ün hareket hızı ilavesini kazandırır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Sabitleme Süresi",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MinionMod": [
+                    0.75
+                ],
+                "RootDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "SpottingDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+50% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            115,
+                            160,
+                            205,
+                            250
+                        ],
+                        "RootDuration": [
+                            1.75,
+                            2.125,
+                            2.5,
+                            2.875,
+                            3.25
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/115/160/205/250 (+50% SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        115,
+                                        160,
+                                        205,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% SG",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin'in yaptığı uzun menzilli atış, isabet ettiği ilk şampiyona ve yoluna çıkan diğer rakiplere 70/115/160/205/250 (+50% SG) Fiziksel Hasar verir.\nBu yetenek son 4 saniye içinde takım arkadaşlarından hasar almış bir şampiyona isabet ederse, onu 1.75/2.13/2.5/2.88/3.25 saniyeliğine sabitler ve Jhin'e Suflör'ün hareket hızı ilavesini kazandırır.",
+                    "markup": "Jhin'in yaptığı uzun menzilli atış, isabet ettiği ilk şampiyona ve yoluna çıkan diğer rakiplere <physicalDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% SG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>Bu yetenek son <number of=\"SpottingDuration\">4</number> saniye içinde takım arkadaşlarından hasar almış bir şampiyona isabet ederse, onu <number of=\"RootDuration\">1.75/2.13/2.5/2.88/3.25</number> saniyeliğine <status>sabitler</status> ve Jhin'e <spellName>Suflör</spellName>'ün hareket hızı ilavesini kazandırır."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JhinE",
+            "name": "Esaret Çiçeği",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                24,
+                21.5,
+                19,
+                16.5,
+                14
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Jhin, üzerine basıldığında filizlenen, görünmez bir Nilüfer Kapanı kurar. Filizlenen kapan yakınındaki rakipleri yavaşlatır, ardından keskin taçyaprakları saçarak patlar ve hasar verir.\nÖlümün Güzelliği - Jhin bir rakip şampiyonu katlettiğinde, katledilen bedenin üzerinde bir nilüfer kapanı filizlenir.",
+            "description": "Pasif: Jhin katlettiği şampiyonların konumunda bir Nilüfer Kapanı oluşturur ve patlatır.\nAktif: Jhin 3 dakikalığına varlığını koruyan ve rakip tarafından üstüne basıldığında %35 yavaşlatan bir alan oluşturan, görünmez bir Nilüfer Kapanı yerleştirir. Kapan 2 saniyenin ardından infilak ederek 20/80/140/200/260 (+120% SG) (+100% YG) Büyü Hasarı verir.\nBu yetenek 2 yüke sahiptir (24/21.5/19/16.5/14 saniye yenilenme süresi).",
+            "details": "Nilüfer Kapanı, minyonlara ve kısa süre önce başka bir Nilüfer Kapanı'ndan isabet almış rakiplere %65 Hasar verir.",
+            "markup": "<passive>Pasif:</passive> Jhin katlettiği şampiyonların konumunda bir Nilüfer Kapanı oluşturur ve patlatır.<br><br><active>Aktif:</active> Jhin <number of=\"TrapDuration\">3</number> dakikalığına varlığını koruyan ve rakip tarafından üstüne basıldığında %<number of=\"TrapSlowAmount\" times=\"100\">35</number> <status>yavaşlatan</status> bir alan oluşturan, görünmez bir Nilüfer Kapanı yerleştirir. Kapan <number of=\"TrapDetonationTime\">2</number> saniyenin ardından infilak ederek <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% SG) (+100% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Bu yetenek 2 yüke sahiptir (<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number> saniye yenilenme süresi).",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "20/80/140/200/260"
+                },
+                {
+                    "name": "Dolma Süresi",
+                    "text": "24/21.5/19/16.5/14"
+                }
+            ],
+            "values": {
+                "AmmoRechargeRateBaseTooltip": [
+                    24,
+                    21.5,
+                    19,
+                    16.5,
+                    14
+                ],
+                "BaseDamage": [
+                    20,
+                    80,
+                    140,
+                    200,
+                    260
+                ],
+                "ReducedDamagePercent": [
+                    0.65
+                ],
+                "TrapAoERadius": [
+                    260
+                ],
+                "TrapArmTime": [
+                    0.75
+                ],
+                "TrapDetonationTime": [
+                    2
+                ],
+                "TrapDuration": [
+                    3
+                ],
+                "TrapRevealDuration": [
+                    4
+                ],
+                "TrapSlowAmount": [
+                    0.35
+                ],
+                "TrapTriggerRadius": [
+                    160
+                ]
+            },
+            "formulas": {
+                "AmmoRechargeRateTooltip": {
+                    "text": "24/21.5/19/16.5/14",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                21.5,
+                                19,
+                                16.5,
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/80/140/200/260 (+120% SG) (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                80,
+                                140,
+                                200,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% SG",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TrapSlowAmount": [
+                            0.5
+                        ]
+                    },
+                    "description": "Pasif: Jhin katlettiği şampiyonların konumunda bir Nilüfer Kapanı oluşturur ve patlatır.\nAktif: Jhin 3 dakikalığına varlığını koruyan ve rakip tarafından üstüne basıldığında %50 yavaşlatan bir alan oluşturan, görünmez bir Nilüfer Kapanı yerleştirir. Kapan 2 saniyenin ardından infilak ederek 20/80/140/200/260 (+120% SG) (+100% YG) Büyü Hasarı verir.\nBu yetenek 2 yüke sahiptir (24/21.5/19/16.5/14 saniye yenilenme süresi).",
+                    "markup": "<passive>Pasif:</passive> Jhin katlettiği şampiyonların konumunda bir Nilüfer Kapanı oluşturur ve patlatır.<br><br><active>Aktif:</active> Jhin <number of=\"TrapDuration\">3</number> dakikalığına varlığını koruyan ve rakip tarafından üstüne basıldığında %<number of=\"TrapSlowAmount\" times=\"100\">50</number> <status>yavaşlatan</status> bir alan oluşturan, görünmez bir Nilüfer Kapanı yerleştirir. Kapan <number of=\"TrapDetonationTime\">2</number> saniyenin ardından infilak ederek <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% SG) (+100% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Bu yetenek 2 yüke sahiptir (<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number> saniye yenilenme süresi)."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinETrap",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JhinR",
+            "name": "Son Perde",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Jhin yoğunlaşarak Suflör'ü omuzdan ateşlenen bir mega topa dönüştürür. Suflör bu haliyle olağanüstü menzile sahip dört süper atış yapabilir. Süper atışlar, minyon ve canavarları deşip geçse de isabet ettikleri ilk şampiyonda durur. Suflör, isabet alan rakipleri sakatlar ve onların yavaşlayarak infaz hasarı almalarını sağlar. Mükemmel hazırlanan, dillere destan bir güçle bezeli 4. atışın kritik vuruş yapması garantidir.",
+            "description": "Jhin silahını kurup yoğunlaşarak 4 süper atış yapmaya hazırlanır. Atışların her biri, isabet alan ilk şampiyona eksik can yüzdesine bağlı olarak 64/128/192 (+25% SG) ila 256/512/768 (+100% SG) Fiziksel Hasar verir ve onu 0.5 saniyeliğine %80 yavaşlatır. Dördüncü atış kritik vuruş yaparak %200 Hasar verir.",
+            "markup": "Jhin silahını kurup yoğunlaşarak 4 süper atış yapmaya hazırlanır. Atışların her biri, isabet alan ilk şampiyona eksik can yüzdesine bağlı olarak <physicalDamage><number of=\"DamageCalc\">64/128/192 (+25% SG)</number></physicalDamage> ila <physicalDamage><number of=\"MaxIncreaseCalc\">256/512/768 (+100% SG)</number> Fiziksel Hasar</physicalDamage> verir ve onu <number of=\"SlowDuration\">0.5</number> saniyeliğine %<number of=\"SlowPercent\" times=\"100\">80</number> <status>yavaşlatır</status>. Dördüncü atış kritik vuruş yaparak %<number of=\"FourthShotMultiplier\" times=\"100\">200</number> Hasar verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "64/128/192"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "Damage": [
+                    64,
+                    128,
+                    192
+                ],
+                "FourthShotMultiplier": [
+                    2
+                ],
+                "MInimumDelayBetweenShots": [
+                    1
+                ],
+                "PercentMissingAmp": [
+                    3
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "64/128/192 (+25% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                64,
+                                128,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% SG",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "MaxIncreaseCalc": {
+                    "text": "256/512/768 (+100% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                256,
+                                512,
+                                768
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.44
+                        ],
+                        "Damage": [
+                            144,
+                            294,
+                            444
+                        ]
+                    },
+                    "formulas": {
+                        "DamageCalc": {
+                            "text": "144/294/444 (+44% SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        144,
+                                        294,
+                                        444
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "44% SG",
+                                    "values": [
+                                        0.44
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxIncreaseCalc": {
+                            "text": "576/1176/1776 (+176% SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        576,
+                                        1176,
+                                        1776
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "176% SG",
+                                    "values": [
+                                        1.76
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin silahını kurup yoğunlaşarak 4 süper atış yapmaya hazırlanır. Atışların her biri, isabet alan ilk şampiyona eksik can yüzdesine bağlı olarak 144/294/444 (+44% SG) ila 576/1176/1776 (+176% SG) Fiziksel Hasar verir ve onu 0.5 saniyeliğine %80 yavaşlatır. Dördüncü atış kritik vuruş yaparak %200 Hasar verir.",
+                    "markup": "Jhin silahını kurup yoğunlaşarak 4 süper atış yapmaya hazırlanır. Atışların her biri, isabet alan ilk şampiyona eksik can yüzdesine bağlı olarak <physicalDamage><number of=\"DamageCalc\">144/294/444 (+44% SG)</number></physicalDamage> ila <physicalDamage><number of=\"MaxIncreaseCalc\">576/1176/1776 (+176% SG)</number> Fiziksel Hasar</physicalDamage> verir ve onu <number of=\"SlowDuration\">0.5</number> saniyeliğine %<number of=\"SlowPercent\" times=\"100\">80</number> <status>yavaşlatır</status>. Dördüncü atış kritik vuruş yaparak %<number of=\"FourthShotMultiplier\" times=\"100\">200</number> Hasar verir."
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "JhinRShotMis",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                },
+                {
+                    "spell": "JhinRShotMis4",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Uzun Menzilli",
+        "Anlık Hasar"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.09106
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JhinBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "JhinCritAttack",
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack2",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack3",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

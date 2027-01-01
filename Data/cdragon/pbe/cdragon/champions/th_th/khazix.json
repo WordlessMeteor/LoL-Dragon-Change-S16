@@ -1,0 +1,884 @@
+{
+    "id": 121,
+    "alias": "Khazix",
+    "name": "Kha'Zix",
+    "title": "ผู้ฉีกกระชากแห่งวอยด์",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 643,
+        "healthPerLevel": 99,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 327,
+        "manaPerLevel": 40,
+        "manaRegen": 1.518,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KhazixPassive",
+            "name": "Unseen Threat",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_p.png",
+            "ranks": 1,
+            "summary": "ศัตรูใกล้เคียงที่แยกตัว จากเพื่อนร่วมทีมจะถูกทำเครื่องหมายเอา⁠ไว้ สกิลของ Kha'Zix จะมีผลพิเศษกับเป้าหมายที่แยกตัวอยู่\nเมื่อ Kha'Zix ไม่ถูกพบเห็นโดยทีมศัตรู เขาจะได้รับ Unseen Threat ทำให้การโจมตีปกติครั้งต่อไปกับแชมเปี้ยนศัตรูจะสร้างโบนัสความ⁠เสีย⁠หายเวท และสโลว์พวกเขาไม่กี่วินาที",
+            "description": "เมื่อ Kha'Zix ไม่แสดงตนเองให้ศัตรูได้เห็น การโจมตีครั้งถัดไปกับแชมเปี้ยนจะสร้างความเสียหายเวทเพิ่มเติม 22–141 (เลเวล 1–18) (+50% โบนัสพลังโจมตี) หน่วย และสโลว์ศัตรู 25% เป็นเวลา 2 วินาที\nศัตรูที่ไม่มีเพื่อนร่วมทีมอยู่ใกล้ ๆ จะอยู่ในสถานะแยกตัว",
+            "markup": "เมื่อ Kha'Zix ไม่แสดงตนเองให้ศัตรูได้เห็น การโจมตีครั้งถัดไปกับแชมเปี้ยนจะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TotalDamage\">22–141 (เลเวล 1–18) (+50% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> และ<status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number> เป็นเวลา <number of=\"SlowDuration\">2</number> วินาที<br><br>ศัตรูที่ไม่มีเพื่อนร่วมทีมอยู่ใกล้ ๆ จะอยู่ในสถานะ<keywordMajor>แยกตัว</keywordMajor>",
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "IsolationRange": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "22–141 (เลเวล 1–18) (+50% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                29,
+                                36,
+                                43,
+                                50,
+                                57,
+                                64,
+                                71,
+                                78,
+                                85,
+                                92,
+                                99,
+                                106,
+                                113,
+                                120,
+                                127,
+                                134,
+                                141
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% โบนัสพลังโจมตี",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.55
+                        ],
+                        "SlowAmount": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "22–141 (เลเวล 1–18) (+55% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        22,
+                                        29,
+                                        36,
+                                        43,
+                                        50,
+                                        57,
+                                        64,
+                                        71,
+                                        78,
+                                        85,
+                                        92,
+                                        99,
+                                        106,
+                                        113,
+                                        120,
+                                        127,
+                                        134,
+                                        141
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "เมื่อ Kha'Zix ไม่แสดงตนเองให้ศัตรูได้เห็น การโจมตีครั้งถัดไปกับแชมเปี้ยนจะสร้างความเสียหายเวทเพิ่มเติม 22–141 (เลเวล 1–18) (+55% โบนัสพลังโจมตี) หน่วย และสโลว์ศัตรู 35% เป็นเวลา 2 วินาที\nศัตรูที่ไม่มีเพื่อนร่วมทีมอยู่ใกล้ ๆ จะอยู่ในสถานะแยกตัว",
+                    "markup": "เมื่อ Kha'Zix ไม่แสดงตนเองให้ศัตรูได้เห็น การโจมตีครั้งถัดไปกับแชมเปี้ยนจะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TotalDamage\">22–141 (เลเวล 1–18) (+55% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> และ<status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number> เป็นเวลา <number of=\"SlowDuration\">2</number> วินาที<br><br>ศัตรูที่ไม่มีเพื่อนร่วมทีมอยู่ใกล้ ๆ จะอยู่ในสถานะ<keywordMajor>แยกตัว</keywordMajor>"
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KhazixQ",
+            "name": "Taste Their Fear",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 มานา",
+            "range": [
+                325
+            ],
+            "summary": "สร้างความเสียหายกายภาพแก่เป้าหมาย ความเสียหายจะเพิ่มขึ้นเมื่อโจมตีใส่เป้าหมายที่แยกตัวจากเพื่อนร่วมทีม ถ้าหากเขาเลือกวิวัฒนาการกรงเล็บ Evolve Reaper Claws จะช่วยลดคูลดาวน์ของส⁠กิลนี้เมื่อโจมตีใส่เป้าหมายที่แยกตัว และ Kha'Zix จะยังได้รับระยะของการโจมตีปกติและสกิล Taste Their Fear เพิ่มขึ้นด้วย",
+            "description": "Kha'Zix เฉือนศัตรูที่อยู่ใกล้เคียง สร้างความเสียหายกายภาพ 80/105/130/155/180 (+105% โบนัสพลังโจมตี) หน่วย ความเสียหายนี้จะเพิ่มเป็น 168/220.5/273/325.5/378 (+220.5% โบนัสพลังโจมตี) หน่วยแทนให้กับศัตรูที่แยกตัวจากเพื่อนร่วมทีมของเขา",
+            "details": "สกิลที่วิวัฒนาการแล้ว - ติดตัว: Kha'Zix จะเพิ่มระยะของสกิลนี้และระยะการโจมตีของเขา\nสกิลที่วิวัฒนาการแล้ว - กดใช้: Kha'Zix เฉือนศัตรูด้วยกรงเล็บที่พัฒนาแล้ว สร้างความเสียหาย 80/105/130/155/180 (+105% โบนัสพลังโจมตี) หน่วย หากเป้าหมายอยู่ในสถานะแยกตัว ความเสียหายนี้จะเพิ่มเป็น 168/220.5/273/325.5/378 (+220.5% โบนัสพลังโจมตี) หน่วยแทน และลดคูลดาวน์ลง 45%",
+            "markup": "Kha'Zix เฉือนศัตรูที่อยู่ใกล้เคียง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BaseDamage\">80/105/130/155/180 (+105% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> <physicalDamage>ความเสียหายนี้จะเพิ่มเป็น <number of=\"IsoDamage\">168/220.5/273/325.5/378 (+220.5% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>แทนให้กับศัตรูที่<keywordMajor>แยกตัว</keywordMajor>จากเพื่อนร่วมทีมของเขา",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/105/130/155/180"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    1.05
+                ],
+                "EvolutionIsolationCDRPercentage": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/105/130/155/180 (+105% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "105% โบนัสพลังโจมตี",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "IsoDamage": {
+                    "text": "168/220.5/273/325.5/378 (+220.5% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                168,
+                                220.5,
+                                273,
+                                325.5,
+                                378
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "220.5% โบนัสพลังโจมตี",
+                            "values": [
+                                2.205
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ],
+                        "EvolutionIsolationCDRPercentage": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/105/130/155/180 (+115% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        105,
+                                        130,
+                                        155,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "IsoDamage": {
+                            "text": "168/220.5/273/325.5/378 (+241.5% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        168,
+                                        220.5,
+                                        273,
+                                        325.5,
+                                        378
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "241.5% โบนัสพลังโจมตี",
+                                    "values": [
+                                        2.415
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix เฉือนศัตรูที่อยู่ใกล้เคียง สร้างความเสียหายกายภาพ 80/105/130/155/180 (+115% โบนัสพลังโจมตี) หน่วย ความเสียหายนี้จะเพิ่มเป็น 168/220.5/273/325.5/378 (+241.5% โบนัสพลังโจมตี) หน่วยแทนให้กับศัตรูที่แยกตัวจากเพื่อนร่วมทีมของเขา",
+                    "markup": "Kha'Zix เฉือนศัตรูที่อยู่ใกล้เคียง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BaseDamage\">80/105/130/155/180 (+115% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> <physicalDamage>ความเสียหายนี้จะเพิ่มเป็น <number of=\"IsoDamage\">168/220.5/273/325.5/378 (+241.5% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>แทนให้กับศัตรูที่<keywordMajor>แยกตัว</keywordMajor>จากเพื่อนร่วมทีมของเขา"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KhazixW",
+            "name": "Void Spike",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Kha'Zix ปล่อยหนามระเบิดออกไป สร้างความเสียหายกายภาพแก่ศัตรูทั้งหมดที่โดน ถ้าหาก Kha'Zix อยู่ในรัศมีระเบิด เขาจะรักษาพลังชีวิตของตนเองจำนวนหนึ่ง ถ้าหากเขาเลือกวิวัฒนาการช่องปล่อยหนาม Evolve Spike Racks สกิล Void Spike จะปล่อยหนามออกไป 3 อันข้างหน้าเป็นรูปทรงกรวย สโลว์ศัตรูที่โดน และเปิดแสดงตัวแชมเปี้ยนศัตรู 2 วินาที เป้าหมายที่แยกตัวจากเพื่อนร่วมทีมจะได้รับผลสโลว์ที่มากขึ้นอีก",
+            "description": "Kha'Zix ยิงหนามออกไป สร้างความเสียหายกายภาพ 75/105/135/165/195 (+100% โบนัสพลังโจมตี) หน่วยให้กับศัตรูตัวแรกที่โดนเป็นพื้นที่เล็ก ๆ หาก Kha'Zix อยู่ในพื้นที่นั้น เขาจะฟื้นฟูพลังชีวิต 55/75/95/115/135 (+50% พลังเวท) หน่วย",
+            "details": "สกิลที่วิวัฒนาการแล้ว: Kha'Zix ยิงหนามออกไป 3 อัน แต่ละอันสร้างความเสียหายกายภาพ 75/105/135/165/195 (+100% โบนัสพลังโจมตี) หน่วยให้กับเป้าหมายแรกที่โดนและเผยตำแหน่งพวกเขา พร้อมทั้งสโลว์ศัตรู 40% เป็นเวลา 2.25 วินาที Kha'Zix จะฟื้นฟูพลังชีวิต 55/75/95/115/135 (+50% พลังเวท) หน่วย หากเขาอยู่ในพื้นที่ระเบิด ศัตรูที่ถูกแยกตัวจะถูกสโลว์ 60% แทน",
+            "markup": "Kha'Zix ยิงหนามออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BaseDamage\">75/105/135/165/195 (+100% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>ให้กับศัตรูตัวแรกที่โดนเป็นพื้นที่เล็ก ๆ หาก Kha'Zix อยู่ในพื้นที่นั้น เขาจะ<healing>ฟื้นฟูพลังชีวิต <number of=\"HealAmount\">55/75/95/115/135 (+50% พลังเวท)</number> หน่วย</healing>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "75/105/135/165/195"
+                },
+                {
+                    "name": "ฮีล",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "HealAPRatio": [
+                    0.5
+                ],
+                "IsolatedSlowDuration": [
+                    2.25
+                ],
+                "IsolatedSlowPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.25
+                ],
+                "SlowPercentage": [
+                    40
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "75/105/135/165/195 (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "55/75/95/115/135 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseHeal": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "HealAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HealAmount": {
+                            "text": "70/110/150/190/230 (+100% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% พลังเวท",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix ยิงหนามออกไป สร้างความเสียหายกายภาพ 75/105/135/165/195 (+100% โบนัสพลังโจมตี) หน่วยให้กับศัตรูตัวแรกที่โดนเป็นพื้นที่เล็ก ๆ หาก Kha'Zix อยู่ในพื้นที่นั้น เขาจะฟื้นฟูพลังชีวิต 70/110/150/190/230 (+100% พลังเวท) หน่วย",
+                    "markup": "Kha'Zix ยิงหนามออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BaseDamage\">75/105/135/165/195 (+100% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>ให้กับศัตรูตัวแรกที่โดนเป็นพื้นที่เล็ก ๆ หาก Kha'Zix อยู่ในพื้นที่นั้น เขาจะ<healing>ฟื้นฟูพลังชีวิต <number of=\"HealAmount\">70/110/150/190/230 (+100% พลังเวท)</number> หน่วย</healing>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KhazixWMissile",
+                    "speed": 1700,
+                    "width": 70,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KhazixE",
+            "name": "Leap",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                700
+            ],
+            "summary": "Kha'Zix กระโจนไปยังพื้นที่เป้าหมาย สร้าง⁠ความ⁠เสีย⁠หาย⁠กาย⁠ภาพเมื่อ⁠ลง⁠ถึง⁠พื้น ถ้าหากเขาเลือกวิวัฒนาการปีก ระยะกระโจนจะเพิ่มขึ้น และคู⁠ล⁠ดาวน์จะรีเซ็ตเมื่อสังหารหรือมีส่วนช่วยสังหารแชมเปี้ยน",
+            "description": "Kha'Zix กระโดด สร้างความเสียหายกายภาพ 65/100/135/170/205 (+40% โบนัสพลังโจมตี) หน่วยเมื่อลงถึงพื้น",
+            "details": "สกิลที่วิวัฒนาการแล้ว: Kha'Zix กระโดดได้ไกลขึ้น สร้างความเสียหายกายภาพ 65/100/135/170/205 (+40% โบนัสพลังโจมตี) หน่วยเมื่อลงถึงพื้น คูลดาวน์ของสกิลนี้จะถูกรีเฟรช เมื่อทำการโค่นล้มแชมเปี้ยน",
+            "markup": "Kha'Zix กระโดด สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">65/100/135/170/205 (+40% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>เมื่อลงถึงพื้น",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "65/100/135/170/205"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    65,
+                    100,
+                    135,
+                    170,
+                    205
+                ],
+                "EvolvedLeapRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "65/100/135/170/205 (+40% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                100,
+                                135,
+                                170,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% โบนัสพลังโจมตี",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KhazixEInvisMissile",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KhazixR",
+            "name": "Void Assault",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                25000
+            ],
+            "summary": "ทุก ๆ เลเวล จะทำให้ Kha'Zix สามารถพัฒนาสกิลของเขาได้หนึ่งสกิล ทำให้สกิลนั้น ๆ ได้รับเอฟเฟกต์เพิ่มเติม เมื่อกดใช้งาน Kha'Zix จะ หายตัว ทำให้สกิล Unseen Threat ทำงานและช่วยเพิ่มความเร็วในการเคลื่อนที่ ถ้าหากเขาเลือกที่จะพัฒนา Evolve Adaptive Cloaking Void Assault จะมีระยะเวลาการ หายตัว เพิ่มขึ้น และสามารถใช้งานได้เพิ่มขึ้นหนึ่งครั้ง",
+            "description": "กดใช้: Kha'Zix จะล่องหนเป็นเวลา 1.25 วินาที และเพิ่มความเร็วเคลื่อนที่ 40% Kha'zix จะสามารถกดใช้ซ้ำสกิลนี้ได้ภายใน 12 วินาที\nติดตัว: การอัพเลเวลสกิลนี้จะทำให้ Kha'zix สามารถวิวัฒนาการหนึ่งในสกิลของเขาได้ ซึ่งจะทำให้ได้รับเอฟเฟกต์เพิ่มเติม\n• Taste Their Fear: ได้รับระยะสกิลเพิ่ม ระยะการโจมตีเพิ่ม และลดคูลดาวน์ลง 45% กับเป้าหมายที่ถูกแยกตัว\n• Void Spike: ยิงหนามออกไป 3 อัน และสโลว์ศัตรู 40% และจะเพิ่มขึ้นกับเป้าหมายที่ถูกแยกตัว\n• Leap: เพิ่มระยะการกระโดดและรีเฟรชคูลดาวน์เมื่อทำการโค่นล้มแชมเปี้ยน\n• Void Assault: ระยะเวลาล่องหนอยู่ได้นาน 2 วินาที และเพิ่มการกดใช้ซ้ำครั้งที่สอง",
+            "details": "ยูนิตล่องหนจะไม่ถูกเผยตัวนอกจากป้อมปราการหรือ True Sight",
+            "markup": "<spellActive>กดใช้:</spellActive> Kha'Zix จะ<keywordStealth>ล่องหน</keywordStealth>เป็นเวลา <number of=\"StealthDuration\">1.25</number> วินาที และเพิ่ม<speed>ความเร็วเคลื่อนที่ <number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number></speed> Kha'zix จะสามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้ได้ภายใน <number of=\"RecastWindow\">12</number> วินาที<br><br><spellPassive>ติดตัว:</spellPassive> การอัพเลเวลสกิลนี้จะทำให้ Kha'zix สามารถ<evolve>วิวัฒนาการ</evolve>หนึ่งในสกิลของเขาได้ ซึ่งจะทำให้ได้รับเอฟเฟกต์เพิ่มเติม<li><spellName>Taste Their Fear:</spellName> ได้รับระยะสกิลเพิ่ม ระยะการโจมตีเพิ่ม และลดคูลดาวน์ลง 45% กับเป้าหมายที่ถูก<keywordMajor>แยกตัว</keywordMajor><li><spellName>Void Spike:</spellName> ยิงหนามออกไป 3 อัน และ<status>สโลว์</status>ศัตรู 40% และจะเพิ่มขึ้นกับเป้าหมายที่ถูก<keywordMajor>แยกตัว</keywordMajor><li><spellName>Leap:</spellName> เพิ่มระยะการกระโดดและรีเฟรชคูลดาวน์เมื่อทำการโค่นล้มแชมเปี้ยน<li><spellName>Void Assault:</spellName> ระยะเวลา<keywordStealth>ล่องหน</keywordStealth>อยู่ได้นาน <number of=\"EvolvedStealthDuration\">2</number> วินาที และเพิ่มการ<recast>กดใช้ซ้ำ</recast>ครั้งที่สอง",
+            "levelUp": [
+                {
+                    "name": "สามารถพัฒนาสกิลได้",
+                    "text": "1/2/3"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "BonusMovementSpeedPercent": [
+                    0.4
+                ],
+                "EvolutionsAvailable": [
+                    1,
+                    2,
+                    3
+                ],
+                "EvolvedNumberOfCasts": [
+                    3
+                ],
+                "EvolvedStealthDuration": [
+                    2
+                ],
+                "NumberOfCasts": [
+                    2
+                ],
+                "RecastCD": [
+                    2
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "StealthDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EvolvedNumberOfCasts": [
+                            4
+                        ],
+                        "EvolvedStealthDuration": [
+                            3
+                        ],
+                        "RecastWindow": [
+                            18
+                        ]
+                    },
+                    "description": "กดใช้: Kha'Zix จะล่องหนเป็นเวลา 1.25 วินาที และเพิ่มความเร็วเคลื่อนที่ 40% Kha'zix จะสามารถกดใช้ซ้ำสกิลนี้ได้ภายใน 18 วินาที\nติดตัว: การอัพเลเวลสกิลนี้จะทำให้ Kha'zix สามารถวิวัฒนาการหนึ่งในสกิลของเขาได้ ซึ่งจะทำให้ได้รับเอฟเฟกต์เพิ่มเติม\n• Taste Their Fear: ได้รับระยะสกิลเพิ่ม ระยะการโจมตีเพิ่ม และลดคูลดาวน์ลง 45% กับเป้าหมายที่ถูกแยกตัว\n• Void Spike: ยิงหนามออกไป 3 อัน และสโลว์ศัตรู 40% และจะเพิ่มขึ้นกับเป้าหมายที่ถูกแยกตัว\n• Leap: เพิ่มระยะการกระโดดและรีเฟรชคูลดาวน์เมื่อทำการโค่นล้มแชมเปี้ยน\n• Void Assault: ระยะเวลาล่องหนอยู่ได้นาน 3 วินาที และเพิ่มการกดใช้ซ้ำครั้งที่สอง",
+                    "markup": "<spellActive>กดใช้:</spellActive> Kha'Zix จะ<keywordStealth>ล่องหน</keywordStealth>เป็นเวลา <number of=\"StealthDuration\">1.25</number> วินาที และเพิ่ม<speed>ความเร็วเคลื่อนที่ <number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number></speed> Kha'zix จะสามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้ได้ภายใน <number of=\"RecastWindow\">18</number> วินาที<br><br><spellPassive>ติดตัว:</spellPassive> การอัพเลเวลสกิลนี้จะทำให้ Kha'zix สามารถ<evolve>วิวัฒนาการ</evolve>หนึ่งในสกิลของเขาได้ ซึ่งจะทำให้ได้รับเอฟเฟกต์เพิ่มเติม<li><spellName>Taste Their Fear:</spellName> ได้รับระยะสกิลเพิ่ม ระยะการโจมตีเพิ่ม และลดคูลดาวน์ลง 45% กับเป้าหมายที่ถูก<keywordMajor>แยกตัว</keywordMajor><li><spellName>Void Spike:</spellName> ยิงหนามออกไป 3 อัน และ<status>สโลว์</status>ศัตรู 40% และจะเพิ่มขึ้นกับเป้าหมายที่ถูก<keywordMajor>แยกตัว</keywordMajor><li><spellName>Leap:</spellName> เพิ่มระยะการกระโดดและรีเฟรชคูลดาวน์เมื่อทำการโค่นล้มแชมเปี้ยน<li><spellName>Void Assault:</spellName> ระยะเวลา<keywordStealth>ล่องหน</keywordStealth>อยู่ได้นาน <number of=\"EvolvedStealthDuration\">3</number> วินาที และเพิ่มการ<recast>กดใช้ซ้ำ</recast>ครั้งที่สอง"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "ความเสียหายฉับพลัน",
+        "ซ่อนเร้น"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KhazixBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "KhazixCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "KhazixBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

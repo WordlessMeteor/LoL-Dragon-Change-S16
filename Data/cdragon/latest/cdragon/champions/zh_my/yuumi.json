@@ -1,0 +1,1414 @@
+{
+    "id": 350,
+    "alias": "Yuumi",
+    "name": "悠咪",
+    "title": "魔法灵猫",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/350.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 425,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 69,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 25,
+        "magicResistPerLevel": 1.1,
+        "mana": 440,
+        "manaPerLevel": 45,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YuumiP",
+            "name": "猫咪伙伴",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip2.png",
+            "ranks": 1,
+            "summary": "每隔一段时间，悠咪的技能或普攻命中英雄时，会治疗自己以及下一个附着的友军。\n附着时，悠咪和友军会建立特殊纽带。拥有最强纽带的友军将会在悠咪附着到其身上时，强化悠咪的技能。",
+            "description": "悠咪的普攻或技能命中英雄时，会为自己治愈20–110 (等级 1–18) (+30% 法术强度)生命值。如果悠咪在4秒内附着友军，则该友军也会获得治愈。此效果有20–3 (等级 1–18)秒冷却时间。\n附着期间，悠咪会在友军击杀英雄或士兵时获得友谊值。友谊值最高的友军将成为悠咪的最佳好友，并在悠咪附着到其身上时为悠咪的技能提供加成效果。\n如果悠咪已经附着在友军身上，则会自动触发治愈。",
+            "markup": "悠咪的普攻或技能命中英雄时，会为自己治愈<healing><health><number of=\"HealAmount\">20–110 (等级 1–18) (+30% 法术强度)</number>生命值</health></healing>。如果悠咪在<number of=\"HealDelayTime\">4</number>秒内<keywordMajor>附着</keywordMajor>友军，则该友军也会获得<heal>治愈</heal>。此效果有<number of=\"PassiveCooldown\">20–3 (等级 1–18)</number>秒冷却时间。<br><br><keywordMajor>附着</keywordMajor>期间，悠咪会在友军击杀英雄或士兵时获得<keywordMajor>友谊值</keywordMajor>。<keywordMajor>友谊值</keywordMajor>最高的友军将成为悠咪的<keywordMajor>最佳好友</keywordMajor>，并在悠咪<keywordMajor>附着</keywordMajor>到其身上时为悠咪的技能提供加成效果。<br><br><rules>如果悠咪已经附着在友军身上，则会自动触发治愈。</rules>",
+            "values": {
+                "HealDelayTime": [
+                    4
+                ],
+                "MinionKillCompanionship": [
+                    2
+                ],
+                "PityTimer": [
+                    6
+                ],
+                "TakedownCompanionship": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "20–110 (等级 1–18) (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                25.2941,
+                                30.5882,
+                                35.8824,
+                                41.1765,
+                                46.4706,
+                                51.7647,
+                                57.0588,
+                                62.3529,
+                                67.6471,
+                                72.9412,
+                                78.2353,
+                                83.5294,
+                                88.8235,
+                                94.1176,
+                                99.4118,
+                                104.706,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "20–3 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                19,
+                                18,
+                                17,
+                                16,
+                                15,
+                                14,
+                                13,
+                                12,
+                                11,
+                                10,
+                                9,
+                                8,
+                                7,
+                                6,
+                                5,
+                                4,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{656dde8a}": {
+                    "text": "50",
+                    "parts": [
+                        {
+                            "values": [
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YuumiPHealMis",
+                    "speed": 1500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YuumiQ",
+            "name": "奇幻图腾",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiq.png",
+            "ranks": 6,
+            "cooldown": [
+                6.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "50/55/60/65/70/75 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "悠咪发射一枚飞弹，对第一个命中的目标造成伤害和减速效果。如果飞弹飞行至少1.35秒后命中目标，则会对其造成额外的伤害和减速效果。附着在最佳好友身上时，减速效果将必定获得增强，并赋予友军额外的命中伤害效果。\n悠咪处于附着状态时，可以使用鼠标光标来短暂控制飞弹。",
+            "description": "悠咪召唤一枚漂泊不定的飞弹，对命中的第一个敌人造成60/95/130/165/200/235 (+20% 法术强度)魔法伤害，并使其减速20%。\n如果在附着时施放，则悠咪可以在飞弹直线加速前使用鼠标控制飞弹一小段时间。加速飞弹造成80/135/190/245/300/355 (+30% 法术强度)魔法伤害，并使目标减速50/53/56/59/62/65%，持续2秒。\n最佳好友加成：奇幻图腾的减速效果必定获得强化，命中一名敌方英雄时会使悠咪和她的最佳好友获得10/12/14/16/18/20 (+5% 法术强度)魔法伤害的命中效果，持续5秒。\n友军的暴击几率可使命中效果加成伤害提升75%。",
+            "markup": "悠咪召唤一枚漂泊不定的飞弹，对命中的第一个敌人造成<magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+20% 法术强度)</number>魔法伤害</magicDamage>，并使其<status>减速</status><number of=\"SlowAmount\" unit=\"%\">20%</number>。<br><br>如果在<keywordMajor>附着</keywordMajor>时施放，则悠咪可以在飞弹直线加速前使用鼠标控制飞弹一小段时间。加速飞弹造成<magicDamage><number of=\"TotalMissileDamageEmpowered\">80/135/190/245/300/355 (+30% 法术强度)</number>魔法伤害</magicDamage>，并使目标<status>减速</status><number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number>，持续<number of=\"EmpoweredSlowDuration\">2</number>秒。<br><br><keywordMajor>最佳好友加成：</keywordMajor><spellName>奇幻图腾的</spellName><status>减速</status>效果必定获得强化，命中一名敌方英雄时会使悠咪和她的最佳好友获得<magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% 法术强度)</number>魔法伤害</magicDamage>的<OnHit>命中效果</OnHit>，持续<number of=\"BuffDuration\">5</number>秒。<br><br><rules>友军的暴击几率可使命中效果加成伤害提升<number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number>。</rules>",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "60/95/130/165/200/235"
+                },
+                {
+                    "name": "强化伤害",
+                    "text": "80/135/190/245/300/355"
+                },
+                {
+                    "name": "强化减速幅度",
+                    "text": "50/53/56/59/62/65%"
+                },
+                {
+                    "name": "命中伤害",
+                    "text": "10/12/14/16/18/20"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "50/55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "AfterburnerSpeed": [
+                    950
+                ],
+                "AllyCritChanceMaxAmp": [
+                    0.75
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "EmpoweredAPRatio": [
+                    0.3
+                ],
+                "EmpoweredMissileDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300,
+                    355
+                ],
+                "EmpoweredSlowAmount": [
+                    50,
+                    53,
+                    56,
+                    59,
+                    62,
+                    65
+                ],
+                "EmpoweredSlowDuration": [
+                    2
+                ],
+                "InitialTimeDelay": [
+                    0.2
+                ],
+                "MissileDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200,
+                    235
+                ],
+                "MissileLifetime": [
+                    1.85
+                ],
+                "MissileStartingOffset": [
+                    75
+                ],
+                "OnHitBase": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "SlowAmount": [
+                    20
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "StartingSpeed": [
+                    650
+                ],
+                "TimeToAfterburners": [
+                    1.35
+                ]
+            },
+            "formulas": {
+                "OnHitDamageCalc": {
+                    "text": "10/12/14/16/18/20 (+5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 法术强度",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "60/95/130/165/200/235 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamageEmpowered": {
+                    "text": "80/135/190/245/300/355 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300,
+                                355
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.6
+                        ],
+                        "EmpoweredMissileDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMissileDamage": {
+                            "text": "60/95/130/165/200/235 (+40% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMissileDamageEmpowered": {
+                            "text": "100/160/220/280/340/400 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "悠咪召唤一枚漂泊不定的飞弹，对命中的第一个敌人造成60/95/130/165/200/235 (+40% 法术强度)魔法伤害，并使其减速20%。\n如果在附着时施放，则悠咪可以在飞弹直线加速前使用鼠标控制飞弹一小段时间。加速飞弹造成100/160/220/280/340/400 (+60% 法术强度)魔法伤害，并使目标减速50/53/56/59/62/65%，持续2秒。\n最佳好友加成：奇幻图腾的减速效果必定获得强化，命中一名敌方英雄时会使悠咪和她的最佳好友获得10/12/14/16/18/20 (+5% 法术强度)魔法伤害的命中效果，持续5秒。\n友军的暴击几率可使命中效果加成伤害提升75%。",
+                    "markup": "悠咪召唤一枚漂泊不定的飞弹，对命中的第一个敌人造成<magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+40% 法术强度)</number>魔法伤害</magicDamage>，并使其<status>减速</status><number of=\"SlowAmount\" unit=\"%\">20%</number>。<br><br>如果在<keywordMajor>附着</keywordMajor>时施放，则悠咪可以在飞弹直线加速前使用鼠标控制飞弹一小段时间。加速飞弹造成<magicDamage><number of=\"TotalMissileDamageEmpowered\">100/160/220/280/340/400 (+60% 法术强度)</number>魔法伤害</magicDamage>，并使目标<status>减速</status><number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number>，持续<number of=\"EmpoweredSlowDuration\">2</number>秒。<br><br><keywordMajor>最佳好友加成：</keywordMajor><spellName>奇幻图腾的</spellName><status>减速</status>效果必定获得强化，命中一名敌方英雄时会使悠咪和她的最佳好友获得<magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% 法术强度)</number>魔法伤害</magicDamage>的<OnHit>命中效果</OnHit>，持续<number of=\"BuffDuration\">5</number>秒。<br><br><rules>友军的暴击几率可使命中效果加成伤害提升<number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number>。</rules>"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YuumiQRelease",
+                    "name": "释放!",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "charges": [
+                        1
+                    ],
+                    "recharge": [
+                        14,
+                        13,
+                        12,
+                        11,
+                        10
+                    ],
+                    "range": [
+                        25000
+                    ],
+                    "summary": "释放飞弹的控制",
+                    "description": "重新启动此技能让飞弹继续朝向当前的方向移动。",
+                    "levelUp": [
+                        {
+                            "name": "移动速度：",
+                            "text": "35/40/45/50/55"
+                        },
+                        {
+                            "name": "最小基础治愈量",
+                            "text": "35/45/55/65/75"
+                        },
+                        {
+                            "name": "蹦蹦冲刺充能时间",
+                            "text": "14/13/12/11/10"
+                        }
+                    ],
+                    "values": {
+                        "HealAmountMin": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ],
+                        "HealAmountMultiplier": [
+                            2
+                        ],
+                        "MSAmount": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ],
+                        "MSDuration": [
+                            2
+                        ],
+                        "MaxHealThreshold": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "MinAmountToHeal": {
+                            "text": "35/45/55/65/75 (+20% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 法术强度",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "YuumiQCast",
+                            "movement": "guided",
+                            "speed": 100,
+                            "width": 60,
+                            "minSpeed": 50,
+                            "maxSpeed": 1200,
+                            "acceleration": 30,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "YuumiQSkillShot",
+                            "speed": 100,
+                            "width": 35,
+                            "castRange": [
+                                1150
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "YuumiQCast",
+                    "movement": "guided",
+                    "speed": 100,
+                    "width": 60,
+                    "minSpeed": 50,
+                    "maxSpeed": 1200,
+                    "acceleration": 30,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YuumiQSkillShot",
+                    "speed": 100,
+                    "width": 35,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YuumiW",
+            "name": "飞扑抱抱！",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+            "ranks": 5,
+            "costText": "无消耗",
+            "range": [
+                25000
+            ],
+            "summary": "悠咪冲向一个目标友军，且除防御塔外，无法被其他单位指定为目标。附着在最佳好友身上时，悠咪获得治疗和护盾强度，并赋予队友命中治疗效果。",
+            "description": "被动：附着在最佳好友身上时，悠咪额外获得4/5/6/7/8%治疗和护盾强度，并且友军获得回复3/4/5/6/7 (+3% 法术强度)生命值的命中效果。\n主动：悠咪冲向一个友军英雄并附着到其身上。悠咪处于附着状态时，会跟随被自己附着的目标行动，且不会被防御塔以外的单位指定为目标。\n悠咪受到定身效果会让此技能进入5秒冷却时间。",
+            "details": "这个技能有 10/5/0 (等级 1/6/11) 秒冷却时间，但悠咪可以在她准备好 附着 的任何时间内施放此技能，来切换附着的队友或是 解除附着。\n悠咪的技能将以她 附着 友军的位置而非她自己的。\n悠咪将在该名友军使用召唤师技能「传送」时 解除附着。",
+            "markup": "<spellPassive>被动：</spellPassive>附着在<keywordMajor>最佳好友</keywordMajor>身上时，悠咪额外获得<keywordMajor><number of=\"HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number>治疗和护盾强度</keywordMajor>，并且友军获得回复<healing><number of=\"HealthOnHit\">3/4/5/6/7 (+3% 法术强度)</number>生命值</healing>的<OnHit>命中效果</OnHit>。<br><br><spellActive>主动：</spellActive>悠咪冲向一个友军英雄并<keywordMajor>附着</keywordMajor>到其身上。悠咪处于<keywordMajor>附着</keywordMajor>状态时，会跟随被自己附着的目标行动，且不会被防御塔以外的单位指定为目标。<br><br>悠咪受到<status>定身</status>效果会让此技能进入<number of=\"CCAttachLockout\">5</number>秒冷却时间。",
+            "levelUp": [
+                {
+                    "name": "命中治疗效果",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "额外治疗和护盾强度",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseHealthOnHit": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "CastForgivenessRange": [
+                    200
+                ],
+                "CastRange": [
+                    700
+                ],
+                "DashSpeed": [
+                    1300,
+                    1350,
+                    1400,
+                    1450,
+                    1500
+                ],
+                "HealAndShieldPower": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxBonusHealShieldPower": [
+                    0.15
+                ],
+                "MinBonusHealShieldPower": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AttachCooldown": {
+                    "text": "10/5/0 (等级 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    ]
+                },
+                "CCAttachLockout": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealthOnHit": {
+                    "text": "3/4/5/6/7 (+3% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% 法术强度",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "YuumiWAlly",
+                    "name": "计划改变",
+                    "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+                    "ranks": 5,
+                    "range": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "summary": "悠咪可以再次施放此技能，冲向另一名友方英雄，或从当前附着的队友身上脱离。",
+                    "description": "被动：附着在最佳好友身上时，悠咪额外获得4/5/6/7/8%治疗和护盾强度。\n最佳好友还可获得回复3/4/5/6/7 (+3% 法术强度)生命值的命中效果。\n主动：悠咪冲向一个友军英雄，或者从当前附着的英雄身上解除附着。",
+                    "markup": "<spellPassive>被动：</spellPassive>附着在最佳好友身上时，悠咪额外获得<keywordMajor><number of=\"YuumiW:HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></keywordMajor><keywordMajor>治疗和护盾强度</keywordMajor>。<br><br><keywordMajor>最佳好友</keywordMajor>还可获得回复<healing><number of=\"YuumiW:HealthOnHit\">3/4/5/6/7 (+3% 法术强度)</number>生命值</healing>的命中效果。<br><br><spellActive>主动：</spellActive>悠咪冲向一个友军英雄，或者从当前附着的英雄身上解除附着。",
+                    "formulas": {
+                        "YuumiW:HealAndShieldPower": {
+                            "text": "0.04/0.05/0.06/0.07/0.08",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04,
+                                        0.05,
+                                        0.06,
+                                        0.07,
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "YuumiW:HealthOnHit": {
+                            "text": "3/4/5/6/7 (+3% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% 法术强度",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "targeting": "targetOrLocation"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YuumiE",
+            "name": "蹦蹦冲刺",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 魔力",
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                500
+            ],
+            "summary": "悠咪为自己提供护盾，并提升移动速度和攻击速度。如果她处于附着状态，此效果将改为由她附着的友军获得。",
+            "description": "悠咪为自己提供阻挡65/90/115/140/165 (+40% 法术强度)伤害的护盾，并获得25/27.5/30/32.5/35% (+8% / 100 法术强度)攻击速度，持续3秒。护盾存在时，悠咪还会获得20%移动速度。\n如果悠咪处于附着状态，则此技能会转为影响她附着的友军，并且悠咪和友军会回复20/24/28/32/36法力值。基于目标已损失法力值，该效果最多增加100%。",
+            "markup": "悠咪为自己提供阻挡<shield><number of=\"TotalShielding\">65/90/115/140/165 (+40% 法术强度)</number>伤害</shield>的护盾，并获得<attackSpeed><number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 法术强度)</number>攻击速度</attackSpeed>，持续<number of=\"MSDuration\">3</number>秒。护盾存在时，悠咪还会获得<speed><number of=\"MSAmount\" unit=\"%\">20%</number>移动速度</speed>。<br><br>如果悠咪处于<keywordMajor>附着</keywordMajor>状态，则此技能会转为影响她附着的友军，并且悠咪和友军会回复<magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number>法力值</magicDamage>。基于目标已损失法力值，该效果最多增加<number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number>。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "魔力回复",
+                    "text": "20/24/28/32/36"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedAmount": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "BaseShielding": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "MSAmount": [
+                    20
+                ],
+                "MSDuration": [
+                    3
+                ],
+                "ManaRestore": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "MaxManaPercIncrease": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalAttackSpeed": {
+                    "text": "25/27.5/30/32.5/35 (+8% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                27.5,
+                                30,
+                                32.5,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% 法术强度",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalShielding": {
+                    "text": "65/90/115/140/165 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "BaseShielding": [
+                            100,
+                            125,
+                            150,
+                            175,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShielding": {
+                            "text": "100/125/150/175/200 (+40% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        125,
+                                        150,
+                                        175,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "悠咪为自己提供阻挡100/125/150/175/200 (+40% 法术强度)伤害的护盾，并获得25/27.5/30/32.5/35% (+8% / 100 法术强度)攻击速度，持续3秒。护盾存在时，悠咪还会获得20%移动速度。\n如果悠咪处于附着状态，则此技能会转为影响她附着的友军，并且悠咪和友军会回复20/24/28/32/36法力值。基于目标已损失法力值，该效果最多增加100%。",
+                    "markup": "悠咪为自己提供阻挡<shield><number of=\"TotalShielding\">100/125/150/175/200 (+40% 法术强度)</number>伤害</shield>的护盾，并获得<attackSpeed><number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 法术强度)</number>攻击速度</attackSpeed>，持续<number of=\"MSDuration\">3</number>秒。护盾存在时，悠咪还会获得<speed><number of=\"MSAmount\" unit=\"%\">20%</number>移动速度</speed>。<br><br>如果悠咪处于<keywordMajor>附着</keywordMajor>状态，则此技能会转为影响她附着的友军，并且悠咪和友军会回复<magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number>法力值</magicDamage>。基于目标已损失法力值，该效果最多增加<number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "R",
+            "spell": "YuumiR",
+            "name": "最终篇章",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1100
+            ],
+            "summary": "悠咪发射5道冲击波，伤害敌军并治疗友军。悠咪在施放此技能时，可以移动、附着和施放蹦蹦冲刺。附着在最佳好友身上时，此技能可跟随悠咪的鼠标方向移动。",
+            "description": "悠咪引导3.5秒后，发射5道影响双方队伍的魔法冲击波。如果最初施法时处于附着状态，则悠咪可使用鼠标操控冲击波方向。\n被命中的敌人受到75/125/175 (+25% 法术强度)魔法伤害，缓速10%，持续1.25秒，每次被冲击波命中会增加10%的效果。\n每道冲击波会为友军英雄治愈30/50/70 (+12% 法术强度)生命值。过量的治愈会转而转化成一道护盾。\n最佳好友加成：她的最佳好友治疗量增加至39–57/65–95/91–133 (等级 1–18) (+15.6–22.8% (等级 1–18) 法术强度)生命值。\n施放飞扑抱抱！会让冲击波锁定在当前方向。\n悠咪可以在引导期间移动和施放蹦蹦冲刺。",
+            "details": "后续冲击波造成 18.75/31.25/43.75 (+6.25% 法术强度) 魔法伤害。对单一敌人可能造成的最大伤害为 150/250/350 (+50% 法术强度) 魔法伤害。",
+            "markup": "悠咪引导<number of=\"UltDuration\">3.5</number>秒后，发射<number of=\"NumberOfWaves\">5</number>道影响双方队伍的魔法冲击波。如果最初施法时处于<keywordMajor>附着</keywordMajor>状态，则悠咪可使用鼠标操控冲击波方向。<br><br>被命中的敌人受到<magicDamage><number of=\"TotalMissileDamage\">75/125/175 (+25% 法术强度)</number>魔法伤害</magicDamage>，<status>缓速</status><number of=\"BaseSlow\" times=\"-100\" unit=\"%\">10%</number>，持续<number of=\"CCDuration\">1.25</number>秒，每次被冲击波命中会增加<number of=\"BonusSlowPerWave\" times=\"-100\" unit=\"%\">10%</number>的效果。<br><br>每道冲击波会为友军英雄治愈<healing><number of=\"TotalHealPerWave\">30/50/70 (+12% 法术强度)</number>生命值</healing>。过量的治愈会转而转化成一道<shield>护盾</shield>。<br><br><keywordMajor>最佳好友加成：</keywordMajor>她的<keywordMajor>最佳好友</keywordMajor>治疗量增加至<healing><number of=\"EnhancedHealPerWave\">39–57/65–95/91–133 (等级 1–18) (+15.6–22.8% (等级 1–18) 法术强度)</number>生命值</healing>。<br><br><rules>施放<spellName>飞扑抱抱！</spellName>会让冲击波锁定在当前方向。<br>悠咪可以在引导期间移动和施放<spellName>蹦蹦冲刺</spellName>。</rules><br>",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "每枚飞弹的基础伤害：",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "每波基础治疗量",
+                    "text": "30/50/70"
+                }
+            ],
+            "values": {
+                "BaseHealPerWave": [
+                    30,
+                    50,
+                    70
+                ],
+                "BaseMissileDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "BaseSlow": [
+                    -0.1
+                ],
+                "BonusSlowPerWave": [
+                    -0.1
+                ],
+                "CCDuration": [
+                    1.25
+                ],
+                "DegreesPerTick": [
+                    10
+                ],
+                "MissileSlowPercent": [
+                    -0.4
+                ],
+                "MultiMissileReduction": [
+                    0.25
+                ],
+                "NumberOfWaves": [
+                    5
+                ],
+                "OvershieldBonusDuration": [
+                    1.5
+                ],
+                "SpaceBehindWave": [
+                    200
+                ],
+                "TimeBetweenWaves": [
+                    0.75
+                ],
+                "UltDuration": [
+                    3.5
+                ],
+                "UltLength": [
+                    1300
+                ],
+                "WavesToRoot": [
+                    3
+                ]
+            },
+            "formulas": {
+                "AllyHealingPerc": {
+                    "text": "1.3–1.9 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.35,
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6,
+                                1.65,
+                                1.7,
+                                1.75,
+                                1.8,
+                                1.85,
+                                1.9
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedHealPerWave": {
+                    "text": "39–57/65–95/91–133 (等级 1–18) (+15.6–22.8% (等级 1–18) 法术强度)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    40.5,
+                                    42,
+                                    43.5,
+                                    45,
+                                    46.5,
+                                    48,
+                                    49.5,
+                                    51,
+                                    52.5,
+                                    54,
+                                    55.5,
+                                    57
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    67.5,
+                                    70,
+                                    72.5,
+                                    75,
+                                    77.5,
+                                    80,
+                                    82.5,
+                                    85,
+                                    87.5,
+                                    90,
+                                    92.5,
+                                    95
+                                ],
+                                [
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    94.5,
+                                    98,
+                                    101.5,
+                                    105,
+                                    108.5,
+                                    112,
+                                    115.5,
+                                    119,
+                                    122.5,
+                                    126,
+                                    129.5,
+                                    133
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15.6–22.8% (等级 1–18) 法术强度",
+                            "levels": [
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.162,
+                                0.168,
+                                0.174,
+                                0.18,
+                                0.186,
+                                0.192,
+                                0.198,
+                                0.204,
+                                0.21,
+                                0.216,
+                                0.222,
+                                0.228
+                            ]
+                        }
+                    ]
+                },
+                "MultiMissileTotal": {
+                    "text": "18.75/31.25/43.75 (+6.25% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                18.75,
+                                31.25,
+                                43.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6.25% 法术强度",
+                            "values": [
+                                0.0625
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerWave": {
+                    "text": "30/50/70 (+12% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% 法术强度",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "75/125/175 (+25% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 法术强度",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalSingleTargetDamage": {
+                    "text": "150/250/350 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                3.5
+            ],
+            "missiles": [
+                {
+                    "spell": "YuumiRMissile",
+                    "speed": 3000,
+                    "width": 225,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "友方英雄守护",
+        "范围伤害"
+    ],
+    "since": "9.10",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02853
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YuumiBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "YuumiCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttackPassive"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,702 @@
+{
+    "id": 67,
+    "alias": "Vayne",
+    "name": "Vayne",
+    "title": "Noční lovkyně",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/67.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 23,
+        "armorPerLevel": 4.6,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.35,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.08,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 232,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VaynePassive",
+            "name": "Noční lovkyně",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_p.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "Vayne nemilosrdně pronásleduje všechny padouchy, a kdykoliv se pohybuje směrem k nepřátelským šampionům, získává bonus k rychlosti pohybu.",
+            "description": "Vayne nemilosrdně pronásleduje všechny padouchy, a kdykoliv se pohybuje směrem k nepřátelským šampionům, získává 30 k rychlosti pohybu.",
+            "markup": "Vayne nemilosrdně pronásleduje všechny padouchy, a kdykoliv se pohybuje směrem k nepřátelským šampionům, získává <number of=\"MovementSpeed\">30</number> k rychlosti pohybu.",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VayneTumble",
+            "name": "Kotoul",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Vayne provede kotoul a pečlivě se připraví na další střelu. Její příští útok způsobí bonusové poškození.",
+            "description": "Vayne se o kousek odkutálí a svým příštím útokem způsobí 85/95/105/115/125% ÚP (+50% SS) bodů bonusového fyzického poškození.\nTato schopnost po způsobení poškození aktivuje efekty kouzel.",
+            "markup": "Vayne se o kousek odkutálí a svým příštím útokem způsobí <physicalDamage><number of=\"ADRatioBonus\">85/95/105/115/125% ÚP (+50% SS)</number> bodů bonusového fyzického poškození</physicalDamage>.<br><br><rules>Tato schopnost po způsobení poškození aktivuje efekty kouzel.</rules>",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "% závislosti na ÚP",
+                    "text": "85/95/105/115/125%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "CanBonusDamageCrit": [
+                    0
+                ],
+                "Duration": [
+                    3
+                ],
+                "TotalADRatio": [
+                    0.85,
+                    0.95,
+                    1.05,
+                    1.15,
+                    1.25
+                ]
+            },
+            "formulas": {
+                "ADRatioBonus": {
+                    "text": "85/95/105/115/125% ÚP (+50% SS)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "85/95/105/115/125% ÚP",
+                            "values": [
+                                0.85,
+                                0.95,
+                                1.05,
+                                1.15,
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TotalADRatio": [
+                            0.5,
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioBonus": {
+                            "text": "50/60/70/80/90% ÚP (+50% SS)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "50/60/70/80/90% ÚP",
+                                    "values": [
+                                        0.5,
+                                        0.6,
+                                        0.7,
+                                        0.8,
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% SS",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vayne se o kousek odkutálí a svým příštím útokem způsobí 50/60/70/80/90% ÚP (+50% SS) bodů bonusového fyzického poškození.\nTato schopnost po způsobení poškození aktivuje efekty kouzel.",
+                    "markup": "Vayne se o kousek odkutálí a svým příštím útokem způsobí <physicalDamage><number of=\"ADRatioBonus\">50/60/70/80/90% ÚP (+50% SS)</number> bodů bonusového fyzického poškození</physicalDamage>.<br><br><rules>Tato schopnost po způsobení poškození aktivuje efekty kouzel.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VayneSilveredBolts",
+            "name": "Stříbrné šipky",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_w.png",
+            "ranks": 5,
+            "costText": "Pasivní schopnost",
+            "range": [
+                750
+            ],
+            "summary": "Vayne své šipky pokryje vzácným kovem, který je jedovatý pro všechna zlá stvoření. Každý třetí útok či schopnost proti jednomu a témuž nepříteli způsobí bonusové přímé poškození, jehož výše se odvíjí od maximální hodnoty zdraví cíle.",
+            "description": "Pasivní efekt: Každý třetí útok nebo schopnost v řadě, jejichž cílem je nepřítel, způsobí dodatečné přímé poškození ve výši 4/5.5/7/8.5/10% maximálního zdraví.",
+            "details": "Schopnost způsobuje přinejmenším 40/55/70/85/100 bodů poškození.\nPříšerám v džungli je způsobováno 140/155/170/185/200 poškození.",
+            "markup": "<spellPassive>Pasivní efekt</spellPassive>: Každý třetí útok nebo schopnost v řadě, jejichž cílem je nepřítel, způsobí dodatečné <trueDamage>přímé poškození ve výši <number of=\"TotalDamage\" times=\"100\" unit=\"%\">4/5.5/7/8.5/10%</number> maximálního zdraví</trueDamage>.",
+            "levelUp": [
+                {
+                    "name": "% přímého poškození",
+                    "text": "4/5.5/7/8.5/10%"
+                },
+                {
+                    "name": "Minimální poškození",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Poškození příšerám",
+                    "text": "140/155/170/185/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "DamageFloor": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DamageVsMonsters": [
+                    140,
+                    155,
+                    170,
+                    185,
+                    200
+                ],
+                "DebuffDuration": [
+                    3.5
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.055,
+                    0.07,
+                    0.085,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "4/5.5/7/8.5/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.055,
+                                0.07,
+                                0.085,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthRatio": [
+                            0.03,
+                            0.035,
+                            0.04,
+                            0.045,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "3/3.5/4/4.5/5%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045,
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Každý třetí útok nebo schopnost v řadě, jejichž cílem je nepřítel, způsobí dodatečné přímé poškození ve výši 3/3.5/4/4.5/5% maximálního zdraví.",
+                    "markup": "<spellPassive>Pasivní efekt</spellPassive>: Každý třetí útok nebo schopnost v řadě, jejichž cílem je nepřítel, způsobí dodatečné <trueDamage>přímé poškození ve výši <number of=\"TotalDamage\" times=\"100\" unit=\"%\">3/3.5/4/4.5/5%</number> maximálního zdraví</trueDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VayneCondemn",
+            "name": "Odsoudit",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Vayne vytasí těžkou kuši a vystřelí na svůj cíl velkou šipku, která mu způsobí poškození a odhodí jej zpět. Jestliže cíl narazí do terénu, tak ho střela probodne. To jej omráčí a způsobí mu dodatečné poškození.",
+            "description": "Vayne vystřelí šipku, která cíl odhodí dozadu a způsobí mu 50/85/120/155/190 (+50% bonusového ÚP) bodů fyzického poškození. Pokud se jednotka srazí s terénem, utrpí 75/127.5/180/232.5/285 (+75% bonusového ÚP) bodů bonusového fyzického poškození a bude na 1.5 sek. omráčena.",
+            "markup": "Vayne vystřelí šipku, která cíl <status>odhodí dozadu</status> a způsobí mu <physicalDamage><number of=\"TotalDamage\">50/85/120/155/190 (+50% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>. Pokud se jednotka srazí s terénem, utrpí <physicalDamage><number of=\"EmpoweredDamageTT\">75/127.5/180/232.5/285 (+75% bonusového ÚP)</number> bodů bonusového fyzického poškození</physicalDamage> a bude na <number of=\"StunDuration\">1.5</number> sek. <status>omráčena</status>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "KnockbackDistance": [
+                    475
+                ],
+                "StunDamage": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTT": {
+                    "text": "75/127.5/180/232.5/285 (+75% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                127.5,
+                                180,
+                                232.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bonusového ÚP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VayneCondemnMissile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VayneInquisition",
+            "name": "Poslední hodina",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Vayne se připraví na důležitý střet: získá bonus k útočnému poškození, při Kotoulu je neviditelná, přebíjecí doba Kotoulu je kratší a bonus k rychlosti pohybu ze schopnosti Noční lovkyně je vyšší než normálně.",
+            "description": "Vayne získá na 8/10/12 sek. +35/50/65 k útočnému poškození. Kdykoliv zemře nějaký nepřítel, kterému v posledních 3 sek. způsobila poškození, prodlouží se tato doba o dalších 4 sek. Během trvání této schopnosti působí také tyto efekty:\n• Noční lovkyně poskytuje +90 k rychlosti pohybu.\n• Přebíjecí doba Kotoulu je o 30/40/50% kratší a schopnost poskytuje na 1 sek. neviditelnost.",
+            "details": "Neviditelné jednotky mohou odhalit pouze věže a pravé vidění.\nTrvání této schopnosti nelze prodloužit nad maximální hodnotu.",
+            "markup": "Vayne získá na <number of=\"BaseDuration\">8/10/12</number> sek. <physicalDamage>+<number of=\"BonusAttackDamage\">35/50/65</number> k útočnému poškození</physicalDamage>. Kdykoliv zemře nějaký nepřítel, kterému v posledních <number of=\"DamagedMarkerDuration\">3</number> sek. způsobila poškození, prodlouží se tato doba o dalších <number of=\"DurationToAdd\">4</number> sek. Během trvání této schopnosti působí také tyto efekty:<li><spellName>Noční lovkyně</spellName> poskytuje <speed>+<number of=\"MovementSpeed\">90</number> k rychlosti pohybu</speed>.<li>Přebíjecí doba <spellName>Kotoulu</spellName> je o <number of=\"TumbleCDReduction\" unit=\"%\">30/40/50%</number> kratší a schopnost poskytuje na <number of=\"TumbleStealthDuration\">1</number> sek. <keywordStealth>neviditelnost</keywordStealth>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Trvání",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "Bonusové útočné poškození",
+                    "text": "35/50/65"
+                },
+                {
+                    "name": "Zkrácení přebíjecí doby Kotoulu",
+                    "text": "30/40/50%"
+                }
+            ],
+            "values": {
+                "BaseDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "BonusAttackDamage": [
+                    35,
+                    50,
+                    65
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "DurationToAdd": [
+                    4
+                ],
+                "MovementSpeed": [
+                    90
+                ],
+                "TumbleCDReduction": [
+                    30,
+                    40,
+                    50
+                ],
+                "TumbleStealthDuration": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAttackDamage": [
+                            10,
+                            20,
+                            30
+                        ]
+                    },
+                    "description": "Vayne získá na 8/10/12 sek. +10/20/30 k útočnému poškození. Kdykoliv zemře nějaký nepřítel, kterému v posledních 3 sek. způsobila poškození, prodlouží se tato doba o dalších 4 sek. Během trvání této schopnosti působí také tyto efekty:\n• Noční lovkyně poskytuje +90 k rychlosti pohybu.\n• Přebíjecí doba Kotoulu je o 30/40/50% kratší a schopnost poskytuje na 1 sek. neviditelnost.",
+                    "markup": "Vayne získá na <number of=\"BaseDuration\">8/10/12</number> sek. <physicalDamage>+<number of=\"BonusAttackDamage\">10/20/30</number> k útočnému poškození</physicalDamage>. Kdykoliv zemře nějaký nepřítel, kterému v posledních <number of=\"DamagedMarkerDuration\">3</number> sek. způsobila poškození, prodlouží se tato doba o dalších <number of=\"DurationToAdd\">4</number> sek. Během trvání této schopnosti působí také tyto efekty:<li><spellName>Noční lovkyně</spellName> poskytuje <speed>+<number of=\"MovementSpeed\">90</number> k rychlosti pohybu</speed>.<li>Přebíjecí doba <spellName>Kotoulu</spellName> je o <number of=\"TumbleCDReduction\" unit=\"%\">30/40/50%</number> kratší a schopnost poskytuje na <number of=\"TumbleStealthDuration\">1</number> sek. <keywordStealth>neviditelnost</keywordStealth>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypertahoun",
+        "Neviditelnost"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02033
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

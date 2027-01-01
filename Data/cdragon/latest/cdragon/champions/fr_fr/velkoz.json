@@ -1,0 +1,755 @@
+{
+    "id": 161,
+    "alias": "Velkoz",
+    "name": "Vel'Koz",
+    "title": "Œil du Néant",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/161.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.1415927,
+        "attackRange": 525,
+        "attackSpeed": 0.643,
+        "attackSpeedPerLevel": 1.59,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 102,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VelkozPassive",
+            "name": "Décomposition organique",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_passive.png",
+            "ranks": 1,
+            "summary": "Les compétences de Vel'Koz appliquent des effets Décomposition organique aux ennemis touchés. À 3 effets cumulés, l'ennemi subit une explosion de dégâts bruts.",
+            "description": "Les compétences de Vel'Koz appliquent un effet Décomposition pendant 7 sec. À 3 effets cumulés sur une même cible, les effets sont consommés pour infliger 35–205 (Niveau 1–18) (+65% AP) pts de dégâts bruts.\nLes attaques de Vel'Koz réinitialisent la durée de la décomposition, mais n'ajoutent pas d'effets.",
+            "markup": "Les compétences de Vel'Koz appliquent un effet <keywordMajor>Décomposition</keywordMajor> pendant <number of=\"Duration\">7</number> sec. À 3 effets cumulés sur une même cible, les effets sont consommés pour infliger <trueDamage><number of=\"TotalDamage\">35–205 (Niveau 1–18) (+65% AP)</number> pts de dégâts bruts</trueDamage>.<br><br>Les attaques de Vel'Koz réinitialisent la durée de la <keywordMajor>décomposition</keywordMajor>, mais n'ajoutent pas d'effets.",
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35–205 (Niveau 1–18) (+65% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                165,
+                                175,
+                                185,
+                                195,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VelkozQ",
+            "name": "Fission du plasma",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Vel'Koz tire un projectile de plasma qui se divise en deux quand il touche un ennemi ou quand la compétence est réactivée. Le projectile ralentit et blesse à l'impact.",
+            "description": "Vel'Koz tire un projectile de plasma, infligeant 80/120/160/200/240 (+90% AP) pts de dégâts magiques et appliquant un ralentissement de 70% qui diminue en 1/1.4/1.8/2.2/2.6 sec. Une fois arrivé au bout de sa portée, lorsqu'il touche une cible ou en cas de réactivation, le projectile se divise et tire deux nouveaux projectiles selon un angle de 90 degrés.\nVel'Koz récupère 20/22.5/25/27.5/30 pts de mana s'il tue une unité avec cette compétence.",
+            "markup": "Vel'Koz tire un projectile de plasma, infligeant <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+90% AP)</number> pts de dégâts magiques</magicDamage> et appliquant un <status>ralentissement</status> de <number of=\"SlowAmount\" times=\"100\" unit=\"%\">70%</number> qui diminue en <number of=\"SlowDuration\">1/1.4/1.8/2.2/2.6</number> sec. Une fois arrivé au bout de sa portée, lorsqu'il touche une cible ou en cas de <recast>réactivation</recast>, le projectile se divise et tire deux nouveaux projectiles selon un angle de 90 degrés.<br><br>Vel'Koz récupère <scaleMana><number of=\"TooltipManaRefund\">20/22.5/25/27.5/30</number> pts de mana</scaleMana> s'il tue une unité avec cette compétence.",
+            "levelUp": [
+                {
+                    "name": "Total des dégâts",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Durée de ralentissement",
+                    "text": "1/1.4/1.8/2.2/2.6"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1,
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6
+                ],
+                "SplitTelegraphTime": [
+                    0.25
+                ],
+                "TooltipManaRefund": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "VelkozQSplitActivate",
+                    "name": "Fission du plasma",
+                    "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q2.png",
+                    "ranks": 5,
+                    "range": [
+                        300
+                    ],
+                    "summary": "Réactiver pour diviser le projectile en suivant un angle de 90 degrés.",
+                    "description": "Réactiver pour diviser le projectile en suivant un angle de 90 degrés.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "VelkozQMissile",
+                            "speed": 1300,
+                            "width": 50,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "VelkozQMissileSplit",
+                            "speed": 2100,
+                            "width": 45,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.251,
+            "missiles": [
+                {
+                    "spell": "VelkozQMissile",
+                    "speed": 1300,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "VelkozQMissileSplit",
+                    "speed": 2100,
+                    "width": 45,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VelkozW",
+            "name": "Ouverture de faille",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                1050
+            ],
+            "summary": "Vel'Koz ouvre une faille vers le Néant, infligeant des dégâts initiaux. Après un court délai, la faille explose et inflige des dégâts secondaires.",
+            "description": "Vel'Koz ouvre une faille vers le Néant, infligeant 30/50/70/90/110 (+20% AP) pts de dégâts magiques. La faille explose ensuite, infligeant 45/75/105/135/165 (+25% AP) pts de dégâts magiques.\nCette compétence a 2 charges (18/17/16/15/14 sec de rechargement).",
+            "markup": "Vel'Koz ouvre une faille vers le Néant, infligeant <magicDamage><number of=\"InitialDamage\">30/50/70/90/110 (+20% AP)</number> pts de dégâts magiques</magicDamage>. La faille explose ensuite, infligeant <magicDamage><number of=\"SecondaryDamage\">45/75/105/135/165 (+25% AP)</number> pts de dégâts magiques</magicDamage>.<br><br>Cette compétence a 2 charges (18/17/16/15/14 sec de rechargement).",
+            "levelUp": [
+                {
+                    "name": "Dégâts initiaux",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Dégâts secondaires",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Délai de rechargement",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseInitialDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BaseSecondaryDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "30/50/70/90/110 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "45/75/105/135/165 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VelkozWMissile",
+                    "speed": 1700,
+                    "width": 87.5,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VelkozE",
+            "name": "Dislocation tectonique",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                810
+            ],
+            "summary": "Vel'Koz provoque une explosion dans une zone, projetant les ennemis dans les airs et repoussant légèrement les ennemis proches.",
+            "description": "Vel'Koz provoque une perturbation dans une zone proche, causant une explosion qui projette dans les airs pendant 0.75 sec et inflige 70/100/130/160/190 (+30% AP) pts de dégâts magiques. Les ennemis proches de Vel'Koz sont repoussés au lieu d'être projetés dans les airs.",
+            "markup": "Vel'Koz provoque une perturbation dans une zone proche, causant une explosion qui <status>projette dans les airs</status> pendant <number of=\"StunDuration\">0.75</number> sec et inflige <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+30% AP)</number> pts de dégâts magiques</magicDamage>. Les ennemis proches de Vel'Koz sont <status>repoussés</status> au lieu d'être <status>projetés dans les airs</status>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxDetonationTime": [
+                    0.55
+                ],
+                "MinDetonationTime": [
+                    0.25
+                ],
+                "MoveDistance": [
+                    225
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VelkozEMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                810
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VelkozR",
+            "name": "Désintégrateur de formes de vie",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1575
+            ],
+            "summary": "Vel'Koz tire un rayon canalisé qui suit le curseur pendant 2.5 sec et inflige des dégâts magiques. Les champions ennemis qui sont des sujets d'étude (affectés par Décomposition organique) subissent à la place des dégâts bruts.",
+            "description": "Vel'Koz canalise un rayon d'énergie qui suit le curseur, infligeant un total de 450/700/950 (+125% AP) pts de dégâts magiques en 2.5 sec et appliquant un ralentissement de 20%. Contre les ennemis récemment blessés par Décomposition organique, il inflige à la place des dégâts bruts.\nLes ennemis reçoivent périodiquement des effets de décomposition lorsqu'ils sont dans le rayon.",
+            "markup": "Vel'Koz canalise un rayon d'énergie qui suit le curseur, infligeant un total de <magicDamage><number of=\"TotalDamage\">450/700/950 (+125% AP)</number> pts de dégâts magiques</magicDamage> en 2.5 sec et appliquant un <status>ralentissement</status> de 20%. Contre les ennemis récemment blessés par <spellName>Décomposition organique</spellName>, il inflige à la place des <trueDamage>dégâts bruts</trueDamage>.<br><br>Les ennemis reçoivent périodiquement des effets de <keywordMajor>décomposition</keywordMajor> lorsqu'ils sont dans le rayon.",
+            "levelUp": [
+                {
+                    "name": "Total des dégâts",
+                    "text": "450/700/950"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "PassiveStacksToAddPerTick": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "450/700/950 (+125% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                450,
+                                700,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2.6
+            ],
+            "castRange": [
+                1550
+            ],
+            "displayRange": [
+                1575
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Longue portée",
+        "Effet de zone"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01647
+        }
+    ],
+    "attack": {
+        "castTime": 0.31104198
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VelkozBasicAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "VelkozCritAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack2",
+            "spellSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack3",
+            "spellSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

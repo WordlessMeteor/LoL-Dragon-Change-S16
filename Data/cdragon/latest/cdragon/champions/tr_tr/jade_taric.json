@@ -1,0 +1,708 @@
+{
+    "id": 60044,
+    "alias": "Jade_Taric",
+    "name": "Taric",
+    "title": "Cevher Şövalyesi",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60044.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 23.7,
+        "armorPerLevel": 3.2,
+        "attackDamage": 55.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.02,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 558,
+        "healthPerLevel": 90,
+        "healthRegen": 1.52,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 311,
+        "manaPerLevel": 56,
+        "manaRegen": 0.9,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TaricPassive",
+            "name": "Cevher Zanaatı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_gemcraft.png",
+            "ranks": 1,
+            "summary": "Taric tüm silahlarına büyülü mücevherler yerleştirmeye bayılır; bu sayede normal saldırıları azami manasına bağlı olarak ilave büyü hasarı verir.",
+            "description": "Taric'in normal saldırıları 2% azami mana İlave Büyü Hasarı verir. Şampiyonlara 4% azami mana Büyü Hasarı verir.",
+            "markup": "<mainText>Taric'in normal saldırıları <magicDamage><number of=\"{0f379d64}\">2% azami mana</number> İlave Büyü Hasarı</magicDamage> verir. Şampiyonlara <magicDamage><number of=\"{321779cc}\">4% azami mana</number> Büyü Hasarı</magicDamage> verir.</mainText>",
+            "values": {
+                "ChampionRatioTT": [
+                    0.04
+                ],
+                "RatioTT": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "{0f379d64}": {
+                    "text": "2% azami mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% azami mana",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{321779cc}": {
+                    "text": "4% azami mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "4% azami mana",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TaricQ",
+            "name": "Ortak Şifa",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_imbue.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                95,
+                110,
+                125,
+                140
+            ],
+            "costText": "80/95/110/125/140 Mana",
+            "recharge": [
+                15
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Taric toprak enerjisi ortaya çıkararak kendini ve bir takım arkadaşını iyileştirir. Bu iyileştirme etkisi Taric yalnızca kendi canını yenilediğinde daha etkilidir. Ayrıca Taric'in normal saldırıları Ortak Şifa'nın bekleme süresini azaltır.",
+            "description": "Taric toprak enerjisi ortaya çıkararak kendini ve bir takım arkadaşını 60/100/140/180/220 (+60% YG) Can iyileştirir. Kendini hedef alırsa iyileştirme etkisi artarak 84/140/196/252/308 (+84% YG) Can yeniler.\nTaric'in normal saldırıları Ortak Şifa'nın bekleme süresini 1 saniye azaltır. Hedef bir rakip şampiyonsa 3 saniye azaltır.",
+            "markup": "Taric toprak enerjisi ortaya çıkararak kendini ve bir takım arkadaşını <healing><number of=\"HealAmount\">60/100/140/180/220 (+60% YG)</number> Can</healing> iyileştirir. Kendini hedef alırsa iyileştirme etkisi artarak <healing><number of=\"{41769c81}\">84/140/196/252/308 (+84% YG)</number> Can</healing> yeniler.<br><br>Taric'in normal saldırıları <spellName>Ortak Şifa</spellName>'nın bekleme süresini <number of=\"BasicAttackCooldownReduction\">1</number> saniye azaltır. Hedef bir rakip şampiyonsa <number of=\"ChampionBasicAttackCooldownReduction\">3</number> saniye azaltır.",
+            "levelUp": [
+                {
+                    "name": "İyileştirme",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseHeal": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BasicAttackCooldownReduction": [
+                    1
+                ],
+                "ChampionBasicAttackCooldownReduction": [
+                    3
+                ],
+                "SelfCastHealMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "60/100/140/180/220 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{41769c81}": {
+                    "text": "84/140/196/252/308 (+84% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                84,
+                                140,
+                                196,
+                                252,
+                                308
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% YG",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TaricW",
+            "name": "Parçala",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_shatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "summary": "Taric, kendinin ve yakınındaki takım arkadaşlarının zırhını arttıran bir hareyle korunur. Kısa süreliğine bir miktar zırh feda ederek etrafındaki büyülü kayaları parçalayıp hasar verebilir ve yakındaki rakiplerin zırhını azaltabilir.",
+            "description": "Pasif: Taric'in mücevherleri zırhını 10/15/20/25/30 arttırır. Ayrıca yakınındaki takım arkadaşları 10% Zırh Zırh (Taric'in zırhının %10 kadarı) kazanır.\nAktif: Taric zırhını parçalayarak yakınındaki rakiplere 50/90/130/170/210 (+60% YG) (+20% Zırh) Büyü Hasarı verir ve 4 saniyeliğine zırhlarını 10/15/20/25/30 azaltır. Taric, Parçala bekleme süresindeyken 10/15/20/25/30 Zırh kaybeder.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Taric'in mücevherleri <scaleArmor>zırhını <number of=\"ArmorBonus\">10/15/20/25/30</number></scaleArmor> arttırır. Ayrıca yakınındaki takım arkadaşları <scaleArmor><number of=\"{6d035af7}\">10% Zırh</number> Zırh</scaleArmor> (Taric'in zırhının %<number of=\"ArmorBonusCoefficient\" times=\"100\">10</number> kadarı) kazanır.<br><br><spellActive>Aktif:</spellActive> Taric zırhını parçalayarak yakınındaki rakiplere <magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+60% YG) (+20% Zırh)</number> Büyü Hasarı</magicDamage> verir ve <number of=\"ArmorShredDuration\">4</number> saniyeliğine <scaleArmor>zırhlarını <number of=\"ArmorShred\" times=\"-1\">10/15/20/25/30</number></scaleArmor> azaltır. Taric, <spellName>Parçala</spellName> bekleme süresindeyken <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number> Zırh</scaleArmor> kaybeder.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Ek Zırh",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Zırh Azaltma",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmorBonusCoefficient": [
+                    0.1
+                ],
+                "ArmorRatio": [
+                    0.2
+                ],
+                "ArmorShred": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+60% YG) (+20% Zırh)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "20% Zırh",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{6d035af7}": {
+                    "text": "10% Zırh",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "10% Zırh",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TaricE",
+            "name": "Parıltı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_dazzle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Taric mücevherli kalkanından göz kamaştırıcı prizmatik bir ışık küresi saçarak hedefini sersemletir ve aralarındaki mesafeye bağlı olarak ona hasar verir.",
+            "description": "Taric hedef rakibe prizmatik bir küre fırlatarak 35/65/95/125/155 (+40% YG) ila 70/130/190/250/310 (+80% YG) Büyü Hasarı verir ve onu 1 ila 2 saniyeliğine sersemletir.\nTaric hedefe ne kadar yakınsa Parıltı'nın hasarı, hedeften ne kadar uzaksa sersemletme etkisinin süresi o kadar artar.",
+            "markup": "Taric hedef rakibe prizmatik bir küre fırlatarak <magicDamage><number of=\"TotalDamage\">35/65/95/125/155 (+40% YG)</number></magicDamage> ila <magicDamage><number of=\"{14982b14}\">70/130/190/250/310 (+80% YG)</number> Büyü Hasarı</magicDamage> verir ve onu <number of=\"MinStunLength\">1</number> ila <number of=\"MaxStunLength\">2</number> saniyeliğine <status>sersemletir</status>.<br><br>Taric hedefe ne kadar yakınsa Parıltı'nın hasarı, hedeften ne kadar uzaksa sersemletme etkisinin süresi o kadar artar.",
+            "levelUp": [
+                {
+                    "name": "En Az Hasar",
+                    "text": "35/65/95/125/155"
+                },
+                {
+                    "name": "En Fazla Hasar",
+                    "text": "70/130/190/250/310"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "MaxAPRatio": [
+                    0.8
+                ],
+                "MaxDmageTT": [
+                    70,
+                    130,
+                    190,
+                    250,
+                    310
+                ],
+                "MaxStunLength": [
+                    2
+                ],
+                "MinAPRatio": [
+                    0.4
+                ],
+                "MinDamage": [
+                    35,
+                    65,
+                    95,
+                    125,
+                    155
+                ],
+                "MinStunLength": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/65/95/125/155 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                65,
+                                95,
+                                125,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{14982b14}": {
+                    "text": "70/130/190/250/310 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                130,
+                                190,
+                                250,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TaricE",
+                    "speed": 1050,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TaricR",
+            "name": "Işıltı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_radiance.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Taric çekicini yere vurarak yakınındaki rakiplere hasar verir. Ardından bir süreliğine Taric'in mücevherleri enerji yayarak Taric'e ve takım arkadaşlarına ilave saldırı gücü ile yetenek gücü kazandırır.",
+            "description": "Taric çekicini yere vurarak yakınındaki rakiplere 150/250/350 (+70% YG) Büyü Hasarı verir.\nSonraki 10 saniye boyunca Taric'in mücevherleri enerji yayarak ona 20/40/60 Saldırı Gücü ve Yetenek Gücü kazandırır. Yakınındaki takım arkadaşları 10/20/30 Saldırı Gücü ve Yetenek Gücü kazanır.",
+            "markup": "Taric çekicini yere vurarak yakınındaki rakiplere <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Sonraki <number of=\"RadianceDuration\">10</number> saniye boyunca Taric'in mücevherleri enerji yayarak ona <physicalDamage><number of=\"DamageIncrease\">20/40/60</number> Saldırı Gücü</physicalDamage> ve <magicDamage>Yetenek Gücü</magicDamage> kazandırır. Yakınındaki takım arkadaşları <physicalDamage><number of=\"AllyBonus\">10/20/30</number> Saldırı Gücü</physicalDamage> ve <magicDamage>Yetenek Gücü</magicDamage> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Saldırı Gücü",
+                    "text": "20/40/60"
+                },
+                {
+                    "name": "Yetenek Gücü",
+                    "text": "20/40/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AllyBonus": [
+                    10,
+                    20,
+                    30
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DamageIncrease": [
+                    20,
+                    40,
+                    60
+                ],
+                "RadianceDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Dayanıklı",
+        "Takım Arkadaşı Koruma"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TaricBasicAttack",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack2",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack3",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

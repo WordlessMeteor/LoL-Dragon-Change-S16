@@ -1,0 +1,1037 @@
+{
+    "id": 201,
+    "alias": "Braum",
+    "name": "Braum",
+    "title": "Srdce Freljordu",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/201.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 610,
+        "healthPerLevel": 112,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 311,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BraumPassive",
+            "name": "Omračující údery",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_passive.png",
+            "ranks": 1,
+            "summary": "Braumovy základní útoky aplikují Omračující údery. Po umístění prvního stupně mohou další Omračující údery aplikovat svými základními útoky i spojenci.\nJakmile se na cíli nasčítají 4 stupně, bude omráčený a utrpí magické poškození. Během několika následujících sekund na něj nebude možné umístit žádný další stupeň Úderů, Braumovy zásahy mu však budou způsobovat bonusové magické poškození.",
+            "description": "Braumovy útoky umisťují na cíl na 4 sek. stupně Omračujících úderů. Na nepřátele, na nichž se nachází alespoň jeden stupeň Omračujících úderů, mohou další stupně přidávat svými útoky i Braumovi spojenci.\nPo nasčítání 4 stupňů bude cíl na 1.25/1.5/1.75 (Úroveň 1/7/13) sek. omráčen a utrpí 26–196 (Úroveň 1–18) bodů magického poškození. Po dobu následujících 8/6/4 (Úroveň 1/6/11) sek. na něj nebude možné umístit další stupně úderů, Braumovy útoky mu však budou způsobovat dodatečných 10.4–78.4 (Úroveň 1–18) bodů magického poškození.",
+            "markup": "Braumovy útoky umisťují na cíl na <number of=\"StackDuration\">4</number> sek. stupně <keywordMajor>Omračujících úderů</keywordMajor>. Na nepřátele, na nichž se nachází alespoň jeden stupeň <keywordMajor>Omračujících úderů</keywordMajor>, mohou další stupně přidávat svými útoky i Braumovi spojenci.<br><br>Po nasčítání <number of=\"StackCap\">4</number> stupňů bude cíl na <number of=\"StunDuration\">1.25/1.5/1.75 (Úroveň 1/7/13)</number> sek. <status>omráčen</status> a utrpí <magicDamage><number of=\"TotalDamage\">26–196 (Úroveň 1–18)</number> bodů magického poškození</magicDamage>. Po dobu následujících <number of=\"StunCD\">8/6/4 (Úroveň 1/6/11)</number> sek. na něj nebude možné umístit další stupně úderů, Braumovy útoky mu však budou způsobovat dodatečných <magicDamage><number of=\"OnHitDamage\">10.4–78.4 (Úroveň 1–18)</number> bodů magického poškození</magicDamage>.",
+            "values": {
+                "AlreadyStunnedDamageAmp": [
+                    0.4
+                ],
+                "StackCap": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "10.4–78.4 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10.4,
+                                14.4,
+                                18.4,
+                                22.4,
+                                26.4,
+                                30.4,
+                                34.4,
+                                38.4,
+                                42.4,
+                                46.4,
+                                50.4,
+                                54.4,
+                                58.4,
+                                62.4,
+                                66.4,
+                                70.4,
+                                74.4,
+                                78.4
+                            ]
+                        }
+                    ]
+                },
+                "StunCD": {
+                    "text": "8/6/4 (Úroveň 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "StunDuration": {
+                    "text": "1.25/1.5/1.75 (Úroveň 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "26–196 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                26,
+                                36,
+                                46,
+                                56,
+                                66,
+                                76,
+                                86,
+                                96,
+                                106,
+                                116,
+                                126,
+                                136,
+                                146,
+                                156,
+                                166,
+                                176,
+                                186,
+                                196
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AlreadyStunnedDamageAmp": [
+                            0.25
+                        ]
+                    },
+                    "formulas": {
+                        "OnHitDamage": {
+                            "text": "6.5–49 (Úroveň 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        6.5,
+                                        9,
+                                        11.5,
+                                        14,
+                                        16.5,
+                                        19,
+                                        21.5,
+                                        24,
+                                        26.5,
+                                        29,
+                                        31.5,
+                                        34,
+                                        36.5,
+                                        39,
+                                        41.5,
+                                        44,
+                                        46.5,
+                                        49
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Braumovy útoky umisťují na cíl na 4 sek. stupně Omračujících úderů. Na nepřátele, na nichž se nachází alespoň jeden stupeň Omračujících úderů, mohou další stupně přidávat svými útoky i Braumovi spojenci.\nPo nasčítání 4 stupňů bude cíl na 1.25/1.5/1.75 (Úroveň 1/7/13) sek. omráčen a utrpí 26–196 (Úroveň 1–18) bodů magického poškození. Po dobu následujících 8/6/4 (Úroveň 1/6/11) sek. na něj nebude možné umístit další stupně úderů, Braumovy útoky mu však budou způsobovat dodatečných 6.5–49 (Úroveň 1–18) bodů magického poškození.",
+                    "markup": "Braumovy útoky umisťují na cíl na <number of=\"StackDuration\">4</number> sek. stupně <keywordMajor>Omračujících úderů</keywordMajor>. Na nepřátele, na nichž se nachází alespoň jeden stupeň <keywordMajor>Omračujících úderů</keywordMajor>, mohou další stupně přidávat svými útoky i Braumovi spojenci.<br><br>Po nasčítání <number of=\"StackCap\">4</number> stupňů bude cíl na <number of=\"StunDuration\">1.25/1.5/1.75 (Úroveň 1/7/13)</number> sek. <status>omráčen</status> a utrpí <magicDamage><number of=\"TotalDamage\">26–196 (Úroveň 1–18)</number> bodů magického poškození</magicDamage>. Po dobu následujících <number of=\"StunCD\">8/6/4 (Úroveň 1/6/11)</number> sek. na něj nebude možné umístit další stupně úderů, Braumovy útoky mu však budou způsobovat dodatečných <magicDamage><number of=\"OnHitDamage\">6.5–49 (Úroveň 1–18)</number> bodů magického poškození</magicDamage>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BraumQ",
+            "name": "Dotek zimy",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Braum ze svého štítu vystřelí mrazivý kus ledu, který protivníka zpomalí a způsobí mu magické poškození.\nSchopnost aplikuje jeden stupeň Omračujících úderů.",
+            "description": "Braum ze svého štítu vystřelí mrazivý kus ledu, který prvnímu zasaženému cíli způsobí 75/120/165/210/255 (+2.5% maximálního zdraví) bodů magického poškození a zpomalí jej o 70%, tento postih během 2 sek. postupně zmizí.\nSchopnost aplikuje jeden stupeň Omračujících úderů.",
+            "markup": "Braum ze svého štítu vystřelí mrazivý kus ledu, který prvnímu zasaženému cíli způsobí <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+2.5% maximálního zdraví)</number> bodů magického poškození</magicDamage> a <status>zpomalí</status> jej o <number of=\"InitialSlow\" unit=\"%\">70%</number>, tento postih během <number of=\"SlowDuration\">2</number> sek. postupně zmizí.<br><br>Schopnost aplikuje jeden stupeň <keywordMajor>Omračujících úderů</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "InitialSlow": [
+                    70
+                ],
+                "MaxHPDamageValue": [
+                    0.025
+                ],
+                "MinSlow": [
+                    30
+                ],
+                "MissileRange": [
+                    1050
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+2.5% maximálního zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "2.5% maximálního zdraví",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPDamageValue": [
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/120/165/210/255 (+5% maximálního zdraví)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        120,
+                                        165,
+                                        210,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "5% maximálního zdraví",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Braum ze svého štítu vystřelí mrazivý kus ledu, který prvnímu zasaženému cíli způsobí 75/120/165/210/255 (+5% maximálního zdraví) bodů magického poškození a zpomalí jej o 70%, tento postih během 2 sek. postupně zmizí.\nSchopnost aplikuje jeden stupeň Omračujících úderů.",
+                    "markup": "Braum ze svého štítu vystřelí mrazivý kus ledu, který prvnímu zasaženému cíli způsobí <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+5% maximálního zdraví)</number> bodů magického poškození</magicDamage> a <status>zpomalí</status> jej o <number of=\"InitialSlow\" unit=\"%\">70%</number>, tento postih během <number of=\"SlowDuration\">2</number> sek. postupně zmizí.<br><br>Schopnost aplikuje jeden stupeň <keywordMajor>Omračujících úderů</keywordMajor>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BraumQMissile",
+                    "speed": 1700,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                200000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BraumW",
+            "name": "Stůjte za mnou",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Braum přiskočí k zaměřenému spojeneckému šampionovi nebo poskokovi. Jakmile se u něj ocitne, Braumovi a danému spojenci se na několik sekund zvýší brnění a odolnost vůči magii.",
+            "description": "Braum přiskočí ke spojeneckému šampionovi nebo poskokovi. Jakmile se u něj ocitne, zvýší cíli na 3 sek. hodnotu brnění o 20/25/30/35/40 (+12% bonusového brnění) bodů a odolnost vůči magii o 20/25/30/35/40 (+12% bonusové odolnosti vůči magii) bodů. Braum sám získá na stejnou dobu 20/25/30/35/40 (+36% bonusového brnění) k brnění a 20/25/30/35/40 (+36% bonusové odolnosti vůči magii) k odolnosti vůči magii.",
+            "markup": "Braum přiskočí ke spojeneckému šampionovi nebo poskokovi. Jakmile se u něj ocitne, zvýší cíli na <number of=\"Duration\">3</number> sek. hodnotu brnění o <scaleArmor><number of=\"GrantedAllyArmor\">20/25/30/35/40 (+12% bonusového brnění)</number> bodů</scaleArmor> a odolnost vůči magii o <scaleMR><number of=\"GrantedAllyMR\">20/25/30/35/40 (+12% bonusové odolnosti vůči magii)</number> bodů</scaleMR>. Braum sám získá na stejnou dobu <scaleArmor><number of=\"GrantedBraumArmor\">20/25/30/35/40 (+36% bonusového brnění)</number> k brnění</scaleArmor> a <scaleMR><number of=\"GrantedBraumMR\">20/25/30/35/40 (+36% bonusové odolnosti vůči magii)</number> k odolnosti vůči magii</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Základní odolnosti",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "AllyArmorPercent": [
+                    0.12
+                ],
+                "BaseResists": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "BonusDashSpeed": [
+                    750
+                ],
+                "BraumArmorPercent": [
+                    0.36
+                ],
+                "Duration": [
+                    3
+                ],
+                "RangedDamageThreshold": [
+                    400
+                ]
+            },
+            "formulas": {
+                "GrantedAllyArmor": {
+                    "text": "20/25/30/35/40 (+12% bonusového brnění)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "12% bonusového brnění",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "GrantedAllyMR": {
+                    "text": "20/25/30/35/40 (+12% bonusové odolnosti vůči magii)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "12% bonusové odolnosti vůči magii",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "GrantedBraumArmor": {
+                    "text": "20/25/30/35/40 (+36% bonusového brnění)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "36% bonusového brnění",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "GrantedBraumMR": {
+                    "text": "20/25/30/35/40 (+36% bonusové odolnosti vůči magii)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "36% bonusové odolnosti vůči magii",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AllyArmorPercent": [
+                            0.16
+                        ],
+                        "BaseResists": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "BraumArmorPercent": [
+                            0.45
+                        ]
+                    },
+                    "formulas": {
+                        "GrantedAllyArmor": {
+                            "text": "20/30/40/50/60 (+16% bonusového brnění)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "16% bonusového brnění",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedAllyMR": {
+                            "text": "20/30/40/50/60 (+16% bonusové odolnosti vůči magii)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "16% bonusové odolnosti vůči magii",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedBraumArmor": {
+                            "text": "20/30/40/50/60 (+45% bonusového brnění)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "45% bonusového brnění",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedBraumMR": {
+                            "text": "20/30/40/50/60 (+45% bonusové odolnosti vůči magii)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "45% bonusové odolnosti vůči magii",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Braum přiskočí ke spojeneckému šampionovi nebo poskokovi. Jakmile se u něj ocitne, zvýší cíli na 3 sek. hodnotu brnění o 20/30/40/50/60 (+16% bonusového brnění) bodů a odolnost vůči magii o 20/30/40/50/60 (+16% bonusové odolnosti vůči magii) bodů. Braum sám získá na stejnou dobu 20/30/40/50/60 (+45% bonusového brnění) k brnění a 20/30/40/50/60 (+45% bonusové odolnosti vůči magii) k odolnosti vůči magii.",
+                    "markup": "Braum přiskočí ke spojeneckému šampionovi nebo poskokovi. Jakmile se u něj ocitne, zvýší cíli na <number of=\"Duration\">3</number> sek. hodnotu brnění o <scaleArmor><number of=\"GrantedAllyArmor\">20/30/40/50/60 (+16% bonusového brnění)</number> bodů</scaleArmor> a odolnost vůči magii o <scaleMR><number of=\"GrantedAllyMR\">20/30/40/50/60 (+16% bonusové odolnosti vůči magii)</number> bodů</scaleMR>. Braum sám získá na stejnou dobu <scaleArmor><number of=\"GrantedBraumArmor\">20/30/40/50/60 (+45% bonusového brnění)</number> k brnění</scaleArmor> a <scaleMR><number of=\"GrantedBraumMR\">20/30/40/50/60 (+45% bonusové odolnosti vůči magii)</number> k odolnosti vůči magii</scaleMR>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BraumE",
+            "name": "Nezlomný",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Braum pozvedne ve zvoleném směru svůj štít a zachytává všechny projektily; ty jej zasáhnou a následně se zničí. Zcela vyruší poškození z prvního útoku, jenž je veden ze zvoleného směru, a sníží poškození způsobované i všemi následujícími útoky.",
+            "description": "Braum na 3/3.25/3.5/3.75/4 sek. pozvedne svůj štít a bude zachytávat nepřátelské projektily přicházející ze zvoleného směru, takže zasáhnou jeho a následně se zničí. První projektil, který Braum zablokuje, mu nezpůsobí žádné poškození, a následující střely mu způsobí o 35/40/45/50/55% nižší poškození.\nDokud má Braum pozvednutý štít, získává 10% k rychlosti pohybu.",
+            "markup": "Braum na <number of=\"ShieldHoldDuration\">3/3.25/3.5/3.75/4</number> sek. pozvedne svůj štít a bude zachytávat nepřátelské projektily přicházející ze zvoleného směru, takže zasáhnou jeho a následně se zničí. První projektil, který Braum zablokuje, mu nezpůsobí žádné poškození, a následující střely mu způsobí o <number of=\"ShieldFacingDRAmount\" unit=\"%\">35/40/45/50/55%</number> nižší poškození.<br><br>Dokud má Braum pozvednutý štít, získává <speed><number of=\"MoveSpeedPercent\" unit=\"%\">10%</number> k rychlosti pohybu</speed>.",
+            "levelUp": [
+                {
+                    "name": "Trvání",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "Snížení poškození",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "MoveSpeedPercent": [
+                    10
+                ],
+                "RangedReflect": [
+                    0.15
+                ],
+                "ShieldFacingDRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "ShieldHoldDuration": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BraumRWrapper",
+            "name": "Ledovcová trhlina",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Braum udeří do země, čímž vyhodí do vzduchu nepřátele, kteří se nacházejí kolem něj a v řadě před ním. V tomto směru pak zůstane v zemi trhlina, která zpomaluje protivníky.",
+            "description": "Braum udeří do země a vytvoří tak trhlinu, která vyhodí do vzduchu nepřátele stojící jí v cestě či kolem Brauma a způsobí jim 150/250/350 (+60% SS) bodů magického poškození. První cíl bude vyhozen do vzduchu na 0.6 až 1/1.5/2 sek., tato hodnota se prodlužuje v závislosti na vzdálenosti od Brauma. Všichni ostatní zasažení protivníci budou vyhozeni do vzduchu na 0.6 sek.\nTrhlina navíc vytvoří na 4 sek. oblast, která zpomaluje jednotky o 40/50/60%.",
+            "markup": "Braum udeří do země a vytvoří tak trhlinu, která <status>vyhodí do vzduchu</status> nepřátele stojící jí v cestě či kolem Brauma a způsobí jim <magicDamage><number of=\"TotalDamage\">150/250/350 (+60% SS)</number> bodů magického poškození</magicDamage>. První cíl bude <status>vyhozen do vzduchu</status> na <number of=\"MinKnockup\">0.6</number> až <number of=\"MaxKnockup\">1/1.5/2</number> sek., tato hodnota se prodlužuje v závislosti na vzdálenosti od Brauma. Všichni ostatní zasažení protivníci budou <status>vyhozeni do vzduchu</status> na <number of=\"MinKnockup\">0.6</number> sek.<br><br>Trhlina navíc vytvoří na <number of=\"SlowZoneDuration\">4</number> sek. oblast, která <status>zpomaluje</status> jednotky o <number of=\"MoveSpeedMod\" unit=\"%\">40/50/60%</number>.<br>",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Doba vyhození do vzduchu",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "FirstKnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "MaxKnockup": [
+                    1,
+                    1.5,
+                    2
+                ],
+                "MaxKnockupRatio": [
+                    0.9
+                ],
+                "MinKnockup": [
+                    0.6
+                ],
+                "MoveSpeedMod": [
+                    40,
+                    50,
+                    60
+                ],
+                "SlowDebuffDuration": [
+                    0.25
+                ],
+                "SlowZoneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            200,
+                            400,
+                            600
+                        ],
+                        "MoveSpeedMod": [
+                            50,
+                            60,
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "200/400/600 (+60% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SS",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Braum udeří do země a vytvoří tak trhlinu, která vyhodí do vzduchu nepřátele stojící jí v cestě či kolem Brauma a způsobí jim 200/400/600 (+60% SS) bodů magického poškození. První cíl bude vyhozen do vzduchu na 0.6 až 1/1.5/2 sek., tato hodnota se prodlužuje v závislosti na vzdálenosti od Brauma. Všichni ostatní zasažení protivníci budou vyhozeni do vzduchu na 0.6 sek.\nTrhlina navíc vytvoří na 4 sek. oblast, která zpomaluje jednotky o 50/60/70%.",
+                    "markup": "Braum udeří do země a vytvoří tak trhlinu, která <status>vyhodí do vzduchu</status> nepřátele stojící jí v cestě či kolem Brauma a způsobí jim <magicDamage><number of=\"TotalDamage\">200/400/600 (+60% SS)</number> bodů magického poškození</magicDamage>. První cíl bude <status>vyhozen do vzduchu</status> na <number of=\"MinKnockup\">0.6</number> až <number of=\"MaxKnockup\">1/1.5/2</number> sek., tato hodnota se prodlužuje v závislosti na vzdálenosti od Brauma. Všichni ostatní zasažení protivníci budou <status>vyhozeni do vzduchu</status> na <number of=\"MinKnockup\">0.6</number> sek.<br><br>Trhlina navíc vytvoří na <number of=\"SlowZoneDuration\">4</number> sek. oblast, která <status>zpomaluje</status> jednotky o <number of=\"MoveSpeedMod\" unit=\"%\">50/60/70%</number>.<br>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BraumRMissile",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Odolnost",
+        "Omezující efekty"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02376
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BraumBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackShieldOverride",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackPassiveOverride",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackTower",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

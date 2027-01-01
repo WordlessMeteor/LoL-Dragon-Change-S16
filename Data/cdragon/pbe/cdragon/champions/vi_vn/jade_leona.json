@@ -1,0 +1,633 @@
+{
+    "id": 60089,
+    "alias": "Jade_Leona",
+    "name": "Leona",
+    "title": "Bình Minh Rực Rỡ",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60089.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.1,
+        "armorPerLevel": 3.1,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 517,
+        "healthPerLevel": 87,
+        "healthRegen": 1.9699999,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeonaSunlightPassive",
+            "name": "Ánh Sáng Mặt Trời",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasunlight.png",
+            "ranks": 1,
+            "summary": "Kỹ năng gây sát thương đặt hiệu ứng Ánh Sáng Mặt Trời lên kẻ địch. Khi Tướng đồng minh gây sát thương lên những mục tiêu đó, họ tiêu hao bùa hại Ánh Sáng Mặt Trời để gây thêm sát thương.",
+            "description": "Kỹ năng gây hiệu ứng Ánh Sáng Mặt Trời lên kẻ địch trong 3.5 giây. Khi Tướng đồng minh gây sát thương lên những kẻ địch này, họ sẽ gây thêm 20–140 (Cấp độ 1–18) sát thương phép, tiêu hao Ánh Sáng Mặt Trời.",
+            "markup": "Kỹ năng gây hiệu ứng <spellName>Ánh Sáng Mặt Trời</spellName> lên kẻ địch trong <number of=\"MarkDuration\">3.5</number> giây. Khi Tướng đồng minh gây sát thương lên những kẻ địch này, họ sẽ gây thêm <magicDamage><number of=\"TotalDamage\">20–140 (Cấp độ 1–18)</number> sát thương phép</magicDamage>, tiêu hao <spellName>Ánh Sáng Mặt Trời</spellName>.",
+            "values": {
+                "MarkDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–140 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                35,
+                                35,
+                                50,
+                                50,
+                                65,
+                                65,
+                                80,
+                                80,
+                                95,
+                                95,
+                                110,
+                                110,
+                                125,
+                                125,
+                                140,
+                                140
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeonaShieldOfDaybreak",
+            "name": "Khiên Mặt Trời",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonashieldofdaybreak.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Năng Lượng",
+            "range": [
+                100
+            ],
+            "summary": "Leona dùng khiên để thực hiện đòn đánh thường tiếp theo, gây thêm sát thương phép và làm choáng mục tiêu.",
+            "description": "Đòn đánh thường tiếp theo gây thêm 40/70/100/130/160 (+30% SMPT) sát thương phép và Làm Choáng kẻ địch trong 1 giây.",
+            "markup": "Đòn đánh thường tiếp theo gây thêm <magicDamage><number of=\"TotalDamageTooltip\">40/70/100/130/160 (+30% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Choáng</status> kẻ địch trong <number of=\"StunDuration\">1</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "40/70/100/130/160 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeonaSolarBarrier",
+            "name": "Nhật Thực",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarbarrier.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                450
+            ],
+            "summary": "Leona nâng cao chiếc khiên, gia tăng Giáp và Kháng Phép. Khi hiệu ứng kết thúc lần đầu, nếu xung quanh có kẻ địch, cô sẽ gây sát thương phép lên chúng và kéo dài thêm thời gian hiệu lực của hiệu ứng.",
+            "description": "Leona được tăng 30/40/50/60/70 Giáp và Kháng Phép trong 3 giây. Khi hiệu ứng kết thúc, những kẻ địch bị trúng đòn ở gần sẽ chịu 60/110/160/210/260 (+40% SMPT) sát thương phép và Leona giữ lại lượng Giáp & Kháng Phép cộng thêm trong 3 giây nữa.",
+            "markup": "Leona được tăng <scaleArmor><number of=\"BonusARMR\">30/40/50/60/70</number> Giáp</scaleArmor> và <scaleMR>Kháng Phép</scaleMR> trong <number of=\"BuffDuration\">3</number> giây. Khi hiệu ứng kết thúc, những kẻ địch bị trúng đòn ở gần sẽ chịu <magicDamage><number of=\"TotalDamageTooltip\">60/110/160/210/260 (+40% SMPT)</number> sát thương phép</magicDamage> và Leona giữ lại lượng <scaleArmor>Giáp</scaleArmor> & <scaleMR>Kháng Phép</scaleMR> cộng thêm trong <number of=\"BuffDuration\">3</number> giây nữa.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Giáp và Kháng Phép",
+                    "text": "30/40/50/60/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BonusARMR": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/110/160/210/260 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeonaZenithBlade",
+            "name": "Thiên Đỉnh Kiếm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonazenithblade.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                875
+            ],
+            "summary": "Leona phóng ra một lưỡi kiếm mang ánh sáng mặt trời, gây sát thương phép lên tất cả kẻ địch trên đường thẳng. Khi ánh sáng mờ dần, kẻ địch cuối cùng bị tác động sẽ bị giữ chân trong chốc lát và Leona sẽ lao tới kẻ đó.",
+            "description": "Tấn công tất cả kẻ địch theo đường thẳng, gây 60/100/140/180/220 (+40% SMPT) sát thương phép. Kẻ địch cuối cùng bị đánh trúng sẽ bị Trói Chân trong chốc lát và Leona sẽ lao tới kẻ đó.",
+            "markup": "Tấn công tất cả kẻ địch theo đường thẳng, gây <magicDamage><number of=\"TotalDamageTooltip\">60/100/140/180/220 (+40% SMPT)</number> sát thương phép</magicDamage>. Kẻ địch cuối cùng bị đánh trúng sẽ bị <status>Trói Chân</status> trong chốc lát và Leona sẽ lao tới kẻ đó.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/100/140/180/220 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeonaSolarFlare",
+            "name": "Thái Dương Hạ San",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarflare.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Năng Lượng",
+            "range": [
+                1200
+            ],
+            "summary": "Leona triệu hồi một quầng sáng mang sức mạnh thái dương, gây sát thương lên những kẻ địch trong vùng ảnh hưởng. Kẻ địch ở trung tâm quầng sáng sẽ bị choáng, còn kẻ địch ở rìa ngoài sẽ bị làm chậm.",
+            "description": "Triệu hồi một quầng sáng năng lượng mặt trời gây 150/250/350 (+80% SMPT) sát thương phép và Làm Chậm kẻ địch đi 80% trong 1.5 giây. Kẻ địch ở trung tâm quầng sáng sẽ bị Làm Choáng.",
+            "markup": "Triệu hồi một quầng sáng năng lượng mặt trời gây <magicDamage><number of=\"ExplosionCalculatedDamage\">150/250/350 (+80% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowPercent\" unit=\"%\">80%</number> trong <number of=\"CCDuration\">1.5</number> giây. Kẻ địch ở trung tâm quầng sáng sẽ bị <status>Làm Choáng</status>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "100/150/200"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/250/350 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SMPT",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Khởi Đầu Giao Tranh",
+        "Khống Chế"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

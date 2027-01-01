@@ -1,0 +1,1365 @@
+{
+    "id": 432,
+    "alias": "Bard",
+    "name": "바드",
+    "title": "영겁의 수호자",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/432.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 103,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BardPTooltip_D_nS",
+            "name": "방랑자의 부름",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_passive.png",
+            "ranks": 1,
+            "summary": "정령: 바드에게 이끌려 모여든 정령들이 바드의 기본 공격을 도와 추가 마법 피해를 입힙니다. 바드가 고대의 종을 충분히 모으면 정령이 일정 영역에 피해를 입히며 적중당한 적을 둔화시킵니다.\n고대의 종: 맵상의 무작위 장소에 바드가 모을 수 있는 고대의 종이 나타납니다. 고대의 종을 획득하면 경험치, 마나 회복 효과, 비전투 시 이동 속도를 얻습니다.",
+            "description": "바드가 맵에서 무작위로 고대의 종을 끌어모읍니다. 바드가 고대의 종 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 최대 마나의 12%를 회복합니다. 20초 동안 전투에서 벗어나 있으면 이동 속도가 24% 증가합니다. (최대 10회 중첩)\n정령은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 정령을 소모해 30 (+40% 주문력)+고대의 종 5개당 6에 해당하는 마법 피해를 추가로 입히며 수집한 고대의 종에 비례해 추가 효과를 적용합니다.",
+            "details": "정령 생성 시간과 최대 생성 수는 모두 고대의 종 수에 비례해 증가합니다.\n고대의 종이 5개일 때는 정령이 1초 동안 @f2@%의 둔화 효과도 적용합니다.\n고대의 종이 15개일 때는 정령이 주변 지역과 적 뒤쪽에도 피해를 입힙니다.\n고대의 종이 35개일 때는 피해 범위가 커집니다.\n이동 속도는 150%까지 중첩할 수 있습니다.\n경험치는 5분이 지난 후 1분당 1씩 증가합니다.",
+            "markup": "바드가 맵에서 무작위로 <font color='#cccc00'>고대의 종</font>을 끌어모읍니다. 바드가 <font color='#cccc00'>고대의 종</font> 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 <scaleMana>최대 마나의 <number of=\"TooltipManaRestore\" unit=\"%\">12%</number></scaleMana>를 회복합니다. <number of=\"SpeedStackDuration\">20</number>초 동안 전투에서 벗어나 있으면 <speed>이동 속도가 <number of=\"TooltipMSPerStack\" unit=\"%\">24%</number></speed> 증가합니다. (최대 <number of=\"MaxSpeedStacks\">10</number>회 중첩)<br><br><font color='#FF9900'>정령</font>은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 <font color='#FF9900'>정령</font>을 소모해 <magicDamage><number of=\"MeepDamageNoChime\">30 (+40% 주문력)</number>+<font color='#cccc00'>고대의 종</font> <number of=\"TooltipChimeDamageCheckpoint\">5</number>개당 <number of=\"DamagePerCheckpoint\">6</number>에 해당하는 마법 피해</magicDamage>를 추가로 입히며 수집한 <font color='#cccc00'>고대의 종</font>에 비례해 추가 효과를 적용합니다.",
+            "values": {
+                "BaseMeepDamage": [
+                    30
+                ],
+                "BaseMeepSpawnCD": [
+                    8
+                ],
+                "ChimesPerUpgrade": [
+                    5
+                ],
+                "DamagePerCheckpoint": [
+                    6
+                ],
+                "MaxSpeedStacks": [
+                    10
+                ],
+                "MeepAPRatio": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SpeedStackDuration": [
+                    20
+                ],
+                "TooltipChimeDamageCheckpoint": [
+                    5
+                ],
+                "TooltipMSMax": [
+                    150
+                ],
+                "TooltipMSPerStack": [
+                    24
+                ],
+                "TooltipManaRestore": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ChimesForSlowUpgrade": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashAreaUpgrade": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashDamageUpgrade": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "MeepDamageNoChime": {
+                    "text": "30 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바드가 맵에서 무작위로 고대의 종을 끌어모읍니다. 바드가 고대의 종 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 최대 마나의 12%를 회복합니다. 20초 동안 전투에서 벗어나 있으면 이동 속도가 24% 증가합니다. (최대 10회 중첩)\n정령은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 정령을 소모해 30 (+50% 주문력)+고대의 종 3개당 6에 해당하는 마법 피해를 추가로 입히며 수집한 고대의 종에 비례해 추가 효과를 적용합니다.",
+                    "markup": "바드가 맵에서 무작위로 <font color='#cccc00'>고대의 종</font>을 끌어모읍니다. 바드가 <font color='#cccc00'>고대의 종</font> 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 <scaleMana>최대 마나의 <number of=\"TooltipManaRestore\" unit=\"%\">12%</number></scaleMana>를 회복합니다. <number of=\"SpeedStackDuration\">20</number>초 동안 전투에서 벗어나 있으면 <speed>이동 속도가 <number of=\"TooltipMSPerStack\" unit=\"%\">24%</number></speed> 증가합니다. (최대 <number of=\"MaxSpeedStacks\">10</number>회 중첩)<br><br><font color='#FF9900'>정령</font>은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 <font color='#FF9900'>정령</font>을 소모해 <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% 주문력)</number>+<font color='#cccc00'>고대의 종</font> <number of=\"TooltipChimeDamageCheckpoint\">3</number>개당 <number of=\"DamagePerCheckpoint\">6</number>에 해당하는 마법 피해</magicDamage>를 추가로 입히며 수집한 <font color='#cccc00'>고대의 종</font>에 비례해 추가 효과를 적용합니다."
+                },
+                "BRAWL": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바드가 맵에서 무작위로 고대의 종을 끌어모읍니다. 바드가 고대의 종 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 최대 마나의 12%를 회복합니다. 20초 동안 전투에서 벗어나 있으면 이동 속도가 24% 증가합니다. (최대 10회 중첩)\n정령은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 정령을 소모해 30 (+50% 주문력)+고대의 종 5개당 6에 해당하는 마법 피해를 추가로 입히며 수집한 고대의 종에 비례해 추가 효과를 적용합니다.",
+                    "markup": "바드가 맵에서 무작위로 <font color='#cccc00'>고대의 종</font>을 끌어모읍니다. 바드가 <font color='#cccc00'>고대의 종</font> 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 <scaleMana>최대 마나의 <number of=\"TooltipManaRestore\" unit=\"%\">12%</number></scaleMana>를 회복합니다. <number of=\"SpeedStackDuration\">20</number>초 동안 전투에서 벗어나 있으면 <speed>이동 속도가 <number of=\"TooltipMSPerStack\" unit=\"%\">24%</number></speed> 증가합니다. (최대 <number of=\"MaxSpeedStacks\">10</number>회 중첩)<br><br><font color='#FF9900'>정령</font>은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 <font color='#FF9900'>정령</font>을 소모해 <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% 주문력)</number>+<font color='#cccc00'>고대의 종</font> <number of=\"TooltipChimeDamageCheckpoint\">5</number>개당 <number of=\"DamagePerCheckpoint\">6</number>에 해당하는 마법 피해</magicDamage>를 추가로 입히며 수집한 <font color='#cccc00'>고대의 종</font>에 비례해 추가 효과를 적용합니다."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바드가 맵에서 무작위로 고대의 종을 끌어모읍니다. 바드가 고대의 종 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 최대 마나의 12%를 회복합니다. 20초 동안 전투에서 벗어나 있으면 이동 속도가 24% 증가합니다. (최대 10회 중첩)\n정령은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 정령을 소모해 30 (+50% 주문력)+고대의 종 5개당 6에 해당하는 마법 피해를 추가로 입히며 수집한 고대의 종에 비례해 추가 효과를 적용합니다.",
+                    "markup": "바드가 맵에서 무작위로 <font color='#cccc00'>고대의 종</font>을 끌어모읍니다. 바드가 <font color='#cccc00'>고대의 종</font> 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 <scaleMana>최대 마나의 <number of=\"TooltipManaRestore\" unit=\"%\">12%</number></scaleMana>를 회복합니다. <number of=\"SpeedStackDuration\">20</number>초 동안 전투에서 벗어나 있으면 <speed>이동 속도가 <number of=\"TooltipMSPerStack\" unit=\"%\">24%</number></speed> 증가합니다. (최대 <number of=\"MaxSpeedStacks\">10</number>회 중첩)<br><br><font color='#FF9900'>정령</font>은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 <font color='#FF9900'>정령</font>을 소모해 <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% 주문력)</number>+<font color='#cccc00'>고대의 종</font> <number of=\"TooltipChimeDamageCheckpoint\">5</number>개당 <number of=\"DamagePerCheckpoint\">6</number>에 해당하는 마법 피해</magicDamage>를 추가로 입히며 수집한 <font color='#cccc00'>고대의 종</font>에 비례해 추가 효과를 적용합니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseMeepSpawnCD": [
+                            5
+                        ],
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "DamagePerCheckpoint": [
+                            10
+                        ],
+                        "MeepAPRatio": [
+                            0.67
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+67% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "67% 주문력",
+                                    "values": [
+                                        0.67
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바드가 맵에서 무작위로 고대의 종을 끌어모읍니다. 바드가 고대의 종 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 최대 마나의 12%를 회복합니다. 20초 동안 전투에서 벗어나 있으면 이동 속도가 24% 증가합니다. (최대 10회 중첩)\n정령은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 정령을 소모해 30 (+67% 주문력)+고대의 종 3개당 10에 해당하는 마법 피해를 추가로 입히며 수집한 고대의 종에 비례해 추가 효과를 적용합니다.",
+                    "markup": "바드가 맵에서 무작위로 <font color='#cccc00'>고대의 종</font>을 끌어모읍니다. 바드가 <font color='#cccc00'>고대의 종</font> 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 <scaleMana>최대 마나의 <number of=\"TooltipManaRestore\" unit=\"%\">12%</number></scaleMana>를 회복합니다. <number of=\"SpeedStackDuration\">20</number>초 동안 전투에서 벗어나 있으면 <speed>이동 속도가 <number of=\"TooltipMSPerStack\" unit=\"%\">24%</number></speed> 증가합니다. (최대 <number of=\"MaxSpeedStacks\">10</number>회 중첩)<br><br><font color='#FF9900'>정령</font>은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 <font color='#FF9900'>정령</font>을 소모해 <magicDamage><number of=\"MeepDamageNoChime\">30 (+67% 주문력)</number>+<font color='#cccc00'>고대의 종</font> <number of=\"TooltipChimeDamageCheckpoint\">3</number>개당 <number of=\"DamagePerCheckpoint\">10</number>에 해당하는 마법 피해</magicDamage>를 추가로 입히며 수집한 <font color='#cccc00'>고대의 종</font>에 비례해 추가 효과를 적용합니다."
+                },
+                "URF": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바드가 맵에서 무작위로 고대의 종을 끌어모읍니다. 바드가 고대의 종 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 최대 마나의 12%를 회복합니다. 20초 동안 전투에서 벗어나 있으면 이동 속도가 24% 증가합니다. (최대 10회 중첩)\n정령은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 정령을 소모해 30 (+40% 주문력)+고대의 종 2개당 6에 해당하는 마법 피해를 추가로 입히며 수집한 고대의 종에 비례해 추가 효과를 적용합니다.",
+                    "markup": "바드가 맵에서 무작위로 <font color='#cccc00'>고대의 종</font>을 끌어모읍니다. 바드가 <font color='#cccc00'>고대의 종</font> 근처로 이동하면 종을 모으며 경험치가 @f1@ 증가하고 <scaleMana>최대 마나의 <number of=\"TooltipManaRestore\" unit=\"%\">12%</number></scaleMana>를 회복합니다. <number of=\"SpeedStackDuration\">20</number>초 동안 전투에서 벗어나 있으면 <speed>이동 속도가 <number of=\"TooltipMSPerStack\" unit=\"%\">24%</number></speed> 증가합니다. (최대 <number of=\"MaxSpeedStacks\">10</number>회 중첩)<br><br><font color='#FF9900'>정령</font>은 @f5@초마다 생성되며 최대 @f4@마리까지 생성됩니다. 바드의 기본 공격은 <font color='#FF9900'>정령</font>을 소모해 <magicDamage><number of=\"MeepDamageNoChime\">30 (+40% 주문력)</number>+<font color='#cccc00'>고대의 종</font> <number of=\"TooltipChimeDamageCheckpoint\">2</number>개당 <number of=\"DamagePerCheckpoint\">6</number>에 해당하는 마법 피해</magicDamage>를 추가로 입히며 수집한 <font color='#cccc00'>고대의 종</font>에 비례해 추가 효과를 적용합니다."
+                }
+            },
+            "live": [
+                "f1",
+                "f5",
+                "f4",
+                "f2"
+            ],
+            "missiles": [
+                {
+                    "spell": "BardPChimePickupLinesMissile",
+                    "movement": "time",
+                    "travelTime": 0.25,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "BardPSpiritMissile",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "BardQ",
+            "name": "우주의 결속",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "range": [
+                25000
+            ],
+            "summary": "바드가 투사체를 발사하여, 처음 적중하는 적을 둔화시키고 관통합니다. 관통한 후 벽을 맞히면 처음 적중한 적을 기절시킵니다. 관통 후 다른 적에게 적중하면 두 대상을 모두 기절시킵니다.",
+            "description": "바드가 에너지 광선을 직선으로 발사해 처음 적중하는 적 둘에게 80/125/170/215/260 (+100% 주문력)의 마법 피해를 입힙니다. 처음 적중한 대상은 1/1.2/1.4/1.6/1.8초간 60% 둔화됩니다.\n광선이 두 번째 대상이나 벽을 맞히면 적중당한 모든 적이 1/1.2/1.4/1.6/1.8초간 기절합니다.",
+            "markup": "바드가 에너지 광선을 직선으로 발사해 처음 적중하는 적 둘에게 <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 처음 적중한 대상은 <number of=\"SlowDuration\">1/1.2/1.4/1.6/1.8</number>초간 <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> <status>둔화</status>됩니다.<br><br>광선이 두 번째 대상이나 벽을 맞히면 적중당한 모든 적이 <number of=\"StunDuration\">1/1.2/1.4/1.6/1.8</number>초간 <status>기절</status>합니다.<br>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "둔화 지속시간",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "기절 지속시간",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ],
+                "StunDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "바드가 에너지 광선을 직선으로 발사해 처음 적중하는 적 둘에게 80/125/170/215/260 (+100% 주문력)의 마법 피해를 입힙니다. 처음 적중한 대상은 1.6/1.7/1.8/1.9/2초간 60% 둔화됩니다.\n광선이 두 번째 대상이나 벽을 맞히면 적중당한 모든 적이 1.6/1.7/1.8/1.9/2초간 기절합니다.",
+                    "markup": "바드가 에너지 광선을 직선으로 발사해 처음 적중하는 적 둘에게 <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 처음 적중한 대상은 <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number>초간 <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> <status>둔화</status>됩니다.<br><br>광선이 두 번째 대상이나 벽을 맞히면 적중당한 모든 적이 <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number>초간 <status>기절</status>합니다.<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "바드가 에너지 광선을 직선으로 발사해 처음 적중하는 적 둘에게 80/125/170/215/260 (+100% 주문력)의 마법 피해를 입힙니다. 처음 적중한 대상은 1.6/1.7/1.8/1.9/2초간 60% 둔화됩니다.\n광선이 두 번째 대상이나 벽을 맞히면 적중당한 모든 적이 1.6/1.7/1.8/1.9/2초간 기절합니다.",
+                    "markup": "바드가 에너지 광선을 직선으로 발사해 처음 적중하는 적 둘에게 <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 처음 적중한 대상은 <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number>초간 <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> <status>둔화</status>됩니다.<br><br>광선이 두 번째 대상이나 벽을 맞히면 적중당한 모든 적이 <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number>초간 <status>기절</status>합니다.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BardQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "BardQMissile2",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BardW",
+            "name": "수호자의 성소",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_w.png",
+            "ranks": 5,
+            "cost": [
+                70
+            ],
+            "costText": "70 마나",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18
+            ],
+            "range": [
+                800
+            ],
+            "summary": "짧은 시간 동안 치유력이 증가하는 체력 회복 성소를 드러냅니다. 성소는 처음 발을 들이는 아군을 치유하고 속도를 높인 후 사라집니다.",
+            "description": "바드가 체력 회복 성소를 생성해, 처음 들어온 아군에게 1.5초에 걸쳐 사라지는 20/22.5/25/27.5/30% (+6% / 100 주문력)의 이동 속도를 부여하고 최소 25/50/75/100/125 (+40% 주문력)의 체력을 회복시킵니다. 성소의 체력 회복 효과는 점차 증가해, 5초 이후에는 최대 50/87.5/125/162.5/200 (+70% 주문력)의 체력을 회복시킬 수 있습니다.\n바드는 한 번에 최대 3개의 성소를 세울 수 있습니다. 성소는 적 챔피언이 들어오면 파괴됩니다.\n이 스킬은 2회까지 충전됩니다.\n현재 활성화된 성소: @f1@ / @f2@",
+            "markup": "바드가 체력 회복 성소를 생성해, 처음 들어온 아군에게 <number of=\"MoveSpeed_Duration\">1.5</number>초에 걸쳐 사라지는 <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 주문력)</number>의 이동 속도</speed>를 부여하고 최소 <healing><number of=\"InitialHeal\">25/50/75/100/125 (+40% 주문력)</number>의 체력</healing>을 회복시킵니다. 성소의 체력 회복 효과는 점차 증가해, <number of=\"ChargeupTime\">5</number>초 이후에는 최대 <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+70% 주문력)</number>의 체력</healing>을 회복시킬 수 있습니다.<br><br>바드는 한 번에 최대 <number of=\"MaxPacks\">3</number>개의 성소를 세울 수 있습니다. 성소는 적 챔피언이 들어오면 파괴됩니다.<br><br>이 스킬은 <number of=\"Ammo_Limit\">2</number>회까지 충전됩니다.<br><br>현재 활성화된 성소: @f1@ / @f2@",
+            "levelUp": [
+                {
+                    "name": "기본 회복량",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "최대 회복량",
+                    "text": "50/87.5/125/162.5/200"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio_Max": [
+                    0.7
+                ],
+                "APRatio_Min": [
+                    0.4
+                ],
+                "Ammo_Cooldown": [
+                    18
+                ],
+                "Ammo_Limit": [
+                    2
+                ],
+                "ChargeupTime": [
+                    5
+                ],
+                "HealingMult": [
+                    1
+                ],
+                "MaxPacks": [
+                    3
+                ],
+                "MaximumHeal": [
+                    50,
+                    87.5,
+                    125,
+                    162.5,
+                    200
+                ],
+                "MinimumHeal": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "MoveSpeed_Base": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeed_Duration": [
+                    1.5
+                ],
+                "MoveSpeed_Ratio": [
+                    0.0006
+                ]
+            },
+            "formulas": {
+                "Calc_MoveSpeed": {
+                    "text": "20/22.5/25/27.5/30% (+6% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.225,
+                                0.25,
+                                0.275,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 주문력",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "InitialHeal": {
+                    "text": "25/50/75/100/125 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxHeal": {
+                    "text": "50/87.5/125/162.5/200 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                87.5,
+                                125,
+                                162.5,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 주문력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 주문력",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바드가 체력 회복 성소를 생성해, 처음 들어온 아군에게 1.5초에 걸쳐 사라지는 20/22.5/25/27.5/30% (+6% / 100 주문력)의 이동 속도를 부여하고 최소 25/50/75/100/125 (+60% 주문력)의 체력을 회복시킵니다. 성소의 체력 회복 효과는 점차 증가해, 5초 이후에는 최대 50/87.5/125/162.5/200 (+90% 주문력)의 체력을 회복시킬 수 있습니다.\n바드는 한 번에 최대 3개의 성소를 세울 수 있습니다. 성소는 적 챔피언이 들어오면 파괴됩니다.\n이 스킬은 2회까지 충전됩니다.\n현재 활성화된 성소: @f1@ / @f2@",
+                    "markup": "바드가 체력 회복 성소를 생성해, 처음 들어온 아군에게 <number of=\"MoveSpeed_Duration\">1.5</number>초에 걸쳐 사라지는 <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 주문력)</number>의 이동 속도</speed>를 부여하고 최소 <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% 주문력)</number>의 체력</healing>을 회복시킵니다. 성소의 체력 회복 효과는 점차 증가해, <number of=\"ChargeupTime\">5</number>초 이후에는 최대 <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% 주문력)</number>의 체력</healing>을 회복시킬 수 있습니다.<br><br>바드는 한 번에 최대 <number of=\"MaxPacks\">3</number>개의 성소를 세울 수 있습니다. 성소는 적 챔피언이 들어오면 파괴됩니다.<br><br>이 스킬은 <number of=\"Ammo_Limit\">2</number>회까지 충전됩니다.<br><br>현재 활성화된 성소: @f1@ / @f2@"
+                },
+                "CHERRY": {
+                    "values": {
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "ChargeupTime": [
+                            2.5
+                        ],
+                        "HealingMult": [
+                            2
+                        ],
+                        "MaxPacks": [
+                            33
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.0008
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "20/22.5/25/27.5/30% (+8% / 100 주문력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.225,
+                                        0.25,
+                                        0.275,
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 주문력",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "50/100/150/200/250 (+80% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 주문력",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "100/175/250/325/400 (+140% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        175,
+                                        250,
+                                        325,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% 주문력",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바드가 체력 회복 성소를 생성해, 처음 들어온 아군에게 1.5초에 걸쳐 사라지는 20/22.5/25/27.5/30% (+8% / 100 주문력)의 이동 속도를 부여하고 최소 50/100/150/200/250 (+80% 주문력)의 체력을 회복시킵니다. 성소의 체력 회복 효과는 점차 증가해, 2.5초 이후에는 최대 100/175/250/325/400 (+140% 주문력)의 체력을 회복시킬 수 있습니다.\n바드는 한 번에 최대 33개의 성소를 세울 수 있습니다. 성소는 적 챔피언이 들어오면 파괴됩니다.\n이 스킬은 2회까지 충전됩니다.\n현재 활성화된 성소: @f1@ / @f2@",
+                    "markup": "바드가 체력 회복 성소를 생성해, 처음 들어온 아군에게 <number of=\"MoveSpeed_Duration\">1.5</number>초에 걸쳐 사라지는 <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+8% / 100 주문력)</number>의 이동 속도</speed>를 부여하고 최소 <healing><number of=\"InitialHeal\">50/100/150/200/250 (+80% 주문력)</number>의 체력</healing>을 회복시킵니다. 성소의 체력 회복 효과는 점차 증가해, <number of=\"ChargeupTime\">2.5</number>초 이후에는 최대 <healing><number of=\"MaxHeal\">100/175/250/325/400 (+140% 주문력)</number>의 체력</healing>을 회복시킬 수 있습니다.<br><br>바드는 한 번에 최대 <number of=\"MaxPacks\">33</number>개의 성소를 세울 수 있습니다. 성소는 적 챔피언이 들어오면 파괴됩니다.<br><br>이 스킬은 <number of=\"Ammo_Limit\">2</number>회까지 충전됩니다.<br><br>현재 활성화된 성소: @f1@ / @f2@"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "MoveSpeed_Base": [
+                            0.25,
+                            0.275,
+                            0.3,
+                            0.325,
+                            0.35
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.00075
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "25/27.5/30/32.5/35% (+7.5% / 100 주문력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7.5% / 100 주문력",
+                                    "values": [
+                                        0.00075
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 주문력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 주문력",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바드가 체력 회복 성소를 생성해, 처음 들어온 아군에게 1.5초에 걸쳐 사라지는 25/27.5/30/32.5/35% (+7.5% / 100 주문력)의 이동 속도를 부여하고 최소 25/50/75/100/125 (+60% 주문력)의 체력을 회복시킵니다. 성소의 체력 회복 효과는 점차 증가해, 5초 이후에는 최대 50/87.5/125/162.5/200 (+90% 주문력)의 체력을 회복시킬 수 있습니다.\n바드는 한 번에 최대 3개의 성소를 세울 수 있습니다. 성소는 적 챔피언이 들어오면 파괴됩니다.\n이 스킬은 2회까지 충전됩니다.\n현재 활성화된 성소: @f1@ / @f2@",
+                    "markup": "바드가 체력 회복 성소를 생성해, 처음 들어온 아군에게 <number of=\"MoveSpeed_Duration\">1.5</number>초에 걸쳐 사라지는 <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+7.5% / 100 주문력)</number>의 이동 속도</speed>를 부여하고 최소 <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% 주문력)</number>의 체력</healing>을 회복시킵니다. 성소의 체력 회복 효과는 점차 증가해, <number of=\"ChargeupTime\">5</number>초 이후에는 최대 <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% 주문력)</number>의 체력</healing>을 회복시킬 수 있습니다.<br><br>바드는 한 번에 최대 <number of=\"MaxPacks\">3</number>개의 성소를 세울 수 있습니다. 성소는 적 챔피언이 들어오면 파괴됩니다.<br><br>이 스킬은 <number of=\"Ammo_Limit\">2</number>회까지 충전됩니다.<br><br>현재 활성화된 성소: @f1@ / @f2@"
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BardE",
+            "name": "신비한 차원문",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 마나",
+            "range": [
+                900
+            ],
+            "summary": "바드가 근처 지형지물에 차원문을 엽니다. 아군과 적 챔피언이 모두 이 차원문을 이용해 정해진 방향으로 해당 지형지물을 통과할 수 있습니다.",
+            "description": "바드가 지형을 통과하는 일방통행 차원문을 10초 동안 엽니다. 모든 챔피언은 입구 근처에서 차원문으로 이동하여 들어갈 수 있습니다.",
+            "details": "아군이 적보다 33% 빠르게 이동합니다.",
+            "markup": "바드가 지형을 통과하는 일방통행 차원문을 <number of=\"DoorDuration\">10</number>초 동안 엽니다. 모든 챔피언은 입구 근처에서 차원문으로 이동하여 들어갈 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseTravelSpeed": [
+                    900
+                ],
+                "DoorDuration": [
+                    10
+                ],
+                "FriendlyMovementBonusPercentage": [
+                    33
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "FriendlyMovementBonusPercentage": [
+                            50
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "terrainLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BardR",
+            "name": "운명의 소용돌이",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                3400
+            ],
+            "summary": "바드가 목표 지점에 영적 에너지를 발사하여 잠시 동안 모든 유닛과 포탑을 정지시킵니다.",
+            "description": "바드가 지정한 지역에 마법의 보호 에너지를 던집니다. 적중한 모든 유닛과 구조물은 2.5초 동안 경직 상태가 됩니다.",
+            "details": "경직 상태에 빠진 유닛은 움직이거나 행동할 수 없으며 대상으로 지정할 수 없는 무적 상태가 됩니다.",
+            "markup": "바드가 지정한 지역에 마법의 보호 에너지를 던집니다. 적중한 모든 유닛과 구조물은 <number of=\"RStasisDuration\">2.5</number>초 동안 경직 상태가 됩니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "RStasisDuration": [
+                    2.5
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BardRMissileFixedTravelTime",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange1",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange2",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange3",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange4",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange5",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3400
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "군중 제어",
+        "기동력"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02089
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BardBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BardCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

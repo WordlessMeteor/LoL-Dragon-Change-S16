@@ -1,0 +1,1001 @@
+{
+    "id": 518,
+    "alias": "Neeko",
+    "name": "Neeko",
+    "title": "the Curious Chameleon",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/518.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21,
+        "armorPerLevel": 5.2,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.7,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 65,
+        "health": 610,
+        "healthPerLevel": 104,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 450,
+        "manaPerLevel": 30,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 300,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NeekoPassive",
+            "name": "Inherent Glamour",
+            "icon": "game/assets/characters/neeko/hud/icons2d/neeko_p.png",
+            "ranks": 1,
+            "summary": "Neeko can look like an ally champion or as other units on the map. Receiving immobilizing crowd control, casting damaging spells, damaging enemy towers as a non-champion, or your disguise taking damage equal to its healthbar breaks the disguise.",
+            "description": "Neeko can disguise herself as other units on the map. At any time she can disguise as an allied champion, or Neeko can stand next to any allied or neutral unit to store their Sho'ma and be able to transform into it. Your disguise will break upon receiving immobilizing crowd control, casting a damaging spell, damaging enemy towers as a non-champion, or your disguise taking damage equal to its healthbar.\nNeeko gains many of the properties of the units she turns into, negative and positive.",
+            "markup": "Neeko can disguise herself as other units on the map. At any time she can disguise as an allied champion, or Neeko can stand next to any allied or neutral unit to store their Sho'ma and be able to transform into it. Your disguise will break upon receiving <status>immobilizing crowd control</status>, casting a damaging spell, damaging enemy towers as a non-champion, or your disguise taking damage equal to its healthbar. <br><br><rules>Neeko gains many of the properties of the units she turns into, negative and positive.</rules>",
+            "values": {
+                "ChargeTime": [
+                    2
+                ],
+                "MagicPen": [
+                    0.2
+                ],
+                "MagicPenDuration": [
+                    4
+                ],
+                "PassiveCooldown": [
+                    6
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NeekoQ",
+            "name": "Blooming Burst",
+            "icon": "game/assets/characters/neeko/hud/icons2d/neeko_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Neeko throws a seed dealing magic damage. The seed blooms again on hitting champions or killing units.",
+            "description": "Neeko throws a seed that blooms to deal 60/110/160/210/260 (+60% AP) magic damage. If it kills a unit or hits a champion or large monster, it will bloom again, dealing 35/60/85/110/135 (+25% AP) magic damage. Max 2 extra blooms.",
+            "details": "Each bloom deals an additional 35/50/65/80/95 magic damage to monsters.",
+            "markup": "Neeko throws a seed that blooms to deal <magicDamage><number of=\"ExplosionDamage\">60/110/160/210/260 (+60% AP)</number> magic damage</magicDamage>. If it kills a unit or hits a champion or large monster, it will bloom again, dealing <magicDamage><number of=\"SecondDamage\">35/60/85/110/135 (+25% AP)</number> magic damage</magicDamage>. Max 2 extra blooms.",
+            "levelUp": [
+                {
+                    "name": "Initial Damage",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Explosion Damage",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Bonus Monster Damage",
+                    "text": "35/50/65/80/95"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "MonsterBonus": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "RepeatDelay": [
+                    0.75
+                ],
+                "SecondaryDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "SlowAmount": [
+                    40
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "ZoneDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "60/110/160/210/260 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SecondDamage": {
+                    "text": "35/60/85/110/135 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondaryDamage": [
+                            75,
+                            100,
+                            125,
+                            150,
+                            175
+                        ],
+                        "ZoneDamage": [
+                            90,
+                            140,
+                            190,
+                            240,
+                            290
+                        ]
+                    },
+                    "formulas": {
+                        "ExplosionDamage": {
+                            "text": "90/140/190/240/290 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        140,
+                                        190,
+                                        240,
+                                        290
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondDamage": {
+                            "text": "75/100/125/150/175 (+25% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% AP",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Neeko throws a seed that blooms to deal 90/140/190/240/290 (+60% AP) magic damage. If it kills a unit or hits a champion or large monster, it will bloom again, dealing 75/100/125/150/175 (+25% AP) magic damage. Max 2 extra blooms.",
+                    "markup": "Neeko throws a seed that blooms to deal <magicDamage><number of=\"ExplosionDamage\">90/140/190/240/290 (+60% AP)</number> magic damage</magicDamage>. If it kills a unit or hits a champion or large monster, it will bloom again, dealing <magicDamage><number of=\"SecondDamage\">75/100/125/150/175 (+25% AP)</number> magic damage</magicDamage>. Max 2 extra blooms."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NeekoQ",
+                    "speed": 2000,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NeekoW",
+            "name": "Shapesplitter",
+            "icon": "game/assets/characters/neeko/hud/icons2d/neeko_w.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "costText": "No Cost",
+            "range": [
+                900
+            ],
+            "summary": "Neeko passively deals bonus magic damage every third attack, briefly increasing her move speed. Neeko can activate to send a clone in a direction and recast to change the direction of the clone.",
+            "description": "Passive: Every 3rd Attack deals an additional 30/65/100/135/170 (+60% AP) (+30% bonus AD) bonus magic damage and increases Neeko's Move Speed by 10/17.5/25/32.5/40% for 1 second.\nActive: Neeko becomes invisible for 0.5 seconds and projects a clone that lasts 3 seconds. Neeko and the clone gain 20/25/30/35/40% Move Speed for 3 seconds.\nThe clone can be controlled using the Move Pet Click hotkey or by Recasting this Ability.\nThe clone mirrors her spellcasts, emotes, and recall.",
+            "details": "The clone is untargetable while stealthed.\nEmpowered Attacks deal 75 bonus magic damage to monsters.",
+            "markup": "<passive>Passive:</passive> Every 3rd Attack deals an additional <magicDamage><number of=\"PassiveBonusDamageCalc\">30/65/100/135/170 (+60% AP) (+30% bonus AD)</number> bonus magic damage</magicDamage> and increases Neeko's <speed>Move Speed by <number of=\"PassiveHaste\" unit=\"%\">10/17.5/25/32.5/40%</number></speed> for <number of=\"PassiveHasteDuration\">1</number> second.<br><br><active>Active:</active> Neeko becomes <keywordStealth>invisible</keywordStealth> for <number of=\"StealthDuration\">0.5</number> seconds and projects a clone that lasts <number of=\"CloneDuration\">3</number> seconds. Neeko and the clone gain <speed><number of=\"Haste\" unit=\"%\">20/25/30/35/40%</number> Move Speed</speed> for <number of=\"HasteDuration\">3</number> seconds. <br><br><rules>The clone can be controlled using the Move Pet Click hotkey or by <recast>Recasting</recast> this Ability.<br>The clone mirrors her spellcasts, emotes, and recall.</rules>",
+            "levelUp": [
+                {
+                    "name": "Passive Damage",
+                    "text": "30/65/100/135/170"
+                },
+                {
+                    "name": "Active Move Speed",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Passive Move Speed",
+                    "text": "10/17.5/25/32.5/40%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "CloneDamageTimer": [
+                    0.75
+                ],
+                "CloneDuration": [
+                    3
+                ],
+                "Haste": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "HasteDuration": [
+                    3
+                ],
+                "MonsterBonus": [
+                    75
+                ],
+                "PassiveDamage": [
+                    30,
+                    65,
+                    100,
+                    135,
+                    170
+                ],
+                "PassiveHaste": [
+                    10,
+                    17.5,
+                    25,
+                    32.5,
+                    40
+                ],
+                "PassiveHasteDuration": [
+                    1
+                ],
+                "StealthDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PassiveBonusDamageCalc": {
+                    "text": "30/65/100/135/170 (+60% AP) (+30% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                65,
+                                100,
+                                135,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% bonus AD",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "PassiveDamage": [
+                            70,
+                            105,
+                            140,
+                            175,
+                            210
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveBonusDamageCalc": {
+                            "text": "70/105/140/175/210 (+70% AP) (+30% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        105,
+                                        140,
+                                        175,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "30% bonus AD",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive: Every 3rd Attack deals an additional 70/105/140/175/210 (+70% AP) (+30% bonus AD) bonus magic damage and increases Neeko's Move Speed by 10/17.5/25/32.5/40% for 1 second.\nActive: Neeko becomes invisible for 0.5 seconds and projects a clone that lasts 3 seconds. Neeko and the clone gain 20/25/30/35/40% Move Speed for 3 seconds.\nThe clone can be controlled using the Move Pet Click hotkey or by Recasting this Ability.\nThe clone mirrors her spellcasts, emotes, and recall.",
+                    "markup": "<passive>Passive:</passive> Every 3rd Attack deals an additional <magicDamage><number of=\"PassiveBonusDamageCalc\">70/105/140/175/210 (+70% AP) (+30% bonus AD)</number> bonus magic damage</magicDamage> and increases Neeko's <speed>Move Speed by <number of=\"PassiveHaste\" unit=\"%\">10/17.5/25/32.5/40%</number></speed> for <number of=\"PassiveHasteDuration\">1</number> second.<br><br><active>Active:</active> Neeko becomes <keywordStealth>invisible</keywordStealth> for <number of=\"StealthDuration\">0.5</number> seconds and projects a clone that lasts <number of=\"CloneDuration\">3</number> seconds. Neeko and the clone gain <speed><number of=\"Haste\" unit=\"%\">20/25/30/35/40%</number> Move Speed</speed> for <number of=\"HasteDuration\">3</number> seconds. <br><br><rules>The clone can be controlled using the Move Pet Click hotkey or by <recast>Recasting</recast> this Ability.<br>The clone mirrors her spellcasts, emotes, and recall.</rules>"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "NeekoW2",
+                    "name": "Shapesplitter",
+                    "icon": "game/assets/characters/neeko/hud/icons2d/neeko_w2.png",
+                    "ranks": 5,
+                    "costText": "No Cost",
+                    "range": [
+                        10000
+                    ],
+                    "summary": "Neeko passively deals bonus magic damage every third attack, briefly increasing her move speed. Neeko can activate to send a clone in a direction and recast to change the direction of the clone.",
+                    "description": "Activate to command Neeko's clone to walk to target location.",
+                    "values": {
+                        "CloneDamageTimer": [
+                            0.75
+                        ],
+                        "CloneDuration": [
+                            3
+                        ],
+                        "Haste": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "HasteDuration": [
+                            3
+                        ],
+                        "PassiveDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ],
+                        "PassiveHaste": [
+                            10,
+                            17.5,
+                            25,
+                            32.5,
+                            40
+                        ],
+                        "PassiveHasteDuration": [
+                            1
+                        ],
+                        "StealthDuration": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveBonusDamageCalc": {
+                            "text": "50/80/110/140/170 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "NeekoWPassiveMissile",
+                            "speed": 3000,
+                            "castRange": [
+                                1500
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NeekoWPassiveMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NeekoE",
+            "name": "Tangle-Barbs",
+            "icon": "game/assets/characters/neeko/hud/icons2d/neeko_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Neeko slings a tangle that damages and roots everything it passes through. If the tangle kills an enemy or passes through a champion, it becomes larger, faster, and roots for longer.",
+            "description": "Neeko slings a tangle that deals 80/115/150/185/220 (+65% AP) magic damage and Roots for 0.9/1.1/1.3/1.5/1.7 seconds.\nThe tangle becomes empowered after hitting an enemy, growing larger, moving faster, and Rooting for 2/2.25/2.5/2.75/3 seconds.",
+            "markup": "Neeko slings a tangle that deals <magicDamage><number of=\"BaseDamage\">80/115/150/185/220 (+65% AP)</number> magic damage</magicDamage> and <status>Roots</status> for <number of=\"MinRootDuration\">0.9/1.1/1.3/1.5/1.7</number> seconds.<br><br>The tangle becomes empowered after hitting an enemy, growing larger, moving faster, and <status>Rooting</status> for <number of=\"MaxRootDuration\">2/2.25/2.5/2.75/3</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Minimum Root Duration",
+                    "text": "0.9/1.1/1.3/1.5/1.7"
+                },
+                {
+                    "name": "Empowered Root Duration",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseRootDuration": [
+                    0.5
+                ],
+                "Damage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "EmpoweredSpeed": [
+                    200
+                ],
+                "EmpoweredWidth": [
+                    100
+                ],
+                "MaxRootDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "MinRootDuration": [
+                    0.9,
+                    1.1,
+                    1.3,
+                    1.5,
+                    1.7
+                ],
+                "TargetsRequiredForMaxValue": [
+                    2
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/115/150/185/220 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MinRootDuration": [
+                            1,
+                            1.2,
+                            1.4,
+                            1.6,
+                            1.8
+                        ]
+                    },
+                    "description": "Neeko slings a tangle that deals 80/115/150/185/220 (+65% AP) magic damage and Roots for 1/1.2/1.4/1.6/1.8 seconds.\nThe tangle becomes empowered after hitting an enemy, growing larger, moving faster, and Rooting for 2/2.25/2.5/2.75/3 seconds.",
+                    "markup": "Neeko slings a tangle that deals <magicDamage><number of=\"BaseDamage\">80/115/150/185/220 (+65% AP)</number> magic damage</magicDamage> and <status>Roots</status> for <number of=\"MinRootDuration\">1/1.2/1.4/1.6/1.8</number> seconds.<br><br>The tangle becomes empowered after hitting an enemy, growing larger, moving faster, and <status>Rooting</status> for <number of=\"MaxRootDuration\">2/2.25/2.5/2.75/3</number> seconds."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NeekoE",
+                    "speed": 1300,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NeekoR",
+            "name": "Pop Blossom",
+            "icon": "game/assets/characters/neeko/hud/icons2d/neeko_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "After a short preparation, Neeko leaps into the air, knocking up all nearby enemies. Upon landing, nearby enemies are damaged and stunned. The preparation is hidden if Neeko is disguised.",
+            "description": "After a delay Neeko leaps into the air, Knocking Up all nearby enemies for 0.6 seconds. She then crashes down, dealing 150/350/550 (+120% AP) magic damage to all nearby enemies and Stunning them for 0.75 seconds.\nThis Ability can be prepared in secret if Neeko is disguised. 0.5 seconds after casting this ability Neeko breaks her disguise.",
+            "markup": "After a delay Neeko leaps into the air, <status>Knocking Up</status> all nearby enemies for <number of=\"DelayUntilExplosion\">0.6</number> seconds. She then crashes down, dealing <magicDamage><number of=\"TotalDamage\">150/350/550 (+120% AP)</number> magic damage</magicDamage> to all nearby enemies and <status>Stunning</status> them for <number of=\"StunDuration\">0.75</number> seconds.<br><br><rules>This Ability can be prepared in secret if Neeko is disguised. <number of=\"DelayBeforePassiveRemoval\">0.5</number> seconds after casting this ability Neeko breaks her disguise.</rules>",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "150/350/550"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    150,
+                    350,
+                    550
+                ],
+                "DelayBeforePassiveRemoval": [
+                    0.5
+                ],
+                "DelayUntilExplosion": [
+                    0.6
+                ],
+                "DelayUntilReveal": [
+                    1.25
+                ],
+                "Duration": [
+                    2.5
+                ],
+                "ShieldAmount": [
+                    75,
+                    100,
+                    125
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldPerChampion": [
+                    40,
+                    60,
+                    80
+                ],
+                "SlowAmount": [
+                    40
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "BaseShield": {
+                    "text": "75/100/125 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ShieldMultiplier": {
+                    "text": "40/60/80 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/350/550 (+120% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                350,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% AP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NeekoRIndicatorMis",
+                    "speed": 250000
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "AoE",
+        "Burst"
+    ],
+    "since": "8.24",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01132
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NeekoBasicAttack",
+            "probability": 1,
+            "castTime": 0.31,
+            "totalTime": 1.55,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "NeekoCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

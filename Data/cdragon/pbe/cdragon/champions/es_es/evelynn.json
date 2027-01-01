@@ -1,0 +1,1021 @@
+{
+    "id": 28,
+    "alias": "Evelynn",
+    "name": "Evelynn",
+    "title": "El Abrazo Agónico",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/28.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 642,
+        "healthPerLevel": 98,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 42,
+        "manaRegen": 1.622,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EvelynnPassive",
+            "name": "Sombra demoníaca",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_passive.png",
+            "ranks": 1,
+            "summary": "Cuando no está en combate, Evelynn entra en modo Sombra demoníaca. Sombra demoníaca cura a Evelynn cuando está baja de vida y le otorga camuflaje tras alcanzar el nivel 6.",
+            "description": "Evelynn se envuelve en su Sombra demoníaca tras 4 s sin atacar ni usar habilidades. Sombra demoníaca restaura 15–150 (Nivel 1–18) de vida por segundo mientras Evelynn tenga menos de 250–590 (Nivel 1–18) (+250% PH) de vida. A partir del nivel 6, también otorga Camuflaje.\nRecibir daño de campeones o torretas elimina Sombra demoníaca durante 1.5 s.",
+            "details": "No se puede ver a las unidades camufladas a no ser que un campeón enemigo entre en el radio de detección.",
+            "markup": "Evelynn se envuelve en su <keywordMajor>Sombra demoníaca</keywordMajor> tras <number of=\"DemonShadeTimer\">4</number> s sin atacar ni usar habilidades. <keywordMajor>Sombra demoníaca</keywordMajor> restaura <healing><number of=\"HealPerSecondTOOLTIP\">15–150 (Nivel 1–18)</number> de vida por segundo</healing> mientras Evelynn tenga menos de <healing><number of=\"HealingThresholdTOOLTIP\">250–590 (Nivel 1–18) (+250% PH)</number> de vida</healing>. A partir del nivel 6, también otorga <keywordStealth>Camuflaje</keywordStealth>.<br><br>Recibir daño de campeones o torretas elimina <keywordMajor>Sombra demoníaca</keywordMajor> durante <number of=\"StealthDropTimer\">1.5</number> s.",
+            "values": {
+                "DemonShadeTimer": [
+                    4
+                ],
+                "StealthDropTimer": [
+                    1.5
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HealPerSecondTOOLTIP": {
+                    "text": "15–150 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                22.9412,
+                                30.8824,
+                                38.8235,
+                                46.7647,
+                                54.7059,
+                                62.6471,
+                                70.5882,
+                                78.5294,
+                                86.4706,
+                                94.4118,
+                                102.353,
+                                110.294,
+                                118.235,
+                                126.176,
+                                134.118,
+                                142.059,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "HealingThresholdTOOLTIP": {
+                    "text": "250–590 (Nivel 1–18) (+250% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                270,
+                                290,
+                                310,
+                                330,
+                                350,
+                                370,
+                                390,
+                                410,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                550,
+                                570,
+                                590
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% PH",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EvelynnQ",
+            "name": "Púa de odio",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Maná",
+            "range": [
+                800
+            ],
+            "summary": "Evelynn golpea con su látigo e inflige daño a la primera unidad que alcanza. Después, Evelynn puede lanzar varias veces una línea de púas a los enemigos cercanos.",
+            "description": "Evelynn golpea con su látigo, inflige 25/30/35/40/45 (+25% PH) de daño mágico al primer enemigo golpeado y provoca que sus siguientes 3 ataques o habilidades contra esa unidad inflijan 15/25/35/45/55 (+25% PH) de daño mágico adicional. Evelynn puede reactivar la habilidad hasta 3 veces.\nReactivación: Evelynn lanza púas a través del enemigo más cercano e inflige 25/30/35/40/45 (+25% PH) de daño mágico a todos los enemigos golpeados.",
+            "details": "Los pinchos dan prioridad al objetivo al que está atacando Evelynn.",
+            "markup": "Evelynn golpea con su látigo, inflige <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% PH)</number> de daño mágico</magicDamage> al primer enemigo golpeado y provoca que sus siguientes 3 ataques o habilidades contra esa unidad inflijan <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% PH)</number> de daño mágico</magicDamage> adicional. Evelynn puede <recast>reactivar</recast> la habilidad hasta <number of=\"QStackCount\">3</number> veces.<br><br><recast>Reactivación:</recast> Evelynn lanza púas a través del enemigo más cercano e inflige <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% PH)</number> de daño mágico</magicDamage> a todos los enemigos golpeados.",
+            "levelUp": [
+                {
+                    "name": "Daño del látigo y de la púa",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Daño adicional",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BonusDamageAPRatio": [
+                    0.25
+                ],
+                "BonusDamageBase": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "CooldownRefund": [
+                    0.5
+                ],
+                "FakeCD": [
+                    4
+                ],
+                "HateSpikeAPRatio": [
+                    0.25
+                ],
+                "HateSpikeBaseDamage": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MissileBaseDamage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MonsterPercentRefund": [
+                    0
+                ],
+                "QStackCount": [
+                    3
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "25/30/35/40/45 (+25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "15/25/35/45/55 (+25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamageAPRatio": [
+                            0.4
+                        ],
+                        "BonusDamageBase": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "HateSpikeAPRatio": [
+                            0.35
+                        ],
+                        "HateSpikeBaseDamage": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "35/45/55/65/75 (+35% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% PH",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "20/30/40/50/60 (+40% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn golpea con su látigo, inflige 35/45/55/65/75 (+35% PH) de daño mágico al primer enemigo golpeado y provoca que sus siguientes 3 ataques o habilidades contra esa unidad inflijan 20/30/40/50/60 (+40% PH) de daño mágico adicional. Evelynn puede reactivar la habilidad hasta 3 veces.\nReactivación: Evelynn lanza púas a través del enemigo más cercano e inflige 35/45/55/65/75 (+35% PH) de daño mágico a todos los enemigos golpeados.",
+                    "markup": "Evelynn golpea con su látigo, inflige <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% PH)</number> de daño mágico</magicDamage> al primer enemigo golpeado y provoca que sus siguientes 3 ataques o habilidades contra esa unidad inflijan <magicDamage><number of=\"TotalBonusDamage\">20/30/40/50/60 (+40% PH)</number> de daño mágico</magicDamage> adicional. Evelynn puede <recast>reactivar</recast> la habilidad hasta <number of=\"QStackCount\">3</number> veces.<br><br><recast>Reactivación:</recast> Evelynn lanza púas a través del enemigo más cercano e inflige <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% PH)</number> de daño mágico</magicDamage> a todos los enemigos golpeados."
+                },
+                "URF": {
+                    "values": {
+                        "QStackCount": [
+                            10
+                        ]
+                    },
+                    "description": "Evelynn golpea con su látigo, inflige 25/30/35/40/45 (+25% PH) de daño mágico al primer enemigo golpeado y provoca que sus siguientes 3 ataques o habilidades contra esa unidad inflijan 15/25/35/45/55 (+25% PH) de daño mágico adicional. Evelynn puede reactivar la habilidad hasta 10 veces.\nReactivación: Evelynn lanza púas a través del enemigo más cercano e inflige 25/30/35/40/45 (+25% PH) de daño mágico a todos los enemigos golpeados.",
+                    "markup": "Evelynn golpea con su látigo, inflige <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% PH)</number> de daño mágico</magicDamage> al primer enemigo golpeado y provoca que sus siguientes 3 ataques o habilidades contra esa unidad inflijan <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% PH)</number> de daño mágico</magicDamage> adicional. Evelynn puede <recast>reactivar</recast> la habilidad hasta <number of=\"QStackCount\">10</number> veces.<br><br><recast>Reactivación:</recast> Evelynn lanza púas a través del enemigo más cercano e inflige <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% PH)</number> de daño mágico</magicDamage> a todos los enemigos golpeados."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "EvelynnQDebuffCircleMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "EvelynnQLineMissile",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 3000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EvelynnW",
+            "name": "Sed de lujuria",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "summary": "Evelynn maldice a su objetivo y provoca que, tras un breve lapso de tiempo, el próximo ataque o habilidad lo hechice y le reduzca la resistencia mágica.",
+            "description": "Evelynn marca a un campeón o monstruo durante 5 s. Si Evelynn golpea al objetivo con un ataque o una habilidad, consume la marca, recupera su coste y ralentiza al objetivo un 45% durante 0.75 s.\nSi la marca dura al menos 2,5 s, tendrá efectos adicionales al consumirse:\n• Contra campeones: Hechiza durante 1.25/1.5/1.75/2/2.25 s y reduce en un 35/37.5/40/42.5/45% la resistencia mágica durante 4 s.\n• Contra monstruos: Hechiza durante 3/3.25/3.5/3.75/4 s e inflige 250/300/350/400/450 (+60% PH) de daño mágico.",
+            "details": "Evelynn no pierde Sombra demoníaca al lanzar esta habilidad.",
+            "markup": "Evelynn marca a un campeón o monstruo durante 5 s. Si Evelynn golpea al objetivo con un ataque o una habilidad, consume la marca, recupera su coste y <status>ralentiza</status> al objetivo un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number> durante <number of=\"SlowDuration\">0.75</number> s.<br><br>Si la marca dura al menos 2,5 s, tendrá efectos adicionales al consumirse:<li>Contra campeones: <status>Hechiza</status> durante <number of=\"CharmDuration\">1.25/1.5/1.75/2/2.25</number> s y reduce en un <scaleMR><number of=\"MRShred\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number> la resistencia mágica</scaleMR> durante <number of=\"ShredDuration\">4</number> s.<li>Contra monstruos: <status>Hechiza</status> durante <number of=\"MonsterCharm\">3/3.25/3.5/3.75/4</number> s e inflige <magicDamage><number of=\"MonsterDamageTotalTOOLTIP\">250/300/350/400/450 (+60% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Duración de Hechizar",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Duración de Hechizar contra monstruos",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "Reducción de resistencia mágica",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Daño a monstruos",
+                    "text": "250/300/350/400/450"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Alcance",
+                    "text": "1200/1300/1400/1500/1600"
+                }
+            ],
+            "values": {
+                "ActualCD": [
+                    15,
+                    14,
+                    13,
+                    12,
+                    11
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CharmDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "MRShred": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MonsterCharm": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ],
+                "MonsterDamage": [
+                    250,
+                    300,
+                    350,
+                    400,
+                    450
+                ],
+                "MonsterExtraCharm": [
+                    2
+                ],
+                "NonCharmSlowDuration": [
+                    1.5
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowAmount": [
+                    0.45
+                ],
+                "SlowDuration": [
+                    0.75
+                ],
+                "SlowDuringCharm": [
+                    -0.45
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MonsterDamageTotalTOOLTIP": {
+                    "text": "250/300/350/400/450 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "EvelynnWMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EvelynnE",
+            "name": "Latigazo",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Maná",
+            "range": [
+                210
+            ],
+            "summary": "Evelynn azota a su objetivo con su látigo y le inflige daño. Obtiene velocidad de movimiento durante un breve periodo de tiempo.",
+            "description": "Evelynn azota a un enemigo, lo que inflige 60/90/120/150/180 más un 3% (+1.5% / 100 PH) de daño mágico según la vida máxima. Evelynn obtiene un 30/35/40/45/50% de velocidad de movimiento durante 2 s.\nEntrar en Sombra demoníaca reinicia el enfriamiento de esta habilidad y la potencia. Cuando esta habilidad está potenciada, Evelynn se desliza hasta el objetivo e inflige 80/120/160/200/240 más un 4% (+2.5% / 100 PH) de daño mágico según la vida máxima a su objetivo y a todo lo que atraviese.",
+            "details": "Esta habilidad aplica efectos de impacto al enemigo objetivo.",
+            "markup": "Evelynn azota a un enemigo, lo que inflige <magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number> más un <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">3% (+1.5% / 100 PH)</number> de daño mágico según la vida máxima</magicDamage>. Evelynn obtiene un <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> de velocidad de movimiento</speed> durante <number of=\"SpeedDuration\">2</number> s.<br><br>Entrar en <keywordMajor>Sombra demoníaca</keywordMajor> reinicia el enfriamiento de esta habilidad y la potencia. Cuando esta habilidad está potenciada, Evelynn se desliza hasta el objetivo e inflige <magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number> más un <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">4% (+2.5% / 100 PH)</number> de daño mágico según la vida máxima</magicDamage> a su objetivo y a todo lo que atraviese.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Daño potenciado",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BasePercentHealth": [
+                    3
+                ],
+                "EmpoweredDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "EmpoweredPercentHealth": [
+                    4
+                ],
+                "MSDuration": [
+                    2
+                ],
+                "MonsterCap": [
+                    450
+                ],
+                "MonsterDamageCamp": [
+                    450
+                ],
+                "MoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedDuration": [
+                    2
+                ],
+                "TOOLTIP_ONLY": [
+                    0
+                ]
+            },
+            "formulas": {
+                "PercentHealthBaseTOOLTIP": {
+                    "text": "3% (+1.5% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 PH",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthEmpoweredTOOLTIP": {
+                    "text": "4% (+2.5% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 PH",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentHealth": [
+                            4
+                        ],
+                        "EmpoweredPercentHealth": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHealthBaseTOOLTIP": {
+                            "text": "4% (+1.5% / 100 PH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 PH",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthEmpoweredTOOLTIP": {
+                            "text": "6% (+2.5% / 100 PH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2.5% / 100 PH",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn azota a un enemigo, lo que inflige 60/90/120/150/180 más un 4% (+1.5% / 100 PH) de daño mágico según la vida máxima. Evelynn obtiene un 30/35/40/45/50% de velocidad de movimiento durante 2 s.\nEntrar en Sombra demoníaca reinicia el enfriamiento de esta habilidad y la potencia. Cuando esta habilidad está potenciada, Evelynn se desliza hasta el objetivo e inflige 80/120/160/200/240 más un 6% (+2.5% / 100 PH) de daño mágico según la vida máxima a su objetivo y a todo lo que atraviese.",
+                    "markup": "Evelynn azota a un enemigo, lo que inflige <magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number> más un <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">4% (+1.5% / 100 PH)</number> de daño mágico según la vida máxima</magicDamage>. Evelynn obtiene un <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> de velocidad de movimiento</speed> durante <number of=\"SpeedDuration\">2</number> s.<br><br>Entrar en <keywordMajor>Sombra demoníaca</keywordMajor> reinicia el enfriamiento de esta habilidad y la potencia. Cuando esta habilidad está potenciada, Evelynn se desliza hasta el objetivo e inflige <magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number> más un <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">6% (+2.5% / 100 PH)</number> de daño mágico según la vida máxima</magicDamage> a su objetivo y a todo lo que atraviese."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                210
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EvelynnR",
+            "name": "Hacedora de viudas",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                25000
+            ],
+            "summary": "Evelynn se vuelve invulnerable brevemente y asola la zona que tiene delante, y después reaparece mucho más atrás.",
+            "description": "Evelynn libera su energía demoníaca e inflige mucho daño, se vuelve inalcanzable y se teleporta hacia atrás. Inflige 125/250/375 (+75% PH) de daño mágico, que aumenta hasta 300/600/900 (+180% PH) contra enemigos con menos del 30% de vida. Al lanzarla, el enfriamiento de Sombra demoníaca pasa a 1,25 s.",
+            "details": "Las unidades inalcanzables no se ven afectadas por ataques o habilidades enemigas, a menos que ya hayan sido alcanzadas por ellos.",
+            "markup": "Evelynn libera su energía demoníaca e inflige mucho daño, se vuelve inalcanzable y se teleporta hacia atrás. Inflige <magicDamage><number of=\"Damage\">125/250/375 (+75% PH)</number> de daño mágico</magicDamage>, que aumenta hasta <magicDamage><number of=\"CritDamage\">300/600/900 (+180% PH)</number></magicDamage> contra enemigos con menos del <healing>30% de vida</healing>. Al lanzarla, el enfriamiento de Sombra demoníaca pasa a 1,25 s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "Daño potenciado",
+                    "text": "300/600/900"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "CritBonus": [
+                    1.4
+                ],
+                "CritMultiplier": [
+                    2.4
+                ],
+                "CritTreshold": [
+                    0.3
+                ],
+                "PassiveReset": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "300/600/900 (+180% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                600,
+                                900
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "180% PH",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "125/250/375 (+75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "EvelynnRTrail",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Sigilo",
+        "Daño explosivo"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01516
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

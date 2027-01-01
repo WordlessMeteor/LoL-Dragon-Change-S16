@@ -1,0 +1,711 @@
+{
+    "id": 60098,
+    "alias": "Jade_Shen",
+    "name": "쉔",
+    "title": "황혼의 눈",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60098.png",
+    "resource": "기력",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 19,
+        "armorPerLevel": 4,
+        "attackDamage": 57.875,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 175,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShenPassive",
+            "name": "기의 일격",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_kistrike.png",
+            "ranks": 1,
+            "cooldown": [
+                11
+            ],
+            "summary": "쉔의 다음 기본 공격이 주기적으로 추가 피해를 입힙니다. 쉔이 미니언, 몬스터, 챔피언에게 기본 공격을 가할 때마다 기의 일격 재사용 대기시간이 감소합니다.",
+            "description": "9초마다 쉔의 다음 기본 공격이 강화되어, 10/20/30 (레벨 1/7/13)의 기력을 회복하고 8–76 (레벨 1–18) (+10% 추가 체력)의 마법 피해를 추가로 입힙니다. 쉔이 미니언, 몬스터, 챔피언에게 기본 공격을 가할 때마다 기본 지속 효과의 재사용 대기시간이 1초 감소합니다.",
+            "markup": "<number of=\"PassiveCooldown\">9</number>초마다 쉔의 다음 기본 공격이 강화되어, <number of=\"{f1de9730}\">10/20/30 (레벨 1/7/13)</number>의 기력을 회복하고 <magicDamage><number of=\"{5abc5b7f}\">8–76 (레벨 1–18) (+10% 추가 체력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다. 쉔이 미니언, 몬스터, 챔피언에게 기본 공격을 가할 때마다 기본 지속 효과의 재사용 대기시간이 <number of=\"CooldownReduction\">1</number>초 감소합니다.",
+            "values": {
+                "CooldownReduction": [
+                    1
+                ],
+                "HealthPercentDamageMod": [
+                    0.1
+                ],
+                "PassiveCooldown": [
+                    9
+                ]
+            },
+            "formulas": {
+                "{5abc5b7f}": {
+                    "text": "8–76 (레벨 1–18) (+10% 추가 체력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                12,
+                                16,
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60,
+                                64,
+                                68,
+                                72,
+                                76
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% 추가 체력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{f1de9730}": {
+                    "text": "10/20/30 (레벨 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShenQ",
+            "name": "날카로운 검",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_vorpalblade.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 기력",
+            "range": [
+                475
+            ],
+            "summary": "지정한 유닛에게 피해를 입히고 생명 표식을 남겨, 대상을 공격하는 아군의 체력을 회복시킵니다.",
+            "description": "쉔이 지정한 유닛에게 날카로운 검을 던져, 60/100/140/180/220 (+60% 주문력)의 마법 피해를 입히고 5초 동안 표식을 남깁니다. 그동안 아군이 대상에게 기본 공격이나 스킬을 맞히면 3초에 걸쳐 6/10/14/18/22 (+1.5% 최대 체력)의 체력을 회복합니다. 이 스킬로 적을 처치하면 즉시 2/3.33/4.67/6/7.33 (+0.5% 최대 체력)의 체력을 회복합니다.",
+            "markup": "쉔이 지정한 유닛에게 날카로운 검을 던져, <magicDamage><number of=\"{bea6a524}\">60/100/140/180/220 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"MarkDuration_Jade\">5</number>초 동안 표식을 남깁니다. 그동안 아군이 대상에게 기본 공격이나 스킬을 맞히면 <number of=\"HealDuration_Jade\">3</number>초에 걸쳐 <healing><number of=\"{3a1fcf2b}\">6/10/14/18/22 (+1.5% 최대 체력)</number>의 체력</healing>을 회복합니다. 이 스킬로 적을 처치하면 즉시 <healing><number of=\"{01153b5e}\">2/3.33/4.67/6/7.33 (+0.5% 최대 체력)</number>의 체력</healing>을 회복합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "기본 체력 회복량",
+                    "text": "6/10/14/18/22"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "APRatio_Jade": [
+                    0.6
+                ],
+                "BaseDamage_Jade": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BaseHealAmount_Jade": [
+                    6,
+                    10,
+                    14,
+                    18,
+                    22
+                ],
+                "HealDuration_Jade": [
+                    3
+                ],
+                "HealthPercentBonus_Jade": [
+                    0.015
+                ],
+                "InstantHealMod": [
+                    0.33333
+                ],
+                "MarkDuration_Jade": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{01153b5e}": {
+                    "text": "2/3.33/4.67/6/7.33 (+0.5% 최대 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.99998,
+                                3.3333,
+                                4.66662,
+                                5.99994,
+                                7.33326
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "0.5% 최대 체력",
+                            "values": [
+                                0.00499995
+                            ]
+                        }
+                    ]
+                },
+                "{3a1fcf2b}": {
+                    "text": "6/10/14/18/22 (+1.5% 최대 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10,
+                                14,
+                                18,
+                                22
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1.5% 최대 체력",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "{bea6a524}": {
+                    "text": "60/100/140/180/220 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShenQ",
+                    "speed": 1500,
+                    "castRange": [
+                        475
+                    ]
+                }
+            ],
+            "castRange": [
+                475
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShenW",
+            "name": "닌자 방어술",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_feint.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 기력",
+            "range": [
+                20
+            ],
+            "summary": "쉔이 자신에게 보호막을 부여해, 몇 초 동안 받는 피해를 흡수합니다.",
+            "description": "쉔이 3초 동안 자신에게 60/100/140/180/220 (+60% 주문력)의 보호막을 부여합니다. 이 보호막이 지속되는 동안 기본 공격을 가하면 기의 일격 재사용 대기시간이 1초 추가로 감소합니다.",
+            "markup": "쉔이 <number of=\"ShieldDuration\">3</number>초 동안 자신에게 <shield><number of=\"TotalShieldAmount\">60/100/140/180/220 (+60% 주문력)</number>의 보호막</shield>을 부여합니다. 이 보호막이 지속되는 동안 기본 공격을 가하면 <keywordMajor>기의 일격</keywordMajor> 재사용 대기시간이 <number of=\"PassiveCooldownReduction\">1</number>초 추가로 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "피해 흡수량",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APShieldMod": [
+                    0.6
+                ],
+                "BaseShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "PassiveCooldownReduction": [
+                    1
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalShieldAmount": {
+                    "text": "60/100/140/180/220 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShenE",
+            "name": "그림자 돌진",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_shadowdash.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 기력",
+            "range": [
+                575
+            ],
+            "summary": "쉔이 지정한 위치로 빠르게 돌진하며, 충돌하는 적 챔피언을 도발하고 소량의 피해를 입힙니다.",
+            "description": "쉔이 돌진하며 충돌하는 적 챔피언을 1.5초 동안 도발하고 50/85/120/155/190 (+50% 주문력)의 마법 피해를 입힙니다. 도발당한 챔피언은 쉔에게 강제로 기본 공격을 가하며, 기본 공격으로 가하는 피해가 50% 감소합니다. 효과에 영향을 받은 챔피언 1명당 40의 기력을 회복합니다.",
+            "markup": "쉔이 돌진하며 충돌하는 적 챔피언을 <number of=\"TauntDuration\">1.5</number>초 동안 <status>도발</status>하고 <magicDamage><number of=\"{05bf97a8}\">50/85/120/155/190 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. <status>도발</status>당한 챔피언은 쉔에게 강제로 기본 공격을 가하며, 기본 공격으로 가하는 피해가 <number of=\"PhysDamageReductionRatio\" times=\"100\" unit=\"%\">50%</number> 감소합니다. 효과에 영향을 받은 챔피언 1명당 <keywordMajor><number of=\"EnergyRestore\">40</number>의 기력</keywordMajor>을 회복합니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "입힌 피해량",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "CollisionPadding": [
+                    15
+                ],
+                "DashBonusSpeed": [
+                    800
+                ],
+                "EndRadius": [
+                    200
+                ],
+                "EnergyRestore": [
+                    40
+                ],
+                "MaximumDistance": [
+                    575
+                ],
+                "MinimumDistance": [
+                    300
+                ],
+                "PhysDamageReductionRatio": [
+                    0.5
+                ],
+                "StartRadius": [
+                    150
+                ],
+                "TauntDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{05bf97a8}": {
+                    "text": "50/85/120/155/190 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                575
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShenR",
+            "name": "단결된 의지",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_standunited.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "쉔이 아군 챔피언에게 보호막을 부여하여 받는 피해를 흡수하고, 잠시 후 그 위치로 순간이동합니다.",
+            "description": "쉔이 아군 챔피언에게 5초 동안 250/550/850 (+135% 주문력)의 보호막을 부여합니다. 이후 3초 동안 정신을 집중한 뒤, 해당 아군의 위치로 순간이동합니다.",
+            "markup": "쉔이 아군 챔피언에게 <number of=\"ShieldDuration\">5</number>초 동안 <shield><number of=\"TotalShield\">250/550/850 (+135% 주문력)</number>의 보호막</shield>을 부여합니다. 이후 <number of=\"ChannelDuration\">3</number>초 동안 정신을 집중한 뒤, 해당 아군의 위치로 순간이동합니다.",
+            "levelUp": [
+                {
+                    "name": "보호막 흡수량",
+                    "text": "250/550/850"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "ArrivalCheckRadiusInvisible": [
+                    600
+                ],
+                "ArrivalCheckRadiusVisible": [
+                    2000
+                ],
+                "ArrivalPersonalSpace": [
+                    175
+                ],
+                "BaseShieldAmount": [
+                    250,
+                    550,
+                    850
+                ],
+                "ChannelDuration": [
+                    3
+                ],
+                "ShieldAPRatio": [
+                    1.35
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "250/550/850 (+135% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                550,
+                                850
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "135% 주문력",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                25000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "아군 보호",
+        "결투가"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShenBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26666,
+            "totalTime": 1.536
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShenBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

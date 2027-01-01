@@ -1,0 +1,770 @@
+{
+    "id": 127,
+    "alias": "Lissandra",
+    "name": "Λισάντρα",
+    "title": "η Μάγισσα των Πάγων",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/127.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 250,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LissandraPassive",
+            "name": "Υποταγή των Παιδιών του Ψύχους",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_passive.png",
+            "ranks": 1,
+            "summary": "Όταν ένας αντίπαλος Ήρωας πεθαίνει κοντά στη Λισάντρα, γίνεται Υποτελής του Πάγου. Οι Υποτελείς του Πάγου επιβραδύνουν τους κοντινούς εχθρούς και, αφού περάσει ένα χρονικό διάστημα, θρυμματίζονται από το ακραίο ψύχος προκαλώντας Μαγική Ζημιά σε κοντινούς στόχους.",
+            "description": "Όταν ένας αντίπαλος Ήρως πεθάνει κοντά στη Λισάντρα, γίνεται παγωμένο ζόμπι που ψάχνει ζωντανούς εχθρούς. Οι εχθροί κοντά σε αυτά τα ζόμπι Επιβραδύνονται κατά 25%. Μετά από 4 δευτ., τα παγωμένα ζόμπι θρυμματίζονται και προκαλούν 120–520 (Επίπεδο 1–18) (+50% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "markup": "Όταν ένας αντίπαλος Ήρως πεθάνει κοντά στη Λισάντρα, γίνεται παγωμένο ζόμπι που ψάχνει ζωντανούς εχθρούς. Οι εχθροί κοντά σε αυτά τα ζόμπι <status>Επιβραδύνονται</status> κατά <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">25%</number>. Μετά από <number of=\"ExplosionDelay\">4</number> δευτ., τα παγωμένα ζόμπι θρυμματίζονται και προκαλούν <magicDamage><number of=\"TotalDamage\">120–520 (Επίπεδο 1–18) (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "values": {
+                "ExplosionDelay": [
+                    4
+                ],
+                "MoveSpeedMod": [
+                    -0.25
+                ],
+                "Radius": [
+                    450
+                ],
+                "Range": [
+                    1350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120–520 (Επίπεδο 1–18) (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                220,
+                                240,
+                                260,
+                                280,
+                                300,
+                                320,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LissandraPassiveAttack",
+                    "speed": 3500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LissandraQ",
+            "name": "Θραύσμα Πάγου",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Μάνα",
+            "range": [
+                725
+            ],
+            "summary": "Ρίχνει ένα δόρυ από πάγο που θρυμματίζεται όταν χτυπήσει έναν στόχο, προκαλώντας Μαγική Ζημιά και μειώνοντας την Ταχύτητα Κίνησης. Τον στόχο διαπερνούν θραύσματα που προκαλούν την ίδια ζημιά σε άλλους εχθρούς που θα χτυπήσουν.",
+            "description": "Η Λισάντρα ρίχνει ένα δόρυ από πάγο που θρυμματίζεται στον πρώτο εχθρό που χτυπά, προκαλώντας του 80/115/150/185/220 (+75% Ισχύος Ικανότητας) Μαγική Ζημιά και Επιβραδύνοντάς τον κατά 20/24/28/32/36% για 1.5 δευτ. Επιπλέον, προκαλεί ζημιά στους εχθρούς πίσω του και τους Επιβραδύνει.",
+            "markup": "Η Λισάντρα ρίχνει ένα δόρυ από πάγο που θρυμματίζεται στον πρώτο εχθρό που χτυπά, προκαλώντας του <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Επιβραδύνοντάς</status> τον κατά <number of=\"slowPercentage\" times=\"-100\" unit=\"%\">20/24/28/32/36%</number> για <number of=\"slowDuration\">1.5</number> δευτ. Επιπλέον, προκαλεί ζημιά στους εχθρούς πίσω του και τους Επιβραδύνει.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ],
+                "damage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "slowDuration": [
+                    1.5
+                ],
+                "slowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+75% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LissandraQMissile",
+                    "speed": 2200,
+                    "width": 75,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LissandraQShards",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LissandraW",
+            "name": "Δαχτυλίδι Παγετού",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Μάνα",
+            "range": [
+                450
+            ],
+            "summary": "Παγώνει τους κοντινούς εχθρούς, τους προκαλεί Μαγική Ζημιά και τους ριζώνει.",
+            "description": "Η Λισάντρα δημιουργεί ένα πεδίο πάγου, Ριζώνοντας τους κοντινούς εχθρούς για 1.25/1.35/1.45/1.55/1.65 δευτ. και προκαλώντας 70/105/140/175/210 (+70% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "markup": "Η Λισάντρα δημιουργεί ένα πεδίο πάγου, <status>Ριζώνοντας</status> τους κοντινούς εχθρούς για <number of=\"SnareDuration\">1.25/1.35/1.45/1.55/1.65</number> δευτ. και προκαλώντας <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+70% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Διάρκεια Ριζώματος",
+                    "text": "1.25/1.35/1.45/1.55/1.65"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "FreeCastCD": [
+                    8
+                ],
+                "SnareDuration": [
+                    1.25,
+                    1.35,
+                    1.45,
+                    1.55,
+                    1.65
+                ],
+                "TargetsToHit": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+70% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% Ισχύος Ικανότητας",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraWFrozen",
+                    "speed": 2300,
+                    "width": 250,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LissandraE",
+            "name": "Παγωμένο Μονοπάτι",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Μάνα",
+            "range": [
+                1050
+            ],
+            "summary": "Η Λισάντρα δημιουργεί ένα χέρι από πάγο που προκαλεί Μαγική Ζημιά. Αν ενεργοποιήσετε ξανά αυτήν την ικανότητα, η Λισάντρα τηλεμεταφέρεται στην τρέχουσα θέση του χεριού.",
+            "description": "Η Λισάντρα δημιουργεί ένα νύχι από πάγο που προκαλεί 70/105/140/175/210 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά. Η Λισάντρα μπορεί να κάνει Νέα Χρήση όσο το νύχι ταξιδεύει για να τηλεμεταφερθεί στη θέση του.",
+            "markup": "Η Λισάντρα δημιουργεί ένα νύχι από πάγο που προκαλεί <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>. Η Λισάντρα μπορεί να κάνει <recast>Νέα Χρήση</recast> όσο το νύχι ταξιδεύει για να τηλεμεταφερθεί στη θέση του.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "24/21/18/15/12"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraEDamage",
+                    "speed": 850,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "LissandraEMissile",
+                    "speed": 1200,
+                    "width": 125,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LissandraR",
+            "name": "Παγωμένος Τύμβος",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                550
+            ],
+            "summary": "Αν χρησιμοποιηθεί σε έναν αντίπαλο Ήρωα, ο στόχος παγώνει και εξουδετερώνεται. Αν χρησιμοποιηθεί στη Λισάντρα, εκείνη περιβάλλεται από σκοτεινό πάγο, θεραπεύεται, ενώ παράλληλα γίνεται άτρωτη και δεν μπορεί να γίνει στόχος. Από τον στόχο ξεπηδά σκοτεινός πάγος που προκαλεί Μαγική Ζημιά στους εχθρούς και μειώνει την Ταχύτητα Κίνησής τους.",
+            "description": "Η Λισάντρα περιβάλλει τον εαυτό της ή έναν αντίπαλο Ήρωα σε πάγο. Οι εχθροί Ακινητοποιούνται για 1.5 δευτ. Όταν κάνει χρήση πάνω της, η Λισάντρα μπαίνει σε Καταστολή για 2.5 δευτ. και αναπληρώνει 100/150/200 (+55% Ισχύος Ικανότητας) Ζωή, που αυξάνεται κατά 1% για κάθε 1% της Ζωής που της λείπει.\nΣε κάθε περίπτωση, από τον στόχο εκπέμπεται σκοτεινός πάγος, που προκαλεί 150/250/350 (+75% Ισχύος Ικανότητας) Μαγική Ζημιά. Ο πάγος παραμένει για 3 δευτ., Επιβραδύνοντας τους εχθρούς κατά 45/60/75%.",
+            "details": "Οι μονάδες σε Καταστολή δεν μπορούν να κινηθούν ή να κάνουν άλλες ενέργειες, είναι άτρωτες και δεν μπορούν να γίνουν στόχος.\nΑυτή η Ικανότητα Ρίχνει κάτω τους αντιπάλους.",
+            "markup": "Η Λισάντρα περιβάλλει τον εαυτό της ή έναν αντίπαλο Ήρωα σε πάγο. Οι εχθροί <status>Ακινητοποιούνται</status> για <number of=\"EnemyCastDuration\">1.5</number> δευτ. Όταν κάνει χρήση πάνω της, η Λισάντρα μπαίνει σε Καταστολή για <number of=\"SelfCastDuration\">2.5</number> δευτ. και αναπληρώνει <healing><number of=\"HealAmount\">100/150/200 (+55% Ισχύος Ικανότητας)</number> Ζωή</healing>, που αυξάνεται κατά <number of=\"SelfCastMissingHPRatio\" unit=\"%\">1%</number> για κάθε <number of=\"SelfCastMissingHPPerAbove\" unit=\"%\">1%</number> της Ζωής που της λείπει.<br><br>Σε κάθε περίπτωση, από τον στόχο εκπέμπεται σκοτεινός πάγος, που προκαλεί <magicDamage><number of=\"CalculatedDamage\">150/250/350 (+75% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>. Ο πάγος παραμένει για <number of=\"SlowDuration\">3</number> δευτ., <status>Επιβραδύνοντας</status> τους εχθρούς κατά <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">45/60/75%</number>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Θεραπεία",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "EnemyCastDuration": [
+                    1.5
+                ],
+                "PercentMissingHPRatio": [
+                    0.55
+                ],
+                "SelfCastDuration": [
+                    2.5
+                ],
+                "SelfCastFlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "SelfCastMissingHPPerAbove": [
+                    1
+                ],
+                "SelfCastMissingHPRatio": [
+                    1
+                ],
+                "SlowAmount": [
+                    -0.45,
+                    -0.6,
+                    -0.75
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StartingAoESize": [
+                    292
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "150/250/350 (+75% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "100/150/200 (+55% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% Ισχύος Ικανότητας",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraREnemy2",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "LissandraRSlow",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "LissandraRSpellShieldCheck",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Καταστολή Πλήθους",
+        "Άμεση Ζημιά"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02367
+        }
+    ],
+    "attack": {
+        "castTime": 0.28582317,
+        "missileSpeed": 2200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LissandraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "critical",
+            "spell": "LissandraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "LissandraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

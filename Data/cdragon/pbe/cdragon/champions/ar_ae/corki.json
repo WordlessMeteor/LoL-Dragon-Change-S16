@@ -1,0 +1,874 @@
+{
+    "id": 42,
+    "alias": "Corki",
+    "name": "كوركي",
+    "title": "المدفعي الجسور",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/42.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.5,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 100,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RapidReload",
+            "name": "ذخائر الهيكستيك",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_rapidreload.png",
+            "ranks": 1,
+            "summary": "يتم التعامل مع نسبة مئوية من ضرر هجوم كوركي الأساسي على أنه ضرر حقيقي إضافي.",
+            "description": "تلحق هجمات كوركي ونصال التعويذة 20% ضرر حقيقي إضافي.\nالهجمات: 20% ضرر الهجوم.\nالضربات الحرجة: 40% ضرر الهجوم.",
+            "markup": "تلحق هجمات كوركي و<keywordMajor>نصال التعويذة</keywordMajor> <trueDamage><number of=\"AttackConversion\" times=\"100\" unit=\"%\">20%</number> ضرر حقيقي إضافي</trueDamage>.<br>الهجمات: <trueDamage><number of=\"BasicAttackTOOLTIP\">20% ضرر الهجوم</number></trueDamage>.<br>الضربات الحرجة: <trueDamage><number of=\"CriticalStrikeTOOLTIP\">40% ضرر الهجوم</number></trueDamage>.",
+            "values": {
+                "AttackConversion": [
+                    0.2
+                ],
+                "BonusMS": [
+                    0.4
+                ],
+                "InitialCD": [
+                    10
+                ],
+                "PackageDuration": [
+                    45
+                ],
+                "SubsequentCD": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BasicAttackTOOLTIP": {
+                    "text": "20% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% ضرر الهجوم",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "CriticalStrikeTOOLTIP": {
+                    "text": "40% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "40% ضرر الهجوم",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "PhosphorusBomb",
+            "name": "القنبلة الفوسفورية",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_phosphorusbomb.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                825
+            ],
+            "summary": "يطلق كوركي قنبلة ضوئية على موقع معين، فيلحق ضرر السحر بالأعداء في المنطقة. كما يكشف هذا الهجوم الوحدات في المنطقة لفترة من الزمن.",
+            "description": "يرمي كوركي قنبلة فتلحق 60/105/150/195/240 (+100% قوة القدرة) (+125% ضرر الهجوم الإضافي) ضرر سحر. يتم كشف المنطقة والأبطال المصابين لمدة 6ث.",
+            "markup": "يرمي كوركي قنبلة فتلحق <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+100% قوة القدرة) (+125% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage>. يتم كشف المنطقة والأبطال المصابين لمدة <number of=\"RevealDuration\">6</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.25
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+100% قوة القدرة) (+125% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "125% ضرر الهجوم الإضافي",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "PhosphorusBombMissile",
+                    "speed": 1100,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "PhosphorusBombMissileMin",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.227,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CarpetBomb",
+            "name": "فالكيري",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_valkyrie.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 المانا",
+            "range": [
+                600
+            ],
+            "summary": "يطير كوركي لمسافة قصيرة، ويلقي قنابل تترك خيطًا من النار يلحق الضرر بالخصوم الباقين فيه.",
+            "description": "يطير كوركي فوق دربٍ ويحرقه، مدمرًا إياه لمدة 2.5ث. يتلقى الأعداء في خط النار ما يصل إلى 150/225/300/375/450 (+150% قوة القدرة) (+200% ضرر الهجوم الإضافي) ضرر سحر خلال الفترة.",
+            "markup": "يطير كوركي فوق دربٍ ويحرقه، مدمرًا إياه لمدة <number of=\"TrailDuration\">2.5</number>ث. يتلقى الأعداء في خط النار ما يصل إلى <magicDamage><number of=\"MaximumDamage\">150/225/300/375/450 (+150% قوة القدرة) (+200% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> خلال الفترة.",
+            "levelUp": [
+                {
+                    "name": "الضرر بمرور الوقت",
+                    "text": "150/225/300/375/450"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    2
+                ],
+                "APRatio": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    150,
+                    225,
+                    300,
+                    375,
+                    450
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DashSpeedBase": [
+                    650
+                ],
+                "DashSpeedRatio": [
+                    1
+                ],
+                "MaximumRange": [
+                    600
+                ],
+                "MaximumTicks": [
+                    5
+                ],
+                "MinimumRange": [
+                    300
+                ],
+                "TicksPerSecond": [
+                    2
+                ],
+                "TrailDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "650 (+100% سرعة الحركة)",
+                    "parts": [
+                        {
+                            "values": [
+                                650
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% سرعة الحركة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaximumDamage": {
+                    "text": "150/225/300/375/450 (+150% قوة القدرة) (+200% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300,
+                                375,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% قوة القدرة",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% ضرر الهجوم الإضافي",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.8
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumDamage": {
+                            "text": "150/225/300/375/450 (+180% قوة القدرة) (+200% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300,
+                                        375,
+                                        450
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "180% قوة القدرة",
+                                    "values": [
+                                        1.8
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "200% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يطير كوركي فوق دربٍ ويحرقه، مدمرًا إياه لمدة 2.5ث. يتلقى الأعداء في خط النار ما يصل إلى 150/225/300/375/450 (+180% قوة القدرة) (+200% ضرر الهجوم الإضافي) ضرر سحر خلال الفترة.",
+                    "markup": "يطير كوركي فوق دربٍ ويحرقه، مدمرًا إياه لمدة <number of=\"TrailDuration\">2.5</number>ث. يتلقى الأعداء في خط النار ما يصل إلى <magicDamage><number of=\"MaximumDamage\">150/225/300/375/450 (+180% قوة القدرة) (+200% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> خلال الفترة."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GGun",
+            "name": "بندقية غاتلينغ",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_gatlinggun.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 المانا",
+            "range": [
+                600
+            ],
+            "summary": "تطلق بندقية غاتلينغ الخاصة بكوركي النار بسرعة ضمن مخروط أمامه، مما يلحق الضرر بالعدو ويقلص دروعه ومقاومته للسحر.",
+            "description": "يطلق كوركي بندقية غاتلينغ أمامه، فيلحق 80/130/180/230/280 (+240% ضرر الهجوم الإضافي) ضرر مادي خلال 4ث ويمزق ما يصل إلى 12/14/16/18/20 دروع و مقاومة سحر.",
+            "details": "يمتد تأثير التمزيق مدة 2ث بعد الإصابة.",
+            "markup": "يطلق كوركي بندقية غاتلينغ أمامه، فيلحق <physicalDamage><number of=\"TotalDamage\">80/130/180/230/280 (+240% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> خلال <number of=\"SprayDuration\">4</number>ث ويمزق ما يصل إلى <scaleArmor><number of=\"ShredMax\" times=\"-1\">12/14/16/18/20</number> دروع</scaleArmor> و <scaleMR>مقاومة سحر</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "تقليص الدفاع",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    2.4
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "ShredCap": [
+                    4
+                ],
+                "ShredDuration": [
+                    2
+                ],
+                "ShredMax": [
+                    -12,
+                    -14,
+                    -16,
+                    -18,
+                    -20
+                ],
+                "SprayDuration": [
+                    4
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+240% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "240% ضرر الهجوم الإضافي",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MissileBarrage",
+            "name": "وابل القذائف",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_missilebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 المانا",
+            "charges": [
+                4
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                1225
+            ],
+            "summary": "يطلق كوركي قذيفةً نحو موقع هدفه ينفجر لدى الارتطام، فيلحق الضرر بالأعداء في منطقة معينة. ويخزن كوركي القذائف بمرور الوقت، حتى تبلغها حدها الأقصى. تتحول كل ثالث قذيفة يتم إطلاقها إلى صاروخ ضخم، ويلحق ضررًا إضافيًا.",
+            "description": "يطلق كوركي قذيفة تنفجر بأول عدو تصيبه، فتلحق 100/190/280 (+90% ضرر الهجوم الإضافي) ضرر مادي بالأعداء المحيطين. وتلحق كل ثالث قذيفة عوضًا عما سبق 200/380/560 (+180% ضرر الهجوم الإضافي) ضرر مادي.\nتمتلك هذه القدرة ما يصل إلى 4 من الشحنات. تقلص الهجمات الأساسية ضد الأبطال فترة التبريد إلى 2 (+4 × فرصة الضربة الحرجة)ث عند الإصابة.",
+            "markup": "يطلق كوركي قذيفة تنفجر بأول عدو تصيبه، فتلحق <physicalDamage><number of=\"RSmallMissileDamage\">100/190/280 (+90% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بالأعداء المحيطين. وتلحق كل ثالث قذيفة عوضًا عما سبق <physicalDamage><number of=\"RBigMissileDamage\">200/380/560 (+180% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>.<br><br>تمتلك هذه القدرة ما يصل إلى <number of=\"MaxAmmoTOOLTIP\">4</number> من الشحنات. تقلص الهجمات الأساسية ضد الأبطال فترة التبريد إلى <attention><number of=\"AttackRefund\">2 (+4 × فرصة الضربة الحرجة)</number></attention>ث عند الإصابة.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "100/190/280"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "AmmoWhenLearned": [
+                    2
+                ],
+                "BaseDamage": [
+                    100,
+                    190,
+                    280
+                ],
+                "CDReductionOnHit": [
+                    2
+                ],
+                "MaxAmmoTOOLTIP": [
+                    4
+                ],
+                "RBaseMissileRadius": [
+                    200
+                ],
+                "RBigOneMissileRadius": [
+                    300
+                ],
+                "RBigOneMultiplier": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AttackRefund": {
+                    "text": "2 (+4 × فرصة الضربة الحرجة)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "4 × فرصة الضربة الحرجة",
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "RBigMissileDamage": {
+                    "text": "200/380/560 (+180% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                380,
+                                560
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% ضرر الهجوم الإضافي",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "RSmallMissileDamage": {
+                    "text": "100/190/280 (+90% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                190,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.8
+                        ],
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            100,
+                            200,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "RBigMissileDamage": {
+                            "text": "200/400/600 (+160% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "160% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        1.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "RSmallMissileDamage": {
+                            "text": "100/200/300 (+80% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "80% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يطلق كوركي قذيفة تنفجر بأول عدو تصيبه، فتلحق 100/200/300 (+80% ضرر الهجوم الإضافي) ضرر مادي بالأعداء المحيطين. وتلحق كل ثالث قذيفة عوضًا عما سبق 200/400/600 (+160% ضرر الهجوم الإضافي) ضرر مادي.\nتمتلك هذه القدرة ما يصل إلى 4 من الشحنات. تقلص الهجمات الأساسية ضد الأبطال فترة التبريد إلى 2 (+4 × فرصة الضربة الحرجة)ث عند الإصابة.",
+                    "markup": "يطلق كوركي قذيفة تنفجر بأول عدو تصيبه، فتلحق <physicalDamage><number of=\"RSmallMissileDamage\">100/200/300 (+80% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بالأعداء المحيطين. وتلحق كل ثالث قذيفة عوضًا عما سبق <physicalDamage><number of=\"RBigMissileDamage\">200/400/600 (+160% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>.<br><br>تمتلك هذه القدرة ما يصل إلى <number of=\"MaxAmmoTOOLTIP\">4</number> من الشحنات. تقلص الهجمات الأساسية ضد الأبطال فترة التبريد إلى <attention><number of=\"AttackRefund\">2 (+4 × فرصة الضربة الحرجة)</number></attention>ث عند الإصابة."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MissileBarrageMissile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "MissileBarrageMissile2",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1225
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "هجوم تلقائي",
+        "تأثير منطقة"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02974
+        }
+    ],
+    "attack": {
+        "castTime": 0.17997624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CorkiBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.18,
+            "totalTime": 1.553,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "CorkiCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "CorkiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

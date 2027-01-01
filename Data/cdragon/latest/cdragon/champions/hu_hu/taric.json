@@ -1,0 +1,773 @@
+{
+    "id": 44,
+    "alias": "Taric",
+    "name": "Taric",
+    "title": "Valoran pajzsa",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 40,
+        "armorPerLevel": 4.3,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 99,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaricPassive",
+            "name": "Hősködés",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_passive.png",
+            "ranks": 1,
+            "summary": "A varázslatok elsütése felerősíti Taric következő 2 alaptámadását, amelyek bónusz varázssebzést okoznak, a varázslatok töltési ideje csökken, a támadások pedig gyors egymásutánban sújtanak le a célpontra.",
+            "description": "A képesség használata utáni 5 másodpercben Taric +100% támadási sebességgel hajtja végre a következő 2 támadását, amelyek további 25–93 (Szint 1–18) (+15% bónusz páncél) varázssebzést okoznak, és 1 másodperccel csökkentik az alapképességei töltési idejét.",
+            "markup": "A képesség használata utáni <number of=\"Duration\">5</number> másodpercben Taric +<attackSpeed>100% támadási sebességgel</attackSpeed> hajtja végre a következő 2 támadását, amelyek további <magicDamage><number of=\"TotalDamage\">25–93 (Szint 1–18) (+15% bónusz páncél)</number> varázssebzést</magicDamage> okoznak, és <number of=\"CDR\">1</number> másodperccel csökkentik az alapképességei töltési idejét.",
+            "values": {
+                "ArmorDamageValue": [
+                    0.15
+                ],
+                "BaseDamageMultiplierForModesBalance": [
+                    1
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "CDR": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25–93 (Szint 1–18) (+15% bónusz páncél)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                45,
+                                49,
+                                53,
+                                57,
+                                61,
+                                65,
+                                69,
+                                73,
+                                77,
+                                81,
+                                85,
+                                89,
+                                93
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "15% bónusz páncél",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaricQ",
+            "name": "A csillagfény érintése",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 mana, összes töltet",
+            "recharge": [
+                15
+            ],
+            "range": [
+                325
+            ],
+            "summary": "Gyógyítja a közeli szövetséges hősöket, a felhasznált töltetek számától függő mértékben. A Hősködéssel felerősített támadások egy töltetet biztosítanak a Csillagfény érintéséhez.",
+            "description": "Passzív: 15 másodpercenként egy jelzőt kap (legfeljebb 1/2/3/4/5 jelzője lehet), illetve akkor is, ha a Hősködéssel ér el találatot.\nAktív: az összes jelzőt felhasználva jelzőnként 25 (+15% varázserő) (+1% maximális életerő) életerőt tölt vissza a közeli szövetséges hősöknek (1/2/3/4/5 jelző esetén 25/50/75/100/125 (+15/30/45/60/75% varázserő) (+1/2/3/4/5% maximális életerő) gyógyítás).",
+            "markup": "<spellPassive>Passzív:</spellPassive> <number of=\"StackCooldown\">15</number> másodpercenként egy jelzőt kap (legfeljebb <number of=\"MaxCharges\">1/2/3/4/5</number> jelzője lehet), illetve akkor is, ha a <spellName>Hősködéssel</spellName> ér el találatot.<br><br><spellActive>Aktív:</spellActive> az összes jelzőt felhasználva jelzőnként <healing><number of=\"HealingPerStack\">25 (+15% varázserő) (+1% maximális életerő)</number> életerőt</healing> tölt vissza a közeli szövetséges hősöknek (<number of=\"MaxCharges\">1/2/3/4/5</number> jelző esetén <healing><number of=\"MaxStackHealing\">25/50/75/100/125 (+15/30/45/60/75% varázserő) (+1/2/3/4/5% maximális életerő)</number></healing> gyógyítás).",
+            "levelUp": [
+                {
+                    "name": "Maximális töltet",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "Maximális gyógyítás",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "BaseHealMax": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "HealingAPRatio": [
+                    0.15
+                ],
+                "HealingHPRatio": [
+                    0.01
+                ],
+                "HealingPerStackBase": [
+                    25
+                ],
+                "MaxCharges": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "Recharge": [
+                    15
+                ]
+            },
+            "formulas": {
+                "HealingPerStack": {
+                    "text": "25 (+15% varázserő) (+1% maximális életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% varázserő",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% maximális életerő",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MaxStackHealing": {
+                    "text": "25/50/75/100/125 (+15/30/45/60/75% varázserő) (+1/2/3/4/5% maximális életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15/30/45/60/75% varázserő",
+                            "values": [
+                                0.15,
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1/2/3/4/5% maximális életerő",
+                            "values": [
+                                0.01,
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StackCooldown": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealingAPRatio": [
+                            0.07
+                        ],
+                        "HealingHPRatio": [
+                            0.005
+                        ],
+                        "HealingPerStackBase": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingPerStack": {
+                            "text": "20 (+7% varázserő) (+0.5% maximális életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7% varázserő",
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5% maximális életerő",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxStackHealing": {
+                            "text": "20/40/60/80/100 (+7/14/21/28/35% varázserő) (+0.5/1/1.5/2/2.5% maximális életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7/14/21/28/35% varázserő",
+                                    "values": [
+                                        0.07,
+                                        0.14,
+                                        0.21,
+                                        0.28,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5/1/1.5/2/2.5% maximális életerő",
+                                    "values": [
+                                        0.005,
+                                        0.01,
+                                        0.015,
+                                        0.02,
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: 15 másodpercenként egy jelzőt kap (legfeljebb 1/2/3/4/5 jelzője lehet), illetve akkor is, ha a Hősködéssel ér el találatot.\nAktív: az összes jelzőt felhasználva jelzőnként 20 (+7% varázserő) (+0.5% maximális életerő) életerőt tölt vissza a közeli szövetséges hősöknek (1/2/3/4/5 jelző esetén 20/40/60/80/100 (+7/14/21/28/35% varázserő) (+0.5/1/1.5/2/2.5% maximális életerő) gyógyítás).",
+                    "markup": "<spellPassive>Passzív:</spellPassive> <number of=\"StackCooldown\">15</number> másodpercenként egy jelzőt kap (legfeljebb <number of=\"MaxCharges\">1/2/3/4/5</number> jelzője lehet), illetve akkor is, ha a <spellName>Hősködéssel</spellName> ér el találatot.<br><br><spellActive>Aktív:</spellActive> az összes jelzőt felhasználva jelzőnként <healing><number of=\"HealingPerStack\">20 (+7% varázserő) (+0.5% maximális életerő)</number> életerőt</healing> tölt vissza a közeli szövetséges hősöknek (<number of=\"MaxCharges\">1/2/3/4/5</number> jelző esetén <healing><number of=\"MaxStackHealing\">20/40/60/80/100 (+7/14/21/28/35% varázserő) (+0.5/1/1.5/2/2.5% maximális életerő)</number></healing> gyógyítás)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaricW",
+            "name": "Erőd",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Passzívan növeli Taric és az Erőd hatása alatt álló, a közelben tartózkodó, szövetséges hős páncélját.\nAktív használatkor pajzsot von egy szövetséges köré, aki az Erőd hatását is élvezheti, amíg Taric közelében marad. Taric varázslatait az Erőd hatása alatt álló hős is elsüti.",
+            "description": "Passzív: 6/7/8/9/10% páncél páncélt biztosít Taricnak, és köteléket hoz létre a képesség hatása alatt álló szövetséges hőssel. Amíg közel vannak egymáshoz, a szövetséges hősnek is 6/7/8/9/10% páncél páncélt biztosít, és Taric az összes képességét a kötelékkel rendelkező szövetséges irányából is elsüti.\nAktív: Taric köteléket hoz létre egy szövetséges hőssel, amellyel 2.5 másodpercig a maximális életerejének 7/8/9/10/11%-ával egyenlő erejű pajzsot biztosít.",
+            "details": "A szövetséges irányából elsütött varázslatok hatásai nem halmozódnak.\nEgyszerre csak egy szövetségessel hozhat létre köteléket.",
+            "markup": "<spellPassive>Passzív:</spellPassive> <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% páncél</number> páncélt</scaleArmor> biztosít Taricnak, és köteléket hoz létre a képesség hatása alatt álló szövetséges hőssel. Amíg közel vannak egymáshoz, a szövetséges hősnek is <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% páncél</number> páncélt</scaleArmor> biztosít, és Taric az összes képességét a kötelékkel rendelkező szövetséges irányából is elsüti.<br><br><spellPassive>Aktív:</spellPassive> Taric köteléket hoz létre egy szövetséges hőssel, amellyel <number of=\"ShieldDuration\">2.5</number> másodpercig <shield>a maximális életerejének <number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number>-ával egyenlő erejű pajzsot</shield> biztosít.",
+            "levelUp": [
+                {
+                    "name": "Passzív páncél",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Pajzs aránya",
+                    "text": "7/8/9/10/11%"
+                }
+            ],
+            "values": {
+                "ArmorBonusPercentage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "LeashBreakActualRange": [
+                    1300
+                ],
+                "LeashBreakWarningRange": [
+                    1000
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldHPRatio": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "6/7/8/9/10% páncél",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "6/7/8/9/10% páncél",
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorBonusPercentage": [
+                            0.045,
+                            0.05,
+                            0.055,
+                            0.06,
+                            0.065
+                        ]
+                    },
+                    "formulas": {
+                        "BonusArmor": {
+                            "text": "4.5/5/5.5/6/6.5% páncél",
+                            "parts": [
+                                {
+                                    "by": "armor",
+                                    "text": "4.5/5/5.5/6/6.5% páncél",
+                                    "values": [
+                                        0.045,
+                                        0.05,
+                                        0.055,
+                                        0.06,
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: 4.5/5/5.5/6/6.5% páncél páncélt biztosít Taricnak, és köteléket hoz létre a képesség hatása alatt álló szövetséges hőssel. Amíg közel vannak egymáshoz, a szövetséges hősnek is 4.5/5/5.5/6/6.5% páncél páncélt biztosít, és Taric az összes képességét a kötelékkel rendelkező szövetséges irányából is elsüti.\nAktív: Taric köteléket hoz létre egy szövetséges hőssel, amellyel 2.5 másodpercig a maximális életerejének 7/8/9/10/11%-ával egyenlő erejű pajzsot biztosít.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% páncél</number> páncélt</scaleArmor> biztosít Taricnak, és köteléket hoz létre a képesség hatása alatt álló szövetséges hőssel. Amíg közel vannak egymáshoz, a szövetséges hősnek is <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% páncél</number> páncélt</scaleArmor> biztosít, és Taric az összes képességét a kötelékkel rendelkező szövetséges irányából is elsüti.<br><br><spellPassive>Aktív:</spellPassive> Taric köteléket hoz létre egy szövetséges hőssel, amellyel <number of=\"ShieldDuration\">2.5</number> másodpercig <shield>a maximális életerejének <number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number>-ával egyenlő erejű pajzsot</shield> biztosít."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaricWAllyBuffMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaricE",
+            "name": "Káprázat",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                610
+            ],
+            "summary": "Taric előkészít egy csillagfénysugarat, amely rövid késleltetés után varázssebzést okoz, és elkábítja az ellenfeleket.",
+            "description": "Taric csillagfénysugarat vetít ki, amely 1 másodperc elteltével felrobban, 90/130/170/210/250 (+50% varázserő) (+50% bónusz páncél) varázssebzést okozva, és 1.5 másodpercre elkábítva az eltalált ellenfeleket.",
+            "details": "Ez a képesség nem aktiválódik olyan szövetségeseken, akik a saját képességük használata közben eltűnnek.",
+            "markup": "Taric csillagfénysugarat vetít ki, amely <number of=\"ChargeDuration\">1</number> másodperc elteltével felrobban, <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+50% varázserő) (+50% bónusz páncél)</number> varázssebzést</magicDamage> okozva, és <number of=\"StunDuration\">1.5</number> másodpercre <status>elkábítva</status> az eltalált ellenfeleket.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ChargeDuration": [
+                    1
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+50% varázserő) (+50% bónusz páncél)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "50% bónusz páncél",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaricR",
+            "name": "Kozmikus ragyogás",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Némi késleltetés után kozmikus energia járja át a közeli szövetséges hősöket, akik rövid időre sebezhetetlenné válnak.",
+            "description": "Taric a csillagok erejével védelmezi szövetségeseit. 2.5 másodperc elteltével 2.5 másodpercre sebezhetetlenné teszi a közeli szövetségeseket.",
+            "markup": "Taric a csillagok erejével védelmezi szövetségeseit. <number of=\"InitialDelay\">2.5</number> másodperc elteltével <number of=\"InvulnDuration\">2.5</number> másodpercre sebezhetetlenné teszi a közeli szövetségeseket.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "InitialDelay": [
+                    2.5
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InvulnDuration": [
+                            2
+                        ]
+                    },
+                    "description": "Taric a csillagok erejével védelmezi szövetségeseit. 2.5 másodperc elteltével 2 másodpercre sebezhetetlenné teszi a közeli szövetségeseket.",
+                    "markup": "Taric a csillagok erejével védelmezi szövetségeseit. <number of=\"InitialDelay\">2.5</number> másodperc elteltével <number of=\"InvulnDuration\">2</number> másodpercre sebezhetetlenné teszi a közeli szövetségeseket."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Szívós",
+        "Oltalmazó"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaricBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

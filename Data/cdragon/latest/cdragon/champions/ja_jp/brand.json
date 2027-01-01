@@ -1,0 +1,915 @@
+{
+    "id": 63,
+    "alias": "Brand",
+    "name": "ブランド",
+    "title": "復讐の炎",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/63.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 105,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 2.2,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BrandPassive",
+            "name": "炎上",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandp.png",
+            "ranks": 1,
+            "summary": "スキルで攻撃するたびに対象が炎上し、4秒かけて魔法ダメージを与える。この効果は3回までスタックする。炎上中の敵ユニットを倒すとマナを回復する。チャンピオンまたは大型モンスターに付与されたスタックが最大になると臨界点に達して2秒後に爆発し、周囲の敵にスキル命中時効果を付与して大ダメージを与える。",
+            "description": "スキルで攻撃するたびに対象が炎上し、4秒かけて最大体力の2%の魔法ダメージを与える。自身が炎上しているユニットを倒すと20–40 (レベル 1–18)マナを獲得する。「炎上」は最大で3スタックする。\nチャンピオンまたは大型ジャングルモンスターに付与された「炎上」が3スタックに達すると2秒後に爆発し、周囲の敵に最大体力の6–12% (レベル 1–18) (+2% / 100 魔力)に相当する魔法ダメージを与える。",
+            "details": "モンスターに対しては与えるダメージが増加し、エピックジャングルモンスターに対しては毎秒最大50のダメージが80まで増加する。\n「炎上」の3スタックによる爆発は、ジャングルモンスターに対しては270/355/440/525 (レベル 1/6/11/16)が上限。",
+            "markup": "スキルで攻撃するたびに対象が<keywordMajor>炎上</keywordMajor>し、4秒かけて<magicDamage>最大体力の<number of=\"PercentHealthDamage\" unit=\"%\">2%</number>の魔法ダメージ</magicDamage>を与える。自身が<keywordMajor>炎上</keywordMajor>しているユニットを倒すと<scaleMana><number of=\"ManaRestore\">20–40 (レベル 1–18)</number>マナ</scaleMana>を獲得する。<keywordMajor>「炎上」</keywordMajor>は最大で3スタックする。<br><br>チャンピオンまたは大型ジャングルモンスターに付与された<keywordMajor>「炎上」</keywordMajor>が3スタックに達すると2秒後に爆発し、周囲の敵に<magicDamage>最大体力の<number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (レベル 1–18) (+2% / 100 魔力)</number>に相当する魔法ダメージ</magicDamage>を与える。",
+            "values": {
+                "EpicMonsterDPSCap": [
+                    80
+                ],
+                "JungleMonsterDPSCap": [
+                    50
+                ],
+                "ManaRestoration": [
+                    20
+                ],
+                "MonsterMod": [
+                    270
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "6–12% (レベル 1–18) (+2% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.06,
+                                0.0635294,
+                                0.0670588,
+                                0.0705882,
+                                0.0741176,
+                                0.0776471,
+                                0.0811765,
+                                0.0847059,
+                                0.0882353,
+                                0.0917647,
+                                0.0952941,
+                                0.0988235,
+                                0.102353,
+                                0.105882,
+                                0.109412,
+                                0.112941,
+                                0.116471,
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔力",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "JungleMonsterExplosionFlatCap": {
+                    "text": "270/355/440/525 (レベル 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                270,
+                                270,
+                                270,
+                                270,
+                                270,
+                                355,
+                                355,
+                                355,
+                                355,
+                                355,
+                                440,
+                                440,
+                                440,
+                                440,
+                                440,
+                                525,
+                                525,
+                                525
+                            ]
+                        }
+                    ]
+                },
+                "ManaRestore": {
+                    "text": "20–40 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                23.33,
+                                23.33,
+                                23.33,
+                                26.66,
+                                26.66,
+                                26.66,
+                                29.99,
+                                29.99,
+                                29.99,
+                                33.32,
+                                33.32,
+                                33.32,
+                                36.653,
+                                36.653,
+                                36.653,
+                                39.983
+                            ]
+                        }
+                    ]
+                },
+                "{4124b2bf}": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "{afbf404a}": {
+                    "text": "12.5",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHealthDamage": [
+                            1.5
+                        ]
+                    },
+                    "description": "スキルで攻撃するたびに対象が炎上し、4秒かけて最大体力の1.5%の魔法ダメージを与える。自身が炎上しているユニットを倒すと20–40 (レベル 1–18)マナを獲得する。「炎上」は最大で3スタックする。\nチャンピオンまたは大型ジャングルモンスターに付与された「炎上」が3スタックに達すると2秒後に爆発し、周囲の敵に最大体力の6–12% (レベル 1–18) (+2% / 100 魔力)に相当する魔法ダメージを与える。",
+                    "markup": "スキルで攻撃するたびに対象が<keywordMajor>炎上</keywordMajor>し、4秒かけて<magicDamage>最大体力の<number of=\"PercentHealthDamage\" unit=\"%\">1.5%</number>の魔法ダメージ</magicDamage>を与える。自身が<keywordMajor>炎上</keywordMajor>しているユニットを倒すと<scaleMana><number of=\"ManaRestore\">20–40 (レベル 1–18)</number>マナ</scaleMana>を獲得する。<keywordMajor>「炎上」</keywordMajor>は最大で3スタックする。<br><br>チャンピオンまたは大型ジャングルモンスターに付与された<keywordMajor>「炎上」</keywordMajor>が3スタックに達すると2秒後に爆発し、周囲の敵に<magicDamage>最大体力の<number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (レベル 1–18) (+2% / 100 魔力)</number>に相当する魔法ダメージ</magicDamage>を与える。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BrandQ",
+            "name": "焦炎",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 マナ",
+            "range": [
+                1050
+            ],
+            "summary": "指定方向に火の玉を放ち、最初に命中した敵ユニットに魔法ダメージを与える。炎上中の対象は、このスキルが命中するとスタン状態になる。",
+            "description": "火の玉を放ち、最初に命中した敵に70/100/130/160/190 (+65% 魔力)の魔法ダメージを与える。\n対象が炎上している場合、1.75秒間スタンさせる。",
+            "markup": "火の玉を放ち、最初に命中した敵に<magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>対象が<keywordMajor>炎上</keywordMajor>している場合、<number of=\"StunDuration\">1.75</number>秒間<status>スタン</status>させる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "SpellBaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "StunDuration": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+65% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StunDuration": [
+                            1.5
+                        ]
+                    },
+                    "description": "火の玉を放ち、最初に命中した敵に70/100/130/160/190 (+65% 魔力)の魔法ダメージを与える。\n対象が炎上している場合、1.5秒間スタンさせる。",
+                    "markup": "火の玉を放ち、最初に命中した敵に<magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>対象が<keywordMajor>炎上</keywordMajor>している場合、<number of=\"StunDuration\">1.5</number>秒間<status>スタン</status>させる。"
+                },
+                "URF": {
+                    "values": {
+                        "StunDuration": [
+                            1
+                        ]
+                    },
+                    "description": "火の玉を放ち、最初に命中した敵に70/100/130/160/190 (+65% 魔力)の魔法ダメージを与える。\n対象が炎上している場合、1秒間スタンさせる。",
+                    "markup": "火の玉を放ち、最初に命中した敵に<magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>対象が<keywordMajor>炎上</keywordMajor>している場合、<number of=\"StunDuration\">1</number>秒間<status>スタン</status>させる。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BrandW",
+            "name": "烈火の柱",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandw.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 マナ",
+            "range": [
+                900
+            ],
+            "summary": "発動から一瞬遅れて指定地点に火柱を発生させ、範囲内の敵ユニットに魔法ダメージを与える。炎上中の対象は、火柱から受けるダメージが25%増加する。",
+            "description": "純然たる炎の柱を発生させて75/120/165/210/255 (+70% 魔力)の魔法ダメージを与える。\n炎上しているユニットは、代わりに93.75/150/206.25/262.5/318.75 (+87.5% 魔力)のダメージを受ける。",
+            "markup": "純然たる炎の柱を発生させて<magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br><keywordMajor>炎上</keywordMajor>しているユニットは、代わりに<magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+87.5% 魔力)</number>のダメージ</magicDamage>を受ける。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "PDamageBonus": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+87.5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "87.5% 魔力",
+                            "values": [
+                                0.875
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "87.5/137.5/187.5/237.5/287.5 (+62.5% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        87.5,
+                                        137.5,
+                                        187.5,
+                                        237.5,
+                                        287.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "62.5% 魔力",
+                                    "values": [
+                                        0.625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+50% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "純然たる炎の柱を発生させて70/110/150/190/230 (+50% 魔力)の魔法ダメージを与える。\n炎上しているユニットは、代わりに87.5/137.5/187.5/237.5/287.5 (+62.5% 魔力)のダメージを受ける。",
+                    "markup": "純然たる炎の柱を発生させて<magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br><keywordMajor>炎上</keywordMajor>しているユニットは、代わりに<magicDamage><number of=\"EmpoweredDamage\">87.5/137.5/187.5/237.5/287.5 (+62.5% 魔力)</number>のダメージ</magicDamage>を受ける。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BrandE",
+            "name": "焼灼",
+            "icon": "game/assets/characters/brand/hud/icons2d/brande.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 マナ",
+            "range": [
+                625
+            ],
+            "summary": "強力な爆風で対象を攻撃し、周囲の敵も巻き込んで魔法ダメージを与える。炎上中の対象に爆風が命中すると、効果範囲が2倍になる。",
+            "description": "強力な爆風で対象を攻撃し、周囲のユニットに55/80/105/130/155 (+60% 魔力)の魔法ダメージを与える。\n対象が炎上している場合は、この効果範囲が2倍になる。",
+            "markup": "強力な爆風で対象を攻撃し、周囲のユニットに<magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>対象が<keywordMajor>炎上</keywordMajor>している場合は、この効果範囲が2倍になる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "55/80/105/130/155 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ]
+                    },
+                    "formulas": {
+                        "EDamageCalc": {
+                            "text": "55/80/105/130/155 (+45% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        80,
+                                        105,
+                                        130,
+                                        155
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 魔力",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "強力な爆風で対象を攻撃し、周囲のユニットに55/80/105/130/155 (+45% 魔力)の魔法ダメージを与える。\n対象が炎上している場合は、この効果範囲が2倍になる。",
+                    "markup": "強力な爆風で対象を攻撃し、周囲のユニットに<magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+45% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>対象が<keywordMajor>炎上</keywordMajor>している場合は、この効果範囲が2倍になる。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BrandR",
+            "name": "業火",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                750
+            ],
+            "summary": "指定した対象に最大5回まで跳ね返る強力な火炎弾を放つ。この火炎弾は自身と付近にいる敵の間で跳ね返り、敵に命中するたびに魔法ダメージを与える。この跳ね返りは、優先的に敵チャンピオンの「炎上」スタックを最大にしようとする。炎上中の対象に命中すると、短い間その対象にスロウを与える。",
+            "description": "指定した対象に最大5回まで跳ね返る強力な火炎弾を放つ。この火炎弾は自身または他の敵に向かって跳ね返り、敵に命中するたびに100/175/250 (+30% 魔力)の魔法ダメージを与える。この跳ね返りは、優先的に敵チャンピオンの「炎上」スタックを最大にしようとする。\n炎上している対象には、短時間30/45/60%のスロウ効果を与える。",
+            "markup": "指定した対象に最大5回まで跳ね返る強力な火炎弾を放つ。この火炎弾は自身または他の敵に向かって跳ね返り、敵に命中するたびに<magicDamage><number of=\"TotalDamage\">100/175/250 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。この跳ね返りは、優先的に敵チャンピオンの<keywordMajor>「炎上」</keywordMajor>スタックを最大にしようとする。<br><br><keywordMajor>炎上</keywordMajor>している対象には、短時間<number of=\"SlowAmount\" unit=\"%\">30/45/60%</number>の<status>スロウ効果</status>を与える。",
+            "levelUp": [
+                {
+                    "name": "バウンドごとのダメージ",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    100,
+                    175,
+                    250
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/175/250 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            100,
+                            150,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200 (+20% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 魔力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "指定した対象に最大5回まで跳ね返る強力な火炎弾を放つ。この火炎弾は自身または他の敵に向かって跳ね返り、敵に命中するたびに100/150/200 (+20% 魔力)の魔法ダメージを与える。この跳ね返りは、優先的に敵チャンピオンの「炎上」スタックを最大にしようとする。\n炎上している対象には、短時間30/45/60%のスロウ効果を与える。",
+                    "markup": "指定した対象に最大5回まで跳ね返る強力な火炎弾を放つ。この火炎弾は自身または他の敵に向かって跳ね返り、敵に命中するたびに<magicDamage><number of=\"TotalDamage\">100/150/200 (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与える。この跳ね返りは、優先的に敵チャンピオンの<keywordMajor>「炎上」</keywordMajor>スタックを最大にしようとする。<br><br><keywordMajor>炎上</keywordMajor>している対象には、短時間<number of=\"SlowAmount\" unit=\"%\">30/45/60%</number>の<status>スロウ効果</status>を与える。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "継続ダメージ",
+        "範囲効果"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0114
+        }
+    ],
+    "attack": {
+        "castTime": 0.2753304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

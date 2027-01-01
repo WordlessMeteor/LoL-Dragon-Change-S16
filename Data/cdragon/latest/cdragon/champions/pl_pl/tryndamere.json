@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "Tryndamere",
+    "title": "Król Barbarzyńców",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "Furia",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.8,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "Bitewny Szał",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "Tryndamere zyskuje 5 pkt. furii przy ataku lub 10 pkt. furii, gdy trafi krytycznie bądź zabije jednostkę. Po 8 sek. od wyjścia z walki Tryndamere będzie tracił 5 pkt. furii co sekundę.\nKażdy punkt furii zapewnia mu 0.5% szansy na trafienie krytyczne.",
+            "markup": "Tryndamere zyskuje <keywordMajor>5 pkt. furii</keywordMajor> przy ataku lub <keywordMajor>10 pkt. furii</keywordMajor>, gdy trafi krytycznie bądź zabije jednostkę. Po 8 sek. od wyjścia z walki Tryndamere będzie tracił <keywordMajor>5 pkt. furii</keywordMajor> co sekundę.<br><br>Każdy punkt <keywordMajor>furii</keywordMajor> zapewnia mu <number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number> szansy na trafienie krytyczne.",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "Zew Krwi",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Darmowa",
+            "summary": "Tryndamere rozkoszuje się walką, przez co jego obrażenia od ataku są tym większe, im bardziej jest ranny. Może użyć Zewu Krwi, aby zużyć swą Furię do uleczenia się.",
+            "description": "Biernie: Tryndamere ma Pragnienie Krwi, dzięki czemu zyskuje do 20/35/50/65/80 pkt. obrażeń od ataku w zależności od swojego brakującego zdrowia.\nUżycie: Tryndamere pochłania swoją furię, przywracając sobie 30/40/50/60/70 (+30% mocy umiejętności) pkt. zdrowia plus 0.5/0.95/1.4/1.85/2.3 (+1.2% mocy umiejętności) pkt. za każdy zużyty punkt Furii (maks. 30/40/50/60/70 (+30% mocy umiejętności) (+50/95/140/185/230% maksymalnej many) (+1.2% mocy umiejętności × maksymalnej many)).",
+            "details": "Maksymalne obrażenia od ataku zyskiwane są przy 10% pozostałego zdrowia.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Tryndamere ma Pragnienie Krwi, dzięki czemu zyskuje do <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> pkt. obrażeń od ataku</scaleAD> w zależności od swojego brakującego zdrowia.<br><br><spellActive>Użycie:</spellActive> Tryndamere pochłania swoją <keywordMajor>furię</keywordMajor>, przywracając sobie <healing><number of=\"BaseHeal\">30/40/50/60/70 (+30% mocy umiejętności)</number> pkt. zdrowia plus <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% mocy umiejętności)</number> pkt. za każdy zużyty punkt Furii (maks. <number of=\"MaximumHeal\">30/40/50/60/70 (+30% mocy umiejętności) (+50/95/140/185/230% maksymalnej many) (+1.2% mocy umiejętności × maksymalnej many)</number>)</healing>.",
+            "levelUp": [
+                {
+                    "name": "Maksymalne obrażenia",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Leczenie",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Leczenie za punkt furii",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% mocy umiejętności",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% mocy umiejętności) (+50/95/140/185/230% maksymalnej many) (+1.2% mocy umiejętności × maksymalnej many)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% mocy umiejętności × maksymalnej many",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% maksymalnej many",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% mocy umiejętności",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% mocy umiejętności",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% mocy umiejętności) (+100/175/250/325/400% maksymalnej many) (+2% mocy umiejętności × maksymalnej many)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% mocy umiejętności",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% mocy umiejętności × maksymalnej many",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% maksymalnej many",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Tryndamere ma Pragnienie Krwi, dzięki czemu zyskuje do 20/35/50/65/80 pkt. obrażeń od ataku w zależności od swojego brakującego zdrowia.\nUżycie: Tryndamere pochłania swoją furię, przywracając sobie 60/80/100/120/140 (+50% mocy umiejętności) pkt. zdrowia plus 1/1.75/2.5/3.25/4 (+2% mocy umiejętności) pkt. za każdy zużyty punkt Furii (maks. 60/80/100/120/140 (+50% mocy umiejętności) (+100/175/250/325/400% maksymalnej many) (+2% mocy umiejętności × maksymalnej many)).",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Tryndamere ma Pragnienie Krwi, dzięki czemu zyskuje do <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> pkt. obrażeń od ataku</scaleAD> w zależności od swojego brakującego zdrowia.<br><br><spellActive>Użycie:</spellActive> Tryndamere pochłania swoją <keywordMajor>furię</keywordMajor>, przywracając sobie <healing><number of=\"BaseHeal\">60/80/100/120/140 (+50% mocy umiejętności)</number> pkt. zdrowia plus <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% mocy umiejętności)</number> pkt. za każdy zużyty punkt Furii (maks. <number of=\"MaximumHeal\">60/80/100/120/140 (+50% mocy umiejętności) (+100/175/250/325/400% maksymalnej many) (+2% mocy umiejętności × maksymalnej many)</number>)</healing>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "Prześmiewczy Okrzyk",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Darmowa",
+            "range": [
+                850
+            ],
+            "summary": "Tryndamere wydaje z siebie obelżywy krzyk, który zmniejsza obrażenia od ataku pobliskich wrogich bohaterów. Wrogowie odwróceni do Tryndamere'a plecami mają też zmniejszoną prędkość ruchu.",
+            "description": "Tryndamere rzuca wyzwiskami, zmniejszając obrażenia od ataku wrogich bohaterów o 20/35/50/65/80 na 4 sek. i spowalniając ich o 30/35/40/45/50%, gdyż przez 3.25 sek. kulą się przed nim ze strachu.",
+            "markup": "Tryndamere rzuca wyzwiskami, zmniejszając obrażenia od ataku wrogich bohaterów o <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> na <number of=\"ReductionDuration\">4</number> sek. i <status>spowalniając</status> ich o <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>, gdyż przez <number of=\"SlowDuration\">3.25</number> sek. kulą się przed nim ze strachu.",
+            "levelUp": [
+                {
+                    "name": "Zmniejszenie obrażeń fizycznych",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "Wirujące Cięcie",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Darmowa",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere przedziera się do celu, zadając obrażenia wszystkim wrogom na swojej drodze.",
+            "description": "Tryndamere atakuje wrogów z półobrotu, zadając 80/120/160/200/240 (+80% mocy umiejętności) (+100% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i generując 2 pkt. furii za każdego trafionego wroga, zwiększonej do 5 pkt. furii przeciwko wrogim bohaterom.\nCzas odnowienia tej umiejętności skraca się o 0.75 sek. za każdym razem, gdy Tryndamere trafia krytycznie, oraz o 1.5 sek., gdy trafia krytycznie bohatera.",
+            "markup": "Tryndamere atakuje wrogów z półobrotu, zadając <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% mocy umiejętności) (+100% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i generując <keywordMajor><number of=\"NonChampFuryGain\">2</number> pkt. furii</keywordMajor> za każdego trafionego wroga, zwiększonej do <keywordMajor><number of=\"ChampFuryGain\">5</number> pkt. furii</keywordMajor> przeciwko wrogim bohaterom.<br><br>Czas odnowienia tej umiejętności skraca się o <number of=\"NonChampCDRefund\">0.75</number> sek. za każdym razem, gdy Tryndamere trafia krytycznie, oraz o <number of=\"ChampCDRefund\">1.5</number> sek., gdy trafia krytycznie bohatera.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% mocy umiejętności) (+100% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "Niezmordowany Szał",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Darmowa",
+            "summary": "Żądza walki Tryndamere'a staje się tak silna, że nie może zginąć, niezależnie od odniesionych ran.",
+            "description": "Tryndamere na 5 sek. staje się nieśmiertelny, nie dając się sprowadzić poniżej 30/50/70 pkt. zdrowia i zyskując 50/75/100 pkt. furii.",
+            "details": "Tej umiejętności można użyć z nałożonymi osłabieniami.",
+            "markup": "Tryndamere na <number of=\"TryndRDuration\">5</number> sek. staje się nieśmiertelny, nie dając się sprowadzić poniżej <number of=\"TryndRMinHealth\">30/50/70</number> pkt. zdrowia i zyskując <keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number> pkt. furii</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Minimalne zdrowie",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Zyskiwana furia",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Pojedynkowicz",
+        "Atak podstawowy"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

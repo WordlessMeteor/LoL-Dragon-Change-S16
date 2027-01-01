@@ -1,0 +1,1144 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "Elise",
+    "title": "Reine araignée",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "Reine araignée",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "Forme humaine : toucher avec des compétences génère des araignées dormantes. Forme arachnéenne : les attaques infligent des dégâts magiques bonus et les araignées attaquent avec Elise.",
+            "description": "Forme humaine : toucher avec des compétences génère des araignées dormantes. 2/3/4/5 araignées max.\nForme arachnéenne : les attaques infligent 10/20/30/40 (+30% AP) dégâts magiques bonus et les araignées infligent chacune 10/20/30/40 (+10% AP) pts de dégâts physiques aux ennemis proches.",
+            "details": "Les araignées ont 90–260 (Niveau 1–18) PV, 30/50/70/90 armure, 50/70/90/110 résistance magique et ne subissent que 75% des dégâts de zone.",
+            "markup": "<keywordMajor>Forme humaine :</keywordMajor> toucher avec des compétences génère des <keywordMajor>araignées</keywordMajor> dormantes. <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus> araignées max.<br><br><keywordMajor>Forme arachnéenne</keywordMajor> : les attaques infligent <magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% AP)</number> dégâts magiques bonus</magicDamage> et les <keywordMajor>araignées</keywordMajor> infligent chacune <physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% AP)</number> pts de dégâts physiques</physicalDamage> aux ennemis proches.",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "Neurotoxine/Morsure venimeuse",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Forme humaine : les dégâts augmentent selon les PV actuels de la cible. Forme arachnéenne : Elise fonce sur un ennemi, infligeant davantage de dégâts selon les PV manquants de la cible.",
+            "description": "Forme humaine : Elise crache une neurotoxine infligeant des dégâts magiques équivalents à 40/80/120/160/200 plus 8% (+3% / 100 AP) des PV actuels de la cible. Contre les monstres, les dégâts selon les PV sont limités à 60/120/180/240/300.",
+            "details": "Forme arachnéenne : Elise fonce sur un ennemi, lui infligeant des dégâts magiques équivalents à 60/110/160/210/260 plus 8% (+3% / 100 AP) des PV manquants de la cible. Contre les monstres, les dégâts selon les PV sont limités à 60/120/180/240/300.",
+            "markup": "<keywordMajor>Forme humaine</keywordMajor> : Elise crache une neurotoxine infligeant des <magicDamage>dégâts magiques équivalents à <number of=\"BaseDamage\">40/80/120/160/200</number> plus <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 AP)</number> des PV actuels de la cible</magicDamage>. Contre les monstres, les dégâts selon les PV sont limités à <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts de Neurotoxine",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Limite de dégâts contre les monstres de Neurotoxine",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Coût en mana",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "Dégâts de Morsure venimeuse",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Limite de dégâts contre les monstres de Morsure venimeuse",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% PV actuels de la cible) (+0.03% AP × PV actuels de la cible)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% AP × PV actuels de la cible",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% PV actuels de la cible",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "Morsure venimeuse/Neurotoxine",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "Elise fonce sur un ennemi, infligeant davantage de dégâts selon les PV manquants de la cible.",
+                    "description": "Forme arachnéenne : Elise fonce sur un ennemi, lui infligeant des dégâts magiques équivalents à 60/110/160/210/260 plus 8% (+3% / 100 AP) des PV manquants de la cible. Contre les monstres, les dégâts selon les PV sont limités à 60/120/180/240/300.",
+                    "details": "Forme humaine : Elise crache une neurotoxine infligeant des dégâts magiques équivalents à 40/80/120/160/200 plus 8% (+3% / 100 AP) des PV actuels de la cible. Contre les monstres, les dégâts selon les PV sont limités à 60/120/180/240/300.",
+                    "markup": "<keywordMajor>Forme arachnéenne</keywordMajor> : Elise fonce sur un ennemi, lui infligeant des <magicDamage>dégâts magiques équivalents à <number of=\"BaseDamage\">60/110/160/210/260</number> plus <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 AP)</number> des PV manquants de la cible</magicDamage>. Contre les monstres, les dégâts selon les PV sont limités à <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus>.",
+                    "levelUp": [
+                        {
+                            "name": "Dégâts de Neurotoxine",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "Limite de dégâts contre les monstres de Neurotoxine",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "Coût en mana",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "Dégâts de Morsure venimeuse",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "Limite de dégâts contre les monstres de Morsure venimeuse",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 AP",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% PV manquants de la cible) (+0.03% AP × PV manquants de la cible)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% AP × PV manquants de la cible",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% PV manquants de la cible",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "Araignée explosive/Frénésie symbiotique",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Elise envoie une araignée explosive qui poursuit les ennemis proches.",
+            "description": "Forme humaine : Elise invoque une araignée explosive qui poursuit les ennemis proches. L'araignée explose lorsqu'elle atteint sa cible, ou après 3 sec, et inflige 75/125/175/225/275 (+80% AP) dégâts magiques.",
+            "details": "Forme arachnéenne - Passif : les araignées gagnent 5/10/15/20/25% de vitesse d'attaque.\nActif : Elise et ses araignées gagnent 60/80/100/120/140% de vitesse d'attaque pendant 3 sec. Durant la frénésie, les attaques d'Elise et de ses araignées lui rendent 4 (+4% AP) PV.",
+            "markup": "<keywordMajor>Forme humaine</keywordMajor> : Elise invoque une araignée explosive qui poursuit les ennemis proches. L'araignée explose lorsqu'elle atteint sa cible, ou après <number of=\"TimeToExplode\">3</number> sec, et inflige <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% AP)</number> dégâts magiques</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts d'Araignée explosive",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Coût en mana d'Araignée explosive",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Vitesse d'attaque passive des araignées",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Vitesse d'attaque de Frénésie symbiotique",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "Frénésie symbiotique",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Les araignées gagnent de la vitesse d'attaque passive. Activez pour augmenter la vitesse d'attaque d'Elise et de ses araignées, et pour qu'Elise récupère des PV lorsque ses araignées attaquent.",
+                    "description": "Forme arachnéenne - Passif : les araignées gagnent 5/10/15/20/25% de vitesse d'attaque.\nActif : Elise et ses araignées gagnent 60/80/100/120/140% de vitesse d'attaque pendant 3 sec. Durant la frénésie, les attaques d'Elise et de ses araignées lui rendent 4 (+4% AP) PV.",
+                    "details": "Forme humaine : Elise invoque une araignée explosive qui poursuit les ennemis proches. L'araignée explose lorsqu'elle atteint sa cible, ou après 3 sec, et inflige 75/125/175/225/275 (+80% AP) dégâts magiques.",
+                    "markup": "<keywordMajor>Forme arachnéenne</keywordMajor> - <spellPassive>Passif :</spellPassive> les <keywordMajor>araignées</keywordMajor> gagnent <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> de vitesse d'attaque</attackSpeed>.<br><br><spellActive>Actif :</spellActive> Elise et ses <keywordMajor>araignées</keywordMajor> gagnent <attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number> de vitesse d'attaque</attackSpeed> pendant <number of=\"SpiderWDuration\">3</number> sec. Durant la frénésie, les attaques d'Elise et de ses araignées lui rendent <healing><number of=\"TotalHealing\">4 (+4% AP)</number> PV</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Dégâts d'Araignée explosive",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "Coût en mana d'Araignée explosive",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "Vitesse d'attaque passive des araignées",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Vitesse d'attaque de Frénésie symbiotique",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% AP",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "Cocon/Suspension",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Elise lance un cocon qui étourdit le premier ennemi touché et le révèle s'il est visible.",
+            "description": "Forme humaine : Elise lance un cocon qui étourdit pendant 1.5 sec et révèle la cible.",
+            "details": "Cocon ne révèle pas les unités invisibles.",
+            "markup": "<keywordMajor>Forme humaine</keywordMajor> : Elise lance un cocon qui <status>étourdit</status> pendant <number of=\"HumanEDuration\">1.5</number> sec et <status>révèle</status> la cible.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération de Cocon",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Délai de récupération de Suspension",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "Suspension/Cocon",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "Elise et ses araignées se suspendent dans les airs, deviennent impossibles à cibler, puis se laissent tomber sur la cible.",
+                    "description": "Forme arachnéenne : Elise et ses araignées se suspendent dans les airs, deviennent impossibles à cibler et révèlent les ennemis proches. Réactiver sur un ennemi pour lui tomber dessus.",
+                    "details": "Forme humaine : Elise lance un cocon qui étourdit pendant 1.5 sec et révèle la cible.",
+                    "markup": "<keywordMajor>Forme arachnéenne</keywordMajor> : Elise et ses <keywordMajor>araignées</keywordMajor> se suspendent dans les airs, deviennent impossibles à cibler et révèlent les ennemis proches. <recast>Réactiver</recast> sur un ennemi pour lui tomber dessus.",
+                    "levelUp": [
+                        {
+                            "name": "Délai de récupération de Cocon",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "Délai de récupération de Suspension",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "Forme arachnéenne",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Elise se transforme en araignée. Elle devient un champion de mêlée, gagne de la vitesse de déplacement et de nouvelles compétences, et ses araignées s'éveillent.",
+            "description": "Elise prend sa Forme arachnéenne, devient un champion de mêlée, inflige 10/20/30/40 (+30% AP) pts de dégâts magiques bonus à l'impact et invoque ses araignées dormantes qui infligent 10/20/30/40 (+10% AP) pts de dégâts physiques chacune.",
+            "details": "Elise regagne sa forme humaine. Les araignées restent en sommeil.",
+            "markup": "Elise prend sa <keywordMajor>Forme arachnéenne</keywordMajor>, devient un champion de mêlée, inflige <magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% AP)</number> pts de dégâts magiques bonus</magicDamage> à l'impact et invoque ses <keywordMajor>araignées</keywordMajor> dormantes qui infligent <physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% AP)</number> pts de dégâts physiques</physicalDamage> chacune.",
+            "levelUp": [
+                {
+                    "name": "Dégâts d'attaque en forme d'araignée",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Dégâts d'attaque des araignées",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Nombre d'araignées max",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Armure des araignées",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Résistance magique des araignées",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "Forme humaine",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "Elise regagne sa forme humaine et conserve ses araignées pour sa prochaine transformation.",
+                    "description": "Elise regagne sa forme humaine. Les araignées restent en sommeil.",
+                    "details": "Elise prend sa Forme arachnéenne, devient un champion de mêlée, inflige 10/20/30/40 (+30% AP) pts de dégâts magiques bonus à l'impact et invoque ses araignées dormantes qui infligent 10/20/30/40 (+10% AP) pts de dégâts physiques chacune.",
+                    "markup": "Elise regagne sa <keywordMajor>forme humaine</keywordMajor>. Les <keywordMajor>araignées</keywordMajor> restent en sommeil.",
+                    "levelUp": [
+                        {
+                            "name": "Dégâts d'attaque en forme d'araignée",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Dégâts d'attaque des araignées",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Nombre d'araignées max",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Armure des araignées",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Résistance magique des araignées",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Transformation",
+        "Burst"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

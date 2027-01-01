@@ -1,0 +1,731 @@
+{
+    "id": 60039,
+    "alias": "Jade_Irelia",
+    "name": "이렐리아",
+    "title": "칼날의 의지",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60039.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 515,
+        "healthPerLevel": 90,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_IreliaPassive",
+            "name": "아이오니아의 열정",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_ionianfervor.png",
+            "ranks": 1,
+            "range": [
+                1350
+            ],
+            "summary": "이렐리아가 주변의 적 챔피언 수에 비례해 강인함을 얻습니다.",
+            "description": "이렐리아가 주변의 적 챔피언 수에 비례해 강인함을 얻습니다.\n챔피언 1명: 10%\n챔피언 2명: 25%\n챔피언 3명: 40%",
+            "markup": "이렐리아가 주변의 적 챔피언 수에 비례해 <status>강인함</status>을 얻습니다.<br><br>챔피언 1명: <attention><number of=\"OneEnemyValue\" times=\"100\" unit=\"%\">10%</number></attention><br>챔피언 2명: <attention><number of=\"TwoEnemiesValue\" times=\"100\" unit=\"%\">25%</number></attention><br>챔피언 3명: <attention><number of=\"ThreeEnemiesValue\" times=\"100\" unit=\"%\">40%</number></attention>",
+            "values": {
+                "OneEnemyValue": [
+                    0.1
+                ],
+                "PassiveRange": [
+                    1400
+                ],
+                "ThreeEnemiesValue": [
+                    0.4
+                ],
+                "TwoEnemiesValue": [
+                    0.25
+                ]
+            },
+            "castRange": [
+                1400
+            ],
+            "displayRange": [
+                1350
+            ],
+            "targeting": "aroundSelf"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_IreliaQ",
+            "name": "칼날 쇄도",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_bladesurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "range": [
+                620
+            ],
+            "summary": "이렐리아가 대상에게 돌진하여 타격합니다. 칼날 쇄도로 대상을 처치하면 재사용 대기시간이 초기화되고 마나를 일부분 돌려받습니다.",
+            "description": "이렐리아가 적에게 돌진하여 20/50/80/110/140 (+100% 공격력)의 물리 피해를 입히고 적중 시 효과를 적용합니다.\n대상을 처치하면 칼날 쇄도의 재사용 대기시간이 초기화되고 35의 마나를 돌려받습니다.",
+            "markup": "이렐리아가 적에게 돌진하여 <physicalDamage><number of=\"TotalDamage\">20/50/80/110/140 (+100% 공격력)</number>의 물리 피해</physicalDamage>를 입히고 적중 시 효과를 적용합니다.<br><br>대상을 처치하면 칼날 쇄도의 재사용 대기시간이 초기화되고 <scaleMana><number of=\"ManaReturn\">35</number>의 마나</scaleMana>를 돌려받습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "20/50/80/110/140"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "DashSpeedBonus": [
+                    1400
+                ],
+                "ManaReturn": [
+                    35
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+100% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                620
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_IreliaW",
+            "name": "비천어검류",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_hitenstyle.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                825
+            ],
+            "summary": "기본 지속 효과: 이렐리아가 기본 공격 시 체력을 회복합니다.\n사용 시: 이렐리아의 기본 공격이 몇 초 동안 추가 고정 피해를 입히고, 체력 회복량이 증가합니다.",
+            "description": "기본 지속 효과: 이렐리아가 기본 공격 시 5/7/9/11/13의 체력을 회복합니다.\n사용 시: 6초 동안 이렐리아의 기본 공격이 15/30/45/60/75의 고정 피해를 입히고, 10/14/18/22/26의 체력을 회복합니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 이렐리아가 기본 공격 시 <healing><number of=\"Health\">5/7/9/11/13</number>의 체력을 회복</healing>합니다.<br><br><spellActive>사용 시:</spellActive> <number of=\"ActiveDuration\">6</number>초 동안 이렐리아의 기본 공격이 <trueDamage><number of=\"Damage\">15/30/45/60/75</number>의 고정 피해</trueDamage>를 입히고, <healing><number of=\"HealthRestoreActive\">10/14/18/22/26</number>의 체력을 회복</healing>합니다.",
+            "levelUp": [
+                {
+                    "name": "회복량",
+                    "text": "5/7/9/11/13"
+                },
+                {
+                    "name": "사용 시 피해량",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "체력 회복 효과 강화",
+                    "text": "10/14/18/22/26"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    6
+                ],
+                "Damage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "Health": [
+                    5,
+                    7,
+                    9,
+                    11,
+                    13
+                ],
+                "HealthRestoreActive": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_IreliaE",
+            "name": "균형의 일격",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_equilibriumstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                325
+            ],
+            "summary": "이렐리아의 공격이 균형을 바로잡아, 대상에게 피해를 입히고 둔화시킵니다. 대상의 현재 체력 비율이 이렐리아보다 높다면 대신 기절을 적용합니다.",
+            "description": "이렐리아가 대상을 검으로 꿰뚫어, 80/130/180/230/280 (+50% 주문력)의 마법 피해를 입히고 1/1.25/1.5/1.75/2초 동안 60% 둔화시킵니다.\n대상의 현재 체력 비율이 이렐리아보다 높다면 대신 기절을 적용합니다.",
+            "markup": "이렐리아가 대상을 검으로 꿰뚫어, <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"StunDuration\">1/1.25/1.5/1.75/2</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">60%</number> <status>둔화</status>시킵니다.<br><br>대상의 <scaleHealth>현재 체력 비율</scaleHealth>이 이렐리아보다 높다면 대신 <status>기절</status>을 적용합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "둔화 지속시간",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    60
+                ],
+                "StunDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_IreliaR",
+            "name": "초월의 검",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_transcendentblades.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                60,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                1200
+            ],
+            "summary": "이렐리아가 4개의 영혼검을 소환합니다. 이후 검을 던져 경로상의 적에게 피해를 입히고 체력을 흡수할 수 있습니다.",
+            "description": "이렐리아가 4개의 영혼검을 소환합니다. 이후 검을 던져 경로상의 적에게 80/120/160 (+50% 주문력) (+60% 추가 공격력)의 물리 피해를 입힐 수 있습니다. 챔피언에게 입힌 피해의 25%만큼, 그 외의 적에게 입힌 피해의 10%만큼 이렐리아가 체력을 회복합니다.",
+            "markup": "이렐리아가 4개의 영혼검을 소환합니다. 이후 검을 던져 경로상의 적에게 <physicalDamage><number of=\"TotalDamage\">80/120/160 (+50% 주문력) (+60% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힐 수 있습니다. 챔피언에게 입힌 피해의 <number of=\"ChampionHealPercent\" unit=\"%\">25%</number>만큼, 그 외의 적에게 입힌 피해의 <number of=\"MinionHealPercent\" unit=\"%\">10%</number>만큼 이렐리아가 <healing>체력을 회복</healing>합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "70/60/50"
+                }
+            ],
+            "values": {
+                "BaseMissileDamage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ChampionHealPercent": [
+                    25
+                ],
+                "MinionHealPercent": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+50% 주문력) (+60% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 추가 공격력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_IreliaRSpell",
+                    "name": "선봉진격검",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/irelia_transcendentbladesready.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "cost": [
+                        100
+                    ],
+                    "costText": "100 마나",
+                    "recharge": [
+                        -1
+                    ],
+                    "range": [
+                        1200
+                    ],
+                    "summary": "이렐리아가 칼날 다발을 발사합니다. 적 챔피언에게 적중하면 칼날 다발이 넓게 펼쳐지며 이때 칼날에 적중한 모든 적에게 피해를 주고 표식을 남깁니다. 또한 칼날이 형성한 결계를 적이 통과하면 피해를 입고 둔화됩니다.",
+                    "description": "이렐리아가 칼날 다발을 날려 125/200/275 (+70% 주문력)의 마법 피해를 입히고 챔피언 및 대형 정글 몬스터를 5초 동안 불안정 상태로 만듭니다. 칼날 다발은 결계 형태로 폭발하여 2.5초 동안 첫 번째 적중한 챔피언을 둘러쌉니다. 결계는 125/200/275 (+70% 주문력)의 마법 피해를 입히고 적을 1.5초 동안 90% 둔화시킵니다.",
+                    "details": "칼날 다발 폭발 시 주변 적들도 피해를 입습니다.",
+                    "markup": "이렐리아가 칼날 다발을 날려 <magicDamage><number of=\"MissileDamage\">125/200/275 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고 챔피언 및 대형 정글 몬스터를 <number of=\"MarkDuration\">5</number>초 동안 <keywordMajor>불안정</keywordMajor> 상태로 만듭니다. 칼날 다발은 결계 형태로 폭발하여 <number of=\"ZoneDuration\">2.5</number>초 동안 첫 번째 적중한 챔피언을 둘러쌉니다. 결계는 <magicDamage><number of=\"ZoneDamage\">125/200/275 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고 적을 <number of=\"CCDuration\">1.5</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">90%</number> <status>둔화</status>시킵니다.",
+                    "levelUp": [
+                        {
+                            "name": "피해량",
+                            "text": "125/200/275"
+                        },
+                        {
+                            "name": "결계 피해량",
+                            "text": "125/200/275"
+                        },
+                        {
+                            "name": "재사용 대기시간",
+                            "text": "0.5"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseMissileDamage": [
+                            125,
+                            200,
+                            275
+                        ],
+                        "BaseZoneDamage": [
+                            125,
+                            200,
+                            275
+                        ],
+                        "CCDuration": [
+                            1.5
+                        ],
+                        "CooldownAmount": [
+                            0.5,
+                            1,
+                            1.5
+                        ],
+                        "MarkDuration": [
+                            5
+                        ],
+                        "SlowAmount": [
+                            90
+                        ],
+                        "ZoneDuration": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "125/200/275 (+70% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 주문력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "ZoneDamage": {
+                            "text": "125/200/275 (+70% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 주문력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.4,
+                    "missiles": [
+                        {
+                            "spell": "Jade_IreliaR",
+                            "speed": 779,
+                            "width": 120,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "Jade_IreliaRSpell",
+                            "speed": 1600,
+                            "width": 160,
+                            "castRange": [
+                                1200
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.5,
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_IreliaR",
+                    "speed": 779,
+                    "width": 120,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_IreliaRSpell",
+                    "speed": 1600,
+                    "width": 160,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "기동력",
+        "결투가"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_IreliaBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_IreliaCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

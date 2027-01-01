@@ -1,0 +1,901 @@
+{
+    "id": 902,
+    "alias": "Milio",
+    "name": "Милио",
+    "title": "Ласковое пламя",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/902.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MilioPassive",
+            "name": "Запал",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_p.png",
+            "ranks": 1,
+            "range": [
+                25000
+            ],
+            "summary": "Умения Милио усиливают союзников при касании. Усиленный союзник наносит дополнительный урон и поджигает цель.",
+            "description": "Умения Милио усиливают союзных чемпионов при касании. Следующие автоатака или умение усиленного союзника наносят дополнительный магический урон в размере 7/11/15% (Уровень 1/6/9) от силы атаки, а также еще 10–50 (Уровень 1–18) (+20% силы умений) магического урона в течение 1.5 сек.",
+            "details": "Огненный урон не суммируется при множественных попаданиях.",
+            "markup": "Умения Милио усиливают союзных чемпионов при касании. Следующие автоатака или умение усиленного союзника наносят дополнительный <magicDamage>магический урон</magicDamage> в размере <physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Уровень 1/6/9)</number> от силы атаки</physicalDamage>, а также еще <magicDamage><number of=\"BurnDamage\">10–50 (Уровень 1–18) (+20% силы умений)</number> магического урона</magicDamage> в течение <number of=\"BurnDuration\">1.5</number> сек.",
+            "values": {
+                "BaseDamageEnd": [
+                    50
+                ],
+                "BaseDamageStart": [
+                    10
+                ],
+                "BurnDuration": [
+                    1.5
+                ],
+                "MaxMonsterDamage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "ADBurstRatio": {
+                    "text": "7/11/15% (Уровень 1/6/9)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.11,
+                                0.11,
+                                0.11,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "BurnDamage": {
+                    "text": "10–50 (Уровень 1–18) (+20% силы умений)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% силы умений",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamageEnd": [
+                            100
+                        ],
+                        "BaseDamageStart": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "BurnDamage": {
+                            "text": "20–100 (Уровень 1–18) (+20% силы умений)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        24.7059,
+                                        29.4118,
+                                        34.1176,
+                                        38.8235,
+                                        43.5294,
+                                        48.2353,
+                                        52.9412,
+                                        57.6471,
+                                        62.3529,
+                                        67.0588,
+                                        71.7647,
+                                        76.4706,
+                                        81.1765,
+                                        85.8824,
+                                        90.5882,
+                                        95.2941,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% силы умений",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Умения Милио усиливают союзных чемпионов при касании. Следующие автоатака или умение усиленного союзника наносят дополнительный магический урон в размере 7/11/15% (Уровень 1/6/9) от силы атаки, а также еще 20–100 (Уровень 1–18) (+20% силы умений) магического урона в течение 1.5 сек.",
+                    "markup": "Умения Милио усиливают союзных чемпионов при касании. Следующие автоатака или умение усиленного союзника наносят дополнительный <magicDamage>магический урон</magicDamage> в размере <physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Уровень 1/6/9)</number> от силы атаки</physicalDamage>, а также еще <magicDamage><number of=\"BurnDamage\">20–100 (Уровень 1–18) (+20% силы умений)</number> магического урона</magicDamage> в течение <number of=\"BurnDuration\">1.5</number> сек."
+                }
+            },
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "MilioQ",
+            "name": "Огненный мяч",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                1200
+            ],
+            "summary": "Милио пинает огненный мяч. При попадании мяч отбрасывает врага, подлетает вверх, а затем падает обратно, замедляя всех противников в области поражения и нанося им урон.",
+            "description": "Милио пинает огненный мяч, который отбрасывает первого пораженного врага. Если мяч попадает в цель, он отскакивает дальше и взрывается, нанося 80/140/200/260/320 (+120% силы умений) магического урона окружающим врагам и замедляя их на 40/45/50/55/60% (+5% / 100 силы умений) на 1.5 сек.\nЕсли Огненный мяч поражает хотя бы одного вражеского чемпиона, Милио восстанавливает 50% от затраченной маны.",
+            "details": "Миньоны и монстры отбрасываются дальше и провоцируют более масштабный взрыв.",
+            "markup": "Милио пинает огненный мяч, который <status>отбрасывает</status> первого пораженного врага. Если мяч попадает в цель, он отскакивает дальше и взрывается, нанося <magicDamage><number of=\"Damage\">80/140/200/260/320 (+120% силы умений)</number> магического урона</magicDamage> окружающим врагам и <status>замедляя</status> их на <number of=\"SlowAmountPercent\" times=\"100\" unit=\"%\">40/45/50/55/60% (+5% / 100 силы умений)</number> на <number of=\"SlowDuration\">1.5</number> сек.<br><br>Если <spellName>Огненный мяч</spellName> поражает хотя бы одного вражеского чемпиона, Милио восстанавливает <number of=\"RefundRatio\" times=\"100\" unit=\"%\">50%</number> от затраченной маны.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ExtraVisionDuration": [
+                    1.25
+                ],
+                "FallDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "FallRadius": [
+                    250
+                ],
+                "FallTime": [
+                    0.8
+                ],
+                "ImpactAdjustment": [
+                    50
+                ],
+                "KnockbackDistance": [
+                    140
+                ],
+                "KnockbackMinionDistance": [
+                    340
+                ],
+                "MinionFallRadius": [
+                    275
+                ],
+                "MinionFallTime": [
+                    0.9
+                ],
+                "RefundRatio": [
+                    0.5
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+120% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% силы умений",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountPercent": {
+                    "text": "40/45/50/55/60% (+5% / 100 силы умений)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 силы умений",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MilioQ",
+                    "speed": 1200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "MilioQHit",
+                    "movement": "time",
+                    "travelTime": 0.8,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "MilioQHitMinion",
+                    "movement": "time",
+                    "travelTime": 0.9,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MilioW",
+            "name": "Посиделки у костра",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                29,
+                27,
+                25,
+                23,
+                21
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Мана",
+            "range": [
+                350
+            ],
+            "summary": "Милио создает область усиления, которая лечит союзников и увеличивает дальность атаки бойцов, находящихся внутри. Область следует за союзником, который находится ближе всего к точке применения умения.",
+            "description": "Милио создает очаг, который следует за союзными чемпионами 6 сек. Дальность атаки союзных чемпионов поблизости увеличивается на 10/12.5/15/17.5/20%, и они восстанавливают 70/90/110/130/150 (+15% силы умений) здоровья во время действия умения. Очаг также применяет Запал раз в 3 сек.\nПовторное применение: Милио меняет союзника, за которым следует очаг.",
+            "markup": "Милио создает очаг, который следует за союзными чемпионами <number of=\"ZoneDuration\">6</number> сек. Дальность атаки союзных чемпионов поблизости увеличивается на <number of=\"RangePercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number>, и они восстанавливают <healing><number of=\"HealingOverTime\">70/90/110/130/150 (+15% силы умений)</number> здоровья</healing> во время действия умения. Очаг также применяет <spellName>Запал</spellName> раз в <number of=\"HealFrequencySeconds\">3</number> сек.<br><br><recast>Повторное применение:</recast> Милио меняет союзника, за которым следует очаг.",
+            "levelUp": [
+                {
+                    "name": "Дальность",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Лечение",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "29/27/25/23/21"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.15
+                ],
+                "HealFrequencySeconds": [
+                    3
+                ],
+                "Radius": [
+                    350
+                ],
+                "RangePctIncrease": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "TotalHealingOverTime": [
+                    70,
+                    90,
+                    110,
+                    130,
+                    150
+                ],
+                "ZoneDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "HealingOverTime": {
+                    "text": "70/90/110/130/150 (+15% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                90,
+                                110,
+                                130,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% силы умений",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "RangePercent": {
+                    "text": "10/12.5/15/17.5/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "MilioWRetarget",
+                    "name": "Новая цель!",
+                    "icon": "game/assets/characters/milio/hud/icons2d/milio_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "range": [
+                        400
+                    ],
+                    "summary": "Милио приказывает области усиления следовать за новой целью.",
+                    "description": "Милио меняет цель, за которой следует очаг.",
+                    "castTime": 0,
+                    "castRange": [
+                        3000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "queueThreshold": 0.25,
+                    "canMoveWhileChanneling": true
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                350
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MilioE",
+            "name": "Теплые объятия",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Мана",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                650
+            ],
+            "summary": "Милио накладывает щит на союзника, временно повышая его скорость передвижения. У этого умения может быть до 2 зарядов.",
+            "description": "Милио окружает союзного чемпиона защитным пламенем, накладывая на него щит прочностью 45/75/105/135/165 (+45% силы умений) и увеличивая его скорость передвижения на 12/14/16/18/20% на 2.5 сек.\nУ этого умения может быть до 2 зарядов. Эффект суммируется.",
+            "markup": "Милио окружает союзного чемпиона защитным пламенем, накладывая на него <shield>щит прочностью <number of=\"ShieldCalc\">45/75/105/135/165 (+45% силы умений)</number></shield> и увеличивая его <speed>скорость передвижения на <number of=\"MoveSpeedAmount\" times=\"100\" unit=\"%\">12/14/16/18/20%</number></speed> на <number of=\"MoveSpeedDuration\">2.5</number> сек.<br><br>У этого умения может быть до 2 зарядов. Эффект суммируется.",
+            "levelUp": [
+                {
+                    "name": "Прочность щита",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Время восстановления",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "DecayDelay": [
+                    0.15
+                ],
+                "MoveSpeedAmount": [
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18,
+                    0.2
+                ],
+                "MoveSpeedDuration": [
+                    2.5
+                ],
+                "ShieldBase": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "45/75/105/135/165 (+45% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% силы умений",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MilioR",
+            "name": "Дыхание жизни",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                700
+            ],
+            "summary": "Милио выпускает волну целительного пламени, которое лечит союзников и снимает с них эффекты контроля.",
+            "description": "Милио выпускает волну целительного пламени, которая снимает с ближайших союзных чемпионов нейтрализующие и обездвиживающие эффекты, а также восстанавливает им 150/250/350 (+50% силы умений) здоровья и дает 65% стойкости на 3 сек.",
+            "details": "Не снимает эффекты подбрасывания.",
+            "markup": "Милио выпускает волну целительного пламени, которая снимает с ближайших союзных чемпионов <status>нейтрализующие</status> и <status>обездвиживающие</status> эффекты, а также восстанавливает им <healing><number of=\"HealCalc\">150/250/350 (+50% силы умений)</number> здоровья</healing> и дает <number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number> стойкости на <number of=\"TenacityDuration\">3</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Лечение",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "160/145/130"
+                }
+            ],
+            "values": {
+                "HealBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "HealFXDelay": [
+                    0.1
+                ],
+                "TenacityAmount": [
+                    0.65
+                ],
+                "TenacityDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "HealCalc": {
+                    "text": "150/250/350 (+50% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealBase": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "HealCalc": {
+                            "text": "200/350/500 (+50% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% силы умений",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Милио выпускает волну целительного пламени, которая снимает с ближайших союзных чемпионов нейтрализующие и обездвиживающие эффекты, а также восстанавливает им 200/350/500 (+50% силы умений) здоровья и дает 65% стойкости на 3 сек.",
+                    "markup": "Милио выпускает волну целительного пламени, которая снимает с ближайших союзных чемпионов <status>нейтрализующие</status> и <status>обездвиживающие</status> эффекты, а также восстанавливает им <healing><number of=\"HealCalc\">200/350/500 (+50% силы умений)</number> здоровья</healing> и дает <number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number> стойкости на <number of=\"TenacityDuration\">3</number> сек."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Защита",
+        "УпП"
+    ],
+    "since": "13.6",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02779
+        }
+    ],
+    "attack": {
+        "castTime": 0.2742857,
+        "missileSpeed": 1900
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MilioBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "critical",
+            "spell": "MilioCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "extra",
+            "spell": "MilioBasicAttack2",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

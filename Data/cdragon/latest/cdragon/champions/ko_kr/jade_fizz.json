@@ -1,0 +1,750 @@
+{
+    "id": 60105,
+    "alias": "Jade_Fizz",
+    "name": "피즈",
+    "title": "대양의 말썽꾸러기",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60105.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 20.1,
+        "armorPerLevel": 3.4,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 86,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.3100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FizzPassive",
+            "name": "영리한 싸움꾼",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpassive.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                600
+            ],
+            "summary": "피즈는 재빠른 몸놀림 덕에 유닛을 통과해 이동할 수 있으며, 기본 공격에 맞았을 때 받는 물리 피해가 감소합니다.",
+            "description": "피즈는 재빠른 몸놀림 덕에 유닛을 통과해 이동할 수 있으며, 기본 공격에 맞았을 때 4/6/8/10/12/14 (레벨 1/4/7/10/13/16) 감소한 피해를 받습니다.",
+            "markup": "피즈는 재빠른 몸놀림 덕에 유닛을 통과해 이동할 수 있으며, 기본 공격에 맞았을 때 <number of=\"DamageReductionCalc\">4/6/8/10/12/14 (레벨 1/4/7/10/13/16)</number> 감소한 피해를 받습니다.",
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4/6/8/10/12/14 (레벨 1/4/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                12,
+                                12,
+                                12,
+                                14,
+                                14,
+                                14
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FizzQ",
+            "name": "성게 찌르기",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpiercingstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                550
+            ],
+            "summary": "피즈가 대상을 타격하고 지나가며 마법 피해를 입히고 적중 시 효과를 적용합니다.",
+            "description": "피즈가 대상을 뚫고 돌진하며 기본 공격 피해에 더해 10/40/70/100/130 (+40% 주문력)의 마법 피해를 입힙니다. 이 스킬은 적중 시 효과를 발동할 수 있습니다.",
+            "markup": "피즈가 대상을 뚫고 돌진하며 기본 공격 피해에 더해 <magicDamage><number of=\"QDamage\">10/40/70/100/130 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 이 스킬은 적중 시 효과를 발동할 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "DashDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/40/70/100/130 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FizzW",
+            "name": "심해석 삼지창",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzseastonepassive.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                600
+            ],
+            "summary": "피즈의 삼지창이 대상에게 찢어진 상처를 남겨, 잃은 체력에 비례하는 마법 피해를 입힙니다.",
+            "description": "기본 지속 효과: 피즈의 기본 공격이 적을 찢어, 3초에 걸쳐 30/40/50/60/70 (+35% 주문력)+대상이 잃은 체력의 4/5/6/7/8%에 해당하는 마법 피해를 입힙니다. (미니언 대상 최대 피해: 300)\n사용 시: 5초 동안 피즈의 기본 공격이 적중 시 대상에게 10/15/20/25/30 (+20% 주문력)의 마법 피해를 추가로 입히고, 고통스러운 상처를 적용해 받는 체력 회복 효과를 50% 감소시킵니다.",
+            "details": "고통스러운 상처: 체력 회복 및 재생 효과를 감소시킵니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 피즈의 기본 공격이 적을 찢어, <number of=\"PassiveDoTDuration\">3</number>초에 걸쳐 <magicDamage><number of=\"DoTDamage\">30/40/50/60/70 (+35% 주문력)</number>+대상이 잃은 체력의 <number of=\"MaxHealthScaling\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></magicDamage>에 해당하는 <magicDamage>마법 피해</magicDamage>를 입힙니다. (미니언 대상 최대 피해: <number of=\"MaxMonsterDamage\">300</number>)<br><br><spellActive>사용 시:</spellActive> <number of=\"ActiveDuration\">5</number>초 동안 피즈의 기본 공격이 적중 시 대상에게 <magicDamage><number of=\"ActiveDamage\">10/15/20/25/30 (+20% 주문력)</number>의 마법 피해</magicDamage>를 추가로 입히고, <status>고통스러운 상처</status>를 적용해 받는 체력 회복 효과를 <number of=\"GrievousWounds\" times=\"100\" unit=\"%\">50%</number> 감소시킵니다.",
+            "levelUp": [
+                {
+                    "name": "기본 지속 효과 피해량",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "잃은 체력 비례 피해량",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "사용 시 피해량",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ActiveDuration": [
+                    5
+                ],
+                "ActiveRatio": [
+                    0.2
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DoTRatio": [
+                    0.35
+                ],
+                "DotRate": [
+                    0.5
+                ],
+                "GrievousWounds": [
+                    0.5
+                ],
+                "MaxHealthScaling": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxMonsterDamage": [
+                    300
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "WoundsDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "10/15/20/25/30 (+20% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 주문력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/40/50/60/70 (+35% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 주문력",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FizzE",
+            "name": "장난치기 / 재간둥이",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzjump.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 마나",
+            "range": [
+                400
+            ],
+            "summary": "피즈가 공중으로 도약한 뒤 창 위에 우아하게 착지하며 대상 지정 불가 상태가 됩니다. 이 상태에서 바로 지면을 강타하거나, 다시 한번 도약하여 바닥을 내리찍을 수 있습니다.",
+            "description": "피즈가 커서 방향으로 도약하여 창 위에 서서 대상 지정 불가 상태가 된 뒤, 지면을 강타하며 주변 적에게 70/120/170/220/270 (+75% 주문력)의 마법 피해를 입히고 2초 동안 40/45/50/55/60% 둔화시킵니다.\n피즈가 창 위에 있는 동안 이 스킬을 재사용하면, 다시 한번 커서 방향으로 도약하며 바닥을 내리찍어 더 좁은 범위의 적에게 70/120/170/220/270 (+75% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "피즈가 커서 방향으로 도약하여 창 위에 서서 대상 지정 불가 상태가 된 뒤, 지면을 강타하며 주변 적에게 <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> <status>둔화</status>시킵니다.<br><br>피즈가 창 위에 있는 동안 이 스킬을 재사용하면, 다시 한번 커서 방향으로 도약하며 바닥을 내리찍어 더 좁은 범위의 적에게 <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "둔화",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "70/120/170/220/270 (+75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 주문력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "피즈가 커서 방향으로 도약하여 창 위에 서서 대상 지정 불가 상태가 된 뒤, 지면을 강타하며 주변 적에게 70/120/170/220/270 (+75% 주문력)의 마법 피해를 입히고 2초 동안 50/55/60/65/70% 둔화시킵니다.\n피즈가 창 위에 있는 동안 이 스킬을 재사용하면, 다시 한번 커서 방향으로 도약하며 바닥을 내리찍어 더 좁은 범위의 적에게 70/120/170/220/270 (+75% 주문력)의 마법 피해를 입힙니다.",
+                    "markup": "피즈가 커서 방향으로 도약하여 창 위에 서서 대상 지정 불가 상태가 된 뒤, 지면을 강타하며 주변 적에게 <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number> <status>둔화</status>시킵니다.<br><br>피즈가 창 위에 있는 동안 이 스킬을 재사용하면, 다시 한번 커서 방향으로 도약하며 바닥을 내리찍어 더 좁은 범위의 적에게 <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FizzR",
+            "name": "미끼 뿌리기",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzmarinerdoom.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1275
+            ],
+            "summary": "피즈가 마법 물고기를 풀어놓습니다. 물고기는 적에게 달라붙거나 지형 위에 머무르며, 달라붙은 챔피언을 둔화시킵니다. 잠시 후 상어가 지면을 뚫고 나타나, 물고기 주변의 적에게 피해를 입히고 옆으로 밀어냅니다.",
+            "description": "피즈가 지정한 위치에 마법 물고기를 풀어놓습니다. 물고기는 적 챔피언에게 달라붙을 수 있으며, 1.5초 동안 이동 속도를 50/60/70% 둔화시킵니다. 물고기가 적 챔피언에게 적중하지 않으면 잠시 지면에 머무르며, 그 위를 지나가는 적 챔피언에게 달라붙습니다.\n1.5초가 지나면 상어가 지면을 뚫고 나타나 넓은 범위에 200/325/450 (+100% 주문력)의 마법 피해를 입히고, 물고기가 달라붙은 대상을 공중에 띄우며, 주변의 다른 적을 뒤로 밀어냅니다. 적중한 모든 적은 1.5초 동안 50/60/70% 둔화됩니다.",
+            "markup": "피즈가 지정한 위치에 마법 물고기를 풀어놓습니다. 물고기는 적 챔피언에게 달라붙을 수 있으며, <number of=\"SlowDuration\">1.5</number>초 동안 이동 속도를 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> <status>둔화</status>시킵니다. 물고기가 적 챔피언에게 적중하지 않으면 잠시 지면에 머무르며, 그 위를 지나가는 적 챔피언에게 달라붙습니다.<br><br><number of=\"DetonationTime\">1.5</number>초가 지나면 상어가 지면을 뚫고 나타나 넓은 범위에 <magicDamage><number of=\"TotalDamage\">200/325/450 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입히고, 물고기가 달라붙은 대상을 <status>공중에 띄우며</status>, 주변의 다른 적을 <status>뒤로 밀어냅니다</status>. 적중한 모든 적은 <number of=\"SlowDuration\">1.5</number>초 동안 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> <status>둔화</status>됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "둔화",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "AOESize": [
+                    350
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DetonationTime": [
+                    1.5
+                ],
+                "KnockDistance": [
+                    150
+                ],
+                "KnockModifier": [
+                    150
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SnagDistance": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_FizzRMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1275
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "폭발적 피해",
+        "기동력"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzWBasicAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

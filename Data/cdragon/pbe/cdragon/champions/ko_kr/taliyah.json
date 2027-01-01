@@ -1,0 +1,923 @@
+{
+    "id": 163,
+    "alias": "Taliyah",
+    "name": "탈리야",
+    "title": "바위술사",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/163.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 470,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaliyahPassive",
+            "name": "바위타기",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_passive.png",
+            "ranks": 1,
+            "summary": "벽 근처에서 이동 속도가 상승합니다.",
+            "description": "전투 중이 아닐 때 지난 3초 안에 벽 근처에 있었으면 이동 속도가 10/15/25/40% (레벨 1/9/12/15) 증가합니다.",
+            "markup": "전투 중이 아닐 때 지난 <number of=\"FallOffTime\">3</number>초 안에 벽 근처에 있었으면 <speed>이동 속도가 <number of=\"TotalMS\" times=\"100\" unit=\"%\">10/15/25/40% (레벨 1/9/12/15)</number></speed> 증가합니다.",
+            "values": {
+                "FallOffTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalMS": {
+                    "text": "10/15/25/40% (레벨 1/9/12/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaliyahQ",
+            "name": "파편 난사",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 마나",
+            "range": [
+                1000
+            ],
+            "summary": "탈리야가 지정한 방향으로 바위 조각을 던집니다. 이 때 탈리야는 자유롭게 이동할 수 있으며 탈리야 아래의 땅이 다져집니다. 다져진 땅 위에서 파편 난사를 사용하면 다져진 땅이 사라지면서 적을 둔화하는 큰 바위를 던집니다.",
+            "description": "탈리야가 5개의 바위 조각을 던져 처음으로 맞힌 적 주변 지역에 개당 55/72.5/90/107.5/125 (+50% 주문력)의 마법 피해를 입히고 땅을 다집니다. 동일한 적에게 연달아 바위 조각을 맞힐 경우 피해량이 60% 감소합니다.\n다져진 땅에서 이 스킬을 사용하면 마나가 10 소모되며 재사용 대기시간이 50% 감소하고 다져진 땅을 소모해 바위를 던집니다. 바위는 적중한 적을 1.5초 동안 20/25/30/35/40% 둔화시키고 첫 번째 대상에게 99/130.5/162/193.5/225 (+90% 주문력)의 마법 피해를 입힙니다. 바위에 맞은 몬스터는 3초 동안 기절합니다.",
+            "details": "탈리야는 바위를 던지는 도중에 이동하고 다른 스킬을 사용할 수 있습니다.\n다져진 땅에서 이 스킬을 사용하면 재사용 대기시간이 0.75초 미만으로 낮아지지 않습니다.\n단일 대상에 대한 총 피해량: 143/188.5/234/279.5/325 (+130% 주문력)\n각 바위는 몬스터에게 20/25/30/35/40의 추가 피해를 입힙니다.",
+            "markup": "탈리야가 5개의 바위 조각을 던져 처음으로 맞힌 적 주변 지역에 개당 <magicDamage><number of=\"RockDamage\">55/72.5/90/107.5/125 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입히고 땅을 다집니다. 동일한 적에게 연달아 바위 조각을 맞힐 경우 피해량이 <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> 감소합니다.<br><br>다져진 땅에서 이 스킬을 사용하면 마나가 <number of=\"BigRockManaCost\">10</number> 소모되며 재사용 대기시간이 <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number> 감소하고 다져진 땅을 소모해 바위를 던집니다. 바위는 적중한 적을 <number of=\"SlowDuration\">1.5</number>초 동안 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> <status>둔화</status>시키고 첫 번째 대상에게 <magicDamage><number of=\"BigRockDamage\">99/130.5/162/193.5/225 (+90% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 바위에 맞은 몬스터는 <number of=\"MonsterStunDuration\">3</number>초 동안 <status>기절</status>합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "55/72.5/90/107.5/125"
+                },
+                {
+                    "name": "둔화",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "몬스터 피해량",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AoERadius": [
+                    175
+                ],
+                "AoERadiusBig": [
+                    225
+                ],
+                "BaseDamage": [
+                    55,
+                    72.5,
+                    90,
+                    107.5,
+                    125
+                ],
+                "BigRockDamageMult": [
+                    1.8
+                ],
+                "BigRockManaCost": [
+                    10
+                ],
+                "ExtraMissileReducedDamagePercent": [
+                    60
+                ],
+                "GroundExhaustDuration": [
+                    30
+                ],
+                "GroundExhaustRadius": [
+                    400
+                ],
+                "MinimumWorkedGroundCD": [
+                    0.75
+                ],
+                "MinionExecuteThreshold": [
+                    0
+                ],
+                "MonsterBonusFlatDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "MonsterStunDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercent": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WorkedGroundCDR": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BigRockDamage": {
+                    "text": "99/130.5/162/193.5/225 (+90% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                99,
+                                130.5,
+                                162,
+                                193.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTooltip": {
+                    "text": "143/188.5/234/279.5/325 (+130% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                143,
+                                188.5,
+                                234,
+                                279.5,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% 주문력",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "RockDamage": {
+                    "text": "55/72.5/90/107.5/125 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                72.5,
+                                90,
+                                107.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusFlatMonsterDamage": {
+                    "text": "20/25/30/35/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "{c363b92e}": {
+                    "text": "36/45/54/63/72",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                45,
+                                54,
+                                63,
+                                72
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "BigRockDamage": {
+                            "text": "126/162/198/234/270 (+108% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        126,
+                                        162,
+                                        198,
+                                        234,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108% 주문력",
+                                    "values": [
+                                        1.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTooltip": {
+                            "text": "182/234/286/338/390 (+156% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        182,
+                                        234,
+                                        286,
+                                        338,
+                                        390
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "156% 주문력",
+                                    "values": [
+                                        1.56
+                                    ]
+                                }
+                            ]
+                        },
+                        "RockDamage": {
+                            "text": "70/90/110/130/150 (+60% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 주문력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "탈리야가 5개의 바위 조각을 던져 처음으로 맞힌 적 주변 지역에 개당 70/90/110/130/150 (+60% 주문력)의 마법 피해를 입히고 땅을 다집니다. 동일한 적에게 연달아 바위 조각을 맞힐 경우 피해량이 60% 감소합니다.\n다져진 땅에서 이 스킬을 사용하면 마나가 10 소모되며 재사용 대기시간이 50% 감소하고 다져진 땅을 소모해 바위를 던집니다. 바위는 적중한 적을 1.5초 동안 20/25/30/35/40% 둔화시키고 첫 번째 대상에게 126/162/198/234/270 (+108% 주문력)의 마법 피해를 입힙니다. 바위에 맞은 몬스터는 3초 동안 기절합니다.",
+                    "markup": "탈리야가 5개의 바위 조각을 던져 처음으로 맞힌 적 주변 지역에 개당 <magicDamage><number of=\"RockDamage\">70/90/110/130/150 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입히고 땅을 다집니다. 동일한 적에게 연달아 바위 조각을 맞힐 경우 피해량이 <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> 감소합니다.<br><br>다져진 땅에서 이 스킬을 사용하면 마나가 <number of=\"BigRockManaCost\">10</number> 소모되며 재사용 대기시간이 <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number> 감소하고 다져진 땅을 소모해 바위를 던집니다. 바위는 적중한 적을 <number of=\"SlowDuration\">1.5</number>초 동안 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> <status>둔화</status>시키고 첫 번째 대상에게 <magicDamage><number of=\"BigRockDamage\">126/162/198/234/270 (+108% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 바위에 맞은 몬스터는 <number of=\"MonsterStunDuration\">3</number>초 동안 <status>기절</status>합니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahQMis",
+                    "movement": "accelerating",
+                    "speed": 3600,
+                    "width": 100,
+                    "minSpeed": 1500,
+                    "maxSpeed": 3600,
+                    "acceleration": -5000,
+                    "castRange": [
+                        4000
+                    ]
+                },
+                {
+                    "spell": "TaliyahQMisBig",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaliyahWVC",
+            "name": "지각변동",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 마나",
+            "range": [
+                900
+            ],
+            "summary": "탈리야가 특정 지점을 솟구치게 만들어 탈리야가 선택한 방향으로 적을 띄워 올립니다.",
+            "description": "탈리야가 땅을 흔들어 일정 지역에 있는 적을 선택한 방향으로 밀어냅니다.",
+            "markup": "탈리야가 땅을 흔들어 일정 지역에 있는 적을 선택한 방향으로 <status>밀어냅니다</status>.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "14/12.5/11/9.5/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "40/30/20/10/0"
+                }
+            ],
+            "values": {
+                "KnockupDelay": [
+                    0.5
+                ],
+                "ThrowDistance": [
+                    400
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaliyahE",
+            "name": "대지의 파동",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 마나",
+            "range": [
+                950
+            ],
+            "summary": "적을 둔화시키는 바위밭을 만듭니다. 적이 그 위로 돌진하거나 밀려나면 바위가 폭발해 대상을 기절시킵니다.",
+            "description": "탈리야가 일정 지역에 돌을 흩뜨려 적중한 적을 20% 둔화시키고 70/115/160/205/250 (+70% 주문력)의 마법 피해를 입힙니다. 적이 돌진하거나 밀려나서 돌 위로 지나가게 되면 돌이 폭발하여, 남은 이동 시간+0.75초 동안 기절시키고 30/45/60/75/90 (+30% 주문력)의 마법 피해를 입힙니다.",
+            "details": "기절 지속시간은 2초를 초과할 수 없습니다. 각 적은 스킬 사용 한 번당 한 번만 기절합니다. 몬스터에게는 항상 최대 기절 지속시간이 적용됩니다.\n첫 번째 이후로는 피해량이 25% 감소합니다.\n최대 폭발 피해량: 75/112.5/150/187.5/225 (+75% 주문력)\n이 스킬은 몬스터에게 225%의 피해를 입힙니다.",
+            "markup": "탈리야가 일정 지역에 돌을 흩뜨려 적중한 적을 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20%</number> <status>둔화</status>시키고 <magicDamage><number of=\"ScatterDamage\">70/115/160/205/250 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 적이 돌진하거나 <status>밀려나서</status> 돌 위로 지나가게 되면 돌이 폭발하여, 남은 이동 시간+<number of=\"StunDuration\">0.75</number>초 동안 <status>기절</status>시키고 <magicDamage><number of=\"DetonationDamage\">30/45/60/75/90 (+30% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "폭발 피해량",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseDetonationDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DelayBetweenRows": [
+                    0.17
+                ],
+                "MaxStunDuration": [
+                    2
+                ],
+                "MineDamageFalloff": [
+                    0.25
+                ],
+                "MineLifetime": [
+                    4
+                ],
+                "MineRadius": [
+                    85
+                ],
+                "MonsterModPercent": [
+                    2.25
+                ],
+                "SlowPercent": [
+                    0.2
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "DetonationDamage": {
+                    "text": "30/45/60/75/90 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDetonationDamageTooltip": {
+                    "text": "75/112.5/150/187.5/225 (+75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 주문력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ScatterDamage": {
+                    "text": "70/115/160/205/250 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahESoundBlowupMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "TaliyahESoundMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaliyahR",
+            "name": "바위술사의 벽",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                2500,
+                4500,
+                6500
+            ],
+            "summary": "아주 긴 벽을 세웁니다. 탈리야는 이 벽을 타고 이동할 수 있습니다.",
+            "description": "탈리야가 4초 동안 거대한 흙벽을 세웁니다. 즉시 재사용하면 움직이는 벽에 올라타며, 이동하거나 이동 불가 효과에 걸리면 벽에서 내려옵니다.\n탈리야가 지난 3초 안에 챔피언 또는 구조물에 의한 피해를 입었으면 이 스킬을 사용할 수 없습니다.",
+            "details": "벽이 완전히 생성되면 재사용하여 일찍 파괴할 수 있습니다.",
+            "markup": "탈리야가 <number of=\"WallDuration\">4</number>초 동안 거대한 흙벽을 세웁니다. 즉시 <recast>재사용</recast>하면 움직이는 벽에 올라타며, 이동하거나 이동 불가 효과에 걸리면 벽에서 내려옵니다.<br><br>탈리야가 지난 <number of=\"DamageLockoutTime\">3</number>초 안에 챔피언 또는 구조물에 의한 피해를 입었으면 이 스킬을 사용할 수 없습니다.",
+            "levelUp": [
+                {
+                    "name": "벽 길이",
+                    "text": "2500/4500/6500"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "DCapPassive": [
+                    0.1
+                ],
+                "DamageLockoutTime": [
+                    3
+                ],
+                "ManaCost": [
+                    100
+                ],
+                "MaxJumpRange": [
+                    700
+                ],
+                "MaxJumpRangeOverWalls": [
+                    1000
+                ],
+                "MinJumpRange": [
+                    150
+                ],
+                "MissileSpeed": [
+                    2000
+                ],
+                "WallDuration": [
+                    4
+                ],
+                "WallLength": [
+                    2500,
+                    4500,
+                    6500
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageLockoutTime": [
+                            1
+                        ]
+                    },
+                    "description": "탈리야가 4초 동안 거대한 흙벽을 세웁니다. 즉시 재사용하면 움직이는 벽에 올라타며, 이동하거나 이동 불가 효과에 걸리면 벽에서 내려옵니다.\n탈리야가 지난 1초 안에 챔피언 또는 구조물에 의한 피해를 입었으면 이 스킬을 사용할 수 없습니다.",
+                    "markup": "탈리야가 <number of=\"WallDuration\">4</number>초 동안 거대한 흙벽을 세웁니다. 즉시 <recast>재사용</recast>하면 움직이는 벽에 올라타며, 이동하거나 이동 불가 효과에 걸리면 벽에서 내려옵니다.<br><br>탈리야가 지난 <number of=\"DamageLockoutTime\">1</number>초 안에 챔피언 또는 구조물에 의한 피해를 입었으면 이 스킬을 사용할 수 없습니다."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "TaliyahRBlowUpSoundMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRNoClick",
+                    "speed": 2000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRPreMis",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2500,
+                4500,
+                6500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "군중 제어",
+        "광역"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.012
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01072
+        }
+    ],
+    "attack": {
+        "castTime": 0.2453774,
+        "missileSpeed": 2100
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaliyahBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2100,
+            "missileSpeed": 2100
+        },
+        {
+            "kind": "critical",
+            "spell": "TaliyahCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

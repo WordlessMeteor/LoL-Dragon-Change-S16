@@ -1,0 +1,1039 @@
+{
+    "id": 4,
+    "alias": "TwistedFate",
+    "name": "Twisted Fate",
+    "title": "El Maestro de las Cartas",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+    "resource": "Maná",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4.35,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 604,
+        "healthPerLevel": 108,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 333,
+        "manaPerLevel": 39,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SecondSight",
+            "name": "Dado trucado",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_sealfate.png",
+            "ranks": 1,
+            "summary": "Al matar a una unidad, Twisted Fate lanza su dado ''de la suerte'' y recibe una cantidad de oro adicional entre 1 y 6.",
+            "description": "Al matar a una unidad, Twisted Fate lanza su dado ''de la suerte'' y recibe una cantidad de oro adicional entre 1 y 6.",
+            "details": "Oro total conseguido: @f1@\nOro total conseguido con críticos: @f2@\nEsta habilidad puede asestar impactos críticos.",
+            "values": {
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldRatioMaxCherry": [
+                    0.08
+                ],
+                "GoldRatioMinCherry": [
+                    0.02
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Twisted Fate recibe oro adicional al infligir daño a campeones enemigos. Este daño es equivalente a una cantidad aleatoria entre el 2% y el 8% del daño infligido.",
+                    "markup": "Twisted Fate recibe oro adicional al infligir daño a campeones enemigos. Este daño es equivalente a una cantidad aleatoria entre el <number of=\"GoldRatioMinCherry\" times=\"100\" unit=\"%\">2%</number> y el <number of=\"GoldRatioMaxCherry\" times=\"100\" unit=\"%\">8%</number> del daño infligido."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "WildCards",
+            "name": "Comodín",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.75,
+                5.5,
+                5.25,
+                5
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                10000
+            ],
+            "summary": "Twisted Fate lanza tres cartas que dañan a todas las unidades enemigas que atraviesen.",
+            "description": "Twisted Fate lanza tres cartas que infligen 60/105/150/195/240 (+85% PH) (+50% DA adicional) de daño mágico cada una.",
+            "details": "Los enemigos solo pueden recibir daño de una de las cartas.",
+            "markup": "Twisted Fate lanza tres cartas que infligen <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+85% PH) (+50% DA adicional)</number> de daño mágico</magicDamage> cada una.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "6/5.75/5.5/5.25/5"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+85% PH) (+50% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% PH",
+                            "values": [
+                                0.85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/120/170/220/270 (+100% PH) (+50% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% PH",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% DA adicional",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Twisted Fate lanza tres cartas que infligen 70/120/170/220/270 (+100% PH) (+50% DA adicional) de daño mágico cada una.",
+                    "markup": "Twisted Fate lanza tres cartas que infligen <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% PH) (+50% DA adicional)</number> de daño mágico</magicDamage> cada una."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PickACard",
+            "name": "Escoge una carta",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate elige una carta mágica de su baraja y la usa para su siguiente ataque, que causa efectos adicionales.",
+            "description": "Twisted Fate empieza a barajar sus cartas, lo que le permite volver a lanzar para seleccionar una de las tres cartas y potenciar su siguiente ataque.\n• La Carta azul inflige 40/60/80/100/120 (+100% DA) (+100% PH) (+23/34.5/46/57.5/69 × probabilidad de impacto crítico) (+57.5% DA × probabilidad de impacto crítico) (+57.5% PH × probabilidad de impacto crítico) de daño mágico y restaura 70/90/110/130/150 de maná.\n• La Carta roja inflige 30/45/60/75/90 (+100% DA) (+70% PH) (+10.5/15.75/21/26.25/31.5 × probabilidad de impacto crítico) (+35% DA × probabilidad de impacto crítico) (+24.5% PH × probabilidad de impacto crítico) a los enemigos cercanos y ralentiza un 30/35/40/45/50% durante 2,5 s.\n• La Carta dorada inflige 15/22.5/30/37.5/45 (+100% DA) (+50% PH) (+3.75/5.63/7.5/9.38/11.25 × probabilidad de impacto crítico) (+25% DA × probabilidad de impacto crítico) (+12.5% PH × probabilidad de impacto crítico) y aturde durante 1/1.25/1.5/1.75/2 s.",
+            "details": "Twisted Fate empieza a barajar sus cartas, lo que le permite reactivar para seleccionar una de las tres cartas y potenciar su siguiente ataque.\n• La Carta azul inflige 40/60/80/100/120 (+100% DA) (+100% PH) (+23/34.5/46/57.5/69 × probabilidad de impacto crítico) (+57.5% DA × probabilidad de impacto crítico) (+57.5% PH × probabilidad de impacto crítico) = (40/60/80/100/120 +100% +100%), que aumenta según el hasta un 57.5% del daño mágico y restaura 70/90/110/130/150 de maná.\n• La Carta roja inflige 30/45/60/75/90 (+100% DA) (+70% PH) (+10.5/15.75/21/26.25/31.5 × probabilidad de impacto crítico) (+35% DA × probabilidad de impacto crítico) (+24.5% PH × probabilidad de impacto crítico) = (30/45/60/75/90 +100% +70%), que aumenta según el hasta un 35% del daño mágico a los enemigos cercanos y ralentiza un 30/35/40/45/50% durante 2,5 s.\n• La Carta dorada inflige 15/22.5/30/37.5/45 (+100% DA) (+50% PH) (+3.75/5.63/7.5/9.38/11.25 × probabilidad de impacto crítico) (+25% DA × probabilidad de impacto crítico) (+12.5% PH × probabilidad de impacto crítico) = (15/22.5/30/37.5/45 +100% +50%), que aumenta según el hasta un 25% del daño mágico y aturde durante 1/1.25/1.5/1.75/2 s.",
+            "markup": "Twisted Fate empieza a barajar sus cartas, lo que le permite <recast>volver a lanzar</recast> para seleccionar una de las tres cartas y potenciar su siguiente ataque.<br><li>La Carta azul inflige <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% DA) (+100% PH) (+23/34.5/46/57.5/69 × probabilidad de impacto crítico) (+57.5% DA × probabilidad de impacto crítico) (+57.5% PH × probabilidad de impacto crítico)</number> de daño mágico</magicDamage> y restaura <scaleMana>70/90/110/130/150 de maná</scaleMana>.<li>La Carta roja inflige <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% DA) (+70% PH) (+10.5/15.75/21/26.25/31.5 × probabilidad de impacto crítico) (+35% DA × probabilidad de impacto crítico) (+24.5% PH × probabilidad de impacto crítico)</number></magicDamage> a los enemigos cercanos y <status>ralentiza</status> un 30/35/40/45/50% durante 2,5 s.<li>La Carta dorada inflige <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% DA) (+50% PH) (+3.75/5.63/7.5/9.38/11.25 × probabilidad de impacto crítico) (+25% DA × probabilidad de impacto crítico) (+12.5% PH × probabilidad de impacto crítico)</number></magicDamage> y <status>aturde</status> durante 1/1.25/1.5/1.75/2 s.",
+            "levelUp": [
+                {
+                    "name": "Daño de Carta azul",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Restauración de maná de Carta azul",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Daño de Carta roja",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "% de ralentización de Carta roja",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Daño de Carta dorada",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Duración del aturdimiento de Carta dorada",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BlueCritMultiplier": [
+                    0.575
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "GoldCritMultiplier": [
+                    0.25
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "RedCritMultiplier": [
+                    0.35
+                ],
+                "ttAD": [
+                    1
+                ],
+                "ttBlueAP": [
+                    1
+                ],
+                "ttGoldAP": [
+                    0.5
+                ],
+                "ttRedAP": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% DA) (+100% PH) (+23/34.5/46/57.5/69 × probabilidad de impacto crítico) (+57.5% DA × probabilidad de impacto crítico) (+57.5% PH × probabilidad de impacto crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% DA × probabilidad de impacto crítico",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% PH × probabilidad de impacto crítico",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × probabilidad de impacto crítico",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% DA) (+50% PH) (+3.75/5.63/7.5/9.38/11.25 × probabilidad de impacto crítico) (+25% DA × probabilidad de impacto crítico) (+12.5% PH × probabilidad de impacto crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% DA × probabilidad de impacto crítico",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% PH × probabilidad de impacto crítico",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × probabilidad de impacto crítico",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% DA) (+70% PH) (+10.5/15.75/21/26.25/31.5 × probabilidad de impacto crítico) (+35% DA × probabilidad de impacto crítico) (+24.5% PH × probabilidad de impacto crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% DA × probabilidad de impacto crítico",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% PH × probabilidad de impacto crítico",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × probabilidad de impacto crítico",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                },
+                "ttBlueDamage": {
+                    "text": "40/60/80/100/120 (+100% DA) (+100% PH) (+23/34.5/46/57.5/69 × probabilidad de impacto crítico) (+57.5% DA × probabilidad de impacto crítico) (+57.5% PH × probabilidad de impacto crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% DA × probabilidad de impacto crítico",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% PH × probabilidad de impacto crítico",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × probabilidad de impacto crítico",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "ttGoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% DA) (+50% PH) (+3.75/5.63/7.5/9.38/11.25 × probabilidad de impacto crítico) (+25% DA × probabilidad de impacto crítico) (+12.5% PH × probabilidad de impacto crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% DA × probabilidad de impacto crítico",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% PH × probabilidad de impacto crítico",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × probabilidad de impacto crítico",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "ttRedDamage": {
+                    "text": "30/45/60/75/90 (+100% DA) (+70% PH) (+10.5/15.75/21/26.25/31.5 × probabilidad de impacto crítico) (+35% DA × probabilidad de impacto crítico) (+24.5% PH × probabilidad de impacto crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% DA × probabilidad de impacto crítico",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% PH × probabilidad de impacto crítico",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × probabilidad de impacto crítico",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CardmasterStack",
+            "name": "Baraja de cartas",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_rapidtoss.png",
+            "ranks": 5,
+            "costText": "Pasiva",
+            "summary": "Twisted Fate inflige daño adicional cada 4 ataques. Además, aumenta su velocidad de ataque.",
+            "description": "Pasiva: Twisted Fate obtiene un 15/25/35/45/55% de velocidad de ataque. Cada cuarto ataque inflige 65/90/115/140/165 (+40% PH) (+20% DA adicional) de daño mágico adicional.",
+            "details": "Efectividad del 50% contra estructuras.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Twisted Fate obtiene un <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> de velocidad de ataque</attackSpeed>. Cada cuarto ataque inflige <magicDamage><number of=\"BonusDamage\">65/90/115/140/165 (+40% PH) (+20% DA adicional)</number> de daño mágico</magicDamage> adicional.",
+            "levelUp": [
+                {
+                    "name": "Daño adicional",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "15/25/35/45/55%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedBonus": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BonusADRatio": [
+                    0.2
+                ],
+                "Damage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "TowerEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "65/90/115/140/165 (+40% PH) (+20% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% DA adicional",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "Damage": [
+                            65,
+                            115,
+                            165,
+                            215,
+                            265
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "65/115/165/215/265 (+40% PH) (+20% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        115,
+                                        165,
+                                        215,
+                                        265
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% DA adicional",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Twisted Fate obtiene un 15/25/35/45/55% de velocidad de ataque. Cada cuarto ataque inflige 65/115/165/215/265 (+40% PH) (+20% DA adicional) de daño mágico adicional.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Twisted Fate obtiene un <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> de velocidad de ataque</attackSpeed>. Cada cuarto ataque inflige <magicDamage><number of=\"BonusDamage\">65/115/165/215/265 (+40% PH) (+20% DA adicional)</number> de daño mágico</magicDamage> adicional."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Destiny",
+            "name": "Destino",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                140,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                5500
+            ],
+            "summary": "Twisted Fate predice la fortuna de sus enemigos, revelando a los campeones enemigos y activando el uso de Portal, que teleporta a Twisted Fate a cualquier lugar objetivo en 1,5 s.",
+            "description": "Twisted Fate se centra en sus cartas, lo que otorga visión verdadera de todos los campeones enemigos en el mapa durante 6/8/10 s, y puede volver a lanzar la habilidad.\nReactivación: Twisted Fate se teleporta hasta a 5500 unidades de distancia.",
+            "details": "Los efectos de inhabilitación interrumpen la teleportación.",
+            "markup": "Twisted Fate se centra en sus cartas, lo que otorga <keywordStealth>visión verdadera</keywordStealth> de todos los campeones enemigos en el mapa durante 6/8/10 s, y puede <recast>volver a lanzar</recast> la habilidad.<br><br><recast>Reactivación</recast>: Twisted Fate se teleporta hasta a 5500 unidades de distancia.",
+            "levelUp": [
+                {
+                    "name": "Duración",
+                    "text": "6/8/10"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "170/140/110"
+                }
+            ],
+            "values": {
+                "RecastDuration": [
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RecastDuration": [
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Gate",
+                    "name": "Portal",
+                    "icon": "game/assets/spells/icons2d/cardmaster_premonition.png",
+                    "ranks": 3,
+                    "range": [
+                        5500
+                    ],
+                    "description": "Teleporta a Twisted Fate a cualquier lugar seleccionado en 1,5 s.",
+                    "castTime": 0,
+                    "castRange": [
+                        5500
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                5500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Daño explosivo",
+        "Autoataque"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02834
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

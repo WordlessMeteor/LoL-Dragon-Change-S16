@@ -1,0 +1,705 @@
+{
+    "id": 60036,
+    "alias": "Jade_DrMundo",
+    "name": "د. موندو",
+    "title": "مجنون زون",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60036.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.23,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 560,
+        "healthPerLevel": 90,
+        "healthRegen": 1.4499999,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_DrMundoPassive",
+            "name": "دفقة الأدرينالين",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_adrenalinerush.png",
+            "ranks": 1,
+            "summary": "يجدد د. موندو جزءًا من صحته القصوى كل ثانية.",
+            "description": "يجدد د. موندو 0.3% الصحة القصوى صحة كل ثانية.",
+            "markup": "يجدد د. موندو <healing><number of=\"{0ee04500}\">0.3% الصحة القصوى</number> صحة</healing> كل ثانية.",
+            "values": {
+                "MaxHealthRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "{0ee04500}": {
+                    "text": "0.3% الصحة القصوى",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.3% الصحة القصوى",
+                            "values": [
+                                0.003
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_DrMundoQ",
+            "name": "الساطور الملوث",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_infectedcleaver.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 صحة",
+            "range": [
+                975
+            ],
+            "summary": "يقذف د. موندو ساطوره، فيلحق ضررًا يعتمد على الصحة القصوى لضحاياه.",
+            "description": "يقذف د. موندو ساطوره، فيلحق ضرر سحر يعادل 15/18/21/23/25% من الصحة الحالية للهدف (الحد الأدنى للضرر 80/130/180/230/280) ويبطئه بنسبة 40% لمدة 2ث.\nيتم استرداد 25/30/35/40/45 صحة إذا أصاب الساطور هدفًا.",
+            "details": "يلحق 300/400/500/600/700 ضرر سحر كحد أقصى.",
+            "markup": "يقذف د. موندو ساطوره، فيلحق <magicDamage>ضرر سحر</magicDamage> يعادل <number of=\"DamageMod\" times=\"100\" unit=\"%\">15/18/21/23/25%</number> من الصحة الحالية للهدف (الحد الأدنى للضرر <number of=\"MinDamage\">80/130/180/230/280</number>) و<status>يبطئه</status> بنسبة <number of=\"MoveMod\" times=\"-100\" unit=\"%\">40%</number> لمدة <number of=\"SlowDuration\">2</number>ث.<br><br>يتم استرداد <healing><number of=\"HealthReturn\">25/30/35/40/45</number> صحة</healing> إذا أصاب الساطور هدفًا.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأدنى",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "نسبة الضرر المئوية",
+                    "text": "15/18/21/23/25%"
+                },
+                {
+                    "name": "تكلفة الصحة",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "الضرر الأقصى",
+                    "text": "300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "DamageMod": [
+                    0.15,
+                    0.18,
+                    0.21,
+                    0.23,
+                    0.25
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthReturn": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MaxDamage": [
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "MinDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveMod": [
+                    -0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/18/21/23/25% صحة الهدف الحالية",
+                    "parts": [
+                        {
+                            "by": "target's current health",
+                            "text": "15/18/21/23/25% صحة الهدف الحالية",
+                            "values": [
+                                0.15,
+                                0.18,
+                                0.21,
+                                0.23,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_DrMundoQ_Missile",
+                    "name": "منشار عظمي ملوث",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_infectedcleaver.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        4
+                    ],
+                    "costText": "50/60/70/80/90 الصحة",
+                    "range": [
+                        975
+                    ],
+                    "summary": "يلقي د. موندو منشار العظم الملوث، فيلحق ضررًا بأول عدو يصيبه حسب صحته الحالية ويبطئه.",
+                    "description": "د. موندو يقذف منشاره، مسببًا 20/22.5/25/27.5/30% من الصحة الحالية كضرر سحري لأول عدو يصيبه و يبطئه بنسبة 40% لمدة 2 ثوان.\nإذا أصاب منشار العظام بطلًا أو وحشًا، يستعيد د. موندو 50/60/70/80/90 صحة. إذا أصاب غير بطل أو غير وحش، يستعيد د. موندو بدلاً من ذلك 25/30/35/40/45صحة.",
+                    "details": "يسبب بحد أدنى 80/130/180/230/280 ضرر سحري، وبحد أقصى 300/375/450/525/600 ضرر سحري لوحوش الغابة.",
+                    "markup": "د. موندو يقذف منشاره، مسببًا <magicDamage><number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> من الصحة الحالية كضرر سحري</magicDamage> لأول عدو يصيبه و <status>يبطئه</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> لمدة <number of=\"SlowDuration\">2</number> ثوان.<br><br>إذا أصاب منشار العظام بطلًا أو وحشًا، يستعيد د. موندو <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> صحة</healing>. إذا أصاب غير بطل أو غير وحش، يستعيد د. موندو بدلاً من ذلك <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number>صحة</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "ضرر الصحة الحالية",
+                            "text": "20/22.5/25/27.5/30%"
+                        },
+                        {
+                            "name": "الضرر الأدنى",
+                            "text": "80/130/180/230/280"
+                        },
+                        {
+                            "name": "سقف ضرر الوحوش",
+                            "text": "300/375/450/525/600"
+                        },
+                        {
+                            "name": "تكلفة الصحة",
+                            "text": "50/60/70/80/90"
+                        }
+                    ],
+                    "values": {
+                        "CurrentHealthDamage": [
+                            0.2,
+                            0.225,
+                            0.25,
+                            0.275,
+                            0.3
+                        ],
+                        "HealthCost": [
+                            50,
+                            60,
+                            70,
+                            80,
+                            90
+                        ],
+                        "HealthRefundOnHitChampionMonsterPercent": [
+                            1
+                        ],
+                        "HealthRefundOnHitMinionPercent": [
+                            0.5
+                        ],
+                        "MaximumMonsterDamage": [
+                            300,
+                            375,
+                            450,
+                            525,
+                            600
+                        ],
+                        "MinimumDamage": [
+                            80,
+                            130,
+                            180,
+                            230,
+                            280
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ],
+                        "SlowDuration": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "HealthRestoreOnHitChampionMonster": {
+                            "text": "50/60/70/80/90",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealthRestoreOnHitMinion": {
+                            "text": "25/30/35/40/45",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "Jade_DrMundoQ_Missile",
+                            "speed": 2000,
+                            "width": 60,
+                            "castRange": [
+                                1050
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1050
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_DrMundoQ_Missile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_DrMundoW",
+            "name": "معاناة الاحتراق",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_burningagony.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "costText": "10/15/20/25/30 صحة",
+            "range": [
+                325
+            ],
+            "summary": "يستنزف د. موندو صحته لتقليص فترة تأثيرات التعطيل ويلحق ضررًا مستمرًا بالأعداء في الجوار.",
+            "description": "تفعيل/تعطيل: يلحق د. موندو 40/55/70/85/100 (+20% قوة القدرة) ضرر سحر بالأعداء في الجوار، ويقلص فترة تأثيرات التعطيل التي يتعرض لها بنسبة 15/20/25/30/35%.",
+            "markup": "<toggle>تفعيل/تعطيل: </toggle>يلحق د. موندو <magicDamage><number of=\"TotalDamage\">40/55/70/85/100 (+20% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء في الجوار، ويقلص فترة تأثيرات التعطيل التي يتعرض لها بنسبة <number of=\"DurationMod\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "تقليص إعاقة التحكم",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "تكلفة الصحة",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DurationMod": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "HealthCost": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/55/70/85/100 (+20% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_DrMundoE",
+            "name": "المازوخية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_masochism.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "25/35/45/55/65 صحة",
+            "summary": "يكسب د. موندو ضرر هجوم لبضع ثوانٍ بناءً على مقدار صحته الناقصة.",
+            "description": "يكسب د. موندو 40/55/70/85/100 ضرر هجوم لمدة 5ث. يكسب د. موندو مقدارًا إضافيًا يبلغ +0.4/0.55/0.7/0.85/1 ضرر هجوم مقابل كل نسبة من الصحة المفقودة لديه.",
+            "markup": "يكسب د. موندو <physicalDamage><number of=\"BaseIncrease\">40/55/70/85/100</number> ضرر هجوم</physicalDamage> لمدة <number of=\"Duration\">5</number>ث. يكسب د. موندو مقدارًا إضافيًا يبلغ <physicalDamage>+<number of=\"DamageMod\">0.4/0.55/0.7/0.85/1</number> ضرر هجوم</physicalDamage> مقابل كل نسبة من الصحة المفقودة لديه.",
+            "levelUp": [
+                {
+                    "name": "ضرر الهجوم الإضافي",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "معدل ضرر الهجوم الإضافي",
+                    "text": "0.4/0.55/0.7/0.85/1"
+                },
+                {
+                    "name": "تكلفة الصحة",
+                    "text": "25/35/45/55/65"
+                }
+            ],
+            "values": {
+                "BaseIncrease": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DamageMod": [
+                    0.4,
+                    0.55,
+                    0.7,
+                    0.85,
+                    1
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealthCost": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_DrMundoR",
+            "name": "السادية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_sadism.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "costText": "20% من الصحة الحالية",
+            "range": [
+                20
+            ],
+            "summary": "يضحي د. موندو بجزء من صحته للحصول على زيادةٍ في سرعة الحركة وزيادة هائلة في تجدد الصحة.",
+            "description": "يجدد د. موندو 40/55/70% الصحة القصوى صحة ويكسب 15/25/35% سرعة حركة على مدار 12ث.",
+            "markup": "يجدد د. موندو <healing><number of=\"{0ee04500}\">40/55/70% الصحة القصوى</number> صحة</healing> ويكسب <speed><number of=\"SpeedMod\" times=\"100\" unit=\"%\">15/25/35%</number> سرعة حركة</speed> على مدار <number of=\"Duration\">12</number>ث.",
+            "levelUp": [
+                {
+                    "name": "علاج",
+                    "text": "40/55/70%"
+                },
+                {
+                    "name": "سرعة الحركة",
+                    "text": "15/25/35%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    12
+                ],
+                "HealthCost": [
+                    20
+                ],
+                "MaxHealthRegenPercent": [
+                    40,
+                    55,
+                    70
+                ],
+                "SpeedMod": [
+                    0.15,
+                    0.25,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{0ee04500}": {
+                    "text": "40/55/70% الصحة القصوى",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "40/55/70% الصحة القصوى",
+                            "values": [
+                                0.4,
+                                0.55,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "قوة تحمل",
+        "علاج ذاتي"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

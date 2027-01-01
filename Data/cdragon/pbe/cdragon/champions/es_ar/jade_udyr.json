@@ -1,0 +1,690 @@
+{
+    "id": 60077,
+    "alias": "Jade_Udyr",
+    "name": "Udyr",
+    "title": "El Espíritu Salvaje",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60077.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 18.75,
+        "armorPerLevel": 4,
+        "attackDamage": 56.11,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.67,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 526,
+        "healthPerLevel": 99,
+        "healthRegen": 1.64,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 30,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_UdyrPassive",
+            "name": "Agilidad del Mono",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_p.png",
+            "ranks": 1,
+            "summary": "Al adoptar una posición, Udyr obtiene velocidad de ataque y velocidad de movimiento acumulables durante un lapso de tiempo breve.",
+            "description": "Al adoptar una posición, Udyr obtiene un 10% de Velocidad de Ataque y 5 de Velocidad de Movimiento durante 5 seg. Este efecto puede acumularse hasta 3 veces.",
+            "markup": "Al adoptar una posición, Udyr obtiene un <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">10%</number> de Velocidad de Ataque</attackSpeed> y <speed><number of=\"MoveSpeedPerStack\">5</number> de Velocidad de Movimiento</speed> durante <number of=\"StackDuration\">5</number> seg. Este efecto puede acumularse hasta <number of=\"MaxStacks\">3</number> veces.",
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.1
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "MoveSpeedPerStack": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_UdyrQ",
+            "name": "Posición del Tigre",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Udyr obtiene velocidad de ataque. Al estar en la Posición del Tigre, sus ataques infligen daño adicional. Además, su primer ataque provoca una herida.",
+            "description": "Posición: Los ataques de Udyr infligen 115% DA de daño físico. El primer ataque inflige 30/80/130/180/230 (+120/130/140/150/160% DA) de daño físico adicional a lo largo de 2 seg.\nActivación: Udyr obtiene un 30/40/50/60/70% de Velocidad de Ataque durante 5 seg.",
+            "markup": "<spellPassive>Posición:</spellPassive> Los ataques de Udyr infligen <physicalDamage><number of=\"TotalAttackDamage\">115% DA</number> de daño físico</physicalDamage>. El primer ataque inflige <physicalDamage><number of=\"TotalDamage\">30/80/130/180/230 (+120/130/140/150/160% DA)</number> de daño físico</physicalDamage> adicional a lo largo de <number of=\"DotDuration\">2</number> seg.<br><br><spellActive>Activación:</spellActive> Udyr obtiene un <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> de Velocidad de Ataque</attackSpeed> durante <number of=\"AttackSpeedDuration\">5</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "30/80/130/180/230"
+                },
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "30/40/50/60/70%"
+                },
+                {
+                    "name": "Escalado de daño de ataque",
+                    "text": "120/130/140/150/160%"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5,
+                    1.6
+                ],
+                "AttackSpeed": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    30,
+                    80,
+                    130,
+                    180,
+                    230
+                ],
+                "BonusHitADRatio": [
+                    0.15
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BonusHitDamage": {
+                    "text": "15% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "15% DA",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackDamage": {
+                    "text": "115% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "115% DA",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/80/130/180/230 (+120/130/140/150/160% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                80,
+                                130,
+                                180,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120/130/140/150/160% DA",
+                            "values": [
+                                1.2,
+                                1.3,
+                                1.4,
+                                1.5,
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_UdyrW",
+            "name": "Posición de la Tortuga",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_w.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Udyr obtiene un escudo. Al estar en la Posición de la Tortuga, obtiene robo de vida.",
+            "description": "Posición: Udyr obtiene un 10/12/14/16/18% de Robo de Vida.\nActivación: Udyr obtiene 60/100/140/180/220 (+50% PH) de escudo durante 5 seg.",
+            "markup": "<spellPassive>Posición:</spellPassive> Udyr obtiene un <healing><number of=\"LifeSteal\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> de Robo de Vida</healing>.<br><br><spellActive>Activación:</spellActive> Udyr obtiene <shield><number of=\"TotalShield\">60/100/140/180/220 (+50% PH)</number> de escudo</shield> durante <number of=\"ShieldDuration\">5</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Costo de maná",
+                    "text": "47/44/41/38/35"
+                },
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Robo de Vida",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseShield": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ],
+                "LifeSteal": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "60/100/140/180/220 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_UdyrE",
+            "name": "Posición del Oso",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_e.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Udyr obtiene velocidad de movimiento y puede atravesar unidades. Al estar en Posición del Oso, sus ataques aturden a los enemigos.",
+            "description": "Posición: Los ataques de Udyr aturden durante 1 seg. Los enemigos solo pueden quedar aturdidos una vez cada 5 seg.\nActivación: Udyr obtiene un 15/20/25/30/35% de Velocidad de Movimiento y Fantasma durante 2/2.25/2.5/2.75/3 seg.",
+            "details": "Las unidades con Fantasma ignoran la colisión con otras unidades.",
+            "markup": "<spellPassive>Posición:</spellPassive> Los ataques de Udyr <status>aturden</status> durante <number of=\"StunDuration\">1</number> seg. Los enemigos solo pueden quedar <status>aturdidos</status> una vez cada <number of=\"StunLockout\">5</number> seg.<br><br><spellActive>Activación:</spellActive> Udyr obtiene un <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> de Velocidad de Movimiento</speed> y <status>Fantasma</status> durante <number of=\"MoveSpeedDuration\">2/2.25/2.5/2.75/3</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Duración",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "GlobalCooldown": [
+                    1.5
+                ],
+                "LungeSpeedMultiplier": [
+                    1.5
+                ],
+                "MoveSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MoveSpeedDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "StunLockout": [
+                    5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_UdyrR",
+            "name": "Posición del Fénix",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_r.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Udyr quema a los enemigos cercanos. Al estar en la Posición del Fénix, exhala fuego con su primer ataque y cada cierta cantidad de ataques.",
+            "description": "Posición: El primer ataque de Udyr quema a los enemigos frente a él, lo que les inflige 40/80/120/160/200 (+45% PH) de daño mágico. Este efecto se repite cada 3 ataques.\nActivación: Udyr quema a los enemigos cercanos, lo que les inflige 15/25/35/45/55 (+25% PH) de daño mágico cada 1 seg durante 5 seg (máx. 75/125/175/225/275 (+125% PH) de daño).",
+            "markup": "<spellPassive>Posición:</spellPassive> El primer ataque de Udyr quema a los enemigos frente a él, lo que les inflige <magicDamage><number of=\"ConeDamage\">40/80/120/160/200 (+45% PH)</number> de daño mágico</magicDamage>. Este efecto se repite cada <number of=\"AttacksPerCone\">3</number> ataques.<br><br><spellActive>Activación:</spellActive> Udyr quema a los enemigos cercanos, lo que les inflige <magicDamage><number of=\"DamagePerTick\">15/25/35/45/55 (+25% PH)</number> de daño mágico</magicDamage> cada <number of=\"AuraTickInterval\">1</number> seg durante <number of=\"AuraDuration\">5</number> seg (máx. <magicDamage><number of=\"{977dbd13}\">75/125/175/225/275 (+125% PH)</number> de daño</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Daño por segundo",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "AttacksPerCone": [
+                    3
+                ],
+                "AuraAPRatio": [
+                    1.25
+                ],
+                "AuraDuration": [
+                    5
+                ],
+                "AuraRadius": [
+                    325
+                ],
+                "AuraTickInterval": [
+                    1
+                ],
+                "BaseAuraDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "BaseConeDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "ConeAPRatio": [
+                    0.45
+                ],
+                "ConeAngle": [
+                    24.76
+                ],
+                "ConeRange": [
+                    625
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "ConeDamage": {
+                    "text": "40/80/120/160/200 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTick": {
+                    "text": "15/25/35/45/55 (+25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{977dbd13}": {
+                    "text": "75/125/175/225/275 (+125% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% PH",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Autoataque",
+        "Resistente"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_UdyrBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_UdyrBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UdyrBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

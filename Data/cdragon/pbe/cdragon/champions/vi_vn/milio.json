@@ -1,0 +1,901 @@
+{
+    "id": 902,
+    "alias": "Milio",
+    "name": "Milio",
+    "title": "Ngọn Lửa Dịu Êm",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/902.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MilioPassive",
+            "name": "Nổi Lửa!",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_p.png",
+            "ranks": 1,
+            "range": [
+                25000
+            ],
+            "summary": "Các kỹ năng của Milio phù phép cho đồng minh khi chạm vào họ, khiến đòn đánh tiếp theo của đồng minh gây thêm sát thương và thiêu đốt mục tiêu.",
+            "description": "Khi Kỹ Năng của Milio tác động lên tướng đồng minh, Đòn Đánh hoặc Kỹ Năng kế tiếp của họ sẽ gây thêm sát thương phép bằng 7/11/15% (Cấp độ 1/6/9) Sức Mạnh Công Kích của đồng minh + 10–50 (Cấp độ 1–18) (+20% SMPT) sát thương phép trong vòng 1.5 giây.",
+            "details": "Sát thương thiêu đốt không cộng dồn nếu trúng nhiều lần.",
+            "markup": "Khi Kỹ Năng của Milio tác động lên tướng đồng minh, Đòn Đánh hoặc Kỹ Năng kế tiếp của họ sẽ gây thêm <magicDamage>sát thương phép</magicDamage> bằng <physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Cấp độ 1/6/9)</number> Sức Mạnh Công Kích của đồng minh</physicalDamage> + <magicDamage><number of=\"BurnDamage\">10–50 (Cấp độ 1–18) (+20% SMPT)</number> sát thương phép</magicDamage> trong vòng <number of=\"BurnDuration\">1.5</number> giây.",
+            "values": {
+                "BaseDamageEnd": [
+                    50
+                ],
+                "BaseDamageStart": [
+                    10
+                ],
+                "BurnDuration": [
+                    1.5
+                ],
+                "MaxMonsterDamage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "ADBurstRatio": {
+                    "text": "7/11/15% (Cấp độ 1/6/9)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.11,
+                                0.11,
+                                0.11,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "BurnDamage": {
+                    "text": "10–50 (Cấp độ 1–18) (+20% SMPT)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamageEnd": [
+                            100
+                        ],
+                        "BaseDamageStart": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "BurnDamage": {
+                            "text": "20–100 (Cấp độ 1–18) (+20% SMPT)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        24.7059,
+                                        29.4118,
+                                        34.1176,
+                                        38.8235,
+                                        43.5294,
+                                        48.2353,
+                                        52.9412,
+                                        57.6471,
+                                        62.3529,
+                                        67.0588,
+                                        71.7647,
+                                        76.4706,
+                                        81.1765,
+                                        85.8824,
+                                        90.5882,
+                                        95.2941,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% SMPT",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Khi Kỹ Năng của Milio tác động lên tướng đồng minh, Đòn Đánh hoặc Kỹ Năng kế tiếp của họ sẽ gây thêm sát thương phép bằng 7/11/15% (Cấp độ 1/6/9) Sức Mạnh Công Kích của đồng minh + 20–100 (Cấp độ 1–18) (+20% SMPT) sát thương phép trong vòng 1.5 giây.",
+                    "markup": "Khi Kỹ Năng của Milio tác động lên tướng đồng minh, Đòn Đánh hoặc Kỹ Năng kế tiếp của họ sẽ gây thêm <magicDamage>sát thương phép</magicDamage> bằng <physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Cấp độ 1/6/9)</number> Sức Mạnh Công Kích của đồng minh</physicalDamage> + <magicDamage><number of=\"BurnDamage\">20–100 (Cấp độ 1–18) (+20% SMPT)</number> sát thương phép</magicDamage> trong vòng <number of=\"BurnDuration\">1.5</number> giây."
+                }
+            },
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "MilioQ",
+            "name": "Hỏa Cước Siêu Cường",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "range": [
+                1200
+            ],
+            "summary": "Sút một quả bóng đẩy lùi kẻ địch. Quả bóng nảy về hướng kẻ địch, gây sát thương và làm chậm kẻ địch trong vùng ảnh hưởng khi va chạm.",
+            "description": "Milio đá quả bóng lửa, Đẩy Lùi tướng địch đầu tiên trúng phải. Nếu trúng mục tiêu, quả bóng sẽ nảy qua chúng và phát nổ, gây 80/140/200/260/320 (+120% SMPT) sát thương phép lên những kẻ địch xung quanh và Làm Chậm chúng đi 40/45/50/55/60% (+5% / 100 SMPT) trong 1.5 giây.\nĐánh trúng tối thiểu 1 tướng địch bằng Hỏa Cước Siêu Cường sẽ hoàn trả 50% Năng Lượng Tiêu Hao của kỹ năng này.",
+            "details": "Lính và quái rừng bị đẩy lùi xa hơn và tạo ra vụ nổ lớn hơn.",
+            "markup": "Milio đá quả bóng lửa, <status>Đẩy Lùi</status> tướng địch đầu tiên trúng phải. Nếu trúng mục tiêu, quả bóng sẽ nảy qua chúng và phát nổ, gây <magicDamage><number of=\"Damage\">80/140/200/260/320 (+120% SMPT)</number> sát thương phép</magicDamage> lên những kẻ địch xung quanh và <status>Làm Chậm</status> chúng đi <number of=\"SlowAmountPercent\" times=\"100\" unit=\"%\">40/45/50/55/60% (+5% / 100 SMPT)</number> trong <number of=\"SlowDuration\">1.5</number> giây.<br><br>Đánh trúng tối thiểu 1 tướng địch bằng <spellName>Hỏa Cước Siêu Cường</spellName> sẽ hoàn trả <number of=\"RefundRatio\" times=\"100\" unit=\"%\">50%</number> Năng Lượng Tiêu Hao của kỹ năng này.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Tiêu hao",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ExtraVisionDuration": [
+                    1.25
+                ],
+                "FallDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "FallRadius": [
+                    250
+                ],
+                "FallTime": [
+                    0.8
+                ],
+                "ImpactAdjustment": [
+                    50
+                ],
+                "KnockbackDistance": [
+                    140
+                ],
+                "KnockbackMinionDistance": [
+                    340
+                ],
+                "MinionFallRadius": [
+                    275
+                ],
+                "MinionFallTime": [
+                    0.9
+                ],
+                "RefundRatio": [
+                    0.5
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+120% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SMPT",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountPercent": {
+                    "text": "40/45/50/55/60% (+5% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 SMPT",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MilioQ",
+                    "speed": 1200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "MilioQHit",
+                    "movement": "time",
+                    "travelTime": 0.8,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "MilioQHitMinion",
+                    "movement": "time",
+                    "travelTime": 0.9,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MilioW",
+            "name": "Lửa Trại Ấm Cúng",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                29,
+                27,
+                25,
+                23,
+                21
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Năng Lượng",
+            "range": [
+                350
+            ],
+            "summary": "Tạo một vùng cường hóa có khả năng hồi máu và tăng Tầm Đánh cho các đồng minh ở bên trong. Vùng này sẽ bám theo đồng minh đứng gần vị trí thi triển nhất.",
+            "description": "Milio tạo hơi ấm đi theo tướng đồng minh trong 6 giây. Các tướng đồng minh gần đó nhận 10/12.5/15/17.5/20% Tầm Đánh và hồi lại 70/90/110/130/150 (+15% SMPT) Máu trong thời gian hiệu lực. Hơi ấm sẽ áp dụng Nổi Lửa! mỗi 3 giây.\nTái kích hoạt: Thay đổi đồng minh mà hơi ấm đi theo.",
+            "markup": "Milio tạo hơi ấm đi theo tướng đồng minh trong <number of=\"ZoneDuration\">6</number> giây. Các tướng đồng minh gần đó nhận <number of=\"RangePercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> Tầm Đánh và hồi lại <healing><number of=\"HealingOverTime\">70/90/110/130/150 (+15% SMPT)</number> Máu</healing> trong thời gian hiệu lực. Hơi ấm sẽ áp dụng <spellName>Nổi Lửa!</spellName> mỗi <number of=\"HealFrequencySeconds\">3</number> giây.<br><br><recast>Tái kích hoạt:</recast> Thay đổi đồng minh mà hơi ấm đi theo.",
+            "levelUp": [
+                {
+                    "name": "Tầm",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Hồi Máu",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "29/27/25/23/21"
+                },
+                {
+                    "name": "Tiêu hao",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.15
+                ],
+                "HealFrequencySeconds": [
+                    3
+                ],
+                "Radius": [
+                    350
+                ],
+                "RangePctIncrease": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "TotalHealingOverTime": [
+                    70,
+                    90,
+                    110,
+                    130,
+                    150
+                ],
+                "ZoneDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "HealingOverTime": {
+                    "text": "70/90/110/130/150 (+15% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                90,
+                                110,
+                                130,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SMPT",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "RangePercent": {
+                    "text": "10/12.5/15/17.5/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "MilioWRetarget",
+                    "name": "Theo Chân Họ!",
+                    "icon": "game/assets/characters/milio/hud/icons2d/milio_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "range": [
+                        400
+                    ],
+                    "summary": "Milio điều khiển vùng phù phép theo một mục tiêu mới.",
+                    "description": "Thay đổi mục tiêu của hơi ấm.",
+                    "castTime": 0,
+                    "castRange": [
+                        3000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "queueThreshold": 0.25,
+                    "canMoveWhileChanneling": true
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                350
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MilioE",
+            "name": "Cái Ôm Ấm Áp",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Năng Lượng",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                650
+            ],
+            "summary": "Milio tạo lá chắn cho một đồng minh, tăng Tốc Độ Di Chuyển của đồng minh đó trong thời gian ngắn. Kĩ năng này có 2 tích trữ.",
+            "description": "Milio bao bọc một đồng minh trong lửa, cho 45/75/105/135/165 (+45% SMPT) Lá Chắn và 12/14/16/18/20% Tốc Độ Di Chuyển trong 2.5 giây.\nKỹ năng này có 2 tích trữ và hiệu ứng sẽ cộng dồn lên các mục tiêu lặp lại.",
+            "markup": "Milio bao bọc một đồng minh trong lửa, cho <shield><number of=\"ShieldCalc\">45/75/105/135/165 (+45% SMPT)</number> Lá Chắn</shield> và <speed><number of=\"MoveSpeedAmount\" times=\"100\" unit=\"%\">12/14/16/18/20%</number> Tốc Độ Di Chuyển</speed> trong <number of=\"MoveSpeedDuration\">2.5</number> giây.<br><br>Kỹ năng này có 2 tích trữ và hiệu ứng sẽ cộng dồn lên các mục tiêu lặp lại.",
+            "levelUp": [
+                {
+                    "name": "Giá trị lá chắn",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "Tiêu hao",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Thời gian Sạc lại",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "DecayDelay": [
+                    0.15
+                ],
+                "MoveSpeedAmount": [
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18,
+                    0.2
+                ],
+                "MoveSpeedDuration": [
+                    2.5
+                ],
+                "ShieldBase": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "45/75/105/135/165 (+45% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SMPT",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MilioR",
+            "name": "Hơi Thở Sự Sống",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                700
+            ],
+            "summary": "Milio giải phóng một đợt sóng lửa trị thương có khả năng hồi máu và loại bỏ hiệu ứng khống chế cho đồng minh trong phạm vi.",
+            "description": "Milio giải phóng một đợt sóng lửa lên những tướng đồng minh gần đó, thanh tẩy các hiệu ứng Vô Hiệu Hóa và Khống Chế, hồi lại 150/250/350 (+50% SMPT) Máu và cho 65% Kháng Hiệu Ứng trong 3 giây.",
+            "details": "Không thanh tẩy được Hất Tung.",
+            "markup": "Milio giải phóng một đợt sóng lửa lên những tướng đồng minh gần đó, thanh tẩy các hiệu ứng <status>Vô Hiệu Hóa</status> và <status>Khống Chế</status>, hồi lại <healing><number of=\"HealCalc\">150/250/350 (+50% SMPT)</number> Máu</healing> và cho <number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number> Kháng Hiệu Ứng trong <number of=\"TenacityDuration\">3</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Hồi Máu",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "160/145/130"
+                }
+            ],
+            "values": {
+                "HealBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "HealFXDelay": [
+                    0.1
+                ],
+                "TenacityAmount": [
+                    0.65
+                ],
+                "TenacityDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "HealCalc": {
+                    "text": "150/250/350 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealBase": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "HealCalc": {
+                            "text": "200/350/500 (+50% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% SMPT",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Milio giải phóng một đợt sóng lửa lên những tướng đồng minh gần đó, thanh tẩy các hiệu ứng Vô Hiệu Hóa và Khống Chế, hồi lại 200/350/500 (+50% SMPT) Máu và cho 65% Kháng Hiệu Ứng trong 3 giây.",
+                    "markup": "Milio giải phóng một đợt sóng lửa lên những tướng đồng minh gần đó, thanh tẩy các hiệu ứng <status>Vô Hiệu Hóa</status> và <status>Khống Chế</status>, hồi lại <healing><number of=\"HealCalc\">200/350/500 (+50% SMPT)</number> Máu</healing> và cho <number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number> Kháng Hiệu Ứng trong <number of=\"TenacityDuration\">3</number> giây."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Bảo Hộ Đồng Đội",
+        "Hiệu Ứng Diện Rộng"
+    ],
+    "since": "13.6",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02725
+        }
+    ],
+    "attack": {
+        "castTime": 0.2742857,
+        "missileSpeed": 1900
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MilioBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "critical",
+            "spell": "MilioCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "extra",
+            "spell": "MilioBasicAttack2",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,792 @@
+{
+    "id": 60082,
+    "alias": "Jade_Mordekaiser",
+    "name": "Mordekaiser",
+    "title": "Der Meister des Metalls",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60082.png",
+    "resource": "Schild",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 501,
+        "healthPerLevel": 80,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 120,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MordekaiserPassive",
+            "name": "Iron Man",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_ironman.png",
+            "ranks": 1,
+            "summary": "Ein prozentualer Anteil des Schadens, der mit Fähigkeiten verursacht wird, wird in einen vorübergehenden Schutzschild umgewandelt, der eingehenden Schaden absorbiert.",
+            "description": "Mordekaiser wandelt 35% des Schadens, den er mit seinen Fähigkeiten verursacht, in einen vorübergehenden Schild um (bis zu 120–630 (Stufe 1–18)). Der Schild fällt um 3.6–18.9 (Stufe 1–18) pro Sekunde ab.",
+            "details": "Gegen Vasallen nur zu 17.5% effektiv.",
+            "markup": "Mordekaiser wandelt <number of=\"SiphonValue\" times=\"100\" unit=\"%\">35%</number> des Schadens, den er mit seinen Fähigkeiten verursacht, in einen vorübergehenden <shield>Schild</shield> um (bis zu <number of=\"MaxShield\">120–630 (Stufe 1–18)</number>). Der Schild fällt um <number of=\"{d4885602}\">3.6–18.9 (Stufe 1–18)</number> pro Sekunde ab.",
+            "values": {
+                "Decay": [
+                    0.03
+                ],
+                "MinionSiphon": [
+                    0.175
+                ],
+                "SiphonValue": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MaxShield": {
+                    "text": "120–630 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                150,
+                                180,
+                                210,
+                                240,
+                                270,
+                                300,
+                                330,
+                                360,
+                                390,
+                                420,
+                                450,
+                                480,
+                                510,
+                                540,
+                                570,
+                                600,
+                                630
+                            ]
+                        }
+                    ]
+                },
+                "{d4885602}": {
+                    "text": "3.6–18.9 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.6,
+                                4.5,
+                                5.4,
+                                6.3,
+                                7.2,
+                                8.1,
+                                9,
+                                9.9,
+                                10.8,
+                                11.7,
+                                12.6,
+                                13.5,
+                                14.4,
+                                15.3,
+                                16.2,
+                                17.1,
+                                18,
+                                18.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MordekaiserQ",
+            "name": "Durchschlagende Keule",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisermaceofspades.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "25/32/39/46/53 Leben",
+            "range": [
+                25000
+            ],
+            "summary": "Mordekaisers nächster Angriff trifft mit solcher Wucht, dass er nachhallt und bis zu 3 weitere Ziele in der Nähe trifft, wodurch er Schaden und zusätzlichen Schaden verursacht. Wenn das Ziel allein ist, verursacht der Angriff zusätzlichen Schaden.",
+            "description": "Mordekaisers nächster Angriff trifft mit solcher Wucht, dass er nachhallt und bis zu 3 weitere Ziele in der Nähe trifft, wodurch er 80/110/140/170/200 (+100% zusätzlicher Angriffsschaden) (+40% zusätzliche AP) magischen Schaden verursacht.\nWenn das Ziel allein ist, wird stattdessen 132/181.5/231/280.5/330 (+165% zusätzlicher Angriffsschaden) (+66% zusätzliche AP) magischer Schaden verursacht.",
+            "markup": "Mordekaisers nächster Angriff trifft mit solcher Wucht, dass er nachhallt und bis zu 3 weitere Ziele in der Nähe trifft, wodurch er <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% zusätzlicher Angriffsschaden) (+40% zusätzliche AP)</number> magischen Schaden</magicDamage> verursacht.<br><br>Wenn das Ziel allein ist, wird stattdessen <magicDamage><number of=\"{a650e555}\">132/181.5/231/280.5/330 (+165% zusätzlicher Angriffsschaden) (+66% zusätzliche AP)</number> magischer Schaden</magicDamage> verursacht.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Lebenskosten",
+                    "text": "25/32/39/46/53"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "HealthCost": [
+                    25,
+                    32,
+                    39,
+                    46,
+                    53
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+100% zusätzlicher Angriffsschaden) (+40% zusätzliche AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "40% zusätzliche AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a650e555}": {
+                    "text": "132/181.5/231/280.5/330 (+165% zusätzlicher Angriffsschaden) (+66% zusätzliche AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                132,
+                                181.5,
+                                231,
+                                280.5,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "66% zusätzliche AP",
+                            "values": [
+                                0.66
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserQ_Charge",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MordekaiserW",
+            "name": "Brennender Tod",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisercreepingdeath.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "costText": "26/32/38/44/50 Leben",
+            "range": [
+                750
+            ],
+            "summary": "Entfesselt eine schützende Wolke aus Metallsplittern, die einen Verbündeten umgibt, seine Rüstung und Magieresistenz erhöht und Gegnern in der Wolke jede Sekunde Schaden zufügt.",
+            "description": "Entfesselt eine schützende Wolke aus Metallsplittern, die einen Verbündeten 6 Sekunden lang umgibt, ihm 10/15/20/25/30 Rüstung und 10/15/20/25/30 Magieresistenz gewährt und Gegnern in der Nähe während der Dauer 144/228/312/396/480 (+120% AP) magischen Schaden zufügt.",
+            "markup": "Entfesselt eine schützende Wolke aus Metallsplittern, die einen Verbündeten <number of=\"Duration\">6</number> Sekunden lang umgibt, ihm <scaleArmor><number of=\"DefenseStats\">10/15/20/25/30</number> Rüstung</scaleArmor> und <scaleMR><number of=\"DefenseStats\">10/15/20/25/30</number> Magieresistenz</scaleMR> gewährt und Gegnern in der Nähe während der Dauer <magicDamage><number of=\"TotalDamage\">144/228/312/396/480 (+120% AP)</number> magischen Schaden</magicDamage> zufügt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "144/228/312/396/480"
+                },
+                {
+                    "name": "Rüstung/Magieresistenz",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Lebenskosten",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    144,
+                    228,
+                    312,
+                    396,
+                    480
+                ],
+                "DefenseStats": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthCost": [
+                    26,
+                    32,
+                    38,
+                    44,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "144/228/312/396/480 (+120% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                144,
+                                228,
+                                312,
+                                396,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% AP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserW",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_MordekaiserWCast",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MordekaiserE",
+            "name": "Schutz der Vernichtung",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisersiphonofdestruction.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "costText": "24/36/48/60/72 Leben",
+            "range": [
+                700
+            ],
+            "summary": "Mordekaiser verursacht an Gegnern kegelförmig vor sich Schaden.",
+            "description": "Mordekaiser verursacht an Gegnern kegelförmig vor sich 70/115/160/205/250 (+60% AP) magischen Schaden zu.",
+            "markup": "Mordekaiser verursacht an Gegnern kegelförmig vor sich <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% AP)</number> magischen Schaden zu.</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Lebenskosten",
+                    "text": "24/36/48/60/72"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "HealthCost": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.32,
+            "castRange": [
+                700
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MordekaiserR",
+            "name": "Sklaverei des Todes",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                850
+            ],
+            "summary": "Mordekaiser verflucht einen Gegner, wodurch dieser sofort und jede Sekunde darauf einen Prozentteil seines Lebens verliert. Wenn das Ziel stirbt, während die Fähigkeit aktiv ist, wird seine Seele versklavt und folgt Mordekaiser für 30 Sekunden als Geist.",
+            "description": "Mordekaiser raubt magischen Schaden in Höhe von 24/29/34% (+4% / 100 AP) des maximalen Lebens.\nWenn das Ziel stirbt, während es verflucht ist, wird seine Seele versklavt und folgt Mordekaiser 30 Sekunden lang als Geist. Mordekaiser erhält 20 % von dessen Fähigkeitsstärke und Angriffsschaden, und die Werte des Geists werden verbessert.",
+            "details": "Der Schaden wird zunächst in Höhe von 50% verursacht und die restlichen 50% werden über 10 Sekunden verursacht.\nDer Geist kann gesteuert werden, indem du die Alt-Taste hältst und die rechte Maustaste benutzt oder die Fähigkeit erneut aktivierst.",
+            "markup": "Mordekaiser raubt <magicDamage>magischen Schaden in Höhe von <number of=\"TotalDamage\" unit=\"%\">24/29/34% (+4% / 100 AP)</number> des maximalen Lebens</magicDamage>.<br><br>Wenn das Ziel stirbt, während es verflucht ist, wird seine Seele versklavt und folgt Mordekaiser <number of=\"GhostDuration\">30</number> Sekunden lang als Geist. Mordekaiser erhält 20 % von dessen <magicDamage>Fähigkeitsstärke</magicDamage> und <physicalDamage>Angriffsschaden</physicalDamage>, und die Werte des Geists werden verbessert.",
+            "levelUp": [
+                {
+                    "name": "Geraubtes Leben",
+                    "text": "24/29/34%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "AdditionalArmor": [
+                    4
+                ],
+                "CloneADRatio": [
+                    0.75
+                ],
+                "CloneAPRatio": [
+                    0.75
+                ],
+                "DOTPercent": [
+                    0.5
+                ],
+                "DamageBasePercent": [
+                    24,
+                    29,
+                    34
+                ],
+                "GhostDuration": [
+                    30
+                ],
+                "InhibitorMultiplier": [
+                    1.75
+                ],
+                "InitialPercent": [
+                    0.5
+                ],
+                "StatMultiplier": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TickDamage": {
+                    "text": "1.2/1.45/1.7 (+0.2% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2,
+                                1.45,
+                                1.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.2% AP",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "24/29/34 (+4% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                29,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "{034055fb}": {
+                    "text": "12/14.5/17 (+2% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% AP",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{8eed1af7}": {
+                    "text": "12/14.5/17 (+2% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% AP",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{d80a3bd9}": {
+                    "text": "1200/1450/1700% maximales Leben des Ziels (+2% AP × maximales Leben des Ziels)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "2% AP × maximales Leben des Ziels",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1200/1450/1700% maximales Leben des Ziels",
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_MordekaiserR_Guide",
+                    "name": "Geist befehligen",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg_r.png",
+                    "ranks": 3,
+                    "range": [
+                        20000
+                    ],
+                    "summary": "Mordekaiser verflucht einen Gegner, wodurch dieser sofort und jede Sekunde darauf einen Prozentteil seines Lebens verliert. Wenn das Ziel stirbt, während die Fähigkeit aktiv ist, wird seine Seele versklavt und folgt Mordekaiser für 30 Sekunden als Geist.",
+                    "description": "Befiehlt dem Geist, sich zum Zielort zu bewegen oder den anvisierten Gegner anzugreifen.\nDer Geist folgt Mordekaiser 30 Sekunden lang und Mordekaiser erhält 20 % von dessen Fähigkeitsstärke und Angriffsschaden.\nDer Geist kann auch kontrolliert werden, indem du bei gehaltener Alt-Taste mit der rechten Maustaste klickst.",
+                    "markup": "<mainText>Befiehlt dem Geist, sich zum Zielort zu bewegen oder den anvisierten Gegner anzugreifen.<br><br>Der Geist folgt Mordekaiser 30 Sekunden lang und Mordekaiser erhält 20 % von dessen Fähigkeitsstärke und Angriffsschaden.<br><br><font color='#99FF99'>Der Geist kann auch kontrolliert werden, indem du bei gehaltener Alt-Taste mit der rechten Maustaste klickst.</font></mainText>",
+                    "levelUp": [
+                        {
+                            "name": "Abklingzeit",
+                            "text": "0"
+                        }
+                    ],
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                850
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Duellant",
+        "Kontinuierlicher Schaden"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MordekaiserBasicAttack",
+            "probability": 1.2,
+            "castTime": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MordekaiserBasicAttack2",
+            "castTime": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

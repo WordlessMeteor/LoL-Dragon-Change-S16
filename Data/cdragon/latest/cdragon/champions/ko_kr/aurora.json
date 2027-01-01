@@ -1,0 +1,848 @@
+{
+    "id": 893,
+    "alias": "Aurora",
+    "name": "오로라",
+    "title": "세계의 경계에 선 마녀",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/893.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 607,
+        "healthPerLevel": 110,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AuroraPassive",
+            "name": "영혼 방호술",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorapassive.png",
+            "ranks": 1,
+            "summary": "오로라가 스킬 또는 공격으로 피해를 입힌 적의 영혼을 제령합니다. 제령된 영혼은 오로라 주위를 따라다니며 체력을 회복시킵니다.",
+            "description": "스킬 또는 기본 공격으로 적에게 3번 피해를 입히면 제령하여 최대 체력의 1% (+2.7% / 100 주문력)에 해당하는 마법 피해를 입힙니다. 대상이 챔피언인 경우 풀려난 영혼이 4초 동안 오로라를 따라다니며 매초 3–20 (레벨 1–18) (+2% 주문력)의 체력을 회복시킵니다.",
+            "details": "최대 체력 비례 피해량은 몬스터를 상대로 최대 100~270입니다. 피해량은 오로라의 레벨에 따라 증가합니다.",
+            "markup": "스킬 또는 기본 공격으로 적에게 3번 피해를 입히면 제령하여 <magicDamage>최대 체력의 <number of=\"ProcDamage\" times=\"100\" unit=\"%\">1% (+2.7% / 100 주문력)</number>에 해당하는 마법 피해</magicDamage>를 입힙니다. 대상이 챔피언인 경우 풀려난 영혼이 <number of=\"SpiritModeDuration\">4</number>초 동안 오로라를 따라다니며 매초 <healing><number of=\"HealCalc\">3–20 (레벨 1–18) (+2% 주문력)</number></healing>의 체력을 회복시킵니다.",
+            "values": {
+                "BaseHPDamage": [
+                    0.01
+                ],
+                "BonusMsIncrease": [
+                    0.02
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MSIncrease": [
+                    5
+                ],
+                "MonsterMaxDamage": [
+                    90
+                ],
+                "SpiritModeDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusMSCalc": {
+                    "text": "2% (+1.5% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 주문력",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "CooldownDuration": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "3–20 (레벨 1–18) (+2% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% 주문력",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "5–8.6% (레벨 1–18) (+3% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.054,
+                                0.056,
+                                0.058,
+                                0.06,
+                                0.062,
+                                0.064,
+                                0.066,
+                                0.068,
+                                0.07,
+                                0.072,
+                                0.074,
+                                0.076,
+                                0.078,
+                                0.08,
+                                0.082,
+                                0.084,
+                                0.086
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 주문력",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "ProcDamage": {
+                    "text": "1% (+2.7% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.7% / 100 주문력",
+                            "values": [
+                                0.00027
+                            ]
+                        }
+                    ]
+                },
+                "{394d1781}": {
+                    "text": "100–270 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270
+                            ]
+                        }
+                    ]
+                },
+                "{406b6e3e}": {
+                    "text": "1% 대상의 최대 체력 (+0.027% 주문력 × 대상의 최대 체력)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "0.027% 주문력 × 대상의 최대 체력",
+                            "values": [
+                                0.00027
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1% 대상의 최대 체력",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AuroraQ",
+            "name": "이중 저주",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraq.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "range": [
+                900
+            ],
+            "summary": "오로라가 적중한 적에게 저주를 내리는 에너지를 발사합니다. 재사용하면 내린 저주를 다시 불러들이며 이때 저주에 적중한 경로상의 적에게 피해를 입힙니다.",
+            "description": "지정한 방향으로 저주받은 에너지를 발사해 적에게 45/70/95/120/145 (+40% 주문력)의 마법 피해를 입히고 3.5초 동안 저주를 내립니다.\n재사용 시: 저주를 끝내고 적의 영혼 일부를 오로라에게 끌어당겨 경로상의 적에게 적이 잃은 체력에 비례해 최대 67.5/105/142.5/180/217.5 (+60% 주문력)의 마법 피해를 입힙니다. 처음 적중한 이후에는 피해량이 20%로 감소합니다.\n지속시간이 지나면 오로라가 자동으로 스킬을 재사용합니다.",
+            "details": "재사용하면 미니언과 몬스터에게 40%의 피해를 입힙니다.",
+            "markup": "지정한 방향으로 저주받은 에너지를 발사해 적에게 <magicDamage><number of=\"Damage\">45/70/95/120/145 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"MarkDuration\">3.5</number>초 동안 저주를 내립니다.<br><br><recast>재사용 시:</recast> 저주를 끝내고 적의 영혼 일부를 오로라에게 끌어당겨 경로상의 적에게 적이 잃은 체력에 비례해 최대 <magicDamage><number of=\"Q2DamageMax\">67.5/105/142.5/180/217.5 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 처음 적중한 이후에는 피해량이 20%로 감소합니다.<br><br>지속시간이 지나면 오로라가 자동으로 스킬을 <recast>재사용</recast>합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "DamageReduction": [
+                    0.2
+                ],
+                "MarkDuration": [
+                    3.5
+                ],
+                "MinionDamageReduction": [
+                    0.1
+                ],
+                "MissingHealthPercentMod": [
+                    0.5
+                ],
+                "Q2BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "Q2MinionMod": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Q2DamageMax": {
+                    "text": "67.5/105/142.5/180/217.5 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                67.5,
+                                105,
+                                142.5,
+                                180,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f7c018c7}": {
+                    "text": "45/70/95/120/145 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AuroraQ",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "AuroraQReturnMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuroraW",
+            "name": "장막 너머로",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 마나",
+            "range": [
+                700
+            ],
+            "summary": "오로라가 지정한 방향으로 뛰어올라 착지 시 영혼 세계에 진입하고 짧은 시간 동안 투명 상태가 되며 이동 속도가 증가합니다.",
+            "description": "오로라가 지정한 방향으로 뛰어오릅니다. 착지하며 영혼 세계에 진입해 1/1.15/1.3/1.45/1.6초 동안 투명 상태가 되며 세계를 넘나드는 자가 되어 이동 속도가 20/25/30/35/40% 증가합니다.\n적 챔피언 처치에 관여하면 이 스킬의 재사용 대기시간이 초기화됩니다.",
+            "markup": "오로라가 지정한 방향으로 뛰어오릅니다. 착지하며 영혼 세계에 진입해 <number of=\"InvisDuration\">1/1.15/1.3/1.45/1.6</number>초 동안 <keywordStealth>투명</keywordStealth> 상태가 되며 <keywordMajor>세계를 넘나드는 자</keywordMajor>가 되어 <speed>이동 속도가 <number of=\"MoveSpeedBonus\" unit=\"%\">20/25/30/35/40%</number></speed> 증가합니다.<br><br>적 챔피언 처치에 관여하면 이 스킬의 재사용 대기시간이 초기화됩니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "지속시간",
+                    "text": "1/1.15/1.3/1.45/1.6"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DashBonusSpeed": [
+                    350
+                ],
+                "InvisDuration": [
+                    1,
+                    1.15,
+                    1.3,
+                    1.45,
+                    1.6
+                ],
+                "JumpDistance": [
+                    300
+                ],
+                "MoveSpeedBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WallCheatDistance": [
+                    450
+                ]
+            },
+            "castTime": 0,
+            "displayRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AuroraE",
+            "name": "마법의 문",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorae.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 마나",
+            "range": [
+                825
+            ],
+            "summary": "오로라가 세계를 합치고 영혼 마법을 발사해 적에게 피해를 입히며 둔화시킨 다음 안전한 뒤쪽으로 깡충 뜁니다.",
+            "description": "세계를 합치고 영혼 마법을 발사해 범위 내의 모든 적에게 80/120/160/200/240 (+70% 주문력)의 마법 피해를 입히며 80% 둔화시킵니다. 둔화 효과는 1초에 걸쳐 사라집니다.\n오로라가 스킬 사용 후 뒤로 짧은 거리를 도약합니다.",
+            "markup": "세계를 합치고 영혼 마법을 발사해 범위 내의 모든 적에게 <magicDamage><number of=\"DamageCalc\">80/120/160/200/240 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히며 <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">80%</number> <status>둔화</status>시킵니다. 둔화 효과는 <number of=\"SlowDuration\">1</number>초에 걸쳐 사라집니다.<br><br>오로라가 스킬 사용 후 뒤로 짧은 거리를 도약합니다.<br>",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "피해량",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "AoELength": [
+                    825
+                ],
+                "AoEWidth": [
+                    175
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "SelfKnockBackDistance": [
+                    250
+                ],
+                "SlowDecay": [
+                    0.85
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160/200/240 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AuroraR",
+            "name": "세계의 경계",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorar.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                250
+            ],
+            "summary": "오로라가 지정한 방향으로 뛰어올라 적중한 적에게 피해를 입히고 둔화시키는 충격파를 방출합니다. 이후 안에 있는 적을 둔화시키고 오로라가 한쪽에서 반대편으로 이동할 수 있는 영역을 생성합니다.",
+            "description": "지정한 방향으로 뛰어오릅니다. 착지하며 세계를 합치고 영혼 에너지 파동을 방출해 175/275/375 (+70% 주문력)의 마법 피해를 입히며 적중당한 모든 적을 2초 동안 30% 둔화시킵니다.\n융합 영역은 3/3.5/4초 동안 유지되며 오로라에게 3/3.5/4초 동안 세계를 넘나드는 자를 부여합니다. 오로라가 한 영역에서 건너편으로 점프할 수 있게 됩니다.\n영역을 드나들려는 적은 1.5/1.75/2초 동안 50% 둔화됩니다.\n스킬을 재사용하면 효과를 빨리 종료할 수 있습니다.",
+            "markup": "지정한 방향으로 뛰어오릅니다. 착지하며 세계를 합치고 영혼 에너지 파동을 방출해 <magicDamage><number of=\"DamageCalc\">175/275/375 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히며 적중당한 모든 적을 2초 동안 <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> <status>둔화</status>시킵니다.<br><br>융합 영역은 <number of=\"AreaDuration\">3/3.5/4</number>초 동안 유지되며 오로라에게 <number of=\"AreaDuration\">3/3.5/4</number>초 동안 <keywordMajor>세계를 넘나드는 자</keywordMajor>를 부여합니다. 오로라가 한 영역에서 건너편으로 점프할 수 있게 됩니다.<br><br>영역을 드나들려는 적은 <number of=\"StunDuration\">1.5/1.75/2</number>초 동안 <number of=\"ExitSlowPercent\" times=\"-100\" unit=\"%\">50%</number> <status>둔화</status>됩니다.<br><br>스킬을 <recast>재사용</recast>하면 효과를 빨리 종료할 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "피해량",
+                    "text": "175/275/375"
+                },
+                {
+                    "name": "지속시간",
+                    "text": "3/3.5/4"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    700
+                ],
+                "AreaDuration": [
+                    3,
+                    3.5,
+                    4
+                ],
+                "BaseDamage": [
+                    175,
+                    275,
+                    375
+                ],
+                "ExitBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "ExitSlowPercent": [
+                    -0.5
+                ],
+                "JumpMaxDistance": [
+                    250
+                ],
+                "JumpMinDistance": [
+                    25
+                ],
+                "MSMultiplier": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "175/275/375 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                275,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AuroraRMissile",
+                    "speed": 700,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "폭발적 피해",
+        "은신"
+    ],
+    "since": "14.14",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01254
+        }
+    ],
+    "attack": {
+        "castTime": 0.3002021,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AuroraBasicAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AuroraCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AuroraBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

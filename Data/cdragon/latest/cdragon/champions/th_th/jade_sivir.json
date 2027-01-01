@@ -1,0 +1,507 @@
+{
+    "id": 60015,
+    "alias": "Jade_Sivir",
+    "name": "Sivir",
+    "title": "นายหญิงนักรบ",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60015.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 20,
+        "armorPerLevel": 3.25,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 425,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 3.28,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 0.96000004,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 246,
+        "manaPerLevel": 43,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SivirPassive",
+            "name": "Fleet of Foot",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_sprint.png",
+            "ranks": 1,
+            "summary": "Sivir ได้รับความเร็วเคลื่อนที่มหาศาลชั่วขณะ เมื่อเธอโจมตีแชมเปี้ยนศัตรู",
+            "description": "เมื่อ Sivir โจมตีปกติ หรือใช้สกิลโดนแชมเปี้ยนศัตรู เธอจะได้รับความเร็วเคลื่อนที่ 50 หน่วยเป็นเวลา 2 วินาที",
+            "markup": "เมื่อ Sivir โจมตีปกติ หรือใช้สกิลโดนแชมเปี้ยนศัตรู เธอจะได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MoveSpeed\">50</number> หน่วย</speed>เป็นเวลา <number of=\"HasteDuration\">2</number> วินาที",
+            "values": {
+                "HasteDuration": [
+                    2
+                ],
+                "MoveSpeed": [
+                    50
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SivirQ",
+            "name": "Boomerang Blade",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_spiralblade.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 มานา",
+            "range": [
+                1200
+            ],
+            "summary": "Sivir ขว้างดาบกางเขนไปมาเหมือนบูมเมอแรง สร้างความเสียหายทั้งไปและกลับ",
+            "description": "Sivir ขว้างดาบกางเขนไปกลับเหมือนบูมเมอแรง สร้างความเสียหายเวท 80/125/170/215/260 (+75% พลังเวท) (+100% โบนัสพลังโจมตี) หน่วย ให้กับศัตรูตัวแรกที่โดน และสร้างความเสียหายลดลง 20% ทุกครั้งที่โดนศัตรู โดยจะลดต่ำสุดที่ 40%",
+            "markup": "Sivir ขว้างดาบกางเขนไปกลับเหมือนบูมเมอแรง สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/125/170/215/260 (+75% พลังเวท) (+100% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> ให้กับศัตรูตัวแรกที่โดน และสร้างความเสียหายลดลง <number of=\"FallOffRatio\" times=\"100\" unit=\"%\">20%</number> ทุกครั้งที่โดนศัตรู โดยจะลดต่ำสุดที่ <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+75% พลังเวท) (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% พลังเวท",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SivirQMissile",
+                    "speed": 1350,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SivirW",
+            "name": "Ricochet",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_ricochet.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "range": [
+                20
+            ],
+            "summary": "การโจมตีปกติครั้งถัดไปของ Sivir จะชิ่งไปยังเป้าหมาย สร้างความเสียหายน้อยลงทุกครั้งที่ชิ่ง",
+            "description": "การโจมตีปกติครั้งถัดไปของ Sivir จะชิ่งไปยังเป้าหมายเพิ่มเติม 1/2/3/4/5 เป้าหมาย สร้างความเสียหายน้อยลง 22% ในแต่ละครั้งที่ชิ่ง",
+            "markup": "การโจมตีปกติครั้งถัดไปของ Sivir จะชิ่งไปยังเป้าหมายเพิ่มเติม <attention><number of=\"MaxBounces\">1/2/3/4/5</number></attention> เป้าหมาย สร้างความเสียหายน้อยลง <number of=\"FallOffRatio\" times=\"100\" unit=\"%\">22%</number> ในแต่ละครั้งที่ชิ่ง",
+            "levelUp": [
+                {
+                    "name": "จำนวนการชิ่งสูงสุด",
+                    "text": "1/2/3/4/5"
+                }
+            ],
+            "values": {
+                "BounceRadius": [
+                    500
+                ],
+                "Cost": [
+                    6
+                ],
+                "FallOffRatio": [
+                    0.22
+                ],
+                "MaxBounces": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SivirWAttack",
+                    "speed": 1200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_SivirWAttackBounce",
+                    "speed": 900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SivirE",
+            "name": "Spell Shield",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_spellblock.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 มานา",
+            "range": [
+                20
+            ],
+            "summary": "Sivir สร้างโล่เวทมนตร์ที่ช่วยป้องกันสกิลจากศัตรูที่เล็งใส่เธอ โดยเธอจะฟื้นฟูมานาหากบล็อกสกิลได้สำเร็จ",
+            "description": "Sivir สร้างโล่เวทมนตร์เป็นเวลา 3 วินาที ซึ่งช่วยป้องกันสกิลจากศัตรูที่เล็งใส่ในครั้งถัดไป หากป้องกันสกิลสำเร็จ Sivir จะฟื้นฟูมานา 150 หน่วย",
+            "markup": "Sivir สร้างโล่เวทมนตร์เป็นเวลา <number of=\"Duration\">3</number> วินาที ซึ่งช่วยป้องกันสกิลจากศัตรูที่เล็งใส่ในครั้งถัดไป หากป้องกันสกิลสำเร็จ Sivir จะฟื้นฟู<scaleMana>มานา <number of=\"ManaReturn\">150</number> หน่วย</scaleMana>",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "ManaReturn": [
+                    150
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SivirR",
+            "name": "On The Hunt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_deadeye.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Sivir นำเพื่อนร่วมทีมเข้าสู่การต่อสู้ มอบความเร็วเคลื่อนที่และความเร็วโจมตีให้พวกเขาในช่วงเวลาหนึ่ง",
+            "description": "Sivir จะแผ่ขยายพลังการต่อสู้ออกไปเป็นเวลา 15 วินาที ซึ่งจะเพิ่มความเร็วโจมตี 25/45/65% และความเร็วเคลื่อนที่ 25% เพื่อนร่วมทีมใกล้เคียงจะได้รับ 50% ของโบนัสที่ Sivir ได้รับตลอดระยะเวลาของสกิล",
+            "markup": "Sivir จะแผ่ขยายพลังการต่อสู้ออกไปเป็นเวลา <number of=\"UltDuration\">15</number> วินาที ซึ่งจะเพิ่ม<attackSpeed>ความเร็วโจมตี <number of=\"HuntAttackSpeed\" times=\"100\" unit=\"%\">25/45/65%</number></attackSpeed> และ<speed>ความเร็วเคลื่อนที่ <number of=\"MS\" times=\"100\" unit=\"%\">25%</number></speed> เพื่อนร่วมทีมใกล้เคียงจะได้รับ <number of=\"AlliedEffectiveness\" times=\"100\" unit=\"%\">50%</number> ของโบนัสที่ Sivir ได้รับตลอดระยะเวลาของสกิล",
+            "levelUp": [
+                {
+                    "name": "เปอร์เซ็นต์ความเร็วโจมตี",
+                    "text": "25/45/65%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "AlliedEffectiveness": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "HuntAttackSpeed": [
+                    0.25,
+                    0.45,
+                    0.65
+                ],
+                "MS": [
+                    0.25
+                ],
+                "UltDuration": [
+                    15
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "โจมตีวงกว้าง",
+        "โจมตีปกติ"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.17673048,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SivirCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SivirBasicAttack2",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

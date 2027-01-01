@@ -1,0 +1,880 @@
+{
+    "id": 888,
+    "alias": "Renata",
+    "name": "Renata Glasc",
+    "title": "Chembaronessa",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 545,
+        "healthPerLevel": 94,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenataPassive",
+            "name": "Lewarowanie",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_p.png",
+            "ranks": 1,
+            "summary": "Ataki Renaty zadają dodatkowe obrażenia i oznaczają wrogów. Sojusznicy Renaty zadają dodatkowe obrażenia oznaczonym wrogom.",
+            "description": "Ataki Renaty oznaczają wrogów na 6 sek. i zadają dodatkowe obrażenia magiczne równe 1–3.3% (Poziom 1–18) (+2% / 100 mocy umiejętności) ich maks. zdrowia, jeśli nie byli oznaczeni.\nAtaki i umiejętności sojuszniczych bohaterów zużywają oznaczenie, zadając obrażenia magiczne równe 1–3.3% (Poziom 1–18) (+2% / 100 mocy umiejętności) maks. zdrowia.\nRenata może oznaczyć tylko jeden cel w danym momencie.",
+            "markup": "Ataki Renaty oznaczają wrogów na <number of=\"PassiveDuration\">6</number> sek. i zadają dodatkowe <magicDamage>obrażenia magiczne równe <number of=\"PercentAmpCalcSelf\" times=\"100\" unit=\"%\">1–3.3% (Poziom 1–18) (+2% / 100 mocy umiejętności)</number> ich maks. zdrowia</magicDamage>, jeśli nie byli oznaczeni.<br><br>Ataki i umiejętności sojuszniczych bohaterów zużywają oznaczenie, zadając <magicDamage>obrażenia magiczne równe <number of=\"PercentAmpCalc\" times=\"100\" unit=\"%\">1–3.3% (Poziom 1–18) (+2% / 100 mocy umiejętności)</number> maks. zdrowia</magicDamage>.<br><br><rules>Renata może oznaczyć tylko jeden cel w danym momencie.</rules>",
+            "values": {
+                "APToPercentRatio": [
+                    0.0002
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "PassiveDuration": [
+                    6
+                ],
+                "PercentAmp": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "PercentAmpCalc": {
+                    "text": "1–3.3% (Poziom 1–18) (+2% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 mocy umiejętności",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "PercentAmpCalcSelf": {
+                    "text": "1–3.3% (Poziom 1–18) (+2% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 mocy umiejętności",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "RenataPassiveBasicAttack",
+                    "speed": 1800
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RenataQ",
+            "name": "Uścisk Dłoni",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Renata wystrzeliwuje pocisk, który unieruchamia pierwszego trafionego wroga i może użyć tej umiejętności ponownie, aby cisnąć wrogiem w wybranym kierunku.",
+            "description": "Renata wystrzeliwuje pocisk ze swojego ramienia, unieruchamiając pierwszego trafionego wroga na 1 sek. i zadając mu 80/125/170/215/260 (+80% mocy umiejętności) pkt. obrażeń magicznych.\nPonowne użycie: Renata przyciąga wroga w wybranym kierunku, zadając 80/125/170/215/260 (+80% mocy umiejętności) pkt. obrażeń magicznych trafionym przez tę jednostkę wrogom i ogłuszając ich na 0.5 sek., jeśli rzucony wróg jest bohaterem.",
+            "markup": "Renata wystrzeliwuje pocisk ze swojego ramienia, <status>unieruchamiając</status> pierwszego trafionego wroga na <number of=\"RootDuration\">1</number> sek. i zadając mu <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% mocy umiejętności)</number> pkt.</magicDamage> <magicDamage>obrażeń magicznych</magicDamage>.<br><br><recast>Ponowne użycie:</recast> Renata <status>przyciąga</status> wroga w wybranym kierunku, zadając <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> trafionym przez tę jednostkę wrogom i <status>ogłuszając</status> ich na <number of=\"StunDuration\">0.5</number> sek., jeśli rzucony wróg jest bohaterem.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "PullDistance": [
+                    275
+                ],
+                "RootDuration": [
+                    1
+                ],
+                "SelfSlow": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+90% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% mocy umiejętności",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Renata wystrzeliwuje pocisk ze swojego ramienia, unieruchamiając pierwszego trafionego wroga na 1 sek. i zadając mu 80/125/170/215/260 (+90% mocy umiejętności) pkt. obrażeń magicznych.\nPonowne użycie: Renata przyciąga wroga w wybranym kierunku, zadając 80/125/170/215/260 (+90% mocy umiejętności) pkt. obrażeń magicznych trafionym przez tę jednostkę wrogom i ogłuszając ich na 0.5 sek., jeśli rzucony wróg jest bohaterem.",
+                    "markup": "Renata wystrzeliwuje pocisk ze swojego ramienia, <status>unieruchamiając</status> pierwszego trafionego wroga na <number of=\"RootDuration\">1</number> sek. i zadając mu <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% mocy umiejętności)</number> pkt.</magicDamage> <magicDamage>obrażeń magicznych</magicDamage>.<br><br><recast>Ponowne użycie:</recast> Renata <status>przyciąga</status> wroga w wybranym kierunku, zadając <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> trafionym przez tę jednostkę wrogom i <status>ogłuszając</status> ich na <number of=\"StunDuration\">0.5</number> sek., jeśli rzucony wróg jest bohaterem."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataQ",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenataW",
+            "name": "Zastrzyk Finansowy",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_w.png",
+            "ranks": 5,
+            "cooldown": [
+                28,
+                27,
+                26,
+                25,
+                24
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Renata wzmacnia sojuszniczego bohatera, opóźniając jego śmierć i potencjalnie go ratując, jeśli weźmie on udział w zabójstwie.",
+            "description": "Renata wzmacnia sojuszniczego bohatera, zapewniając mu 10/15/20/25/30% (+1% / 100 mocy umiejętności) jedn. prędkości ataku i 10/12.5/15/17.5/20% (+1% / 100 mocy umiejętności) jedn. prędkości ruchu, kiedy porusza się on w kierunku wrogów. Premie zwiększają się do 20/30/40/50/60% (+2% / 100 mocy umiejętności) jedn. prędkości ataku i 20/25/30/35/40% (+2% / 100 mocy umiejętności) jedn. prędkości ruchu w ciągu 5 sek. Udział w zabójstwie odnawia czas działania wzmocnienia.\nJeśli sojusznik zginie, natychmiast odzyska pełne zdrowie, które następnie zanika w ciągu 3 sek.\nJeśli sojusznik weźmie udział w zabójstwie, gdy jego zdrowie zanika, zatrzyma się ono na poziomie 20% maks. wartości i przestanie zanikać.\nŚmierć bohatera można opóźnić przez leczenie i podobne efekty podczas zanikania zdrowia, ale nie można jej uniknąć, o ile nie weźmie on udziału w zabójstwie. Bohater może opóźnić swoją śmierć tylko raz.",
+            "markup": "Renata wzmacnia sojuszniczego bohatera, zapewniając mu <attackSpeed><number of=\"ASCalc\" times=\"100\" unit=\"%\">10/15/20/25/30% (+1% / 100 mocy umiejętności)</number> jedn. prędkości ataku</attackSpeed> i <speed><number of=\"MSCalc\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20% (+1% / 100 mocy umiejętności)</number> jedn. prędkości ruchu</speed>, kiedy porusza się on w kierunku wrogów. Premie zwiększają się do <attackSpeed><number of=\"FinalASCalc\" times=\"100\" unit=\"%\">20/30/40/50/60% (+2% / 100 mocy umiejętności)</number> jedn. prędkości ataku</attackSpeed> i <speed><number of=\"FinalMSCalc\" times=\"100\" unit=\"%\">20/25/30/35/40% (+2% / 100 mocy umiejętności)</number> jedn. prędkości ruchu</speed> w ciągu <number of=\"Duration\">5</number> sek. Udział w zabójstwie odnawia czas działania wzmocnienia.<br><br>Jeśli sojusznik zginie, natychmiast odzyska pełne zdrowie, które następnie zanika w ciągu 3 sek.<br><br>Jeśli sojusznik weźmie udział w zabójstwie, gdy jego zdrowie zanika, zatrzyma się ono na poziomie <healing><number of=\"TriumphPercent\" unit=\"%\">20%</number> maks. wartości</healing> i przestanie zanikać.<br><br><rules>Śmierć bohatera można opóźnić przez leczenie i podobne efekty podczas zanikania zdrowia, ale nie można jej uniknąć, o ile nie weźmie on udziału w zabójstwie. Bohater może opóźnić swoją śmierć tylko raz.</rules>",
+            "levelUp": [
+                {
+                    "name": "Prędkość ataku",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "28/27/26/25/24"
+                }
+            ],
+            "values": {
+                "APToPercentRatio": [
+                    0.01
+                ],
+                "BonusAttackSpeed": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusMoveSpeed": [
+                    10,
+                    12.5,
+                    15,
+                    17.5,
+                    20
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStatMultiplier": [
+                    2
+                ],
+                "TagDuration": [
+                    6
+                ],
+                "TicksBeforeDeath": [
+                    10
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "TriumphPercent": [
+                    20
+                ]
+            },
+            "formulas": {
+                "ASCalc": {
+                    "text": "10/15/20/25/30% (+1% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 mocy umiejętności",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "FinalASCalc": {
+                    "text": "20/30/40/50/60% (+2% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 mocy umiejętności",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "FinalMSCalc": {
+                    "text": "20/25/30/35/40% (+2% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 mocy umiejętności",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "MSCalc": {
+                    "text": "10/12.5/15/17.5/20% (+1% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 mocy umiejętności",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "{85d7d7f0}": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenataE",
+            "name": "Program Lojalnościowy",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Renata wystrzeliwuje dwa chemtechowe pociski, osłaniając tarczą sojuszników oraz zadając obrażenia trafionym wrogom i ich spowalniając.",
+            "description": "Renata wystrzeliwuje dwa chemtechowe pociski, zadając 65/95/125/155/185 (+55% mocy umiejętności) pkt. obrażeń magicznych i spowalniając o 30% każdego trafionego oraz znajdującego się w pobliżu wroga na 2 sek. Trafieni sojusznicy zostają osłonięci tarczą o wytrzymałości 50/65/80/95/110 (+50% mocy umiejętności) pkt. na 3 sek.",
+            "markup": "Renata wystrzeliwuje dwa chemtechowe pociski, zadając <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalniając</status> o 30% każdego trafionego oraz znajdującego się w pobliżu wroga na <number of=\"SlowDuration\">2</number> sek. Trafieni sojusznicy zostają osłonięci <shield>tarczą o wytrzymałości <number of=\"ShieldCalc\">50/65/80/95/110 (+50% mocy umiejętności)</number> pkt.</shield> na <number of=\"ShieldDuration\">3</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "EndAoE": [
+                    225
+                ],
+                "InitialAoE": [
+                    325
+                ],
+                "ShieldAPRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldValue": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    30
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/65/80/95/110 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+55% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% mocy umiejętności",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{fe737c05}": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldCalc": {
+                            "text": "50/65/80/95/110 (+60% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% mocy umiejętności",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Renata wystrzeliwuje dwa chemtechowe pociski, zadając 65/95/125/155/185 (+55% mocy umiejętności) pkt. obrażeń magicznych i spowalniając o 30% każdego trafionego oraz znajdującego się w pobliżu wroga na 2 sek. Trafieni sojusznicy zostają osłonięci tarczą o wytrzymałości 50/65/80/95/110 (+60% mocy umiejętności) pkt. na 3 sek.",
+                    "markup": "Renata wystrzeliwuje dwa chemtechowe pociski, zadając <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalniając</status> o 30% każdego trafionego oraz znajdującego się w pobliżu wroga na <number of=\"SlowDuration\">2</number> sek. Trafieni sojusznicy zostają osłonięci <shield>tarczą o wytrzymałości <number of=\"ShieldCalc\">50/65/80/95/110 (+60% mocy umiejętności)</number> pkt.</shield> na <number of=\"ShieldDuration\">3</number> sek."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataE",
+                    "speed": 1450,
+                    "width": 110,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenataR",
+            "name": "Wrogie Przejęcie",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000
+            ],
+            "summary": "Renata wysyła falę chemikaliów, wprowadzając wszystkich trafionych wrogów w stan Berserka.",
+            "description": "Renata wysyła falę chemikaliów, wprowadzając wrogów w stan Berserka na 1.25/1.75/2.25 sek., w wyniku czego atakują oni najbliższą jednostkę, priorytetowo traktując swoich sojuszników.\nWrogowie zyskują 100% prędkości ataku w stanie Berserka.",
+            "markup": "Renata wysyła falę chemikaliów, wprowadzając wrogów w stan <status>Berserka</status> na <number of=\"BerserkDuration\">1.25/1.75/2.25</number> sek., w wyniku czego atakują oni najbliższą jednostkę, priorytetowo traktując swoich sojuszników.<br><br>Wrogowie zyskują <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">100%</number> prędkości ataku</attackSpeed> w stanie <status>Berserka</status>.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "Czas działania",
+                    "text": "1.25/1.75/2.25"
+                }
+            ],
+            "values": {
+                "BerserkDuration": [
+                    1.25,
+                    1.75,
+                    2.25
+                ],
+                "BonusAttackSpeed": [
+                    1
+                ]
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "RenataRMissile",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RenataRMissileSides",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Kontrola tłumu",
+        "Ochrona sojusznika"
+    ],
+    "since": "12.4",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00932
+        }
+    ],
+    "attack": {
+        "castTime": 0.3008,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenataBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "RenataBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

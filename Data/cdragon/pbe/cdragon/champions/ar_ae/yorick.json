@@ -1,0 +1,1114 @@
+{
+    "id": 83,
+    "alias": "Yorick",
+    "name": "يوريك",
+    "title": "راعي الأرواح",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/83.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 5.1,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 119,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YorickPassive",
+            "name": "راعي الأرواح",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_p.png",
+            "ranks": 1,
+            "summary": "الحشد الملعون: يستطيع يوريك استدعاء سائري الضباب للاحتشاد ومهاجمة الأعداء في الجوار.",
+            "description": "يضع يوريك قبرًا لكل 8–2 (المستوى 1–18) من الأعداء ممن يموتون بالقرب منه. كما يترك الأبطال والوحوش الكبيرة قبرًا دائمًا.\nيمكن استخدام هذه القبور لإيقاظ سائري الضباب بمقدار 100–300 (المستوى 1–18) (+15% الصحة الإضافية) صحة و 15–100 (المستوى 1–18) (+20% ضرر الهجوم الإضافي) ضرر هجوم، بحدٍ أقصى قدره 4 في منطقة محددة.",
+            "details": "سائرو الضباب\nيلحقون ضررًا بنسبة 50% بالأبنية.\nيلحقون ضررًا بنسبة 60% بوحوش الأدغال.\nيتلقون ضررًا بنسبة 200% من هجمات أبطال القتال القريب.\nيتلقون ضررًا بمقدار 66–32% (المستوى 1–18) من ضرر منطقة التأثير.\nيتلقون ضررًا بنسبة 60% من أتباع المسار.\nيتلقون ضررًا بنسبة 100% من وحوش الأدغال.",
+            "markup": "يضع يوريك قبرًا لكل <number of=\"YorickPassiveSpawnThreshold\">8–2 (المستوى 1–18)</number> من الأعداء ممن يموتون بالقرب منه. كما يترك الأبطال والوحوش الكبيرة قبرًا دائمًا.<br><br>يمكن استخدام هذه القبور <spellName>لإيقاظ</spellName> <keywordMajor>سائري الضباب</keywordMajor> بمقدار <healing><number of=\"YorickPassiveGhoulHealth\">100–300 (المستوى 1–18) (+15% الصحة الإضافية)</number> صحة</healing> و <physicalDamage><number of=\"YorickPassiveGhoulDamage\">15–100 (المستوى 1–18) (+20% ضرر الهجوم الإضافي)</number> ضرر هجوم</physicalDamage>، بحدٍ أقصى قدره <number of=\"YorickPassiveGhoulMax\">4</number> في منطقة محددة.",
+            "values": {
+                "ARAMPassiveSpawnThreshold": [
+                    5
+                ],
+                "CherryGhoulHPMod": [
+                    0.8
+                ],
+                "GhoulADRatio": [
+                    0.2
+                ],
+                "GhoulHealthRatio": [
+                    0.15
+                ],
+                "GhoulMonsterDamageMod": [
+                    0.6
+                ],
+                "GraveDuration": [
+                    300
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "MinionDamageTakenMod": [
+                    0.6
+                ],
+                "MinionMoveBonus": [
+                    40
+                ],
+                "MonsterDamageTakenMod": [
+                    1
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ],
+                "YorickGhoulDamageReductionVsTowers": [
+                    0.5
+                ],
+                "YorickGhoulLeashRange": [
+                    1600
+                ],
+                "YorickGhoulSpawnDelay": [
+                    1
+                ],
+                "YorickPassiveGhoulMax": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "66–32% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.66,
+                                0.64,
+                                0.62,
+                                0.6,
+                                0.58,
+                                0.56,
+                                0.54,
+                                0.52,
+                                0.5,
+                                0.48,
+                                0.46,
+                                0.44,
+                                0.42,
+                                0.4,
+                                0.38,
+                                0.36,
+                                0.34,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeed": {
+                    "text": "0.08–0.8 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.110494,
+                                0.142471,
+                                0.175929,
+                                0.210871,
+                                0.247294,
+                                0.2852,
+                                0.324588,
+                                0.365459,
+                                0.407812,
+                                0.451647,
+                                0.496965,
+                                0.543765,
+                                0.592047,
+                                0.641812,
+                                0.693059,
+                                0.745788,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulDamage": {
+                    "text": "15–100 (المستوى 1–18) (+20% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                18.6,
+                                22.375,
+                                26.325,
+                                30.45,
+                                34.75,
+                                39.225,
+                                43.875,
+                                48.7,
+                                53.7,
+                                58.875,
+                                64.225,
+                                69.75,
+                                75.45,
+                                81.325,
+                                87.375,
+                                93.6,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulHealth": {
+                    "text": "100–300 (المستوى 1–18) (+15% الصحة الإضافية)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                108.471,
+                                117.353,
+                                126.647,
+                                136.353,
+                                146.471,
+                                157,
+                                167.941,
+                                179.294,
+                                191.059,
+                                203.235,
+                                215.824,
+                                228.824,
+                                242.235,
+                                256.059,
+                                270.294,
+                                284.941,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% الصحة الإضافية",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveSpawnThreshold": {
+                    "text": "8–2 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                7,
+                                7,
+                                6,
+                                6,
+                                5,
+                                5,
+                                4,
+                                4,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "YorickGhoulDamageReductionVsTowers": [
+                            0.3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YorickQ",
+            "name": "الشعائر الأخيرة",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 المانا",
+            "summary": "يلحق يوريك ضررًا إضافيًا لدى هجومه التالي، ويعالج نفسه. إذا كان الهدف بطلًا أو وحشًا كبيرًا أو إذا مات الهدف، يتم حفر قبر.",
+            "description": "يلحق هجوم يوريك التالي 30/50/70/90/110 (+50% ضرر الهجوم) ضرر مادي إضافي، ويستعيد 10–68 (المستوى 1–18) بالإضافة إلى 6/7/8/9/10% من صحته الناقصة، مع تقليصها بنسبة 50% ضد غير الأبطال. إذا أصاب هذا الهجوم بطلًا أو وحشًا كبيرًا أو قتل الهدف، فإنه يترك قبرًا.\nعند وجود 3 قبور أو أكثر في الجوار مع استخدام هذه القدرة سلفًا، يستطيع يوريك إعادة الإلقاء لاستدعاء سائري الضباب من كل القبور في الجوار.",
+            "details": "تفعّل هذه القدرة تأثيرات التعويذة عند إلحاق الضرر.",
+            "markup": "يلحق هجوم يوريك التالي <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+50% ضرر الهجوم)</number> ضرر مادي</physicalDamage> إضافي، ويستعيد <healing><number of=\"QHeal\">10–68 (المستوى 1–18)</number> بالإضافة إلى <number of=\"MissingHealthRatio\" unit=\"%\">6/7/8/9/10%</number> من صحته الناقصة</healing>، مع تقليصها بنسبة <number of=\"HealReduction\" unit=\"%\">50%</number> ضد غير الأبطال. إذا أصاب هذا الهجوم بطلًا أو وحشًا كبيرًا أو قتل الهدف، فإنه يترك قبرًا.<br><br>عند وجود 3 قبور أو أكثر في الجوار مع استخدام هذه القدرة سلفًا، يستطيع يوريك <recast>إعادة الإلقاء</recast> لاستدعاء <keywordMajor>سائري الضباب</keywordMajor> من كل القبور في الجوار.",
+            "levelUp": [
+                {
+                    "name": "الضرر الإضافي",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "العلاج",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusDamageAD": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CherryGhoulPassiveSpawnRate": [
+                    8
+                ],
+                "HealReduction": [
+                    50
+                ],
+                "MissingHealthRatio": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/50/70/90/110 (+50% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% ضرر الهجوم",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "QHeal": {
+                    "text": "10–68 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                43,
+                                48,
+                                53,
+                                58,
+                                63,
+                                68
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% ضرر الهجوم)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% ضرر الهجوم",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يلحق هجوم يوريك التالي 30/50/70/90/110 (+30% ضرر الهجوم) ضرر مادي إضافي، ويستعيد 10–68 (المستوى 1–18) بالإضافة إلى 4/5/6/7/8% من صحته الناقصة، مع تقليصها بنسبة 50% ضد غير الأبطال. إذا أصاب هذا الهجوم بطلًا أو وحشًا كبيرًا أو قتل الهدف، فإنه يترك قبرًا.\nعند وجود 3 قبور أو أكثر في الجوار مع استخدام هذه القدرة سلفًا، يستطيع يوريك إعادة الإلقاء لاستدعاء سائري الضباب من كل القبور في الجوار.",
+                    "markup": "يلحق هجوم يوريك التالي <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% ضرر الهجوم)</number> ضرر مادي</physicalDamage> إضافي، ويستعيد <healing><number of=\"QHeal\">10–68 (المستوى 1–18)</number> بالإضافة إلى <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> من صحته الناقصة</healing>، مع تقليصها بنسبة <number of=\"HealReduction\" unit=\"%\">50%</number> ضد غير الأبطال. إذا أصاب هذا الهجوم بطلًا أو وحشًا كبيرًا أو قتل الهدف، فإنه يترك قبرًا.<br><br>عند وجود 3 قبور أو أكثر في الجوار مع استخدام هذه القدرة سلفًا، يستطيع يوريك <recast>إعادة الإلقاء</recast> لاستدعاء <keywordMajor>سائري الضباب</keywordMajor> من كل القبور في الجوار."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% ضرر الهجوم)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% ضرر الهجوم",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يلحق هجوم يوريك التالي 30/50/70/90/110 (+30% ضرر الهجوم) ضرر مادي إضافي، ويستعيد 10–68 (المستوى 1–18) بالإضافة إلى 4/5/6/7/8% من صحته الناقصة، مع تقليصها بنسبة 50% ضد غير الأبطال. إذا أصاب هذا الهجوم بطلًا أو وحشًا كبيرًا أو قتل الهدف، فإنه يترك قبرًا.\nعند وجود 3 قبور أو أكثر في الجوار مع استخدام هذه القدرة سلفًا، يستطيع يوريك إعادة الإلقاء لاستدعاء سائري الضباب من كل القبور في الجوار.",
+                    "markup": "يلحق هجوم يوريك التالي <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% ضرر الهجوم)</number> ضرر مادي</physicalDamage> إضافي، ويستعيد <healing><number of=\"QHeal\">10–68 (المستوى 1–18)</number> بالإضافة إلى <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> من صحته الناقصة</healing>، مع تقليصها بنسبة <number of=\"HealReduction\" unit=\"%\">50%</number> ضد غير الأبطال. إذا أصاب هذا الهجوم بطلًا أو وحشًا كبيرًا أو قتل الهدف، فإنه يترك قبرًا.<br><br>عند وجود 3 قبور أو أكثر في الجوار مع استخدام هذه القدرة سلفًا، يستطيع يوريك <recast>إعادة الإلقاء</recast> لاستدعاء <keywordMajor>سائري الضباب</keywordMajor> من كل القبور في الجوار."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YorickQ2",
+                    "name": "الصحوة",
+                    "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "costText": "بلا تكاليف",
+                    "range": [
+                        1000
+                    ],
+                    "description": "يوقظ يوريك سائري الضباب من القبور المحيطة.",
+                    "markup": "يوقظ يوريك <keywordMajor>سائري الضباب</keywordMajor> من القبور المحيطة.",
+                    "castTime": 0,
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YorickW",
+            "name": "موكب الظلام",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 المانا",
+            "range": [
+                600
+            ],
+            "summary": "يستدعي يوريك جدارًا يمكن تدميره في الموقع المستهدف، فيصد حركة العدو.",
+            "description": "يستدعي يوريك جدارًا من الأرواح يسد طريق الأعداء، دون أن يعيق الحلفاء. يمتلك الجدار 2/2/3/3/4 صحة ويختفي بعد مرور 4ث.",
+            "markup": "يستدعي يوريك جدارًا من الأرواح يسد طريق الأعداء، دون أن يعيق الحلفاء. يمتلك الجدار <healing><number of=\"WallHealthTooltip\">2/2/3/3/4</number> صحة</healing> ويختفي بعد مرور <number of=\"CircleDuration\">4</number>ث.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "الصحة",
+                    "text": "2/2/3/3/4"
+                }
+            ],
+            "values": {
+                "CircleDuration": [
+                    4
+                ],
+                "Delay": [
+                    0.75
+                ],
+                "GhoulNumber": [
+                    18
+                ],
+                "HPBonus": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    2
+                ],
+                "WallHealthTooltip": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YorickE",
+            "name": "ضباب الحِداد",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 المانا",
+            "range": [
+                700
+            ],
+            "summary": "يرمي يوريك كرية من الضباب الأسود، فتقلص دروع الأعداء وتلحق بهم الضرر وتبطئهم وتقوم بوسمهم. تكسب الوحدات المستدعاة سرعة حركة إضافية عند التوجّه نحو الأهداف الموسومة.",
+            "description": "يرمي يوريك كرية من الضباب الأسود تلحق 6/6.5/7/7.5/8% (+3% / 100 قوة القدرة) من الصحة القصوى على شكل ضرر سحر وتبطئ بمقدار 30% لمدة 1.5ث، كما تقوم بوسم الأبطال والوحوش لمدة 4ث. يوقظ الأعداء الموسومون ساكني القبور المجاورة باستمرار (دون تخطي الحد الأقصى البالغ 4)، ويعانون مع امتلاك دروع مقلصة بنسبة 13/16/19/22/25%.\nيكسب يوريك ووحداته المستدعاة 18/21/24/27/30% سرعة حركة باتجاه الوسم. يقفز سائرو الضباب مرة واحدة على الأعداء الموسومين الهاربين منهم.",
+            "details": "يلحق حدًا أدنى قدره 70/105/140/175/210 (+100% قوة القدرة) ضرر سحر بأتباع المسار.\nيلحق حدًا أقصى قدره 50/75/100/125/150 (+100% قوة القدرة) ضرر سحر بوحوش الأدغال.",
+            "markup": "يرمي يوريك كرية من الضباب الأسود تلحق <magicDamage><number of=\"Calc_HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+3% / 100 قوة القدرة)</number> من الصحة القصوى على شكل ضرر سحر</magicDamage> و<status>تبطئ</status> بمقدار <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number> لمدة <number of=\"SlowDuration\">1.5</number>ث، كما تقوم بوسم الأبطال والوحوش لمدة <number of=\"MarkDuration\">4</number>ث. <spellName>يوقظ</spellName> الأعداء الموسومون ساكني القبور المجاورة باستمرار (دون تخطي الحد الأقصى البالغ <number of=\"YorickPassive:YorickPassiveGhoulMax\">4</number>)، ويعانون مع امتلاك دروع مقلصة بنسبة <scaleArmor><number of=\"ArmorShred\" times=\"100\" unit=\"%\">13/16/19/22/25%</number></scaleArmor>.<br><br>يكسب يوريك ووحداته المستدعاة <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">18/21/24/27/30%</number> سرعة حركة</speed> باتجاه الوسم. يقفز <keywordMajor>سائرو الضباب</keywordMajor> مرة واحدة على الأعداء الموسومين الهاربين منهم.",
+            "levelUp": [
+                {
+                    "name": "% تقليص الدروع",
+                    "text": "13/16/19/22/25%"
+                },
+                {
+                    "name": "سرعة الحركة",
+                    "text": "18/21/24/27/30%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "ضرر الصحة القصوى",
+                    "text": "6/6.5/7/7.5/8%"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22,
+                    0.25
+                ],
+                "HasteAmount": [
+                    0.18,
+                    0.21,
+                    0.24,
+                    0.27,
+                    0.3
+                ],
+                "HealthAPRatio": [
+                    0.03
+                ],
+                "HealthDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MarkRange": [
+                    1500
+                ],
+                "MinimumMinionDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MonsterMaxDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_HealthDamage": {
+                    "text": "6/6.5/7/7.5/8% (+3% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 قوة القدرة",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MinimumDamage": {
+                    "text": "70/105/140/175/210 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MonsterCapDamage": {
+                    "text": "50/75/100/125/150 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassive:YorickPassiveGhoulMax": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "GhoulBonusDamage": [
+                            0.15
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "YorickEMissile",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YorickR",
+            "name": "تأبين الجُزر",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                600
+            ],
+            "summary": "يستدعي يوريك عذراء الضباب التي تجعل هجمات يوريك على هدف العذراء تلحق ضررًا إضافيًا. كما تستنهض العذراء بشكل تلقائي سائري ضباب من أجساد موتى الأعداء.",
+            "description": "يستدعي يوريك عذراء الضباب مع 1050–3200 (المستوى 1–18) (+60% الصحة الإضافية) صحة و 50/75/100 (+30% ضرر الهجوم الإضافي) ضرر سحر بالإضافة إلى 2/3/4 من سائري الضباب. تستدعي العذراء تلقائيًا سائري الضباب من موتى الأعداء في الجوار، وتقوم بوسم أبطال العدو بهجماتها. عندما يلحق يوريك الضرر بهدف العذراء، يلحق 2/2.5/3% من الصحة القصوى على شكل ضرر سحر.\nبعد مرور 10 ثوانٍ، يستطيع يوريك إعادة إلقاء هذه القدرة لتحرير العذراء وإرسالها نحو المسار الأقرب.",
+            "details": "عذراء الضباب\n30–90 (المستوى 1–18) دروع\n30–90 (المستوى 1–18) مقاومة سحر\nتتلقى 30% ضرر من أتباع المسار",
+            "markup": "يستدعي يوريك <keywordMajor>عذراء الضباب</keywordMajor> مع <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (المستوى 1–18) (+60% الصحة الإضافية)</number> صحة</healing> و <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> بالإضافة إلى <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>من سائري الضباب</keywordMajor>. تستدعي <keywordMajor>العذراء</keywordMajor> تلقائيًا <keywordMajor>سائري الضباب</keywordMajor> من موتى الأعداء في الجوار، وتقوم بوسم أبطال العدو بهجماتها. عندما يلحق يوريك الضرر بهدف <keywordMajor>العذراء</keywordMajor>، يلحق <magicDamage><number of=\"RMarkDamagePercent\" unit=\"%\">2/2.5/3%</number> من الصحة القصوى على شكل ضرر سحر</magicDamage>.<br><br>بعد مرور 10 ثوانٍ، يستطيع يوريك <recast>إعادة إلقاء</recast> هذه القدرة لتحرير <keywordMajor>العذراء</keywordMajor> وإرسالها نحو المسار الأقرب.",
+            "levelUp": [
+                {
+                    "name": "ضرر الهجوم",
+                    "text": "50/75/100"
+                },
+                {
+                    "name": "ضرر العلامة",
+                    "text": "2/2.5/3%"
+                },
+                {
+                    "name": "سائرو الضباب",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "MaidenADRatio": [
+                    0.3
+                ],
+                "MaidenHealthRatio": [
+                    0.6
+                ],
+                "MinionDamageTakenModifier": [
+                    0.3
+                ],
+                "RBigGhoulBonusAD": [
+                    50,
+                    75,
+                    100
+                ],
+                "RControlTime": [
+                    25000
+                ],
+                "RGhoulNumbers": [
+                    2,
+                    3,
+                    4
+                ],
+                "RMarkDamagePercent": [
+                    2,
+                    2.5,
+                    3
+                ],
+                "RMarkMaxDamage": [
+                    30
+                ],
+                "RRadius": [
+                    700
+                ],
+                "RSummonDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "YorickBigGhoulDamage": {
+                    "text": "50/75/100 (+30% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickBigGhoulHealth": {
+                    "text": "1050–3200 (المستوى 1–18) (+60% الصحة الإضافية)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1150,
+                                1250,
+                                1350,
+                                1450,
+                                1650,
+                                1850,
+                                2050,
+                                2250,
+                                2450,
+                                2700,
+                                2950,
+                                3200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "60% الصحة الإضافية",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "YorickMaidenResists": {
+                    "text": "30–90 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "RMarkDamagePercent": [
+                            1.5,
+                            1.75,
+                            2
+                        ]
+                    },
+                    "description": "يستدعي يوريك عذراء الضباب مع 1050–3200 (المستوى 1–18) (+60% الصحة الإضافية) صحة و 50/75/100 (+30% ضرر الهجوم الإضافي) ضرر سحر بالإضافة إلى 2/3/4 من سائري الضباب. تستدعي العذراء تلقائيًا سائري الضباب من موتى الأعداء في الجوار، وتقوم بوسم أبطال العدو بهجماتها. عندما يلحق يوريك الضرر بهدف العذراء، يلحق 1.5/1.75/2% من الصحة القصوى على شكل ضرر سحر.\nبعد مرور 10 ثوانٍ، يستطيع يوريك إعادة إلقاء هذه القدرة لتحرير العذراء وإرسالها نحو المسار الأقرب.",
+                    "markup": "يستدعي يوريك <keywordMajor>عذراء الضباب</keywordMajor> مع <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (المستوى 1–18) (+60% الصحة الإضافية)</number> صحة</healing> و <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> بالإضافة إلى <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>من سائري الضباب</keywordMajor>. تستدعي <keywordMajor>العذراء</keywordMajor> تلقائيًا <keywordMajor>سائري الضباب</keywordMajor> من موتى الأعداء في الجوار، وتقوم بوسم أبطال العدو بهجماتها. عندما يلحق يوريك الضرر بهدف <keywordMajor>العذراء</keywordMajor>، يلحق <magicDamage><number of=\"RMarkDamagePercent\" unit=\"%\">1.5/1.75/2%</number> من الصحة القصوى على شكل ضرر سحر</magicDamage>.<br><br>بعد مرور 10 ثوانٍ، يستطيع يوريك <recast>إعادة إلقاء</recast> هذه القدرة لتحرير <keywordMajor>العذراء</keywordMajor> وإرسالها نحو المسار الأقرب."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "استدعاء",
+        "فئة مبارز"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01544
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

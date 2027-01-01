@@ -1,0 +1,1143 @@
+{
+    "id": 39,
+    "alias": "Irelia",
+    "name": "Irelia",
+    "title": "a Dançarina das Lâminas",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/39.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 200,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 115,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.15,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "IreliaPassive",
+            "name": "Fervor Ioniano",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_passive.png",
+            "ranks": 1,
+            "summary": "Quando Irelia acerta inimigos com suas habilidades, ela ganha acúmulo de Velocidade de Ataque adicional. Ao atingir o máximo de acúmulos, Irelia também ganha dano adicional ao contato.",
+            "description": "Irelia recebe um acúmulo por 6s sempre que atingir um inimigo com uma habilidade (máximo de 4). Ela recebe 10–25% (Nível 1–18) de Velocidade de Ataque por acúmulo. Com o máximo de acúmulos, seus Ataques causam 10–61 (Nível 1–18) (+20% DdA adicional) de Dano Mágico adicional.\nAtacar um Campeão, estrutura ou monstro grande redefine a duração dos acúmulos. Irelia recebe um acúmulo para cada Campeão atingido ou se atingir pelo menos um inimigo não Campeão.",
+            "details": "Causa 50% de dano a estruturas.",
+            "markup": "Irelia recebe um acúmulo por <number of=\"BuffDuration\">6</number>s sempre que atingir um inimigo com uma habilidade (máximo de <number of=\"MaxStacks\">4</number>). Ela recebe <attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (Nível 1–18)</number> de Velocidade de Ataque</attackSpeed> por acúmulo. Com o máximo de acúmulos, seus Ataques causam <magicDamage><number of=\"OnHitBonus\">10–61 (Nível 1–18) (+20% DdA adicional)</number> de Dano Mágico adicional</magicDamage>.<br><br>Atacar um Campeão, estrutura ou monstro grande redefine a duração dos acúmulos. Irelia recebe um acúmulo para cada Campeão atingido ou se atingir pelo menos um inimigo não Campeão.",
+            "values": {
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "OnHitBaseDamage": [
+                    10
+                ],
+                "OnHitPerLevel": [
+                    3
+                ],
+                "OnHitStructureMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "OnHitBonus": {
+                    "text": "10–61 (Nível 1–18) (+20% DdA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                13,
+                                16,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                43,
+                                46,
+                                49,
+                                52,
+                                55,
+                                58,
+                                61
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% DdA adicional",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SingleStackAS": {
+                    "text": "10–25 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.8824,
+                                11.7647,
+                                12.6471,
+                                13.5294,
+                                14.4118,
+                                15.2941,
+                                16.1765,
+                                17.0588,
+                                17.9412,
+                                18.8235,
+                                19.7059,
+                                20.5882,
+                                21.4706,
+                                22.3529,
+                                23.2353,
+                                24.1176,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitBaseDamage": [
+                            15
+                        ],
+                        "OnHitPerLevel": [
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "OnHitBonus": {
+                            "text": "15–100 (Nível 1–18) (+20% DdA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45,
+                                        50,
+                                        55,
+                                        60,
+                                        65,
+                                        70,
+                                        75,
+                                        80,
+                                        85,
+                                        90,
+                                        95,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% DdA adicional",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Irelia recebe um acúmulo por 6s sempre que atingir um inimigo com uma habilidade (máximo de 4). Ela recebe 10–25% (Nível 1–18) de Velocidade de Ataque por acúmulo. Com o máximo de acúmulos, seus Ataques causam 15–100 (Nível 1–18) (+20% DdA adicional) de Dano Mágico adicional.\nAtacar um Campeão, estrutura ou monstro grande redefine a duração dos acúmulos. Irelia recebe um acúmulo para cada Campeão atingido ou se atingir pelo menos um inimigo não Campeão.",
+                    "markup": "Irelia recebe um acúmulo por <number of=\"BuffDuration\">6</number>s sempre que atingir um inimigo com uma habilidade (máximo de <number of=\"MaxStacks\">4</number>). Ela recebe <attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (Nível 1–18)</number> de Velocidade de Ataque</attackSpeed> por acúmulo. Com o máximo de acúmulos, seus Ataques causam <magicDamage><number of=\"OnHitBonus\">15–100 (Nível 1–18) (+20% DdA adicional)</number> de Dano Mágico adicional</magicDamage>.<br><br>Atacar um Campeão, estrutura ou monstro grande redefine a duração dos acúmulos. Irelia recebe um acúmulo para cada Campeão atingido ou se atingir pelo menos um inimigo não Campeão."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "IreliaQ",
+            "name": "Surto da Lâmina",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                15
+            ],
+            "costText": "15 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Irelia avança para atingir o seu alvo e cura a si mesma. Se ele estiver marcado ou for abatido com Surto da Lâmina, o Tempo de Recarga será restaurado.",
+            "description": "Irelia avança até um inimigo, causando 5/25/45/65/85 (+80% DdA) de Dano Físico e restaurando 9/10/11/12/13% DdA de Vida. Se o inimigo morrer ou estiver Instável, o Tempo de Recarga é redefinido.\nCausa 55–242/75–262/95–282/115–302/135–322 (Nível 1–18) (+80% DdA) de dano a tropas.",
+            "details": "A Habilidade aplica efeitos ao contato.",
+            "markup": "Irelia avança até um inimigo, causando <physicalDamage><number of=\"ChampionDamage\">5/25/45/65/85 (+80% DdA)</number> de Dano Físico</physicalDamage> e restaurando <healing><number of=\"HealAmount\">9/10/11/12/13% DdA</number> de Vida</healing>. Se o inimigo morrer ou estiver <keywordMajor>Instável</keywordMajor>, o Tempo de Recarga é redefinido.<br><br>Causa <number of=\"MinionDamage\">55–242/75–262/95–282/115–302/135–322 (Nível 1–18) (+80% DdA)</number> de dano a tropas.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Multiplicador de cura",
+                    "text": "9/10/11/12/13%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "DashSpeedBonus": [
+                    1400
+                ],
+                "HealTADCoefficient": [
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12,
+                    0.13
+                ]
+            },
+            "formulas": {
+                "ChampionDamage": {
+                    "text": "5/25/45/65/85 (+80% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% DdA",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "9/10/11/12/13% DdA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "9/10/11/12/13% DdA",
+                            "values": [
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.13
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "55–242/75–262/95–282/115–302/135–322 (Nível 1–18) (+80% DdA)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    55,
+                                    66,
+                                    77,
+                                    88,
+                                    99,
+                                    110,
+                                    121,
+                                    132,
+                                    143,
+                                    154,
+                                    165,
+                                    176,
+                                    187,
+                                    198,
+                                    209,
+                                    220,
+                                    231,
+                                    242
+                                ],
+                                [
+                                    75,
+                                    86,
+                                    97,
+                                    108,
+                                    119,
+                                    130,
+                                    141,
+                                    152,
+                                    163,
+                                    174,
+                                    185,
+                                    196,
+                                    207,
+                                    218,
+                                    229,
+                                    240,
+                                    251,
+                                    262
+                                ],
+                                [
+                                    95,
+                                    106,
+                                    117,
+                                    128,
+                                    139,
+                                    150,
+                                    161,
+                                    172,
+                                    183,
+                                    194,
+                                    205,
+                                    216,
+                                    227,
+                                    238,
+                                    249,
+                                    260,
+                                    271,
+                                    282
+                                ],
+                                [
+                                    115,
+                                    126,
+                                    137,
+                                    148,
+                                    159,
+                                    170,
+                                    181,
+                                    192,
+                                    203,
+                                    214,
+                                    225,
+                                    236,
+                                    247,
+                                    258,
+                                    269,
+                                    280,
+                                    291,
+                                    302
+                                ],
+                                [
+                                    135,
+                                    146,
+                                    157,
+                                    168,
+                                    179,
+                                    190,
+                                    201,
+                                    212,
+                                    223,
+                                    234,
+                                    245,
+                                    256,
+                                    267,
+                                    278,
+                                    289,
+                                    300,
+                                    311,
+                                    322
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% DdA",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "IreliaW",
+            "name": "Dança Desafiadora",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Irelia carrega um golpe que causa mais dano conforme o carregamento. Ela também recebe Dano Físico reduzido durante esse carregamento.",
+            "description": "Início do carregamento: Irelia assume uma postura defensiva por 1.5s, tornando-se incapaz de realizar ações e reduzindo o Dano Físico sofrido em 40–70% (Nível 1–18) (+8% / 100 PdH) e o Dano Mágico sofrido em 20–35% (Nível 1–18) (+4% / 100 PdH).\nLiberar: Irelia brande suas lâminas, causando 10/20/30/40/50 (+40% DdA) (+50% PdH) de Dano Físico, aumentando até 30/60/90/120/150 (+120% DdA) (+150% PdH) com base no tempo de carregamento.",
+            "details": "A Liberação acontecerá automaticamente ao final do Carregamento e não pode ser interrompida. Alcança o aumento máximo de dano depois de 0.75s.",
+            "markup": "<charge>Início do carregamento:</charge> Irelia assume uma postura defensiva por <number of=\"MaxDuration\">1.5</number>s, tornando-se incapaz de realizar ações e reduzindo o Dano Físico sofrido em <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (Nível 1–18) (+8% / 100 PdH)</number> e o Dano Mágico sofrido em <number of=\"FinalMagicDR\" unit=\"%\">20–35% (Nível 1–18) (+4% / 100 PdH)</number>.<br><br><release>Liberar:</release> Irelia brande suas lâminas, causando <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% DdA) (+50% PdH)</number> de Dano Físico</physicalDamage>, aumentando até <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% DdA) (+150% PdH)</number></physicalDamage> com base no tempo de carregamento.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BasePhysicalDR": [
+                    50
+                ],
+                "ChargeTimeForMax": [
+                    0.75
+                ],
+                "MRReductionAmount": [
+                    0.5
+                ],
+                "MaxBonusRatio": [
+                    2
+                ],
+                "MaxDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MaxDuration": [
+                    1.5
+                ],
+                "MinDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "FinalMagicDR": {
+                    "text": "20–35 (Nível 1–18) (+4% PdH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% PdH",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "FinalPhysicalDR": {
+                    "text": "40–70 (Nível 1–18) (+8% PdH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                41.7647,
+                                43.5294,
+                                45.2941,
+                                47.0588,
+                                48.8235,
+                                50.5882,
+                                52.3529,
+                                54.1176,
+                                55.8824,
+                                57.6471,
+                                59.4118,
+                                61.1765,
+                                62.9412,
+                                64.7059,
+                                66.4706,
+                                68.2353,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% PdH",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "30/60/90/120/150 (+120% DdA) (+150% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% DdA",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% PdH",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "10/20/30/40/50 (+40% DdA) (+50% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% DdA",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MRReductionAmount": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "FinalMagicDR": {
+                            "text": "30–52.5 (Nível 1–18) (+6% PdH)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        31.3235,
+                                        32.6471,
+                                        33.9706,
+                                        35.2941,
+                                        36.6176,
+                                        37.9412,
+                                        39.2647,
+                                        40.5882,
+                                        41.9118,
+                                        43.2353,
+                                        44.5588,
+                                        45.8824,
+                                        47.2059,
+                                        48.5294,
+                                        49.8529,
+                                        51.1765,
+                                        52.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "6% PdH",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Início do carregamento: Irelia assume uma postura defensiva por 1.5s, tornando-se incapaz de realizar ações e reduzindo o Dano Físico sofrido em 40–70% (Nível 1–18) (+8% / 100 PdH) e o Dano Mágico sofrido em 30–52.5% (Nível 1–18) (+6% / 100 PdH).\nLiberar: Irelia brande suas lâminas, causando 10/20/30/40/50 (+40% DdA) (+50% PdH) de Dano Físico, aumentando até 30/60/90/120/150 (+120% DdA) (+150% PdH) com base no tempo de carregamento.",
+                    "markup": "<charge>Início do carregamento:</charge> Irelia assume uma postura defensiva por <number of=\"MaxDuration\">1.5</number>s, tornando-se incapaz de realizar ações e reduzindo o Dano Físico sofrido em <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (Nível 1–18) (+8% / 100 PdH)</number> e o Dano Mágico sofrido em <number of=\"FinalMagicDR\" unit=\"%\">30–52.5% (Nível 1–18) (+6% / 100 PdH)</number>.<br><br><release>Liberar:</release> Irelia brande suas lâminas, causando <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% DdA) (+50% PdH)</number> de Dano Físico</physicalDamage>, aumentando até <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% DdA) (+150% PdH)</number></physicalDamage> com base no tempo de carregamento."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.5
+            ],
+            "missiles": [
+                {
+                    "spell": "IreliaW2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.05,
+                    "castRange": [
+                        775
+                    ]
+                }
+            ],
+            "castRange": [
+                775
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "IreliaE",
+            "name": "Dueto Impecável",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Irelia lança duas lâminas que convergem uma em direção à outra. Inimigos no fogo cruzado sofrem dano, ficam atordoados e são marcados.",
+            "description": "Irelia arremessa uma lâmina no chão e pode Reconjurar em até 3.5s.\nReconjuração: Irelia arremessa uma segunda lâmina. Depois, as duas lâminas se encontram, Atordoando por 0.75s e causando 70/110/150/190/230 (+100% PdH) de Dano Mágico. Campeões e monstros grandes da selva ficam Instáveis por 5s.",
+            "details": "Irelia Reconjurará automaticamente em sua posição depois de 3.5s.",
+            "markup": "Irelia arremessa uma lâmina no chão e pode <recast>Reconjurar</recast> em até <number of=\"BuffDuration\">3.5</number>s. <br><br><recast>Reconjuração:</recast> Irelia arremessa uma segunda lâmina. Depois, as duas lâminas se encontram, <status>Atordoando</status> por <number of=\"StunDuration\">0.75</number>s e causando <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+100% PdH)</number> de Dano Mágico</magicDamage>. Campeões e monstros grandes da selva ficam <keywordMajor>Instáveis</keywordMajor> por <number of=\"MarkDuration\">5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BuffDuration": [
+                    3.5
+                ],
+                "CDBetweenCast": [
+                    0.25
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "MaxRange": [
+                    775
+                ],
+                "MinRange": [
+                    50
+                ],
+                "RevTime": [
+                    0.35
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+100% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "IreliaEMissile",
+                    "movement": "time",
+                    "width": 90,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaEParticleMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaESecondary",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.1,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "IreliaR",
+            "name": "Lâmina da Vanguarda",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_r.png",
+            "ranks": 3,
+            "cooldown": [
+                125,
+                105,
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                950
+            ],
+            "summary": "Irelia lança uma série de lâminas que explodem ao atingir um Campeão inimigo. Inimigos atingidos pelas lâminas sofrem dano e são marcados. Depois, as lâminas formam uma parede que causa dano e reduz a velocidade dos inimigos que a atravessarem.",
+            "description": "Irelia lança uma barragem de lâminas, causando 125/200/275 (+100% PdH) de Dano Mágico e deixando Campeões e monstros grandes da selva Instáveis por 5s. A barragem explode, criando uma prisão em volta do primeiro Campeão atingido por 2.5s. A prisão causa 125/200/275 (+100% PdH) de Dano Mágico e 90% de Lentidão por 1.5s.",
+            "details": "Quando a barragem explode, os inimigos próximos também são atingidos.",
+            "markup": "Irelia lança uma barragem de lâminas, causando <magicDamage><number of=\"MissileDamage\">125/200/275 (+100% PdH)</number> de Dano Mágico</magicDamage> e deixando Campeões e monstros grandes da selva <keywordMajor>Instáveis</keywordMajor> por <number of=\"MarkDuration\">5</number>s. A barragem explode, criando uma prisão em volta do primeiro Campeão atingido por <number of=\"ZoneDuration\">2.5</number>s. A prisão causa <magicDamage><number of=\"ZoneDamage\">125/200/275 (+100% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" unit=\"%\">90%</number> de <status>Lentidão</status> por <number of=\"CCDuration\">1.5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Dano da parede",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "125/105/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseMissileDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseZoneDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "CooldownAmount": [
+                    0.5,
+                    1,
+                    1.5
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    90
+                ],
+                "ZoneDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "125/200/275 (+100% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ZoneDamage": {
+                    "text": "125/200/275 (+100% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "CooldownAmount": [
+                            1.5,
+                            2.5,
+                            3.5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "IreliaR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "IreliaR2",
+                    "movement": "time",
+                    "width": 150,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Mobilidade",
+        "Duelista"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02138
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01396
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "IreliaBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "IreliaCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

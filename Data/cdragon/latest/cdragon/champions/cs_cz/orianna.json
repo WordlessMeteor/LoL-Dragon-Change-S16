@@ -1,0 +1,809 @@
+{
+    "id": 61,
+    "alias": "Orianna",
+    "name": "Orianna",
+    "title": "Mechanická dáma",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/61.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 20,
+        "armorPerLevel": 4.2,
+        "attackDamage": 44,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 565,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 26,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OriannaP",
+            "name": "Natahovací mechanismus",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannap.png",
+            "ranks": 1,
+            "summary": "Orianniny útoky způsobují dodatečné magické poškození. Jeho výše roste, pokud Orianna útočí stále na tentýž cíl.",
+            "description": "Orianniny schopnosti vycházejí z její Koule. Pokud se od ní Orianna příliš vzdálí, Koule se k ní automaticky vrátí.\nOrianniny útoky způsobují dodatečných 10–50 (Úroveň 1–18) (+15% SS) bodů magického poškození. Následující útoky proti témuž cíli, které provede během 4 sek., způsobí dalších 1.5–7.5 (Úroveň 1–18) (+2.25% SS) bodů magického poškození (maximálně 3–15 (Úroveň 1–18) (+4.5% SS) bodů poškození).",
+            "markup": "Orianniny schopnosti vycházejí z její <keywordMajor>Koule</keywordMajor>. Pokud se od ní Orianna příliš vzdálí, <keywordMajor>Koule</keywordMajor> se k ní automaticky vrátí.<br><br>Orianniny útoky způsobují dodatečných <magicDamage><number of=\"TotalDamage\">10–50 (Úroveň 1–18) (+15% SS)</number> bodů magického poškození</magicDamage>. Následující útoky proti témuž cíli, které provede během <number of=\"StackDuration\">4</number> sek., způsobí dalších <magicDamage><number of=\"StackDamage\">1.5–7.5 (Úroveň 1–18) (+2.25% SS)</number> bodů magického poškození</magicDamage> (maximálně <magicDamage><number of=\"StackDamageMax\">3–15 (Úroveň 1–18) (+4.5% SS)</number> bodů poškození</magicDamage>).",
+            "values": {
+                "APRatio": [
+                    0.15
+                ],
+                "StackCount": [
+                    2
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackMult": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "StackDamage": {
+                    "text": "1.5–7.5 (Úroveň 1–18) (+2.25% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.85294,
+                                2.20588,
+                                2.55882,
+                                2.91176,
+                                3.26471,
+                                3.61765,
+                                3.97059,
+                                4.32353,
+                                4.67647,
+                                5.02941,
+                                5.38235,
+                                5.73529,
+                                6.08824,
+                                6.44118,
+                                6.79412,
+                                7.14706,
+                                7.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.25% SS",
+                            "values": [
+                                0.0225
+                            ]
+                        }
+                    ]
+                },
+                "StackDamageMax": {
+                    "text": "3–15 (Úroveň 1–18) (+4.5% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.70588,
+                                4.41176,
+                                5.11765,
+                                5.82353,
+                                6.52941,
+                                7.23529,
+                                7.94118,
+                                8.64706,
+                                9.35294,
+                                10.0588,
+                                10.7647,
+                                11.4706,
+                                12.1765,
+                                12.8824,
+                                13.5882,
+                                14.2941,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.5% SS",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "10–50 (Úroveň 1–18) (+15% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SS",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "OrianaIzunaCommand",
+            "name": "Příkaz: Zaútočit",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                815
+            ],
+            "summary": "Orianna rozkáže Kouli vystřelit na označenou pozici. Všem cílům, které přitom zasáhne, je způsobeno magické poškození (jeho výše se u dalších cílů snižuje). Koule poté zůstane na označené lokaci.",
+            "description": "Orianna přikáže své Kouli přesunout se na určitou pozici, přičemž způsobí 60/90/120/150/180 (+60% SS) bodů magického poškození okolním nepřátelům a protivníkům, kterými projde.\nU nepřátel kromě prvního se poškození sníží na 42/63/84/105/126 (+42% SS) bodů magického poškození.",
+            "markup": "Orianna přikáže své <keywordMajor>Kouli</keywordMajor> přesunout se na určitou pozici, přičemž způsobí <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+60% SS)</number> bodů magického poškození</magicDamage> okolním nepřátelům a protivníkům, kterými projde.<br><br>U nepřátel kromě prvního se poškození sníží na <magicDamage><number of=\"ReducedDamage\">42/63/84/105/126 (+42% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReducedDamagePercent": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "42/63/84/105/126 (+42% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                63,
+                                84,
+                                105,
+                                126
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42% SS",
+                            "values": [
+                                0.42
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaIzuna",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "displayRange": [
+                815
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OrianaDissonanceCommand",
+            "name": "Příkaz: Výboj",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                225
+            ],
+            "summary": "Orianna rozkáže své Kouli vyslat energetický pulz, který způsobí všem nepřátelům v okolí magické poškození. Vytvoří se tak pole, které urychluje spojence a zpomaluje nepřátele.",
+            "description": "Orianna přikáže své Kouli vyslat elektrický pulz, který nepřátelům v okolí způsobí 70/110/150/190/230 (+85% SS) bodů magického poškození.\nPulz za sebou na 3 sek. zanechá energetické pole, které zpomaluje nepřátele o 20/25/30/35/40% a spojencům přidává 20/25/30/35/40% k rychlosti pohybu, tento bonus během 2 sek. postupně vyprchá.",
+            "markup": "Orianna přikáže své <keywordMajor>Kouli</keywordMajor> vyslat elektrický pulz, který nepřátelům v okolí způsobí <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+85% SS)</number> bodů magického poškození</magicDamage>.<br><br>Pulz za sebou na <number of=\"FieldDuration\">3</number> sek. zanechá energetické pole, které <status>zpomaluje</status> nepřátele o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> a spojencům přidává <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> k rychlosti pohybu</speed>, tento bonus během <number of=\"SlowAndHasteDuration\">2</number> sek. postupně vyprchá.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "FieldDuration": [
+                    3
+                ],
+                "HasteAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAndHasteDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+85% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% SS",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+60% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SS",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Orianna přikáže své Kouli vyslat elektrický pulz, který nepřátelům v okolí způsobí 70/110/150/190/230 (+60% SS) bodů magického poškození.\nPulz za sebou na 3 sek. zanechá energetické pole, které zpomaluje nepřátele o 20/25/30/35/40% a spojencům přidává 20/25/30/35/40% k rychlosti pohybu, tento bonus během 2 sek. postupně vyprchá.",
+                    "markup": "Orianna přikáže své <keywordMajor>Kouli</keywordMajor> vyslat elektrický pulz, který nepřátelům v okolí způsobí <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% SS)</number> bodů magického poškození</magicDamage>.<br><br>Pulz za sebou na <number of=\"FieldDuration\">3</number> sek. zanechá energetické pole, které <status>zpomaluje</status> nepřátele o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> a spojencům přidává <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> k rychlosti pohybu</speed>, tento bonus během <number of=\"SlowAndHasteDuration\">2</number> sek. postupně vyprchá."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OrianaRedactCommand",
+            "name": "Příkaz: Chránit",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannae.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1095
+            ],
+            "summary": "Orianna rozkáže své Kouli připojit se ke spojeneckému šampionovi, čímž jej zaštítí a způsobí magické poškození všem nepřátelům, na které cestou narazí. Koule chráněnému šampionovi navíc zvyšuje hodnoty brnění a odolnosti vůči magii.",
+            "description": "Pasivní efekt: Koule přidá chráněnému spojeneckému šampionovi +6/12/18/24/30 k brnění a +6/12/18/24/30 k odolnosti vůči magii.\nAktivace: Orianna rozkáže své Kouli připojit se ke spojeneckému šampionovi, čímž mu na 2.5 sek. poskytne štít o síle 55/90/125/160/195 (+45% SS) bodů. Nepřátelé, kterými Koule proletí, utrpí 60/90/120/150/180 (+30% SS) bodů magického poškození.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> <keywordMajor>Koule</keywordMajor> přidá chráněnému spojeneckému šampionovi <scaleArmor>+<number of=\"DefenseBonus\">6/12/18/24/30</number> k brnění</scaleArmor> a <scaleMR>+<number of=\"DefenseBonus\">6/12/18/24/30</number> k odolnosti vůči magii</scaleMR>.<br><br><spellActive>Aktivace: </spellActive>Orianna rozkáže své <keywordMajor>Kouli</keywordMajor> připojit se ke spojeneckému šampionovi, čímž mu na <number of=\"ShieldDuration\">2.5</number> sek. poskytne <shield>štít o síle <number of=\"TotalShieldTooltip\">55/90/125/160/195 (+45% SS)</number> bodů</shield>. Nepřátelé, kterými <keywordMajor>Koule</keywordMajor> proletí, utrpí <magicDamage><number of=\"TotalDamageTooltip\">60/90/120/150/180 (+30% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Bonus k hodnotě brnění",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Bonus k odolnosti vůči magii",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Síla štítu",
+                    "text": "55/90/125/160/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DefenseBonus": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "ShieldAmount": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/90/120/150/180 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldTooltip": {
+                    "text": "55/90/125/160/195 (+45% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SS",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaRedact",
+                    "speed": 1850,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1120
+            ],
+            "displayRange": [
+                1095
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OrianaDetonateCommand",
+            "name": "Příkaz: Tlaková vlna",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannar.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                410
+            ],
+            "summary": "Orianna rozkáže své Kouli vyslat rázovou vlnu, která okolním nepřátelům způsobí magické poškození a po krátké prodlevě je srazí směrem ke Kouli.",
+            "description": "Orianna přikáže své Kouli, aby vyslala rázovou vlnu, která nepřátelům v okolí způsobí 225/350/475 (+110% SS) bodů magického poškození a odhodí je směrem ke Kouli.",
+            "markup": "Orianna přikáže své <keywordMajor>Kouli</keywordMajor>, aby vyslala rázovou vlnu, která nepřátelům v okolí způsobí <magicDamage><number of=\"TotalDamage\">225/350/475 (+110% SS)</number> bodů magického poškození</magicDamage> a <status>odhodí</status> je směrem ke <keywordMajor>Kouli</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "225/350/475"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    415
+                ],
+                "Damage": [
+                    225,
+                    350,
+                    475
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "225/350/475 (+110% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                350,
+                                475
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% SS",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                410
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Plošné poškození",
+        "Dlouhý dosah"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02247
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OriannaBasicAttack",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "OriannaCritAttack",
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

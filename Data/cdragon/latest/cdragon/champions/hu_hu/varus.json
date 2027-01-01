@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "Varus",
+    "title": "a megtorlás nyila",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "Élő bosszú",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "Gyilkosság vagy assziszt esetén Varus átmenetileg sebzést és varázserőt nyer. Ez a bónusz nagyobb, ha az ellenség egy hős.",
+            "description": "Amikor Varus megöl egy ellenfelet, 5/7/9/11 (Szint 1/6/11/16) másodpercre 10/15/20% (Szint 1/7/13) támadási sebességre, 14 × bónusz támadási sebesség sebzésre és 14 × bónusz támadási sebesség varázserőre tesz szert.\nA hősök kiiktatásáért 30% támadási sebesség jár, amely meghaladhatja a támadási sebesség korlátját, valamint 42 × bónusz támadási sebesség sebzés és 42 × bónusz támadási sebesség varázserő.",
+            "markup": "Amikor Varus megöl egy ellenfelet, <number of=\"ASDuration\">5/7/9/11 (Szint 1/6/11/16)</number> másodpercre <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Szint 1/7/13)</number> támadási sebességre</attackSpeed>, <scaleAD><number of=\"MinionAD\">14 × bónusz támadási sebesség</number> sebzésre</scaleAD> és <scaleAP><number of=\"MinionAP\">14 × bónusz támadási sebesség</number> varázserőre</scaleAP> tesz szert.<br><br>A hősök kiiktatásáért <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> támadási sebesség</attackSpeed> jár, amely meghaladhatja a támadási sebesség korlátját, valamint <scaleAD><number of=\"ChampionAD\">42 × bónusz támadási sebesség</number> sebzés</scaleAD> és <scaleAP><number of=\"ChampionAP\">42 × bónusz támadási sebesség</number> varázserő</scaleAP>.",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (Szint 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × bónusz támadási sebesség",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × bónusz támadási sebesség",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × bónusz támadási sebesség",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × bónusz támadási sebesség",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × bónusz támadási sebesség",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × bónusz támadási sebesség",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × bónusz támadási sebesség",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × bónusz támadási sebesség",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (Szint 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × bónusz támadási sebesség",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × bónusz támadási sebesség",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × bónusz támadási sebesség",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × bónusz támadási sebesség",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × bónusz támadási sebesség",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × bónusz támadási sebesség",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × bónusz támadási sebesség",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × bónusz támadási sebesség",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Amikor Varus megöl egy ellenfelet, 5/7/9/11 (Szint 1/6/11/16) másodpercre 10/15/20% (Szint 1/7/13) támadási sebességre, 15 × bónusz támadási sebesség sebzésre és 15 × bónusz támadási sebesség varázserőre tesz szert.\nA hősök kiiktatásáért 30% támadási sebesség jár, amely meghaladhatja a támadási sebesség korlátját, valamint 30 × bónusz támadási sebesség sebzés és 30 × bónusz támadási sebesség varázserő.",
+                    "markup": "Amikor Varus megöl egy ellenfelet, <number of=\"ASDuration\">5/7/9/11 (Szint 1/6/11/16)</number> másodpercre <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Szint 1/7/13)</number> támadási sebességre</attackSpeed>, <scaleAD><number of=\"MinionAD\">15 × bónusz támadási sebesség</number> sebzésre</scaleAD> és <scaleAP><number of=\"MinionAP\">15 × bónusz támadási sebesség</number> varázserőre</scaleAP> tesz szert.<br><br>A hősök kiiktatásáért <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> támadási sebesség</attackSpeed> jár, amely meghaladhatja a támadási sebesség korlátját, valamint <scaleAD><number of=\"ChampionAD\">30 × bónusz támadási sebesség</number> sebzés</scaleAD> és <scaleAP><number of=\"ChampionAP\">30 × bónusz támadási sebesség</number> varázserő</scaleAP>."
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "Átütő nyílvessző",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Varus felkészül, és erőteljes lövést ad le, amelynek annál nagyobb a hatótávolsága és a sebzése, minél tovább készül elő Varus.",
+            "description": "Töltés megkezdése: Varus megfeszíti az íját, és 20%-kal lassítja magát. Ha Varus 4 másodperc elteltével nem süti el a képességet, megszakítja azt, és visszakapja a manaköltség 50%-át.\nElsütés: Varus kilövi a nyilat, amely 50/100/150/200/250 (+80% bónusz sebzés) fizikai sebzést okoz. Minden eltalált ellenfél után 15%-kal csökken a sebzés (legalább 33%). A sebzés és a Métely robbanásának sebzése a feltöltés időtartamától függően 70%-kal nőhet (maximális érték: 85/170/255/340/425 (+136% bónusz sebzés) fizikai sebzés).",
+            "markup": "<attention>Töltés megkezdése:</attention> Varus megfeszíti az íját, és <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>-kal <status>lassítja</status> magát. Ha Varus <number of=\"MaxChannelDuration\">4</number> másodperc elteltével nem süti el a képességet, megszakítja azt, és visszakapja a manaköltség <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>-át.<br><br><attention>Elsütés:</attention> Varus kilövi a nyilat, amely <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+80% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz. Minden eltalált ellenfél után <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>-kal csökken a sebzés (legalább <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). A sebzés és a <keywordMajor>Métely</keywordMajor> robbanásának sebzése a feltöltés időtartamától függően <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>-kal nőhet (maximális érték: <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+136% bónusz sebzés)</number> fizikai sebzés</physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% bónusz sebzés",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bónusz sebzés",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% bónusz sebzés",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% bónusz sebzés",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Töltés megkezdése: Varus megfeszíti az íját, és 20%-kal lassítja magát. Ha Varus 4 másodperc elteltével nem süti el a képességet, megszakítja azt, és visszakapja a manaköltség 50%-át.\nElsütés: Varus kilövi a nyilat, amely 50/100/150/200/250 (+90% bónusz sebzés) fizikai sebzést okoz. Minden eltalált ellenfél után 15%-kal csökken a sebzés (legalább 33%). A sebzés és a Métely robbanásának sebzése a feltöltés időtartamától függően 70%-kal nőhet (maximális érték: 85/170/255/340/425 (+153% bónusz sebzés) fizikai sebzés).",
+                    "markup": "<attention>Töltés megkezdése:</attention> Varus megfeszíti az íját, és <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>-kal <status>lassítja</status> magát. Ha Varus <number of=\"MaxChannelDuration\">4</number> másodperc elteltével nem süti el a képességet, megszakítja azt, és visszakapja a manaköltség <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>-át.<br><br><attention>Elsütés:</attention> Varus kilövi a nyilat, amely <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz. Minden eltalált ellenfél után <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>-kal csökken a sebzés (legalább <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). A sebzés és a <keywordMajor>Métely</keywordMajor> robbanásának sebzése a feltöltés időtartamától függően <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>-kal nőhet (maximális érték: <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% bónusz sebzés)</number> fizikai sebzés</physicalDamage>)."
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% bónusz sebzés",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% bónusz sebzés",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Töltés megkezdése: Varus megfeszíti az íját, és 20%-kal lassítja magát. Ha Varus 4 másodperc elteltével nem süti el a képességet, megszakítja azt, és visszakapja a manaköltség 50%-át.\nElsütés: Varus kilövi a nyilat, amely 50/100/150/200/250 (+90% bónusz sebzés) fizikai sebzést okoz. Minden eltalált ellenfél után 15%-kal csökken a sebzés (legalább 33%). A sebzés és a Métely robbanásának sebzése a feltöltés időtartamától függően 70%-kal nőhet (maximális érték: 85/170/255/340/425 (+153% bónusz sebzés) fizikai sebzés).",
+                    "markup": "<attention>Töltés megkezdése:</attention> Varus megfeszíti az íját, és <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>-kal <status>lassítja</status> magát. Ha Varus <number of=\"MaxChannelDuration\">4</number> másodperc elteltével nem süti el a képességet, megszakítja azt, és visszakapja a manaköltség <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>-át.<br><br><attention>Elsütés:</attention> Varus kilövi a nyilat, amely <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz. Minden eltalált ellenfél után <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>-kal csökken a sebzés (legalább <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). A sebzés és a <keywordMajor>Métely</keywordMajor> robbanásának sebzése a feltöltés időtartamától függően <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>-kal nőhet (maximális érték: <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% bónusz sebzés)</number> fizikai sebzés</physicalDamage>)."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "Mételyező tegez",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                750
+            ],
+            "summary": "Passzív: Varus alaptámadásai bónusz varázssebzést okoznak, és bevetik a Mételyt. Varus egyéb képességei felrobbantják a Mételyt, a célpont maximális életerejétől függő varázssebzést okozva. Aktív: Varus következő Átütő nyílvesszője nagyobb sebzést okoz.",
+            "description": "Passzív: Varus támadásai további 4/10/16/22/28 (+30% varázserő) (+20% bónusz sebzés) varázssebzést okoznak, és 6 másodpercre a Métely jelzőjét helyezik a célpontra (legfeljebb 3 jelzőt).\nVarus többi képessége felrobbantja a Métely jelzőit, így jelzőnként a maximális életerő 2.5/3/3.5/4/4.5% (+1.4% / 100 varázserő)-ának megfelelő varázssebzést okoz (legfeljebb a maximális életerő 7.5/9/10.5/12/13.5% (+4.2% / 100 varázserő)-ának megfelelő sebzést). Ha a Métely hősökön vagy hatalmas szörnyeken robban fel, jelzőnként a maximum 11%-ával csökkenti az alapképességei töltési idejét.\nAktív: Varus következő Átütő nyílvessző képessége további, a hiányzó életerő 6/7/8/9/10%-ának megfelelő varázssebzést okoz, ami az újratöltési idő függvényében legfeljebb a hiányzó életerő 10.2/11.9/13.6/15.3/17%-ával egyenlő sebzés lehet.",
+            "details": "A dzsungelszörnyek esetében a Métely felrobbantásából eredő passzív sebzés jelzőnkénti felső határa 120.",
+            "markup": "<spellPassive>Passzív: </spellPassive>Varus támadásai további <magicDamage><number of=\"OnHitDamage\">4/10/16/22/28 (+30% varázserő) (+20% bónusz sebzés)</number> varázssebzést</magicDamage> okoznak, és <number of=\"DebuffDuration\">6</number> másodpercre a <keywordMajor>Métely</keywordMajor> jelzőjét helyezik a célpontra (legfeljebb <number of=\"MaxStacks\">3</number> jelzőt).<br><br>Varus többi képessége felrobbantja a <keywordMajor>Métely</keywordMajor> jelzőit, így jelzőnként a maximális életerő <magicDamage><number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 varázserő)</number>-ának megfelelő varázssebzést</magicDamage> okoz (legfeljebb a maximális életerő <magicDamage><number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 varázserő)</number>-ának megfelelő sebzést</magicDamage>). Ha a <keywordMajor>Métely</keywordMajor> hősökön vagy hatalmas szörnyeken robban fel, jelzőnként a maximum <number of=\"CDRPerBlightStack\" times=\"100\" unit=\"%\">11%</number>-ával csökkenti az alapképességei töltési idejét.<br><br><spellActive>Aktív:</spellActive> Varus következő <spellName>Átütő nyílvessző</spellName> képessége további, a hiányzó életerő <magicDamage><number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number>-ának megfelelő varázssebzést</magicDamage> okoz, ami az újratöltési idő függvényében legfeljebb a hiányzó életerő <magicDamage><number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number>-ával egyenlő sebzés</magicDamage> lehet.",
+            "levelUp": [
+                {
+                    "name": "Támadási sebzés",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "Max. életerővel arányos sebzés",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "Hiányzó életerővel arányos sebzés",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 varázserő",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% varázserő) (+20% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bónusz sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 varázserő",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "Nyílzápor",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Varus nyílzáport zúdít az ellenfeleire, amivel fizikai sebzést okoz nekik, és meggyalázza a földet. A meggyalázott föld csökkenti az ellenfelek mozgási sebességét, és lassítja az öngyógyítási és a regenerálódási képességüket.",
+            "description": "Varus nyílzáport zúdít az ellenfeleire, amivel 60/90/120/150/180 (+90% bónusz sebzés) fizikai sebzést okoz, és 4 másodpercre meggyalázza a földet, 30/35/40/45/50%-kal lassítja az ellenfeleket, és 40%-os Súlyos seb hatást alkalmaz rájuk.",
+            "details": "A Súlyos seb csökkenti a gyógyító és a regeneráló hatások hatékonyságát.",
+            "markup": "Varus nyílzáport zúdít az ellenfeleire, amivel <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+90% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"GroundDuration\">4</number> másodpercre meggyalázza a földet, <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>-kal <status>lassítja</status> az ellenfeleket, és <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>-os Súlyos seb hatást alkalmaz rájuk.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bónusz sebzés",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% bónusz sebzés",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Varus nyílzáport zúdít az ellenfeleire, amivel 60/90/120/150/180 (+110% bónusz sebzés) fizikai sebzést okoz, és 4 másodpercre meggyalázza a földet, 30/35/40/45/50%-kal lassítja az ellenfeleket, és 40%-os Súlyos seb hatást alkalmaz rájuk.",
+                    "markup": "Varus nyílzáport zúdít az ellenfeleire, amivel <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+110% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"GroundDuration\">4</number> másodpercre meggyalázza a földet, <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>-kal <status>lassítja</status> az ellenfeleket, és <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>-os Súlyos seb hatást alkalmaz rájuk."
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "A romlás lánca",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Varus elszabadítja a romlás láncát, amely sebzést okoz, illetve megbénítja az első eltalált ellenséges hőst, majd továbbterjed a közelben tartózkodó, még fertőzésmentes hősökre, akiket érintkezéskor szintén megbénít.",
+            "description": "Varus egy romlásból formált indát idéz meg, amely 2 másodpercre mozgásképtelenné teszi az első eltalált hőst, és 150/250/350 (+100% varázserő) varázssebzést okoz. A mozgásképtelen ellenfelek 3 Métely jelzőt kapnak az időtartam alatt.\nA romlás a célpontjáról a nem fertőzött ellenséges hősökre is átterjed. Ha eléri őket, ugyanezt a sebzést és bénító hatást szenvedik el.",
+            "markup": "Varus egy romlásból formált indát idéz meg, amely <number of=\"RootDuration\">2</number> másodpercre <status>mozgásképtelenné</status> teszi az első eltalált hőst, és <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% varázserő)</number> varázssebzést</magicDamage> okoz. A <status>mozgásképtelen</status> ellenfelek <number of=\"PassiveStacks\">3</number> <keywordMajor>Métely</keywordMajor> jelzőt kapnak az időtartam alatt.<br><br>A romlás a célpontjáról a nem fertőzött ellenséges hősökre is átterjed. Ha eléri őket, ugyanezt a sebzést és <status>bénító hatást</status> szenvedik el.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hosszú hatótávú",
+        "Alaptámadás"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01706
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

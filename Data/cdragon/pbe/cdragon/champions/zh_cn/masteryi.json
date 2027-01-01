@@ -1,0 +1,1036 @@
+{
+    "id": 11,
+    "alias": "MasterYi",
+    "name": "易",
+    "title": "无极剑圣",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/11.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 251,
+        "manaPerLevel": 42,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MasterYiPassive",
+            "name": "双重打击",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_passive1.png",
+            "ranks": 1,
+            "summary": "易大师每攻击数次，就会同时对目标进行2次打击。",
+            "description": "易大师每第4次攻击将进行双重打击。第二段攻击将造成50% 攻击力物理伤害。",
+            "details": "第二段攻击算是一次常规攻击；它能够暴击并施加攻击特效。",
+            "markup": "易大师每第<number of=\"AttackCount\">4</number>次攻击将进行双重打击。第二段攻击将造成<physicalDamage><number of=\"TotalDamage\">50% 攻击力</number>物理伤害</physicalDamage>。",
+            "values": {
+                "AttackCount": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% 攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AlphaStrike",
+            "name": "阿尔法突袭",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_q.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19.5,
+                19,
+                18.5,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                600
+            ],
+            "summary": "易以肉眼难以发觉的速度穿梭于战场，对多个敌人造成物理伤害，同时处于不可被选取的状态下。阿尔法突袭可以暴击，并对野怪造成额外物理伤害。普通攻击可以减少阿尔法突袭的冷却时间。",
+            "description": "易变得【不可被选取】并对他目标附近的敌人发起快速打击，对命中的所有敌人造成20/40/60/80/100 (+60% 攻击力)物理伤害，至多命中4名敌人。\n如果没有其他目标，那么这个技能可以重复打击相同敌人，每次后续打击造成25%物理伤害(5/10/15/20/25 (+15% 攻击力))，对单个目标的最大伤害值为35/70/105/140/175 (+105% 攻击力)物理伤害。",
+            "details": "施加75%伤害的 攻击附伤。后续命中的伤害降低至这个伤害的25%。\n可以暴击，造成额外的20/40/60/80/100 (+60% 攻击力)物理伤害。后续命中的伤害降低至这个伤害的25%，对单个目标的最大总暴击伤害为70/140/210/280/350 (+210% 攻击力)。\n每次打击会对野怪造成60/85/110/135/160额外伤害。\n攻击可使这个技能的冷却时间缩短1秒。\n阿尔法突袭不会缩短它自己的冷却时间或叠加双重打击的 攻击附伤层数。\n易将出现在初始目标旁边。",
+            "markup": "易变得【不可被选取】并对他目标附近的敌人发起快速打击，对命中的所有敌人造成<physicalDamage><number of=\"TotalDamage\">20/40/60/80/100 (+60% 攻击力)</number>物理伤害</physicalDamage>，至多命中<number of=\"AlphaStrikeBounces\">4</number>名敌人。<br><br>如果没有其他目标，那么这个技能可以重复打击相同敌人，每次后续打击造成<number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number>物理伤害(<physicalDamage><number of=\"SubesquentDamage\">5/10/15/20/25 (+15% 攻击力)</number></physicalDamage>)，对单个目标的最大伤害值为<physicalDamage><number of=\"SingleTotalDamage\">35/70/105/140/175 (+105% 攻击力)</number>物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "额外野怪伤害",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/19.5/19/18.5/18"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AlphaStrikeBounces": [
+                    4
+                ],
+                "AttackDamageRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "BaseOnHitMultiplier": [
+                    0.75
+                ],
+                "BasicAttackCDR": [
+                    1
+                ],
+                "BonusCritDamageRatio": [
+                    1
+                ],
+                "BonusMonsterDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "SubsequentHitMultiplier": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritBonus": {
+                    "text": "20/40/60/80/100 (+60% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                -20,
+                                -40,
+                                -60,
+                                -80,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-60% 攻击力",
+                            "values": [
+                                -0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "120% 攻击力",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "40/80/120/160/200",
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "SingleCritTotalDamage": {
+                    "text": "70/140/210/280/350 (+210% 攻击力)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% 攻击力",
+                            "values": [
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "70/140/210/280/350",
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "SingleTotalDamage": {
+                    "text": "35/70/105/140/175 (+105% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 攻击力",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "SubesquentDamage": {
+                    "text": "5/10/15/20/25 (+15% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% 攻击力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/40/60/80/100 (+60% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% 攻击力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{b0f66055}": {
+                    "text": "5/10/15/20/25 (+15% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                -5,
+                                -10,
+                                -15,
+                                -20,
+                                -25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-15% 攻击力",
+                            "values": [
+                                -0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "30% 攻击力",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10/20/30/40/50",
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackDamageRatio": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            20,
+                            45,
+                            70,
+                            95,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "CritBonus": {
+                            "text": "20/45/70/95/120 (+40% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -20,
+                                        -45,
+                                        -70,
+                                        -95,
+                                        -120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-40% 攻击力",
+                                    "values": [
+                                        -0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "80% 攻击力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "40/90/140/190/240",
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleCritTotalDamage": {
+                            "text": "70/157.5/245/332.5/420 (+140% 攻击力)",
+                            "parts": [
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "140% 攻击力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "70/157.5/245/332.5/420",
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleTotalDamage": {
+                            "text": "35/78.75/122.5/166.25/210 (+70% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70% 攻击力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "SubesquentDamage": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10% 攻击力",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "20/45/70/95/120 (+40% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% 攻击力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b0f66055}": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -5,
+                                        -11.25,
+                                        -17.5,
+                                        -23.75,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-10% 攻击力",
+                                    "values": [
+                                        -0.1
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "20% 攻击力",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "10/22.5/35/47.5/60",
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "易变得【不可被选取】并对他目标附近的敌人发起快速打击，对命中的所有敌人造成20/45/70/95/120 (+40% 攻击力)物理伤害，至多命中4名敌人。\n如果没有其他目标，那么这个技能可以重复打击相同敌人，每次后续打击造成25%物理伤害(5/11.25/17.5/23.75/30 (+10% 攻击力))，对单个目标的最大伤害值为35/78.75/122.5/166.25/210 (+70% 攻击力)物理伤害。",
+                    "markup": "易变得【不可被选取】并对他目标附近的敌人发起快速打击，对命中的所有敌人造成<physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+40% 攻击力)</number>物理伤害</physicalDamage>，至多命中<number of=\"AlphaStrikeBounces\">4</number>名敌人。<br><br>如果没有其他目标，那么这个技能可以重复打击相同敌人，每次后续打击造成<number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number>物理伤害(<physicalDamage><number of=\"SubesquentDamage\">5/11.25/17.5/23.75/30 (+10% 攻击力)</number></physicalDamage>)，对单个目标的最大伤害值为<physicalDamage><number of=\"SingleTotalDamage\">35/78.75/122.5/166.25/210 (+70% 攻击力)</number>物理伤害</physicalDamage>。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AlphaStrikeBounce",
+                    "movement": "time",
+                    "travelTime": 0.18,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissile",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissileReturn",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "MasterYi_Q_Reposition",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Meditate",
+            "name": "冥想",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40法力 (+6%最大法力值每秒)",
+            "range": [
+                20
+            ],
+            "summary": "易通过集中念力来活化他的身体，从而回复生命值，并暂时减少所受的伤害。此外，易还会为双重打击充能，并暂停无极剑道和高原血统的持续时长。",
+            "description": "易开始引导，并在4秒里持续回复共120/200/280/360/440 (+100% 法术强度)生命值。这个治疗效果可基于易大师的已损失生命值而提升，最多可提升至100%。\n在引导时和随后的0.5秒里，他还会获得70%伤害减免，这个效果会在最初的0.5秒后降低至45/47.5/50/52.5/55%。",
+            "details": "易在引导时将获得双重打击的层数。\n伤害减免效果在作用于来自防御塔的伤害时会减半。",
+            "markup": "易开始引导，并在<number of=\"HealDuration\">4</number>秒里持续回复共<healing><number of=\"TotalHeal\">120/200/280/360/440 (+100% 法术强度)</number>生命值</healing>。这个治疗效果可基于易大师的已损失生命值而提升，最多可提升至<number of=\"MaxMissingHealthPercent\" times=\"100\" unit=\"%\">100%</number>。<br><br>在引导时和随后的<number of=\"DRLinger\">0.5</number>秒里，他还会获得<number of=\"InitialDR\" times=\"100\" unit=\"%\">70%</number>伤害减免，这个效果会在最初的<number of=\"InitialExtraDRDuration\">0.5</number>秒后降低至<number of=\"DamageReduction\" times=\"100\" unit=\"%\">45/47.5/50/52.5/55%</number>。",
+            "levelUp": [
+                {
+                    "name": "生命值已回复",
+                    "text": "120/200/280/360/440"
+                },
+                {
+                    "name": "伤害减免",
+                    "text": "45/47.5/50/52.5/55%"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    120,
+                    200,
+                    280,
+                    360,
+                    440
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DRLinger": [
+                    0.5
+                ],
+                "DamageReduction": [
+                    0.45,
+                    0.475,
+                    0.5,
+                    0.525,
+                    0.55
+                ],
+                "DamageReductionTowerMod": [
+                    0.5
+                ],
+                "HealDuration": [
+                    4
+                ],
+                "InitialExtraDR": [
+                    0.25,
+                    0.225,
+                    0.2,
+                    0.175,
+                    0.15
+                ],
+                "InitialExtraDRDuration": [
+                    0.5
+                ],
+                "MaxMissingHealthPercent": [
+                    1
+                ],
+                "PercentManaCostPerSecond": [
+                    0.06
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "InitialDR": {
+                    "text": "70%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "120/200/280/360/440 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280,
+                                360,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WujuStyle",
+            "name": "无极剑道",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "无消耗",
+            "range": [
+                20
+            ],
+            "summary": "提供额外真实伤害至普攻",
+            "description": "易的攻击造成额外的20/25/30/35/40 (+35% 额外攻击力)真实伤害，持续5秒。",
+            "details": "无极剑道的持续时间会在阿尔法突袭和冥想期间暂停",
+            "markup": "易的攻击造成额外的<trueDamage><number of=\"TotalDamage\">20/25/30/35/40 (+35% 额外攻击力)</number>真实伤害</trueDamage>，持续<number of=\"Duration\">5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "Duration": [
+                    5
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/25/30/35/40 (+35% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% 额外攻击力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "15/20/25/30/35 (+20% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 额外攻击力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "易的攻击造成额外的15/20/25/30/35 (+20% 额外攻击力)真实伤害，持续5秒。",
+                    "markup": "易的攻击造成额外的<trueDamage><number of=\"TotalDamage\">15/20/25/30/35 (+20% 额外攻击力)</number>真实伤害</trueDamage>，持续<number of=\"Duration\">5</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Highlander",
+            "name": "高原血统",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_r.png",
+            "ranks": 3,
+            "cooldown": [
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                1
+            ],
+            "summary": "易以超乎想象的身法进行移动，短时间内提升移动速度和攻击速度，并免疫减速效果。该技能激活期间，易在参与击杀一名敌方英雄的同时，会延长该技能的持续时间。在击杀和助攻后，也会被动地减少易其它技能的冷却时间。",
+            "description": "被动：在参与击杀后，易大师的普通技能的剩余冷却时间会减少70%。\n主动：获得40/50/60%移动速度，25/45/65%攻击速度，并且免疫减速效果，持续7秒。每次参与击杀后都会使此技能的持续时间延长7秒。",
+            "details": "高原血统的持续时间会在阿尔法突袭和冥想期间暂停",
+            "markup": "<spellPassive>被动：</spellPassive>在参与击杀后，易大师的普通技能的剩余冷却时间会减少<number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">70%</number>。<br><br><spellActive>主动：</spellActive>获得<speed><number of=\"RMSBonus\" unit=\"%\">40/50/60%</number>移动速度</speed>，<attackSpeed><number of=\"RASBonus\" unit=\"%\">25/45/65%</number>攻击速度</attackSpeed>，并且免疫<status>减速</status>效果，持续<number of=\"RDuration\">7</number>秒。每次参与击杀后都会使此技能的持续时间延长<number of=\"RKillAssistExtension\">7</number>秒。",
+            "levelUp": [
+                {
+                    "name": "攻击速度",
+                    "text": "25/45/65%"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    25,
+                    45,
+                    65
+                ],
+                "RCooldownRefund": [
+                    0.7
+                ],
+                "RDuration": [
+                    7
+                ],
+                "RKillAssistExtension": [
+                    7
+                ],
+                "RMSBonus": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RCooldownRefund": [
+                            0.5
+                        ],
+                        "RDuration": [
+                            5
+                        ],
+                        "RKillAssistExtension": [
+                            5
+                        ]
+                    },
+                    "description": "被动：在参与击杀后，易大师的普通技能的剩余冷却时间会减少50%。\n主动：获得40/50/60%移动速度，25/45/65%攻击速度，并且免疫减速效果，持续5秒。每次参与击杀后都会使此技能的持续时间延长5秒。",
+                    "markup": "<spellPassive>被动：</spellPassive>在参与击杀后，易大师的普通技能的剩余冷却时间会减少<number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">50%</number>。<br><br><spellActive>主动：</spellActive>获得<speed><number of=\"RMSBonus\" unit=\"%\">40/50/60%</number>移动速度</speed>，<attackSpeed><number of=\"RASBonus\" unit=\"%\">25/45/65%</number>攻击速度</attackSpeed>，并且免疫<status>减速</status>效果，持续<number of=\"RDuration\">5</number>秒。每次参与击杀后都会使此技能的持续时间延长<number of=\"RKillAssistExtension\">5</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "普攻",
+        "大后期"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02518
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

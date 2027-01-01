@@ -1,0 +1,1114 @@
+{
+    "id": 83,
+    "alias": "Yorick",
+    "name": "요릭",
+    "title": "영혼의 길잡이",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/83.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 114,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YorickPassive",
+            "name": "영혼의 길잡이",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_p.png",
+            "ranks": 1,
+            "summary": "저주받은 무리: 요릭이 안개 망령 무리를 소환해 주변 적을 공격합니다.",
+            "description": "요릭 근처에서 적 8–2 (레벨 1–18)명이 죽을 때마다 무덤이 생성됩니다. 챔피언 및 대형 몬스터가 죽으면 항상 무덤이 생성됩니다.\n이 무덤을 사용하여 범위 내에서 100–300 (레벨 1–18) (+15% 추가 체력)의 체력과 15–100 (레벨 1–18) (+20% 추가 공격력)의 공격력을 지닌 안개 망령을 최대 4명 각성시킬 수 있습니다.",
+            "details": "안개 망령이\n구조물에 50%의 피해를 입힙니다.\n정글 몬스터에게 60%의 피해를 입힙니다.\n근접 챔피언의 기본 공격으로부터 200%의 피해를 입습니다.\n광역 피해로부터 66–32% (레벨 1–18)의 피해를 입습니다.\n공격로 미니언으로부터 60%의 피해를 입습니다.\n정글 몬스터로부터 100%의 피해를 입습니다.",
+            "markup": "요릭 근처에서 적 <number of=\"YorickPassiveSpawnThreshold\">8–2 (레벨 1–18)</number>명이 죽을 때마다 무덤이 생성됩니다. 챔피언 및 대형 몬스터가 죽으면 항상 무덤이 생성됩니다.<br><br>이 무덤을 사용하여 범위 내에서 <healing><number of=\"YorickPassiveGhoulHealth\">100–300 (레벨 1–18) (+15% 추가 체력)</number>의 체력</healing>과 <physicalDamage><number of=\"YorickPassiveGhoulDamage\">15–100 (레벨 1–18) (+20% 추가 공격력)</number>의 공격력</physicalDamage>을 지닌 <keywordMajor>안개 망령</keywordMajor>을 최대 <number of=\"YorickPassiveGhoulMax\">4</number>명 <spellName>각성</spellName>시킬 수 있습니다.",
+            "values": {
+                "ARAMPassiveSpawnThreshold": [
+                    5
+                ],
+                "CherryGhoulHPMod": [
+                    0.8
+                ],
+                "GhoulADRatio": [
+                    0.2
+                ],
+                "GhoulHealthRatio": [
+                    0.15
+                ],
+                "GhoulMonsterDamageMod": [
+                    0.6
+                ],
+                "GraveDuration": [
+                    300
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "MinionDamageTakenMod": [
+                    0.6
+                ],
+                "MinionMoveBonus": [
+                    40
+                ],
+                "MonsterDamageTakenMod": [
+                    1
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ],
+                "YorickGhoulDamageReductionVsTowers": [
+                    0.5
+                ],
+                "YorickGhoulLeashRange": [
+                    1600
+                ],
+                "YorickGhoulSpawnDelay": [
+                    1
+                ],
+                "YorickPassiveGhoulMax": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "66–32% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.66,
+                                0.64,
+                                0.62,
+                                0.6,
+                                0.58,
+                                0.56,
+                                0.54,
+                                0.52,
+                                0.5,
+                                0.48,
+                                0.46,
+                                0.44,
+                                0.42,
+                                0.4,
+                                0.38,
+                                0.36,
+                                0.34,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeed": {
+                    "text": "0.08–0.8 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.110494,
+                                0.142471,
+                                0.175929,
+                                0.210871,
+                                0.247294,
+                                0.2852,
+                                0.324588,
+                                0.365459,
+                                0.407812,
+                                0.451647,
+                                0.496965,
+                                0.543765,
+                                0.592047,
+                                0.641812,
+                                0.693059,
+                                0.745788,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulDamage": {
+                    "text": "15–100 (레벨 1–18) (+20% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                18.6,
+                                22.375,
+                                26.325,
+                                30.45,
+                                34.75,
+                                39.225,
+                                43.875,
+                                48.7,
+                                53.7,
+                                58.875,
+                                64.225,
+                                69.75,
+                                75.45,
+                                81.325,
+                                87.375,
+                                93.6,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 추가 공격력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulHealth": {
+                    "text": "100–300 (레벨 1–18) (+15% 추가 체력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                108.471,
+                                117.353,
+                                126.647,
+                                136.353,
+                                146.471,
+                                157,
+                                167.941,
+                                179.294,
+                                191.059,
+                                203.235,
+                                215.824,
+                                228.824,
+                                242.235,
+                                256.059,
+                                270.294,
+                                284.941,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% 추가 체력",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveSpawnThreshold": {
+                    "text": "8–2 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                7,
+                                7,
+                                6,
+                                6,
+                                5,
+                                5,
+                                4,
+                                4,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "YorickGhoulDamageReductionVsTowers": [
+                            0.3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YorickQ",
+            "name": "최후의 의식",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 마나",
+            "summary": "요릭이 다음번 기본 공격 시 추가 피해를 입히고 체력을 회복합니다. 대상이 챔피언이나 대형 몬스터인 경우 또는 대상을 처치하면 무덤이 생성됩니다.",
+            "description": "요릭이 다음 기본 공격으로 30/50/70/90/110 (+50% 공격력)의 물리 피해를 추가로 입히고 10–68 (레벨 1–18)+요릭이 잃은 체력의 6/7/8/9/10%를 회복합니다. 챔피언이 아닌 대상 상대 시 회복량이 50% 감소합니다. 이 공격으로 챔피언 또는 대형 몬스터를 타격하거나 대상을 처치하면 무덤이 생성됩니다.\n근처에 무덤이 3개 이상 있을 때 이 스킬을 이미 사용한 상태라면 재사용하여 근처의 모든 무덤에서 안개 망령을 일으킬 수 있습니다.",
+            "details": "이 스킬은 피해를 입힐 때 효과가 발동합니다.",
+            "markup": "요릭이 다음 기본 공격으로 <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+50% 공격력)</number>의 물리 피해</physicalDamage>를 추가로 입히고 <healing><number of=\"QHeal\">10–68 (레벨 1–18)</number>+요릭이 잃은 체력의 <number of=\"MissingHealthRatio\" unit=\"%\">6/7/8/9/10%</number></healing>를 회복합니다. 챔피언이 아닌 대상 상대 시 회복량이 <number of=\"HealReduction\" unit=\"%\">50%</number> 감소합니다. 이 공격으로 챔피언 또는 대형 몬스터를 타격하거나 대상을 처치하면 무덤이 생성됩니다.<br><br>근처에 무덤이 3개 이상 있을 때 이 스킬을 이미 사용한 상태라면 <recast>재사용</recast>하여 근처의 모든 무덤에서 <keywordMajor>안개 망령</keywordMajor>을 일으킬 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "추가 피해량",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "회복량",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusDamageAD": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CherryGhoulPassiveSpawnRate": [
+                    8
+                ],
+                "HealReduction": [
+                    50
+                ],
+                "MissingHealthRatio": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/50/70/90/110 (+50% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "QHeal": {
+                    "text": "10–68 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                43,
+                                48,
+                                53,
+                                58,
+                                63,
+                                68
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% 공격력",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "요릭이 다음 기본 공격으로 30/50/70/90/110 (+30% 공격력)의 물리 피해를 추가로 입히고 10–68 (레벨 1–18)+요릭이 잃은 체력의 4/5/6/7/8%를 회복합니다. 챔피언이 아닌 대상 상대 시 회복량이 50% 감소합니다. 이 공격으로 챔피언 또는 대형 몬스터를 타격하거나 대상을 처치하면 무덤이 생성됩니다.\n근처에 무덤이 3개 이상 있을 때 이 스킬을 이미 사용한 상태라면 재사용하여 근처의 모든 무덤에서 안개 망령을 일으킬 수 있습니다.",
+                    "markup": "요릭이 다음 기본 공격으로 <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% 공격력)</number>의 물리 피해</physicalDamage>를 추가로 입히고 <healing><number of=\"QHeal\">10–68 (레벨 1–18)</number>+요릭이 잃은 체력의 <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number></healing>를 회복합니다. 챔피언이 아닌 대상 상대 시 회복량이 <number of=\"HealReduction\" unit=\"%\">50%</number> 감소합니다. 이 공격으로 챔피언 또는 대형 몬스터를 타격하거나 대상을 처치하면 무덤이 생성됩니다.<br><br>근처에 무덤이 3개 이상 있을 때 이 스킬을 이미 사용한 상태라면 <recast>재사용</recast>하여 근처의 모든 무덤에서 <keywordMajor>안개 망령</keywordMajor>을 일으킬 수 있습니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% 공격력",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "요릭이 다음 기본 공격으로 30/50/70/90/110 (+30% 공격력)의 물리 피해를 추가로 입히고 10–68 (레벨 1–18)+요릭이 잃은 체력의 4/5/6/7/8%를 회복합니다. 챔피언이 아닌 대상 상대 시 회복량이 50% 감소합니다. 이 공격으로 챔피언 또는 대형 몬스터를 타격하거나 대상을 처치하면 무덤이 생성됩니다.\n근처에 무덤이 3개 이상 있을 때 이 스킬을 이미 사용한 상태라면 재사용하여 근처의 모든 무덤에서 안개 망령을 일으킬 수 있습니다.",
+                    "markup": "요릭이 다음 기본 공격으로 <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% 공격력)</number>의 물리 피해</physicalDamage>를 추가로 입히고 <healing><number of=\"QHeal\">10–68 (레벨 1–18)</number>+요릭이 잃은 체력의 <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number></healing>를 회복합니다. 챔피언이 아닌 대상 상대 시 회복량이 <number of=\"HealReduction\" unit=\"%\">50%</number> 감소합니다. 이 공격으로 챔피언 또는 대형 몬스터를 타격하거나 대상을 처치하면 무덤이 생성됩니다.<br><br>근처에 무덤이 3개 이상 있을 때 이 스킬을 이미 사용한 상태라면 <recast>재사용</recast>하여 근처의 모든 무덤에서 <keywordMajor>안개 망령</keywordMajor>을 일으킬 수 있습니다."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YorickQ2",
+                    "name": "각성",
+                    "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "costText": "소모값 없음",
+                    "range": [
+                        1000
+                    ],
+                    "description": "요릭이 근처 무덤으로부터 안개 망령을 일으킵니다.",
+                    "markup": "요릭이 근처 무덤으로부터 <keywordMajor>안개 망령</keywordMajor>을 일으킵니다.",
+                    "castTime": 0,
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YorickW",
+            "name": "망자의 진",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 마나",
+            "range": [
+                600
+            ],
+            "summary": "요릭이 대상 지점에 벽을 세워 적의 이동을 막습니다. 벽은 공격을 받으면 파괴됩니다.",
+            "description": "요릭이 영혼의 벽을 소환하여 적의 길을 막되 아군의 길은 막지 않습니다. 영혼의 벽은 2/2/3/3/4의 체력을 가지며 4초 후 사라집니다.",
+            "markup": "요릭이 영혼의 벽을 소환하여 적의 길을 막되 아군의 길은 막지 않습니다. 영혼의 벽은 <healing><number of=\"WallHealthTooltip\">2/2/3/3/4</number>의 체력</healing>을 가지며 <number of=\"CircleDuration\">4</number>초 후 사라집니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "체력",
+                    "text": "2/2/3/3/4"
+                }
+            ],
+            "values": {
+                "CircleDuration": [
+                    4
+                ],
+                "Delay": [
+                    0.75
+                ],
+                "GhoulNumber": [
+                    18
+                ],
+                "HPBonus": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    2
+                ],
+                "WallHealthTooltip": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YorickE",
+            "name": "애도의 안개",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                700
+            ],
+            "summary": "요릭이 대상에게 방어력을 감소시키고, 피해를 입히고, 이동 속도를 늦추며 표식을 남기는 안개의 구를 던집니다. 소환한 유닛은 표식이 있는 대상 쪽으로 이동할 때 이동 속도가 증가합니다.",
+            "description": "요릭이 안개의 구를 던져 최대 체력의 6/6.5/7/7.5/8% (+3% / 100 주문력)만큼 마법 피해를 입히고 1.5초 동안 30% 둔화시키며, 4초 동안 챔피언과 몬스터에게 표식을 남깁니다. 표식이 남은 적은 무덤 근처에서 지속적으로 안개 망령을 각성시킵니다. (최대 4명까지 소환됩니다.) 또한 방어력이 13/16/19/22/25% 감소합니다.\n요릭과 요릭이 소환한 유닛은 표식이 있는 대상 쪽으로 이동할 때 이동 속도가 18/21/24/27/30% 증가합니다. 안개 망령은 멀어지는 적에게 한 번 뛰어들 수 있습니다.",
+            "details": "공격로 미니언에게 최소 70/105/140/175/210 (+100% 주문력)의 마법 피해를 입힙니다.\n정글 몬스터에게 최대 50/75/100/125/150 (+100% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "요릭이 안개의 구를 던져 <magicDamage>최대 체력의 <number of=\"Calc_HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+3% / 100 주문력)</number>만큼 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">1.5</number>초 동안 <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number> <status>둔화</status>시키며, <number of=\"MarkDuration\">4</number>초 동안 챔피언과 몬스터에게 표식을 남깁니다. 표식이 남은 적은 무덤 근처에서 지속적으로 안개 망령을 <spellName>각성</spellName>시킵니다. (최대 <number of=\"YorickPassive:YorickPassiveGhoulMax\">4</number>명까지 소환됩니다.) 또한 <scaleArmor>방어력이 <number of=\"ArmorShred\" times=\"100\" unit=\"%\">13/16/19/22/25%</number> 감소</scaleArmor>합니다.<br><br>요릭과 요릭이 소환한 유닛은 표식이 있는 대상 쪽으로 이동할 때 <speed>이동 속도가 <number of=\"HasteAmount\" times=\"100\" unit=\"%\">18/21/24/27/30%</number></speed> 증가합니다. <keywordMajor>안개 망령</keywordMajor>은 멀어지는 적에게 한 번 뛰어들 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "방어 감소 %",
+                    "text": "13/16/19/22/25%"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "18/21/24/27/30%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "적 최대 체력 비례 피해량",
+                    "text": "6/6.5/7/7.5/8%"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22,
+                    0.25
+                ],
+                "HasteAmount": [
+                    0.18,
+                    0.21,
+                    0.24,
+                    0.27,
+                    0.3
+                ],
+                "HealthAPRatio": [
+                    0.03
+                ],
+                "HealthDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MarkRange": [
+                    1500
+                ],
+                "MinimumMinionDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MonsterMaxDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_HealthDamage": {
+                    "text": "6/6.5/7/7.5/8% (+3% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 주문력",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MinimumDamage": {
+                    "text": "70/105/140/175/210 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MonsterCapDamage": {
+                    "text": "50/75/100/125/150 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassive:YorickPassiveGhoulMax": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "GhoulBonusDamage": [
+                            0.15
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "YorickEMissile",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YorickR",
+            "name": "군도의 장송곡",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                600
+            ],
+            "summary": "요릭이 안개 마녀를 소환합니다. 요릭이 안개 마녀의 표적을 공격하면 추가 피해를 입힙니다. 안개 마녀는 죽은 적을 안개 망령으로 다시 일으킵니다.",
+            "description": "요릭이 1050–3200 (레벨 1–18) (+60% 추가 체력)의 체력 및 50/75/100 (+30% 추가 공격력)의 마법 피해 공격력을 지닌 안개 마녀와 안개 망령 2/3/4명을 소환합니다. 안개 마녀는 근처에서 죽은 적으로부터 자동으로 안개 망령을 일으키고 기본 공격 시 적 챔피언에게 표식을 남깁니다. 요릭이 안개 마녀의 표적을 공격하면 최대 체력의 2/2.5/3%에 해당하는 마법 피해를 입힙니다.\n10초 후 이 스킬을 재사용하면 안개 마녀를 해방해 가장 가까운 공격로로 보냅니다.",
+            "details": "안개 마녀\n방어력 30–90 (레벨 1–18)\n마법 저항력 30–90 (레벨 1–18)\n공격로 미니언에게 받는 피해 30%로 감소",
+            "markup": "요릭이 <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (레벨 1–18) (+60% 추가 체력)</number>의 체력</healing> 및 <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% 추가 공격력)</number>의 마법 피해 공격력</magicDamage>을 지닌 <keywordMajor>안개 마녀</keywordMajor>와 <keywordMajor>안개 망령</keywordMajor> <number of=\"RGhoulNumbers\">2/3/4</number>명을 소환합니다. <keywordMajor>안개 마녀</keywordMajor>는 근처에서 죽은 적으로부터 자동으로 <keywordMajor>안개 망령</keywordMajor>을 일으키고 기본 공격 시 적 챔피언에게 표식을 남깁니다. 요릭이 <keywordMajor>안개 마녀</keywordMajor>의 표적을 공격하면 <magicDamage>최대 체력의 <number of=\"RMarkDamagePercent\" unit=\"%\">2/2.5/3%</number>에 해당하는 마법 피해</magicDamage>를 입힙니다.<br><br>10초 후 이 스킬을 <recast>재사용</recast>하면 <keywordMajor>안개 마녀</keywordMajor>를 해방해 가장 가까운 공격로로 보냅니다.",
+            "levelUp": [
+                {
+                    "name": "공격력",
+                    "text": "50/75/100"
+                },
+                {
+                    "name": "안개 마녀의 표적에게 입히는 추가 피해량",
+                    "text": "2/2.5/3%"
+                },
+                {
+                    "name": "안개 망령 수",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "MaidenADRatio": [
+                    0.3
+                ],
+                "MaidenHealthRatio": [
+                    0.6
+                ],
+                "MinionDamageTakenModifier": [
+                    0.3
+                ],
+                "RBigGhoulBonusAD": [
+                    50,
+                    75,
+                    100
+                ],
+                "RControlTime": [
+                    25000
+                ],
+                "RGhoulNumbers": [
+                    2,
+                    3,
+                    4
+                ],
+                "RMarkDamagePercent": [
+                    2,
+                    2.5,
+                    3
+                ],
+                "RMarkMaxDamage": [
+                    30
+                ],
+                "RRadius": [
+                    700
+                ],
+                "RSummonDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "YorickBigGhoulDamage": {
+                    "text": "50/75/100 (+30% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 추가 공격력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickBigGhoulHealth": {
+                    "text": "1050–3200 (레벨 1–18) (+60% 추가 체력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1150,
+                                1250,
+                                1350,
+                                1450,
+                                1650,
+                                1850,
+                                2050,
+                                2250,
+                                2450,
+                                2700,
+                                2950,
+                                3200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "60% 추가 체력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "YorickMaidenResists": {
+                    "text": "30–90 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "RMarkDamagePercent": [
+                            1.5,
+                            1.75,
+                            2
+                        ]
+                    },
+                    "description": "요릭이 1050–3200 (레벨 1–18) (+60% 추가 체력)의 체력 및 50/75/100 (+30% 추가 공격력)의 마법 피해 공격력을 지닌 안개 마녀와 안개 망령 2/3/4명을 소환합니다. 안개 마녀는 근처에서 죽은 적으로부터 자동으로 안개 망령을 일으키고 기본 공격 시 적 챔피언에게 표식을 남깁니다. 요릭이 안개 마녀의 표적을 공격하면 최대 체력의 1.5/1.75/2%에 해당하는 마법 피해를 입힙니다.\n10초 후 이 스킬을 재사용하면 안개 마녀를 해방해 가장 가까운 공격로로 보냅니다.",
+                    "markup": "요릭이 <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (레벨 1–18) (+60% 추가 체력)</number>의 체력</healing> 및 <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% 추가 공격력)</number>의 마법 피해 공격력</magicDamage>을 지닌 <keywordMajor>안개 마녀</keywordMajor>와 <keywordMajor>안개 망령</keywordMajor> <number of=\"RGhoulNumbers\">2/3/4</number>명을 소환합니다. <keywordMajor>안개 마녀</keywordMajor>는 근처에서 죽은 적으로부터 자동으로 <keywordMajor>안개 망령</keywordMajor>을 일으키고 기본 공격 시 적 챔피언에게 표식을 남깁니다. 요릭이 <keywordMajor>안개 마녀</keywordMajor>의 표적을 공격하면 <magicDamage>최대 체력의 <number of=\"RMarkDamagePercent\" unit=\"%\">1.5/1.75/2%</number>에 해당하는 마법 피해</magicDamage>를 입힙니다.<br><br>10초 후 이 스킬을 <recast>재사용</recast>하면 <keywordMajor>안개 마녀</keywordMajor>를 해방해 가장 가까운 공격로로 보냅니다."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "소환",
+        "결투가"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01469
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

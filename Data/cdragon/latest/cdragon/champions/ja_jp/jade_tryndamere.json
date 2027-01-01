@@ -1,0 +1,523 @@
+{
+    "id": 60023,
+    "alias": "Jade_Tryndamere",
+    "name": "トリンダメア",
+    "title": "孤高の蛮王",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60023.png",
+    "resource": "フューリー",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 3.1,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 559,
+        "healthPerLevel": 95,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 8,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TryndamerePassive",
+            "name": "戦場の咆哮",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_fury.png",
+            "ranks": 1,
+            "summary": "減少体力に応じてクリティカル率が増加する。",
+            "description": "減少体力に応じて、クリティカル率が10% - 30%増加する。",
+            "markup": "減少体力に応じて、クリティカル率が<number of=\"MinimumCrit\" unit=\"%\">10%</number> - <number of=\"MaximumCrit\" unit=\"%\">30%</number>増加する。",
+            "values": {
+                "HealthPctForMaxCrit": [
+                    0.05
+                ],
+                "MaximumCrit": [
+                    30
+                ],
+                "MinimumCrit": [
+                    10
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TryndamereQ",
+            "name": "血の欲望",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_bloodlust.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "summary": "戦闘のスリルを感じて、敵をキルするかクリティカルが発生すると「フューリー」を獲得し、攻撃力とクリティカルダメージが増加する。発動させると、たまっている「フューリー」を消費し、体力を回復する。",
+            "description": "自動効果: 血を渇望して、敵をキルするかクリティカルを発生させるたびに「フューリー」を獲得し、獲得した「フューリー」ごとに、攻撃力が3、クリティカルダメージが1.5/2.25/3/3.75/4.5%増加する。\n発動効果: たまった「フューリー」を消費し、150% 魔力に加えて消費した「フューリー」ごとに10/20/30/40/50の体力を回復する。(最大体力回復量: 150% 魔力 (+1000/2000/3000/4000/5000% 最大マナ))",
+            "details": "「フューリー」がない場合は、「フューリー」の獲得量が2倍になる。",
+            "markup": "<spellPassive>自動効果</spellPassive>: 血を渇望して、敵をキルするかクリティカルを発生させるたびに<keywordMajor>「フューリー」</keywordMajor>を獲得し、獲得した<keywordMajor>「フューリー」</keywordMajor>ごとに、<physicalDamage>攻撃力が<number of=\"ADPerStack\">3</number></physicalDamage>、クリティカルダメージが<number of=\"CritDamagePerStack\" times=\"100\" unit=\"%\">1.5/2.25/3/3.75/4.5%</number>増加する。<br><br><spellActive>発動効果: </spellActive>たまった<keywordMajor>「フューリー」</keywordMajor>を消費し、<healing><number of=\"InitialHeal\">150% 魔力</number>に加えて消費した<keywordMajor>「フューリー」</keywordMajor>ごとに<number of=\"HealPerFury\">10/20/30/40/50</number>の体力</healing>を回復する。(最大体力回復量: <healing><number of=\"{3aa920de}\">150% 魔力 (+1000/2000/3000/4000/5000% 最大マナ)</number></healing>)",
+            "levelUp": [
+                {
+                    "name": "クリティカルダメージ",
+                    "text": "1.5/2.25/3/3.75/4.5%"
+                },
+                {
+                    "name": "「フューリー」1ポイントごとの体力回復量",
+                    "text": "10/20/30/40/50"
+                }
+            ],
+            "values": {
+                "ADPerStack": [
+                    3
+                ],
+                "APRatio": [
+                    1.5
+                ],
+                "CritDamagePerStack": [
+                    0.015,
+                    0.0225,
+                    0.03,
+                    0.0375,
+                    0.045
+                ],
+                "HealPerFury": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "OutOfCombatTimer": [
+                    15
+                ]
+            },
+            "formulas": {
+                "InitialHeal": {
+                    "text": "150% 魔力",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "150% 魔力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{3aa920de}": {
+                    "text": "150% 魔力 (+1000/2000/3000/4000/5000% 最大マナ)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "150% 魔力",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1000/2000/3000/4000/5000% 最大マナ",
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TryndamereW",
+            "name": "嘲りの叫び",
+            "icon": "game/assets/ux/jade/s3icons/samesized/48thslave_pacify.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "体力を25消費",
+            "range": [
+                800
+            ],
+            "summary": "敵チャンピオンを嘲る言葉を叫び、周囲にいる敵チャンピオンの攻撃力を低下させる。トリンダメアに背を向けている敵は、移動速度も低下する。",
+            "description": "周囲の敵チャンピオンを嘲る言葉を発し、4秒間、対象となる敵チャンピオンの攻撃力を20/40/60/80/100低下させる。トリンダメアに背を向けている敵には、さらに30/37.5/45/52.5/60%のスロウ効果も付与する。",
+            "markup": "周囲の敵チャンピオンを嘲る言葉を発し、<number of=\"DebuffDuration\">4</number>秒間、対象となる敵チャンピオンの<physicalDamage>攻撃力</physicalDamage>を<number of=\"ADReduction\" times=\"-1\">20/40/60/80/100</number>低下させる。トリンダメアに背を向けている敵には、さらに<number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/37.5/45/52.5/60%</number>の<status>スロウ効果</status>も付与する。",
+            "levelUp": [
+                {
+                    "name": "物理ダメージ軽減率",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -40,
+                    -60,
+                    -80,
+                    -100
+                ],
+                "BaseHealthCost": [
+                    25
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.375,
+                    -0.45,
+                    -0.525,
+                    -0.6
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TryndamereE",
+            "name": "スピンスラッシュ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_slash.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "costText": "体力を40/50/60/70/80消費",
+            "range": [
+                650
+            ],
+            "summary": "指定地点へ回転しながら移動し、移動中に当たった敵ユニットにダメージを与える。",
+            "description": "回転しながら敵に切り込み、触れた敵に40/90/140/190/240 (+50% 攻撃力) (+100% 魔力)の魔法ダメージを与える。\nクリティカルが発生するたびに、スピンスラッシュのクールダウンが2秒短縮される。",
+            "markup": "回転しながら敵に切り込み、触れた敵に<magicDamage><number of=\"TotalDamage\">40/90/140/190/240 (+50% 攻撃力) (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>クリティカルが発生するたびに、<spellName>スピンスラッシュ</spellName>のクールダウンが<number of=\"CooldownRefund\">2</number>秒短縮される。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "40/90/140/190/240"
+                },
+                {
+                    "name": "体力コスト",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    40,
+                    90,
+                    140,
+                    190,
+                    240
+                ],
+                "BaseHealthCost": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "CooldownRefund": [
+                    2
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "DashSpeed": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/90/140/190/240 (+50% 攻撃力) (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                90,
+                                140,
+                                190,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% 攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TryndamereUndyingRage",
+            "name": "不死の憤激",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_endlessrage.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "summary": "戦い続けたいという強い欲望に取りつかれ、一定時間はどれだけダメージを受けても体力がゼロにならない。",
+            "description": "戦い続けたいという強い欲望に取りつかれ、5秒間、どれだけダメージを受けても倒されなくなり、「フューリー」が4/6/8増加する。",
+            "markup": "戦い続けたいという強い欲望に取りつかれ、<number of=\"Duration\">5</number>秒間、どれだけダメージを受けても倒されなくなり、<keywordMajor>「フューリー」</keywordMajor>が<number of=\"FuryGained\">4/6/8</number>増加する。",
+            "levelUp": [
+                {
+                    "name": "「フューリー」増加量",
+                    "text": "4/6/8"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "FuryGained": [
+                    4,
+                    6,
+                    8
+                ],
+                "HealAtEnd": [
+                    0.05
+                ],
+                "MinimumHealth": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "デュエリスト",
+        "通常攻撃"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

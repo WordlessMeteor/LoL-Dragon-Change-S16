@@ -1,0 +1,835 @@
+{
+    "id": 60062,
+    "alias": "Jade_Wukong",
+    "name": "Wukong",
+    "title": "The Monkey King",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60062.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.7,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 38,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_WukongPassive",
+            "name": "Stone Skin",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongstoneskin.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "range": [
+                1400
+            ],
+            "summary": "Armor dan magic resistance Wukong meningkat untuk tiap champion musuh di sekitar.",
+            "description": "Wukong mendapatkan 4/6/8 (Level 1/7/13) armor dan 4/6/8 (Level 1/7/13) magic resistance untuk setiap champion musuh di sekitar.",
+            "markup": "Wukong mendapatkan <scaleArmor><number of=\"{4bc56931}\">4/6/8 (Level 1/7/13)</number> armor</scaleArmor> dan <scaleMR><number of=\"{4bc56931}\">4/6/8 (Level 1/7/13)</number> magic resistance</scaleMR> untuk setiap champion musuh di sekitar.",
+            "formulas": {
+                "{4bc56931}": {
+                    "text": "4/6/8 (Level 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_WukongQ",
+            "name": "Crushing Blow",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongcrushingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "summary": "Serangan Wukong berikutnya mendapatkan range tambahan, menghasilkan damage bonus, dan mengurangi Armor musuh.",
+            "description": "Serangan Wukong berikutnya memiliki 125 Attack Range bonus, menghasilkan 30/60/90/120/150 (+110% AD) physical damage, dan mengurangi Armor musuh sebesar 30% selama 3 detik.",
+            "markup": "Serangan Wukong berikutnya memiliki <number of=\"BonusAttackRange\">125</number> Attack Range bonus, menghasilkan <physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+110% AD)</number> physical damage</physicalDamage>, dan mengurangi <scaleArmor>Armor musuh sebesar <number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30%</number></scaleArmor> selama <number of=\"ShredDuration\">3</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage Bonus",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3
+                ],
+                "BonusADPercent": [
+                    1.1
+                ],
+                "BonusAttackRange": [
+                    125
+                ],
+                "BonusDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "Duration": [
+                    6
+                ],
+                "ShredDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+110% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_WukongW",
+            "name": "Decoy",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongdecoy.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                275
+            ],
+            "summary": "Wukong menjadi tak terlihat dan memunculkan tiruan yang tidak bisa dikendalikan, yang akan menghasilkan damage kepada musuh di sekitar setelah jeda singkat.",
+            "description": "Wukong menjadi Tak Terlihat selama 1.5 detik. Satu decoy yang tidak bisa dikendalikan akan tertinggal dan menghasilkan 70/115/160/205/250 (+60% AP) magic damage pada musuh di sekitar setelah 1.5 detik.",
+            "markup": "<mainText>Wukong menjadi <keywordStealth>Tak Terlihat</keywordStealth> selama <number of=\"StealthDuration\">1.5</number> detik. Satu decoy yang tidak bisa dikendalikan akan tertinggal dan menghasilkan <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% AP)</number> magic damage</magicDamage> pada musuh di sekitar setelah <number of=\"CloneDuration\">1.5</number> detik.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CloneAPMod": [
+                    0.6
+                ],
+                "CloneBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "CloneDuration": [
+                    1.5
+                ],
+                "StealthDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                275
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_WukongE",
+            "name": "Nimbus Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongnimbusstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Wukong melakukan dash ke musuh target dan mengirimkan bayangan untuk menyerang hingga 2 musuh lainnya di dekat target, menghasilkan physical damage pada setiap musuh yang terkena.",
+            "description": "Wukong melakukan dash ke musuh target dan mengirimkan bayangan untuk menyerang hingga 2 musuh lainnya di dekat target, menghasilkan 60/105/150/195/240 (+80% AD bonus) physical damage pada setiap musuh yang terkena. Saat mengenai target, Wukong mendapatkan 30/35/40/45/50% Attack Speed selama 4 detik.",
+            "markup": "<mainText>Wukong melakukan dash ke musuh target dan mengirimkan bayangan untuk menyerang hingga 2 musuh lainnya di dekat target, menghasilkan <physicalDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% AD bonus)</number> physical damage</physicalDamage> pada setiap musuh yang terkena. Saat mengenai target, Wukong mendapatkan <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Attack Speed</attackSpeed> selama <number of=\"AttackSpeedDuration\">4</number> detik.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Attack Speed",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "AttackSpeedDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "EndPointOffsetDistance": [
+                    75
+                ],
+                "ExtraTargetRange": [
+                    320
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% AD bonus",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.2,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_WukongR",
+            "name": "Cyclone",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongcyclone.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                315
+            ],
+            "summary": "Tongkat Wukong memanjang dan dia berputar, menghasilkan damage dan knock up musuh. Wukong mendapatkan movement speed selama durasi spell berlangsung.",
+            "description": "Tongkat Wukong memanjang dan dia berputar, menghasilkan 20/110/200 (+120% AD) physical damage per detik dan Knock Up musuh yang dilewatinya. Wukong mendapatkan Move Speed selama durasi spell berlangsung. Bertahan 4 detik. Recast: Membatalkan ultima lebih awal.",
+            "markup": "<mainText>Tongkat Wukong memanjang dan dia berputar, menghasilkan <physicalDamage><number of=\"DamagePerSecondTotal\">20/110/200 (+120% AD)</number> physical damage</physicalDamage> per detik dan <status>Knock Up</status> musuh yang dilewatinya. Wukong mendapatkan <speed>Move Speed</speed> selama durasi spell berlangsung. Bertahan <number of=\"SpinDuration\">4</number> detik. <recast>Recast:</recast> Membatalkan ultima lebih awal.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar",
+                    "text": "20/110/200"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "ADRatioPerSecond": [
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    110,
+                    200
+                ],
+                "BasePercentMaxHPDmgPerSec": [
+                    0.04,
+                    0.06,
+                    0.08
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "LockoutTimeBetweenCasts": [
+                    1
+                ],
+                "MoveSpeedModPerTick": [
+                    0.015
+                ],
+                "RecastWindow": [
+                    8
+                ],
+                "SecondsPerTick": [
+                    0.5
+                ],
+                "SpinDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecondTotal": {
+                    "text": "20/110/200 (+120% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                110,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "200/400/600 (Level 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                600,
+                                600,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCapTT": {
+                    "text": "800/1600/2400 (Level 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                1600,
+                                1600,
+                                1600,
+                                1600,
+                                1600,
+                                2400,
+                                2400,
+                                2400
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamageTT": {
+                    "text": "16/24/32%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16,
+                                0.24,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "80/440/800 (+480% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                440,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "480% AD",
+                            "values": [
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "{26c20668}": {
+                    "text": "4/6/8%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatioPerSecond": [
+                            1.1
+                        ],
+                        "BasePercentMaxHPDmgPerSec": [
+                            0.03,
+                            0.045,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecondTotal": {
+                            "text": "20/110/200 (+110% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        110,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110% AD",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHPDamageTT": {
+                            "text": "12/18/24%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12,
+                                        0.18,
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTT": {
+                            "text": "80/440/800 (+440% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        440,
+                                        800
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "440% AD",
+                                    "values": [
+                                        4.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{26c20668}": {
+                            "text": "3/4.5/6%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.045,
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Tongkat Wukong memanjang dan dia berputar, menghasilkan 20/110/200 (+110% AD) physical damage per detik dan Knock Up musuh yang dilewatinya. Wukong mendapatkan Move Speed selama durasi spell berlangsung. Bertahan 4 detik. Recast: Membatalkan ultima lebih awal.",
+                    "markup": "<mainText>Tongkat Wukong memanjang dan dia berputar, menghasilkan <physicalDamage><number of=\"DamagePerSecondTotal\">20/110/200 (+110% AD)</number> physical damage</physicalDamage> per detik dan <status>Knock Up</status> musuh yang dilewatinya. Wukong mendapatkan <speed>Move Speed</speed> selama durasi spell berlangsung. Bertahan <number of=\"SpinDuration\">4</number> detik. <recast>Recast:</recast> Membatalkan ultima lebih awal.</mainText>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                315
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dive",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_WukongBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WukongCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WukongBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,640 @@
+{
+    "id": 60004,
+    "alias": "Jade_TwistedFate",
+    "name": "Twisted Fate",
+    "title": "El Maestro de las Cartas",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60004.png",
+    "resource": "Maná",
+    "stats": {
+        "armor": 18.4,
+        "armorPerLevel": 3.15,
+        "attackDamage": 49.71,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 466,
+        "healthPerLevel": 82,
+        "healthRegen": 1.02,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 38,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwistedFateSecondSight",
+            "name": "Dados Cargados",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_sealfate.png",
+            "ranks": 1,
+            "summary": "Twisted Fate y sus aliados reciben oro adicional por asesinato.",
+            "description": "Twisted Fate y sus aliados reciben 2 de oro adicional por asesinato.",
+            "markup": "Twisted Fate y sus aliados reciben <gold><number of=\"GoldToGain\">2</number> de oro</gold> adicional por asesinato.",
+            "values": {
+                "GoldToGain": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwistedFateWildCards",
+            "name": "Comodines",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                10000
+            ],
+            "summary": "Twisted Fate lanza tres cartas que infligen daño a cada unidad enemiga que atraviesen.",
+            "description": "Twisted Fate lanza tres cartas que infligen 60/110/160/210/260 (+65% PH) de daño mágico a cada unidad enemiga que atraviesen.",
+            "markup": "<mainText>Twisted Fate lanza tres cartas que infligen <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+65% PH)</number> de daño mágico</magicDamage> a cada unidad enemiga que atraviesen.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+65% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% PH",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwistedFatePickACard",
+            "name": "Escoge una Carta",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "costText": "40/55/70/85/100 Maná",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate elige una carta mágica de su baraja para lanzarla en su próximo ataque. Cada carta tiene efectos adicionales únicos.",
+            "description": "Twisted Fate baraja su mazo. Al volver a lanzar la habilidad, elige una de tres cartas para potenciar su siguiente ataque.\nLa Carta Azul le inflige 40/60/80/100/120 (+100% DA) (+40% PH) de daño mágico al objetivo y le restaura 50/75/100/125/150 de Maná a Twisted Fate.\nLa Carta Roja les inflige 30/45/60/75/90 (+100% DA) (+40% PH) de daño mágico a las unidades alrededor del objetivo y las ralentiza un 30/35/40/45/50% durante 2.5 seg.\nLa Carta Dorada le inflige 15/22.5/30/37.5/45 (+100% DA) (+40% PH) de daño mágico al objetivo y lo aturde durante 1/1.25/1.5/1.75/2 seg.",
+            "markup": "Twisted Fate baraja su mazo. Al <recast>volver a lanzar</recast> la habilidad, elige una de tres cartas para potenciar su siguiente ataque.<br><br>La <font color='#0000FF'>Carta Azul</font> le inflige <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% DA) (+40% PH)</number> de daño mágico</magicDamage> al objetivo y le restaura <scaleMana><number of=\"ManaRestore\">50/75/100/125/150</number> de Maná</scaleMana> a Twisted Fate.<br><br>La <font color='#FF0000'>Carta Roja</font> les inflige <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% DA) (+40% PH)</number> de daño mágico</magicDamage> a las unidades alrededor del objetivo y las <status>ralentiza</status> un <number of=\"Slow\" unit=\"%\">30/35/40/45/50%</number> durante <number of=\"SlowDuration\">2.5</number> seg.<br><br>La <font color='#FFD700'>Carta Dorada</font> le inflige <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% DA) (+40% PH)</number> de daño mágico</magicDamage> al objetivo y lo <status>aturde</status> durante <number of=\"Stun\">1/1.25/1.5/1.75/2</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño de Carta Azul",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Restauración de maná de Carta Azul",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Daño de Carta Roja",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Porcentaje de ralentización de Carta Roja",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Daño de Carta Dorada",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Duración de aturdimiento de Carta Dorada",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "40/55/70/85/100"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "ManaRestore": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "Slow": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "Stun": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% DA) (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% DA) (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% DA) (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwistedFateE",
+            "name": "Portal",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+            "ranks": 5,
+            "cooldown": [
+                135,
+                120,
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Maná",
+            "range": [
+                20000
+            ],
+            "summary": "Tras canalizar, Twisted Fate se teletransporta a cualquier ubicación objetivo.",
+            "description": "Tras canalizar durante 3 seg, Twisted Fate se teletransporta a cualquier ubicación objetivo.",
+            "markup": "Tras canalizar durante <number of=\"ChannelDuration\">3</number> seg, Twisted Fate se teletransporta a cualquier ubicación objetivo.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "135/120/105/90/75"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    3
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_TwistedFateEMarker",
+                    "name": "Portal",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+                    "ranks": 5,
+                    "range": [
+                        20000
+                    ],
+                    "description": "Teletransporta a Twisted Fate a la ubicación objetivo tras 1.5 seg.",
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwistedFateDestiny",
+            "name": "Destino",
+            "icon": "game/assets/ux/jade/s3icons/samesized/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                150,
+                125,
+                100
+            ],
+            "costText": "150/125/100 Maná",
+            "range": [
+                20000
+            ],
+            "summary": "Twisted Fate predice el futuro de los campeones enemigos, lo que los revela y los ralentiza. Mientras la habilidad está activa, el tiempo de canalización de Portal se reduce.",
+            "description": "Twisted Fate revela a todos los campeones enemigos y los ralentiza un 30% durante 4/5/6 seg. Mientras la habilidad está activa, el tiempo de canalización de Portal se reduce a 1.5 seg.",
+            "markup": "Twisted Fate <keywordStealth>revela</keywordStealth> a todos los campeones enemigos y los <status>ralentiza</status> un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30%</number> durante <number of=\"DebuffDuration\">4/5/6</number> seg. Mientras la habilidad está activa, el tiempo de canalización de <spellName>Portal</spellName> se reduce a <number of=\"ReducedChannelTime\">1.5</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Duración",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "180/150/120"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "150/125/100"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    4,
+                    5,
+                    6
+                ],
+                "ReducedChannelTime": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Ráfaga",
+        "Autoataque"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.30721965,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack3",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack4",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

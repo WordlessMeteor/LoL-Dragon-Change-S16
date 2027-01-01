@@ -1,0 +1,1124 @@
+{
+    "id": 6,
+    "alias": "Urgot",
+    "name": "Urgot",
+    "title": "Broyeur",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/6.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 36,
+        "armorPerLevel": 5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 4,
+        "attackRange": 350,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 655,
+        "healthPerLevel": 102,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155.5556,
+        "selectionRadius": 136.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "UrgotPassive",
+            "name": "Flammes purificatrices",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_passive.png",
+            "ranks": 1,
+            "summary": "Les attaques de base et Géhenne d'Urgot font jaillir des jets de flammes de ses jambes, infligeant des dégâts physiques.",
+            "description": "Urgot a un canon sur chacune de ses 6 jambes. Ses attaques et Géhenne déclencheront le canon de la jambe qui est face à sa cible pour infliger 40–112% (Niveau 1–18) AD plus 2–7.5% (Niveau 1–18) des PV max en dégâts physiques. Cet effet a un délai de récupération de 30/20/10/5/2.5 (Niveau 1/6/9/11/13) sec par jambe.",
+            "details": "Inflige un maximum de 100–360 (Niveau 1–18) pts de dégâts aux monstres de la jungle.",
+            "markup": "Urgot a un canon sur chacune de ses 6 jambes. Ses attaques et <spellName>Géhenne</spellName> déclencheront le canon de la jambe qui est face à sa cible pour infliger <physicalDamage><number of=\"ADDamage\">40–112% (Niveau 1–18) AD</number> plus <number of=\"PercentHPRatio\" times=\"100\" unit=\"%\">2–7.5% (Niveau 1–18)</number> des PV max en dégâts physiques</physicalDamage>. Cet effet a un délai de récupération de <number of=\"PerLegCD\">30/20/10/5/2.5 (Niveau 1/6/9/11/13)</number> sec par jambe.",
+            "values": {
+                "LegWarningTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "ADDamage": {
+                    "text": "40–112% (Niveau 1–18) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40–112% (Niveau 1–18) AD",
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.52,
+                                0.52,
+                                0.52,
+                                0.64,
+                                0.64,
+                                0.76,
+                                0.76,
+                                0.88,
+                                0.88,
+                                1,
+                                1,
+                                1.12,
+                                1.12
+                            ]
+                        }
+                    ]
+                },
+                "CastRange": {
+                    "text": "700 (+100% portée d'attaque supplémentaire)",
+                    "parts": [
+                        {
+                            "values": [
+                                700
+                            ]
+                        },
+                        {
+                            "by": "bonus attack range",
+                            "text": "100% portée d'attaque supplémentaire",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "100–360 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                115.294,
+                                130.588,
+                                145.882,
+                                161.176,
+                                176.471,
+                                191.765,
+                                207.059,
+                                222.353,
+                                237.647,
+                                252.941,
+                                268.235,
+                                283.529,
+                                298.824,
+                                314.118,
+                                329.412,
+                                344.706,
+                                360
+                            ]
+                        }
+                    ]
+                },
+                "PerLegCD": {
+                    "text": "30/20/10/5/2.5 (Niveau 1/6/9/11/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                20,
+                                20,
+                                20,
+                                10,
+                                10,
+                                5,
+                                5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPRatio": {
+                    "text": "2–7.5% (Niveau 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.04,
+                                0.04,
+                                0.05,
+                                0.05,
+                                0.06,
+                                0.06,
+                                0.0675,
+                                0.0675,
+                                0.075,
+                                0.075
+                            ]
+                        }
+                    ]
+                },
+                "TriggerRange": {
+                    "text": "650 (+100% portée d'attaque supplémentaire)",
+                    "parts": [
+                        {
+                            "values": [
+                                650
+                            ]
+                        },
+                        {
+                            "by": "bonus attack range",
+                            "text": "100% portée d'attaque supplémentaire",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "UrgotQ",
+            "name": "Torpille corrosive",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Tire une torpille dans la zone ciblée. L'explosion inflige des dégâts physiques aux ennemis et les ralentit.",
+            "description": "Urgot tire une charge explosive, infligeant 25/70/115/160/205 (+70% AD) pts de dégâts physiques et appliquant un ralentissement de 45/50/55/60/65% pendant 1.25 sec.",
+            "markup": "Urgot tire une charge explosive, infligeant <physicalDamage><number of=\"TotalDamage\">25/70/115/160/205 (+70% AD)</number> pts de dégâts physiques</physicalDamage> et appliquant un <status>ralentissement</status> de <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45/50/55/60/65%</number> pendant <number of=\"SlowDuration\">1.25</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "25/70/115/160/205"
+                },
+                {
+                    "name": "Ralentissement",
+                    "text": "45/50/55/60/65%"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    210
+                ],
+                "BaseDamage": [
+                    25,
+                    70,
+                    115,
+                    160,
+                    205
+                ],
+                "DelayOnMissileLaunch": [
+                    0.1
+                ],
+                "ExplosionDelayPostMissile": [
+                    0.3
+                ],
+                "SlowAmount": [
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6,
+                    0.65
+                ],
+                "SlowDuration": [
+                    1.25
+                ],
+                "WHalterDuration": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "25/70/115/160/205 (+70% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                70,
+                                115,
+                                160,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% AD",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            25,
+                            65,
+                            105,
+                            145,
+                            185
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/65/105/145/185 (+70% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        65,
+                                        105,
+                                        145,
+                                        185
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70% AD",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Urgot tire une charge explosive, infligeant 25/65/105/145/185 (+70% AD) pts de dégâts physiques et appliquant un ralentissement de 45/50/55/60/65% pendant 1.25 sec.",
+                    "markup": "Urgot tire une charge explosive, infligeant <physicalDamage><number of=\"TotalDamage\">25/65/105/145/185 (+70% AD)</number> pts de dégâts physiques</physicalDamage> et appliquant un <status>ralentissement</status> de <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45/50/55/60/65%</number> pendant <number of=\"SlowDuration\">1.25</number> sec."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "UrgotQMissile",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "UrgotQMissileExtraSkin03",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "UrgotQMissileSkin03",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "UrgotW",
+            "name": "Géhenne",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                9,
+                6,
+                3,
+                0
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 Mana",
+            "range": [
+                490
+            ],
+            "summary": "Urgot ralentit tout en déchargeant son arme sur les ennemis proches. Il vise en priorité les champions ennemis qu'il a récemment frappés avec d'autres compétences et il déclenche Flammes purificatrices.",
+            "description": "Passive : les autres compétences d'Urgot marquent le dernier champion touché pendant 5 sec.\nActive : Urgot commence à tirer avec sa mitrailleuse sur l'ennemi le plus proche (en priorité les ennemis marqués). Il les attaque 3 fois par seconde, infligeant 12 (+20/23.5/27/30.5/34% AD) pts de dégâts physiques par tir. Urgot peut se déplacer en tirant et a 40% de résistance aux ralentissements, mais sa vitesse de déplacement est réduite de 125.\nAu rang max, cette compétence dure indéfiniment et devient activable/désactivable à volonté.",
+            "details": "Les tirs appliquent les effets de dégâts à l'impact avec 50% d'efficacité. Ils ne peuvent pas infliger de coup critique.\nLes tirs infligent un minimum de 50 pts de dégâts aux sbires et aux monstres.\nUrgot peut traverser les sbires et les monstres non épiques de la jungle tout en tirant.",
+            "markup": "<spellPassive>Passive :</spellPassive> les autres compétences d'Urgot marquent le dernier champion touché pendant 5 sec.<br><br><spellActive>Active :</spellActive> Urgot commence à tirer avec sa mitrailleuse sur l'ennemi le plus proche (en priorité les ennemis marqués). Il les attaque <number of=\"WAttacksPerSecond\">3</number> fois par seconde, infligeant <physicalDamage><number of=\"DamagePerShot\">12 (+20/23.5/27/30.5/34% AD)</number> pts de dégâts physiques</physicalDamage> par tir. Urgot peut se déplacer en tirant et a <number of=\"SlowResistance\" unit=\"%\">40%</number> de résistance aux <status>ralentissements</status>, mais sa <speed>vitesse de déplacement est réduite de <number of=\"MoveSpeedMod\">125</number></speed>.<br><br>Au rang max, cette compétence dure indéfiniment et devient <toggle>activable/désactivable</toggle> à volonté.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "12/9/6/3/0"
+                },
+                {
+                    "name": "Dégâts d'attaque par tir",
+                    "text": "0.2/0.235/0.27/0.305/0.34%"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "40/30/20/10/0"
+                }
+            ],
+            "values": {
+                "ADRatioTT": [
+                    0.2,
+                    0.235,
+                    0.27,
+                    0.305,
+                    0.34
+                ],
+                "BaseDamage": [
+                    12
+                ],
+                "Duration": [
+                    4,
+                    4,
+                    4,
+                    4,
+                    25000
+                ],
+                "MinionMinimumDamage": [
+                    50
+                ],
+                "MoveSpeedDuration": [
+                    0.5
+                ],
+                "MoveSpeedMod": [
+                    125
+                ],
+                "OnHitDamageReduction": [
+                    0.5
+                ],
+                "SlowResistance": [
+                    40
+                ],
+                "WAttacksPerSecond": [
+                    3
+                ]
+            },
+            "formulas": {
+                "DamagePerShot": {
+                    "text": "12 (+20/23.5/27/30.5/34% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                12
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/23.5/27/30.5/34% AD",
+                            "values": [
+                                0.2,
+                                0.235,
+                                0.27,
+                                0.305,
+                                0.34
+                            ]
+                        }
+                    ]
+                },
+                "RangeCheck": {
+                    "text": "450 (+100% portée d'attaque supplémentaire)",
+                    "parts": [
+                        {
+                            "values": [
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus attack range",
+                            "text": "100% portée d'attaque supplémentaire",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            17
+                        ],
+                        "OnHitDamageReduction": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerShot": {
+                            "text": "17 (+20/23.5/27/30.5/34% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "20/23.5/27/30.5/34% AD",
+                                    "values": [
+                                        0.2,
+                                        0.235,
+                                        0.27,
+                                        0.305,
+                                        0.34
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : les autres compétences d'Urgot marquent le dernier champion touché pendant 5 sec.\nActive : Urgot commence à tirer avec sa mitrailleuse sur l'ennemi le plus proche (en priorité les ennemis marqués). Il les attaque 3 fois par seconde, infligeant 17 (+20/23.5/27/30.5/34% AD) pts de dégâts physiques par tir. Urgot peut se déplacer en tirant et a 40% de résistance aux ralentissements, mais sa vitesse de déplacement est réduite de 125.\nAu rang max, cette compétence dure indéfiniment et devient activable/désactivable à volonté.",
+                    "markup": "<spellPassive>Passive :</spellPassive> les autres compétences d'Urgot marquent le dernier champion touché pendant 5 sec.<br><br><spellActive>Active :</spellActive> Urgot commence à tirer avec sa mitrailleuse sur l'ennemi le plus proche (en priorité les ennemis marqués). Il les attaque <number of=\"WAttacksPerSecond\">3</number> fois par seconde, infligeant <physicalDamage><number of=\"DamagePerShot\">17 (+20/23.5/27/30.5/34% AD)</number> pts de dégâts physiques</physicalDamage> par tir. Urgot peut se déplacer en tirant et a <number of=\"SlowResistance\" unit=\"%\">40%</number> de résistance aux <status>ralentissements</status>, mais sa <speed>vitesse de déplacement est réduite de <number of=\"MoveSpeedMod\">125</number></speed>.<br><br>Au rang max, cette compétence dure indéfiniment et devient <toggle>activable/désactivable</toggle> à volonté."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "UrgotWCancel",
+                    "name": "Annuler Géhenne",
+                    "icon": "game/assets/characters/urgot/hud/icons2d/urgot_wcancel.png",
+                    "ranks": 5,
+                    "description": "Urgot arrête prématurément cette compétence.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "UrgotWMissile",
+                            "speed": 2500,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "UrgotWMissile2Skin03",
+                            "speed": 2500,
+                            "castRange": [
+                                10000
+                            ]
+                        },
+                        {
+                            "spell": "UrgotWMissileExtra",
+                            "speed": 2500,
+                            "castRange": [
+                                10000
+                            ]
+                        },
+                        {
+                            "spell": "UrgotWMissileExtra2Skin03",
+                            "speed": 2500,
+                            "castRange": [
+                                10000
+                            ]
+                        }
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "UrgotWMissile",
+                    "speed": 2500,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "UrgotWMissile2Skin03",
+                    "speed": 2500,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "UrgotWMissileExtra",
+                    "speed": 2500,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "UrgotWMissileExtra2Skin03",
+                    "speed": 2500,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                490
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "UrgotE",
+            "name": "Mépris",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Urgot fonce dans une direction, s'entoure d'un bouclier et piétine les ennemis sur son passage (hors champions). S'il percute un champion ennemi, il s'arrête et le projette hors de son chemin.",
+            "description": "Urgot se rue vers l'avant et gagne un bouclier de 55/75/95/115/135 (+135% dégâts d'attaque supplémentaires) (+13.5% PV supplémentaires) PV pendant 4 sec. Le premier champion touché est étourdi pendant 1.5 sec et projeté derrière Urgot. Tous les ennemis touchés par Urgot subissent 90/120/150/180/210 (+100% dégâts d'attaque supplémentaires) pts de dégâts physiques.",
+            "details": "Ne permet pas de traverser les obstacles.",
+            "markup": "Urgot se rue vers l'avant et gagne un <shield>bouclier de <number of=\"ETotalShieldHealth\">55/75/95/115/135 (+135% dégâts d'attaque supplémentaires) (+13.5% PV supplémentaires)</number> PV</shield> pendant <number of=\"EShieldDuration\">4</number> sec. Le premier champion touché est <status>étourdi</status> pendant <number of=\"StunDuration\">1.5</number> sec et projeté derrière Urgot. Tous les ennemis touchés par Urgot subissent <physicalDamage><number of=\"EDamage\">90/120/150/180/210 (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "90/120/150/180/210"
+                },
+                {
+                    "name": "PV du bouclier",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "16/15.5/15/14.5/14"
+                }
+            ],
+            "values": {
+                "BaseDashSpeed": [
+                    1200
+                ],
+                "EBaseDamage": [
+                    90,
+                    120,
+                    150,
+                    180,
+                    210
+                ],
+                "EShieldBaseHealth": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "EShieldBonusHealthRatio": [
+                    0.135
+                ],
+                "EShieldDuration": [
+                    4
+                ],
+                "EShieldbADRatio": [
+                    1.35
+                ],
+                "MinimumDashRange": [
+                    450
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "ThrowDistance": [
+                    100
+                ],
+                "WHalterDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "90/120/150/180/210 (+100% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                120,
+                                150,
+                                180,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ETotalShieldHealth": {
+                    "text": "55/75/95/115/135 (+135% dégâts d'attaque supplémentaires) (+13.5% PV supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.35
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "13.5% PV supplémentaires",
+                            "values": [
+                                0.135
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EShieldBonusHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "ETotalShieldHealth": {
+                            "text": "55/75/95/115/135 (+135% dégâts d'attaque supplémentaires) (+15% PV supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        75,
+                                        95,
+                                        115,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "135% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        1.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% PV supplémentaires",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Urgot se rue vers l'avant et gagne un bouclier de 55/75/95/115/135 (+135% dégâts d'attaque supplémentaires) (+15% PV supplémentaires) PV pendant 4 sec. Le premier champion touché est étourdi pendant 1.5 sec et projeté derrière Urgot. Tous les ennemis touchés par Urgot subissent 90/120/150/180/210 (+100% dégâts d'attaque supplémentaires) pts de dégâts physiques.",
+                    "markup": "Urgot se rue vers l'avant et gagne un <shield>bouclier de <number of=\"ETotalShieldHealth\">55/75/95/115/135 (+135% dégâts d'attaque supplémentaires) (+15% PV supplémentaires)</number> PV</shield> pendant <number of=\"EShieldDuration\">4</number> sec. Le premier champion touché est <status>étourdi</status> pendant <number of=\"StunDuration\">1.5</number> sec et projeté derrière Urgot. Tous les ennemis touchés par Urgot subissent <physicalDamage><number of=\"EDamage\">90/120/150/180/210 (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>."
+                }
+            },
+            "castTime": 0.45,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UrgotR",
+            "name": "Règne de la terreur",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2500
+            ],
+            "summary": "Urgot tire un trépan qui empale le premier champion ennemi touché. Si ce champion tombe sous un certain seuil de PV, Urgot considère qu'il est trop faible et peut l'exécuter.",
+            "description": "Urgot tire un trépan qui empale le premier champion touché, infligeant 100/225/350 (+50% dégâts d'attaque supplémentaires) pts de dégâts physiques et appliquant un ralentissement pendant 4 sec de 1% tous les 1% de PV manquants, jusqu'à 75%.\nSi la cible empalée tombe sous 25% de ses PV, Urgot peut réactiver cette compétence, neutralisant la victime et la tirant vers lui. Quand elle atteint Urgot, elle est tuée et les ennemis proches sont effrayés pendant 1.5 sec.",
+            "details": "Cette compétence est automatiquement réactivée à la fin de sa durée si la victime est sous le seuil d'exécution.",
+            "markup": "Urgot tire un trépan qui empale le premier champion touché, infligeant <physicalDamage><number of=\"RCalculatedDamage\">100/225/350 (+50% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et appliquant un <status>ralentissement</status> pendant <number of=\"RSlowDuration\">4</number> sec de 1% tous les 1% de PV manquants, jusqu'à <number of=\"RMoveSpeedMod\" unit=\"%\">75%</number>.<br><br>Si la cible empalée tombe sous <number of=\"RHealthThreshold\" unit=\"%\">25%</number> de ses PV, Urgot peut <recast>réactiver</recast> cette compétence, <status>neutralisant</status> la victime et la tirant vers lui. Quand elle atteint Urgot, elle est tuée et les ennemis proches sont <status>effrayés</status> pendant <number of=\"RFearDuration\">1.5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "100/225/350"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    100,
+                    225,
+                    350
+                ],
+                "RBonusADRatio": [
+                    0.5
+                ],
+                "RChannelTimeReel": [
+                    1
+                ],
+                "RFearDuration": [
+                    1.5
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealthThreshold": [
+                    25
+                ],
+                "RMoveSpeedMod": [
+                    75
+                ],
+                "RSlowDuration": [
+                    4
+                ],
+                "RSlowMultiplier": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "100/225/350 (+50% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                225,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "UrgotRRecast",
+                    "name": "Miséricorde",
+                    "icon": "game/assets/characters/urgot/hud/icons2d/urgot_rrecast.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        5
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Exécutez les faibles.",
+                    "description": "Exécutez les faibles.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "UrgotR",
+                            "speed": 3200,
+                            "width": 80,
+                            "castRange": [
+                                2500
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "UrgotR",
+                    "speed": 3200,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2500
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Duelliste",
+        "Dégâts réguliers"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01033
+        }
+    ],
+    "attack": {
+        "castTime": 0.24,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "UrgotBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "UrgotCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "UrgotBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "UrgotBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

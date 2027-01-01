@@ -1,0 +1,742 @@
+{
+    "id": 60105,
+    "alias": "Jade_Fizz",
+    "name": "Fizz",
+    "title": "Szachraj Sztormów",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60105.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 20.1,
+        "armorPerLevel": 3.4,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 86,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.3100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FizzPassive",
+            "name": "Zwinny Wojownik",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpassive.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Zręczność Fizza pozwala mu przenikać przez jednostki i otrzymywać mniej obrażeń fizycznych od podstawowych ataków.",
+            "description": "Zręczność Fizza pozwala mu przenikać przez jednostki i otrzymuje on o 4/6/8/10/12/14 (Poziom 1/4/7/10/13/16) pkt. mniej obrażeń od ataków podstawowych.",
+            "markup": "Zręczność Fizza pozwala mu przenikać przez jednostki i otrzymuje on o <number of=\"DamageReductionCalc\">4/6/8/10/12/14 (Poziom 1/4/7/10/13/16)</number> pkt. mniej obrażeń od ataków podstawowych.",
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4/6/8/10/12/14 (Poziom 1/4/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                12,
+                                12,
+                                12,
+                                14,
+                                14,
+                                14
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FizzQ",
+            "name": "Cios Jeżowca",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpiercingstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Fizz uderza i przechodzi przez cel, zadaje obrażenia magiczne i nakłada efekty przy trafieniu.",
+            "description": "Fizz doskakuje przez cel, zadając obrażenia od zwykłego ataku plus 10/40/70/100/130 (+40% mocy umiejętności) pkt. obrażeń magicznych. Umiejętność aktywuje efekty przy trafieniu.",
+            "markup": "Fizz doskakuje przez cel, zadając obrażenia od zwykłego ataku plus <magicDamage><number of=\"QDamage\">10/40/70/100/130 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Umiejętność aktywuje efekty przy trafieniu.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "DashDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/40/70/100/130 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FizzW",
+            "name": "Trójząb",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzseastonepassive.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Trójząb Fizza zadaje wrogom rozdzierające rany i obrażenia magiczne celowi zależne od brakującego zdrowia.",
+            "description": "Biernie: Ataki Fizza rozdzierają wrogów, zadając obrażenia magiczne o wartości 30/40/50/60/70 (+35% mocy umiejętności) pkt. plus 4/5/6/7/8% brakującego zdrowia celu w ciągu 3 sek. (Maks. 300 przeciwko stworom).\nUżycie: Przez 5 sek. ataki Fizza zadają dodatkowe 10/15/20/25/30 (+20% mocy umiejętności) pkt. obrażeń magicznych przy trafieniu i nakładają na cel Głębokie Rany, zmniejszając otrzymywane leczenie o 50%.",
+            "details": "Głębokie Rany: Osłabia efekty leczenia i regeneracji.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Ataki Fizza rozdzierają wrogów, zadając <magicDamage>obrażenia magiczne</magicDamage> o wartości <magicDamage><number of=\"DoTDamage\">30/40/50/60/70 (+35% mocy umiejętności)</number> pkt. plus <number of=\"MaxHealthScaling\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></magicDamage> brakującego zdrowia celu w ciągu <number of=\"PassiveDoTDuration\">3</number> sek. (Maks. <number of=\"MaxMonsterDamage\">300</number> przeciwko stworom).<br><br><spellActive>Użycie:</spellActive> Przez <number of=\"ActiveDuration\">5</number> sek. ataki Fizza zadają dodatkowe <magicDamage><number of=\"ActiveDamage\">10/15/20/25/30 (+20% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> przy trafieniu i nakładają na cel <status>Głębokie Rany</status>, zmniejszając otrzymywane leczenie o <number of=\"GrievousWounds\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia bierne",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Obrażenia od brakującego zdrowia",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "Obrażenia od użycia",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ActiveDuration": [
+                    5
+                ],
+                "ActiveRatio": [
+                    0.2
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DoTRatio": [
+                    0.35
+                ],
+                "DotRate": [
+                    0.5
+                ],
+                "GrievousWounds": [
+                    0.5
+                ],
+                "MaxHealthScaling": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxMonsterDamage": [
+                    300
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "WoundsDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "10/15/20/25/30 (+20% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/40/50/60/70 (+35% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% mocy umiejętności",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FizzE",
+            "name": "Psotnik / Rozrabiaka",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzjump.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Fizz wyskakuje do góry. Gdy wyląduje z wdziękiem na swojej włóczni, nie można go namierzyć. Następnie Fizz może uderzyć w ziemię lub skoczyć ponownie i wtedy trafić w ziemię.",
+            "description": "Fizz skacze na trójzębie w kierunku wskazanym przez kursor, staje się niemożliwy do obrania za cel, a następnie uderza w ziemię, zadając pobliskim wrogom 70/120/170/220/270 (+75% mocy umiejętności) pkt. obrażeń magicznych i spowalniając ich o 40/45/50/55/60% na 2 sek.\nPonowne użycie tej umiejętności, gdy Fizz znajduje się na trójzębie, sprawia, że Fizz ponownie skacze we wskazane miejsce i zadaje 70/120/170/220/270 (+75% mocy umiejętności) pkt. obrażeń magicznych wrogom znajdującym się na mniejszym obszarze, zamiast uderzać w ziemię.",
+            "markup": "Fizz skacze na trójzębie w kierunku wskazanym przez kursor, staje się niemożliwy do obrania za cel, a następnie uderza w ziemię, zadając pobliskim wrogom <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalniając</status> ich o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> na <number of=\"SlowDuration\">2</number> sek.<br><br>Ponowne użycie tej umiejętności, gdy Fizz znajduje się na trójzębie, sprawia, że Fizz ponownie skacze we wskazane miejsce i zadaje <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogom znajdującym się na mniejszym obszarze, zamiast uderzać w ziemię.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "70/120/170/220/270 (+75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% mocy umiejętności",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "Fizz skacze na trójzębie w kierunku wskazanym przez kursor, staje się niemożliwy do obrania za cel, a następnie uderza w ziemię, zadając pobliskim wrogom 70/120/170/220/270 (+75% mocy umiejętności) pkt. obrażeń magicznych i spowalniając ich o 50/55/60/65/70% na 2 sek.\nPonowne użycie tej umiejętności, gdy Fizz znajduje się na trójzębie, sprawia, że Fizz ponownie skacze we wskazane miejsce i zadaje 70/120/170/220/270 (+75% mocy umiejętności) pkt. obrażeń magicznych wrogom znajdującym się na mniejszym obszarze, zamiast uderzać w ziemię.",
+                    "markup": "Fizz skacze na trójzębie w kierunku wskazanym przez kursor, staje się niemożliwy do obrania za cel, a następnie uderza w ziemię, zadając pobliskim wrogom <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalniając</status> ich o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number> na <number of=\"SlowDuration\">2</number> sek.<br><br>Ponowne użycie tej umiejętności, gdy Fizz znajduje się na trójzębie, sprawia, że Fizz ponownie skacze we wskazane miejsce i zadaje <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogom znajdującym się na mniejszym obszarze, zamiast uderzać w ziemię."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FizzR",
+            "name": "Mącenie Wody",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzmarinerdoom.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1275
+            ],
+            "summary": "Fizz rzuca magiczną rybą, która przyczepia się do przeciwników lub unosi się nad ziemią, spowalniając bohaterów, jeżeli się do nich przyczepi. Po krótkiej chwili spod ziemi wynurza się rekin, który zadaje obrażenia wrogom wokół ryby i odrzuca ich na boki.",
+            "description": "Fizz wypuszcza w kierunku wybranego miejsca magiczną rybę, która może zaczepić się o wrogiego bohatera i spowolnić go o 50/60/70% na 1.5 sek. Jeśli ryba nie trafi wrogiego bohatera, pozostanie na ziemi przez krótką chwilę, przyczepiając się do każdego wrogiego bohatera, który po niej przejdzie.\nPo 1.5 sek. z ziemi wynurza się rekin, który zadaje 200/325/450 (+100% mocy umiejętności) pkt. obrażeń magicznych na dużym obszarze, wyrzucając w powietrze cel, do którego przyczepiona jest ryba, odrzucając na bok inne jednostki i spowalniając wszystkich trafionych wrogów o 50/60/70% na 1.5 sek.",
+            "markup": "Fizz wypuszcza w kierunku wybranego miejsca magiczną rybę, która może zaczepić się o wrogiego bohatera i <status>spowolnić</status> go o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> na <number of=\"SlowDuration\">1.5</number> sek. Jeśli ryba nie trafi wrogiego bohatera, pozostanie na ziemi przez krótką chwilę, przyczepiając się do każdego wrogiego bohatera, który po niej przejdzie.<br><br>Po <number of=\"DetonationTime\">1.5</number> sek. z ziemi wynurza się rekin, który zadaje <magicDamage><number of=\"TotalDamage\">200/325/450 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych </magicDamage> na dużym obszarze, <status>wyrzucając w powietrze</status> cel, do którego przyczepiona jest ryba, <status>odrzucając</status> na bok inne jednostki i <status>spowalniając</status> wszystkich trafionych wrogów o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> na <number of=\"SlowDuration\">1.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "AOESize": [
+                    350
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DetonationTime": [
+                    1.5
+                ],
+                "KnockDistance": [
+                    150
+                ],
+                "KnockModifier": [
+                    150
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SnagDistance": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_FizzRMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1275
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Obrażenia eksplozywne",
+        "Mobilny"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzWBasicAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

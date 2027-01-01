@@ -1,0 +1,1007 @@
+{
+    "id": 245,
+    "alias": "Ekko",
+    "name": "에코",
+    "title": "시간을 달리는 소년",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/245.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 99,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EkkoPassive",
+            "name": "Z 드라이브 공진",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_p.png",
+            "ranks": 1,
+            "summary": "같은 대상에 대한 세 번째 기본 공격 및 스킬 공격마다 추가 마법 피해를 입힙니다. 대상이 챔피언일 경우, 에코의 이동 속도가 상승합니다.",
+            "description": "같은 대상에 대한 세 번째 기본 공격 및 스킬 공격마다 30–140 (레벨 1–18) (+80% 주문력)의 마법 피해를 추가로 입힙니다. 대상이 챔피언인 경우, 2/2.5/3 (레벨 1/6/11)초 동안 에코의 이동 속도가 50/60/70/80% (레벨 1/6/11/16) 증가합니다. 이 효과는 동일 적에게 4초에 한 번만 발동됩니다.",
+            "details": "몬스터에게는 270%의 피해를 입힙니다.",
+            "markup": "같은 대상에 대한 세 번째 기본 공격 및 스킬 공격마다 <magicDamage><number of=\"ThreeHitDamage\">30–140 (레벨 1–18) (+80% 주문력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다. 대상이 챔피언인 경우, <number of=\"SpeedDuration\">2/2.5/3 (레벨 1/6/11)</number>초 동안 에코의 <speed>이동 속도가 <number of=\"BonusMS\" times=\"100\" unit=\"%\">50/60/70/80% (레벨 1/6/11/16)</number></speed> 증가합니다. 이 효과는 동일 적에게 <number of=\"LockoutTime\">4</number>초에 한 번만 발동됩니다.",
+            "values": {
+                "LockoutTime": [
+                    4
+                ],
+                "ModesMultiplier": [
+                    1
+                ],
+                "MonsterMod": [
+                    2.7
+                ]
+            },
+            "formulas": {
+                "BonusMS": {
+                    "text": "50/60/70/80% (레벨 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SpeedDuration": {
+                    "text": "2/2.5/3 (레벨 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "ThreeHitDamage": {
+                    "text": "30–140 (레벨 1–18) (+80% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ModesMultiplier": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ThreeHitDamage": {
+                            "text": "33–154 (레벨 1–18) (+88% 주문력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        33,
+                                        44,
+                                        55,
+                                        66,
+                                        77,
+                                        88,
+                                        93.5,
+                                        99,
+                                        104.5,
+                                        110,
+                                        115.5,
+                                        121,
+                                        126.5,
+                                        132,
+                                        137.5,
+                                        143,
+                                        148.5,
+                                        154
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "88% 주문력",
+                                    "values": [
+                                        0.88
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "같은 대상에 대한 세 번째 기본 공격 및 스킬 공격마다 33–154 (레벨 1–18) (+88% 주문력)의 마법 피해를 추가로 입힙니다. 대상이 챔피언인 경우, 2/2.5/3 (레벨 1/6/11)초 동안 에코의 이동 속도가 50/60/70/80% (레벨 1/6/11/16) 증가합니다. 이 효과는 동일 적에게 4초에 한 번만 발동됩니다.",
+                    "markup": "같은 대상에 대한 세 번째 기본 공격 및 스킬 공격마다 <magicDamage><number of=\"ThreeHitDamage\">33–154 (레벨 1–18) (+88% 주문력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다. 대상이 챔피언인 경우, <number of=\"SpeedDuration\">2/2.5/3 (레벨 1/6/11)</number>초 동안 에코의 <speed>이동 속도가 <number of=\"BonusMS\" times=\"100\" unit=\"%\">50/60/70/80% (레벨 1/6/11/16)</number></speed> 증가합니다. 이 효과는 동일 적에게 <number of=\"LockoutTime\">4</number>초에 한 번만 발동됩니다."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EkkoQ",
+            "name": "시간의 톱니바퀴",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 마나",
+            "range": [
+                1075
+            ],
+            "summary": "에코가 적 챔피언에게 맞으면 펼쳐져서 시간 왜곡 지대를 만들고, 지대 안에 있는 적 모두를 둔화시키며 피해를 입히는 시간 톱니바퀴를 던집니다. 잠시 후 톱니바퀴는 되감겨 에코에게 돌아오며, 경로 상에 있는 적에게 피해를 입힙니다.",
+            "description": "에코가 장치를 던져 80/95/110/125/140 (+30% 주문력)의 마법 피해를 입힙니다. 장치는 챔피언에게 맞거나 사거리 끝에 도달하면 역장을 펼쳐 안에 있는 적을 40/45/50/55/60% 둔화시킵니다. 이후 에코가 장치를 불러들이며 40/65/90/115/140 (+70% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "에코가 장치를 던져 <magicDamage><number of=\"InitialDamage\">80/95/110/125/140 (+30% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 장치는 챔피언에게 맞거나 사거리 끝에 도달하면 역장을 펼쳐 안에 있는 적을 <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">40/45/50/55/60%</number> <status>둔화</status>시킵니다. 이후 에코가 장치를 불러들이며 <magicDamage><number of=\"RecallDamage\">40/65/90/115/140 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "나갈 때의 피해량",
+                    "text": "80/95/110/125/140"
+                },
+                {
+                    "name": "둔화",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "돌아올 때의 피해량",
+                    "text": "40/65/90/115/140"
+                }
+            ],
+            "values": {
+                "ExpandDuration": [
+                    1.75
+                ],
+                "OutgoingDamage": [
+                    80,
+                    95,
+                    110,
+                    125,
+                    140
+                ],
+                "ReturnDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "SlowAPRatio": [
+                    0
+                ],
+                "SlowPercent": [
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowZoneRadius": [
+                    165
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "80/95/110/125/140 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110,
+                                125,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RecallDamage": {
+                    "text": "40/65/90/115/140 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OutgoingDamage": [
+                            90,
+                            105,
+                            120,
+                            135,
+                            150
+                        ],
+                        "ReturnDamage": [
+                            50,
+                            75,
+                            100,
+                            125,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "90/105/120/135/150 (+30% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        105,
+                                        120,
+                                        135,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 주문력",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecallDamage": {
+                            "text": "50/75/100/125/150 (+70% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 주문력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "에코가 장치를 던져 90/105/120/135/150 (+30% 주문력)의 마법 피해를 입힙니다. 장치는 챔피언에게 맞거나 사거리 끝에 도달하면 역장을 펼쳐 안에 있는 적을 40/45/50/55/60% 둔화시킵니다. 이후 에코가 장치를 불러들이며 50/75/100/125/150 (+70% 주문력)의 마법 피해를 입힙니다.",
+                    "markup": "에코가 장치를 던져 <magicDamage><number of=\"InitialDamage\">90/105/120/135/150 (+30% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 장치는 챔피언에게 맞거나 사거리 끝에 도달하면 역장을 펼쳐 안에 있는 적을 <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">40/45/50/55/60%</number> <status>둔화</status>시킵니다. 이후 에코가 장치를 불러들이며 <magicDamage><number of=\"RecallDamage\">50/75/100/125/150 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EkkoQMis",
+                    "speed": 1650,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "EkkoQReturn",
+                    "speed": 2300,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "EkkoQReturnDead",
+                    "speed": 2300,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EkkoW",
+            "name": "평행 시간 교차",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 마나",
+            "range": [
+                1600
+            ],
+            "summary": "에코의 기본 공격이 체력이 낮은 적에게 추가 마법 피해를 입힙니다. 에코가 평행 시간 교차를 사용하면 시간의 균열을 열어 몇 초 후에 퍼져나가는 불안정한 특이점을 만들어내며, 이 안에 갇힌 적들을 둔화시킵니다. 에코가 특이점 안에 들어가면 자신은 보호막을 얻으며, 적들의 시간을 멈추며 기절시킵니다.",
+            "description": "기본 지속 효과: 에코의 기본 공격은 체력이 30% 미만인 적에게 잃은 체력의 3% (+3% / 100 주문력)에 해당하는 마법 피해를 입힙니다.\n사용 시: 에코가 잠시 후 1.5초 동안 유지되는 시간의 구체를 발사하여 안에 있는 적을 40% 둔화시킵니다. 에코가 구체 안에 들어가면 구체를 폭발시켜 2.25초 동안 기절시키고 100/120/140/160/180 (+150% 주문력)의 피해를 흡수하는 보호막을 얻습니다.",
+            "details": "추가 공격력은 미니언과 몬스터에게 최소 15, 최대 150의 피해를 입힙니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 에코의 기본 공격은 체력이 <number of=\"BelowHealthThreshold\" times=\"100\" unit=\"%\">30%</number> 미만인 적에게 <magicDamage>잃은 체력의 <number of=\"MissingHealthPercent\" times=\"100\" unit=\"%\">3% (+3% / 100 주문력)</number>에 해당하는 마법 피해</magicDamage>를 입힙니다.<br><br><spellActive>사용 시:</spellActive> 에코가 잠시 후 <number of=\"SlowZoneDuration\">1.5</number>초 동안 유지되는 시간의 구체를 발사하여 안에 있는 적을 <number of=\"SlowPercent\" unit=\"%\">40%</number> <status>둔화</status>시킵니다. 에코가 구체 안에 들어가면 구체를 폭발시켜 <number of=\"StunDuration\">2.25</number>초 동안 <status>기절</status>시키고 <shield><number of=\"TotalShield\">100/120/140/160/180 (+150% 주문력)</number>의 피해를 흡수하는 보호막</shield>을 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "보호막 흡수량",
+                    "text": "100/120/140/160/180"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    375
+                ],
+                "BaseOnHitDamage": [
+                    3
+                ],
+                "BelowHealthThreshold": [
+                    0.3
+                ],
+                "DelayBeforeDetonation": [
+                    3
+                ],
+                "DelayBeforeEnemyCanSee": [
+                    2
+                ],
+                "OnHitMaxMinionDamage": [
+                    150
+                ],
+                "OnHitMinMinionDamage": [
+                    15
+                ],
+                "ShieldBase": [
+                    100,
+                    120,
+                    140,
+                    160,
+                    180
+                ],
+                "SlowPercent": [
+                    40
+                ],
+                "SlowZoneDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    2.25
+                ]
+            },
+            "formulas": {
+                "MissingHealthPercent": {
+                    "text": "3% (+3% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 주문력",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/120/140/160/180 (+150% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                120,
+                                140,
+                                160,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 주문력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{79b6144b}": {
+                    "text": "300% / 100 대상의 잃은 체력 (+3% / 100 주문력 × 대상의 잃은 체력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ap*target's missing health",
+                            "text": "3% / 100 주문력 × 대상의 잃은 체력",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's missing health",
+                            "text": "300% / 100 대상의 잃은 체력",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseOnHitDamage": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHealthPercent": {
+                            "text": "4% (+3% / 100 주문력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 주문력",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "{79b6144b}": {
+                            "text": "400% / 100 대상의 잃은 체력 (+3% / 100 주문력 × 대상의 잃은 체력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "3% / 100 주문력 × 대상의 잃은 체력",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "400% / 100 대상의 잃은 체력",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 에코의 기본 공격은 체력이 30% 미만인 적에게 잃은 체력의 4% (+3% / 100 주문력)에 해당하는 마법 피해를 입힙니다.\n사용 시: 에코가 잠시 후 1.5초 동안 유지되는 시간의 구체를 발사하여 안에 있는 적을 40% 둔화시킵니다. 에코가 구체 안에 들어가면 구체를 폭발시켜 2.25초 동안 기절시키고 100/120/140/160/180 (+150% 주문력)의 피해를 흡수하는 보호막을 얻습니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 에코의 기본 공격은 체력이 <number of=\"BelowHealthThreshold\" times=\"100\" unit=\"%\">30%</number> 미만인 적에게 <magicDamage>잃은 체력의 <number of=\"MissingHealthPercent\" times=\"100\" unit=\"%\">4% (+3% / 100 주문력)</number>에 해당하는 마법 피해</magicDamage>를 입힙니다.<br><br><spellActive>사용 시:</spellActive> 에코가 잠시 후 <number of=\"SlowZoneDuration\">1.5</number>초 동안 유지되는 시간의 구체를 발사하여 안에 있는 적을 <number of=\"SlowPercent\" unit=\"%\">40%</number> <status>둔화</status>시킵니다. 에코가 구체 안에 들어가면 구체를 폭발시켜 <number of=\"StunDuration\">2.25</number>초 동안 <status>기절</status>시키고 <shield><number of=\"TotalShield\">100/120/140/160/180 (+150% 주문력)</number>의 피해를 흡수하는 보호막</shield>을 얻습니다."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EkkoE",
+            "name": "시간 도약",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 마나",
+            "range": [
+                325
+            ],
+            "summary": "에코가 회피하며 굴러 Z 드라이브를 충전합니다. 다음 번 공격은 추가 피해를 입히며 시공간을 왜곡하여 에코가 대상 쪽으로 순간이동합니다.",
+            "description": "에코가 돌진합니다. 다음 기본 공격이 강화되어 사거리가 늘어나고 에코가 대상 쪽으로 순간이동하며 50/75/100/125/150 (+40% 주문력)의 마법 피해를 추가로 입힙니다.",
+            "details": "에코는 돌진 중 다른 스킬을 사용할 수 있습니다.",
+            "markup": "에코가 돌진합니다. 다음 기본 공격이 강화되어 사거리가 늘어나고 에코가 대상 쪽으로 순간이동하며 <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+40% 주문력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    300
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "DashDistance": [
+                    350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EkkoR",
+            "name": "시공간 붕괴",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                80,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                850
+            ],
+            "summary": "에코가 시공간을 붕괴시켜 대상으로 지정할 수 없게 되며 더 유리한 지점으로 시간을 되돌립니다. 몇 초 전 아무 때로나 돌아가며, 이 동안 입은 피해의 일부가 회복됩니다. 에코가 착지하는 지역 부근의 적들은 큰 피해를 입습니다.",
+            "description": "에코가 시간을 되돌려 경직 상태에 빠지며 4초 전에 있던 지점으로 되돌아가 근처의 적에게 200/350/500 (+175% 주문력)의 마법 피해를 입히고 체력을 100/150/200 (+60% 주문력) 회복합니다. 회복량은 이 4초 동안 에코가 잃은 체력에 따라 증가하며, 잃은 체력 1%당 회복량이 3% 증가합니다.",
+            "details": "에코가 [W] 평행 시간 교차의 구체를 통과하면 폭발합니다.\n경직 상태에 빠진 유닛은 움직이거나 행동할 수 없으며 대상으로 지정할 수 없는 무적 상태가 됩니다.",
+            "markup": "에코가 시간을 되돌려 경직 상태에 빠지며 4초 전에 있던 지점으로 되돌아가 근처의 적에게 <magicDamage><number of=\"TotalDamage\">200/350/500 (+175% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <healing>체력을 <number of=\"TotalBaseHeal\">100/150/200 (+60% 주문력)</number></healing> 회복합니다. 회복량은 이 4초 동안 에코가 잃은 체력에 따라 증가하며, 잃은 체력 1%당 회복량이 <number of=\"PercentHealAmpPerPercentMissingHealth\" unit=\"%\">3%</number> 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "회복량",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "110/80/50"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    375
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "FlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentHealAmpPerPercentMissingHealth": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalBaseHeal": {
+                    "text": "100/150/200 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "200/350/500 (+175% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "175% 주문력",
+                            "values": [
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "폭발적 피해",
+        "기동력"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02484
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.01998
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EkkoBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "EkkoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "EkkoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

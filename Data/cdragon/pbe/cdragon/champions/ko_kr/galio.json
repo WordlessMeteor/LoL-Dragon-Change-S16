@@ -1,0 +1,1084 @@
+{
+    "id": 3,
+    "alias": "Galio",
+    "name": "갈리오",
+    "title": "위대한 석상",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/3.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 126,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 40,
+        "manaRegen": 1.9,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GalioPassive",
+            "name": "석상의 강타",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_passive.png",
+            "ranks": 1,
+            "summary": "몇 초마다 갈리오의 다음 기본 공격이 일정 영역에 추가 마법 피해를 입힙니다.",
+            "description": "갈리오가 기본 공격 시 공격 속도가 증가하고 주변 적들에게 15–115 (레벨 1–18) (+100% 공격력) (+40% 주문력) (+60% 추가 마법 저항력)의 마법 피해를 입힙니다.\n갈리오의 스킬이 적 챔피언 또는 에픽 몬스터에게 적중하면 이 효과의 재사용 대기시간이 3초 감소합니다. 재사용 대기시간은 스킬 사용 한 번당 한 번만 감소합니다.",
+            "markup": "갈리오가 기본 공격 시 공격 속도가 증가하고 주변 적들에게 <magicDamage><number of=\"TotalDamage\">15–115 (레벨 1–18) (+100% 공격력) (+40% 주문력) (+60% 추가 마법 저항력)</number>의 마법 피해</magicDamage>를 입힙니다. <br><br>갈리오의 스킬이 적 챔피언 또는 에픽 몬스터에게 적중하면 이 효과의 재사용 대기시간이 <number of=\"ChargeRatePerHit\">3</number>초 감소합니다. 재사용 대기시간은 스킬 사용 한 번당 한 번만 감소합니다.",
+            "values": {
+                "ChargeRatePerHit": [
+                    3
+                ],
+                "PassiveCooldown": [
+                    5
+                ]
+            },
+            "formulas": {
+                "PassiveCooldownModified": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "15–115 (레벨 1–18) (+100% 공격력) (+40% 주문력) (+60% 추가 마법 저항력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                20.8824,
+                                26.7647,
+                                32.6471,
+                                38.5294,
+                                44.4118,
+                                50.2941,
+                                56.1765,
+                                62.0588,
+                                67.9412,
+                                73.8235,
+                                79.7059,
+                                85.5882,
+                                91.4706,
+                                97.3529,
+                                103.235,
+                                109.118,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "60% 추가 마법 저항력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GalioQ",
+            "name": "전장의 돌풍",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "range": [
+                825
+            ],
+            "summary": "갈리오가 두 개의 돌풍을 발사해 지속 피해를 입히는 거대한 소용돌이를 만듭니다.",
+            "description": "갈리오가 두 개의 돌풍을 발사해 각각 70/105/140/175/210 (+70% 주문력)의 마법 피해를 입힙니다. 두 돌풍이 합쳐지면 소용돌이가 일어나 2초 동안 최대 체력의 8% (+4% / 100 주문력)에 해당하는 마법 피해를 입힙니다.",
+            "details": "정글 몬스터가 대상일 때 최대 200의 피해를 체력 비례 피해로 입힙니다.",
+            "markup": "갈리오가 두 개의 돌풍을 발사해 각각 <magicDamage><number of=\"QMissileDamage\">70/105/140/175/210 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 두 돌풍이 합쳐지면 소용돌이가 일어나 <number of=\"SuperQDuration\">2</number>초 동안 <magicDamage>최대 체력의 <number of=\"PercentSuperQDamageTT\" unit=\"%\">8% (+4% / 100 주문력)</number>에 해당하는 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "돌풍 피해량",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "SuperQBasePercentage": [
+                    2
+                ],
+                "SuperQDuration": [
+                    2
+                ],
+                "SuperQMonsterMaxDamage": [
+                    50
+                ],
+                "TornadoTicks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PercentSuperQDamageTT": {
+                    "text": "8 (+4% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 주문력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "QMissileDamage": {
+                    "text": "70/105/140/175/210 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "SuperQMonsterMaxDamageTotal": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "{85f4c0e9}": {
+                    "text": "2 (+1% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% 주문력",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GalioQMissile",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQMissileR",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQSuper",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 2.1,
+                    "castRange": [
+                        120
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GalioW",
+            "name": "듀란드의 방패",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                275
+            ],
+            "summary": "갈리오가 방어 태세를 갖추며 움직임이 느려집니다. 스킬을 다시 사용하면 근처의 적을 모두 도발하고 피해를 줍니다.",
+            "description": "기본 지속 효과: 갈리오가 12/11/8 (레벨 1/6/11)초 동안 피해를 입지 않으면 8/11/14/17/20% 최대 체력의 마법 피해를 흡수하는 보호막을 얻습니다.\n충전 시작 시: 갈리오가 받는 마법 피해가 25/30/35/40/45% (+4% / 100 주문력) (+1% / 100 추가 체력) (+8% / 100 추가 마법 저항력), 받는 물리 피해가 12.5/15/17.5/20/22.5% (+2% / 100 주문력) (+0.5% / 100 추가 체력) (+4% / 100 추가 마법 저항력) 감소하며 15% 둔화됩니다.\n발사 시: 0.5~1.5초 동안 적 챔피언들을 도발하고 20/30/40/50/60 (+30% 주문력)~60/90/120/150/180 (+90% 주문력)의 마법 피해를 입히며, 피해량 감소 효과가 2초 추가됩니다. 도발 사거리 및 지속시간과 피해량은 충전 시간에 비례합니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 갈리오가 <number of=\"PassiveShieldOOCTimer\">12/11/8 (레벨 1/6/11)</number>초 동안 피해를 입지 않으면 <shield><number of=\"TotalPassiveShield\">8/11/14/17/20% 최대 체력</number>의 마법 피해를 흡수하는 보호막</shield>을 얻습니다.<br><br><charge>충전 시작 시:</charge> 갈리오가 받는 마법 피해가 <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 주문력) (+1% / 100 추가 체력) (+8% / 100 추가 마법 저항력)</number>, 받는 물리 피해가 <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 주문력) (+0.5% / 100 추가 체력) (+4% / 100 추가 마법 저항력)</number> 감소하며 <number of=\"SelfSlowPercent\" unit=\"%\">15%</number> <status>둔화</status>됩니다.<br><br><release>발사 시:</release> <number of=\"CCDurationMin\">0.5</number>~<number of=\"CCDurationMax\">1.5</number>초 동안 적 챔피언들을 <status>도발</status>하고 <magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% 주문력)</number></magicDamage>~<magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% 주문력)</number>의 마법 피해</magicDamage>를 입히며, 피해량 감소 효과가 <number of=\"DRLingerDuration\">2</number>초 추가됩니다. 도발 사거리 및 지속시간과 피해량은 충전 시간에 비례합니다.",
+            "levelUp": [
+                {
+                    "name": "보호막 흡수량 %",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "마법 피해량 감소",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "물리 피해량 감소",
+                    "text": "12.5/15/17.5/20/22.5%"
+                },
+                {
+                    "name": "최대 피해량",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.0004
+                ],
+                "CCDurationMax": [
+                    1.5
+                ],
+                "CCDurationMin": [
+                    0.5
+                ],
+                "DRLingerDuration": [
+                    2
+                ],
+                "DamageReductionBase": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "HpRatio": [
+                    0.0001
+                ],
+                "MRRatio": [
+                    0.0008
+                ],
+                "MaxChargeDuration": [
+                    2
+                ],
+                "MaximumWBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MinimumWBaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "PassiveShieldHealthRatio": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "PhysicalDRPercent": [
+                    0.5
+                ],
+                "SelfSlowPercent": [
+                    15
+                ]
+            },
+            "formulas": {
+                "MagicDamageReduction": {
+                    "text": "25/30/35/40/45% (+4% / 100 주문력) (+1% / 100 추가 체력) (+8% / 100 추가 마법 저항력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 주문력",
+                            "values": [
+                                0.0004
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% / 100 추가 체력",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "8% / 100 추가 마법 저항력",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "MaxTotalDamage": {
+                    "text": "60/90/120/150/180 (+90% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinTotalDamage": {
+                    "text": "20/30/40/50/60 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveShieldOOCTimer": {
+                    "text": "12/11/8 (레벨 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamageReduction": {
+                    "text": "12.5/15/17.5/20/22.5% (+2% / 100 주문력) (+0.5% / 100 추가 체력) (+4% / 100 추가 마법 저항력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2,
+                                0.225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 주문력",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 추가 체력",
+                            "values": [
+                                5e-05
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "4% / 100 추가 마법 저항력",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassiveShield": {
+                    "text": "8/11/14/17/20% 최대 체력",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8/11/14/17/20% 최대 체력",
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{7a7521c1}": {
+                    "text": "2500/3000/3500/4000/4500% (+400% / 100 주문력) (+100% / 100 추가 체력) (+800% / 100 추가 마법 저항력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "400% / 100 주문력",
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "100% / 100 추가 체력",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "800% / 100 추가 마법 저항력",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{c9a870dd}": {
+                    "text": "1250/1500/1750/2000/2250% (+200% / 100 주문력) (+50% / 100 추가 체력) (+400% / 100 추가 마법 저항력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                12.5,
+                                15,
+                                17.5,
+                                20,
+                                22.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% / 100 주문력",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "50% / 100 추가 체력",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "400% / 100 추가 마법 저항력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDurationMax": [
+                            1
+                        ],
+                        "PassiveShieldHealthRatio": [
+                            0.06,
+                            0.07,
+                            0.08,
+                            0.09,
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalPassiveShield": {
+                            "text": "6/7/8/9/10% 최대 체력",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "6/7/8/9/10% 최대 체력",
+                                    "values": [
+                                        0.06,
+                                        0.07,
+                                        0.08,
+                                        0.09,
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 갈리오가 12/11/8 (레벨 1/6/11)초 동안 피해를 입지 않으면 6/7/8/9/10% 최대 체력의 마법 피해를 흡수하는 보호막을 얻습니다.\n충전 시작 시: 갈리오가 받는 마법 피해가 25/30/35/40/45% (+4% / 100 주문력) (+1% / 100 추가 체력) (+8% / 100 추가 마법 저항력), 받는 물리 피해가 12.5/15/17.5/20/22.5% (+2% / 100 주문력) (+0.5% / 100 추가 체력) (+4% / 100 추가 마법 저항력) 감소하며 15% 둔화됩니다.\n발사 시: 0.5~1초 동안 적 챔피언들을 도발하고 20/30/40/50/60 (+30% 주문력)~60/90/120/150/180 (+90% 주문력)의 마법 피해를 입히며, 피해량 감소 효과가 2초 추가됩니다. 도발 사거리 및 지속시간과 피해량은 충전 시간에 비례합니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 갈리오가 <number of=\"PassiveShieldOOCTimer\">12/11/8 (레벨 1/6/11)</number>초 동안 피해를 입지 않으면 <shield><number of=\"TotalPassiveShield\">6/7/8/9/10% 최대 체력</number>의 마법 피해를 흡수하는 보호막</shield>을 얻습니다.<br><br><charge>충전 시작 시:</charge> 갈리오가 받는 마법 피해가 <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 주문력) (+1% / 100 추가 체력) (+8% / 100 추가 마법 저항력)</number>, 받는 물리 피해가 <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 주문력) (+0.5% / 100 추가 체력) (+4% / 100 추가 마법 저항력)</number> 감소하며 <number of=\"SelfSlowPercent\" unit=\"%\">15%</number> <status>둔화</status>됩니다.<br><br><release>발사 시:</release> <number of=\"CCDurationMin\">0.5</number>~<number of=\"CCDurationMax\">1</number>초 동안 적 챔피언들을 <status>도발</status>하고 <magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% 주문력)</number></magicDamage>~<magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% 주문력)</number>의 마법 피해</magicDamage>를 입히며, 피해량 감소 효과가 <number of=\"DRLingerDuration\">2</number>초 추가됩니다. 도발 사거리 및 지속시간과 피해량은 충전 시간에 비례합니다."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                275
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GalioE",
+            "name": "정의의 주먹",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                650
+            ],
+            "summary": "갈리오가 잠시 뒤로 물러났다가 돌진하며 처음으로 충돌한 적 챔피언을 공중으로 띄웁니다.",
+            "description": "갈리오가 전방으로 돌진해 처음 적중한 적 챔피언을 0.75초 동안 공중으로 띄워 올리고 100/135/170/205/240 (+100% 주문력)의 마법 피해를 입힙니다. 돌진 경로에 있는 다른 적은 모두 80/108/136/164/192 (+80% 주문력)의 마법 피해를 입습니다.\n갈리오의 돌진은 지형에 부딪히면 멈춥니다.",
+            "markup": "갈리오가 전방으로 돌진해 처음 적중한 적 챔피언을 <number of=\"KnockupDuration\">0.75</number>초 동안 <status>공중으로 띄워 올리고</status> <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 돌진 경로에 있는 다른 적은 모두 <magicDamage><number of=\"PVEDamage\">80/108/136/164/192 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입습니다.<br><br>갈리오의 돌진은 지형에 부딪히면 멈춥니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "MinRange": [
+                    250
+                ]
+            },
+            "formulas": {
+                "PVEDamage": {
+                    "text": "80/108/136/164/192 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                108,
+                                136,
+                                164,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GalioR",
+            "name": "영웅출현",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "갈리오가 아군이 있는 위치를 착지 지점으로 정해, 해당 지점 주변의 모든 아군에게 마법 보호막을 씌웁니다. 잠시 후 해당 지역에 착지하여 근처의 적을 공중으로 띄웁니다.",
+            "description": "갈리오가 아군 챔피언의 위치를 착지 지점으로 정해, 해당 지점 주변의 모든 아군 챔피언에게 5초 동안 듀란드의 방패 기본 지속 효과 보호막을 씌웁니다. 이후 착지 지점으로 날아갑니다.\n착지 시 0.75초 동안 공중으로 띄워 올리고 150/250/350 (+70% 주문력) (+100% 추가 마법 저항력)의 마법 피해를 입힙니다.",
+            "markup": "갈리오가 아군 챔피언의 위치를 착지 지점으로 정해, 해당 지점 주변의 모든 아군 챔피언에게 <number of=\"TemporaryWShieldDuration\">5</number>초 동안 <spellName>듀란드의 방패</spellName> 기본 지속 효과 <shield>보호막</shield>을 씌웁니다. 이후 착지 지점으로 날아갑니다.<br><br>착지 시 <number of=\"StunDurationOuter\">0.75</number>초 동안 <status>공중으로 띄워 올리고</status> <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% 주문력) (+100% 추가 마법 저항력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "사거리",
+                    "text": "4000/4750/5500"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "180/160/140"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDurationOuter": [
+                    0.75
+                ],
+                "TemporaryWShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% 주문력) (+100% 추가 마법 저항력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "100% 추가 마법 저항력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            300,
+                            450
+                        ],
+                        "StunDurationOuter": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/300/450 (+70% 주문력) (+100% 추가 마법 저항력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        300,
+                                        450
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 주문력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "100% 추가 마법 저항력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "갈리오가 아군 챔피언의 위치를 착지 지점으로 정해, 해당 지점 주변의 모든 아군 챔피언에게 5초 동안 듀란드의 방패 기본 지속 효과 보호막을 씌웁니다. 이후 착지 지점으로 날아갑니다.\n착지 시 1초 동안 공중으로 띄워 올리고 150/300/450 (+70% 주문력) (+100% 추가 마법 저항력)의 마법 피해를 입힙니다.",
+                    "markup": "갈리오가 아군 챔피언의 위치를 착지 지점으로 정해, 해당 지점 주변의 모든 아군 챔피언에게 <number of=\"TemporaryWShieldDuration\">5</number>초 동안 <spellName>듀란드의 방패</spellName> 기본 지속 효과 <shield>보호막</shield>을 씌웁니다. 이후 착지 지점으로 날아갑니다.<br><br>착지 시 <number of=\"StunDurationOuter\">1</number>초 동안 <status>공중으로 띄워 올리고</status> <magicDamage><number of=\"TotalDamage\">150/300/450 (+70% 주문력) (+100% 추가 마법 저항력)</number>의 마법 피해</magicDamage>를 입힙니다."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.75
+            ],
+            "castRange": [
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "전투 마법사",
+        "군중 제어"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02274
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

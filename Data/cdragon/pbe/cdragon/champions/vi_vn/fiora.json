@@ -1,0 +1,838 @@
+{
+    "id": 114,
+    "alias": "Fiora",
+    "name": "Fiora",
+    "title": "Nữ Kiếm Sư",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/114.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FioraPassive",
+            "name": "Vũ Điệu Kiếm Sư",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_p.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "Fiora vạch ra một Điểm Yếu trên Tướng này. Nếu tấn công trúng Điểm Yếu, cô được Hồi Máu và nhận thêm Tốc Độ Di Chuyển.",
+            "description": "Fiora xác định Điểm Yếu trên tướng địch. Tấn công Điểm Yếu bằng Đòn Đánh hoặc Kỹ Năng sẽ gây sát thương chuẩn tương đương 3% (+4% / 100 SMCK cộng thêm) Máu Tối Đa, cho Fiora 30/40/50% Tốc Độ Di Chuyển giảm dần trong 2 giây, hồi phục 35–100 (Cấp độ 1–18) Máu.\nFiora xác định Điểm Yếu mới mỗi 15 giây hoặc sau khi đánh trúng một điểm yếu.",
+            "markup": "Fiora xác định <keywordMajor>Điểm Yếu</keywordMajor> trên tướng địch. Tấn công <keywordMajor>Điểm Yếu</keywordMajor> bằng Đòn Đánh hoặc Kỹ Năng sẽ gây <trueDamage>sát thương chuẩn tương đương <number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">3% (+4% / 100 SMCK cộng thêm)</number> Máu Tối Đa</trueDamage>, cho Fiora <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> Tốc Độ Di Chuyển</speed> giảm dần trong <number of=\"MovementSpeedDuration\">2</number> giây, hồi phục <healing><number of=\"PassiveHealAmount\">35–100 (Cấp độ 1–18)</number> Máu</healing>.<br><br>Fiora xác định <keywordMajor>Điểm Yếu</keywordMajor> mới mỗi 15 giây hoặc sau khi đánh trúng một điểm yếu.",
+            "values": {
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "PassiveDamageADRatio": [
+                    0.0004
+                ],
+                "PassiveDamageBase": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "FioraR:PercentMS": {
+                    "text": "0.3/0.4/0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamageTotal": {
+                    "text": "3% (+4% / 100 SMCK cộng thêm)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 SMCK cộng thêm",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealAmount": {
+                    "text": "35–100 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.8235,
+                                42.6471,
+                                46.4706,
+                                50.2941,
+                                54.1176,
+                                57.9412,
+                                61.7647,
+                                65.5882,
+                                69.4118,
+                                73.2353,
+                                77.0588,
+                                80.8824,
+                                84.7059,
+                                88.5294,
+                                92.3529,
+                                96.1765,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "RDamageTotal": {
+                    "text": "12% (+16% / 100 SMCK cộng thêm)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 SMCK cộng thêm",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveDamageADRatio": [
+                            0.0002
+                        ],
+                        "PassiveDamageBase": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveDamageTotal": {
+                            "text": "2% (+2% / 100 SMCK cộng thêm)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 SMCK cộng thêm",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "RDamageTotal": {
+                            "text": "8% (+8% / 100 SMCK cộng thêm)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 SMCK cộng thêm",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Fiora xác định Điểm Yếu trên tướng địch. Tấn công Điểm Yếu bằng Đòn Đánh hoặc Kỹ Năng sẽ gây sát thương chuẩn tương đương 2% (+2% / 100 SMCK cộng thêm) Máu Tối Đa, cho Fiora 30/40/50% Tốc Độ Di Chuyển giảm dần trong 2 giây, hồi phục 35–100 (Cấp độ 1–18) Máu.\nFiora xác định Điểm Yếu mới mỗi 15 giây hoặc sau khi đánh trúng một điểm yếu.",
+                    "markup": "Fiora xác định <keywordMajor>Điểm Yếu</keywordMajor> trên tướng địch. Tấn công <keywordMajor>Điểm Yếu</keywordMajor> bằng Đòn Đánh hoặc Kỹ Năng sẽ gây <trueDamage>sát thương chuẩn tương đương <number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">2% (+2% / 100 SMCK cộng thêm)</number> Máu Tối Đa</trueDamage>, cho Fiora <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> Tốc Độ Di Chuyển</speed> giảm dần trong <number of=\"MovementSpeedDuration\">2</number> giây, hồi phục <healing><number of=\"PassiveHealAmount\">35–100 (Cấp độ 1–18)</number> Máu</healing>.<br><br>Fiora xác định <keywordMajor>Điểm Yếu</keywordMajor> mới mỗi 15 giây hoặc sau khi đánh trúng một điểm yếu."
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "FioraQ",
+            "name": "Lao Tới",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_q.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Năng Lượng",
+            "summary": "Fiora lao tới trước và chém một kẻ địch gần kề, gây sát thương vật lí và các hiệu ứng trên đòn đánh.",
+            "description": "Fiora lao tới trước và đâm kiếm vào kẻ địch, mắt hoặc công trình gần nhất, gây 70/80/90/100/110 (+90/95/100/105/110% SMCK cộng thêm) sát thương vật lý. Phát đâm này sẽ ưu tiên mục tiêu đang có Điểm Yếu và kẻ địch nó có thể hạ gục.\nNếu Fiora tấn công trúng kẻ địch, Hồi Chiêu của Kỹ Năng này sẽ được giảm đi 50%.",
+            "details": "Phát đâm kiếm áp dụng Hiệu ứng Đòn Đánh.",
+            "markup": "Fiora lao tới trước và đâm kiếm vào kẻ địch, mắt hoặc công trình gần nhất, gây <physicalDamage><number of=\"TotalDamage\">70/80/90/100/110 (+90/95/100/105/110% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>. Phát đâm này sẽ ưu tiên mục tiêu đang có <keywordMajor>Điểm Yếu</keywordMajor> và kẻ địch nó có thể hạ gục.<br><br>Nếu Fiora tấn công trúng kẻ địch, Hồi Chiêu của Kỹ Năng này sẽ được giảm đi <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "Tỉ lệ SMCK cộng thêm",
+                    "text": "90/95/100/105/110%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "CDRefundPercent": [
+                    0.5
+                ],
+                "Damage": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "bADRatio": [
+                    0.9,
+                    0.95,
+                    1,
+                    1.05,
+                    1.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/80/90/100/110 (+90/95/100/105/110% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                80,
+                                90,
+                                100,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90/95/100/105/110% SMCK cộng thêm",
+                            "values": [
+                                0.9,
+                                0.95,
+                                1,
+                                1.05,
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            55,
+                            65,
+                            75,
+                            85,
+                            95
+                        ],
+                        "bADRatio": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/65/75/85/95 (+70/75/80/85/90% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        65,
+                                        75,
+                                        85,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70/75/80/85/90% SMCK cộng thêm",
+                                    "values": [
+                                        0.7,
+                                        0.75,
+                                        0.8,
+                                        0.85,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Fiora lao tới trước và đâm kiếm vào kẻ địch, mắt hoặc công trình gần nhất, gây 55/65/75/85/95 (+70/75/80/85/90% SMCK cộng thêm) sát thương vật lý. Phát đâm này sẽ ưu tiên mục tiêu đang có Điểm Yếu và kẻ địch nó có thể hạ gục.\nNếu Fiora tấn công trúng kẻ địch, Hồi Chiêu của Kỹ Năng này sẽ được giảm đi 50%.",
+                    "markup": "Fiora lao tới trước và đâm kiếm vào kẻ địch, mắt hoặc công trình gần nhất, gây <physicalDamage><number of=\"TotalDamage\">55/65/75/85/95 (+70/75/80/85/90% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>. Phát đâm này sẽ ưu tiên mục tiêu đang có <keywordMajor>Điểm Yếu</keywordMajor> và kẻ địch nó có thể hạ gục.<br><br>Nếu Fiora tấn công trúng kẻ địch, Hồi Chiêu của Kỹ Năng này sẽ được giảm đi <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FioraW",
+            "name": "Phản Đòn",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_w.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Năng Lượng",
+            "range": [
+                750
+            ],
+            "summary": "Fiora chặn lại toàn bộ sát thương và các hiệu ứng khống chế nhận vào trong một khoảng thời gian ngắn, rồi đâm về một hướng. Cú đâm này sẽ làm chậm tướng địch đầu tiên trúng chiêu, hoặc làm choáng chúng nếu như Fiora đã chặn được một hiệu ứng khống chế cứng bằng kĩ năng này.",
+            "description": "Fiora chặn toàn bộ sát thương, các hiệu ứng khống chế và hiệu ứng bất lợi trong 0.75 giây, rồi đâm phản đòn. Phát đâm gây 110/150/190/230/270 (+100% SMPT) sát thương phép lên tướng địch đầu tiên trúng phải và Làm Chậm Tốc Độ Di Chuyển đi 50% và Tốc Độ Đánh đi 25% trong 2 giây. Nếu Fiora chặn được hiệu ứng Bất Động, nhát đâm phản đòn sẽ Làm Choáng kẻ địch thay vì Làm Chậm chúng.",
+            "markup": "Fiora chặn toàn bộ sát thương, các hiệu ứng khống chế và hiệu ứng bất lợi trong <number of=\"ParryDuration\">0.75</number> giây, rồi đâm phản đòn. Phát đâm gây <magicDamage><number of=\"StabDamage\">110/150/190/230/270 (+100% SMPT)</number> sát thương phép</magicDamage> lên tướng địch đầu tiên trúng phải và <status>Làm Chậm</status> <speed>Tốc Độ Di Chuyển</speed> đi <number of=\"MSSlowPercent\" times=\"-100\" unit=\"%\">50%</number> và <attackSpeed>Tốc Độ Đánh</attackSpeed> đi <number of=\"AttackSlowPercent\" times=\"-100\" unit=\"%\">25%</number> trong <number of=\"CCDuration\">2</number> giây. Nếu Fiora chặn được hiệu ứng <status>Bất Động</status>, nhát đâm phản đòn sẽ <status>Làm Choáng</status> kẻ địch thay vì <status>Làm Chậm</status> chúng.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "AttackSlowPercent": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "BigBlockPercent": [
+                    0.15
+                ],
+                "CCDuration": [
+                    2
+                ],
+                "MSSlowPercent": [
+                    -0.5
+                ],
+                "ParryDuration": [
+                    0.75
+                ],
+                "SmallBlockPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "StabDamage": {
+                    "text": "110/150/190/230/270 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FioraWMissile",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                },
+                {
+                    "spell": "FioraWMissile2",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FioraE",
+            "name": "Nhất Kiếm Nhị Dụng",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "range": [
+                425
+            ],
+            "summary": "Fiora được tăng tốc độ đánh cho hai đòn tiếp theo. Đòn đánh đầu tiên sẽ làm chậm mục tiêu, còn đòn đánh thứ hai sẽ gây chí mạng.",
+            "description": "Fiora tăng 50/60/70/80/90% Tốc Độ Đánh cho 2 Đòn Đánh tiếp theo. Đòn Đánh đầu tiên Làm Chậm 30% trong vòng 1 giây. Đòn Đánh thứ hai luôn chí mạng, gây 160/170/180/190/200% sát thương.",
+            "markup": "Fiora tăng <attackSpeed><number of=\"ASPercent\" times=\"100\" unit=\"%\">50/60/70/80/90%</number> Tốc Độ Đánh</attackSpeed> cho 2 Đòn Đánh tiếp theo. Đòn Đánh đầu tiên <status>Làm Chậm</status> <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> trong vòng <number of=\"SlowDuration\">1</number> giây. Đòn Đánh thứ hai luôn chí mạng, gây <physicalDamage><number of=\"AttackTwoPercentTAD\" times=\"100\" unit=\"%\">160/170/180/190/200%</number> sát thương</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương chí mạng",
+                    "text": "160/170/180/190/200%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "50/60/70/80/90%"
+                }
+            ],
+            "values": {
+                "ASPercent": [
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9
+                ],
+                "AttackOnePercentTAD": [
+                    1
+                ],
+                "AttackTwoPercentTAD": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FioraR",
+            "name": "Đại Thử Thách",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                500
+            ],
+            "summary": "Fiora vạch ra cả bốn Điểm Yếu trên một tướng địch và nhận thêm Tốc Độ Di Chuyển khi ở gần chúng. Nếu Fiora phá vỡ cả bốn điểm yếu hoặc nếu kẻ địch bị hạ gục sau khi Fiora tấn công ít nhất một điểm yếu, Fiora và đồng minh trong khu vực sẽ được hồi máu trong vòng vài giây.",
+            "description": "Nội Tại: Vũ Điệu Kiếm Sư Tốc Độ Di Chuyển cộng thêm được tăng thành 30/40/50%.\nKích Hoạt: Fiora vạch ra tất cả 4 Điểm Yếu trên tướng, gây tối đa 12% (+16% / 100 SMCK cộng thêm) sát thương chuẩn theo Máu tối đa và cô nhận được Tốc Độ Di Chuyển cộng thêm từ Vũ Điệu Kiếm Sư khi ở gần mục tiêu.\nNếu Fiora đánh trúng cả 4 Điểm Yếu trong vòng 8 giây hoặc nếu mục tiêu bị hạ gục sau khi cô đã đánh trúng ít nhất 1 Điểm Yếu, Fiora hồi lại 80/105/130 (+70% SMCK cộng thêm) Máu mỗi giây cho các tướng đồng minh xung quanh trong 5 giây.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> <spellName>Vũ Điệu Kiếm Sư</spellName> <speed>Tốc Độ Di Chuyển</speed> cộng thêm được tăng thành <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>Kích Hoạt:</spellActive> Fiora vạch ra tất cả 4 <keywordMajor>Điểm Yếu</keywordMajor> trên tướng, gây tối đa <trueDamage><number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">12% (+16% / 100 SMCK cộng thêm)</number> sát thương chuẩn theo Máu tối đa</trueDamage> và cô nhận được <speed>Tốc Độ Di Chuyển</speed> cộng thêm từ <spellName>Vũ Điệu Kiếm Sư</spellName> khi ở gần mục tiêu.<br><br>Nếu Fiora đánh trúng cả 4 <keywordMajor>Điểm Yếu</keywordMajor> trong vòng <number of=\"MarkDuration\">8</number> giây hoặc nếu mục tiêu bị hạ gục sau khi cô đã đánh trúng ít nhất 1 Điểm Yếu, Fiora hồi lại <healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% SMCK cộng thêm)</number> Máu mỗi giây</healing> cho các tướng đồng minh xung quanh trong <number of=\"HealDuration\">5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "110/90/70"
+                },
+                {
+                    "name": "Tốc độ Di chuyển Kiếm sư",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Hồi Máu mỗi Giây",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "HealDuration": [
+                    5
+                ],
+                "HealDurationExtension": [
+                    1
+                ],
+                "HealPerSecond": [
+                    80,
+                    105,
+                    130
+                ],
+                "HealRingRadius": [
+                    600
+                ],
+                "MSRingRadius": [
+                    500
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinHealDuration": [
+                    0
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PercentMS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "Ratio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "FioraPassive:RDamageTotal": {
+                    "text": "12% (+16% / 100 SMCK cộng thêm)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 SMCK cộng thêm",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                },
+                "HealPerSecondCalc": {
+                    "text": "80/105/130 (+70% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% SMCK cộng thêm",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "FioraPassive:RDamageTotal": {
+                            "text": "8% (+8% / 100 SMCK cộng thêm)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 SMCK cộng thêm",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội Tại: Vũ Điệu Kiếm Sư Tốc Độ Di Chuyển cộng thêm được tăng thành 30/40/50%.\nKích Hoạt: Fiora vạch ra tất cả 4 Điểm Yếu trên tướng, gây tối đa 8% (+8% / 100 SMCK cộng thêm) sát thương chuẩn theo Máu tối đa và cô nhận được Tốc Độ Di Chuyển cộng thêm từ Vũ Điệu Kiếm Sư khi ở gần mục tiêu.\nNếu Fiora đánh trúng cả 4 Điểm Yếu trong vòng 8 giây hoặc nếu mục tiêu bị hạ gục sau khi cô đã đánh trúng ít nhất 1 Điểm Yếu, Fiora hồi lại 80/105/130 (+70% SMCK cộng thêm) Máu mỗi giây cho các tướng đồng minh xung quanh trong 5 giây.",
+                    "markup": "<spellPassive>Nội Tại:</spellPassive> <spellName>Vũ Điệu Kiếm Sư</spellName> <speed>Tốc Độ Di Chuyển</speed> cộng thêm được tăng thành <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>Kích Hoạt:</spellActive> Fiora vạch ra tất cả 4 <keywordMajor>Điểm Yếu</keywordMajor> trên tướng, gây tối đa <trueDamage><number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">8% (+8% / 100 SMCK cộng thêm)</number> sát thương chuẩn theo Máu tối đa</trueDamage> và cô nhận được <speed>Tốc Độ Di Chuyển</speed> cộng thêm từ <spellName>Vũ Điệu Kiếm Sư</spellName> khi ở gần mục tiêu.<br><br>Nếu Fiora đánh trúng cả 4 <keywordMajor>Điểm Yếu</keywordMajor> trong vòng <number of=\"MarkDuration\">8</number> giây hoặc nếu mục tiêu bị hạ gục sau khi cô đã đánh trúng ít nhất 1 Điểm Yếu, Fiora hồi lại <healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% SMCK cộng thêm)</number> Máu mỗi giây</healing> cho các tướng đồng minh xung quanh trong <number of=\"HealDuration\">5</number> giây."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Song Đấu",
+        "Cơ Động"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02277
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

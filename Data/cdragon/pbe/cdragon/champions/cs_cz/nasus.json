@@ -1,0 +1,693 @@
+{
+    "id": 75,
+    "alias": "Nasus",
+    "name": "Nasus",
+    "title": "Strážce písků",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/75.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 34,
+        "armorPerLevel": 4.7,
+        "attackDamage": 67,
+        "attackDamagePerLevel": 4.1,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 109,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 326,
+        "manaPerLevel": 62,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NasusPassive",
+            "name": "Požírač duší",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_passive.png",
+            "ranks": 1,
+            "summary": "Nasus vysává ze svých protivníků duševní energii, čímž získává bonus k léčení útoky.",
+            "description": "Nasus má dodatečných 10/15/20% (Úroveň 1/7/13) k léčení útoky.",
+            "markup": "Nasus má dodatečných <number of=\"LifestealTooltip\" unit=\"%\">10/15/20% (Úroveň 1/7/13)</number> k léčení útoky.",
+            "formulas": {
+                "LifestealTooltip": {
+                    "text": "10/15/20 (Úroveň 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NasusQ",
+            "name": "Vysávající úder",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7.5,
+                6.5,
+                5.5,
+                4.5,
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                255
+            ],
+            "summary": "Nasus udeří nepřítele a způsobí mu poškození. Pokud cíl touto ranou zemře, zvýší se tak síla následujících Vysávajících úderů.",
+            "description": "Nasusův příští útok způsobí 30/50/70/90/110 (+100% ÚP) (+1 za stupeň) bodů fyzického poškození. Pokud tímto útokem nepřítele zabije, trvale tím této schopnosti zvýší poškození o 4 body, v případě šampionů, velkých poskoků a velkých příšer v džungli je tento bonus 10 bodů.",
+            "details": "Tato schopnost po způsobení poškození aktivuje efekty kouzel.\nTato schopnost může způsobit kritický zásah o síle 60/100/140/180/220 (+200% ÚP) (+1 za stupeň) bodů fyzického poškození.",
+            "markup": "Nasusův příští útok způsobí <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% ÚP) (+1 za stupeň)</number> bodů fyzického poškození</physicalDamage>. Pokud tímto útokem nepřítele zabije, trvale tím této schopnosti zvýší poškození o <number of=\"BasicStacks\">4</number> body, v případě šampionů, velkých poskoků a velkých příšer v džungli je tento bonus <number of=\"BigStacks\">10</number> bodů.",
+            "levelUp": [
+                {
+                    "name": "Základní poškození",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "7.5/6.5/5.5/4.5/3.5"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    4
+                ],
+                "BigStacks": [
+                    10
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "BuffDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "60/100/140/180/220 (+200% ÚP) (+1 za stupeň)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 za stupeň",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% ÚP) (+1 za stupeň)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 za stupeň",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "Nasusův příští útok způsobí 30/50/70/90/110 (+100% ÚP) (+1 za stupeň) bodů fyzického poškození. Pokud tímto útokem nepřítele zabije, trvale tím této schopnosti zvýší poškození o 6 body, v případě šampionů, velkých poskoků a velkých příšer v džungli je tento bonus 24 bodů.",
+                    "markup": "Nasusův příští útok způsobí <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% ÚP) (+1 za stupeň)</number> bodů fyzického poškození</physicalDamage>. Pokud tímto útokem nepřítele zabije, trvale tím této schopnosti zvýší poškození o <number of=\"BasicStacks\">6</number> body, v případě šampionů, velkých poskoků a velkých příšer v džungli je tento bonus <number of=\"BigStacks\">24</number> bodů."
+                },
+                "KIWI": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "Nasusův příští útok způsobí 30/50/70/90/110 (+100% ÚP) (+1 za stupeň) bodů fyzického poškození. Pokud tímto útokem nepřítele zabije, trvale tím této schopnosti zvýší poškození o 6 body, v případě šampionů, velkých poskoků a velkých příšer v džungli je tento bonus 24 bodů.",
+                    "markup": "Nasusův příští útok způsobí <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% ÚP) (+1 za stupeň)</number> bodů fyzického poškození</physicalDamage>. Pokud tímto útokem nepřítele zabije, trvale tím této schopnosti zvýší poškození o <number of=\"BasicStacks\">6</number> body, v případě šampionů, velkých poskoků a velkých příšer v džungli je tento bonus <number of=\"BigStacks\">24</number> bodů."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NasusW",
+            "name": "Zchřadnout",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Nasus způsobí, že nepřátelský šampion zestárne. Postupně se mu tak snižuje rychlost pohybu i útoků.",
+            "description": "Nasus nechá vybraného šampiona zestárnout, čímž ho zpomalí o 35%, tato hodnota se během 5 sek. zvyšuje až na 47/59/71/83/95%. Cíli se navíc snižuje rychlost útoků o 75% tohoto zpomalení.",
+            "markup": "Nasus nechá vybraného šampiona zestárnout, čímž ho <status>zpomalí</status> o <number of=\"SlowBase\" unit=\"%\">35%</number>, tato hodnota se během <number of=\"Duration\">5</number> sek. zvyšuje až na <number of=\"MaxSlowTooltipOnly\" unit=\"%\">47/59/71/83/95%</number>. Cíli se navíc snižuje <attackSpeed>rychlost útoků</attackSpeed> o <number of=\"AttackSpeedSlowMult\" times=\"100\" unit=\"%\">75%</number> tohoto <status>zpomalení</status>.",
+            "levelUp": [
+                {
+                    "name": "Maximální zpomalení",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.75
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ],
+                "SlowPerTick": [
+                    3,
+                    6,
+                    9,
+                    12,
+                    15
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NasusE",
+            "name": "Oheň duše",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nasus zažehne na zvolené pozici duševní plamen. Všem nepřátelům, kteří se v něm ocitnou, způsobí poškození a sníží jim hodnotu brnění.",
+            "description": "Nasus zažehne duchovní oheň a způsobí 50/80/110/140/170 (+60% SS) bodů magického poškození. Nepřátelé, kteří se v této oblasti nacházejí, přijdou o 30/35/40/45/50% brnění a během 5 sek. utrpí 50/80/110/140/170 (+60% SS) bodů magického poškození.",
+            "markup": "Nasus zažehne duchovní oheň a způsobí <magicDamage><number of=\"InitialDamage\">50/80/110/140/170 (+60% SS)</number> bodů magického poškození</magicDamage>. Nepřátelé, kteří se v této oblasti nacházejí, přijdou o <scaleArmor><number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> brnění</scaleArmor> a během <number of=\"Duration\">5</number> sek. utrpí <magicDamage><number of=\"TotalDotDamage\">50/80/110/140/170 (+60% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Úvodní poškození",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Poškození za sekundu",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "Míra snížení brnění",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "DamagePerTick": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "Duration": [
+                    5
+                ],
+                "InitialHitDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "50/80/110/140/170 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NasusR",
+            "name": "Rozhněvané písky",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Nasus vyvolá mocnou písečnou bouři, která zbičuje okolní nepřátele. Zatímco bude bouře zuřit, Nasus získá bonus ke zdraví a dosahu útoků, bude způsobovat poškození okolním nepřátelům, má zkrácenou přebíjecí dobu Vysávajícího úderu a obdrží bonus k brnění a odolnosti vůči magii.",
+            "description": "Nasuse na 15 sekund posílí písečná bouře, která mu zvýší maximální hodnotu zdraví o 300/450/600 bodů a hodnoty brnění a odolnosti vůči magii o 40/55/70 bodů.\nBěhem bouře utrpí okolní nepřátelé každou sekundu magické poškození ve výši 3/4/5% (+1% / 100 SS) jejich maximálního zdraví a Vysávající úder má o 50% kratší přebíjecí dobu.",
+            "details": "Bouře může způsobit maximálně 240 bodů poškození za sekundu.",
+            "markup": "Nasuse na 15 sekund posílí písečná bouře, která mu zvýší <healing>maximální hodnotu zdraví o <number of=\"BonusHealth\">300/450/600</number></healing> bodů a hodnoty <scaleArmor>brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR> o <number of=\"InitialResistGain\">40/55/70</number> bodů.<br><br>Během bouře utrpí okolní nepřátelé každou sekundu <magicDamage>magické poškození ve výši <number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 SS)</number> jejich maximálního zdraví</magicDamage> a <spellName>Vysávající úder</spellName> má o <number of=\"QCDR\" times=\"100\" unit=\"%\">50%</number> kratší přebíjecí dobu.",
+            "levelUp": [
+                {
+                    "name": "Bonusové zdraví",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "% maximálního zdraví",
+                    "text": "3/4/5%"
+                },
+                {
+                    "name": "Bonusové brnění a odolnost vůči magii",
+                    "text": "40/55/70"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseAoERadius": [
+                    376
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "Duration": [
+                    15
+                ],
+                "InitialResistGain": [
+                    40,
+                    55,
+                    70
+                ],
+                "MaxDamageCap": [
+                    240
+                ],
+                "MinAoERadius": [
+                    400
+                ],
+                "QCDR": [
+                    0.5
+                ],
+                "SizeIncreasePercent": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 SS",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Odolnost",
+        "Hypertahoun"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01618
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

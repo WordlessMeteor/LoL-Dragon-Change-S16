@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "Yorick",
+    "title": "Mezarcı",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "Habis Ahit",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "Yorick etkin olan her çağrılmış birim başına daha az hasar alır ve normal saldırıları daha fazla hasar verir. Ayrıca Yorick'in hortlakları Yorick'in saldırı gücüne ve canına bağlı olarak güçlenir.",
+            "description": "Yorick'in temel yetenekleri hortlaklar çağırır. Bu hortlaklar 35% SG Saldırı Gücü, 35% azami can Can ve 0/40/90/150 (Seviye 1/6/9/12) İlave Hareket Hızına sahip olur.\nYorick etkin olan her bir hortlak başına %5 daha az hasar alır ve normal saldırıları %5 daha fazla hasar verir.",
+            "details": "Hortlaklar saniyede %20 Azami Can kaybeder.\nHortlaklar alan etkili yeteneklerden %50 Hasar alır.\nHortlaklar yavaşlatma etkilerine karşı bağışıklık kazanır.",
+            "markup": "Yorick'in temel yetenekleri <keywordMajor>hortlaklar</keywordMajor> çağırır. Bu hortlaklar <physicalDamage><number of=\"{6a50b248}\">35% SG</number> Saldırı Gücü</physicalDamage>, <scaleHealth><number of=\"{1b1dbaeb}\">35% azami can</number> Can</scaleHealth> ve <speed><number of=\"{72c6b852}\">0/40/90/150 (Seviye 1/6/9/12)</number> İlave Hareket Hızına</speed> sahip olur.<br><br>Yorick etkin olan her bir <keywordMajor>hortlak</keywordMajor> başına %<number of=\"PassiveDamageReductionPerGhoul\" times=\"100\">5</number> daha az hasar alır ve normal saldırıları %<number of=\"PassiveDamageAmpPerGhoul\" times=\"100\">5</number> daha fazla hasar verir.",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% azami can",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% azami can",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% SG",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (Seviye 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "Savaş Alameti",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Yorick'in bir sonraki saldırısı ilave hasar verir ve fazladan hasar veren ve Yorick'in diğer hortlaklarından daha hızlı hareket eden bir Ruhani Hortlak çağırır. Ruhani Hortlak hayattayken Yorick daha hızlı hareket eder.",
+            "description": "Yorick'in bir sonraki saldırısı 30/60/90/120/150 (+120% SG) Fiziksel Hasar verir ve 5 saniyeliğine bir Ruhani Hortlak çağırır.\nRuhani Hortlaklar 8/16/24/32/40 İlave Saldırı Gücüne ve %15/20/25/30/35 İlave Hareket Hızına sahip olur. Hortlak etkinken Yorick ayrıca %15/20/25/30/35 Hareket Hızı kazanır.",
+            "details": "Kritik vuruşlar 30/60/90/120/150 (+240% SG) Fiziksel Hasar verir.",
+            "markup": "Yorick'in bir sonraki saldırısı <scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% SG)</number> Fiziksel Hasar</scaleAD> verir ve <number of=\"GhoulTime\">5</number> saniyeliğine bir <keywordMajor>Ruhani Hortlak</keywordMajor> çağırır.<br><br><keywordMajor>Ruhani Hortlaklar</keywordMajor> <scaleAD><number of=\"BaseSpectralAD\">8/16/24/32/40</number> İlave Saldırı Gücüne</scaleAD> ve <speed>%<number of=\"MovementSpeed\" times=\"100\">15/20/25/30/35</number> İlave Hareket Hızına</speed> sahip olur. Hortlak etkinken Yorick ayrıca <speed>%<number of=\"MovementSpeed\" times=\"100\">15/20/25/30/35</number> Hareket Hızı</speed> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Ruhani Hortlak'ın Saldırı Gücü",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% SG",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% SG",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% SG",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% SG",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "Veba Alameti",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick şiddetli bir patlamayla ortaya çıkarak hasar veren ve yakınındaki rakipleri yavaşlatan bir Çürüyen Hortlak çağırır. Çürüyen Hortlak yakınındaki rakipleri yavaşlatır.",
+            "description": "Yorick şiddetli bir patlama gerçekleştirerek 60/95/130/165/200 (+100% YG) Büyü Hasarı verir, alandaki rakipleri 1.5 saniyeliğine %20/25/30/35/40 yavaşlatır ve 5 saniyeliğine bir Çürüyen Hortlak çağırır.\nÇürüyen Hortlaklar yakınındaki rakipleri %10/12.5/15/17.5/20 yavaşlatır.",
+            "markup": "Yorick şiddetli bir patlama gerçekleştirerek <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% YG)</number> Büyü Hasarı</magicDamage> verir, alandaki rakipleri <number of=\"ActiveSlowDuration\">1.5</number> saniyeliğine %<number of=\"ActiveSlow\" times=\"100\">20/25/30/35/40</number> <status>yavaşlatır</status> ve <number of=\"GhoulTime\">5</number> saniyeliğine bir <keywordMajor>Çürüyen Hortlak</keywordMajor> çağırır.<br><br><keywordMajor>Çürüyen Hortlaklar</keywordMajor> yakınındaki rakipleri %<number of=\"PersistentSlow\" times=\"100\">10/12.5/15/17.5/20</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "İlk Yavaşlatma",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Sürekli Yavaşlatma",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "Kıtlık Alameti",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick hedefinden can çalar ve verdiği hasar kadar Yorick'i iyileştiren bir Açgözlü Hortlak çağırır.",
+            "description": "Yorick 55/85/115/145/175 (+100% ilave SG) Büyü Hasarı verir ve verdiği hasarın en fazla %40 kadarına eşdeğer miktarda can yeniler. Hedefinin arkasına en fazla 5 saniyeliğine bir Açgözlü Hortlak çağırır.\nAçgözlü Hortlak verdiği hasarın %40 kadarına eşdeğer miktarda Yorick'i iyileştirir. İyileştirme minyonlara karşı yalnızca %50 etkilidir.",
+            "markup": "Yorick <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% ilave SG)</number> Büyü Hasarı</magicDamage> verir ve verdiği hasarın en fazla %<number of=\"HealingPercentage\" times=\"100\">40</number> kadarına eşdeğer miktarda <healing>can yeniler</healing>. Hedefinin arkasına en fazla <number of=\"GhoulTime\">5</number> saniyeliğine bir <keywordMajor>Açgözlü Hortlak</keywordMajor> çağırır.<br><br><keywordMajor>Açgözlü Hortlak</keywordMajor> verdiği hasarın %<number of=\"HealingPercentage\" times=\"100\">40</number> kadarına eşdeğer miktarda Yorick'i iyileştirir. İyileştirme minyonlara karşı yalnızca %<number of=\"MinionHealEffectiveness\" times=\"100\">50</number> etkilidir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "Ölüm Alameti",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Yorick takım arkadaşlarından birinin suretinde bir hayalet çağırır. Takım arkadaşı, hayaleti hayattayken katledilirse hayalet kendini feda ederek onu diriltir ve intikamını alması için ona zaman kazandırır.",
+            "description": "Yorick takım arkadaşının suretinde bir hayalet çağırır. Bu hayalet hedef takım arkadaşının saldırı gücünün %45/60/75 kadarına eşdeğer miktarda hasar verir ve 10 saniye boyunca varlığını korur. Takım arkadaşı, hayaleti hayattayken katledilirse hayalet kendini feda ederek onu 10 saniyeliğine yeniden canlandırır.\nHayalet, Alt tuşuyla birlikte sağ fare düğmesiyle ya da bu yeteneği yeniden kullanarak kontrol edilebilir.",
+            "markup": "Yorick takım arkadaşının suretinde bir hayalet çağırır. Bu hayalet <scaleAD>hedef takım arkadaşının saldırı gücünün %<number of=\"DamagePercent\" times=\"100\">45/60/75</number> kadarına eşdeğer miktarda</scaleAD> hasar verir ve <number of=\"CloneDuration\">10</number> saniye boyunca varlığını korur. Takım arkadaşı, hayaleti hayattayken katledilirse hayalet kendini feda ederek onu <number of=\"ReviveDuration\">10</number> saniyeliğine yeniden canlandırır.<br><br>Hayalet, Alt tuşuyla birlikte sağ fare düğmesiyle ya da bu yeteneği yeniden kullanarak kontrol edilebilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar Yüzdesi",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Yoldaş Çağırma",
+        "Düellocu"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

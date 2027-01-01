@@ -1,0 +1,966 @@
+{
+    "id": 62,
+    "alias": "MonkeyKing",
+    "name": "Wukong",
+    "title": "a majomkirály",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/62.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 175,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 99,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MonkeyKingPassive",
+            "name": "Kőbőr",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingstoneskin.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "summary": "Wukong halmozódó páncélt és maximális életerővel arányos regenerálódást nyer a hősök és szörnyek elleni harcban.",
+            "description": "Wukong 4.5–10 (Szint 1–18) páncélra tesz szert, és 5 másodpercenként visszanyeri a maximális életerejének 0.35%-át. Ezek a bónuszok 5 másodpercig 100%-kal nagyobbak lesznek minden olyan alkalommal, amikor ő vagy az egyik klónja eltalál egy ellenséges hőst vagy egy dzsungelszörnyet egy támadással vagy egy képességgel. A hatás legfeljebb 5 alkalommal halmozódhat.",
+            "markup": "Wukong <scaleArmor><number of=\"BonusArmor\">4.5–10 (Szint 1–18)</number> páncélra</scaleArmor> tesz szert, és 5 másodpercenként <healing>visszanyeri a maximális életerejének <number of=\"HealthPercentPer5\" times=\"100\" unit=\"%\">0.35%</number>-át</healing>. Ezek a bónuszok <number of=\"StackDuration\">5</number> másodpercig <number of=\"StackMultiplier\" times=\"100\" unit=\"%\">100%</number>-kal nagyobbak lesznek minden olyan alkalommal, amikor ő vagy az egyik <keywordMajor>klónja</keywordMajor> eltalál egy ellenséges hőst vagy egy dzsungelszörnyet egy támadással vagy egy képességgel. A hatás legfeljebb <number of=\"MaxStacks\">5</number> alkalommal halmozódhat.",
+            "values": {
+                "CombatDuration": [
+                    3
+                ],
+                "FallOffRate": [
+                    1
+                ],
+                "HealthPercentPer5": [
+                    0.0035
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StackMultiplier": [
+                    1
+                ],
+                "TooltipMaxHealthPercentPer5": [
+                    2.1
+                ],
+                "TooltipMult": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "4.5–10 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4.5,
+                                4.82353,
+                                5.14706,
+                                5.47059,
+                                5.79412,
+                                6.11765,
+                                6.44118,
+                                6.76471,
+                                7.08824,
+                                7.41176,
+                                7.73529,
+                                8.05882,
+                                8.38235,
+                                8.70588,
+                                9.02941,
+                                9.35294,
+                                9.67647,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "TooltipMaxArmor": {
+                    "text": "27–60 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                27,
+                                28.9412,
+                                30.8824,
+                                32.8235,
+                                34.7647,
+                                36.7059,
+                                38.6471,
+                                40.5882,
+                                42.5294,
+                                44.4706,
+                                46.4118,
+                                48.3529,
+                                50.2941,
+                                52.2353,
+                                54.1765,
+                                56.1176,
+                                58.0588,
+                                60
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MonkeyKingDoubleAttack",
+            "name": "Fejbecsapás",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingcrushingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "summary": "Wukong következő támadása támadási hatótávot nyer, bónusz fizikai sebzést okoz, és csökkenti a célpont páncélját néhány másodperc erejéig.",
+            "description": "Wukong és a klón következő támadásának hatótávja 135/145/155/165/175 egységgel nagyobb, további 20/45/70/95/120 (+50% bónusz sebzés) fizikai sebzést okoz, és a célpont páncélját 3 másodpercig 10/15/20/25/30%-kal csökkenti.\nA képesség töltési ideje 0.5 másodperccel csökken, valahányszor Wukong vagy egy klónjának támadása vagy varázslata eltalál egy ellenfelet.\nEz a képesség sebzés esetén aktiválja a varázslati hatásokat.",
+            "markup": "Wukong és a <keywordMajor>klón</keywordMajor> következő támadásának hatótávja <number of=\"AttackRangeBonus\">135/145/155/165/175</number> egységgel nagyobb, további <physicalDamage><number of=\"BonusDamageTT\">20/45/70/95/120 (+50% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és a célpont páncélját <number of=\"ShredDuration\">3</number> másodpercig <scaleArmor><number of=\"ArmorShredPercent\" times=\"100\" unit=\"%\">10/15/20/25/30%</number>-kal</scaleArmor> csökkenti.<br><br>A képesség töltési ideje <number of=\"CooldownDecrease\">0.5</number> másodperccel csökken, valahányszor Wukong vagy egy <keywordMajor>klónjának</keywordMajor> támadása vagy varázslata eltalál egy ellenfelet.<br><br><rules>Ez a képesség sebzés esetén aktiválja a varázslati hatásokat.</rules>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Páncélcsökkentés %",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Hatótáv",
+                    "text": "135/145/155/165/175"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "ArmorShredPercent": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "AttackRangeBonus": [
+                    135,
+                    145,
+                    155,
+                    165,
+                    175
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "CooldownDecrease": [
+                    0.5
+                ],
+                "ShredDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "BonusDamageTT": {
+                    "text": "20/45/70/95/120 (+50% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bónusz sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+50% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bónusz sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.35
+                        ],
+                        "BaseDamage": [
+                            10,
+                            30,
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTT": {
+                            "text": "10/30/50/70/90 (+35% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        30,
+                                        50,
+                                        70,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% bónusz sebzés",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "10/30/50/70/90 (+35% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        30,
+                                        50,
+                                        70,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% bónusz sebzés",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Wukong és a klón következő támadásának hatótávja 135/145/155/165/175 egységgel nagyobb, további 10/30/50/70/90 (+35% bónusz sebzés) fizikai sebzést okoz, és a célpont páncélját 3 másodpercig 10/15/20/25/30%-kal csökkenti.\nA képesség töltési ideje 0.5 másodperccel csökken, valahányszor Wukong vagy egy klónjának támadása vagy varázslata eltalál egy ellenfelet.\nEz a képesség sebzés esetén aktiválja a varázslati hatásokat.",
+                    "markup": "Wukong és a <keywordMajor>klón</keywordMajor> következő támadásának hatótávja <number of=\"AttackRangeBonus\">135/145/155/165/175</number> egységgel nagyobb, további <physicalDamage><number of=\"BonusDamageTT\">10/30/50/70/90 (+35% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és a célpont páncélját <number of=\"ShredDuration\">3</number> másodpercig <scaleArmor><number of=\"ArmorShredPercent\" times=\"100\" unit=\"%\">10/15/20/25/30%</number>-kal</scaleArmor> csökkenti.<br><br>A képesség töltési ideje <number of=\"CooldownDecrease\">0.5</number> másodperccel csökken, valahányszor Wukong vagy egy <keywordMajor>klónjának</keywordMajor> támadása vagy varázslata eltalál egy ellenfelet.<br><br><rules>Ez a képesség sebzés esetén aktiválja a varázslati hatásokat.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MonkeyKingDecoy",
+            "name": "Harcos trükkmester",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingdecoy.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 Mana",
+            "range": [
+                275
+            ],
+            "summary": "Wukong láthatatlanná válik, a kijelölt irányba siet, és egy klónt hagy hátra, amely megtámadja a közelében lévő ellenfeleket.",
+            "description": "Wukong előretör és 1 másodpercig lopakodik, valamint hátrahagy egy mozdulatlan klónt, amely 4 másodpercig marad aktív.\nA klón azokat a közeli ellenfeleket támadja, akiket Wukong nemrég megsebzett, és utánozza a végső képességét, a hős normál sebzésének 35/40/45/50/55%-át okozva vele.",
+            "details": "A lopakodó egységeket csak tornyok vagy az igazlátás fedheti fel.",
+            "markup": "Wukong előretör és <number of=\"StealthDuration\">1</number> másodpercig <keywordStealth>lopakodik</keywordStealth>, valamint hátrahagy egy mozdulatlan <keywordMajor>klónt</keywordMajor>, amely <number of=\"CloneDuration\">4</number> másodpercig marad aktív.<br><br>A <keywordMajor>klón</keywordMajor> azokat a közeli ellenfeleket támadja, akiket Wukong nemrég megsebzett, és utánozza a végső képességét, a hős normál sebzésének <number of=\"CloneDamageMod\" times=\"100\" unit=\"%\">35/40/45/50/55%</number>-át okozva vele.",
+            "levelUp": [
+                {
+                    "name": "Sebzés (%)",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/55/50/45/40"
+                }
+            ],
+            "values": {
+                "CloneDamageMod": [
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55
+                ],
+                "CloneDuration": [
+                    4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MinRange": [
+                    100
+                ],
+                "RangeClamp": [
+                    300
+                ],
+                "StealthDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                275
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MonkeyKingNimbus",
+            "name": "Zivatar-ütés",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingnimbusstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.25,
+                8.5,
+                7.75,
+                7
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Wukong ráront a célpontjára, és saját megidézett képmásait a közelben tartózkodó ellenfelek megtámadására utasítja. Az eltalált ellenfelek sebzést szenvednek el.",
+            "description": "Wukong ráront a célpontjára, és klónokat küld ki, amelyek szintén rárontanak legfeljebb 2 további közeli ellenfélre. Az eltalált áldozatok 80/120/160/200/240 (+100% varázserő) varázssebzést szenvednek el. Wukong és a klónja 40/45/50/55/60% támadási sebességet nyer 5 másodpercre.",
+            "markup": "Wukong ráront a célpontjára, és <keywordMajor>klónokat</keywordMajor> küld ki, amelyek szintén rárontanak legfeljebb <number of=\"ExtraTargets\">2</number> további közeli ellenfélre. Az eltalált áldozatok <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+100% varázserő)</number> varázssebzést</magicDamage> szenvednek el. Wukong és a <keywordMajor>klónja</keywordMajor> <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> támadási sebességet</attackSpeed> nyer <number of=\"AttackSpeedDuration\">5</number> másodpercre.<br><br>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Támadási sebesség",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9.25/8.5/7.75/7"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "EndPointOffsetDistance": [
+                    75
+                ],
+                "ExtraTargetRange": [
+                    700
+                ],
+                "ExtraTargets": [
+                    2
+                ],
+                "MonsterDamageRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageMonsters": {
+                    "text": "80/120/160/200/240 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.2,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MonkeyKingSpinToWin",
+            "name": "Ciklon",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingcyclone.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                120,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                315
+            ],
+            "summary": "Wukong meghosszabbítja és megpörgeti a botját, amitől megnő a mozgási sebessége.\nAz eltalált ellenfelek sebzést szenvednek el és Wukong a levegőbe löki őket.",
+            "description": "Wukong 20% mozgási sebességet nyer, és megpörgeti a botját, 0.6 másodpercre fellökve a közeli ellenfeleket, és 275% sebzés plusz a célpont maximális életerejének 8/12/16%-ával megegyező fizikai sebzést okoz nekik 2 másodperc alatt.\nA képesség 8 másodpercen belül újraaktiválható, mielőtt elkezdődne töltődni.",
+            "details": "A dzsungelszörnyek ellen maximálisan 400/800/1200 (Szint 1/11/16) sebzés érhető el 2 másodperc alatt.",
+            "markup": "Wukong <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">20%</number> mozgási sebességet</speed> nyer, és megpörgeti a botját, <number of=\"KnockupDuration\">0.6</number> másodpercre <status>fellökve</status> a közeli ellenfeleket, és <physicalDamage><number of=\"TotalDamageTT\">275% sebzés</number> plusz a célpont maximális életerejének <number of=\"PercentHPDamageTT\" times=\"100\" unit=\"%\">8/12/16%</number>-ával megegyező fizikai sebzést</physicalDamage> okoz nekik <number of=\"SpinDuration\">2</number> másodperc alatt.<br><br>A képesség <number of=\"RecastWindow\">8</number> másodpercen belül újraaktiválható, mielőtt elkezdődne töltődni.",
+            "levelUp": [
+                {
+                    "name": "Max. életerővel arányos sebzés",
+                    "text": "8/12/16%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "130/120/110"
+                }
+            ],
+            "values": {
+                "ADRatioPerSecond": [
+                    1.375
+                ],
+                "BasePercentMaxHPDmgPerSec": [
+                    0.04,
+                    0.06,
+                    0.08
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "LockoutTimeBetweenCasts": [
+                    1
+                ],
+                "MoveSpeed": [
+                    0.2
+                ],
+                "RecastWindow": [
+                    8
+                ],
+                "SecondsPerTick": [
+                    0.25
+                ],
+                "SpinDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "DamagePerSecondTotal": {
+                    "text": "137.5% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "137.5% sebzés",
+                            "values": [
+                                1.375
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "200/400/600 (Szint 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                600,
+                                600,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCapTT": {
+                    "text": "400/800/1200 (Szint 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                1200,
+                                1200,
+                                1200
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamageTT": {
+                    "text": "8/12/16%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.12,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "275% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "275% sebzés",
+                            "values": [
+                                2.75
+                            ]
+                        }
+                    ]
+                },
+                "{26c20668}": {
+                    "text": "4/6/8%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatioPerSecond": [
+                            1.1
+                        ],
+                        "BasePercentMaxHPDmgPerSec": [
+                            0.03,
+                            0.045,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecondTotal": {
+                            "text": "110% sebzés",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "110% sebzés",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHPDamageTT": {
+                            "text": "6/9/12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06,
+                                        0.09,
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTT": {
+                            "text": "220% sebzés",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "220% sebzés",
+                                    "values": [
+                                        2.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{26c20668}": {
+                            "text": "3/4.5/6%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.045,
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Wukong 20% mozgási sebességet nyer, és megpörgeti a botját, 0.6 másodpercre fellökve a közeli ellenfeleket, és 220% sebzés plusz a célpont maximális életerejének 6/9/12%-ával megegyező fizikai sebzést okoz nekik 2 másodperc alatt.\nA képesség 8 másodpercen belül újraaktiválható, mielőtt elkezdődne töltődni.",
+                    "markup": "Wukong <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">20%</number> mozgási sebességet</speed> nyer, és megpörgeti a botját, <number of=\"KnockupDuration\">0.6</number> másodpercre <status>fellökve</status> a közeli ellenfeleket, és <physicalDamage><number of=\"TotalDamageTT\">220% sebzés</number> plusz a célpont maximális életerejének <number of=\"PercentHPDamageTT\" times=\"100\" unit=\"%\">6/9/12%</number>-ával megegyező fizikai sebzést</physicalDamage> okoz nekik <number of=\"SpinDuration\">2</number> másodperc alatt.<br><br>A képesség <number of=\"RecastWindow\">8</number> másodpercen belül újraaktiválható, mielőtt elkezdődne töltődni."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                315
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Lerohanó",
+        "Területre ható képesség"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03213
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MonkeyKingBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "MonkeyKingCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MonkeyKingBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,762 @@
+{
+    "id": 60111,
+    "alias": "Jade_Nautilus",
+    "name": "Nautilus",
+    "title": "Khổng Lồ Biển Sâu",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60111.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 55.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 86,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 50,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NautilusPassive",
+            "name": "Mỏ Neo Ngàn Cân",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "Các đòn đánh thường của Nautilus gây thêm sát thương vật lý và khiến mục tiêu bị bất động. Hiệu ứng này không thể xảy ra trên cùng một mục tiêu trong một quãng thời gian ngắn.",
+            "description": "Đòn Đánh đầu tiên của Nautilus lên một mục tiêu gây thêm 8–110 (Cấp độ 1–18) sát thương vật lý và Trói Chân chúng trong 0.5/0.75/1 (Cấp độ 1/7/13) giây.\nThời gian Hồi Chiêu của hiệu ứng này là 9.75 giây.",
+            "markup": "Đòn Đánh đầu tiên của Nautilus lên một mục tiêu gây thêm <physicalDamage><number of=\"BonusDamage\">8–110 (Cấp độ 1–18)</number> sát thương vật lý</physicalDamage> và <status>Trói Chân</status> chúng trong <number of=\"RootDuration\">0.5/0.75/1 (Cấp độ 1/7/13)</number> giây.<br><br>Thời gian Hồi Chiêu của hiệu ứng này là <number of=\"PerTargetCD\">9.75</number> giây.",
+            "formulas": {
+                "BonusDamage": {
+                    "text": "8–110 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110
+                            ]
+                        }
+                    ]
+                },
+                "PerTargetCD": {
+                    "text": "9.75",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.5/0.75/1 (Cấp độ 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NautilusQ",
+            "name": "Phóng Mỏ Neo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Năng Lượng",
+            "range": [
+                1150
+            ],
+            "summary": "Nautilus ném mỏ neo về phía trước. Nếu trúng một tướng, hắn sẽ kéo cả bản thân và đối thủ lại gần nhau. Nếu trúng địa hình, Nautilus sẽ kéo bản thân đến mỏ neo và hồi chiêu của Phóng Mỏ Neo được giảm xuống.",
+            "description": "Nautilus ném mỏ neo về phía trước. Nếu trúng kẻ địch, Nautilus kéo bản thân lẫn mục tiêu lại gần nhau đồng thời gây 60/105/150/195/240 (+75% SMPT) sát thương phép và Làm Choáng nạn nhân trong thoáng chốc.\nNếu trúng địa hình, kéo Nautilus về phía trước và giảm hồi chiêu của kĩ năng này đi 50%.",
+            "markup": "Nautilus ném mỏ neo về phía trước. Nếu trúng kẻ địch, Nautilus kéo bản thân lẫn mục tiêu lại gần nhau đồng thời gây <magicDamage><number of=\"QDamageCalc\">60/105/150/195/240 (+75% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Choáng</status> nạn nhân trong thoáng chốc.<br><br>Nếu trúng địa hình, <status>kéo</status> Nautilus về phía trước và giảm hồi chiêu của kĩ năng này đi <number of=\"TerrainCDR\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "60/105/150/195/240 (+75% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SMPT",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusQ_Missile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NautilusW",
+            "name": "Cơn Giận Của Người Khổng Lồ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "range": [
+                350
+            ],
+            "summary": "Nautilus nhận một Lá chắn tạm thời. Khi còn tồn tại, Đòn đánh của Nautilus sẽ gây sát thương theo thời gian lên mục tiêu và cả những kẻ địch xung quanh.",
+            "description": "Nautilus bao quanh mình bằng năng lượng hắc ám, cho hắn 100/150/200/250/300 (+15% Máu cộng thêm) Lá Chắn trong 10 giây.\nKhi Lá Chắn còn tồn tại, Đòn Đánh của Nautilus gây 40/65/90/115/140 (+40% SMPT) sát thương phép trong vòng 2 giây lên mục tiêu và kẻ địch xung quanh.",
+            "markup": "Nautilus bao quanh mình bằng năng lượng hắc ám, cho hắn <shield><number of=\"ShieldCalc\">100/150/200/250/300 (+15% Máu cộng thêm)</number> Lá Chắn</shield> trong <number of=\"ShieldDuration\">10</number> giây.<br><br>Khi <shield>Lá Chắn</shield> còn tồn tại, Đòn Đánh của Nautilus gây <magicDamage><number of=\"DotDamageCalc\">40/65/90/115/140 (+40% SMPT)</number> sát thương phép</magicDamage> trong vòng <number of=\"DotDuration\">2</number> giây lên mục tiêu và kẻ địch xung quanh.",
+            "levelUp": [
+                {
+                    "name": "Giá trị lá chắn",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Sát Thương Phép",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "ShieldBase": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "ShieldDuration": [
+                    10
+                ],
+                "ShieldHealthRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "40/65/90/115/140 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "100/150/200/250/300 (+15% Máu cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% Máu cộng thêm",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NautilusE",
+            "name": "Thủy Triều Dữ Dội",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Năng Lượng",
+            "range": [
+                550
+            ],
+            "summary": "Nautilus nện mạnh xuống mặt đất, tạo ra 3 vụ nổ liên tiếp quanh hắn. Mỗi vụ nổ sẽ gây sát thương và làm chậm kẻ địch.",
+            "description": "Nautilus đập xuống đất, tạo ra ba vụ nổ, mỗi vụ gây 60/100/140/180/220 (+50% SMPT) sát thương phép và Làm Chậm kẻ địch 30/35/40/45/50%, giảm dần trong 2 giây. Một đơn vị có thể bị trúng nhiều vụ nổ, nhưng chỉ chịu 30/50/70/90/110 (+25% SMPT) sát thương từ các vụ nổ sau.",
+            "markup": "Nautilus đập xuống đất, tạo ra ba vụ nổ, mỗi vụ gây <magicDamage><number of=\"DamageCalc\">60/100/140/180/220 (+50% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>, giảm dần trong <number of=\"SlowDuration\">2</number> giây. Một đơn vị có thể bị trúng nhiều vụ nổ, nhưng chỉ chịu <magicDamage><number of=\"{df5a5e5b}\">30/50/70/90/110 (+25% SMPT)</number> sát thương</magicDamage> từ các vụ nổ sau.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/100/140/180/220 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "50% SMPT",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{df5a5e5b}": {
+                    "text": "30/50/70/90/110 (+25% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SMPT",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusE_Splash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NautilusR",
+            "name": "Thủy Lôi Tầm Nhiệt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                825
+            ],
+            "summary": "Nautilus bắn ra một cơn sóng chấn động xuống mặt đất đuổi theo kẻ địch. Cơn sóng này sẽ phá nát mặt đất phía trên, hất văng kẻ địch lên trời. Khi đuổi kịp đối phương, cơn sóng bùng nổ, hất mục tiêu lên không và làm choáng chúng.",
+            "description": "Nautilus phóng ra sóng chấn động đuổi theo một tướng địch, gây 200/325/450 (+80% SMPT) sát thương phép, Hất Tung và Làm Choáng mục tiêu trong 1/1.5/2 giây. Những kẻ địch khác trúng sóng chấn động cũng sẽ bị Hất Tung, Làm Choáng và nhận 125/175/225 (+40% SMPT) sát thương phép.",
+            "markup": "Nautilus phóng ra sóng chấn động đuổi theo một tướng địch, gây <magicDamage><number of=\"PrimaryTargetDamage\">200/325/450 (+80% SMPT)</number> sát thương phép</magicDamage>, <status>Hất Tung</status> và <status>Làm Choáng</status> mục tiêu trong <number of=\"StunDuration\">1/1.5/2</number> giây. Những kẻ địch khác trúng sóng chấn động cũng sẽ bị <status>Hất Tung</status>, <status>Làm Choáng</status> và nhận <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Kích Nổ",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Thời Gian Choáng",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Sát thương khi đi qua",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "200/325/450 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Khởi Đầu Giao Tranh",
+        "Khống Chế"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

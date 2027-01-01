@@ -1,0 +1,688 @@
+{
+    "id": 59,
+    "alias": "JarvanIV",
+    "name": "Jarvan IV",
+    "title": "el Ejemplo de Demacia",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/59.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 104,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 55,
+        "manaRegen": 1.3,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JarvanIVMartialCadence",
+            "name": "Cadencia Marcial",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivp.png",
+            "ranks": 1,
+            "summary": "El primer ataque básico de Jarvan a un enemigo inflige daño físico adicional según su vida actual. Este efecto no puede aplicarse de nuevo al mismo objetivo durante unos segundos.",
+            "description": "Los ataques de Jarvan infligen un 8% de la Vida actual como daño físico adicional. Este efecto tiene 6/5/4/3 (Nivel 1/6/11/16) seg de Enfriamiento por objetivo.",
+            "details": "Inflige un mínimo de 20 y un máximo de 400 de daño contra unidades que no sean campeones.",
+            "markup": "Los ataques de Jarvan infligen un <physicalDamage><number of=\"TooltipCurrentHealthDamage\" times=\"100\" unit=\"%\">8%</number> de la Vida actual como daño físico</physicalDamage> adicional. Este efecto tiene <number of=\"TooltipCooldown\">6/5/4/3 (Nivel 1/6/11/16)</number> seg de Enfriamiento por objetivo.",
+            "values": {
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ],
+                "TooltipCurrentHealthDamage": [
+                    0.08
+                ]
+            },
+            "formulas": {
+                "TooltipCooldown": {
+                    "text": "6/5/4/3 (Nivel 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "JarvanIVDragonStrike",
+            "name": "Golpe Dragón",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Maná",
+            "range": [
+                770
+            ],
+            "summary": "Jarvan IV extiende su lanza, lo que causa daño físico y reduce la armadura de los enemigos situados en su camino. Además, Jarvan se desplaza hacia el Estandarte Demaciano y derriba a los enemigos que encuentre.",
+            "description": "Jarvan extiende la lanza, lo que inflige 90/130/170/210/250 (+145% DA adicional) de daño físico al objetivo y le quita un 10/14/18/22/26% de Armadura durante 3 seg.\nSi la lanza toca el Estandarte Demaciano, Jarvan se desplaza hacia él y lanza por el aire a quienes se crucen en su camino durante 0.75 seg.",
+            "details": "Jarvan puede desplazarse incluso si está inmovilizado.",
+            "markup": "Jarvan extiende la lanza, lo que inflige <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+145% DA adicional)</number> de daño físico</physicalDamage> al objetivo y le quita un <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> de Armadura</scaleArmor> durante 3 seg.<br><br>Si la lanza toca el <spellName>Estandarte Demaciano</spellName>, Jarvan se desplaza hacia él y <status>lanza por el aire</status> a quienes se crucen en su camino durante 0.75 seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Reducción de armadura",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseARShred": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+145% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "145% DA adicional",
+                            "values": [
+                                1.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+145% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "145% DA adicional",
+                                    "values": [
+                                        1.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jarvan extiende la lanza, lo que inflige 70/110/150/190/230 (+145% DA adicional) de daño físico al objetivo y le quita un 10/14/18/22/26% de Armadura durante 3 seg.\nSi la lanza toca el Estandarte Demaciano, Jarvan se desplaza hacia él y lanza por el aire a quienes se crucen en su camino durante 0.75 seg.",
+                    "markup": "Jarvan extiende la lanza, lo que inflige <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+145% DA adicional)</number> de daño físico</physicalDamage> al objetivo y le quita un <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> de Armadura</scaleArmor> durante 3 seg.<br><br>Si la lanza toca el <spellName>Estandarte Demaciano</spellName>, Jarvan se desplaza hacia él y <status>lanza por el aire</status> a quienes se crucen en su camino durante 0.75 seg."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JarvanIVGoldenAegis",
+            "name": "Égida Dorada",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Maná",
+            "range": [
+                625
+            ],
+            "summary": "Jarvan IV invoca a los antiguos reyes de Demacia para que le protejan de todo posible daño y ralenticen a los enemigos que le rodeen.",
+            "description": "Jarvan invoca una égida que ralentiza a los enemigos cercanos un 15/20/25/30/35% durante 2 seg. Además, obtiene un escudo que absorbe 60/80/100/120/140 (+70% DA adicional) de daño, cuyo efecto aumenta en 1.3% vida máxima por cada campeón enemigo impactado.",
+            "markup": "Jarvan invoca una égida que <status>ralentiza</status> a los enemigos cercanos un <number of=\"BaseSlowAmount\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> durante 2 seg. Además, obtiene un <shield>escudo que absorbe <number of=\"TotalShield\">60/80/100/120/140 (+70% DA adicional)</number> de daño</shield>, cuyo efecto aumenta en <shield><number of=\"BonusShield\">1.3% vida máxima</number></shield> por cada campeón enemigo impactado.",
+            "levelUp": [
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseSlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "BonusShield": {
+                    "text": "1.3% vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1.3% vida máxima",
+                            "values": [
+                                0.013
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/80/100/120/140 (+70% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% DA adicional",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JarvanIVDemacianStandard",
+            "name": "Estandarte Demaciano",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Maná",
+            "range": [
+                860
+            ],
+            "summary": "Gracias al orgullo de Demacia, Jarvan IV goza, de forma pasiva, de una bonificación de Velocidad de Ataque. Al activar Estandarte Demaciano, Jarvan IV puede colocar una bandera de Demacia que inflige Daño Mágico al impacto y otorga Velocidad de Ataque a los campeones aliados cercanos.",
+            "description": "Pasiva: Jarvan obtiene un 20/22.5/25/27.5/30% de Velocidad de Ataque.\nActiva: Jarvan clava un estandarte en el suelo, lo que inflige 80/120/160/200/240 (+80% PH) de daño mágico a los enemigos y otorga un 20/22.5/25/27.5/30% de Velocidad de Ataque a los aliados cercanos al estandarte durante 8 seg.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Jarvan obtiene un <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> de Velocidad de Ataque</attackSpeed>.<br><br><spellActive>Activa:</spellActive> Jarvan clava un estandarte en el suelo, lo que inflige <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% PH)</number> de daño mágico</magicDamage> a los enemigos y otorga un <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> de Velocidad de Ataque</attackSpeed> a los aliados cercanos al estandarte durante 8 seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Velocidad de Ataque pasiva",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Velocidad de Ataque activa",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseAuraAS": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "EBehindJarvanCheck": [
+                    400
+                ],
+                "EDashSpeed": [
+                    1400
+                ],
+                "EKnockUpAoE": [
+                    180
+                ],
+                "PermanentAttackSpeed": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+140% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% PH",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Jarvan obtiene un 20/22.5/25/27.5/30% de Velocidad de Ataque.\nActiva: Jarvan clava un estandarte en el suelo, lo que inflige 80/120/160/200/240 (+140% PH) de daño mágico a los enemigos y otorga un 20/22.5/25/27.5/30% de Velocidad de Ataque a los aliados cercanos al estandarte durante 8 seg.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Jarvan obtiene un <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> de Velocidad de Ataque</attackSpeed>.<br><br><spellActive>Activa:</spellActive> Jarvan clava un estandarte en el suelo, lo que inflige <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+140% PH)</number> de daño mágico</magicDamage> a los enemigos y otorga un <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> de Velocidad de Ataque</attackSpeed> a los aliados cercanos al estandarte durante 8 seg."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JarvanIVCataclysm",
+            "name": "Cataclismo",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                650
+            ],
+            "summary": "Jarvan IV salta heroicamente al combate y cae sobre un objetivo con tal fuerza que transforma el terreno a su alrededor para crear una arena. Los enemigos cercanos reciben daño al momento del impacto.",
+            "description": "Jarvan salta heroicamente hacia un campeón enemigo, lo que le inflige 200/325/450 (+180% DA adicional) de daño físico y a los enemigos que lo rodean, y crea una arena con terreno infranqueable a su alrededor durante 3.5 seg.\nJarvan puede volver a lanzar esta habilidad para derrumbar el terreno.",
+            "markup": "Jarvan salta heroicamente hacia un campeón enemigo, lo que le inflige <physicalDamage><number of=\"DamageCalc\">200/325/450 (+180% DA adicional)</number> de daño físico</physicalDamage> y a los enemigos que lo rodean, y crea una arena con terreno infranqueable a su alrededor durante <number of=\"WallDuration\">3.5</number> seg.<br><br>Jarvan puede <recast>volver a lanzar</recast> esta habilidad para derrumbar el terreno.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+180% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% DA adicional",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Ataque bajo torre",
+        "Control de masas"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

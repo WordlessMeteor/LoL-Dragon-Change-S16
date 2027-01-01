@@ -1,0 +1,1414 @@
+{
+    "id": 350,
+    "alias": "Yuumi",
+    "name": "Yuumi",
+    "title": "la Gata Mágica",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/350.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 425,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 69,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 25,
+        "magicResistPerLevel": 1.1,
+        "mana": 440,
+        "manaPerLevel": 45,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YuumiP",
+            "name": "Amistad felina",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip2.png",
+            "ranks": 1,
+            "summary": "De vez en cuando, al golpear a un campeón con un ataque básico o una habilidad, Yuumi recupera vida para ella y el aliado al que está vinculada.\nMientras está vinculada, Yuumi crea un vínculo especial con sus aliados. El aliado con el vínculo más estrecho mejora las habilidades de Yuumi cuando esta se vincula.",
+            "description": "Cuando los ataques y habilidades de Yuumi golpean a campeones, se cura 20–110 (Nivel 1–18) (+30% PH) de vida. Si Yuumi se vincula a un aliado antes de 4 s, también lo cura. Este efecto tiene 20–3 (Nivel 1–18) s de enfriamiento.\nMientras está vinculada, Yuumi mejora la amistad con su aliado cada vez que matan a un campeón o súbdito. El aliado con más amistad se convierte en su mejor amigui y otorga efectos adicionales a las habilidades de Yuumi mientras está vinculada a dicho aliado.\nLa curación se activará automáticamente si Yuumi ya está vinculada a un aliado.",
+            "markup": "Cuando los ataques y habilidades de Yuumi golpean a campeones, se cura <healing><health><number of=\"HealAmount\">20–110 (Nivel 1–18) (+30% PH)</number> de vida</health></healing>. Si Yuumi <keywordMajor>se vincula</keywordMajor> a un aliado antes de <number of=\"HealDelayTime\">4</number> s, también lo <heal>cura</heal>. Este efecto tiene <number of=\"PassiveCooldown\">20–3 (Nivel 1–18)</number> s de enfriamiento.<br><br>Mientras está <keywordMajor>vinculada</keywordMajor>, Yuumi mejora la <keywordMajor>amistad</keywordMajor> con su aliado cada vez que matan a un campeón o súbdito. El aliado con más <keywordMajor>amistad</keywordMajor> se convierte en su <keywordMajor>mejor amigui</keywordMajor> y otorga efectos adicionales a las habilidades de Yuumi mientras está <keywordMajor>vinculada</keywordMajor> a dicho aliado. <br><br><rules>La curación se activará automáticamente si Yuumi ya está vinculada a un aliado.</rules>",
+            "values": {
+                "HealDelayTime": [
+                    4
+                ],
+                "MinionKillCompanionship": [
+                    2
+                ],
+                "PityTimer": [
+                    6
+                ],
+                "TakedownCompanionship": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "20–110 (Nivel 1–18) (+30% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                25.2941,
+                                30.5882,
+                                35.8824,
+                                41.1765,
+                                46.4706,
+                                51.7647,
+                                57.0588,
+                                62.3529,
+                                67.6471,
+                                72.9412,
+                                78.2353,
+                                83.5294,
+                                88.8235,
+                                94.1176,
+                                99.4118,
+                                104.706,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "20–3 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                19,
+                                18,
+                                17,
+                                16,
+                                15,
+                                14,
+                                13,
+                                12,
+                                11,
+                                10,
+                                9,
+                                8,
+                                7,
+                                6,
+                                5,
+                                4,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{656dde8a}": {
+                    "text": "50",
+                    "parts": [
+                        {
+                            "values": [
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YuumiPHealMis",
+                    "speed": 1500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YuumiQ",
+            "name": "Misil acechador",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiq.png",
+            "ranks": 6,
+            "cooldown": [
+                6.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "50/55/60/65/70/75 Maná",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi dispara un misil que inflige daño y ralentiza al primer objetivo golpeado. El misil inflige daño adicional y ralentiza más si tarda al menos 1,35 s en alcanzar a su objetivo. Mientras está con su mejor amigui, la ralentización siempre aumenta y le otorga a su aliado daño adicional al golpear.\nMientras está vinculada, el misil puede controlarse con el cursor durante un breve periodo de tiempo.",
+            "description": "Yuumi invoca un misil errante que inflige 60/95/130/165/200/235 (+20% PH) de daño mágico al primer enemigo y aplica una ralentización del 20%.\nSi se lanza mientras está vinculada, Yuumi puede controlar el misil con el ratón durante un breve periodo de tiempo antes de que acelere en línea recta. El misil acelerado inflige 80/135/190/245/300/355 (+30% PH) de daño mágico y aplica una ralentización del 50/53/56/59/62/65% durante 2 s al objetivo.\nBonificación de mejor amigui: La ralentización de Misil acechador siempre mejora. Al atacar a un campeón enemigo, también otorga 10/12/14/16/18/20 (+5% PH) de daño mágico al impactar durante 5 s.\nEl daño adicional al golpear puede aumentar un 75% según la probabilidad de impacto crítico de su aliado.",
+            "markup": "Yuumi invoca un misil errante que inflige <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+20% PH)</number> de daño mágico</magicDamage> al primer enemigo y aplica una <status>ralentización</status> del <number of=\"SlowAmount\" unit=\"%\">20%</number>.<br><br>Si se lanza mientras está <keywordMajor>vinculada</keywordMajor>, Yuumi puede controlar el misil con el ratón durante un breve periodo de tiempo antes de que acelere en línea recta. El misil acelerado inflige <magicDamage><number of=\"TotalMissileDamageEmpowered\">80/135/190/245/300/355 (+30% PH)</number> de daño mágico</magicDamage> y aplica una <status>ralentización</status> del <number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number> durante <number of=\"EmpoweredSlowDuration\">2</number> s al objetivo.<br><br><keywordMajor>Bonificación de mejor amigui:</keywordMajor> La <status>ralentización</status> de <spellName>Misil acechador</spellName> siempre mejora. Al atacar a un campeón enemigo, también otorga <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% PH)</number> de daño mágico</magicDamage> <OnHit>al impactar </OnHit> durante <number of=\"BuffDuration\">5</number> s.<br><br><rules>El daño adicional al golpear puede aumentar un <number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number> según la probabilidad de impacto crítico de su aliado.</rules>",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "60/95/130/165/200/235"
+                },
+                {
+                    "name": "Daño potenciado",
+                    "text": "80/135/190/245/300/355"
+                },
+                {
+                    "name": "Cantidad de ralentización potenciada",
+                    "text": "50/53/56/59/62/65%"
+                },
+                {
+                    "name": "Daño al golpear",
+                    "text": "10/12/14/16/18/20"
+                },
+                {
+                    "name": "Coste de maná",
+                    "text": "50/55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "AfterburnerSpeed": [
+                    950
+                ],
+                "AllyCritChanceMaxAmp": [
+                    0.75
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "EmpoweredAPRatio": [
+                    0.3
+                ],
+                "EmpoweredMissileDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300,
+                    355
+                ],
+                "EmpoweredSlowAmount": [
+                    50,
+                    53,
+                    56,
+                    59,
+                    62,
+                    65
+                ],
+                "EmpoweredSlowDuration": [
+                    2
+                ],
+                "InitialTimeDelay": [
+                    0.2
+                ],
+                "MissileDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200,
+                    235
+                ],
+                "MissileLifetime": [
+                    1.85
+                ],
+                "MissileStartingOffset": [
+                    75
+                ],
+                "OnHitBase": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "SlowAmount": [
+                    20
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "StartingSpeed": [
+                    650
+                ],
+                "TimeToAfterburners": [
+                    1.35
+                ]
+            },
+            "formulas": {
+                "OnHitDamageCalc": {
+                    "text": "10/12/14/16/18/20 (+5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% PH",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "60/95/130/165/200/235 (+20% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamageEmpowered": {
+                    "text": "80/135/190/245/300/355 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300,
+                                355
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.6
+                        ],
+                        "EmpoweredMissileDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMissileDamage": {
+                            "text": "60/95/130/165/200/235 (+40% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMissileDamageEmpowered": {
+                            "text": "100/160/220/280/340/400 (+60% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi invoca un misil errante que inflige 60/95/130/165/200/235 (+40% PH) de daño mágico al primer enemigo y aplica una ralentización del 20%.\nSi se lanza mientras está vinculada, Yuumi puede controlar el misil con el ratón durante un breve periodo de tiempo antes de que acelere en línea recta. El misil acelerado inflige 100/160/220/280/340/400 (+60% PH) de daño mágico y aplica una ralentización del 50/53/56/59/62/65% durante 2 s al objetivo.\nBonificación de mejor amigui: La ralentización de Misil acechador siempre mejora. Al atacar a un campeón enemigo, también otorga 10/12/14/16/18/20 (+5% PH) de daño mágico al impactar durante 5 s.\nEl daño adicional al golpear puede aumentar un 75% según la probabilidad de impacto crítico de su aliado.",
+                    "markup": "Yuumi invoca un misil errante que inflige <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+40% PH)</number> de daño mágico</magicDamage> al primer enemigo y aplica una <status>ralentización</status> del <number of=\"SlowAmount\" unit=\"%\">20%</number>.<br><br>Si se lanza mientras está <keywordMajor>vinculada</keywordMajor>, Yuumi puede controlar el misil con el ratón durante un breve periodo de tiempo antes de que acelere en línea recta. El misil acelerado inflige <magicDamage><number of=\"TotalMissileDamageEmpowered\">100/160/220/280/340/400 (+60% PH)</number> de daño mágico</magicDamage> y aplica una <status>ralentización</status> del <number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number> durante <number of=\"EmpoweredSlowDuration\">2</number> s al objetivo.<br><br><keywordMajor>Bonificación de mejor amigui:</keywordMajor> La <status>ralentización</status> de <spellName>Misil acechador</spellName> siempre mejora. Al atacar a un campeón enemigo, también otorga <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% PH)</number> de daño mágico</magicDamage> <OnHit>al impactar </OnHit> durante <number of=\"BuffDuration\">5</number> s.<br><br><rules>El daño adicional al golpear puede aumentar un <number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number> según la probabilidad de impacto crítico de su aliado.</rules>"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YuumiQRelease",
+                    "name": "¡Ahí va!",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "charges": [
+                        1
+                    ],
+                    "recharge": [
+                        14,
+                        13,
+                        12,
+                        11,
+                        10
+                    ],
+                    "range": [
+                        25000
+                    ],
+                    "summary": "Libera el control del misil",
+                    "description": "Vuelve a activar este hechizo para que el misil siga su curso actual.",
+                    "levelUp": [
+                        {
+                            "name": "Velocidad de movimiento",
+                            "text": "35/40/45/50/55"
+                        },
+                        {
+                            "name": "Curación básica mínima",
+                            "text": "35/45/55/65/75"
+                        },
+                        {
+                            "name": "Tiempo de recarga de munición",
+                            "text": "14/13/12/11/10"
+                        }
+                    ],
+                    "values": {
+                        "HealAmountMin": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ],
+                        "HealAmountMultiplier": [
+                            2
+                        ],
+                        "MSAmount": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ],
+                        "MSDuration": [
+                            2
+                        ],
+                        "MaxHealThreshold": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "MinAmountToHeal": {
+                            "text": "35/45/55/65/75 (+20% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% PH",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "YuumiQCast",
+                            "movement": "guided",
+                            "speed": 100,
+                            "width": 60,
+                            "minSpeed": 50,
+                            "maxSpeed": 1200,
+                            "acceleration": 30,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "YuumiQSkillShot",
+                            "speed": 100,
+                            "width": 35,
+                            "castRange": [
+                                1150
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "YuumiQCast",
+                    "movement": "guided",
+                    "speed": 100,
+                    "width": 60,
+                    "minSpeed": 50,
+                    "maxSpeed": 1200,
+                    "acceleration": 30,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YuumiQSkillShot",
+                    "speed": 100,
+                    "width": 35,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YuumiW",
+            "name": "¡Yupi!",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+            "ranks": 5,
+            "costText": "Sin coste",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi se desliza hasta un aliado y solo las torretas pueden marcarla como objetivo. Mientras está con su mejor amigui, obtiene poder de curaciones y escudos, además de otorgarle a su aliado curación al golpear.",
+            "description": "Pasiva: Mientras está con su mejor amigui, Yuumi obtiene un 4/5/6/7/8% de poder de curaciones y escudos adicional, y su aliado recupera 3/4/5/6/7 (+3% PH) de vida al impactar .\nActiva: Yuumi se desliza hasta un campeón aliado y se vincula a él. Mientras Yuumi está vinculada, sigue el movimiento de su compañero y es inalcanzable, excepto por las torretas.\nLos efectos de inmovilización en Yuumi ponen esta habilidad en un enfriamiento de 5 s.",
+            "details": "Esta habilidad tiene un enfriamiento de 10/5/0 (Nivel 1/6/11) s, pero Yuumi puede lanzarla en cualquier momento si ya está vinculada para cambiar de vínculo o desvincularse.\nLas habilidades de Yuumi usan la posición del aliado al que está vinculada en vez de la suya.\nYuumi se desvincula si su aliado usa Teleportar.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Mientras está con su <keywordMajor>mejor amigui</keywordMajor>, Yuumi obtiene un <keywordMajor><number of=\"HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number> de poder de curaciones y escudos adicional</keywordMajor>, y su aliado recupera <healing><number of=\"HealthOnHit\">3/4/5/6/7 (+3% PH)</number> de vida</healing> <OnHit>al impactar </OnHit>.<br><br><spellActive>Activa:</spellActive> Yuumi se desliza hasta un campeón aliado y se <keywordMajor>vincula</keywordMajor> a él. Mientras Yuumi está <keywordMajor>vinculada</keywordMajor>, sigue el movimiento de su compañero y es inalcanzable, excepto por las torretas.<br><br>Los efectos de <status>inmovilización</status> en Yuumi ponen esta habilidad en un enfriamiento de <number of=\"CCAttachLockout\">5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Curación al golpear",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Poder de curaciones y escudos adicional",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseHealthOnHit": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "CastForgivenessRange": [
+                    200
+                ],
+                "CastRange": [
+                    700
+                ],
+                "DashSpeed": [
+                    1300,
+                    1350,
+                    1400,
+                    1450,
+                    1500
+                ],
+                "HealAndShieldPower": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxBonusHealShieldPower": [
+                    0.15
+                ],
+                "MinBonusHealShieldPower": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AttachCooldown": {
+                    "text": "10/5/0 (Nivel 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    ]
+                },
+                "CCAttachLockout": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealthOnHit": {
+                    "text": "3/4/5/6/7 (+3% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% PH",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "YuumiWAlly",
+                    "name": "Cambio de planes",
+                    "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+                    "ranks": 5,
+                    "range": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "summary": "Yuumi puede volver a activar este hechizo para deslizarse hasta otro campeón aliado o para desvincularse del actual.",
+                    "description": "Pasiva: Mientras está con su mejor amigui, Yuumi aumenta su poder de curaciones y escudo un 4/5/6/7/8%.\nSu mejor amigui también obtiene 3/4/5/6/7 (+3% PH) de curación al golpear.\nActiva: Yuumi se desliza hacia otro campeón aliado o se desvincula del actual.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Mientras está con su mejor amigui, Yuumi aumenta su <keywordMajor>poder de curaciones y escudo</keywordMajor> un <keywordMajor><number of=\"YuumiW:HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></keywordMajor>.<br><br>Su <keywordMajor>mejor amigui</keywordMajor> también obtiene <healing><number of=\"YuumiW:HealthOnHit\">3/4/5/6/7 (+3% PH)</number> de curación</healing> al golpear.<br><br><spellActive>Activa:</spellActive> Yuumi se desliza hacia otro campeón aliado o se desvincula del actual.",
+                    "formulas": {
+                        "YuumiW:HealAndShieldPower": {
+                            "text": "0.04/0.05/0.06/0.07/0.08",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04,
+                                        0.05,
+                                        0.06,
+                                        0.07,
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "YuumiW:HealthOnHit": {
+                            "text": "3/4/5/6/7 (+3% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% PH",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "targeting": "targetOrLocation"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YuumiE",
+            "name": "Presteza gatuna",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Maná",
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                500
+            ],
+            "summary": "Protege a Yuumi y potencia la velocidad de movimiento y la velocidad de ataque. Si está vinculada, es el aliado quien se beneficia del aumento.",
+            "description": "Yuumi se protege con un escudo que bloquea 65/90/115/140/165 (+40% PH) de daño. Obtiene un 25/27.5/30/32.5/35% (+8% / 100 PH) de velocidad de ataque durante 3 s. Mientras el escudo persiste, el objetivo obtiene un 20% de velocidad de movimiento.\nSi Yuumi está vinculada, esta habilidad afecta a su aliado en vez de a ella. También restaura 20/24/28/32/36 de maná a su aliado, que aumenta hasta un 100% según el maná que le falte al objetivo.",
+            "markup": "Yuumi se protege con un escudo que bloquea <shield><number of=\"TotalShielding\">65/90/115/140/165 (+40% PH)</number> de daño</shield>. Obtiene un <attackSpeed><number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 PH)</number> de velocidad de ataque</attackSpeed> durante <number of=\"MSDuration\">3</number> s. Mientras el escudo persiste, el objetivo obtiene un <speed><number of=\"MSAmount\" unit=\"%\">20%</number> de velocidad de movimiento</speed>.<br><br>Si Yuumi está <keywordMajor>vinculada</keywordMajor>, esta habilidad afecta a su aliado en vez de a ella. También restaura <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> de maná</magicDamage> a su aliado, que aumenta hasta un <number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number> según el maná que le falte al objetivo.",
+            "levelUp": [
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Restauración de maná",
+                    "text": "20/24/28/32/36"
+                },
+                {
+                    "name": "Coste de maná",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedAmount": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "BaseShielding": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "MSAmount": [
+                    20
+                ],
+                "MSDuration": [
+                    3
+                ],
+                "ManaRestore": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "MaxManaPercIncrease": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalAttackSpeed": {
+                    "text": "25/27.5/30/32.5/35 (+8% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                27.5,
+                                30,
+                                32.5,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% PH",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalShielding": {
+                    "text": "65/90/115/140/165 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "BaseShielding": [
+                            100,
+                            125,
+                            150,
+                            175,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShielding": {
+                            "text": "100/125/150/175/200 (+40% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        125,
+                                        150,
+                                        175,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi se protege con un escudo que bloquea 100/125/150/175/200 (+40% PH) de daño. Obtiene un 25/27.5/30/32.5/35% (+8% / 100 PH) de velocidad de ataque durante 3 s. Mientras el escudo persiste, el objetivo obtiene un 20% de velocidad de movimiento.\nSi Yuumi está vinculada, esta habilidad afecta a su aliado en vez de a ella. También restaura 20/24/28/32/36 de maná a su aliado, que aumenta hasta un 100% según el maná que le falte al objetivo.",
+                    "markup": "Yuumi se protege con un escudo que bloquea <shield><number of=\"TotalShielding\">100/125/150/175/200 (+40% PH)</number> de daño</shield>. Obtiene un <attackSpeed><number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 PH)</number> de velocidad de ataque</attackSpeed> durante <number of=\"MSDuration\">3</number> s. Mientras el escudo persiste, el objetivo obtiene un <speed><number of=\"MSAmount\" unit=\"%\">20%</number> de velocidad de movimiento</speed>.<br><br>Si Yuumi está <keywordMajor>vinculada</keywordMajor>, esta habilidad afecta a su aliado en vez de a ella. También restaura <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> de maná</magicDamage> a su aliado, que aumenta hasta un <number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number> según el maná que le falte al objetivo."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "R",
+            "spell": "YuumiR",
+            "name": "Capítulo final",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1100
+            ],
+            "summary": "Yuumi canaliza cinco oleadas que dañan a los enemigos y curan a los aliados. Yuumi puede moverse, vincularse y lanzar Presteza gatuna durante la canalización. Mientras esté con su mejor amigui, esta habilidad sigue el cursor del ratón.",
+            "description": "Yuumi canaliza durante 3.5 s y lanza 5 oleadas mágicas que afectan a ambos equipos. Si lanza la habilidad mientras está vinculada, Yuumi puede hacer que las oleadas sigan el cursor del ratón.\nLos enemigos golpeados reciben 75/125/175 (+25% PH) de daño mágico y se les aplica una ralentización del 10% durante 1.25 s, que aumenta un 10% por oleada recibida.\nCada oleada cura 30/50/70 (+12% PH) de vida a los campeones aliados. El exceso de curación se convierte en un escudo.\nBonificación de mejores amiguis: La curación a su mejor amigui aumenta hasta 39–57/65–95/91–133 (Nivel 1–18) (+15.6–22.8% (Nivel 1–18) PH) de vida.\nAl lanzar ¡Yupi!, las oleadas se lanzarán en la dirección actual.\nYuumi puede moverse y lanzar Presteza gatuna mientras canaliza la habilidad.",
+            "details": "A partir del primer misil, los demás infligen 18.75/31.25/43.75 (+6.25% PH) de daño mágico. Solo se puede infligir un máximo de 150/250/350 (+50% PH) de daño mágico a un mismo enemigo.",
+            "markup": "Yuumi canaliza durante <number of=\"UltDuration\">3.5</number> s y lanza <number of=\"NumberOfWaves\">5</number> oleadas mágicas que afectan a ambos equipos. Si lanza la habilidad mientras está <keywordMajor>vinculada</keywordMajor>, Yuumi puede hacer que las oleadas sigan el cursor del ratón.<br><br>Los enemigos golpeados reciben <magicDamage><number of=\"TotalMissileDamage\">75/125/175 (+25% PH)</number> de daño mágico</magicDamage> y se les aplica una <status>ralentización</status> del <number of=\"BaseSlow\" times=\"-100\" unit=\"%\">10%</number> durante <number of=\"CCDuration\">1.25</number> s, que aumenta un <number of=\"BonusSlowPerWave\" times=\"-100\" unit=\"%\">10%</number> por oleada recibida.<br><br>Cada oleada cura <healing><number of=\"TotalHealPerWave\">30/50/70 (+12% PH)</number> de vida</healing> a los campeones aliados. El exceso de curación se convierte en un <shield>escudo</shield>.<br><br><keywordMajor>Bonificación de mejores amiguis</keywordMajor>: La curación a su <keywordMajor>mejor amigui</keywordMajor> aumenta hasta <healing><number of=\"EnhancedHealPerWave\">39–57/65–95/91–133 (Nivel 1–18) (+15.6–22.8% (Nivel 1–18) PH)</number> de vida</healing>.<br><br><rules>Al lanzar <spellName>¡Yupi!</spellName>, las oleadas se lanzarán en la dirección actual.<br>Yuumi puede moverse y lanzar <spellName>Presteza gatuna</spellName> mientras canaliza la habilidad.</rules><br>",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Daño básico por misil",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Curación básica por oleada",
+                    "text": "30/50/70"
+                }
+            ],
+            "values": {
+                "BaseHealPerWave": [
+                    30,
+                    50,
+                    70
+                ],
+                "BaseMissileDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "BaseSlow": [
+                    -0.1
+                ],
+                "BonusSlowPerWave": [
+                    -0.1
+                ],
+                "CCDuration": [
+                    1.25
+                ],
+                "DegreesPerTick": [
+                    10
+                ],
+                "MissileSlowPercent": [
+                    -0.4
+                ],
+                "MultiMissileReduction": [
+                    0.25
+                ],
+                "NumberOfWaves": [
+                    5
+                ],
+                "OvershieldBonusDuration": [
+                    1.5
+                ],
+                "SpaceBehindWave": [
+                    200
+                ],
+                "TimeBetweenWaves": [
+                    0.75
+                ],
+                "UltDuration": [
+                    3.5
+                ],
+                "UltLength": [
+                    1300
+                ],
+                "WavesToRoot": [
+                    3
+                ]
+            },
+            "formulas": {
+                "AllyHealingPerc": {
+                    "text": "1.3–1.9 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.35,
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6,
+                                1.65,
+                                1.7,
+                                1.75,
+                                1.8,
+                                1.85,
+                                1.9
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedHealPerWave": {
+                    "text": "39–57/65–95/91–133 (Nivel 1–18) (+15.6–22.8% (Nivel 1–18) PH)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    40.5,
+                                    42,
+                                    43.5,
+                                    45,
+                                    46.5,
+                                    48,
+                                    49.5,
+                                    51,
+                                    52.5,
+                                    54,
+                                    55.5,
+                                    57
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    67.5,
+                                    70,
+                                    72.5,
+                                    75,
+                                    77.5,
+                                    80,
+                                    82.5,
+                                    85,
+                                    87.5,
+                                    90,
+                                    92.5,
+                                    95
+                                ],
+                                [
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    94.5,
+                                    98,
+                                    101.5,
+                                    105,
+                                    108.5,
+                                    112,
+                                    115.5,
+                                    119,
+                                    122.5,
+                                    126,
+                                    129.5,
+                                    133
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15.6–22.8% (Nivel 1–18) PH",
+                            "levels": [
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.162,
+                                0.168,
+                                0.174,
+                                0.18,
+                                0.186,
+                                0.192,
+                                0.198,
+                                0.204,
+                                0.21,
+                                0.216,
+                                0.222,
+                                0.228
+                            ]
+                        }
+                    ]
+                },
+                "MultiMissileTotal": {
+                    "text": "18.75/31.25/43.75 (+6.25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                18.75,
+                                31.25,
+                                43.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6.25% PH",
+                            "values": [
+                                0.0625
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerWave": {
+                    "text": "30/50/70 (+12% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% PH",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "75/125/175 (+25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalSingleTargetDamage": {
+                    "text": "150/250/350 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                3.5
+            ],
+            "missiles": [
+                {
+                    "spell": "YuumiRMissile",
+                    "speed": 3000,
+                    "width": 225,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "Protección aliada",
+        "Área de efecto"
+    ],
+    "since": "9.10",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02971
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YuumiBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "YuumiCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttackPassive"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,979 @@
+{
+    "id": 72,
+    "alias": "Skarner",
+    "name": "Скарнер",
+    "title": "Извечный владыка",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/72.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SkarnerPassive",
+            "name": "Нити вибрации",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_passive.png",
+            "ranks": 1,
+            "summary": "Автоатаки Скарнера, а также Расколотая земля, Сотрясение и Пронзание накладывают на врагов Дрожь. При максимальном количестве зарядов Дрожи они получают периодический магический урон, который зависит от их здоровья.",
+            "description": "Автоатаки Скарнера, а также Расколотая земля, Сотрясение и Пронзание накладывают на врагов Дрожь на 4 сек. При 3 зарядах Дрожи они получают магический урон в размере 5–9% (Уровень 1–18) от их максимального запаса здоровья на протяжении действия эффекта.",
+            "details": "Монстры получают не более 100–300 (Уровень 1–18) урона суммарно.",
+            "markup": "Автоатаки Скарнера, а также <spellName>Расколотая земля</spellName>, <spellName>Сотрясение</spellName> и <spellName>Пронзание</spellName> накладывают на врагов <keywordMajor>Дрожь</keywordMajor> на <number of=\"Duration\">4</number> сек. При <number of=\"StacksToTriggerPassive\">3</number> зарядах <keywordMajor>Дрожи</keywordMajor> они получают <magicDamage>магический урон в размере <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">5–9% (Уровень 1–18)</number> от их максимального запаса здоровья</magicDamage> на протяжении действия эффекта.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "StacksToTriggerPassive": [
+                    3
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageMonsterCap": {
+                    "text": "100–300 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "5–9% (Уровень 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.0523529,
+                                0.0547059,
+                                0.0570588,
+                                0.0594118,
+                                0.0617647,
+                                0.0641176,
+                                0.0664706,
+                                0.0688235,
+                                0.0711765,
+                                0.0735294,
+                                0.0758824,
+                                0.0782353,
+                                0.0805882,
+                                0.0829412,
+                                0.0852941,
+                                0.0876471,
+                                0.09
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SkarnerQ",
+            "name": "Расколотая земля / Сотрясение",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                6.75,
+                5.5,
+                4.25,
+                3
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Мана",
+            "summary": "Скарнер вырывает из земли валун и усиливает свои автоатаки. Валун можно швырнуть, нанеся сокрушительный урон.",
+            "description": "Скарнер вырывает из земли валун и усиливает 3 следующие автоатаки: скорость атаки увеличивается на 20/25/30/35/40%, и они наносят 10/20/30/40/50 (+90% доп. силы атаки) (+3% доп. здоровья) физического урона окружающим врагам. Последняя атака дополнительно наносит физический урон в размере 11% от максимального запаса здоровья и замедляет пораженных врагов на 40% на 1 сек.\nПовторное применение: Скарнер прекращает действие этого умения и швыряет валун, нанося физический урон в размере 10/20/30/40/50 (+90% доп. силы атаки) (+3% доп. здоровья) + 11% от максимального запаса здоровья первому врагу на пути и всем врагам вокруг, а также замедляя их на 40% на 1 сек.",
+            "details": "Монстры получают не более 150/200/250/300/350 процентного урона.\nЭто умение наносит 100% урона строениям.",
+            "markup": "Скарнер вырывает из земли валун и усиливает 3 следующие автоатаки: <attackSpeed>скорость атаки</attackSpeed> увеличивается на <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>, и они наносят <physicalDamage><number of=\"AbilityDamage\">10/20/30/40/50 (+90% доп. силы атаки) (+3% доп. здоровья)</number> физического урона</physicalDamage> окружающим врагам. Последняя атака дополнительно наносит <physicalDamage>физический урон в размере <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number> от максимального запаса здоровья</physicalDamage> и <status>замедляет</status> пораженных врагов на <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> на <number of=\"SlowDuration\">1</number> сек.<br><br><recast>Повторное применение:</recast> Скарнер прекращает действие этого умения и швыряет валун, нанося <physicalDamage>физический урон в размере <number of=\"AbilityDamage\">10/20/30/40/50 (+90% доп. силы атаки) (+3% доп. здоровья)</number> + <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number> от максимального запаса здоровья</physicalDamage> первому врагу на пути и всем врагам вокруг, а также <status>замедляя</status> их на <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> на <number of=\"SlowDuration\">1</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Максимальный урон монстрам",
+                    "text": "150/200/250/300/350"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "8/6.75/5.5/4.25/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "AttackRadius": [
+                    300
+                ],
+                "AttackRange": [
+                    25
+                ],
+                "AttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusHealthRatio": [
+                    0.03
+                ],
+                "MaxHPPercent": [
+                    0.11
+                ],
+                "MonsterDamageCap": [
+                    150,
+                    200,
+                    250,
+                    300,
+                    350
+                ],
+                "RockHoldDuration": [
+                    5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    0.4
+                ],
+                "TurretDamageMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "AbilityDamage": {
+                    "text": "10/20/30/40/50 (+90% доп. силы атаки) (+3% доп. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% доп. силы атаки",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3% доп. здоровья",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1.5
+                        ],
+                        "BaseDamage": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ],
+                        "MaxHPPercent": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "AbilityDamage": {
+                            "text": "20/40/60/80/100 (+150% доп. силы атаки) (+3% доп. здоровья)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% доп. силы атаки",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "3% доп. здоровья",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Скарнер вырывает из земли валун и усиливает 3 следующие автоатаки: скорость атаки увеличивается на 20/25/30/35/40%, и они наносят 20/40/60/80/100 (+150% доп. силы атаки) (+3% доп. здоровья) физического урона окружающим врагам. Последняя атака дополнительно наносит физический урон в размере 12% от максимального запаса здоровья и замедляет пораженных врагов на 40% на 1 сек.\nПовторное применение: Скарнер прекращает действие этого умения и швыряет валун, нанося физический урон в размере 20/40/60/80/100 (+150% доп. силы атаки) (+3% доп. здоровья) + 12% от максимального запаса здоровья первому врагу на пути и всем врагам вокруг, а также замедляя их на 40% на 1 сек.",
+                    "markup": "Скарнер вырывает из земли валун и усиливает 3 следующие автоатаки: <attackSpeed>скорость атаки</attackSpeed> увеличивается на <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>, и они наносят <physicalDamage><number of=\"AbilityDamage\">20/40/60/80/100 (+150% доп. силы атаки) (+3% доп. здоровья)</number> физического урона</physicalDamage> окружающим врагам. Последняя атака дополнительно наносит <physicalDamage>физический урон в размере <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number> от максимального запаса здоровья</physicalDamage> и <status>замедляет</status> пораженных врагов на <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> на <number of=\"SlowDuration\">1</number> сек.<br><br><recast>Повторное применение:</recast> Скарнер прекращает действие этого умения и швыряет валун, нанося <physicalDamage>физический урон в размере <number of=\"AbilityDamage\">20/40/60/80/100 (+150% доп. силы атаки) (+3% доп. здоровья)</number> + <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number> от максимального запаса здоровья</physicalDamage> первому врагу на пути и всем врагам вокруг, а также <status>замедляя</status> их на <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> на <number of=\"SlowDuration\">1</number> сек."
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SkarnerQClawAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        50
+                    ]
+                },
+                {
+                    "spell": "SkarnerQRockThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SkarnerW",
+            "name": "Сейсмический бастион",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Мана",
+            "range": [
+                700
+            ],
+            "summary": "Скарнер получает щит и вызывает землетрясение, ударная волна от которого наносит урон и замедляет врагов.",
+            "description": "Скарнер получает щит прочностью 8% макс. здоровья на 2.5 сек. и вызывает землетрясение, которое наносит врагам поблизости 50/70/90/110/130 (+80% силы умений) магического урона и замедляет их на 20% на 1 сек.",
+            "markup": "Скарнер получает <shield>щит прочностью <number of=\"InitialShield\">8% макс. здоровья</number></shield> на <number of=\"ShieldDuration\">2.5</number> сек. и вызывает землетрясение, которое наносит врагам поблизости <magicDamage><number of=\"Damage\">50/70/90/110/130 (+80% силы умений)</number> магического урона</magicDamage> и <status>замедляет</status> их на <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> на <number of=\"SlowDuration\">1</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "DamageAPRatio": [
+                    0.8
+                ],
+                "InitialShieldRatio": [
+                    0.08
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowEffect": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/70/90/110/130 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialShield": {
+                    "text": "8% макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8% макс. здоровья",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/70/90/110/130 (+120% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% силы умений",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Скарнер получает щит прочностью 8% макс. здоровья на 2.5 сек. и вызывает землетрясение, которое наносит врагам поблизости 50/70/90/110/130 (+120% силы умений) магического урона и замедляет их на 20% на 1 сек.",
+                    "markup": "Скарнер получает <shield>щит прочностью <number of=\"InitialShield\">8% макс. здоровья</number></shield> на <number of=\"ShieldDuration\">2.5</number> сек. и вызывает землетрясение, которое наносит врагам поблизости <magicDamage><number of=\"Damage\">50/70/90/110/130 (+120% силы умений)</number> магического урона</magicDamage> и <status>замедляет</status> их на <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> на <number of=\"SlowDuration\">1</number> сек."
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "SkarnerW",
+                    "speed": 1650,
+                    "width": 200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SkarnerE",
+            "name": "Наступление Ишталя",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                1700
+            ],
+            "summary": "Скарнер устремляется вперед, игнорируя элементы ландшафта, и хватает первого чемпиона или большого монстра на пути. При столкновении со стеной жертва получает урон и оглушается.",
+            "description": "Скарнер устремляется в выбранном направлении, игнорируя элементы ландшафта. Если на пути оказывается чемпион или большой монстр, Скарнер хватает его и переносит с собой.\nПри столкновении со стеной жертва получает 30/60/90/120/150 (+120% доп. силы атаки) (+6% макс. здоровья) физического урона и оглушается на 1.1 сек.\nУмение можно применить повторно, прекратив рывок преждевременно.",
+            "details": "При успешных столкновениях со стеной перезарядка этого умения сокращается на 65%.",
+            "markup": "Скарнер устремляется в выбранном направлении, игнорируя элементы ландшафта. Если на пути оказывается чемпион или большой монстр, Скарнер хватает его и переносит с собой.<br><br>При столкновении со стеной жертва получает <physicalDamage><number of=\"PinDamage\">30/60/90/120/150 (+120% доп. силы атаки) (+6% макс. здоровья)</number> физического урона</physicalDamage> и <status>оглушается</status> на <number of=\"StunDuration\">1.1</number> сек.<br><br>Умение можно <recast>применить повторно</recast>, прекратив рывок преждевременно.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "Acceleration": [
+                    100
+                ],
+                "ChargeDuration": [
+                    2.75
+                ],
+                "DistancePostGrab": [
+                    675
+                ],
+                "FinalHitboxDelay": [
+                    0.4
+                ],
+                "GrabHitboxOffset": [
+                    90
+                ],
+                "GrabHitboxRadius": [
+                    160
+                ],
+                "GrabbedMoveSpeedBonus": [
+                    200
+                ],
+                "InitialHitboxOffset": [
+                    90
+                ],
+                "InitialHitboxRadius": [
+                    160
+                ],
+                "InitialSpeed": [
+                    150
+                ],
+                "MaximumSpeed": [
+                    950
+                ],
+                "MinGrabbedSpeed": [
+                    650
+                ],
+                "MinimumQRenew": [
+                    1.5
+                ],
+                "PinBaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "PinDamageRatio": [
+                    0.06
+                ],
+                "RefundPercent": [
+                    0.65
+                ],
+                "SecondHitboxDelay": [
+                    0.3
+                ],
+                "SecondHitboxOffset": [
+                    150
+                ],
+                "SecondHitboxRadius": [
+                    100
+                ],
+                "StunDuration": [
+                    1.1
+                ],
+                "VictimOffsetIncrease": [
+                    200
+                ],
+                "WallRevealRadius": [
+                    650
+                ],
+                "WallWarningRadius": [
+                    1750
+                ]
+            },
+            "formulas": {
+                "PinDamage": {
+                    "text": "30/60/90/120/150 (+120% доп. силы атаки) (+6% макс. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% доп. силы атаки",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% макс. здоровья",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DistancePostGrab": [
+                            1000
+                        ],
+                        "PinBaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "PinDamage": {
+                            "text": "50/80/110/140/170 (+120% доп. силы атаки) (+6% макс. здоровья)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% доп. силы атаки",
+                                    "values": [
+                                        1.2
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "6% макс. здоровья",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Скарнер устремляется в выбранном направлении, игнорируя элементы ландшафта. Если на пути оказывается чемпион или большой монстр, Скарнер хватает его и переносит с собой.\nПри столкновении со стеной жертва получает 50/80/110/140/170 (+120% доп. силы атаки) (+6% макс. здоровья) физического урона и оглушается на 1.1 сек.\nУмение можно применить повторно, прекратив рывок преждевременно.",
+                    "markup": "Скарнер устремляется в выбранном направлении, игнорируя элементы ландшафта. Если на пути оказывается чемпион или большой монстр, Скарнер хватает его и переносит с собой.<br><br>При столкновении со стеной жертва получает <physicalDamage><number of=\"PinDamage\">50/80/110/140/170 (+120% доп. силы атаки) (+6% макс. здоровья)</number> физического урона</physicalDamage> и <status>оглушается</status> на <number of=\"StunDuration\">1.1</number> сек.<br><br>Умение можно <recast>применить повторно</recast>, прекратив рывок преждевременно."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SkarnerECancel",
+                    "name": "Наступление Ишталя",
+                    "icon": "game/assets/characters/skarner/hud/icons2d/skarner_charge_cancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "description": "Скарнер прекращает рывок и отпускает схваченную жертву.",
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                1700
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "SkarnerR",
+            "name": "Пронзание",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                625
+            ],
+            "summary": "Скарнер бьет хвостами, подавляя вражеских чемпионов. Пока действует подавление, при перемещении Скарнер тащит жертв за собой.",
+            "description": "Скарнер бьет хвостами, нанося 150/250/350 (+100% силы умений) магического урона и подавляя первых 3 пораженных чемпионов на 1.5 сек. Пока действует это умение, при перемещении Скарнер тащит пораженных чемпионов за собой.\nЕсли Скарнер попадает хотя бы по одному чемпиону, его скорость передвижения увеличивается на 40% на 1.5 сек.\nЕсли активна Расколотая земля, сначала применяется Сотрясение.",
+            "markup": "Скарнер бьет хвостами, нанося <magicDamage><number of=\"Damage\">150/250/350 (+100% силы умений)</number> магического урона</magicDamage> и <status>подавляя</status> первых 3 пораженных чемпионов на <number of=\"Duration\">1.5</number> сек. Пока действует это умение, при перемещении Скарнер тащит пораженных чемпионов за собой.<br><br>Если Скарнер попадает хотя бы по одному чемпиону, его <speed>скорость передвижения</speed> увеличивается на <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">40%</number></speed> на <number of=\"SpeedBoostDuration\">1.5</number> сек.<br><br>Если активна <spellName>Расколотая земля</spellName>, сначала применяется <spellName>Сотрясение</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BackwardOffset": [
+                    50
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DropDistance": [
+                    200
+                ],
+                "Duration": [
+                    1.5
+                ],
+                "HitboxEndHalfWidth": [
+                    100
+                ],
+                "HitboxStartHalfWidth": [
+                    175
+                ],
+                "HoldDistance": [
+                    300
+                ],
+                "SpeedBoostAmount": [
+                    0.4
+                ],
+                "SpeedBoostDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            350,
+                            450,
+                            550
+                        ],
+                        "SpeedBoostAmount": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "350/450/550 (+100% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        450,
+                                        550
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% силы умений",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Скарнер бьет хвостами, нанося 350/450/550 (+100% силы умений) магического урона и подавляя первых 3 пораженных чемпионов на 1.5 сек. Пока действует это умение, при перемещении Скарнер тащит пораженных чемпионов за собой.\nЕсли Скарнер попадает хотя бы по одному чемпиону, его скорость передвижения увеличивается на 60% на 1.5 сек.\nЕсли активна Расколотая земля, сначала применяется Сотрясение.",
+                    "markup": "Скарнер бьет хвостами, нанося <magicDamage><number of=\"Damage\">350/450/550 (+100% силы умений)</number> магического урона</magicDamage> и <status>подавляя</status> первых 3 пораженных чемпионов на <number of=\"Duration\">1.5</number> сек. Пока действует это умение, при перемещении Скарнер тащит пораженных чемпионов за собой.<br><br>Если Скарнер попадает хотя бы по одному чемпиону, его <speed>скорость передвижения</speed> увеличивается на <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">60%</number></speed> на <number of=\"SpeedBoostDuration\">1.5</number> сек.<br><br>Если активна <spellName>Расколотая земля</spellName>, сначала применяется <spellName>Сотрясение</spellName>."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                625
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Контроль",
+        "Инициатор"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00581
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SkarnerBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

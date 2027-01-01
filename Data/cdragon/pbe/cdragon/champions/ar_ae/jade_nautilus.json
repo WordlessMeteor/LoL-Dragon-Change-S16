@@ -1,0 +1,762 @@
+{
+    "id": 60111,
+    "alias": "Jade_Nautilus",
+    "name": "نوتيلوس",
+    "title": "عملاق الأعماق",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60111.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 55.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 86,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 50,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NautilusPassive",
+            "name": "الضربة المهولة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "تلحق هجمات نوتيلوس الأساسية ضررًا ماديًا إضافيًا، وتشلّ حركة أهدافه. لا يمكن أن يحدث هذا التأثير سوى مرة كل بضع ثوان على ذات الهدف.",
+            "description": "يلحق هجوم نوتيلوس الأول ضد هدف 8–110 (المستوى 1–18) ضرر مادي إضافي كما يثبته لمدة 0.5/0.75/1 (المستوى 1/7/13)ث.\nيمتلك هذا التأثير فترة تبريد قدرها 9.75ث.",
+            "markup": "يلحق هجوم نوتيلوس الأول ضد هدف <physicalDamage><number of=\"BonusDamage\">8–110 (المستوى 1–18)</number> ضرر مادي إضافي</physicalDamage> كما <status>يثبته</status> لمدة <number of=\"RootDuration\">0.5/0.75/1 (المستوى 1/7/13)</number>ث.<br><br>يمتلك هذا التأثير فترة تبريد قدرها <number of=\"PerTargetCD\">9.75</number>ث.",
+            "formulas": {
+                "BonusDamage": {
+                    "text": "8–110 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110
+                            ]
+                        }
+                    ]
+                },
+                "PerTargetCD": {
+                    "text": "9.75",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.5/0.75/1 (المستوى 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NautilusQ",
+            "name": "ضربة المرساة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 المانا",
+            "range": [
+                1150
+            ],
+            "summary": "يقذف نوتيلوس مرساته إلى الأمام. إذا أصابت بطلًا، يسحب نفسه والخصم ليقتربا من بعضهما. وإذا أصابت التضاريس، يسحب نوتيلوس نفسه بدلًا من ذلك نحو المرساة وتتقلص فترة تبريد ضربة المرساة.",
+            "description": "يقذف نوتيلوس مرساته إلى الأمام. إذا أصاب عدوًا، يسحب نوتيلوس نفسه مع الهدف معًا، فيلحق به 60/105/150/195/240 (+75% قوة القدرة) ضرر سحر كما يصعقه لفترة وجيزة.\nتؤدي إصابة التضاريس إلى سحب نوتيلوس بدل ذلك إلى الأمام وتقلص فترة تبريد هذه القدرة بنسبة 50%.",
+            "markup": "يقذف نوتيلوس مرساته إلى الأمام. إذا أصاب عدوًا، يسحب نوتيلوس نفسه مع الهدف معًا، فيلحق به <magicDamage><number of=\"QDamageCalc\">60/105/150/195/240 (+75% قوة القدرة)</number> ضرر سحر</magicDamage> كما <status>يصعقه</status> لفترة وجيزة.<br><br>تؤدي إصابة التضاريس إلى <status>سحب</status> نوتيلوس بدل ذلك إلى الأمام وتقلص فترة تبريد هذه القدرة بنسبة <number of=\"TerrainCDR\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "60/105/150/195/240 (+75% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% قوة القدرة",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusQ_Missile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NautilusW",
+            "name": "غضب العملاق",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 المانا",
+            "range": [
+                350
+            ],
+            "summary": "يكتسب نوتيلوس درعًا مؤقتًا. ما دام الدرع موجودًا، تلحق هجماته ضررًا بمرور الوقت بالأهداف والأعداء المحيطين.",
+            "description": "يحيط نوتيلوس نفسه بمصادر طاقة مظلمة، مما يمنحه 100/150/200/250/300 (+15% الصحة الإضافية) درع لمدة 10ث.\nأثناء وجود الدرع، تلحق هجمات نوتيلوس 40/65/90/115/140 (+40% قوة القدرة) ضرر سحر على مدار 2ث بالهدف والأعداء المحيطين به.",
+            "markup": "يحيط نوتيلوس نفسه بمصادر طاقة مظلمة، مما يمنحه <shield><number of=\"ShieldCalc\">100/150/200/250/300 (+15% الصحة الإضافية)</number> درع</shield> لمدة <number of=\"ShieldDuration\">10</number>ث.<br><br>أثناء وجود <shield>الدرع</shield>، تلحق هجمات نوتيلوس <magicDamage><number of=\"DotDamageCalc\">40/65/90/115/140 (+40% قوة القدرة)</number> ضرر سحر</magicDamage> على مدار <number of=\"DotDuration\">2</number>ث بالهدف والأعداء المحيطين به.",
+            "levelUp": [
+                {
+                    "name": "مقدار الدرع",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "ضرر السحر",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "ShieldBase": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "ShieldDuration": [
+                    10
+                ],
+                "ShieldHealthRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "40/65/90/115/140 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "100/150/200/250/300 (+15% الصحة الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% الصحة الإضافية",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NautilusE",
+            "name": "عكس التيار",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 المانا",
+            "range": [
+                550
+            ],
+            "summary": "يخبط نوتيلوس الأرض، فيسبب انفجار الأرض من حوله في مجموعة من ثلاثة انفجارات. يلحق كل انفجار ضررًا بالأعداء ويبطئهم.",
+            "description": "يخبط نوتيلوس الأرض، محدثًا ثلاثة انفجارات يلحق كل منها 60/100/140/180/220 (+50% قوة القدرة) ضرر سحر كما يبطئ الأعداء بنسبة 30/35/40/45/50% تتلاشى خلال 2ث. يمكن إصابة وحدة بأكثر من انفجار واحد، لكنها تتلقى 30/50/70/90/110 (+25% قوة القدرة) ضرر من الانفجارات الإضافية.",
+            "markup": "يخبط نوتيلوس الأرض، محدثًا ثلاثة انفجارات يلحق كل منها <magicDamage><number of=\"DamageCalc\">60/100/140/180/220 (+50% قوة القدرة)</number> ضرر سحر</magicDamage> كما <status>يبطئ</status> الأعداء بنسبة <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> تتلاشى خلال <number of=\"SlowDuration\">2</number>ث. يمكن إصابة وحدة بأكثر من انفجار واحد، لكنها تتلقى <magicDamage><number of=\"{df5a5e5b}\">30/50/70/90/110 (+25% قوة القدرة)</number> ضرر</magicDamage> من الانفجارات الإضافية.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/100/140/180/220 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "50% قوة القدرة",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{df5a5e5b}": {
+                    "text": "30/50/70/90/110 (+25% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% قوة القدرة",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusE_Splash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NautilusR",
+            "name": "شحنة الأعماق",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                825
+            ],
+            "summary": "يطلق نوتيلوس موجة ارتجاجية داخل الأرض تلاحق أحد الخصوم. تشق هذه الموجة الارتجاجية الأرض فوقها، مما يطيح بالأعداء في الهواء. لدى بلوغها الخصم، تنبثق الموجة الارتجاجية، فتطيح بهدفه في الهواء وتصعقه.",
+            "description": "يطلق نوتيلوس موجة ارتجاجية تطارد بطلًا معاديًا، فتلحق به 200/325/450 (+80% قوة القدرة) ضرر سحر كما تخضعه لتأثير الإطاحة في الهواء والصعق لمدة 1/1.5/2ث. يخضع بقية الأعداء المصابين بالموجة الارتجاجية أيضًا لتأثيري الإطاحة إلى الأعلى والصعق، كما يتلقون 125/175/225 (+40% قوة القدرة) ضرر سحر.",
+            "markup": "يطلق نوتيلوس موجة ارتجاجية تطارد بطلًا معاديًا، فتلحق به <magicDamage><number of=\"PrimaryTargetDamage\">200/325/450 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> كما تخضعه لتأثير <status>الإطاحة في الهواء</status> و<status>الصعق</status> لمدة <number of=\"StunDuration\">1/1.5/2</number>ث. يخضع بقية الأعداء المصابين بالموجة الارتجاجية أيضًا لتأثيري <status>الإطاحة إلى الأعلى</status> و<status>الصعق</status>، كما يتلقون <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "ضرر الانفجار",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "مدة الصعق",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "ضرر الاختراق",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "200/325/450 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "مبادر",
+        "إعاقة تحكم"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

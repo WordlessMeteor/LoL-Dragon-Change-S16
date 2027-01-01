@@ -1,0 +1,730 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "Yasuo",
+    "title": "a kitaszított",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "Lendület",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.6,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "A Vándor útja",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "Yasuo kritikus csapási esélye megnő. Emellett mozgás közben Yasuo egy pajzsot húz fel maga köré. A pajzs akkor lép működésbe, ha eltalálja őt egy hős vagy egy szörny.",
+            "description": "Elszántság: a mozgás Lendületet ad Yasuónak, ami az erőforrássávon követhető nyomon. A gyorsabb mozgás több Lendületet ad. Maximális Lendület esetén a hősöktől vagy a szörnyektől elszenvedett sebzés rövid időre 125–600 (Szint 1–18) pajzsot biztosít neki.\nSzándék: Yasuo kritikus csapási esélye 100%-kal megnő, de a kritikus csapások sebzése 200% értékre csökken. A 100% feletti kritikus csapási esély minden 1%-a után 0.5 bónusz sebzést biztosít.",
+            "details": "A Szándék számítása az összes egyéb, kritikus csapási esélyt módosító hatás érvényesítése után történik.\nJelenlegi bónusz: @f2@% kritikus csapási esély, @f3@ bónusz sebzés.",
+            "markup": "<spellPassive>Elszántság:</spellPassive> a mozgás <keywordMajor>Lendületet</keywordMajor> ad Yasuónak, ami az erőforrássávon követhető nyomon. A gyorsabb mozgás több <keywordMajor>Lendületet</keywordMajor> ad. Maximális <keywordMajor>Lendület</keywordMajor> esetén a hősöktől vagy a szörnyektől elszenvedett sebzés rövid időre <shield><number of=\"ShieldValue\">125–600 (Szint 1–18)</number> pajzsot</shield> biztosít neki.<br><br><spellPassive>Szándék:</spellPassive> Yasuo kritikus csapási esélye <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>-kal megnő, de a kritikus csapások sebzése <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number> értékre csökken. A 100% feletti kritikus csapási esély minden 1%-a után <physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> bónusz sebzést</physicalDamage> biztosít.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (Szint 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "Acélvihar",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                475
+            ],
+            "summary": "Előrelendül, és minden ellenfelet megsebez egy vonal mentén.\nTalálatkor az Acélvihar egy Készülődő vihar jelzőt biztosít néhány másodpercre. A 2. jelző után az Acélvihar egy forgószelet lő ki, amely a levegőbe löki az ellenfeleket.\nAz Acélvihar alaptámadásként viselkedik, és ugyanúgy erősödik.",
+            "description": "Yasuo előredöf, és 20/45/70/95/120 (+100% sebzés) fizikai sebzést okoz. Ha bevisz egy találatot, 6 másodpercre egy jelzőt szerez. Amíg 2 jelzője van, a képesség következő használata távolról elindít egy forgószelet, amely ugyanazt a sebzést okozza, és 1 másodpercre fellöki az ellenfeleket.\nHa előretörés közben használja, a képesség szúrás helyett egy körben hat.",
+            "details": "Ez a képesség támadásként működik: okozhat kritikus csapást, 20/45/70/95/120 (+200% sebzés) fizikai sebzést okozva, alkalmazza a találati hatásokat és az életlopást az első eltalált ellenfélre, nem szakítható meg tömegirányítással, valamint a töltési és elsütési idejét csökkenti a támadási sebesség.",
+            "markup": "Yasuo előredöf, és <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% sebzés)</number> fizikai sebzést</physicalDamage> okoz. Ha bevisz egy találatot, <number of=\"GatheringStormDuration\">6</number> másodpercre egy jelzőt szerez. Amíg 2 jelzője van, a képesség következő használata távolról elindít egy forgószelet, amely ugyanazt a sebzést okozza, és <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> másodpercre <status>fellöki</status> az ellenfeleket.<br><br>Ha előretörés közben használja, a képesség szúrás helyett egy körben hat.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "Szélfal",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                400
+            ],
+            "summary": "Egy mozgó falat hoz létre, amely 4 másodpercig az összes ellenséges lövedéket megállítja.",
+            "description": "Yasuo egy mozgó szélfalat hoz létre, amely 4 másodpercig az összes ellenséges lövedéket megállítja.",
+            "details": "A tornyok lövései és sugarai nem lesznek blokkolva.",
+            "levelUp": [
+                {
+                    "name": "Szélesség",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "Kaszáló penge",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                475
+            ],
+            "summary": "Rohamot indít az ellenséges célpont ellen, amivel varázssebzést okoz. Minden használat növeli a következő roham sebzését egy maximum értékig.\nNem használható ugyanazon ellenfél ellen néhány másodpercig.\nA roham közben bevetett Acélvihar képesség egy körben támadja az ellenfeleket.",
+            "description": "Yasuo keresztülront a célponton, 70/85/100/115/130 (+60% varázserő) (+20% bónusz sebzés) varázssebzést okozva. A képesség minden használatakor 5 másodpercre 17.5/21.25/25/28.75/32.5 (+15% varázserő) (+5% bónusz sebzés) bónusz sebzést ad a következő használatok erejéig, legfeljebb 4 alkalommal.\nA képességnek célpontonként 10/9/8/7/6 másodperc a töltési ideje.",
+            "markup": "Yasuo keresztülront a célponton, <magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% varázserő) (+20% bónusz sebzés)</number> varázssebzést</magicDamage> okozva. A képesség minden használatakor <number of=\"StackDuration\">5</number> másodpercre <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% varázserő) (+5% bónusz sebzés)</number></magicDamage> bónusz sebzést ad a következő használatok erejéig, legfeljebb <number of=\"MaxStacks\">4</number> alkalommal.<br><br>A képességnek célpontonként <number of=\"PerTargetCooldown\">10/9/8/7/6</number> másodperc a töltési ideje.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "Egyéni töltési idő egységenként",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% varázserő) (+5% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% varázserő",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% bónusz sebzés",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% varázserő) (+20% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bónusz sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "Utolsó lehelet",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                1400
+            ],
+            "summary": "Egy levegőbe lökött ellenséges hőshöz teleportál, és fizikai sebzést okoz. A már levegőbe lökött közeli ellenfeleket a levegőben tartja. Maximális Lendületet ad, ugyanakkor törli a Készülődő vihar összes jelzőjét.\nEzután Yasuo a kritikus csapásaira rövid ideig jelentős mértékű bónusz páncéltörést kap.",
+            "description": "Yasuo egy levegőbe lökött ellenséges hőshöz teleportál, és 200/350/500 (+150% bónusz sebzés) fizikai sebzést okoz. A már levegőbe lökött közeli ellenfeleket további 1 másodpercig a levegőben tartja. Yasuo maximális Lendületet kap, ugyanakkor elveszíti az Acélvihar összes jelzőjét.\nEzt követően Yasuo a kritikus csapásaira 15 másodpercig 60% bónusz páncéltörést kap.",
+            "markup": "Yasuo egy <status>levegőbe lökött</status> ellenséges hőshöz teleportál, és <physicalDamage><number of=\"Damage\">200/350/500 (+150% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz. A már <status>levegőbe lökött</status> közeli ellenfeleket további <number of=\"RKnockupDuration\">1</number> másodpercig a levegőben tartja. Yasuo maximális <keywordMajor>Lendületet</keywordMajor> kap, ugyanakkor elveszíti az <spellName>Acélvihar</spellName> összes jelzőjét.<br><br>Ezt követően Yasuo a kritikus csapásaira <number of=\"RBuffDuration\">15</number> másodpercig <scaleArmor><number of=\"RPercentArmorPen\" unit=\"%\">60%</number> bónusz páncéltörést</scaleArmor> kap.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bónusz sebzés",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Párbajhős",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04021
+        },
+        {
+            "position": "TOP",
+            "share": 0.016
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01316
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

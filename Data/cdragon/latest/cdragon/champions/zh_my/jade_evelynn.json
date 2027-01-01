@@ -1,0 +1,664 @@
+{
+    "id": 60028,
+    "alias": "Jade_Evelynn",
+    "name": "伊芙琳",
+    "title": "寡妇制造者",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60028.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 20,
+        "armorPerLevel": 4,
+        "attackDamage": 51.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 90,
+        "healthRegen": 1.89,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 45,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_EvelynnPassive",
+            "name": "暗影迷踪",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_shadowwalk.png",
+            "ranks": 1,
+            "summary": "脱离战斗时，伊芙琳会进入伪装状态，只会被附近的敌方英雄或真实视野发现。在潜行状态下，她会快速回复魔力值。",
+            "description": "伊芙琳潜入暗影，进入伪装状态，并每秒回复0.8% 最大法力值魔力值。\n施放技能、承受伤害或造成伤害时会移除伪装状态，持续6秒。",
+            "details": "伪装单位无法被看见，除非进入邻近敌方英雄的视野范围内。",
+            "markup": "伊芙琳潜入暗影，进入<keywordStealth>伪装</keywordStealth>状态，并每秒回复<scaleMana><number of=\"{1200d33e}\">0.8% 最大法力值</number>魔力值</scaleMana>。<br><br>施放技能、承受伤害或造成伤害时会移除<keywordStealth>伪装</keywordStealth>状态，持续<number of=\"StealthLockoutTimer\">6</number>秒。",
+            "values": {
+                "ManaRegenRatio": [
+                    0.8
+                ],
+                "StealthLockoutTimer": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{1200d33e}": {
+                    "text": "0.8% 最大法力值",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "0.8% 最大法力值",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EvelynnQ",
+            "name": "憎恨尖刺",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_onlyhelltopay.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                16,
+                22,
+                28,
+                34,
+                40
+            ],
+            "costText": "16/22/28/34/40 魔力",
+            "range": [
+                525
+            ],
+            "summary": "伊芙琳沿直线施放尖刺穿透一名敌人，对路径上的所有敌人造成伤害。",
+            "description": "伊芙琳沿直线施放尖刺穿透一名附近敌人，对路径上的所有敌人造成40/60/80/100/120 (+45% 法术强度) (+50% 额外攻击力)魔法伤害。\n憎恨尖刺会优先攻击伊芙琳最近攻击过的目标。",
+            "markup": "伊芙琳沿直线施放尖刺穿透一名附近敌人，对路径上的所有敌人造成<magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+45% 法术强度) (+50% 额外攻击力)</number>魔法伤害</magicDamage>。<br><br><spellName>憎恨尖刺</spellName>会优先攻击伊芙琳最近攻击过的目标。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+45% 法术强度) (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_EvelynnQMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 2000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                525
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EvelynnW",
+            "name": "暗影狂暴",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_readytobetray.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "summary": "伊芙琳使用技能命中敌方英雄时，会被动提升移动速度。激活时，伊芙琳移除所有作用于自身的减速效果，并在短时间内大幅提升移动速度。",
+            "description": "被动：伊芙琳的技能命中敌方英雄时，会获得4/8/12/16/20移动速度，持续3秒（此效果最多可叠加4次）。\n主动：伊芙琳移除所有作用于自身的减速效果，并获得30/40/50/60/70%移动速度，持续3秒。\n击败英雄可刷新暗影狂暴的冷却时间。",
+            "markup": "<spellPassive>被动：</spellPassive>伊芙琳的技能命中敌方英雄时，会获得<speed><number of=\"PassiveMS\">4/8/12/16/20</number>移动速度</speed>，持续<number of=\"PassiveDuration\">3</number>秒（此效果最多可叠加<number of=\"MaxPassiveStacks\">4</number>次）。<br><br><spellActive>主动：</spellActive>伊芙琳移除所有作用于自身的减速效果，并获得<speed><number of=\"ActiveMS\" times=\"100\" unit=\"%\">30/40/50/60/70%</number>移动速度</speed>，持续<number of=\"ActiveDuration\">3</number>秒。<br><br>击败英雄可刷新<spellName>暗影狂暴</spellName>的冷却时间。",
+            "levelUp": [
+                {
+                    "name": "被动效果移动速度",
+                    "text": "4/8/12/16/20"
+                },
+                {
+                    "name": "主动效果移动速度",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    3
+                ],
+                "ActiveMS": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "PassiveDuration": [
+                    3
+                ],
+                "PassiveMS": [
+                    4,
+                    8,
+                    12,
+                    16,
+                    20
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EvelynnE",
+            "name": "狂暴",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_ravage.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                225
+            ],
+            "summary": "伊芙琳连续斩击目标两次，每次命中都会造成伤害。随后，她会在短时间内获得更高的攻击速度。",
+            "description": "伊芙琳对目标斩击2次，总计造成70/110/150/190/230 (+100% 法术强度) (+100% 额外攻击力)魔法伤害。随后，伊芙琳获得60/75/90/105/120%攻击速度，持续3秒。",
+            "markup": "伊芙琳对目标斩击<number of=\"NumberOfStrikes\">2</number>次，总计造成<magicDamage><number of=\"TotalDamageTooltip\">70/110/150/190/230 (+100% 法术强度) (+100% 额外攻击力)</number>魔法伤害</magicDamage>。随后，伊芙琳获得<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">60/75/90/105/120%</number>攻击速度</attackSpeed>，持续<number of=\"AttackSpeedDuration\">3</number>秒。",
+            "levelUp": [
+                {
+                    "name": "每次打击伤害",
+                    "text": "35/55/75/95/115"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "DamagePerStrike": [
+                    35,
+                    55,
+                    75,
+                    95,
+                    115
+                ],
+                "NumberOfStrikes": [
+                    2
+                ],
+                "TooltipADRatio": [
+                    1
+                ],
+                "TooltipAPRatio": [
+                    1
+                ],
+                "TooltipDamageMax": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/110/150/190/230 (+100% 法术强度) (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{bc63ae25}": {
+                    "text": "35/55/75/95/115 (+50% 法术强度) (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                55,
+                                75,
+                                95,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                225
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EvelynnR",
+            "name": "临终拥抱",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_agonysembrace.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                120,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                650
+            ],
+            "summary": "伊芙琳从地面召唤尖刺，对区域内的敌人造成伤害和减速效果。随后，她会根据命中的敌方英雄数量获得一道护盾。",
+            "description": "伊芙琳刺穿目标区域内的所有敌人，造成15/20/25% (+1% / 100 法术强度)当前生命值的魔法伤害和30/50/70%减速效果，持续2秒。\n伊芙琳汲取他们的痛苦，每命中一名敌方英雄，都会获得150/225/300生命值的护盾，最多可持续6秒。",
+            "markup": "伊芙琳刺穿目标区域内的所有敌人，造成<magicDamage><number of=\"TotalDamage\" unit=\"%\">15/20/25% (+1% / 100 法术强度)</number>当前生命值的魔法伤害</magicDamage>和<number of=\"Slow\" times=\"100\" unit=\"%\">30/50/70%</number><status>减速</status>效果，持续<number of=\"SlowDuration\">2</number>秒。<br><br>伊芙琳汲取他们的痛苦，每命中一名敌方英雄，都会获得<shield><number of=\"ShieldAmount\">150/225/300</number>生命值的护盾</shield>，最多可持续<number of=\"ShieldDuration\">6</number>秒。",
+            "levelUp": [
+                {
+                    "name": "当前生命百分比",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "缓速",
+                    "text": "30/50/70%"
+                },
+                {
+                    "name": "护盾值",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "150/120/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    15,
+                    20,
+                    25
+                ],
+                "ShieldAmount": [
+                    150,
+                    225,
+                    300
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "Slow": [
+                    0.3,
+                    0.5,
+                    0.7
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/20/25 (+1% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% 法术强度",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnRShield_FakeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "潜行型",
+        "爆发型"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

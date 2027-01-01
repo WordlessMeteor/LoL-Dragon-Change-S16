@@ -1,0 +1,631 @@
+{
+    "id": 32,
+    "alias": "Amumu",
+    "name": "Amumu",
+    "title": "มัมมี่ผู้เศร้าสร้อย",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/32.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.736,
+        "attackSpeedPerLevel": 2.18,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 685,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 285,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmumuP",
+            "name": "Cursed Touch",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_passive.png",
+            "ranks": 1,
+            "summary": "การโจมตีปกติของ Amumu จะสาปศัตรูของเขา ทำให้พวกเขาได้รับโบนัสความเสียหายจริงจากความเสียหายเวทที่เข้ามา",
+            "description": "การโจมตีของ Amumu จะสาปศัตรูของเขาเป็นเวลา 3 วินาที ทำให้พวกเขาได้รับความเสียหายจริงเพิ่มเติม 10% จากความเสียหายเวทใด ๆ ที่ได้รับ",
+            "markup": "การโจมตีของ Amumu จะ<keywordMajor>สาป</keywordMajor>ศัตรูของเขาเป็นเวลา <number of=\"DebuffDuration\">3</number> วินาที ทำให้พวกเขาได้รับ<trueDamage>ความเสียหายจริงเพิ่มเติม <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number></trueDamage> จากความเสียหายเวทใด ๆ ที่ได้รับ",
+            "values": {
+                "DamageAmp": [
+                    0.1
+                ],
+                "DebuffDuration": [
+                    3
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BandageToss",
+            "name": "Bandage Toss",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "Amumu ปล่อยผ้าพันแผลออกไปยังเป้าหมาย มันจะสตันและสร้างความเสียหายให้กับเป้าหมายในระหว่างที่มันกำลังดึงตัว Amumu เข้าไปหาพวกเขา",
+            "description": "Amumu ปล่อยผ้าพันแผล ดึงตัวเขาเข้าหาศัตรูตัวแรกที่โดน สตันพวกเขาเป็นเวลา 1 วินาที และสร้างความเสียหายเวท 70/95/120/145/170 (+85% พลังเวท) หน่วย\nสกิลนี้มี 2 ชาร์จ",
+            "markup": "Amumu ปล่อยผ้าพันแผล ดึงตัวเขาเข้าหาศัตรูตัวแรกที่โดน <status>สตัน</status>พวกเขาเป็นเวลา <number of=\"StunDuration\">1</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">70/95/120/145/170 (+85% พลังเวท)</number> หน่วย</magicDamage><br><br>สกิลนี้มี 2 ชาร์จ",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "ระยะเวลารีชาร์จ",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+85% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% พลังเวท",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SadMummyBandageToss",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuraofDespair",
+            "name": "Despair",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 มานา ต่อวินาที",
+            "range": [
+                300
+            ],
+            "summary": "ถูกถาโถมไปด้วยความเจ็บปวดรวดร้าว ศัตรูใกล้เคียงจะสูญเสียพลังชีวิตตามเปอร์เซ็นต์พลังชีวิตสูงสุดของพวกเขาในทุก ๆ วินาที และทำให้คำสาปถูกรีเฟรชใหม่",
+            "description": "เปิดใช้: Amumu เริ่มร้องไห้และสร้างความเสียหายเวท 10 บวกกับ 1/1.25/1.5/1.75/2% (+0.5% / 100 พลังเวท) ตามพลังชีวิตสูงสุดให้กับศัตรูใกล้เคียงทุกวินาทีและจะรีเฟรชคำสาป",
+            "markup": "<toggle>เปิดใช้:</toggle> Amumu เริ่มร้องไห้และสร้าง<magicDamage>ความเสียหายเวท <number of=\"BaseDamage\">10</number> บวกกับ <number of=\"TotalHealthDamage\" unit=\"%\">1/1.25/1.5/1.75/2% (+0.5% / 100 พลังเวท)</number> ตามพลังชีวิตสูงสุด</magicDamage>ให้กับศัตรูใกล้เคียงทุกวินาทีและจะรีเฟรช<keywordMajor>คำสาป</keywordMajor>",
+            "levelUp": [
+                {
+                    "name": "สร้างความเสียหายตามเปอร์เซ็นต์พลังชีวิต",
+                    "text": "1/1.25/1.5/1.75/2%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.005
+                ],
+                "BaseDamage": [
+                    10
+                ],
+                "HealthDamage": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "1/1.25/1.5/1.75/2 (+0.5% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                1,
+                                1.25,
+                                1.5,
+                                1.75,
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% พลังเวท",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "{8a96509c}": {
+                    "text": "0.005/0.00625/0.0075/0.00875/0.01 (+0.0025% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005,
+                                0.00625,
+                                0.0075,
+                                0.00875,
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.0025% พลังเวท",
+                            "values": [
+                                2.5e-05
+                            ]
+                        }
+                    ]
+                },
+                "{c8e45bc3}": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Tantrum",
+            "name": "Tantrum",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 มานา",
+            "range": [
+                350
+            ],
+            "summary": "ลดความเสียหายกายภาพที่ Amumu จะได้รับแบบถาวร Amumu ปลดปล่อยความโกรธของเขา สร้างความเสียหายแก่ศัตรูในบริเวณรอบข้าง ทุก ๆ ครั้งที่ Amumu ถูกโจมตี คูลดาวน์ของ Tantrum จะลดลง",
+            "description": "ติดตัว: Amumu ได้รับความเสียหายกายภาพลดลง 5/7/9/11/13 (+3% โบนัสเกราะ) (+3% โบนัสต้านทานเวท) หน่วย นอกจากนี้ เมื่อ Amumu ถูกโจมตีปกติ คูลดาวน์ของสกิลนี้จะลดลง 0.75 วินาที\nกดใช้: Amumu ปล่อย tantrum สร้างความเสียหายเวท 65/95/125/155/185 (+50% พลังเวท) หน่วย ให้กับศัตรูใกล้เคียง",
+            "details": "เอฟเฟกต์ที่ลดความเสียหายนั้นไม่สามารถลดความเสียหายต่ำกว่า 50% ได้",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Amumu ได้รับความเสียหายกายภาพลดลง <number of=\"DamageReduction\">5/7/9/11/13 (+3% โบนัสเกราะ) (+3% โบนัสต้านทานเวท)</number> หน่วย นอกจากนี้ เมื่อ Amumu ถูกโจมตีปกติ คูลดาวน์ของสกิลนี้จะลดลง <number of=\"CDROnHit\">0.75</number> วินาที<br><br><spellActive>กดใช้:</spellActive> Amumu ปล่อย tantrum สร้าง<magicDamage>ความเสียหายเวท <number of=\"TantrumDamage\">65/95/125/155/185 (+50% พลังเวท)</number> หน่วย</magicDamage> ให้กับศัตรูใกล้เคียง",
+            "levelUp": [
+                {
+                    "name": "ลดความเสียหาย",
+                    "text": "5/7/9/11/13"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "65/95/125/155/185"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamageReduction": [
+                    5,
+                    7,
+                    9,
+                    11,
+                    13
+                ],
+                "CDROnHit": [
+                    0.75
+                ],
+                "FlatDamageReductionMax": [
+                    0.5
+                ],
+                "PassiveScaling": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "5/7/9/11/13 (+3% โบนัสเกราะ) (+3% โบนัสต้านทานเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                7,
+                                9,
+                                11,
+                                13
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "3% โบนัสเกราะ",
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "3% โบนัสต้านทานเวท",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "TantrumDamage": {
+                    "text": "65/95/125/155/185 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CurseoftheSadMummy",
+            "name": "Curse of the Sad Mummy",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                125,
+                100
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 มานา",
+            "range": [
+                550
+            ],
+            "summary": "Amumu พันยูนิตศัตรูรอบตัวของเขาด้วยผ้าพันแผล ทำให้พวกเขาติดคำสาป สร้างความเสียหายและสตันพวกเขา",
+            "description": "Amumu ปล่อยผ้าพันแผลของเขาออกมาสตันศัตรูเป็นเวลา 1.5 วินาที สร้างความเสียหายเวท 200/300/400 (+80% พลังเวท) หน่วยและทำให้ติดคำสาป",
+            "details": "สกิลนี้ทำให้ศัตรูถูกกระแทกลงมา",
+            "markup": "Amumu ปล่อยผ้าพันแผลของเขาออกมา<status>สตัน</status>ศัตรูเป็นเวลา <number of=\"RDuration\">1.5</number> วินาที สร้าง<magicDamage>ความเสียหายเวท <number of=\"RCalculatedDamage\">200/300/400 (+80% พลังเวท)</number> หน่วย</magicDamage>และทำให้ติด<keywordMajor>คำสาป</keywordMajor>",
+            "levelUp": [
+                {
+                    "name": "ใช้ มานา",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "150/125/100"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "RCoefficient": [
+                    0.8
+                ],
+                "RDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "200/300/400 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ควบคุมการเคลื่อนไหว",
+        "ตัวเปิด"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01076
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmumuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "AmumuCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "AmumuBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1001 @@
+{
+    "id": 526,
+    "alias": "Rell",
+    "name": "Rell",
+    "title": "a Dama de Ferro",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/526.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 104,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.8,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 315,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RellP",
+            "name": "A Ferro e Fogo",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellp.png",
+            "ranks": 1,
+            "range": [
+                1500
+            ],
+            "summary": "Os Ataques e Habilidades de Rell causam Dano Mágico adicional e roubam Armadura e Resistência Mágica ao contato.",
+            "description": "Os Ataques e Habilidades de Rell roubam 3% de Armadura e 3% de Resistência Mágica por 5s. Máximo: 15%. Ataques básicos causam 5% Armadura (+5% Resistência Mágica) de Dano Mágico ao contato.",
+            "details": "Sempre rouba pelo menos 1.5–3 (Nível 1–18). Não rouba de tropas ou monstros épicos da selva.",
+            "markup": "Os Ataques e Habilidades de Rell roubam <scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number> de Armadura</scaleArmor> e <scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number> de Resistência Mágica</scaleMR> por <number of=\"ShredDuration\">5</number>s. Máximo: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>. Ataques básicos causam <magicDamage><number of=\"OnHitDamage\">5% Armadura (+5% Resistência Mágica)</number> de Dano Mágico</magicDamage> ao contato.",
+            "values": {
+                "MaxPercentTooltipOnly": [
+                    15
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "RefreshDuration": [
+                    3.5
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "StealPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "5% Armadura (+5% Resistência Mágica)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "5% Armadura",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "5% Resistência Mágica",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StealFloor": {
+                    "text": "1.5–3 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.58824,
+                                1.67647,
+                                1.76471,
+                                1.85294,
+                                1.94118,
+                                2.02941,
+                                2.11765,
+                                2.20588,
+                                2.29412,
+                                2.38235,
+                                2.47059,
+                                2.55882,
+                                2.64706,
+                                2.73529,
+                                2.82353,
+                                2.91176,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "Os Ataques e Habilidades de Rell roubam 2% de Armadura e 2% de Resistência Mágica por 5s. Máximo: 15%. Ataques básicos causam 5% Armadura (+5% Resistência Mágica) de Dano Mágico ao contato.",
+                    "markup": "Os Ataques e Habilidades de Rell roubam <scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number> de Armadura</scaleArmor> e <scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number> de Resistência Mágica</scaleMR> por <number of=\"ShredDuration\">5</number>s. Máximo: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>. Ataques básicos causam <magicDamage><number of=\"OnHitDamage\">5% Armadura (+5% Resistência Mágica)</number> de Dano Mágico</magicDamage> ao contato."
+                }
+            },
+            "castRange": [
+                1500
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RellQ",
+            "name": "Golpe Estilhaçador",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellq.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Rell causa Dano Mágico às unidades em linha reta, destruindo o Escudo delas e atordoando-as.",
+            "description": "Rell golpeia com a lança, Atordoando os alvos por 0.65s, destruindo todos os Escudos e causando 60/100/140/180/220 (+60% PdH) de Dano Mágico.",
+            "details": "Não quebra Escudos de monstros.",
+            "markup": "Rell golpeia com a lança, <status>Atordoando</status> os alvos por <number of=\"StunDuration\">0.65</number>s, destruindo todos os <shield>Escudos</shield> e causando <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% PdH)</number> de Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "11/10.5/10/9.5/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "StunDuration": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RellW_Dismount",
+            "name": "Ferromante: Queda Esmagadora",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Montaria: Rell Desmonta, caindo com a armadura sobre os inimigos, Arremessando-os ao ar e recebendo um grande Escudo. Sem montaria, ela recebe Armadura, Resistência Mágica, Velocidade de Ataque e Alcance de Ataque, mas sofre Lentidão.\nDesmontada: Rell forja a Montaria, recebendo um impulso de velocidade e Arremessando ao ar o próximo inimigo que Atacar.",
+            "description": "Passivo – Espontaneidade Montada: Rell recebe 20/25/30/35/40 de Velocidade de Movimento enquanto montada.\nAtivo – Ferromante: Queda Esmagadora: Rell salta da montaria, Arremessando ao ar os inimigos e causando a eles 60/90/120/150/180 (+60% PdH) de Dano Mágico. Rell recebe 20/40/60/80/100 (+11% Vida máxima) de Escudo que dura até ela montar novamente.\nRell entra na forma blindada, recebendo mais 15% de Armadura e Resistência Mágica, 20% de Velocidade de Ataque e 75 de Alcance de Ataque. Na forma blindada, ela pode usar Ferromante: Montaria.",
+            "details": "Ativo – Ferromante: Montaria: Rell monta e recebe 30% de Velocidade de Movimento que decai ao longo do tempo. O próximo Ataque dela dentro de 3.5s Arremessa ao ar e joga os inimigos para trás, causando 10/25/40/55/70 (+40% PdH) de Dano Mágico adicional.",
+            "markup": "<spellPassive>Passivo – Espontaneidade Montada:</spellPassive> Rell recebe <speed><number of=\"MountedMoveSpeed\">20/25/30/35/40</number> de Velocidade de Movimento</speed> enquanto montada.<br><br><spellActive>Ativo – Ferromante: Queda Esmagadora:</spellActive> Rell salta da montaria, <status>Arremessando ao ar</status> os inimigos e causando a eles <magicDamage><number of=\"DismountDamage\">60/90/120/150/180 (+60% PdH)</number> de Dano Mágico</magicDamage>. Rell recebe <shield><number of=\"Shield\">20/40/60/80/100 (+11% Vida máxima)</number> de Escudo</shield> que dura até ela montar novamente.<br><br>Rell entra na forma blindada, recebendo mais <scaleArmor><number of=\"ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number> de Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR>, <attackSpeed><number of=\"DismountedASBoost\" times=\"100\" unit=\"%\">20%</number> de Velocidade de Ataque</attackSpeed> e <number of=\"DismountedRangeBoost\">75</number> de Alcance de Ataque. Na forma blindada, ela pode usar <spellName>Ferromante: Montaria</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Dano ao desmontar",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Quantidade do escudo",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Dano ao arremessar",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Velocidade de Movimento passiva",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "CrashDownDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CrashDownKnockupDuration": [
+                    0.4
+                ],
+                "CrashDownStunDuration": [
+                    0.8
+                ],
+                "DismountedASBoost": [
+                    0.2
+                ],
+                "DismountedRangeBoost": [
+                    75
+                ],
+                "FlipBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "FlipKnockupDuration": [
+                    0.4
+                ],
+                "FlipStunDuration": [
+                    0.6
+                ],
+                "MountUpDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "MountUpSpeed": [
+                    0.3
+                ],
+                "MountUpSpeedDuration": [
+                    3.5
+                ],
+                "MountedMoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ResistanceIncrease": [
+                    0.15
+                ],
+                "ShieldBase": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "ShieldHealthRatio": [
+                    0.11
+                ],
+                "SlideDistance": [
+                    320
+                ]
+            },
+            "formulas": {
+                "DismountDamage": {
+                    "text": "60/90/120/150/180 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "FlipDamage": {
+                    "text": "10/25/40/55/70 (+40% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Shield": {
+                    "text": "20/40/60/80/100 (+11% Vida máxima)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "11% Vida máxima",
+                            "values": [
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "{a71a11d7}": {
+                    "text": "2 × tempo decorrido",
+                    "parts": [
+                        {
+                            "by": "elapsed",
+                            "text": "2 × tempo decorrido",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "RellW_MountUp",
+                    "name": "Ferromante: Montaria",
+                    "icon": "game/assets/characters/rell/hud/icons2d/rellmount.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "Montaria: Rell Desmonta, caindo com a armadura sobre os inimigos, Arremessando-os ao ar e recebendo um grande Escudo. Sem montaria, ela recebe Armadura, Resistência Mágica, Velocidade de Ataque e Alcance de Ataque, mas sofre Lentidão.\nDesmontada: Rell forja a Montaria, recebendo um impulso de velocidade e Arremessando ao ar o próximo inimigo que Atacar.",
+                    "description": "Passivo – Resiliência Desmontada: Rell recebe mais 15% de Armadura e Resistência Mágica, 20% de Velocidade de Ataque e 75 de Alcance de Ataque enquanto estiver sem montaria.\nAtivo – Ferromante: Montaria: Rell monta e recebe 30% de Velocidade de Movimento que decai ao longo do tempo. O próximo Ataque dela dentro de 3.5s Arremessa ao ar e joga os inimigos para trás, causando 10/25/40/55/70 (+40% PdH) de Dano Mágico adicional.\nDepois, Rell entra na forma montada, recebendo 20/25/30/35/40 de Velocidade de Movimento. Na montaria, Rell pode usar Ferromante: Queda Esmagadora.",
+                    "details": "Ativo – Ferromante: Queda Esmagadora: Rell salta da montaria, Arremessando ao ar os inimigos e causando a eles 60/90/120/150/180 (+60% PdH) de Dano Mágico. Rell recebe 20/40/60/80/100 (+11% Vida máxima) de Escudo, que dura até ela montar novamente.",
+                    "markup": "<spellPassive>Passivo – Resiliência Desmontada:</spellPassive> Rell recebe mais <scaleArmor><number of=\"RellW_Dismount:ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number> de Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR>, <attackSpeed><number of=\"RellW_Dismount:DismountedASBoost\" times=\"100\" unit=\"%\">20%</number> de Velocidade de Ataque</attackSpeed> e <number of=\"RellW_Dismount:DismountedRangeBoost\">75</number> de Alcance de Ataque enquanto estiver sem montaria.<br><br><spellActive>Ativo – Ferromante: Montaria:</spellActive> Rell monta e recebe <speed><number of=\"RellW_Dismount:MountUpSpeed\" times=\"100\" unit=\"%\">30%</number> de Velocidade de Movimento que decai ao longo do tempo</speed>. O próximo Ataque dela dentro de <number of=\"RellW_Dismount:MountUpSpeedDuration\">3.5</number>s <status>Arremessa ao ar</status> e joga os inimigos para trás, causando <magicDamage><number of=\"RellW_Dismount:FlipDamage\">10/25/40/55/70 (+40% PdH)</number> de Dano Mágico</magicDamage> adicional.<br><br>Depois, Rell entra na forma montada, recebendo <speed><number of=\"RellW_Dismount:MountedMoveSpeed\">20/25/30/35/40</number> de Velocidade de Movimento</speed>. Na montaria, Rell pode usar <spellName>Ferromante: Queda Esmagadora</spellName>.",
+                    "levelUp": [
+                        {
+                            "name": "Dano ao arremessar",
+                            "text": "10/25/40/55/70"
+                        },
+                        {
+                            "name": "Velocidade de Movimento passiva",
+                            "text": "20/25/30/35/40"
+                        },
+                        {
+                            "name": "Dano ao desmontar",
+                            "text": "60/90/120/150/180"
+                        },
+                        {
+                            "name": "Quantidade do escudo",
+                            "text": "20/40/60/80/100"
+                        }
+                    ],
+                    "values": {
+                        "CrashDownTooltip": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ],
+                        "FlipAttackTooltip": [
+                            10,
+                            25,
+                            40,
+                            55,
+                            70
+                        ],
+                        "HasteTooltip": [
+                            0.3
+                        ],
+                        "MoveSpeedTooltip": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "ShieldBaseTooltip": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ]
+                    },
+                    "formulas": {
+                        "RellW_Dismount:DismountedASBoost": {
+                            "text": "0.2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:DismountedRangeBoost": {
+                            "text": "75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:FlipDamage": {
+                            "text": "10/25/40/55/70 (+40% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        25,
+                                        40,
+                                        55,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PdH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeed": {
+                            "text": "0.3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeedDuration": {
+                            "text": "3.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountedMoveSpeed": {
+                            "text": "20/25/30/35/40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:ResistanceIncrease": {
+                            "text": "0.15",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a71a11d7}": {
+                            "text": "2 × tempo decorrido",
+                            "parts": [
+                                {
+                                    "by": "elapsed",
+                                    "text": "2 × tempo decorrido",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "displayRange": [
+                450
+            ],
+            "targeting": "clampedArea"
+        },
+        {
+            "slot": "E",
+            "spell": "RellE",
+            "name": "Investida Absoluta",
+            "icon": "game/assets/characters/rell/hud/icons2d/relle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Passivo: Rell recebe Velocidade de Movimento fora de combate.\nAtivo: Rell e um aliado recebem Velocidade de Movimento crescente, dobrada em direção aos inimigos e entre si. O próximo Ataque dela explode, causando Dano Mágico.",
+            "description": "Rell e um aliado avançam, recebendo 15% de Velocidade de Movimento, aumentada para 30% na direção de Campeões inimigos ou um do outro por 3s. O próximo ataque de Rell ou Golpe Estilhaçador explode em uma área, causando 5/5.5/6/6.5/7% (+3% / 100 PdH) da Vida máxima como Dano Mágico.",
+            "details": "O dano é limitado a 150–300 (Nível 1–18) contra monstros da selva e estruturas.",
+            "markup": "Rell e um aliado avançam, recebendo <speed><number of=\"MinMS\" times=\"100\" unit=\"%\">15%</number> de Velocidade de Movimento</speed>, aumentada para <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">30%</number></speed> na direção de Campeões inimigos ou um do outro por <number of=\"Duration\">3</number>s. O próximo ataque de Rell ou <spellName>Golpe Estilhaçador</spellName> explode em uma área, causando <magicDamage><number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7% (+3% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "EmpowermentBuffer": [
+                    2
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "MSModPhase1": [
+                    1
+                ],
+                "MaxMS": [
+                    0.3
+                ],
+                "MinMS": [
+                    0.15
+                ],
+                "PassiveMSCombatPenalty": [
+                    0.5
+                ],
+                "PercentHealthDamage": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "Phase2Start": [
+                    0
+                ],
+                "Phase3Start": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamageCalc": {
+                    "text": "5/5.5/6/6.5/7% (+3% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 PdH",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamageCap": {
+                    "text": "150–300 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                158.824,
+                                167.647,
+                                176.471,
+                                185.294,
+                                194.118,
+                                202.941,
+                                211.765,
+                                220.588,
+                                229.412,
+                                238.235,
+                                247.059,
+                                255.882,
+                                264.706,
+                                273.529,
+                                282.353,
+                                291.176,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RellE_Ready",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RellE_Target1",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RellR",
+            "name": "Tempestade Magnética",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Rell explode em uma fúria magnética, Puxando violentamente os inimigos próximos em sua direção. Ela, então, Arrasta esses inimigos em direção a si por um curto período, causando Dano Mágico ao longo do tempo.",
+            "description": "Rell explode em uma fúria magnética, Arrastando violentamente os inimigos próximos em sua direção. Depois, ela continua Arrastando os inimigos próximos e causa 150/250/350 (+110% PdH) de Dano Mágico ao longo dos próximos 2s.",
+            "markup": "Rell explode em uma fúria magnética, <status>Arrastando</status> violentamente os inimigos próximos em sua direção. Depois, ela continua <status>Arrastando</status> os inimigos próximos e causa <magicDamage><number of=\"TotalDamage\">150/250/350 (+110% PdH)</number> de Dano Mágico</magicDamage> ao longo dos próximos <number of=\"Duration\">2</number>s.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Dano",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    75,
+                    125,
+                    175
+                ],
+                "Duration": [
+                    2
+                ],
+                "GravityForce": [
+                    300
+                ],
+                "GravityHorizon": [
+                    225
+                ],
+                "GravityRadius": [
+                    375
+                ],
+                "InitialRadius": [
+                    425
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "75/125/175 (+55% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PdH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+110% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% PdH",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Controle de Grupo",
+        "Iniciadora"
+    ],
+    "since": "10.25",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0181
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RellBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "RellCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "RellBasicAttack2",
+            "probability": 0,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

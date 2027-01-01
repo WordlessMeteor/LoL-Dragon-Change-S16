@@ -1,0 +1,1017 @@
+{
+    "id": 555,
+    "alias": "Pyke",
+    "name": "Pyke",
+    "title": "a vérkikötői gyilkos",
+    "roles": [
+        "support",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/555.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 150,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 415,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PykePassive",
+            "name": "A sötét mélység adománya",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykepassive.png",
+            "ranks": 1,
+            "description": "Pyke a hősöktől elszenvedett sebzés 9% (+20% / 100 halálosság)-át eltárolja. Ez az arány 40% (+40% / 100 halálosság)-ra nő, amikor egynél több ellenfél van a közelében. Pyke legfeljebb 80 (+800% bónusz sebzés) sebzést tud eltárolni. Amikor nem látható az ellenfelek számára, ezt az eltárolt sebzést gyorsan visszatölti.\nEmellett Pyke a maximális életerő növekedését sebzéssé alakítja, 14 életerő = 1 sebzés arányban.",
+            "details": "Bónusz sebzés: @f1@ sebzés",
+            "markup": "Pyke a hősöktől elszenvedett sebzés <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">9% (+20% / 100 halálosság)</number>-át eltárolja. Ez az arány <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">40% (+40% / 100 halálosság)</number>-ra nő, amikor egynél több ellenfél van a közelében. Pyke legfeljebb <number of=\"DamageStorageMax\">80 (+800% bónusz sebzés)</number> sebzést tud eltárolni. Amikor <unique>nem látható</unique> az ellenfelek számára, ezt az eltárolt sebzést gyorsan visszatölti.<br><br>Emellett Pyke a maximális életerő növekedését sebzéssé alakítja, <healing>14 életerő</healing> = <physicalDamage>1 sebzés</physicalDamage> arányban.",
+            "values": {
+                "AdditionalBonus": [
+                    0.4
+                ],
+                "AmmoCooldown": [
+                    30
+                ],
+                "BonusADGain": [
+                    0
+                ],
+                "BonusDamagePercent": [
+                    0
+                ],
+                "BonusDamagePercentPerLevel": [
+                    0
+                ],
+                "CooldownPerChamp": [
+                    1
+                ],
+                "DamageStoreMaxBonusADRatio": [
+                    8
+                ],
+                "HPPerBAD": [
+                    14
+                ],
+                "OneEnemy": [
+                    0.09
+                ]
+            },
+            "formulas": {
+                "AdditionalBonusCalc": {
+                    "text": "40% (+40% / 100 halálosság)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "40% / 100 halálosság",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                },
+                "DamageStorageMax": {
+                    "text": "80 (+800% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "800% bónusz sebzés",
+                            "values": [
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "OneEnemyCalc": {
+                    "text": "9% (+20% / 100 halálosság)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "20% / 100 halálosság",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonus": [
+                            0.6
+                        ],
+                        "OneEnemy": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalBonusCalc": {
+                            "text": "60% (+40% / 100 halálosság)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "40% / 100 halálosság",
+                                    "values": [
+                                        0.004
+                                    ]
+                                }
+                            ]
+                        },
+                        "OneEnemyCalc": {
+                            "text": "30% (+20% / 100 halálosság)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "20% / 100 halálosság",
+                                    "values": [
+                                        0.002
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pyke a hősöktől elszenvedett sebzés 30% (+20% / 100 halálosság)-át eltárolja. Ez az arány 60% (+40% / 100 halálosság)-ra nő, amikor egynél több ellenfél van a közelében. Pyke legfeljebb 80 (+800% bónusz sebzés) sebzést tud eltárolni. Amikor nem látható az ellenfelek számára, ezt az eltárolt sebzést gyorsan visszatölti.\nEmellett Pyke a maximális életerő növekedését sebzéssé alakítja, 14 életerő = 1 sebzés arányban.",
+                    "markup": "Pyke a hősöktől elszenvedett sebzés <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">30% (+20% / 100 halálosság)</number>-át eltárolja. Ez az arány <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">60% (+40% / 100 halálosság)</number>-ra nő, amikor egynél több ellenfél van a közelében. Pyke legfeljebb <number of=\"DamageStorageMax\">80 (+800% bónusz sebzés)</number> sebzést tud eltárolni. Amikor <unique>nem látható</unique> az ellenfelek számára, ezt az eltárolt sebzést gyorsan visszatölti.<br><br>Emellett Pyke a maximális életerő növekedését sebzéssé alakítja, <healing>14 életerő</healing> = <physicalDamage>1 sebzés</physicalDamage> arányban."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PykeQ",
+            "name": "Csontnyárs",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykeq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "summary": "Pyke megsebez egy előtte álló ellenfelet, vagy maga felé ránt egy ellenfelet.",
+            "description": "Röviden lenyomva: Pyke előredöf, amivel 100/150/200/250/300 (+75% bónusz sebzés) fizikai sebzést okoz az első eltalált ellenfélnek (elsősorban hősöket céloz). Emellett 1 másodpercre 90% lassítást okoz neki.\nNyomva tartva: Pyke eldobja a szigonyát, amely 100/150/200/250/300 (+75% bónusz sebzés) fizikai sebzést okoz az első eltalált ellenfélnek, akit maga felé húz vele. Emellett 1 másodpercre 90% lassítást okoz neki.\nHa Pyke sikeresen eltalál egy ellenséges hőst vagy nem sikerül elsütni a képességet, visszanyeri a manaköltség 75%-át.",
+            "markup": "<tap>Röviden lenyomva:</tap> Pyke előredöf, amivel <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek (elsősorban hősöket céloz). Emellett <number of=\"SlowDuration\">1</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> <status>lassítást</status> okoz neki.<br><br><hold>Nyomva tartva: </hold>Pyke eldobja a szigonyát, amely <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek, akit maga felé <status>húz</status> vele. Emellett <number of=\"SlowDuration\">1</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> <status>lassítást</status> okoz neki.<br><br>Ha Pyke sikeresen eltalál egy ellenséges hőst vagy nem sikerül elsütni a képességet, visszanyeri a manaköltség <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number>-át.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "ChargeTimeToGetMaxRange": [
+                    1
+                ],
+                "ManaRefund": [
+                    0.75
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxRangeDistance": [
+                    1100
+                ],
+                "MinChargeTime": [
+                    0.5
+                ],
+                "MinRangeDistance": [
+                    500
+                ],
+                "PullDistance": [
+                    500
+                ],
+                "SelfSlow": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.9
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+75% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bónusz sebzés",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            120,
+                            175,
+                            230,
+                            285,
+                            340
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "120/175/230/285/340 (+75% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        175,
+                                        230,
+                                        285,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% bónusz sebzés",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Röviden lenyomva: Pyke előredöf, amivel 120/175/230/285/340 (+75% bónusz sebzés) fizikai sebzést okoz az első eltalált ellenfélnek (elsősorban hősöket céloz). Emellett 1 másodpercre 90% lassítást okoz neki.\nNyomva tartva: Pyke eldobja a szigonyát, amely 120/175/230/285/340 (+75% bónusz sebzés) fizikai sebzést okoz az első eltalált ellenfélnek, akit maga felé húz vele. Emellett 1 másodpercre 90% lassítást okoz neki.\nHa Pyke sikeresen eltalál egy ellenséges hőst vagy nem sikerül elsütni a képességet, visszanyeri a manaköltség 75%-át.",
+                    "markup": "<tap>Röviden lenyomva:</tap> Pyke előredöf, amivel <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek (elsősorban hősöket céloz). Emellett <number of=\"SlowDuration\">1</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> <status>lassítást</status> okoz neki.<br><br><hold>Nyomva tartva: </hold>Pyke eldobja a szigonyát, amely <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek, akit maga felé <status>húz</status> vele. Emellett <number of=\"SlowDuration\">1</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> <status>lassítást</status> okoz neki.<br><br>Ha Pyke sikeresen eltalál egy ellenséges hőst vagy nem sikerül elsütni a képességet, visszanyeri a manaköltség <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number>-át."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "PykeQRange",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PykeW",
+            "name": "Alámerülés",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykew.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Pyke álcázza magát, és jelentős, fokozatosan csökkenő bónuszt kap a mozgási sebességére.",
+            "description": "Pyke álcát és 45% (+200% / 100 halálosság) mozgási sebességet kap, amely 5 másodperc alatt fokozatosan megszűnik.",
+            "details": "A mozgási sebesség a halálossággal arányosan nő.\nAz álcázott egységek csak akkor válnak láthatóvá, ha egy ellenséges hős az észlelési hatókörükön belül tartózkodik.",
+            "markup": "Pyke <keywordStealth>álcát</keywordStealth> és <speed><number of=\"MoveSpeed\" unit=\"%\">45% (+200% / 100 halálosság)</number> mozgási sebességet</speed> kap, amely <number of=\"CamoDuration\">5</number> másodperc alatt fokozatosan megszűnik.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseHealCap": [
+                    80
+                ],
+                "BaseMoveSpeed": [
+                    45
+                ],
+                "CamoDuration": [
+                    5
+                ],
+                "CooldownPerChamp": [
+                    0
+                ],
+                "HealADRatio": [
+                    8
+                ],
+                "HealRampBase": [
+                    0.01
+                ],
+                "HealRampPerTick": [
+                    1.15
+                ],
+                "MaxHPHealCap": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "45 (+200% halálosság)",
+                    "parts": [
+                        {
+                            "values": [
+                                45
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "200% halálosság",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{601654a1}": {
+                    "text": "25–50% (Szint 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.25,
+                                0.28,
+                                0.31,
+                                0.33,
+                                0.35,
+                                0.37,
+                                0.39,
+                                0.4,
+                                0.41,
+                                0.42,
+                                0.43,
+                                0.44,
+                                0.45,
+                                0.46,
+                                0.47,
+                                0.48,
+                                0.49,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "PykeE",
+            "name": "Tengeri fantom",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykee.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Pyke előretör, és hátrahagy egy fantomot, amely idővel követi őt, és elkábítja az útjába eső ellenséges hősöket.",
+            "description": "Pyke előretör, és egy vízbe fúlt fantomot hagy hátra, amely rövid időn belül visszatér hozzá. A fantom 1.25 (+1% halálosság) másodpercre elkábítja az áldozatot, és 100/150/200/250/300 (+100% bónusz sebzés) fizikai sebzést okoz a hősöknek.",
+            "details": "A kábítás időtartama a halálossággal arányosan nő.",
+            "markup": "Pyke előretör, és egy vízbe fúlt fantomot hagy hátra, amely rövid időn belül visszatér hozzá. A fantom <number of=\"StunDuration\">1.25 (+1% halálosság)</number> másodpercre <status>elkábítja</status> az áldozatot, és <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz a hősöknek.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BaseStunDuration": [
+                    1.25
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "ELethalityRatio": [
+                    0.01
+                ],
+                "StunDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.25 (+1% halálosság)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "1% halálosság",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.275,
+            "missiles": [
+                {
+                    "spell": "PykeEMissile",
+                    "speed": 3000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PykeR",
+            "name": "Gyilkos mélység",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pyker.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Pyke egy alacsony életerejű ellenfélhez teleportál és kivégzi őt. Ezután rövid ideig ismét elsütheti a képességet. Bónusz aranyat biztosít az asszisztot szerző szövetségeseinek.",
+            "description": "Pyke az összes ellenséges hősre lesújt egy X alakú területen, sorra odateleportál minden célponthoz, és kivégzi azokat, akiknek az életereje 250–550 (Szint 1–18) (+80% bónusz sebzés) (+150% halálosság) alatt van. A küszöb feletti értékkel rendelkező hősök és a nem hős típusú célpontok ehelyett ezen érték 50%-ával megegyező (125–275 (Szint 1–18) (+40% bónusz sebzés) (+75% halálosság)) fizikai sebzést szenvednek el.\nHa egy ellenséges hős az X alakú területen belül hal meg, Pyke 20 másodpercen belül ingyen újraaktiválhatja ezt a képességet. Ha ő végezte ki a hőst, az utolsó asszisztot biztosító szövetséges is megkapja a gyilkosságért járó aranyat. Ha nem ő végezte ki, akkor is ugyanúgy kap gyilkosságért járó aranyat, mintha ő tette volna.",
+            "details": "Szövetségesekkel megosztott összes arany: @f9@\nSaját részre megtartott összes arany: @f10@",
+            "markup": "Pyke az összes ellenséges hősre lesújt egy X alakú területen, sorra odateleportál minden célponthoz, és <danger>kivégzi</danger> azokat, akiknek az életereje <scaleAD><number of=\"RDamage\">250–550 (Szint 1–18) (+80% bónusz sebzés) (+150% halálosság)</number></scaleAD> alatt van. A küszöb feletti értékkel rendelkező hősök és a nem hős típusú célpontok ehelyett ezen érték <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number>-ával megegyező (<physicalDamage><number of=\"ReducedDamageFinal\">125–275 (Szint 1–18) (+40% bónusz sebzés) (+75% halálosság)</number></physicalDamage>) fizikai sebzést szenvednek el. <br><br>Ha egy ellenséges hős az X alakú területen belül hal meg, Pyke <number of=\"RRecastDuration\">20</number> másodpercen belül ingyen <recast>újraaktiválhatja</recast> ezt a képességet. Ha ő végezte ki a hőst, az utolsó asszisztot biztosító szövetséges is megkapja a gyilkosságért járó aranyat. Ha nem ő végezte ki, akkor is ugyanúgy kap gyilkosságért járó aranyat, mintha ő tette volna.<br>",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "DamageCap": [
+                    0.5
+                ],
+                "RRecastDuration": [
+                    20
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "RADDamage": {
+                    "text": "80% bónusz sebzés",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bónusz sebzés",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "RBaseDamage": {
+                    "text": "250–550 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "250–550 (Szint 1–18) (+80% bónusz sebzés) (+150% halálosság)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bónusz sebzés",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "150% halálosság",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "RLethalityDamage": {
+                    "text": "150% halálosság",
+                    "parts": [
+                        {
+                            "by": "lethality",
+                            "text": "150% halálosság",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "ReducedDamageFinal": {
+                    "text": "125–275 (Szint 1–18) (+40% bónusz sebzés) (+75% halálosság)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                145,
+                                165,
+                                185,
+                                200,
+                                215,
+                                225,
+                                235,
+                                245,
+                                255,
+                                265,
+                                270,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% bónusz sebzés",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "75% halálosság",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ReducedDamage": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ReducedDamageFinal": {
+                            "text": "150–330 (Szint 1–18) (+48% bónusz sebzés) (+90% halálosság)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        174,
+                                        198,
+                                        222,
+                                        240,
+                                        258,
+                                        270,
+                                        282,
+                                        294,
+                                        306,
+                                        318,
+                                        324,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "48% bónusz sebzés",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "90% halálosság",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pyke az összes ellenséges hősre lesújt egy X alakú területen, sorra odateleportál minden célponthoz, és kivégzi azokat, akiknek az életereje 250–550 (Szint 1–18) (+80% bónusz sebzés) (+150% halálosság) alatt van. A küszöb feletti értékkel rendelkező hősök és a nem hős típusú célpontok ehelyett ezen érték 60%-ával megegyező (150–330 (Szint 1–18) (+48% bónusz sebzés) (+90% halálosság)) fizikai sebzést szenvednek el.\nHa egy ellenséges hős az X alakú területen belül hal meg, Pyke 20 másodpercen belül ingyen újraaktiválhatja ezt a képességet. Ha ő végezte ki a hőst, az utolsó asszisztot biztosító szövetséges is megkapja a gyilkosságért járó aranyat. Ha nem ő végezte ki, akkor is ugyanúgy kap gyilkosságért járó aranyat, mintha ő tette volna.",
+                    "markup": "Pyke az összes ellenséges hősre lesújt egy X alakú területen, sorra odateleportál minden célponthoz, és <danger>kivégzi</danger> azokat, akiknek az életereje <scaleAD><number of=\"RDamage\">250–550 (Szint 1–18) (+80% bónusz sebzés) (+150% halálosság)</number></scaleAD> alatt van. A küszöb feletti értékkel rendelkező hősök és a nem hős típusú célpontok ehelyett ezen érték <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">60%</number>-ával megegyező (<physicalDamage><number of=\"ReducedDamageFinal\">150–330 (Szint 1–18) (+48% bónusz sebzés) (+90% halálosság)</number></physicalDamage>) fizikai sebzést szenvednek el. <br><br>Ha egy ellenséges hős az X alakú területen belül hal meg, Pyke <number of=\"RRecastDuration\">20</number> másodpercen belül ingyen <recast>újraaktiválhatja</recast> ezt a képességet. Ha ő végezte ki a hőst, az utolsó asszisztot biztosító szövetséges is megkapja a gyilkosságért járó aranyat. Ha nem ő végezte ki, akkor is ugyanúgy kap gyilkosságért járó aranyat, mintha ő tette volna.<br>"
+                }
+            },
+            "live": [
+                "f9",
+                "f10"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "PykeRSpellPassive",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "PykeRTrail",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Láthatatlanság"
+    ],
+    "since": "8.11",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03045
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PykeBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "PykeCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "PykeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

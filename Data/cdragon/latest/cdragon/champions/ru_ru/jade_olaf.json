@@ -1,0 +1,561 @@
+{
+    "id": 60002,
+    "alias": "Jade_Olaf",
+    "name": "Олаф",
+    "title": "Берсерк",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60002.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 3,
+        "attackDamage": 57.6,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 534,
+        "healthPerLevel": 93,
+        "healthRegen": 1.58,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 45,
+        "manaRegen": 1.415,
+        "manaRegenPerLevel": 0.115,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_OlafPassive",
+            "name": "Ярость берсерка",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olaf_passive.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "Олаф получает скорость атаки, зависящую от недостающего здоровья.",
+            "description": "Олаф получает до 100% скорости атаки, в зависимости от недост. здоровья.",
+            "markup": "Олаф получает до <attackSpeed><number of=\"AttackSpeedPerMissingHPPerc\" times=\"10000\" unit=\"%\">100%</number> скорости атаки</attackSpeed>, в зависимости от недост. здоровья.",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.01
+                ]
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_OlafQ",
+            "name": "Подводное течение",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafaxethrow.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Олаф кидает топор в указанную точку, нанося урон и замедляя цели. Олаф может подобрать топор после броска, сократив перезарядку умения.",
+            "description": "Олаф кидает топор в указанную точку, нанося 80/125/170/215/260 (+100% доп. силы атаки) ед. физ. урона и замедляя цели на 24/28/32/36/40% на 2.5 сек.\nОлаф может подобрать топор после броска, сократив перезарядку умения на 4.5 сек.",
+            "markup": "Олаф кидает топор в указанную точку, нанося <physicalDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% доп. силы атаки)</number> ед. физ. урона</physicalDamage> и <status>замедляя</status> цели на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> на <number of=\"DebuffDuration\">2.5</number> сек.<br><br>Олаф может подобрать топор после броска, сократив перезарядку умения на <number of=\"CooldownRefund\">4.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    4.5
+                ],
+                "DebuffDuration": [
+                    2.5
+                ],
+                "MinCastRange": [
+                    250
+                ],
+                "SlowAmount": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_OlafQThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_OlafQThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_OlafW",
+            "name": "Зверские удары",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafviciousstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Мана",
+            "range": [
+                700
+            ],
+            "summary": "Олаф получает силу атаки, зависящую от здоровья, а также вампиризм и маг. вампиризм.",
+            "description": "Олаф получает 10/17/24/31/38 (+1% макс. здоровья) силы атаки, а также 9/12/15/18/21% вампиризма и маг. вампиризма на 6 сек.",
+            "markup": "Олаф получает <physicalDamage><number of=\"{5a63f2d3}\">10/17/24/31/38 (+1% макс. здоровья)</number> силы атаки</physicalDamage>, а также <number of=\"LifeStealAmount\" times=\"100\" unit=\"%\">9/12/15/18/21%</number> вампиризма и маг. вампиризма на <number of=\"Duration\">6</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Сила атаки",
+                    "text": "10/17/24/31/38"
+                },
+                {
+                    "name": "Вампиризм / маг. вампиризм (%)",
+                    "text": "9/12/15/18/21%"
+                }
+            ],
+            "values": {
+                "AttackDamage": [
+                    10,
+                    17,
+                    24,
+                    31,
+                    38
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthPercent": [
+                    0.01
+                ],
+                "LifeStealAmount": [
+                    0.09,
+                    0.12,
+                    0.15,
+                    0.18,
+                    0.21
+                ]
+            },
+            "formulas": {
+                "{5a63f2d3}": {
+                    "text": "10/17/24/31/38 (+1% макс. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                17,
+                                24,
+                                31,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% макс. здоровья",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_OlafE",
+            "name": "Безрассудный замах",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafrecklessswing.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "40/64/88/112/136 здоровья",
+            "range": [
+                325
+            ],
+            "summary": "Олаф атакует с такой силой, что наносит чистый урон своей цели и самому себе.",
+            "description": "Олаф яростно взмахивает топорами, нанося 100/160/220/280/340 ед. чистого урона цели.",
+            "markup": "Олаф яростно взмахивает топорами, нанося <trueDamage><number of=\"TotalDamage\">100/160/220/280/340</number> ед. чистого урона</trueDamage> цели.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "100/160/220/280/340"
+                },
+                {
+                    "name": "Затраты здоровья",
+                    "text": "40/64/88/112/136"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    160,
+                    220,
+                    280,
+                    340
+                ],
+                "BaseHealthCost": [
+                    40,
+                    64,
+                    88,
+                    112,
+                    136
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/160/220/280/340",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                160,
+                                220,
+                                280,
+                                340
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_OlafR",
+            "name": "Рагнарек",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafragnarok.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100,
+                75,
+                50
+            ],
+            "costText": "100/75/50 Мана",
+            "summary": "Олаф временно получает невосприимчивость к ослаблениям, доп. броню, сопр. магии и смертоносность.",
+            "description": "Активно: Олаф снимает с себя все обездвиживающие и нейтрализующие эффекты, получая невосприимчивость к ним на 6 сек. На этот срок Олаф получает 30/45/60 брони и 30/45/60 сопр. магии.\nПассивно: Олаф дополнительно получает 10/20/30 смертоносности.",
+            "markup": "<spellActive>Активно:</spellActive> Олаф снимает с себя все <status>обездвиживающие</status> и <status>нейтрализующие</status> эффекты, получая невосприимчивость к ним на <number of=\"Duration\">6</number> сек. На этот срок Олаф получает <scaleArmor><number of=\"Resists\">30/45/60</number> брони</scaleArmor> и <scaleMR><number of=\"Resists\">30/45/60</number> сопр. магии</scaleMR>.<br><br><spellPassive>Пассивно:</spellPassive> Олаф дополнительно получает <number of=\"ArmorPen\">10/20/30</number> смертоносности.",
+            "levelUp": [
+                {
+                    "name": "Броня и сопротивление магии",
+                    "text": "30/45/60"
+                },
+                {
+                    "name": "Смертоносность",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "ArmorPen": [
+                    10,
+                    20,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "Resists": [
+                    30,
+                    45,
+                    60
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Дуэлянт",
+        "Самолечение"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

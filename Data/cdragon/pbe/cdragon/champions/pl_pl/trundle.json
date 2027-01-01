@@ -1,0 +1,678 @@
+{
+    "id": 48,
+    "alias": "Trundle",
+    "name": "Trundle",
+    "title": "Król Trolli",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/48.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.6,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 115,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 130,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TrundleDiseaseOverseer",
+            "name": "Królewski Trybut",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_passive.png",
+            "ranks": 1,
+            "range": [
+                1400
+            ],
+            "summary": "Kiedy koło Trundle'a ginie wroga jednostka, bohater leczy się o pewien procent jej maksymalnego zdrowia.",
+            "description": "Kiedy w pobliżu Trundle'a zginie wróg, bohater ten przywróci sobie 1.8–5.5% (Poziom 1–18) maks. zdrowia poległego wroga.",
+            "markup": "Kiedy w pobliżu Trundle'a zginie wróg, bohater ten przywróci sobie <healing><number of=\"RegenPercent\" times=\"100\" unit=\"%\">1.8–5.5% (Poziom 1–18)</number> maks. zdrowia poległego wroga</healing>.",
+            "formulas": {
+                "RegenPercent": {
+                    "text": "1.8–5.5% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.018,
+                                0.0201765,
+                                0.0223529,
+                                0.0245294,
+                                0.0267059,
+                                0.0288824,
+                                0.0310588,
+                                0.0332353,
+                                0.0354118,
+                                0.0375882,
+                                0.0397647,
+                                0.0419412,
+                                0.0441176,
+                                0.0462941,
+                                0.0484706,
+                                0.0506471,
+                                0.0528235,
+                                0.055
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "TrundleTrollSmash",
+            "name": "Chaps",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Trundle gryzie przeciwnika, zadając obrażenia, spowalniając i wysysając część jego obrażeń od ataku.",
+            "description": "Kolejny atak Trundle'a zadaje 10/30/50/70/90 (+115/125/135/145/155% obrażeń od ataku) pkt. obrażeń fizycznych i na krótko spowalnia cel o 75%. Po chwili Trundle zyskuje 20/25/30/35/40 pkt. obrażeń od ataku na 5 sek., a trafiony wróg traci 10/12.5/15/17.5/20 pkt. obrażeń od ataku na ten sam czas.",
+            "details": "Ta umiejętność aktywuje efekty zaklęć podczas zadawania obrażeń.\nTrundle zyskuje na ten atak 25 jedn. zasięgu ataku.",
+            "markup": "Kolejny atak Trundle'a zadaje <physicalDamage><number of=\"TotalDamage\">10/30/50/70/90 (+115/125/135/145/155% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i na krótko <status>spowalnia</status> cel o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">75%</number>. Po chwili Trundle zyskuje <physicalDamage><number of=\"BonusAD\">20/25/30/35/40</number> pkt. obrażeń od ataku</physicalDamage> na <number of=\"SapDebuffDuration\">5</number> sek., a trafiony wróg traci <physicalDamage><number of=\"SappedAD\" times=\"-1\">10/12.5/15/17.5/20</number> pkt. obrażeń od ataku</physicalDamage> na ten sam czas.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "10/30/50/70/90"
+                },
+                {
+                    "name": "Współczynnik obrażeń od ataku",
+                    "text": "115/125/135/145/155%"
+                },
+                {
+                    "name": "Obrażenia od ataku",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Usunięto obrażenia od ataku",
+                    "text": "10/12.5/15/17.5/20"
+                }
+            ],
+            "values": {
+                "ADScaling": [
+                    1.15,
+                    1.25,
+                    1.35,
+                    1.45,
+                    1.55
+                ],
+                "BonusAD": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "BonusDamage": [
+                    10,
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "PrepDuration": [
+                    7
+                ],
+                "SapDebuffDuration": [
+                    5
+                ],
+                "SappedAD": [
+                    -10,
+                    -12.5,
+                    -15,
+                    -17.5,
+                    -20
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.1
+                ],
+                "TooltipQADRatio": [
+                    0.15,
+                    0.25,
+                    0.35,
+                    0.45,
+                    0.55
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/30/50/70/90 (+115/125/135/145/155% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                30,
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "115/125/135/145/155% obrażeń od ataku",
+                            "values": [
+                                1.15,
+                                1.25,
+                                1.35,
+                                1.45,
+                                1.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "trundledesecrate",
+            "name": "Zamarznięte Terytorium",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Trundle zmienia wybrany obszar w swoje terytorium, zyskując na nim prędkość ataku, ruchu oraz premię do leczenia.",
+            "description": "Trundle zamraża obszar na 8 sek. Kiedy znajduje się w środku, zyskuje 20/28/36/44/52% prędkości ruchu, 30/50/70/90/110% prędkości ataku i o 25% zwiększone leczenie.",
+            "markup": "Trundle zamraża obszar na <number of=\"Duration\">8</number> sek. Kiedy znajduje się w środku, zyskuje <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> prędkości ruchu</speed>, <attackSpeed><number of=\"ASBonus\" times=\"100\" unit=\"%\">30/50/70/90/110%</number> prędkości ataku</attackSpeed> i o <number of=\"HealingBonus\" times=\"100\" unit=\"%\">25%</number> zwiększone leczenie.",
+            "levelUp": [
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "30/50/70/90/110%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.3,
+                    0.5,
+                    0.7,
+                    0.9,
+                    1.1
+                ],
+                "DomainArea": [
+                    775
+                ],
+                "Duration": [
+                    8
+                ],
+                "HealingBonus": [
+                    0.25
+                ],
+                "MSBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TrundleCircle",
+            "name": "Kolumna Lodu",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                19.5,
+                18,
+                16.5,
+                15
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Trundle tworzy w wybranym miejscu kolumnę lodu, która stanowi barierę i spowalnia jednostki dookoła.",
+            "description": "Trundle tworzy utrzymującą się przez 6 sek. kolumnę lodu, która nieznacznie odrzuca wrogów znajdujących się bezpośrednio na jej obszarze i spowalnia wrogów w pobliżu o 34/38/42/46/50%.",
+            "markup": "Trundle tworzy utrzymującą się przez <number of=\"PillarDuration\">6</number> sek. kolumnę lodu, która nieznacznie <status>odrzuca</status> wrogów znajdujących się bezpośrednio na jej obszarze i <status>spowalnia</status> wrogów w pobliżu o <number of=\"SlowAmount\" unit=\"%\">34/38/42/46/50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "21/19.5/18/16.5/15"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "34/38/42/46/50%"
+                }
+            ],
+            "values": {
+                "AllyDisplacementRange": [
+                    150
+                ],
+                "EnemyDisplacementGravity": [
+                    60
+                ],
+                "EnemyDisplacementRange": [
+                    225
+                ],
+                "EnemyDisplacementSpeed": [
+                    400
+                ],
+                "KnockbackRadius": [
+                    225
+                ],
+                "PillarDuration": [
+                    6
+                ],
+                "SlowAmount": [
+                    34,
+                    38,
+                    42,
+                    46,
+                    50
+                ],
+                "SlowRadius": [
+                    360
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TrundlePain",
+            "name": "Zniewolenie",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Trundle wykrada przeciwnikowi cześć zdrowia, pancerza i odporności na magię. W ciągu następnych 4 sekund ilość skradzionego zdrowia, pancerza i odporności na magię jest podwajana.",
+            "description": "Trundle wysysa energię życiową z wrogiego bohatera, zadając mu obrażenia magiczne równe 20/25/30% (+2% / 100 mocy umiejętności) jego maks. zdrowia i kradnąc 40% jego pancerza oraz odporności na magię na 5 sek.",
+            "details": "Połowa wartości obrażeń i osłabienia zostaje nałożona natychmiastowo, podczas gdy reszta dotyka wroga w czasie trwania umiejętności.\nOsłabienie działa przez 4 sek. po zakończeniu wysysania energii życiowej.",
+            "markup": "Trundle wysysa energię życiową z wrogiego bohatera, zadając mu <magicDamage>obrażenia magiczne równe <number of=\"TotalPercentHPDamage\" times=\"100\" unit=\"%\">20/25/30% (+2% / 100 mocy umiejętności)</number> jego maks. zdrowia</magicDamage> i kradnąc <scaleArmor><number of=\"ArmorMRShred\" times=\"100\" unit=\"%\">40%</number> jego pancerza</scaleArmor> oraz <scaleMR>odporności na magię</scaleMR> na <number of=\"ActualDurationOfDrainBuff\">5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Wysysane zdrowie",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ActualDurationOfDrainBuff": [
+                    5
+                ],
+                "ArmorMRShred": [
+                    0.4
+                ],
+                "DurationOfDrainForTooltip": [
+                    4
+                ],
+                "NumberOfTicks": [
+                    4
+                ],
+                "PercentHPDamage": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "PercentHPDamageAPRatio": [
+                    0.0002
+                ],
+                "PercentOfDamageAndShredUpfront": [
+                    0.5
+                ],
+                "ScaleModelAmount": [
+                    0.02
+                ],
+                "ShredDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalPercentHPDamage": {
+                    "text": "20/25/30% (+2% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 mocy umiejętności",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamage": [
+                            0.1,
+                            0.15,
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalPercentHPDamage": {
+                            "text": "10/15/20% (+2% / 100 mocy umiejętności)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.1,
+                                        0.15,
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% / 100 mocy umiejętności",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Trundle wysysa energię życiową z wrogiego bohatera, zadając mu obrażenia magiczne równe 10/15/20% (+2% / 100 mocy umiejętności) jego maks. zdrowia i kradnąc 40% jego pancerza oraz odporności na magię na 5 sek.",
+                    "markup": "Trundle wysysa energię życiową z wrogiego bohatera, zadając mu <magicDamage>obrażenia magiczne równe <number of=\"TotalPercentHPDamage\" times=\"100\" unit=\"%\">10/15/20% (+2% / 100 mocy umiejętności)</number> jego maks. zdrowia</magicDamage> i kradnąc <scaleArmor><number of=\"ArmorMRShred\" times=\"100\" unit=\"%\">40%</number> jego pancerza</scaleArmor> oraz <scaleMR>odporności na magię</scaleMR> na <number of=\"ActualDurationOfDrainBuff\">5</number> sek."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TrundlePainHeal",
+                    "speed": 1000,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "TrundlePainHealBig",
+                    "speed": 1000,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Pojedynkowicz",
+        "Samoleczenie"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00905
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TrundleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TrundleCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TrundleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TrundleBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

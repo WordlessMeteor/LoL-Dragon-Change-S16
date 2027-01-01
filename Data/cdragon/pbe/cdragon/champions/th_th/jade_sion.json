@@ -1,0 +1,578 @@
+{
+    "id": 60014,
+    "alias": "Jade_Sion",
+    "name": "Sion",
+    "title": "นักรบอมตะ",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60014.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 58.7075,
+        "attackDamagePerLevel": 3.1875,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.63,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 507,
+        "healthPerLevel": 104,
+        "healthRegen": 1.77,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SionPassive",
+            "name": "Feel No Pain",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_feelnopain.png",
+            "ranks": 1,
+            "summary": "Sion มีโอกาสที่จะไม่รับความเสียหายบางส่วนในแต่ละครั้งที่เขาถูกโจมตี",
+            "description": "Sion มีโอกาส 40% ที่จะลดพลังโจมตีที่ได้รับลง 30/40/50 (เลเวล 1/7/13) หน่วย",
+            "markup": "Sion มีโอกาส <number of=\"PassiveBlockChance\" unit=\"%\">40%</number> ที่จะลด<physicalDamage>พลังโจมตี</physicalDamage>ที่ได้รับลง <number of=\"{6c3efacf}\">30/40/50 (เลเวล 1/7/13)</number> หน่วย",
+            "values": {
+                "PassiveBlockChance": [
+                    40
+                ]
+            },
+            "formulas": {
+                "{6c3efacf}": {
+                    "text": "30/40/50 (เลเวล 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SionQ",
+            "name": "Cryptic Gaze",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_crypticgaze.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                550
+            ],
+            "summary": "การจ้องมองของ Sion ทำให้ศัตรูหนึ่งตัวเกิดอาการหวาดกลัว สร้างความเสียหายและทำให้ติดสตัน",
+            "description": "จ้องมองศัตรูหนึ่งตัว สร้างความเสียหายเวท 70/125/180/240/300 (+90% พลังเวท) หน่วย และสตันศัตรูเป็นเวลา 1.5 วินาที",
+            "markup": "จ้องมองศัตรูหนึ่งตัว สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">70/125/180/240/300 (+90% พลังเวท)</number> หน่วย</magicDamage> และ<status>สตัน</status>ศัตรูเป็นเวลา <number of=\"StunDuration\">1.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/125/180/240/300"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    125,
+                    180,
+                    240,
+                    300
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/125/180/240/300 (+90% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                125,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% พลังเวท",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SionQ",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SionW",
+            "name": "Death's Caress",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_deathscaress.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 มานา",
+            "range": [
+                100
+            ],
+            "summary": "Sion ปกคลุมตนเองด้วยโล่ป้องกันความเสียหาย หากโล่ป้องกันนี้ไม่ถูกทำลาย มันจะระเบิดและสร้างความเสียหายแก่ศัตรูโดยรอบ Sion สามารถกดใช้สกิลอีกครั้งเพื่อระเบิดโล่ก่อนเวลาได้",
+            "description": "Sion ปกคลุมตนเองด้วยโล่ป้องกันที่รับความเสียหายได้ 100/150/200/250/300 (+90% พลังเวท) หน่วย หากโล่ป้องกันนี้ไม่ถูกทำลายภายใน 10 วินาที มันจะระเบิดและสร้างความเสียหายเวท 100/150/200/250/300 (+90% พลังเวท) หน่วยแก่ศัตรูโดยรอบ\nกดใช้ซ้ำหลังจาก 4 วินาทีเพื่อให้โล่ระเบิดเอง",
+            "markup": "Sion ปกคลุมตนเองด้วยโล่ป้องกันที่รับ<shield>ความเสียหายได้ <number of=\"TotalShield\">100/150/200/250/300 (+90% พลังเวท)</number> หน่วย</shield> หากโล่ป้องกันนี้ไม่ถูกทำลายภายใน <number of=\"ShieldDuration\">10</number> วินาที มันจะระเบิดและสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">100/150/200/250/300 (+90% พลังเวท)</number> หน่วย</magicDamage>แก่ศัตรูโดยรอบ<br><br><recast>กดใช้ซ้ำ</recast>หลังจาก <number of=\"RecastDelay\">4</number> วินาทีเพื่อให้โล่ระเบิดเอง",
+            "levelUp": [
+                {
+                    "name": "พลังของโล่",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Damage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "RecastDelay": [
+                    4
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% พลังเวท",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/150/200/250/300 (+90% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% พลังเวท",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SionE",
+            "name": "Enrage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_spiritrage.png",
+            "ranks": 5,
+            "costText": "ใช้พลังชีวิต 6/8/10/12/14 หน่วยต่อการโจมตี",
+            "summary": "ขณะที่เปิดใช้งาน Sion จะได้รับพลังโจมตีเพิ่มขึ้นแลกกับพลังชีวิตเมื่อโจมตีปกติ นอกจากนี้ เขายังเพิ่มพลังชีวิตสูงสุดของตัวเองถาวรเมื่อเขาสังหารยูนิตได้",
+            "description": "เปิด/ปิด: พลังโจมตี ของ Sion เพิ่มขึ้น 25/35/45/55/65 หน่วย และได้รับพลังชีวิตสูงสุด 1/1.5/2/2.5/3 หน่วยถาวร ต่อการสังหารยูนิตหนึ่งตัว โบนัสนี้จะเพิ่มขึ้นเป็นสองเท่าเมื่อใช้กับแชมเปี้ยน มินเนี่ยนขนาดใหญ่ และมอนสเตอร์ขนาดใหญ่\nพลังชีวิตทั้งหมดที่ได้รับ: +@f1@ หน่วย",
+            "markup": "<toggle>เปิด/ปิด: </toggle> <physicalDamage>พลังโจมตี</physicalDamage> ของ Sion เพิ่มขึ้น <number of=\"BonusDamage\">25/35/45/55/65</number> หน่วย และได้รับ<scaleHealth>พลังชีวิตสูงสุด <number of=\"HPGainReduced\">1/1.5/2/2.5/3</number> หน่วย</scaleHealth>ถาวร ต่อการสังหารยูนิตหนึ่งตัว โบนัสนี้จะเพิ่มขึ้นเป็นสองเท่าเมื่อใช้กับแชมเปี้ยน มินเนี่ยนขนาดใหญ่ และมอนสเตอร์ขนาดใหญ่<br><br><scaleHealth>พลังชีวิตทั้งหมดที่ได้รับ: +@f1@ หน่วย</scaleHealth>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "พลังชีวิตต่อการสังหาร",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "พลังชีวิตที่ใช้",
+                    "text": "6/8/10/12/14"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "HPGainBase": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "HPGainReduced": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "HealthCost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ]
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SionR",
+            "name": "Cannibalism",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_cannibalism.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                100
+            ],
+            "summary": "Sion ดูดกลืนพลังชีวิตบางส่วนของศัตรูเมื่อโจมตี ส่งผลให้ตัวเขาและเพื่อนร่วมทีมฟื้นฟูพลังชีวิต โดยกลิ่นเนื้อสดจะช่วยปลุกความคลั่งของ Sion ขึ้นมาอีกครั้ง และเพิ่มความเร็วโจมตีให้กับเขาด้วย",
+            "description": "Sion ได้รับดูดเลือด 50/75/100% และความเร็วโจมตี 50% เป็นเวลา 20 วินาที นอกจากนี้ การโจมตีปกติของ Sion จะฮีลเพื่อนร่วมทีมโดยรอบเป็นจำนวน 25/37.5/50% ของความเสียหายที่ทำได้",
+            "markup": "Sion ได้รับ<lifeSteal>ดูดเลือด <number of=\"LifestealPercent\" times=\"100\" unit=\"%\">50/75/100%</number></lifeSteal> และ<attackSpeed>ความเร็วโจมตี <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">50%</number></attackSpeed> เป็นเวลา <number of=\"BuffDuration\">20</number> วินาที นอกจากนี้ การโจมตีปกติของ Sion จะ<healing>ฮีล</healing>เพื่อนร่วมทีมโดยรอบเป็นจำนวน <number of=\"HealPercent\" times=\"100\" unit=\"%\">25/37.5/50%</number> ของความเสียหายที่ทำได้",
+            "levelUp": [
+                {
+                    "name": "ฮีลเพื่อนร่วมทีม",
+                    "text": "25/37.5/50%"
+                },
+                {
+                    "name": "ดูดเลือด",
+                    "text": "50/75/100%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    20
+                ],
+                "HealPercent": [
+                    0.25,
+                    0.375,
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.5,
+                    0.75,
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ทนทาน",
+        "ควบคุมการเคลื่อนไหว"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SionBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SionCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower2",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

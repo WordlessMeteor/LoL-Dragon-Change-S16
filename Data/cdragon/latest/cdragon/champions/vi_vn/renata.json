@@ -1,0 +1,880 @@
+{
+    "id": 888,
+    "alias": "Renata",
+    "name": "Renata Glasc",
+    "title": "Bà Trùm Thành Zaun",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 545,
+        "healthPerLevel": 94,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenataPassive",
+            "name": "Cấp Vốn",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_p.png",
+            "ranks": 1,
+            "summary": "Đòn đánh của Renata gây thêm sát thương và đánh dấu mục tiêu. Đồng minh của Renata có thể gây sát thương lên mục tiêu đánh dấu để một lần nữa gây thêm sát thương.",
+            "description": "Đòn đánh của Renata đánh dấu mục tiêu trong 6 giây và gây thêm sát thương phép tương đương 1–3.3% (Cấp độ 1–18) (+2% / 100 SMPT) Máu tối đa nếu chúng chưa bị đánh dấu.\nĐòn Đánh hoặc Kỹ Năng từ đồng minh sẽ tiêu thụ dấu ấn, gây thêm sát thương phép tương đương 1–3.3% (Cấp độ 1–18) (+2% / 100 SMPT) Máu tối đa.\nRenata chỉ có thể đánh dấu một kẻ địch trong một thời điểm.",
+            "markup": "Đòn đánh của Renata đánh dấu mục tiêu trong <number of=\"PassiveDuration\">6</number> giây và gây thêm <magicDamage>sát thương phép tương đương <number of=\"PercentAmpCalcSelf\" times=\"100\" unit=\"%\">1–3.3% (Cấp độ 1–18) (+2% / 100 SMPT)</number> Máu tối đa</magicDamage> nếu chúng chưa bị đánh dấu.<br><br>Đòn Đánh hoặc Kỹ Năng từ đồng minh sẽ tiêu thụ dấu ấn, gây thêm <magicDamage>sát thương phép tương đương <number of=\"PercentAmpCalc\" times=\"100\" unit=\"%\">1–3.3% (Cấp độ 1–18) (+2% / 100 SMPT)</number> Máu tối đa</magicDamage>.<br><br><rules>Renata chỉ có thể đánh dấu một kẻ địch trong một thời điểm.</rules>",
+            "values": {
+                "APToPercentRatio": [
+                    0.0002
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "PassiveDuration": [
+                    6
+                ],
+                "PercentAmp": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "PercentAmpCalc": {
+                    "text": "1–3.3% (Cấp độ 1–18) (+2% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 SMPT",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "PercentAmpCalcSelf": {
+                    "text": "1–3.3% (Cấp độ 1–18) (+2% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 SMPT",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "RenataPassiveBasicAttack",
+                    "speed": 1800
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RenataQ",
+            "name": "Bắt Tay",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "range": [
+                900
+            ],
+            "summary": "Renata bắn ra cánh tay máy, trói chân kẻ địch đầu tiên trúng chiêu, và có thể tái kích hoạt kỹ năng để ném kẻ địch về hướng chỉ định.",
+            "description": "Renata bắn ra cánh tay máy, Trói Chân kẻ địch đầu tiên trúng chiêu trong 1 giây và gây 80/125/170/215/260 (+80% SMPT) sát thương phép.\nTái Kích Hoạt: Renata Kéo kẻ địch trúng chiêu về một hướng, gây 80/125/170/215/260 (+80% SMPT) sát thương phép lên những kẻ địch bị kéo trúng và Làm Choáng trong 0.5 giây nếu là kẻ bị kéo trúng là Tướng.",
+            "markup": "Renata bắn ra cánh tay máy, <status>Trói Chân</status> kẻ địch đầu tiên trúng chiêu trong <number of=\"RootDuration\">1</number> giây và gây <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% SMPT)</number></magicDamage> <magicDamage>sát thương phép</magicDamage>.<br><br><recast>Tái Kích Hoạt:</recast> Renata <status>Kéo</status> kẻ địch trúng chiêu về một hướng, gây <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% SMPT)</number> sát thương phép</magicDamage> lên những kẻ địch bị kéo trúng và <status>Làm Choáng</status> trong <number of=\"StunDuration\">0.5</number> giây nếu là kẻ bị kéo trúng là Tướng.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "PullDistance": [
+                    275
+                ],
+                "RootDuration": [
+                    1
+                ],
+                "SelfSlow": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+90% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% SMPT",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Renata bắn ra cánh tay máy, Trói Chân kẻ địch đầu tiên trúng chiêu trong 1 giây và gây 80/125/170/215/260 (+90% SMPT) sát thương phép.\nTái Kích Hoạt: Renata Kéo kẻ địch trúng chiêu về một hướng, gây 80/125/170/215/260 (+90% SMPT) sát thương phép lên những kẻ địch bị kéo trúng và Làm Choáng trong 0.5 giây nếu là kẻ bị kéo trúng là Tướng.",
+                    "markup": "Renata bắn ra cánh tay máy, <status>Trói Chân</status> kẻ địch đầu tiên trúng chiêu trong <number of=\"RootDuration\">1</number> giây và gây <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% SMPT)</number></magicDamage> <magicDamage>sát thương phép</magicDamage>.<br><br><recast>Tái Kích Hoạt:</recast> Renata <status>Kéo</status> kẻ địch trúng chiêu về một hướng, gây <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% SMPT)</number> sát thương phép</magicDamage> lên những kẻ địch bị kéo trúng và <status>Làm Choáng</status> trong <number of=\"StunDuration\">0.5</number> giây nếu là kẻ bị kéo trúng là Tướng."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataQ",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenataW",
+            "name": "Cứu Cánh",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_w.png",
+            "ranks": 5,
+            "cooldown": [
+                28,
+                27,
+                26,
+                25,
+                24
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "range": [
+                800
+            ],
+            "summary": "Renata tăng sức mạnh cho một đồng minh, trì hoãn cái chết cho họ và có khả năng cứu sống họ nếu họ có được tham gia hạ gục.",
+            "description": "Renata bơm hóa chất vào một tướng đồng minh, cho họ 10/15/20/25/30% (+1% / 100 SMPT) Tốc Độ Đánh và 10/12.5/15/17.5/20% (+1% / 100 SMPT) Tốc Độ Di Chuyển về phía kẻ địch, tăng lên thành 20/30/40/50/60% (+2% / 100 SMPT) Tốc Độ Đánh và 20/25/30/35/40% (+2% / 100 SMPT) Tốc Độ Di Chuyển trong vòng 5 giây. Tham gia hạ gục tái tạo thời gian của hiệu ứng này.\nNếu đồng minh đó bị hạ gục, họ sẽ được hồi đầy máu, nhưng sẽ mất máu dần trong vòng 3 giây.\nNếu có tham gia hạ gục trong khi đang bị rút máu, họ sẽ được trả về 20% Máu tối đa và ngưng hiệu ứng mất máu.\nCái chết của đồng minh ở dạng hồi sinh có thể được trì hoãn bằng hồi máu hoặc các hiệu ứng tương đương, nhưng không thể bị ngăn chặn trừ khi họ có được Tham Gia Hạ Gục. Tướng chỉ có thể trì hoãn cái chết một lần.",
+            "markup": "Renata bơm hóa chất vào một tướng đồng minh, cho họ <attackSpeed><number of=\"ASCalc\" times=\"100\" unit=\"%\">10/15/20/25/30% (+1% / 100 SMPT)</number> Tốc Độ Đánh</attackSpeed> và <speed><number of=\"MSCalc\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20% (+1% / 100 SMPT)</number> Tốc Độ Di Chuyển</speed> về phía kẻ địch, tăng lên thành <attackSpeed><number of=\"FinalASCalc\" times=\"100\" unit=\"%\">20/30/40/50/60% (+2% / 100 SMPT)</number> Tốc Độ Đánh</attackSpeed> và <speed><number of=\"FinalMSCalc\" times=\"100\" unit=\"%\">20/25/30/35/40% (+2% / 100 SMPT)</number> Tốc Độ Di Chuyển</speed> trong vòng <number of=\"Duration\">5</number> giây. Tham gia hạ gục tái tạo thời gian của hiệu ứng này.<br><br>Nếu đồng minh đó bị hạ gục, họ sẽ được hồi đầy máu, nhưng sẽ mất máu dần trong vòng 3 giây.<br><br>Nếu có tham gia hạ gục trong khi đang bị rút máu, họ sẽ được trả về <healing><number of=\"TriumphPercent\" unit=\"%\">20%</number> Máu tối đa</healing> và ngưng hiệu ứng mất máu.<br><br><rules>Cái chết của đồng minh ở dạng hồi sinh có thể được trì hoãn bằng hồi máu hoặc các hiệu ứng tương đương, nhưng không thể bị ngăn chặn trừ khi họ có được Tham Gia Hạ Gục. Tướng chỉ có thể trì hoãn cái chết một lần.</rules>",
+            "levelUp": [
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "28/27/26/25/24"
+                }
+            ],
+            "values": {
+                "APToPercentRatio": [
+                    0.01
+                ],
+                "BonusAttackSpeed": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusMoveSpeed": [
+                    10,
+                    12.5,
+                    15,
+                    17.5,
+                    20
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStatMultiplier": [
+                    2
+                ],
+                "TagDuration": [
+                    6
+                ],
+                "TicksBeforeDeath": [
+                    10
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "TriumphPercent": [
+                    20
+                ]
+            },
+            "formulas": {
+                "ASCalc": {
+                    "text": "10/15/20/25/30% (+1% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 SMPT",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "FinalASCalc": {
+                    "text": "20/30/40/50/60% (+2% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 SMPT",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "FinalMSCalc": {
+                    "text": "20/25/30/35/40% (+2% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 SMPT",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "MSCalc": {
+                    "text": "10/12.5/15/17.5/20% (+1% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 SMPT",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "{85d7d7f0}": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenataE",
+            "name": "Hỏa Lực Yểm Trợ",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Năng Lượng",
+            "range": [
+                800
+            ],
+            "summary": "Renata bắn ra hai quả tên lửa hóa kỹ, tạo lá chắn cho đồng minh và gây sát thương đồng thời làm chậm kẻ địch trúng chiêu.",
+            "description": "Renata bắn ra hai quả tên lửa hóa kỹ, gây 65/95/125/155/185 (+55% SMPT) sát thương phép và Làm Chậm kẻ địch trúng chiêu cũng như kẻ địch xung quanh đi 30% trong 2 giây. Đồng minh trúng chiêu được nhận 50/65/80/95/110 (+50% SMPT) Lá Chắn trong 3 giây.",
+            "markup": "Renata bắn ra hai quả tên lửa hóa kỹ, gây <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch trúng chiêu cũng như kẻ địch xung quanh đi 30% trong <number of=\"SlowDuration\">2</number> giây. Đồng minh trúng chiêu được nhận <shield><number of=\"ShieldCalc\">50/65/80/95/110 (+50% SMPT)</number> Lá Chắn</shield> trong <number of=\"ShieldDuration\">3</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Giá trị lá chắn",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "EndAoE": [
+                    225
+                ],
+                "InitialAoE": [
+                    325
+                ],
+                "ShieldAPRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldValue": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    30
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/65/80/95/110 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+55% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% SMPT",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{fe737c05}": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldCalc": {
+                            "text": "50/65/80/95/110 (+60% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SMPT",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Renata bắn ra hai quả tên lửa hóa kỹ, gây 65/95/125/155/185 (+55% SMPT) sát thương phép và Làm Chậm kẻ địch trúng chiêu cũng như kẻ địch xung quanh đi 30% trong 2 giây. Đồng minh trúng chiêu được nhận 50/65/80/95/110 (+60% SMPT) Lá Chắn trong 3 giây.",
+                    "markup": "Renata bắn ra hai quả tên lửa hóa kỹ, gây <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch trúng chiêu cũng như kẻ địch xung quanh đi 30% trong <number of=\"SlowDuration\">2</number> giây. Đồng minh trúng chiêu được nhận <shield><number of=\"ShieldCalc\">50/65/80/95/110 (+60% SMPT)</number> Lá Chắn</shield> trong <number of=\"ShieldDuration\">3</number> giây."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataE",
+                    "speed": 1450,
+                    "width": 110,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenataR",
+            "name": "Hợp Chất Điên Loạn",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                2000
+            ],
+            "summary": "Renata phát tán một đám mây hóa chất, khiến những kẻ địch trúng phải trở nên Cuồng Loạn.",
+            "description": "Renata phát tán một đám mây hóa chất, khiến kẻ địch trúng chiêu trở nên Cuồng Loạn trong 1.25/1.75/2.25 giây, khiến chúng tự động Tấn Công những đơn vị gần đó nhất, ưu tiên đồng minh của chúng.\nTrong khi đang Cuồng Loạn, kẻ địch nhận thêm 100% Tốc Độ Đánh.",
+            "markup": "Renata phát tán một đám mây hóa chất, khiến kẻ địch trúng chiêu trở nên <status>Cuồng Loạn</status> trong <number of=\"BerserkDuration\">1.25/1.75/2.25</number> giây, khiến chúng tự động Tấn Công những đơn vị gần đó nhất, ưu tiên đồng minh của chúng.<br><br>Trong khi đang <status>Cuồng Loạn</status>, kẻ địch nhận thêm <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">100%</number> Tốc Độ Đánh</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "1.25/1.75/2.25"
+                }
+            ],
+            "values": {
+                "BerserkDuration": [
+                    1.25,
+                    1.75,
+                    2.25
+                ],
+                "BonusAttackSpeed": [
+                    1
+                ]
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "RenataRMissile",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RenataRMissileSides",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Khống Chế",
+        "Bảo Hộ Đồng Đội"
+    ],
+    "since": "12.4",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01027
+        }
+    ],
+    "attack": {
+        "castTime": 0.3008,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenataBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "RenataBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

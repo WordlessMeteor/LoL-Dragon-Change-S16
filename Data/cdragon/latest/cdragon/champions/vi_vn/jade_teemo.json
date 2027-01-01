@@ -1,0 +1,647 @@
+{
+    "id": 60017,
+    "alias": "Jade_Teemo",
+    "name": "Teemo",
+    "title": "Trinh Sát Nhanh Nhẹn",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60017.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 21.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 47.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TeemoPassive",
+            "name": "Ngụy Trang",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_camouflage.png",
+            "ranks": 1,
+            "summary": "Nếu Teemo đứng yên và không hành động trong một khoảng thời gian ngắn, hắn sẽ trở nên Vô Hình vô thời hạn. Sau khi thoát khỏi trạng thái Vô Hình, Teemo nhận được Yếu Tố Bất Ngờ, tăng Tốc Độ Đánh của hắn trong vài giây.",
+            "description": "Nếu Teemo đứng yên trong vòng 2 giây mà không nhận sát thương, trở nên Tàng Hình cho đến khi di chuyển trở lại.\nSau khi thoát hiệu ứng Tàng Hình này, Teemo nhận 40% Tốc Độ Đánh trong 3 giây.",
+            "details": "Đơn vị Vô Hình sẽ không thể bị lộ diện bởi trụ hay Tầm Nhìn Chuẩn.",
+            "markup": "Nếu Teemo đứng yên trong vòng <number of=\"StealthCooldownDuration\">2</number> giây mà không nhận sát thương, trở nên <keywordStealth>Tàng Hình</keywordStealth> cho đến khi di chuyển trở lại.<br><br>Sau khi thoát hiệu ứng <keywordStealth>Tàng Hình</keywordStealth> này, Teemo nhận <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">40%</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"AttackSpeedDuration\">3</number> giây.",
+            "values": {
+                "AttackSpeedBonus": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "StealthCooldownDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TeemoQ",
+            "name": "Phi Tiêu Mù",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_tranquilizingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Năng Lượng",
+            "range": [
+                680
+            ],
+            "summary": "Làm mờ tầm nhìn của kẻ địch bằng một chất độc cực mạnh, gây sát thương lên mục tiêu đồng thời khiến nạn nhân bị mù trong thời gian hiệu lực.",
+            "description": "Gây 80/125/170/215/260 (+70% SMPT) sát thương phép và Gây Mù mục tiêu trong 1.5/1.75/2/2.25/2.5 giây.",
+            "markup": "<mainText>Gây <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% SMPT)</number> sát thương phép</magicDamage> và <status>Gây Mù</status> mục tiêu trong <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> giây. </mainText>",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TeemoW",
+            "name": "Chạy Lẹ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_movequick.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "summary": "Teemo chạy lăng xăng xung quanh, tăng nội tại tốc độ di chuyển của bản thân cho đến khi hắn bị trúng đòn bởi tướng địch hoặc trụ. Teemo có thể chạy nước rút để nhận thêm tốc độ di chuyển mà không bị mất đi khi trúng đòn trong một khoảng thời gian ngắn.",
+            "description": "Nội tại: Tốc Độ Di Chuyển của Teemo tăng thêm 10/14/18/22/26% nếu hắn không chịu sát thương bởi tướng địch hoặc trụ trong 5 giây.\nKích hoạt: Teemo chạy nước rút, nhận thêm 20/28/36/44/52% Tốc Độ Di Chuyển trong 3 giây. Tốc độ cộng thêm này không bị mất khi trúng đòn.",
+            "markup": "<mainText><spellPassive>Nội tại: </spellPassive><speed>Tốc Độ Di Chuyển</speed> của Teemo tăng thêm <number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> nếu hắn không chịu sát thương bởi tướng địch hoặc trụ trong <number of=\"PassiveCooldownOnDamageTaken\">5</number> giây.<br><br><spellActive>Kích hoạt: </spellActive>Teemo chạy nước rút, nhận thêm <speed><number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> Tốc Độ Di Chuyển</speed> trong <number of=\"ActiveMoveSpeedBuffDuration\">3</number> giây. Tốc độ cộng thêm này không bị mất khi trúng đòn.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Tốc Độ Di Chuyển Nội Tại",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Tốc Độ Di Chuyển Kích Hoạt",
+                    "text": "20/28/36/44/52%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TeemoE",
+            "name": "Bắn Độc",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_poisoneddart.png",
+            "ranks": 5,
+            "range": [
+                680
+            ],
+            "summary": "Mỗi đòn đánh của Teemo sẽ làm mục tiêu bị nhiễm độc, gây sát thương khi trúng và sát thương theo thời gian.",
+            "description": "Đòn đánh của Teemo khiến mục tiêu nhiễm độc, gây 10/20/30/40/50 (+30% SMPT) sát thương phép khi trúng và 6/12/18/24/30 (+10% SMPT) sát thương phép mỗi giây trong 4 giây.",
+            "markup": "Đòn đánh của Teemo khiến mục tiêu nhiễm độc, gây <magicDamage><number of=\"ImpactCalculatedDamage\">10/20/30/40/50 (+30% SMPT)</number> sát thương phép</magicDamage> khi trúng và <magicDamage><number of=\"TickCalculatedDamage\">6/12/18/24/30 (+10% SMPT)</number> sát thương phép</magicDamage> mỗi giây trong <number of=\"PoisonDuration\">4</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương khi tiếp xúc",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Sát thương mỗi giây",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "MonsterMod": [
+                    1.45
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "10/20/30/40/50 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SMPT",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Attack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Crit",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TeemoR",
+            "name": "Bẫy Độc",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_archersmark.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                75,
+                100,
+                125
+            ],
+            "costText": "75/100/125 Năng Lượng",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                35,
+                31,
+                27
+            ],
+            "range": [
+                230
+            ],
+            "summary": "Teemo đặt một bẫy độc phát nổ bằng một trong những cây nấm được cất trong ba lô của cậu. Nếu kẻ dịch dẫm trúng bẫy, nó sẽ phun ra một làn khói độc, làm chậm và gây sát thương theo thời gian.",
+            "description": "Teemo đặt ra một bẫy nấm sẽ phát nổ khi bị dẫm lên. Các bẫy này Làm Chậm 30/40/50% và gây 200/325/450 (+50% SMPT) sát thương phép trong 4 giây. Kẻ địch bị lộ diện trong cùng khoảng thời gian đó.\nBẫy tồn tại trong 10 phút và được tàng hình. Kỹ Năng này có 3 tích trữ (35/31/27 giây sạc lại).",
+            "markup": "Teemo đặt ra một bẫy nấm sẽ phát nổ khi bị dẫm lên. Các bẫy này <status>Làm Chậm</status> <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> và gây <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% SMPT)</number> sát thương phép</magicDamage> trong <number of=\"DebuffDuration\">4</number> giây. Kẻ địch bị lộ diện trong cùng khoảng thời gian đó.<br><br>Bẫy tồn tại trong <number of=\"MushroomDuration\">10</number> phút và được tàng hình. Kỹ Năng này có 3 tích trữ (35/31/27 giây sạc lại).",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Tiêu hao",
+                    "text": "75/100/125"
+                },
+                {
+                    "name": "Thời gian sạc",
+                    "text": "35/31/27"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxAmmo": [
+                    3
+                ],
+                "MushroomDuration": [
+                    10
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                230
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Sát Thương Theo Thời Gian",
+        "Tàng Hình"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1300
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1300
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

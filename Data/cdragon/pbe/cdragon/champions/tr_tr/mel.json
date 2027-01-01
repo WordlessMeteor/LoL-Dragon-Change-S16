@@ -1,0 +1,1243 @@
+{
+    "id": 800,
+    "alias": "Mel",
+    "name": "Mel",
+    "title": "Ruhun Yansıması",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 107,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 455,
+        "manaPerLevel": 38,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.18,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MelPassive",
+            "name": "Parlak Zekâ",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_passive.png",
+            "ranks": 1,
+            "summary": "Mel her yetenek kullandığında bir sonraki saldırısı için üç ilave atış kazanır. En fazla dokuz atış biriktirebilir.\nMel bir yetenek veya saldırıyla hasar verdiğinde sınırsız kez birikecek şekilde Baskı yükü uygular. Mel rakibe yeteri kadar Baskı hasarı verirse yükler tüketilerek hedef infaz edilir.",
+            "description": "Mel'in saldırı ve yetenekleri her hasar verdiklerinde 5 saniyeliğine Baskı yükü uygular veya yükleri yeniler. Bu yükler 60/70/80 (+10% YG) artı yük başına 3/4/5 (+0.75% YG) Büyü Hasarı biriktirir. Uygulandığında biriktirilmiş hasar rakibin kalkan ve can toplamını aşarsa rakip infaz edilir.\nMel'in bir yetenek kullandıktan sonraki saldırısı her biri 4–30 (Seviye 1–18) (+4% YG) Büyü Hasarı veren 3 ilave atış gönderir. Bu etki en fazla 9 atış olacak şekilde birikebilir.",
+            "details": "Baskı minyonlara karşı kullanıldığında ilk yüküyle %55 Hasar verir.",
+            "markup": "Mel'in saldırı ve yetenekleri her hasar verdiklerinde <number of=\"OverwhelmDuration\">5</number> saniyeliğine <keywordMajor>Baskı</keywordMajor> yükü uygular veya yükleri yeniler. Bu yükler <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% YG)</number> artı yük başına <number of=\"MelR:PassiveStackDamage\">3/4/5 (+0.75% YG)</number> Büyü Hasarı</magicDamage> biriktirir. Uygulandığında biriktirilmiş hasar rakibin kalkan ve can toplamını aşarsa rakip infaz edilir.<br><br>Mel'in bir yetenek kullandıktan sonraki saldırısı her biri <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Seviye 1–18) (+4% YG)</number> Büyü Hasarı</magicDamage> veren <number of=\"PassiveBonusMissiles\">3</number> ilave atış gönderir. Bu etki en fazla <number of=\"MaxPassiveBonusMissiles\">9</number> atış olacak şekilde birikebilir.",
+            "values": {
+                "BonusAttackDuration": [
+                    5
+                ],
+                "MaxPassiveBonusMissiles": [
+                    9
+                ],
+                "OverwhelmDuration": [
+                    5
+                ],
+                "PassiveBonusMissiles": [
+                    3
+                ]
+            },
+            "formulas": {
+                "MelR:PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% YG",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MelR:PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% YG",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusMissileDamage": {
+                    "text": "4–30 (Seviye 1–18) (+4% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% YG",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "MelR:PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% YG",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Mel'in saldırı ve yetenekleri her hasar verdiklerinde 5 saniyeliğine Baskı yükü uygular veya yükleri yeniler. Bu yükler 60/70/80 (+10% YG) artı yük başına 5/6/7 (+0.75% YG) Büyü Hasarı biriktirir. Uygulandığında biriktirilmiş hasar rakibin kalkan ve can toplamını aşarsa rakip infaz edilir.\nMel'in bir yetenek kullandıktan sonraki saldırısı her biri 4–30 (Seviye 1–18) (+4% YG) Büyü Hasarı veren 3 ilave atış gönderir. Bu etki en fazla 9 atış olacak şekilde birikebilir.",
+                    "markup": "Mel'in saldırı ve yetenekleri her hasar verdiklerinde <number of=\"OverwhelmDuration\">5</number> saniyeliğine <keywordMajor>Baskı</keywordMajor> yükü uygular veya yükleri yeniler. Bu yükler <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% YG)</number> artı yük başına <number of=\"MelR:PassiveStackDamage\">5/6/7 (+0.75% YG)</number> Büyü Hasarı</magicDamage> biriktirir. Uygulandığında biriktirilmiş hasar rakibin kalkan ve can toplamını aşarsa rakip infaz edilir.<br><br>Mel'in bir yetenek kullandıktan sonraki saldırısı her biri <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Seviye 1–18) (+4% YG)</number> Büyü Hasarı</magicDamage> veren <number of=\"PassiveBonusMissiles\">3</number> ilave atış gönderir. Bu etki en fazla <number of=\"MaxPassiveBonusMissiles\">9</number> atış olacak şekilde birikebilir."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MelPassiveBonusMissileLeft",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelPassiveBonusMissileRight",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MelQ",
+            "name": "Pırıltılı Salvo",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Mel, büyü hasarı veren bir atış salvosu gönderir. Bir rakip şampiyona isabet ettirmek bu yeteneğin bekleme süresini azaltır.",
+            "description": "Mel hedef konumda patlayan 6/7/8/9/10 atışlık bir salvo gönderir. Bir rakip ilk kez isabet aldığında 60 (+25% YG) Büyü Hasarı alır ve sonraki her isabet 6/11/16/21/26 (+9% YG) Büyü Hasarı vererek toplamda en fazla 90/126/172/228/294 (+70/79/88/97/106% YG) Büyü Hasarı verir.\nSalvo bir rakip şampiyona en az bir kere isabet ederse bu yeteneğin bekleme süresi 0.5–1 (Seviye 1–18) saniye azalır.",
+            "markup": "Mel hedef konumda patlayan <number of=\"Count\">6/7/8/9/10</number> atışlık bir salvo gönderir. Bir rakip ilk kez isabet aldığında <magicDamage><number of=\"InitialDamage\">60 (+25% YG)</number> Büyü Hasarı</magicDamage> alır ve sonraki her isabet <magicDamage><number of=\"{1baafc99}\">6/11/16/21/26 (+9% YG)</number> Büyü Hasarı</magicDamage> vererek toplamda en fazla <magicDamage><number of=\"TotalDamageTT\">90/126/172/228/294 (+70/79/88/97/106% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Salvo bir rakip şampiyona en az bir kere isabet ederse bu yeteneğin bekleme süresi <number of=\"{b7b202ec}\">0.5–1 (Seviye 1–18)</number> saniye azalır.",
+            "levelUp": [
+                {
+                    "name": "Sonraki Hasar",
+                    "text": "6/11/16/21/26"
+                },
+                {
+                    "name": "Atış Sayısı",
+                    "text": "6/7/8/9/10"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatioInitial": [
+                    0.25
+                ],
+                "APRatioSubsuquent": [
+                    0.09
+                ],
+                "BaseDamageInitial": [
+                    60
+                ],
+                "BaseDamageSubsequent": [
+                    6,
+                    11,
+                    16,
+                    21,
+                    26
+                ],
+                "Count": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "PostCastTime": [
+                    0.5
+                ],
+                "Radius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60 (+25% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% YG",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "90/126/172/228/294 (+70/79/88/97/106% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                126,
+                                172,
+                                228,
+                                294
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/79/88/97/106% YG",
+                            "values": [
+                                0.7,
+                                0.79,
+                                0.88,
+                                0.97,
+                                1.06
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "6/11/16/21/26 (+9% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                11,
+                                16,
+                                21,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% YG",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "{b7b202ec}": {
+                    "text": "0.5–1 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "MelQMissile1",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile10",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile2",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile3",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile4",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile5",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile6",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile7",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile8",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile9",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissileBase",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.75,
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MelW",
+            "name": "Ret",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28.5,
+                27,
+                25.5,
+                24
+            ],
+            "cost": [
+                100,
+                75,
+                50,
+                25,
+                0
+            ],
+            "costText": "100/75/50/25/0 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Mel, çarpıştığı rakip atışlarını yok eden ve karşılığında büyü atışları gönderen bir kırılma novası oluşturur.\nNova ayrıca Mel ve takım arkadaşlarına kalkan ve hareket hızı sağlar.",
+            "description": "Mel, çarpıştığı rakip atışlarını yok eden bir kırılma novası gönderir ve misilleme olarak 35/45/55/65/75 (+10% YG) Büyü Hasarı verir. Aynı rakibe yönelik sonraki misilleme saldırıları 5/10/15/20/25 (+5% YG) Büyü Hasarı verir.\nNova ayrıca Mel ve takım arkadaşlarına 2 saniyeliğine 50/90/130/170/210 (+50% YG) Kalkan ve 10–30% (Seviye 1–18) (+4% / 100 YG) Hareket Hızı kazandırır.",
+            "details": "Her bir rakibe en fazla 7 defa misilleme saldırısı gerçekleştirebilir.",
+            "markup": "Mel, çarpıştığı rakip atışlarını yok eden bir kırılma novası gönderir ve misilleme olarak <magicDamage><number of=\"InitialDamage\">35/45/55/65/75 (+10% YG)</number> Büyü Hasarı</magicDamage> verir. Aynı rakibe yönelik sonraki misilleme saldırıları <magicDamage><number of=\"{1baafc99}\">5/10/15/20/25 (+5% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Nova ayrıca Mel ve takım arkadaşlarına <number of=\"BuffDuration\">2</number> saniyeliğine <shield><number of=\"TotalShield\">50/90/130/170/210 (+50% YG)</number> Kalkan</shield> ve <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10–30% (Seviye 1–18) (+4% / 100 YG)</number> Hareket Hızı</speed> kazandırır.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "30/28.5/27/25.5/24"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "100/75/50/25/0"
+                },
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Başlangıçtaki Hasar",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Sonraki Hasar",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamageInitial": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "BaseDamageSubsequent": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseShield": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "MaxRetaliation": [
+                    7
+                ],
+                "Radius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/45/55/65/75 (+10% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% YG",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "10–30% (Seviye 1–18) (+4% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.111765,
+                                0.123529,
+                                0.135294,
+                                0.147059,
+                                0.158824,
+                                0.170588,
+                                0.182353,
+                                0.194118,
+                                0.205882,
+                                0.217647,
+                                0.229412,
+                                0.241176,
+                                0.252941,
+                                0.264706,
+                                0.276471,
+                                0.288235,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 YG",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "50/90/130/170/210 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "5/10/15/20/25 (+5% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% YG",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MelWAbsorbMis",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis3",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis4",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis5",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "MelE",
+            "name": "Güneş Kapanı",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Mel ileriye parıldayan bir küre gönderir. Kürenin merkezinde kalan rakipler sabitlenirken etrafındaki alanda yer alanlar yavaşlar ve zamanla hasar alır.",
+            "description": "Mel parıldayan bir küre gönderir. Kürenin merkezinde kalan rakipler katettiği mesafeye bağlı olarak 0.8/0.85/0.9/0.95/1 ila 1.6/1.75/1.9/2.05/2.2 saniyeliğine sabitlenir ve 60/105/150/195/240 (+70% YG) Büyü Hasarı alır.\nKürenin etrafındaki alanda yer alan rakipler %20/25/30/35/40 yavaşlar ve saniye başına 16/28/40/52/64 (+8% YG) Büyü Hasarı alır.",
+            "details": "Yavaşlatma ve zamanla hasar etkileri, kürenin oluşturduğu alandan çıkan rakiplerin üstünde kısa süreliğine varlığını korur.\nMinyonlara karşı kullanıldığında 50% daha az hasar verir.",
+            "markup": "Mel parıldayan bir küre gönderir. Kürenin merkezinde kalan rakipler katettiği mesafeye bağlı olarak <number of=\"RootDurationMin\">0.8/0.85/0.9/0.95/1</number> ila <number of=\"RootDurationMax\">1.6/1.75/1.9/2.05/2.2</number> saniyeliğine <status>sabitlenir</status> ve <magicDamage><number of=\"Damage\">60/105/150/195/240 (+70% YG)</number> Büyü Hasarı</magicDamage> alır.<br><br>Kürenin etrafındaki alanda yer alan rakipler %<number of=\"AreaSlowAmount\" times=\"100\">20/25/30/35/40</number> <status>yavaşlar</status> ve <magicDamage>saniye başına <number of=\"AreaDamagePerSecond\">16/28/40/52/64 (+8% YG)</number> Büyü Hasarı</magicDamage> alır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Saniye Başına Hasar",
+                    "text": "16/28/40/52/64"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Azami Sabitleme Süresi",
+                    "text": "1.6/1.75/1.9/2.05/2.2"
+                }
+            ],
+            "values": {
+                "AreaAPRatio": [
+                    0.08
+                ],
+                "AreaSlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AreaSlowDuration": [
+                    0.25
+                ],
+                "AreaTicksPerSecond": [
+                    8
+                ],
+                "BaseAreaDamage": [
+                    16,
+                    28,
+                    40,
+                    52,
+                    64
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DoTDuration": [
+                    0.5
+                ],
+                "MaxAreaRadius": [
+                    230
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RootDurationMax": [
+                    1.6,
+                    1.75,
+                    1.9,
+                    2.05,
+                    2.2
+                ],
+                "RootDurationMin": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "TimeToMaxRadius": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AreaDamagePerSecond": {
+                    "text": "16/28/40/52/64 (+8% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                28,
+                                40,
+                                52,
+                                64
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% YG",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "60/105/150/195/240 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MinionModTooltip": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MelE",
+                    "speed": 1100,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MelR",
+            "name": "Altın Tutulma",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Mel, Baskı yüküyle işaretlenmiş tüm rakiplere kendisine olan mesafeleri fark etmeksizin saldırır ve Baskı yükü başına fazladan hasar verir.\nAltın Tutulma'nın her bir seviyesi Baskı'nın hasarını arttırır.",
+            "description": "Pasif: Baskı hasarı artarak 60/70/80 (+10% YG) artı yük başına 3/4/5 (+0.75% YG) Büyü Hasarı olur.\nAktif: Mel gücünü serbest bırakarak Baskı etkisindeki tüm rakiplere 125/200/275 (+30% YG) Büyü Hasarı artı Baskı yükü başına 4/7/10 (+4% YG) Büyü Hasarı verir.\nAncak Baskı etkisinde bir rakip şampiyon varken kullanılabilir.",
+            "markup": "<spellPassive>Pasif</spellPassive>: <keywordMajor>Baskı</keywordMajor> hasarı artarak <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% YG)</number> artı yük başına <number of=\"PassiveStackDamage\">3/4/5 (+0.75% YG)</number> Büyü Hasarı</magicDamage> olur.<br><br><spellActive>Aktif</spellActive>: Mel gücünü serbest bırakarak <keywordMajor>Baskı</keywordMajor> etkisindeki tüm rakiplere <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% YG)</number> Büyü Hasarı artı <keywordMajor>Baskı</keywordMajor> yükü başına <number of=\"UltStackDamage\">4/7/10 (+4% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br><rules>Ancak <keywordMajor>Baskı</keywordMajor> etkisinde bir rakip şampiyon varken kullanılabilir.</rules>",
+            "levelUp": [
+                {
+                    "name": "Altın Tutulma Sabit Hasarı",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Altın Tutulma Yük Hasarı",
+                    "text": "4/7/10"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Baskı Sabit Hasarı",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Baskı Yük Hasarı",
+                    "text": "3/4/5"
+                }
+            ],
+            "values": {
+                "BasePassiveFlatDamage": [
+                    60,
+                    70,
+                    80
+                ],
+                "BasePassiveStackDamage": [
+                    3,
+                    4,
+                    5
+                ],
+                "BaseUltFlatDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseUltStackDamage": [
+                    4,
+                    7,
+                    10
+                ],
+                "DisintegrateDelay": [
+                    0.9
+                ],
+                "FlatMinionMod": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% YG",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% YG",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "UltFlatDamage": {
+                    "text": "125/200/275 (+30% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "UltStackDamage": {
+                    "text": "4/7/10 (+4% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% YG",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePassiveStackDamage": [
+                            5,
+                            6,
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% YG",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Baskı hasarı artarak 60/70/80 (+10% YG) artı yük başına 5/6/7 (+0.75% YG) Büyü Hasarı olur.\nAktif: Mel gücünü serbest bırakarak Baskı etkisindeki tüm rakiplere 125/200/275 (+30% YG) Büyü Hasarı artı Baskı yükü başına 4/7/10 (+4% YG) Büyü Hasarı verir.\nAncak Baskı etkisinde bir rakip şampiyon varken kullanılabilir.",
+                    "markup": "<spellPassive>Pasif</spellPassive>: <keywordMajor>Baskı</keywordMajor> hasarı artarak <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% YG)</number> artı yük başına <number of=\"PassiveStackDamage\">5/6/7 (+0.75% YG)</number> Büyü Hasarı</magicDamage> olur.<br><br><spellActive>Aktif</spellActive>: Mel gücünü serbest bırakarak <keywordMajor>Baskı</keywordMajor> etkisindeki tüm rakiplere <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% YG)</number> Büyü Hasarı artı <keywordMajor>Baskı</keywordMajor> yükü başına <number of=\"UltStackDamage\">4/7/10 (+4% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br><rules>Ancak <keywordMajor>Baskı</keywordMajor> etkisinde bir rakip şampiyon varken kullanılabilir.</rules>"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Uzun Menzilli",
+        "Alan Etkili"
+    ],
+    "since": "15.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01026
+        }
+    ],
+    "attack": {
+        "castTime": 0.2496,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MelBasicAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MelCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

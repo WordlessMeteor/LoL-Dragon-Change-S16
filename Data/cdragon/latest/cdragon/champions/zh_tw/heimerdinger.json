@@ -1,0 +1,1318 @@
+{
+    "id": 74,
+    "alias": "Heimerdinger",
+    "name": "漢默丁格",
+    "title": "大發明家",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 558,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 385,
+        "manaPerLevel": 20,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeimerdingerPassive",
+            "name": "海克斯親合性",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
+            "ranks": 1,
+            "description": "漢默丁格在友方防禦塔及他的 炮臺 附近時獲得 20% 跑速。",
+            "markup": "漢默丁格在友方防禦塔及他的 <keywordMajor>炮臺</keywordMajor> 附近時獲得 <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">20%</number> 跑速</speed>。",
+            "values": {
+                "MovementSpeed": [
+                    0.2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HeimerdingerQ",
+            "name": "H-28 G 進化砲臺",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "1 個炮臺儲存個數 & 20 魔力",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                350
+            ],
+            "summary": "漢默丁格放置一個微型機槍炮臺攻擊敵人，配備了光束炮攻擊（炮臺對防禦塔造成一半的傷害）。",
+            "description": "漢默丁格建造一座 炮臺 攻擊附近敵人。漢默丁格可同時設置最多 3 座炮臺。 炮臺 會緩慢充能。達到最大充能時，炮臺發射一次強力攻擊。\n如果漢默丁格離的太遠，他的 炮臺 將在 8 秒後停止運作。\n此技能已儲存 3 座炮臺。",
+            "details": "砲台會優先攻擊漢默丁格近期傷害的目標及攻擊漢默丁格的敵人。\n炮臺數值\n130–640 (等級 1–18) (+5–45% (等級 1–18) 魔法攻擊) 生命\n每次普通攻擊 7/11/15/19/23 (+35% 魔法攻擊) 魔法傷害\n每次充能攻擊 40/60/80/100/120 (+55% 魔法攻擊) 魔法傷害",
+            "markup": "漢默丁格建造一座 <keywordMajor>炮臺</keywordMajor> 攻擊附近敵人。漢默丁格可同時設置最多 <number of=\"MaxTurrets\">3</number> 座炮臺。 <keywordMajor>炮臺</keywordMajor> 會緩慢充能。達到最大充能時，炮臺發射一次強力攻擊。<br><br>如果漢默丁格離的太遠，他的 <keywordMajor>炮臺</keywordMajor> 將在 8 秒後停止運作。<br><br>此技能已儲存 <number of=\"MaxKits\">3</number> 座炮臺。",
+            "levelUp": [
+                {
+                    "name": "砲彈傷害",
+                    "text": "7/11/15/19/23"
+                },
+                {
+                    "name": "光束炮傷害",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    7,
+                    11,
+                    15,
+                    19,
+                    23
+                ],
+                "BaseDamageBeam": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BeamAPRatio": [
+                    0.55
+                ],
+                "DistanceToHeimer": [
+                    900
+                ],
+                "KitCost": [
+                    1
+                ],
+                "MaxKits": [
+                    3
+                ],
+                "MaxTurrets": [
+                    3
+                ],
+                "TurretAPRatio": [
+                    0.35
+                ],
+                "TurretHealthMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BeamCooldown": {
+                    "text": "90",
+                    "parts": [
+                        {
+                            "values": [
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "7/11/15/19/23 (+35% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "DamageBeam": {
+                    "text": "40/60/80/100/120 (+55% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔法攻擊",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "KitCooldown": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TurretHealth": {
+                    "text": "130–640 (等級 1–18) (+5–45% (等級 1–18) 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                130,
+                                160,
+                                190,
+                                220,
+                                250,
+                                280,
+                                310,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520,
+                                550,
+                                580,
+                                610,
+                                640
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5–45% (等級 1–18) 魔法攻擊",
+                            "levels": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.13,
+                                0.17,
+                                0.21,
+                                0.25,
+                                0.29,
+                                0.33,
+                                0.37,
+                                0.41,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{8109ae7b}": {
+                    "text": "0–41 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                6,
+                                11,
+                                16,
+                                21,
+                                26,
+                                31,
+                                41
+                            ]
+                        }
+                    ]
+                },
+                "{f0517331}": {
+                    "text": "0–80 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                5,
+                                5,
+                                10,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TurretAPRatio": [
+                            0.25
+                        ],
+                        "TurretHealthMod": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "7/11/15/19/23 (+25% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7,
+                                        11,
+                                        15,
+                                        19,
+                                        23
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% 魔法攻擊",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "TurretHealth": {
+                            "text": "91–448 (等級 1–18) (+3.5–31.5% (等級 1–18) 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        91,
+                                        112,
+                                        133,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280,
+                                        301,
+                                        322,
+                                        343,
+                                        364,
+                                        385,
+                                        406,
+                                        427,
+                                        448
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3.5–31.5% (等級 1–18) 魔法攻擊",
+                                    "levels": [
+                                        0.035,
+                                        0.0385,
+                                        0.042,
+                                        0.0455,
+                                        0.049,
+                                        0.0525,
+                                        0.056,
+                                        0.0595,
+                                        0.063,
+                                        0.091,
+                                        0.119,
+                                        0.147,
+                                        0.175,
+                                        0.203,
+                                        0.231,
+                                        0.259,
+                                        0.287,
+                                        0.315
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerQSpell1",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell2",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell3",
+                    "speed": 1600
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HeimerdingerW",
+            "name": "高科技微型火箭",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 魔力",
+            "range": [
+                1325
+            ],
+            "summary": "漢默丁格朝滑鼠游標的方向發射密集的長程火箭。",
+            "description": "漢默丁格發射一波 5 火箭，對第一個命中的敵人造成 50/75/100/125/150 (+55% 魔法攻擊) 魔法傷害。其餘命中的火箭造成較少傷害。\n最大傷害： 90/135/180/225/270 (+103% 魔法攻擊) 魔法傷害。\n每發命中英雄的火箭使附近的 炮臺 獲得 20% 充能。",
+            "details": "被多發火箭命中的敵人自第一發之後的火箭受到 10/15/20/25/30 (+12% 魔法攻擊) 魔法傷害。士兵自第一發之後的火箭受到 30/45/60/75/90 (+36% 魔法攻擊) 魔法傷害。",
+            "markup": "漢默丁格發射一波 <number of=\"Rockets\">5</number> 火箭，對第一個命中的敵人造成 <magicDamage><number of=\"Damage\">50/75/100/125/150 (+55% 魔法攻擊)</number> 魔法傷害</magicDamage>。其餘命中的火箭造成較少傷害。<br><br>最大傷害： <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% 魔法攻擊)</number> 魔法傷害</magicDamage>。<br><br>每發命中英雄的火箭使附近的 <keywordMajor>炮臺</keywordMajor> 獲得 20% 充能。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "傷害",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ExtraHitBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "InitialDamageAPRatio": [
+                    0.55
+                ],
+                "Rockets": [
+                    5
+                ],
+                "TotalBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/75/100/125/150 (+55% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔法攻擊",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamage": {
+                    "text": "10/15/20/25/30 (+12% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% 魔法攻擊",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamageMinions": {
+                    "text": "30/45/60/75/90 (+36% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "36% 魔法攻擊",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/135/180/225/270 (+103% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "103% 魔法攻擊",
+                            "values": [
+                                1.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamageAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/75/100/125/150 (+65% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔法攻擊",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "漢默丁格發射一波 5 火箭，對第一個命中的敵人造成 50/75/100/125/150 (+65% 魔法攻擊) 魔法傷害。其餘命中的火箭造成較少傷害。\n最大傷害： 90/135/180/225/270 (+103% 魔法攻擊) 魔法傷害。\n每發命中英雄的火箭使附近的 炮臺 獲得 20% 充能。",
+                    "markup": "漢默丁格發射一波 <number of=\"Rockets\">5</number> 火箭，對第一個命中的敵人造成 <magicDamage><number of=\"Damage\">50/75/100/125/150 (+65% 魔法攻擊)</number> 魔法傷害</magicDamage>。其餘命中的火箭造成較少傷害。<br><br>最大傷害： <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% 魔法攻擊)</number> 魔法傷害</magicDamage>。<br><br>每發命中英雄的火箭使附近的 <keywordMajor>炮臺</keywordMajor> 獲得 20% 充能。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerWAttack2",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 40,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2_Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1325
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HeimerdingerE",
+            "name": "CH-2 暴風手雷",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                85
+            ],
+            "costText": "85 魔力",
+            "range": [
+                970
+            ],
+            "summary": "漢默丁格向目標區域投擲暴風手雷，對敵方單位造成傷害，暈眩直接命中的目標，並緩速周圍單位。",
+            "description": "漢默丁格投擲一個暴風手雷，對區域內的敵人造成 60/100/140/180/220 (+60% 魔法攻擊) 魔法傷害 並 緩速 他們 35%，持續 2 秒。 位在爆炸中心的敵人會被 暈眩 1.5 秒。\n命中一名英雄會使附近的 炮臺 立刻完成充能。",
+            "markup": "漢默丁格投擲一個暴風手雷，對區域內的敵人造成 <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% 魔法攻擊)</number> 魔法傷害</magicDamage> 並 <status>緩速</status> 他們 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">35%</number>，持續 <number of=\"SlowDuration\">2</number> 秒。 位在爆炸中心的敵人會被 <status>暈眩</status> <number of=\"StunDuration\">1.5</number> 秒。<br><br>命中一名英雄會使附近的 <keywordMajor>炮臺</keywordMajor> 立刻完成充能。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.35
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerESpell",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HeimerdingerR",
+            "name": "升級！！！",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1
+            ],
+            "summary": "漢默丁格升級了他的技能，使其在下次攻擊中獲得強大的效果。",
+            "description": "漢默丁格升級他的下一個非大絕技能。\nH-28Q 究極炮臺： 設置一座升級版 炮臺，持續 8 秒，此炮臺不列入漢默丁格可設置最大炮臺數量的計算中。每次攻擊造成 80/100/120 (+35% 魔法攻擊) 魔法傷害；每次充能攻擊造成 100/140/180 (+70% 魔法攻擊) 魔法傷害。炮臺的攻擊造成範圍傷害， 緩速 敵人 25%，持續 2 秒，此炮臺免疫控場效果。\n海克斯疾速火箭： 發射出 4 波火箭，每波造成 135/180/225 (+45% 魔法攻擊) 魔法傷害。被多發火箭擊中的英雄及野怪受到較少傷害，士兵受到較多傷害。最大傷害： 503/697.5/892 (+183% 魔法攻擊) 魔法傷害.\nCH-3X 閃電榴彈： 丟出一個會爆炸 3 次的彈跳手榴彈，造成 100/200/300 (+60% 魔法攻擊) 魔法傷害。造成 暈眩 及 緩速 的區域變大。\n重新施放： 取消此技能施放。",
+            "details": "升級版技能不消耗魔力。\n升級版的火箭對士兵造成2000%傷害。\n究極炮臺數值：\n725–1525 (等級 1–18) (+50% 魔法攻擊)生命\n30–90 (等級 1–18)物理防禦\n30–90 (等級 1–18)魔法防禦\n每次普通攻擊80/100/120 (+35% 魔法攻擊)魔法傷害\n每次充能攻擊100/140/180 (+70% 魔法攻擊)魔法傷害",
+            "markup": "漢默丁格升級他的下一個非大絕技能。<br><br><spellName>H-28Q 究極炮臺：</spellName> 設置一座升級版 <keywordMajor>炮臺</keywordMajor>，持續 8 秒，此炮臺不列入漢默丁格可設置最大炮臺數量的計算中。每次攻擊造成 <magicDamage><number of=\"QUltDamage\">80/100/120 (+35% 魔法攻擊)</number> 魔法傷害</magicDamage>；每次充能攻擊造成 <magicDamage><number of=\"QUltDamageBeam\">100/140/180 (+70% 魔法攻擊)</number> 魔法傷害</magicDamage>。炮臺的攻擊造成範圍傷害， <status>緩速</status> 敵人 25%，持續 2 秒，此炮臺免疫控場效果。<br><br><spellName>海克斯疾速火箭：</spellName> 發射出 4 波火箭，每波造成 <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% 魔法攻擊)</number> 魔法傷害</magicDamage>。被多發火箭擊中的英雄及野怪受到較少傷害，士兵受到較多傷害。最大傷害： <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% 魔法攻擊)</number> 魔法傷害</magicDamage>. <br><br><spellName>CH-3X 閃電榴彈：</spellName> 丟出一個會爆炸 3 次的彈跳手榴彈，造成 <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% 魔法攻擊)</number> 魔法傷害</magicDamage>。造成 <status>暈眩</status> 及 <status>緩速</status> 的區域變大。<br><br><recast>重新施放：</recast> 取消此技能施放。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "究極炮臺砲彈傷害",
+                    "text": "80/100/120"
+                },
+                {
+                    "name": "炮臺光束炮傷害",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "海克斯疾速火箭傷害",
+                    "text": "135/180/225"
+                },
+                {
+                    "name": "海克斯疾速火箭最大傷害",
+                    "text": "503/697.5/892"
+                },
+                {
+                    "name": "閃電榴彈傷害",
+                    "text": "100/200/300"
+                }
+            ],
+            "values": {
+                "EUltBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "QUltBaseDamage": [
+                    80,
+                    100,
+                    120
+                ],
+                "QUltBaseDamageBeam": [
+                    100,
+                    140,
+                    180
+                ],
+                "WUltBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltExtraHitBaseDamage": [
+                    32,
+                    45,
+                    58
+                ],
+                "WUltPrimaryAPRatio": [
+                    0.45
+                ],
+                "WUltPrimaryBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltSecondaryAPRatio": [
+                    0.12
+                ],
+                "WUltSecondaryBaseDamage": [
+                    28,
+                    39,
+                    49
+                ],
+                "WUltTotalBaseDamage": [
+                    503,
+                    697.5,
+                    892
+                ]
+            },
+            "formulas": {
+                "EUltDamage": {
+                    "text": "100/200/300 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamage": {
+                    "text": "80/100/120 (+35% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamageBeam": {
+                    "text": "100/140/180 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "QUltTurretHealth": {
+                    "text": "725–1525 (等級 1–18) (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                750,
+                                775,
+                                800,
+                                825,
+                                875,
+                                925,
+                                975,
+                                1025,
+                                1075,
+                                1225,
+                                1375,
+                                1525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQTurretResists": {
+                    "text": "30–90 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "WUltDamage": {
+                    "text": "135/180/225 (+45% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                180,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔法攻擊",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "WUltTotalDamage": {
+                    "text": "503/697.5/892 (+183% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                503,
+                                697.5,
+                                892
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "183% 魔法攻擊",
+                            "values": [
+                                1.83
+                            ]
+                        }
+                    ]
+                },
+                "{0df0e2e2}": {
+                    "text": "10060/13950/17840 (+3660% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10060,
+                                13950,
+                                17840
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3660% 魔法攻擊",
+                            "values": [
+                                36.6
+                            ]
+                        }
+                    ]
+                },
+                "{a8af07ef}": {
+                    "text": "32/45/58 (+12% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                32,
+                                45,
+                                58
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% 魔法攻擊",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "{f058914b}": {
+                    "text": "16/22.5/29 (+6% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                22.5,
+                                29
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% 魔法攻擊",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "QUltBaseDamage": [
+                            50,
+                            65,
+                            80
+                        ],
+                        "QUltBaseDamageBeam": [
+                            90,
+                            125,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "QUltDamage": {
+                            "text": "50/65/80 (+35% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% 魔法攻擊",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "QUltDamageBeam": {
+                            "text": "90/125/160 (+70% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 魔法攻擊",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "漢默丁格升級他的下一個非大絕技能。\nH-28Q 究極炮臺： 設置一座升級版 炮臺，持續 8 秒，此炮臺不列入漢默丁格可設置最大炮臺數量的計算中。每次攻擊造成 50/65/80 (+35% 魔法攻擊) 魔法傷害；每次充能攻擊造成 90/125/160 (+70% 魔法攻擊) 魔法傷害。炮臺的攻擊造成範圍傷害， 緩速 敵人 25%，持續 2 秒，此炮臺免疫控場效果。\n海克斯疾速火箭： 發射出 4 波火箭，每波造成 135/180/225 (+45% 魔法攻擊) 魔法傷害。被多發火箭擊中的英雄及野怪受到較少傷害，士兵受到較多傷害。最大傷害： 503/697.5/892 (+183% 魔法攻擊) 魔法傷害.\nCH-3X 閃電榴彈： 丟出一個會爆炸 3 次的彈跳手榴彈，造成 100/200/300 (+60% 魔法攻擊) 魔法傷害。造成 暈眩 及 緩速 的區域變大。\n重新施放： 取消此技能施放。",
+                    "markup": "漢默丁格升級他的下一個非大絕技能。<br><br><spellName>H-28Q 究極炮臺：</spellName> 設置一座升級版 <keywordMajor>炮臺</keywordMajor>，持續 8 秒，此炮臺不列入漢默丁格可設置最大炮臺數量的計算中。每次攻擊造成 <magicDamage><number of=\"QUltDamage\">50/65/80 (+35% 魔法攻擊)</number> 魔法傷害</magicDamage>；每次充能攻擊造成 <magicDamage><number of=\"QUltDamageBeam\">90/125/160 (+70% 魔法攻擊)</number> 魔法傷害</magicDamage>。炮臺的攻擊造成範圍傷害， <status>緩速</status> 敵人 25%，持續 2 秒，此炮臺免疫控場效果。<br><br><spellName>海克斯疾速火箭：</spellName> 發射出 4 波火箭，每波造成 <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% 魔法攻擊)</number> 魔法傷害</magicDamage>。被多發火箭擊中的英雄及野怪受到較少傷害，士兵受到較多傷害。最大傷害： <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% 魔法攻擊)</number> 魔法傷害</magicDamage>. <br><br><spellName>CH-3X 閃電榴彈：</spellName> 丟出一個會爆炸 3 次的彈跳手榴彈，造成 <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% 魔法攻擊)</number> 魔法傷害</magicDamage>。造成 <status>暈眩</status> 及 <status>緩速</status> 的區域變大。<br><br><recast>重新施放：</recast> 取消此技能施放。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "召喚",
+        "持續輸出"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00646
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

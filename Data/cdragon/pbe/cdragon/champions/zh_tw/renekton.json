@@ -1,0 +1,866 @@
+{
+    "id": 58,
+    "alias": "Renekton",
+    "name": "雷尼克頓",
+    "title": "沙漠屠夫",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/58.png",
+    "resource": "怒氣",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.15,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 660,
+        "healthPerLevel": 111,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenektonPredator",
+            "name": "怒不可遏",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_passive.png",
+            "ranks": 1,
+            "summary": "雷尼克頓的攻擊會產生怒氣，在他生命較低時可以產生更多的怒氣。怒氣能夠強化他的技能，使其獲得額外的效果。",
+            "description": "每次攻擊雷尼克頓獲得 5 怒氣。在 50 怒氣以上時，他的下一個技能會消耗怒氣以獲得強化。 怒氣會在脫離戰鬥後衰減。\n在生命低於 50% 時，雷尼克頓獲得 50% 怒氣提升。",
+            "markup": "每次攻擊雷尼克頓獲得 <keywordMajor> <number of=\"FuryPerAttack\">5</number> 怒氣</keywordMajor>。在 <keywordMajor><number of=\"FuryCost\">50</number> 怒氣</keywordMajor>以上時，他的下一個技能會消耗<keywordMajor>怒氣</keywordMajor>以獲得強化。 <keywordMajor>怒氣</keywordMajor>會在脫離戰鬥後衰減。<br><br>在生命低於 <number of=\"LowHealthPercentThreshold\" times=\"100\" unit=\"%\">50%</number> 時，雷尼克頓獲得 <number of=\"FuryIncreasePercent\" times=\"100\" unit=\"%\">50%</number> <keywordMajor>怒氣</keywordMajor>提升。",
+            "values": {
+                "FuryCost": [
+                    50
+                ],
+                "FuryIncreasePercent": [
+                    0.5
+                ],
+                "FuryPerAttack": [
+                    5
+                ],
+                "InCombatDuration": [
+                    12
+                ],
+                "LowHealthPercentThreshold": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RenektonCleave",
+            "name": "弱肉強食",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "無消耗",
+            "range": [
+                325
+            ],
+            "summary": "雷尼克頓揮動大劍，造成周遭敵方單位中等傷害，同時回復造成傷害之部分生命。當怒氣值超過 50 時，所造成的傷害與回血量上升。",
+            "description": "雷尼克頓揮舞他的戰刃，造成60/90/120/150/180 (+100% 額外物理攻擊)物理傷害並且每命中一個非英雄單位就會回復2/3/4/5/6 (+2% 額外物理攻擊)生命，每命中一位英雄就會回復12/20/28/36/44 (+17% 額外物理攻擊)生命。此外，他每命中一個非英雄單位後產生2.5怒氣，每命中一位英雄產生10怒氣。\n怒氣加成：傷害增加至90/135/180/225/270 (+140% 額外物理攻擊)物理傷害，對非英雄治療量增加6/9/12/15/18 (+6% 額外物理攻擊)生命，對英雄治療量增加36/60/84/108/132 (+51% 額外物理攻擊)生命。不會產生怒氣。",
+            "details": "每次施放最多產生30怒氣。\n基本施放最多回復50/75/100/125/150生命。\n強化施放最多回復200/300/400/500/600生命。",
+            "markup": "雷尼克頓揮舞他的戰刃，造成<physicalDamage><number of=\"BasicDamage\">60/90/120/150/180 (+100% 額外物理攻擊)</number>物理傷害</physicalDamage>並且每命中一個非英雄單位就會回復<healing><number of=\"NonChampHealing\">2/3/4/5/6 (+2% 額外物理攻擊)</number>生命</healing>，每命中一位英雄就會回復<healing><number of=\"ChampHealing\">12/20/28/36/44 (+17% 額外物理攻擊)</number></healing>生命。此外，他每命中一個非英雄單位後產生<keywordMajor><number of=\"MinionFuryGain\">2.5</number>怒氣</keywordMajor>，每命中一位英雄產生<keywordMajor><number of=\"ChampionFuryGain\">10</number>怒氣</keywordMajor>。<br><br><keywordMajor>怒氣加成</keywordMajor>：傷害增加至<physicalDamage><number of=\"EmpDamage\">90/135/180/225/270 (+140% 額外物理攻擊)</number>物理傷害</physicalDamage>，對非英雄治療量增加<healing><number of=\"EmpNonChampHealing\">6/9/12/15/18 (+6% 額外物理攻擊)</number>生命</healing>，對英雄治療量增加<healing><number of=\"EmpChampHealing\">36/60/84/108/132 (+51% 額外物理攻擊)</number>生命</healing>。不會產生<keywordMajor>怒氣</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "每位英雄治療量",
+                    "text": "12/20/28/36/44"
+                },
+                {
+                    "name": "每位非英雄治療量",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "最大治療",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseMinionHeal": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "BasicHealCap": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampHeal": [
+                    12,
+                    20,
+                    28,
+                    36,
+                    44
+                ],
+                "ChampionFuryGain": [
+                    10
+                ],
+                "ChampionHealADRatio": [
+                    0.17
+                ],
+                "EmpoweredADRatio": [
+                    1.4
+                ],
+                "EmpoweredBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ],
+                "EmpoweredHealCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600
+                ],
+                "EmpoweredHealMultiplier": [
+                    3
+                ],
+                "FuryGainCap": [
+                    30
+                ],
+                "MinionFuryGain": [
+                    2.5
+                ],
+                "MinionHealADRatio": [
+                    0.02
+                ],
+                "Range": [
+                    400
+                ],
+                "UltimateRangeMod": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "60/90/120/150/180 (+100% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ChampHealing": {
+                    "text": "12/20/28/36/44 (+17% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                20,
+                                28,
+                                36,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "17% 額外物理攻擊",
+                            "values": [
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "EmpChampHealing": {
+                    "text": "36/60/84/108/132 (+51% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                60,
+                                84,
+                                108,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% 額外物理攻擊",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "90/135/180/225/270 (+140% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% 額外物理攻擊",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "EmpNonChampHealing": {
+                    "text": "6/9/12/15/18 (+6% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                9,
+                                12,
+                                15,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "6% 額外物理攻擊",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "NonChampHealing": {
+                    "text": "2/3/4/5/6 (+2% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% 額外物理攻擊",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenektonPreExecute",
+            "name": "庖丁解牛",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_w.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "無消耗",
+            "range": [
+                300
+            ],
+            "summary": "雷尼克頓狂斬目標兩次，造成物理傷害與暈眩 0.75 秒的效果。如果雷尼克頓的怒氣值超過 50 點，則狂斬三次造成更大的物理傷害，摧毀目標身上的傷害護盾，造成高物理傷害並且附帶 1.5 秒的暈眩效果。",
+            "description": "雷尼克頓的下一次普攻發動兩次，暈眩敵人0.75秒，並造成總共10/40/70/100/130 (+150% 物理攻擊)物理攻擊。命中英雄產生額外10怒氣。\n怒氣加成：雷尼克頓改為普攻三下，摧毀護盾，接著造成15/60/105/150/195 (+225% 物理攻擊)物理傷害，並暈眩目標1.5秒。不會產生怒氣。",
+            "details": "所有攻擊都會各自附加命中效果。\n無法破壞野怪的護盾。",
+            "markup": "雷尼克頓的下一次普攻發動兩次，<status>暈眩</status>敵人<number of=\"StunDuration\">0.75</number>秒，並造成總共<physicalDamage><number of=\"BasicTotalDamage\">10/40/70/100/130 (+150% 物理攻擊)</number>物理攻擊</physicalDamage>。命中英雄產生額外<keywordMajor><number of=\"BonusFuryVsChamps\">10</number>怒氣</keywordMajor>。<br><br><keywordMajor>怒氣加成</keywordMajor>：雷尼克頓改為普攻三下，摧毀<shield>護盾</shield>，接著造成<physicalDamage><number of=\"EmpTotalDamage\">15/60/105/150/195 (+225% 物理攻擊)</number>物理傷害</physicalDamage>，並<status>暈眩</status>目標<number of=\"EnragedStunDuration\">1.5</number>秒。不會產生<keywordMajor>怒氣</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "強化傷害",
+                    "text": "15/60/105/150/195"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamagePerHit": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "BonusFuryVsChamps": [
+                    10
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "EnragedStunDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    0.75
+                ],
+                "TotalADPerHit": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "BasicTotalDamage": {
+                    "text": "10/40/70/100/130 (+150% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% 物理攻擊",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "EmpTotalDamage": {
+                    "text": "15/60/105/150/195 (+225% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                60,
+                                105,
+                                150,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "225% 物理攻擊",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "HitDamage": {
+                    "text": "5/20/35/50/65 (+75% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% 物理攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenektonSliceAndDice",
+            "name": "大切八塊",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "costText": "無消耗",
+            "range": [
+                450
+            ],
+            "summary": "雷尼克頓衝刺，對路徑中敵人造成傷害。怒氣強化後，雷尼克頓可以造成額外的傷害並且降低被擊中單位的物理防禦。",
+            "description": "雷尼克頓衝刺，造成40/70/100/130/160 (+90% 額外物理攻擊)物理傷害。此外，他每命中一個非英雄單位還會產生2怒氣，且每命中一位英雄產生10怒氣。如果至少命中一名敵人，那麼雷尼克頓就能在4秒內重新施放這項技能一次。\n怒氣加成：重新施放的衝刺轉而造成70/115/160/205/250 (+135% 額外物理攻擊)物理傷害並移除25/27.5/30/32.5/35%物理防禦，持續4秒。不會產生怒氣。",
+            "details": "每次施放最多產生30怒氣。",
+            "markup": "雷尼克頓衝刺，造成<physicalDamage><number of=\"BasicDamage\">40/70/100/130/160 (+90% 額外物理攻擊)</number>物理傷害</physicalDamage>。此外，他每命中一個非英雄單位還會產生<keywordMajor><number of=\"MinionRageGeneration\">2</number>怒氣</keywordMajor>，且每命中一位英雄產生<keywordMajor><number of=\"ChampionRageGeneration\">10</number>怒氣</keywordMajor>。如果至少命中一名敵人，那麼雷尼克頓就能在<number of=\"DiceTimer\">4</number>秒內<recast>重新施放</recast>這項技能一次。<br><br><keywordMajor>怒氣加成</keywordMajor>：<recast>重新施放</recast>的衝刺轉而造成<physicalDamage><number of=\"EmpDamage\">70/115/160/205/250 (+135% 額外物理攻擊)</number>物理傷害</physicalDamage>並移除<scaleArmor><number of=\"EnragedArmorShred\" unit=\"%\">25/27.5/30/32.5/35%</number>物理防禦</scaleArmor>，持續<number of=\"ShredTimer\">4</number>秒。不會產生<keywordMajor>怒氣</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "強化傷害",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "物理防禦降低 %",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "ChampionRageGeneration": [
+                    10
+                ],
+                "DiceTimer": [
+                    4
+                ],
+                "EnragedADRatio": [
+                    1.35
+                ],
+                "EnragedArmorShred": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "EnragedBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "FuryMax": [
+                    30
+                ],
+                "MinionRageGeneration": [
+                    2
+                ],
+                "ShredTimer": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "40/70/100/130/160 (+90% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 額外物理攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "750 (+100% 跑速)",
+                    "parts": [
+                        {
+                            "values": [
+                                750
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 跑速",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "70/115/160/205/250 (+135% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% 額外物理攻擊",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenektonReignOfTheTyrant",
+            "name": "君臨天下",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "無消耗",
+            "range": [
+                20
+            ],
+            "summary": "雷尼克頓變身為暴君型態，生命提高並且對周遭敵人造成傷害。維持此型態時，雷尼克頓獲得持續性的怒氣。",
+            "description": "雷尼克頓使自身圍繞著黑暗能量 15 秒，獲得 300/500/700 最大生命和 20 怒氣。技能發動時，每秒造成 60/150/240 (+10% 魔法攻擊) (+10% 額外物理攻擊) 魔法傷害，同時每秒獲得5 怒氣。",
+            "markup": "雷尼克頓使自身圍繞著黑暗能量 <number of=\"BuffDuration\">15</number> 秒，獲得 <healing><number of=\"HealthGain\">300/500/700</number> 最大生命</healing>和 <keywordMajor><number of=\"FuryOnCast\">20</number>  怒氣</keywordMajor>。技能發動時，每秒造成 <magicDamage><number of=\"TotalDamagePerSecond\">60/150/240 (+10% 魔法攻擊) (+10% 額外物理攻擊)</number> 魔法傷害</magicDamage>，同時每秒獲得<keywordMajor><number of=\"FuryPerSecond\">5</number> 怒氣</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "額外生命",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "每秒造成傷害",
+                    "text": "60/150/240"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AuraDamagePerSecond": [
+                    60,
+                    150,
+                    240
+                ],
+                "BuffDuration": [
+                    15
+                ],
+                "FuryOnCast": [
+                    20
+                ],
+                "FuryPerSecond": [
+                    5
+                ],
+                "HealthGain": [
+                    300,
+                    500,
+                    700
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamagePerSecond": {
+                    "text": "60/150/240 (+10% 魔法攻擊) (+10% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                150,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 額外物理攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "決鬥者",
+        "耐戰型"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02751
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenektonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RenektonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RenektonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

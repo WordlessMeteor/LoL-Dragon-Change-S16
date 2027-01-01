@@ -1,0 +1,1175 @@
+{
+    "id": 240,
+    "alias": "Kled",
+    "name": "克雷德",
+    "title": "暴躁骑士",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/240.png",
+    "resource": "勇气",
+    "stats": {
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 410,
+        "healthPerLevel": 84,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KledPassive",
+            "name": "胆小的小嘎",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_p.png",
+            "ranks": 1,
+            "description": "骑乘状态：小嘎会代替克雷德承受伤害。当小嘎的生命值耗尽时，克雷德就会进入步行状态。\n步行状态：克雷德替换飞射夹夹，朝敌方英雄移动时获得70–155 (等级 1–18)移动速度，并获得4 (+1% 额外生命值)额外物理防御和魔法防御，附近每有一名敌方英雄都会提升30%，最多可提升至10 (+2.5% 额外生命值)。步行状态下，克雷德的普攻对英雄造成的伤害降低15/10/5/0% (等级 1/6/11/16)。\n克雷德攻击英雄可获得15勇气，攻击史诗野怪和建筑物可获得5勇气，击杀士兵可获得5勇气。勇气达到最大值时，克雷德会重新骑上拥有40/50/60/70% (等级 1/6/11/16)生命值的小嘎，此效果每30秒可触发一次。",
+            "details": "小嘎拥有 400–1400 (等级 1–18) 生命加上 100% 克雷德的额外生命。\n当克雷德进入单打独斗，他净化所有控场效果并短暂进入无法指定状态。",
+            "markup": "<keywordMajor>骑乘状态：</keywordMajor>小嘎会代替克雷德承受伤害。当小嘎的生命值耗尽时，克雷德就会进入步行状态。<br><br><keywordMajor>步行状态：</keywordMajor>克雷德替换<spellName>飞射夹夹</spellName>，朝敌方英雄移动时获得<speed><number of=\"DismountedMS\">70–155 (等级 1–18)</number>移动速度</speed>，并获得<number of=\"DismountedResistBonus\">4 (+1% 额外生命值)</number>额外<scaleArmor>物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>，附近每有一名敌方英雄都会提升<number of=\"ResistBonusPerEnemy\" times=\"100\" unit=\"%\">30%</number>，最多可提升至<number of=\"DismountedResistBonusMax\">10 (+2.5% 额外生命值)</number>。步行状态下，克雷德的普攻对英雄造成的伤害降低<number of=\"DismountedAttackPenalty\" times=\"100\" unit=\"%\">15/10/5/0% (等级 1/6/11/16)</number>。<br><br>克雷德攻击英雄可获得<keywordMajor><number of=\"CourageVsChamps\">15</number>勇气</keywordMajor>，攻击史诗野怪和建筑物可获得<keywordMajor><number of=\"CourageVsOther\">5</number>勇气</keywordMajor>，击杀士兵可获得<keywordMajor><number of=\"CourageLastHit\">5</number>勇气</keywordMajor>。<keywordMajor>勇气</keywordMajor>达到最大值时，克雷德会重新骑上拥有<number of=\"SkaarlRemountHealth\" times=\"100\" unit=\"%\">40/50/60/70% (等级 1/6/11/16)</number>生命值的小嘎，此效果每<number of=\"MountCooldown\">30</number>秒可触发一次。",
+            "values": {
+                "CourageChampionTakedown": [
+                    0
+                ],
+                "CourageLastHit": [
+                    5
+                ],
+                "CourageVsChamps": [
+                    15
+                ],
+                "CourageVsOther": [
+                    5
+                ],
+                "DismountDistanceBase": [
+                    200
+                ],
+                "DismountDistancePerEnemyChamp": [
+                    0
+                ],
+                "DismountInvulnWindow": [
+                    0.5
+                ],
+                "DismountSpeedRadius": [
+                    1200
+                ],
+                "DismountedMSPenalty": [
+                    40
+                ],
+                "DismountedResistRatio": [
+                    0.01
+                ],
+                "MountCD": [
+                    30
+                ],
+                "MountReturnTime": [
+                    0.25
+                ],
+                "RemountDashDuration": [
+                    0.25
+                ],
+                "ResistBonusPerEnemy": [
+                    0.3
+                ],
+                "ResistBonusRange": [
+                    1400
+                ]
+            },
+            "formulas": {
+                "DismountedAttackPenalty": {
+                    "text": "15/10/5/0% (等级 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                -1.38778e-17,
+                                -1.38778e-17,
+                                -1.38778e-17
+                            ]
+                        }
+                    ]
+                },
+                "DismountedMS": {
+                    "text": "70–155 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155
+                            ]
+                        }
+                    ]
+                },
+                "DismountedResistBonus": {
+                    "text": "4 (+1% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% 额外生命值",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "DismountedResistBonusMax": {
+                    "text": "10 (+2.5% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% 额外生命值",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "MountCooldown": {
+                    "text": "30",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "SkaarlHealth": {
+                    "text": "400–1400 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                442.353,
+                                486.765,
+                                533.235,
+                                581.765,
+                                632.353,
+                                685,
+                                739.706,
+                                796.471,
+                                855.294,
+                                916.176,
+                                979.118,
+                                1044.12,
+                                1111.18,
+                                1180.29,
+                                1251.47,
+                                1324.71,
+                                1400
+                            ]
+                        }
+                    ]
+                },
+                "SkaarlRemountHealth": {
+                    "text": "40/50/60/70% (等级 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MountCD": [
+                            5
+                        ],
+                        "ResistBonusPerEnemy": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "MountCooldown": {
+                            "text": "5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "骑乘状态：小嘎会代替克雷德承受伤害。当小嘎的生命值耗尽时，克雷德就会进入步行状态。\n步行状态：克雷德替换飞射夹夹，朝敌方英雄移动时获得70–155 (等级 1–18)移动速度，并获得4 (+1% 额外生命值)额外物理防御和魔法防御，附近每有一名敌方英雄都会提升40%，最多可提升至10 (+2.5% 额外生命值)。步行状态下，克雷德的普攻对英雄造成的伤害降低15/10/5/0% (等级 1/6/11/16)。\n克雷德攻击英雄可获得15勇气，攻击史诗野怪和建筑物可获得5勇气，击杀士兵可获得5勇气。勇气达到最大值时，克雷德会重新骑上拥有40/50/60/70% (等级 1/6/11/16)生命值的小嘎，此效果每5秒可触发一次。",
+                    "markup": "<keywordMajor>骑乘状态：</keywordMajor>小嘎会代替克雷德承受伤害。当小嘎的生命值耗尽时，克雷德就会进入步行状态。<br><br><keywordMajor>步行状态：</keywordMajor>克雷德替换<spellName>飞射夹夹</spellName>，朝敌方英雄移动时获得<speed><number of=\"DismountedMS\">70–155 (等级 1–18)</number>移动速度</speed>，并获得<number of=\"DismountedResistBonus\">4 (+1% 额外生命值)</number>额外<scaleArmor>物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>，附近每有一名敌方英雄都会提升<number of=\"ResistBonusPerEnemy\" times=\"100\" unit=\"%\">40%</number>，最多可提升至<number of=\"DismountedResistBonusMax\">10 (+2.5% 额外生命值)</number>。步行状态下，克雷德的普攻对英雄造成的伤害降低<number of=\"DismountedAttackPenalty\" times=\"100\" unit=\"%\">15/10/5/0% (等级 1/6/11/16)</number>。<br><br>克雷德攻击英雄可获得<keywordMajor><number of=\"CourageVsChamps\">15</number>勇气</keywordMajor>，攻击史诗野怪和建筑物可获得<keywordMajor><number of=\"CourageVsOther\">5</number>勇气</keywordMajor>，击杀士兵可获得<keywordMajor><number of=\"CourageLastHit\">5</number>勇气</keywordMajor>。<keywordMajor>勇气</keywordMajor>达到最大值时，克雷德会重新骑上拥有<number of=\"SkaarlRemountHealth\" times=\"100\" unit=\"%\">40/50/60/70% (等级 1/6/11/16)</number>生命值的小嘎，此效果每<number of=\"MountCooldown\">5</number>秒可触发一次。"
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KledQ",
+            "name": "飞射夹夹",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "无消耗",
+            "range": [
+                800
+            ],
+            "summary": "克雷德丢出一个绑在绳子上的捕兽夹并附着在第一个被击中的敌方英雄身上。如果他紧紧的跟着被夹住的敌人数秒，他会将目标拉向自己，同时对目标造成额外伤害。\n当克雷德单打独斗时，此技能会变为掌心雷发射！克雷德会发射出一发散弹，同时向后弹跳、恢复勇气。",
+            "description": "骑乘状态：克雷德丢出一个捕兽夹，钩住首个命中的敌方英雄或大型野怪并造成30/55/80/105/130 (+60% 额外攻击力)物理伤害。\n如果克雷德在一名被钩住的敌人附近停留1.75秒，则会猛拉陷阱，造成60/110/160/210/260 (+120% 额外攻击力)物理伤害，将该敌人拉向自己，并使其减速30/35/40/45/50%，持续2.5秒。",
+            "details": "被捕兽夹咬住时，克雷德获得该敌人的真视视野。\n对士兵造成150%伤害。",
+            "markup": "<keywordMajor>骑乘状态：</keywordMajor>克雷德丢出一个捕兽夹，钩住首个命中的敌方英雄或大型野怪并造成<physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% 额外攻击力)</number>物理伤害</physicalDamage>。<br><br>如果克雷德在一名被钩住的敌人附近停留<number of=\"TetherPopTime\">1.75</number>秒，则会猛拉陷阱，造成<physicalDamage><number of=\"TotalYankDamage\">60/110/160/210/260 (+120% 额外攻击力)</number>物理伤害</physicalDamage>，将该敌人<status>拉向</status>自己，并使其<status>减速</status><number of=\"SlowAmount\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>，持续<number of=\"SlowDuration\">2.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "飞射伤害",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "拉扯伤害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "缓速",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "CouragePerPellet": [
+                    5
+                ],
+                "DismountedBaseDamage": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "FirstHitBaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    5
+                ],
+                "MinionDamageMultiplier": [
+                    1.5
+                ],
+                "MissileSpawnCheckRadius": [
+                    60
+                ],
+                "SlowAmount": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "TetherPopDamageMultiplier": [
+                    2
+                ],
+                "TetherPopTime": [
+                    1.75
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ],
+                "UnnamedEffectAmount3": [
+                    0
+                ]
+            },
+            "formulas": {
+                "DismountedQDamage": {
+                    "text": "35/50/65/80/95 (+65% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% 额外攻击力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 额外攻击力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalYankDamage": {
+                    "text": "60/110/160/210/260 (+120% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% 额外攻击力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "KledRiderQ",
+                    "name": "掌心雷发射！",
+                    "icon": "game/assets/characters/kled/hud/icons2d/kled_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        3
+                    ],
+                    "costText": "1 充能",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        20
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "克雷德射击出一团子弹，同时他向后弹跳，击中敌人并恢复 勇气。",
+                    "description": "步行状态：克雷德使用霰弹枪开火，造成35/50/65/80/95 (+65% 额外攻击力)物理伤害，同时将自身击退一段距离。第一发之后的子弹造成较少伤害。\n每一发命中敌方英雄或史诗野怪的子弹将回复勇气。",
+                    "details": "每发命中英雄的子弹会回复5勇气，命中史诗野怪则会回复2.5。\n第一发之后的每发子弹造成20%伤害。",
+                    "markup": "<keywordMajor>步行状态：</keywordMajor>克雷德使用霰弹枪开火，造成<physicalDamage><number of=\"TotalDamage\">35/50/65/80/95 (+65% 额外攻击力)</number>物理伤害</physicalDamage>，同时将自身击退一段距离。第一发之后的子弹造成较少伤害。<br><br>每一发命中敌方英雄或史诗野怪的子弹将回复<keywordMajor>勇气</keywordMajor>。",
+                    "levelUp": [
+                        {
+                            "name": "伤害",
+                            "text": "35/50/65/80/95"
+                        },
+                        {
+                            "name": "填充时间",
+                            "text": "18/16/14/12/10"
+                        }
+                    ],
+                    "values": {
+                        "CouragePerPellet": [
+                            5
+                        ],
+                        "DismountedBaseDamage": [
+                            35,
+                            50,
+                            65,
+                            80,
+                            95
+                        ],
+                        "FalloffPerMissile": [
+                            0.2
+                        ],
+                        "KnockbackDistance": [
+                            300
+                        ],
+                        "MissileSpawnCheckRadius": [
+                            55
+                        ],
+                        "MountedBaseDamage": [
+                            30,
+                            55,
+                            80,
+                            105,
+                            130
+                        ],
+                        "RechargeTime": [
+                            18,
+                            16,
+                            14,
+                            12,
+                            10
+                        ],
+                        "UnnamedEffectAmount0": [
+                            0
+                        ]
+                    },
+                    "formulas": {
+                        "MountedQCalc": {
+                            "text": "30/55/80/105/130 (+60% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80,
+                                        105,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 额外攻击力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TOOLTIPAmmoRecharge": {
+                            "text": "18/16/14/12/10",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18,
+                                        16,
+                                        14,
+                                        12,
+                                        10
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "35/50/65/80/95 (+65% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% 额外攻击力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "KledRiderQMissile",
+                            "speed": 3000,
+                            "width": 40,
+                            "castRange": [
+                                700
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "location",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KledQMissile",
+                    "speed": 1600,
+                    "width": 45,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KledW",
+            "name": "生性暴戾",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "无消耗",
+            "summary": "克雷德的四次普攻获得大量的攻速，第四下将对敌方目标造成更多伤害。",
+            "description": "被动：克雷德的下一次普攻会提供150%攻击速度，持续4次普攻或4秒。\n第四次命中造成额外20/30/40/50/60外加4.5/5/5.5/6/6.5% (+2% / 100 额外攻击力) (+0.4% / 100 额外生命值)最大生命值的物理伤害。",
+            "details": "对野怪的最大生命值伤害的上限为200物理伤害。\n处于冷却状态时，普攻会使此技能的冷却时间缩短0.5秒。若目标为英雄，这个冷却时间缩减提升至1.5秒。",
+            "markup": "<spellPassive>被动：</spellPassive>克雷德的下一次普攻会提供<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">150%</number>攻击速度</attackSpeed>，持续4次普攻或<number of=\"ActiveDuration\">4</number>秒。<br><br>第四次命中造成额外<physicalDamage><number of=\"BaseFlatDamage\">20/30/40/50/60</number>外加<number of=\"PercentDamage\" times=\"100\" unit=\"%\">4.5/5/5.5/6/6.5% (+2% / 100 额外攻击力) (+0.4% / 100 额外生命值)</number>最大生命值的物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "固定伤害",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "百分比伤害",
+                    "text": "4.5/5/5.5/6/6.5%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "4HitMaxHealthDamage": [
+                    4.5,
+                    5,
+                    5.5,
+                    6,
+                    6.5
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "AttackSpeed": [
+                    1.5
+                ],
+                "BaseFlatDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ChampCooldownRefund": [
+                    1.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "NonChampCooldownRefund": [
+                    0.5
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ],
+                "WCooldown": [
+                    13,
+                    12,
+                    11,
+                    10,
+                    9
+                ]
+            },
+            "formulas": {
+                "PercentDamage": {
+                    "text": "4.5/5/5.5/6/6.5% (+2% / 100 额外攻击力) (+0.4% / 100 额外生命值)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 额外攻击力",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% / 100 额外生命值",
+                            "values": [
+                                4e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "KledE",
+            "name": "比武角逐",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "无消耗",
+            "range": [
+                550
+            ],
+            "summary": "克雷德向目标区域猛撞，对敌人造成伤害并短暂获得额外移动速度。克雷德可以重新启动技能，再度朝初始目标冲撞，并造成相同伤害。",
+            "description": "克雷德发起冲刺，对沿途穿过的敌人造成35/60/85/110/135 (+55% 额外攻击力)物理伤害，同时将士兵和小型野怪拉向自己。\n如果此技能命中一名敌方英雄或大型野怪，则克雷德会获得50%移动速度，持续1秒，并能在3秒内重施技能来回身冲刺，穿过同一目标。",
+            "details": "克雷德对穿过的敌人获得真视视野。",
+            "markup": "克雷德发起冲刺，对沿途穿过的敌人造成<physicalDamage><number of=\"TotalDamage\">35/60/85/110/135 (+55% 额外攻击力)</number>物理伤害</physicalDamage>，同时将士兵和小型野怪拉向自己。<br><br>如果此技能命中一名敌方英雄或大型野怪，则克雷德会获得<speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">50%</number>移动速度</speed>，持续<number of=\"MoveSpeedDuration\">1</number>秒，并能在<number of=\"RecastWindow\">3</number>秒内<recast>重施技能</recast>来回身冲刺，穿过同一目标。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "DashSpeed": [
+                    600
+                ],
+                "MoveSpeed": [
+                    0.5
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "PassthroughDistance": [
+                    350
+                ],
+                "RecastWindow": [
+                    3
+                ],
+                "TetherRange": [
+                    700
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+55% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% 额外攻击力",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KledR",
+            "name": "冲啊！！！",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                125,
+                110
+            ],
+            "costText": "无消耗",
+            "range": [
+                3500,
+                4000,
+                4500
+            ],
+            "summary": "克雷德和小嘎冲向目标区域，同时建立起一个护盾并在身后留下一条增加友军移动速度的轨迹。小嘎会瞄准并猛烈冲撞第一个遇到的敌方目标。",
+            "description": "克雷德冲向目标区域，并留下一条提升友军移动速度的轨迹。在冲刺时，克雷德最多可获得200/300/400 (+300% 额外攻击力)护盾，护盾会在冲刺结束后持续2秒。小嘎会撞击遭遇的首个敌方英雄，造成4/6/8% (+3% / 100 额外攻击力)至12/18/24% (+9% / 100 额外攻击力)最大生命值的魔法伤害（基于冲刺距离）和短暂击退效果。",
+            "details": "伤害、移动速度和护盾会在冲刺3秒后达到最大值。",
+            "markup": "克雷德冲向目标区域，并留下一条提升友军<speed>移动速度</speed>的轨迹。在冲刺时，克雷德最多可获得<shield><number of=\"MaximumShield\">200/300/400 (+300% 额外攻击力)</number>护盾</shield>，护盾会在冲刺结束后持续2秒。小嘎会撞击遭遇的首个敌方英雄，造成<magicDamage><number of=\"MinimumDamageTooltip\" times=\"100\" unit=\"%\">4/6/8% (+3% / 100 额外攻击力)</number></magicDamage>至<magicDamage><number of=\"MaximumChargeDamage\" times=\"100\" unit=\"%\">12/18/24% (+9% / 100 额外攻击力)</number>最大生命值的魔法伤害</magicDamage>（基于冲刺距离）和短暂<status>击退</status>效果。",
+            "levelUp": [
+                {
+                    "name": "最大伤害",
+                    "text": "12/18/24%"
+                },
+                {
+                    "name": "最大护盾值",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "距离",
+                    "text": "3500/4000/4500"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "140/125/110"
+                }
+            ],
+            "values": {
+                "AreaTriggerRadius": [
+                    500
+                ],
+                "BackwardsCheckRange": [
+                    150
+                ],
+                "DashAreaRange": [
+                    700
+                ],
+                "PercentHPBase": [
+                    4,
+                    6,
+                    8
+                ],
+                "SecondsToMaxPower": [
+                    3
+                ],
+                "ShieldCapBase": [
+                    200,
+                    300,
+                    400
+                ],
+                "TOOLTIPRange": [
+                    3500,
+                    4000,
+                    4500
+                ]
+            },
+            "formulas": {
+                "MaximumChargeDamage": {
+                    "text": "12/18/24% (+9% / 100 额外攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.18,
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "9% / 100 额外攻击力",
+                            "values": [
+                                0.0009
+                            ]
+                        }
+                    ]
+                },
+                "MaximumShield": {
+                    "text": "200/300/400 (+300% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "300% 额外攻击力",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MinimumDamageTooltip": {
+                    "text": "4/6/8% (+3% / 100 额外攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 额外攻击力",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{31b91b32}": {
+                    "text": "300% 额外攻击力",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "300% 额外攻击力",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{598e3ed3}": {
+                    "text": "4/6/8 (+3% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                6,
+                                8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% 额外攻击力",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondsToMaxPower": [
+                            1.5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                3500,
+                4000,
+                4500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "深潜",
+        "决斗型"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00836
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KledBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "KledCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "KledRiderCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "KledBasicAttack2",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledBasicAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledRiderBasicAttack",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledRiderBasicAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

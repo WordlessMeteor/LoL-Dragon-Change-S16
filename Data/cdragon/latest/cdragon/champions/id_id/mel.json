@@ -1,0 +1,1243 @@
+{
+    "id": 800,
+    "alias": "Mel",
+    "name": "Mel",
+    "title": "the Soul's Reflection",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 107,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 455,
+        "manaPerLevel": 38,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.18,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MelPassive",
+            "name": "Searing Brilliance",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_passive.png",
+            "ranks": 1,
+            "summary": "Setiap kali Mel menggunakan Ability, dia mendapatkan tiga proyektil bonus (hingga maksimum sembilan) pada serangan berikutnya.\nSaat Mel menghasilkan damage melalui ability atau serangan, dia akan menerapkan Overwhelm, yang dapat menambah stack tanpa batas. Jika Mel mengenai musuh dengan damage Overwhelm yang cukup, stack itu akan dikonsumsi untuk mengeksekusi target.",
+            "description": "Serangan dan Ability Mel menerapkan dan me-refresh stack Overwhelm selama 5 detik tiap kali menghasilkan damage, menyimpan 60/70/80 (+10% AP) plus 3/4/5 (+0.75% AP) damage per stack magic damage. Saat diterapkan, jika jumlah yang tersimpan melampaui gabungan shield dan Health musuh, dia akan dieksekusi.\nSaat casting Ability, Serangan Mel berikutnya akan menembakkan 3 proyektil ekstra, masing-masing menghasilkan 4–30 (Level 1–18) (+4% AP) magic damage. Efek ini dapat menambah stack hingga 9 proyektil ekstra.",
+            "details": "Overwhelm menghasilkan 55% damage dengan stack pertama saat digunakan melawan minion.",
+            "markup": "Serangan dan Ability Mel menerapkan dan me-refresh stack <keywordMajor>Overwhelm</keywordMajor> selama <number of=\"OverwhelmDuration\">5</number> detik tiap kali menghasilkan damage, menyimpan <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% AP)</number> plus <number of=\"MelR:PassiveStackDamage\">3/4/5 (+0.75% AP)</number> damage per stack magic damage</magicDamage>. Saat diterapkan, jika jumlah yang tersimpan melampaui gabungan shield dan Health musuh, dia akan dieksekusi.<br><br>Saat casting Ability, Serangan Mel berikutnya akan menembakkan <number of=\"PassiveBonusMissiles\">3</number> proyektil ekstra, masing-masing menghasilkan <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Level 1–18) (+4% AP)</number> magic damage</magicDamage>. Efek ini dapat menambah stack hingga <number of=\"MaxPassiveBonusMissiles\">9</number> proyektil ekstra.",
+            "values": {
+                "BonusAttackDuration": [
+                    5
+                ],
+                "MaxPassiveBonusMissiles": [
+                    9
+                ],
+                "OverwhelmDuration": [
+                    5
+                ],
+                "PassiveBonusMissiles": [
+                    3
+                ]
+            },
+            "formulas": {
+                "MelR:PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MelR:PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% AP",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusMissileDamage": {
+                    "text": "4–30 (Level 1–18) (+4% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "MelR:PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% AP",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Serangan dan Ability Mel menerapkan dan me-refresh stack Overwhelm selama 5 detik tiap kali menghasilkan damage, menyimpan 60/70/80 (+10% AP) plus 5/6/7 (+0.75% AP) damage per stack magic damage. Saat diterapkan, jika jumlah yang tersimpan melampaui gabungan shield dan Health musuh, dia akan dieksekusi.\nSaat casting Ability, Serangan Mel berikutnya akan menembakkan 3 proyektil ekstra, masing-masing menghasilkan 4–30 (Level 1–18) (+4% AP) magic damage. Efek ini dapat menambah stack hingga 9 proyektil ekstra.",
+                    "markup": "Serangan dan Ability Mel menerapkan dan me-refresh stack <keywordMajor>Overwhelm</keywordMajor> selama <number of=\"OverwhelmDuration\">5</number> detik tiap kali menghasilkan damage, menyimpan <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% AP)</number> plus <number of=\"MelR:PassiveStackDamage\">5/6/7 (+0.75% AP)</number> damage per stack magic damage</magicDamage>. Saat diterapkan, jika jumlah yang tersimpan melampaui gabungan shield dan Health musuh, dia akan dieksekusi.<br><br>Saat casting Ability, Serangan Mel berikutnya akan menembakkan <number of=\"PassiveBonusMissiles\">3</number> proyektil ekstra, masing-masing menghasilkan <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Level 1–18) (+4% AP)</number> magic damage</magicDamage>. Efek ini dapat menambah stack hingga <number of=\"MaxPassiveBonusMissiles\">9</number> proyektil ekstra."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MelPassiveBonusMissileLeft",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelPassiveBonusMissileRight",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MelQ",
+            "name": "Radiant Barrage",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Mel melontarkan serangkaian proyektil yang menghasilkan magic damage. Mengenai champion musuh akan mengurangi cooldown ability ini.",
+            "description": "Mel melepaskan rentetan 6/7/8/9/10 misil yang meledak di lokasi target. Pertama kali musuh terkena serangan, mereka menerima 60 (+25% AP) magic damage, lalu setiap serangan berikutnya menghasilkan masing-masing 6/11/16/21/26 (+9% AP) magic damage, hingga maksimum 90/126/172/228/294 (+70/79/88/97/106% AP) magic damage.\nJika serangan beruntun mengenai champion musuh setidaknya sekali, cooldown ability ini akan berkurang sebesar 0.5–1 (Level 1–18) detik.",
+            "markup": "Mel melepaskan rentetan <number of=\"Count\">6/7/8/9/10</number> misil yang meledak di lokasi target. Pertama kali musuh terkena serangan, mereka menerima <magicDamage><number of=\"InitialDamage\">60 (+25% AP)</number> magic damage</magicDamage>, lalu setiap serangan berikutnya menghasilkan masing-masing <magicDamage><number of=\"{1baafc99}\">6/11/16/21/26 (+9% AP)</number> magic damage</magicDamage>, hingga maksimum <magicDamage><number of=\"TotalDamageTT\">90/126/172/228/294 (+70/79/88/97/106% AP)</number> magic damage</magicDamage>.<br><br>Jika serangan beruntun mengenai champion musuh setidaknya sekali, cooldown ability ini akan berkurang sebesar <number of=\"{b7b202ec}\">0.5–1 (Level 1–18)</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage Berikutnya",
+                    "text": "6/11/16/21/26"
+                },
+                {
+                    "name": "Jumlah Misil",
+                    "text": "6/7/8/9/10"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatioInitial": [
+                    0.25
+                ],
+                "APRatioSubsuquent": [
+                    0.09
+                ],
+                "BaseDamageInitial": [
+                    60
+                ],
+                "BaseDamageSubsequent": [
+                    6,
+                    11,
+                    16,
+                    21,
+                    26
+                ],
+                "Count": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "PostCastTime": [
+                    0.5
+                ],
+                "Radius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "90/126/172/228/294 (+70/79/88/97/106% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                126,
+                                172,
+                                228,
+                                294
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/79/88/97/106% AP",
+                            "values": [
+                                0.7,
+                                0.79,
+                                0.88,
+                                0.97,
+                                1.06
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "6/11/16/21/26 (+9% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                11,
+                                16,
+                                21,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% AP",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "{b7b202ec}": {
+                    "text": "0.5–1 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "MelQMissile1",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile10",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile2",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile3",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile4",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile5",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile6",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile7",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile8",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile9",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissileBase",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.75,
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MelW",
+            "name": "Rebuttal",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28.5,
+                27,
+                25.5,
+                24
+            ],
+            "cost": [
+                100,
+                75,
+                50,
+                25,
+                0
+            ],
+            "costText": "100/75/50/25/0 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Mel melepaskan refraction nova yang menghancurkan proyektil musuh saat bersentuhan dengannya, lalu membalas dengan magic missile.\nNova ini juga memberikan shield dan move speed kepada Mel dan sekutunya.",
+            "description": "Mel melepaskan refraction nova yang menghancurkan proyektil musuh saat bersentuhan dengannya, sekaligus memberikan serangan balasan berupa 35/45/55/65/75 (+10% AP) magic damage. Serangan balasan susulan terhadap musuh yang sama menghasilkan 5/10/15/20/25 (+5% AP) magic damage sebagai gantinya.\nNova ini juga memberikan 50/90/130/170/210 (+50% AP) Shield dan 10–30% (Level 1–18) (+4% / 100 AP) Move Speed selama 2 detik kepada Mel dan sekutunya.",
+            "details": "Tidak bisa membalas lebih dari 7 kali terhadap setiap musuh",
+            "markup": "Mel melepaskan refraction nova yang menghancurkan proyektil musuh saat bersentuhan dengannya, sekaligus memberikan serangan balasan berupa <magicDamage><number of=\"InitialDamage\">35/45/55/65/75 (+10% AP)</number> magic damage</magicDamage>. Serangan balasan susulan terhadap musuh yang sama menghasilkan <magicDamage><number of=\"{1baafc99}\">5/10/15/20/25 (+5% AP)</number> magic damage</magicDamage> sebagai gantinya.<br><br>Nova ini juga memberikan <shield><number of=\"TotalShield\">50/90/130/170/210 (+50% AP)</number> Shield</shield> dan <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10–30% (Level 1–18) (+4% / 100 AP)</number> Move Speed</speed> selama <number of=\"BuffDuration\">2</number> detik kepada Mel dan sekutunya.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "30/28.5/27/25.5/24"
+                },
+                {
+                    "name": "Biaya Mana",
+                    "text": "100/75/50/25/0"
+                },
+                {
+                    "name": "Jumlah Shield",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Damage Awal",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Damage Berikutnya",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamageInitial": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "BaseDamageSubsequent": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseShield": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "MaxRetaliation": [
+                    7
+                ],
+                "Radius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/45/55/65/75 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "10–30% (Level 1–18) (+4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.111765,
+                                0.123529,
+                                0.135294,
+                                0.147059,
+                                0.158824,
+                                0.170588,
+                                0.182353,
+                                0.194118,
+                                0.205882,
+                                0.217647,
+                                0.229412,
+                                0.241176,
+                                0.252941,
+                                0.264706,
+                                0.276471,
+                                0.288235,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 AP",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "50/90/130/170/210 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "5/10/15/20/25 (+5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MelWAbsorbMis",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis3",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis4",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis5",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "MelE",
+            "name": "Solar Snare",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Mel menembakkan orb pijar ke depan, menerapkan root pada mereka yang berada di pusatnya. Sementara itu, area di sekitarnya menerapkan slow pada musuh dan menghasilkan damage berkelanjutan.",
+            "description": "Mel menembakkan orb bercahaya, menerapkan Root pada musuh yang berada di pusatnya selama 0.8/0.85/0.9/0.95/1 hingga 1.6/1.75/1.9/2.05/2.2 detik (berdasarkan jarak yang sudah ditempuh) dan menghasilkan 60/105/150/195/240 (+70% AP) magic damage.\nOrb ini menciptakan area berbahaya di sekitarnya yang menerapkan Slow pada musuh sebesar 20/25/30/35/40% dan menghasilkan 16/28/40/52/64 (+8% AP) magic damage per detik.",
+            "details": "Efek Slow dan damage berkelanjutan bertahan pada musuh selama beberapa saat setelah mereka meninggalkan area yang diciptakan oleh orb.\nMenghasilkan 50% pengurangan damage saat digunakan melawan minion.",
+            "markup": "Mel menembakkan orb bercahaya, menerapkan <status>Root</status> pada musuh yang berada di pusatnya selama <number of=\"RootDurationMin\">0.8/0.85/0.9/0.95/1</number> hingga <number of=\"RootDurationMax\">1.6/1.75/1.9/2.05/2.2</number> detik (berdasarkan jarak yang sudah ditempuh) dan menghasilkan <magicDamage><number of=\"Damage\">60/105/150/195/240 (+70% AP)</number> magic damage</magicDamage>.<br><br>Orb ini menciptakan area berbahaya di sekitarnya yang menerapkan <status>Slow</status> pada musuh sebesar <number of=\"AreaSlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> dan menghasilkan <magicDamage><number of=\"AreaDamagePerSecond\">16/28/40/52/64 (+8% AP)</number> magic damage per detik</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Damage Per Detik",
+                    "text": "16/28/40/52/64"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Biaya Mana",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Slow",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Durasi Root maksimum",
+                    "text": "1.6/1.75/1.9/2.05/2.2"
+                }
+            ],
+            "values": {
+                "AreaAPRatio": [
+                    0.08
+                ],
+                "AreaSlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AreaSlowDuration": [
+                    0.25
+                ],
+                "AreaTicksPerSecond": [
+                    8
+                ],
+                "BaseAreaDamage": [
+                    16,
+                    28,
+                    40,
+                    52,
+                    64
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DoTDuration": [
+                    0.5
+                ],
+                "MaxAreaRadius": [
+                    230
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RootDurationMax": [
+                    1.6,
+                    1.75,
+                    1.9,
+                    2.05,
+                    2.2
+                ],
+                "RootDurationMin": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "TimeToMaxRadius": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AreaDamagePerSecond": {
+                    "text": "16/28/40/52/64 (+8% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                28,
+                                40,
+                                52,
+                                64
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% AP",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "60/105/150/195/240 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MinionModTooltip": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MelE",
+                    "speed": 1100,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MelR",
+            "name": "Golden Eclipse",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Mel menyerang semua musuh yang ditandai dengan Overwhelm tanpa memandang jarak mereka darinya, menghasilkan damage tambahan untuk tiap stack Overwhelm.\nTingkat Golden Eclipse meningkatkan damage Overwhelm.",
+            "description": "Pasif: Damage Overwhelm meningkat menjadi 60/70/80 (+10% AP) magic damage plus 3/4/5 (+0.75% AP) magic damage per stack.\nAktif: Mel melepaskan kekuatannya pada semua musuh yang terkena Overwhelm, menghasilkan 125/200/275 (+30% AP) magic damage dan 4/7/10 (+4% AP) magic damage per stack Overwhelm .\nHanya dapat di-cast saat champion musuh terkena Overwhelm.",
+            "markup": "<spellPassive>Pasif</spellPassive>: Damage <keywordMajor>Overwhelm</keywordMajor> meningkat menjadi <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% AP)</number> magic damage plus <number of=\"PassiveStackDamage\">3/4/5 (+0.75% AP)</number> magic damage per stack</magicDamage>.<br><br><spellActive>Aktif</spellActive>: Mel melepaskan kekuatannya pada semua musuh yang terkena <keywordMajor>Overwhelm</keywordMajor>, menghasilkan <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% AP)</number> magic damage dan <number of=\"UltStackDamage\">4/7/10 (+4% AP)</number> magic damage per stack <keywordMajor>Overwhelm</keywordMajor> </magicDamage>.<br><br><rules>Hanya dapat di-cast saat champion musuh terkena <keywordMajor>Overwhelm</keywordMajor>.</rules>",
+            "levelUp": [
+                {
+                    "name": "Damage Flat Golden Eclipse",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Damage Stack Golden Eclipse",
+                    "text": "4/7/10"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Damage Flat Overwhelm",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Damage Stack Overwhelm",
+                    "text": "3/4/5"
+                }
+            ],
+            "values": {
+                "BasePassiveFlatDamage": [
+                    60,
+                    70,
+                    80
+                ],
+                "BasePassiveStackDamage": [
+                    3,
+                    4,
+                    5
+                ],
+                "BaseUltFlatDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseUltStackDamage": [
+                    4,
+                    7,
+                    10
+                ],
+                "DisintegrateDelay": [
+                    0.9
+                ],
+                "FlatMinionMod": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% AP",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "UltFlatDamage": {
+                    "text": "125/200/275 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "UltStackDamage": {
+                    "text": "4/7/10 (+4% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePassiveStackDamage": [
+                            5,
+                            6,
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% AP",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Damage Overwhelm meningkat menjadi 60/70/80 (+10% AP) magic damage plus 5/6/7 (+0.75% AP) magic damage per stack.\nAktif: Mel melepaskan kekuatannya pada semua musuh yang terkena Overwhelm, menghasilkan 125/200/275 (+30% AP) magic damage dan 4/7/10 (+4% AP) magic damage per stack Overwhelm .\nHanya dapat di-cast saat champion musuh terkena Overwhelm.",
+                    "markup": "<spellPassive>Pasif</spellPassive>: Damage <keywordMajor>Overwhelm</keywordMajor> meningkat menjadi <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% AP)</number> magic damage plus <number of=\"PassiveStackDamage\">5/6/7 (+0.75% AP)</number> magic damage per stack</magicDamage>.<br><br><spellActive>Aktif</spellActive>: Mel melepaskan kekuatannya pada semua musuh yang terkena <keywordMajor>Overwhelm</keywordMajor>, menghasilkan <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% AP)</number> magic damage dan <number of=\"UltStackDamage\">4/7/10 (+4% AP)</number> magic damage per stack <keywordMajor>Overwhelm</keywordMajor> </magicDamage>.<br><br><rules>Hanya dapat di-cast saat champion musuh terkena <keywordMajor>Overwhelm</keywordMajor>.</rules>"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Long Range",
+        "AoE"
+    ],
+    "since": "15.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01048
+        }
+    ],
+    "attack": {
+        "castTime": 0.2496,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MelBasicAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MelCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

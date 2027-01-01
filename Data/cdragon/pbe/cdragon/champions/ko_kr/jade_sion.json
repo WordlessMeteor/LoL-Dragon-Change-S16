@@ -1,0 +1,578 @@
+{
+    "id": 60014,
+    "alias": "Jade_Sion",
+    "name": "사이온",
+    "title": "언데드 챔피언",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60014.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 58.7075,
+        "attackDamagePerLevel": 3.1875,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.63,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 507,
+        "healthPerLevel": 104,
+        "healthRegen": 1.77,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SionPassive",
+            "name": "무감각",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_feelnopain.png",
+            "ranks": 1,
+            "summary": "사이온은 기본 공격으로 받는 피해를 일정 확률로 무시합니다.",
+            "description": "사이온이 기본 공격으로 받는 피해가 40%의 확률로 30/40/50 (레벨 1/7/13)만큼 감소합니다.",
+            "markup": "사이온이 <physicalDamage>기본 공격으로 받는 피해</physicalDamage>가 <number of=\"PassiveBlockChance\" unit=\"%\">40%</number>의 확률로 <number of=\"{6c3efacf}\">30/40/50 (레벨 1/7/13)</number>만큼 감소합니다.",
+            "values": {
+                "PassiveBlockChance": [
+                    40
+                ]
+            },
+            "formulas": {
+                "{6c3efacf}": {
+                    "text": "30/40/50 (레벨 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SionQ",
+            "name": "무시무시한 응시",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_crypticgaze.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                550
+            ],
+            "summary": "사이온의 시선이 지정한 적을 공포에 빠뜨려 피해를 입히고 기절시킵니다.",
+            "description": "사이온이 지정한 적을 무시무시하게 노려봐, 70/125/180/240/300 (+90% 주문력)의 마법 피해를 입히고 1.5초 동안 기절시킵니다.",
+            "markup": "사이온이 지정한 적을 무시무시하게 노려봐, <magicDamage><number of=\"TotalDamage\">70/125/180/240/300 (+90% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"StunDuration\">1.5</number>초 동안 <status>기절</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/125/180/240/300"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    125,
+                    180,
+                    240,
+                    300
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/125/180/240/300 (+90% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                125,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SionQ",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SionW",
+            "name": "죽음의 포옹",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_deathscaress.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 마나",
+            "range": [
+                100
+            ],
+            "summary": "사이온이 피해를 흡수하는 보호막으로 자신을 감쌉니다. 보호막은 파괴되지 않으면 폭발하여 주변 적에게 피해를 입힙니다. 재사용하면 보호막을 일찍 폭발시킬 수 있습니다.",
+            "description": "사이온이 100/150/200/250/300 (+90% 주문력)의 피해를 흡수하는 보호막으로 자신을 감쌉니다. 보호막은 10초가 지날 때까지 파괴되지 않으면 폭발하여 주변 적에게 100/150/200/250/300 (+90% 주문력)의 마법 피해를 입힙니다.\n4초 후에 재사용하면 보호막을 직접 폭파할 수 있습니다.",
+            "markup": "사이온이 <shield><number of=\"TotalShield\">100/150/200/250/300 (+90% 주문력)</number>의 피해</shield>를 흡수하는 보호막으로 자신을 감쌉니다. 보호막은 <number of=\"ShieldDuration\">10</number>초가 지날 때까지 파괴되지 않으면 폭발하여 주변 적에게 <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><number of=\"RecastDelay\">4</number>초 후에 <recast>재사용</recast>하면 보호막을 직접 폭파할 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "보호막 흡수량",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Damage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "RecastDelay": [
+                    4
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/150/200/250/300 (+90% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SionE",
+            "name": "격분",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_spiritrage.png",
+            "ranks": 5,
+            "costText": "기본 공격당 체력 6/8/10/12/14 소모",
+            "summary": "활성화 시 사이온의 공격력이 증가하고, 기본 공격을 가할 때마다 체력을 소모합니다. 또한 유닛을 처치할 때마다 최대 체력이 영구적으로 증가합니다.",
+            "description": "활성화/비활성화: 사이온의 공격력이 25/35/45/55/65만큼 증가하고, 적을 처치할 때마다 영구적으로 1/1.5/2/2.5/3의 최대 체력을 얻습니다. 챔피언과 대형 미니언, 대형 몬스터에 대해서는 두 배의 효과가 적용됩니다.\n체력 획득량: 총 @f1@",
+            "markup": "<toggle>활성화/비활성화: </toggle>사이온의 <physicalDamage>공격력</physicalDamage>이 <number of=\"BonusDamage\">25/35/45/55/65</number>만큼 증가하고, 적을 처치할 때마다 영구적으로 <scaleHealth><number of=\"HPGainReduced\">1/1.5/2/2.5/3</number>의 최대 체력</scaleHealth>을 얻습니다. 챔피언과 대형 미니언, 대형 몬스터에 대해서는 두 배의 효과가 적용됩니다.<br><br><scaleHealth>체력 획득량: 총 @f1@</scaleHealth>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "처치당 체력",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "체력 소모량",
+                    "text": "6/8/10/12/14"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "HPGainBase": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "HPGainReduced": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "HealthCost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ]
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SionR",
+            "name": "피의 향연",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_cannibalism.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                100
+            ],
+            "summary": "사이온이 기본 공격을 가할 때마다 적의 생명력을 일부 흡수해, 자신과 주변 아군의 체력을 회복시킵니다. 또한 피와 살점의 냄새가 투지를 일깨워, 사이온의 공격 속도가 증가합니다.",
+            "description": "사이온이 20초 동안 50/75/100%의 생명력 흡수와 50%의 공격 속도를 얻습니다. 또한 기본 공격으로 입힌 피해의 25/37.5/50%만큼 주변 아군의 체력을 회복시킵니다.",
+            "markup": "사이온이 <number of=\"BuffDuration\">20</number>초 동안 <lifeSteal><number of=\"LifestealPercent\" times=\"100\" unit=\"%\">50/75/100%</number>의 생명력 흡수</lifeSteal>와 <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">50%</number>의 공격 속도</attackSpeed>를 얻습니다. 또한 기본 공격으로 입힌 피해의 <number of=\"HealPercent\" times=\"100\" unit=\"%\">25/37.5/50%</number>만큼 주변 아군의 <healing>체력을 회복</healing>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "아군 체력 회복량",
+                    "text": "25/37.5/50%"
+                },
+                {
+                    "name": "생명력 흡수",
+                    "text": "50/75/100%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    20
+                ],
+                "HealPercent": [
+                    0.25,
+                    0.375,
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.5,
+                    0.75,
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "내구성",
+        "군중 제어"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SionBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SionCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower2",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

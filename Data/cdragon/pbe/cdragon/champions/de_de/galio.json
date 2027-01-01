@@ -1,0 +1,1084 @@
+{
+    "id": 3,
+    "alias": "Galio",
+    "name": "Galio",
+    "title": "der Koloss",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/3.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 126,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 40,
+        "manaRegen": 1.9,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GalioPassive",
+            "name": "Demolierender Koloss",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_passive.png",
+            "ranks": 1,
+            "summary": "Alle paar Sekunden verursacht Galios nächster normaler Angriff zusätzlichen magischen Flächenschaden.",
+            "description": "Galios Angriffe haben erhöhtes Angriffstempo und fügen umstehenden Gegnern 15–115 (Stufe 1–18) (+100% AD) (+40% AP) (+60% zusätzliche Magieresistenz) magischen Schaden zu.\nDie Abklingzeit dieses Effekts wird um 3 Sekunden verkürzt, wenn Galio einen gegnerischen Champion oder ein episches Monster mit einer Fähigkeit trifft (einmal pro Ausführung).",
+            "markup": "Galios Angriffe haben erhöhtes Angriffstempo und fügen umstehenden Gegnern <magicDamage><number of=\"TotalDamage\">15–115 (Stufe 1–18) (+100% AD) (+40% AP) (+60% zusätzliche Magieresistenz)</number> magischen Schaden</magicDamage> zu. <br><br>Die Abklingzeit dieses Effekts wird um <number of=\"ChargeRatePerHit\">3</number> Sekunden verkürzt, wenn Galio einen gegnerischen Champion oder ein episches Monster mit einer Fähigkeit trifft (einmal pro Ausführung).",
+            "values": {
+                "ChargeRatePerHit": [
+                    3
+                ],
+                "PassiveCooldown": [
+                    5
+                ]
+            },
+            "formulas": {
+                "PassiveCooldownModified": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "15–115 (Stufe 1–18) (+100% AD) (+40% AP) (+60% zusätzliche Magieresistenz)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                20.8824,
+                                26.7647,
+                                32.6471,
+                                38.5294,
+                                44.4118,
+                                50.2941,
+                                56.1765,
+                                62.0588,
+                                67.9412,
+                                73.8235,
+                                79.7059,
+                                85.5882,
+                                91.4706,
+                                97.3529,
+                                103.235,
+                                109.118,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "60% zusätzliche Magieresistenz",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GalioQ",
+            "name": "Winde des Krieges",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Galio schickt 2 Windstöße los, die aufeinandertreffen und sich zu einem gewaltigen Tornado vereinigen, der Schaden über Zeit verursacht.",
+            "description": "Galio feuert zwei Windstöße ab, die jeweils 70/105/140/175/210 (+70% AP) magischen Schaden verursachen. Sobald die Windstöße aufeinandertreffen, vereinigen sie sich zu einem Tornado, der über 2 Sekunden hinweg magischen Schaden in Höhe von 8% (+4% / 100 AP) des maximalen Lebens verursacht.",
+            "details": "Der prozentuale Schaden abhängig vom Leben ist gegen Dschungelmonster auf 200 Schaden begrenzt.",
+            "markup": "Galio feuert zwei Windstöße ab, die jeweils <magicDamage><number of=\"QMissileDamage\">70/105/140/175/210 (+70% AP)</number> magischen Schaden</magicDamage> verursachen. Sobald die Windstöße aufeinandertreffen, vereinigen sie sich zu einem Tornado, der über <number of=\"SuperQDuration\">2</number> Sekunden hinweg <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"PercentSuperQDamageTT\" unit=\"%\">8% (+4% / 100 AP)</number> des maximalen Lebens verursacht.",
+            "levelUp": [
+                {
+                    "name": "Windstoßschaden",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "SuperQBasePercentage": [
+                    2
+                ],
+                "SuperQDuration": [
+                    2
+                ],
+                "SuperQMonsterMaxDamage": [
+                    50
+                ],
+                "TornadoTicks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PercentSuperQDamageTT": {
+                    "text": "8 (+4% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "QMissileDamage": {
+                    "text": "70/105/140/175/210 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "SuperQMonsterMaxDamageTotal": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "{85f4c0e9}": {
+                    "text": "2 (+1% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% AP",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GalioQMissile",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQMissileR",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQSuper",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 2.1,
+                    "castRange": [
+                        120
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GalioW",
+            "name": "Schild von Durand",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                275
+            ],
+            "summary": "Galio lädt eine defensive Haltung auf und bewegt sich langsamer. Entlädt Galio die aufgeladene Energie, verspottet er nahe Gegner und fügt ihnen Schaden zu.",
+            "description": "Passiv: Wenn Galio 12/11/8 (Stufe 1/6/11) Sekunden lang keinen Schaden erleidet, erhält er einen Magieschild in Höhe von 8/11/14/17/20% maximales Leben.\nAufladungsbeginn: Galio verringert erlittenen magischen Schaden um 25/30/35/40/45% (+4% / 100 AP) (+1% / 100 zusätzliches Leben) (+8% / 100 zusätzliche Magieresistenz) und erlittenen normalen Schaden um 12.5/15/17.5/20/22.5% (+2% / 100 AP) (+0.5% / 100 zusätzliches Leben) (+4% / 100 zusätzliche Magieresistenz). Außerdem verlangsamt er sich selbst um 15%.\nAktivierung: Galio verspottet gegnerische Champions für 0.5 bis 1.5 Sekunden, fügt ihnen 20/30/40/50/60 (+30% AP) bis 60/90/120/150/180 (+90% AP) magischen Schaden zu und erneuert die Schadensverringerung für 2 Sekunden. Dauer, Schaden und Reichweite der Verspottung erhöhen sich mit der Aufladungsdauer.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Wenn Galio <number of=\"PassiveShieldOOCTimer\">12/11/8 (Stufe 1/6/11)</number> Sekunden lang keinen Schaden erleidet, erhält er einen <shield>Magieschild in Höhe von <number of=\"TotalPassiveShield\">8/11/14/17/20% maximales Leben</number></shield>.<br><br><charge>Aufladungsbeginn:</charge> Galio verringert erlittenen magischen Schaden um <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 AP) (+1% / 100 zusätzliches Leben) (+8% / 100 zusätzliche Magieresistenz)</number> und erlittenen normalen Schaden um <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 AP) (+0.5% / 100 zusätzliches Leben) (+4% / 100 zusätzliche Magieresistenz)</number>. Außerdem <status>verlangsamt</status> er sich selbst um <number of=\"SelfSlowPercent\" unit=\"%\">15%</number>.<br><br><release>Aktivierung:</release> Galio <status>verspottet</status> gegnerische Champions für <number of=\"CCDurationMin\">0.5</number> bis <number of=\"CCDurationMax\">1.5</number> Sekunden, fügt ihnen <magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% AP)</number></magicDamage> bis <magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% AP)</number> magischen Schaden</magicDamage> zu und erneuert die Schadensverringerung für <number of=\"DRLingerDuration\">2</number> Sekunden. Dauer, Schaden und Reichweite der Verspottung erhöhen sich mit der Aufladungsdauer.",
+            "levelUp": [
+                {
+                    "name": "Schildlebensrate",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Schadensverringerung (magischer Schaden)",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Schadensverringerung (normaler Schaden)",
+                    "text": "12.5/15/17.5/20/22.5%"
+                },
+                {
+                    "name": "Maximaler Schaden",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.0004
+                ],
+                "CCDurationMax": [
+                    1.5
+                ],
+                "CCDurationMin": [
+                    0.5
+                ],
+                "DRLingerDuration": [
+                    2
+                ],
+                "DamageReductionBase": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "HpRatio": [
+                    0.0001
+                ],
+                "MRRatio": [
+                    0.0008
+                ],
+                "MaxChargeDuration": [
+                    2
+                ],
+                "MaximumWBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MinimumWBaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "PassiveShieldHealthRatio": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "PhysicalDRPercent": [
+                    0.5
+                ],
+                "SelfSlowPercent": [
+                    15
+                ]
+            },
+            "formulas": {
+                "MagicDamageReduction": {
+                    "text": "25/30/35/40/45% (+4% / 100 AP) (+1% / 100 zusätzliches Leben) (+8% / 100 zusätzliche Magieresistenz)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 AP",
+                            "values": [
+                                0.0004
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% / 100 zusätzliches Leben",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "8% / 100 zusätzliche Magieresistenz",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "MaxTotalDamage": {
+                    "text": "60/90/120/150/180 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinTotalDamage": {
+                    "text": "20/30/40/50/60 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveShieldOOCTimer": {
+                    "text": "12/11/8 (Stufe 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamageReduction": {
+                    "text": "12.5/15/17.5/20/22.5% (+2% / 100 AP) (+0.5% / 100 zusätzliches Leben) (+4% / 100 zusätzliche Magieresistenz)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2,
+                                0.225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 AP",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 zusätzliches Leben",
+                            "values": [
+                                5e-05
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "4% / 100 zusätzliche Magieresistenz",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassiveShield": {
+                    "text": "8/11/14/17/20% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8/11/14/17/20% maximales Leben",
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{7a7521c1}": {
+                    "text": "2500/3000/3500/4000/4500% (+400% / 100 AP) (+100% / 100 zusätzliches Leben) (+800% / 100 zusätzliche Magieresistenz)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "400% / 100 AP",
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "100% / 100 zusätzliches Leben",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "800% / 100 zusätzliche Magieresistenz",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{c9a870dd}": {
+                    "text": "1250/1500/1750/2000/2250% (+200% / 100 AP) (+50% / 100 zusätzliches Leben) (+400% / 100 zusätzliche Magieresistenz)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                12.5,
+                                15,
+                                17.5,
+                                20,
+                                22.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% / 100 AP",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "50% / 100 zusätzliches Leben",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "400% / 100 zusätzliche Magieresistenz",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDurationMax": [
+                            1
+                        ],
+                        "PassiveShieldHealthRatio": [
+                            0.06,
+                            0.07,
+                            0.08,
+                            0.09,
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalPassiveShield": {
+                            "text": "6/7/8/9/10% maximales Leben",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "6/7/8/9/10% maximales Leben",
+                                    "values": [
+                                        0.06,
+                                        0.07,
+                                        0.08,
+                                        0.09,
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Wenn Galio 12/11/8 (Stufe 1/6/11) Sekunden lang keinen Schaden erleidet, erhält er einen Magieschild in Höhe von 6/7/8/9/10% maximales Leben.\nAufladungsbeginn: Galio verringert erlittenen magischen Schaden um 25/30/35/40/45% (+4% / 100 AP) (+1% / 100 zusätzliches Leben) (+8% / 100 zusätzliche Magieresistenz) und erlittenen normalen Schaden um 12.5/15/17.5/20/22.5% (+2% / 100 AP) (+0.5% / 100 zusätzliches Leben) (+4% / 100 zusätzliche Magieresistenz). Außerdem verlangsamt er sich selbst um 15%.\nAktivierung: Galio verspottet gegnerische Champions für 0.5 bis 1 Sekunden, fügt ihnen 20/30/40/50/60 (+30% AP) bis 60/90/120/150/180 (+90% AP) magischen Schaden zu und erneuert die Schadensverringerung für 2 Sekunden. Dauer, Schaden und Reichweite der Verspottung erhöhen sich mit der Aufladungsdauer.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Wenn Galio <number of=\"PassiveShieldOOCTimer\">12/11/8 (Stufe 1/6/11)</number> Sekunden lang keinen Schaden erleidet, erhält er einen <shield>Magieschild in Höhe von <number of=\"TotalPassiveShield\">6/7/8/9/10% maximales Leben</number></shield>.<br><br><charge>Aufladungsbeginn:</charge> Galio verringert erlittenen magischen Schaden um <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 AP) (+1% / 100 zusätzliches Leben) (+8% / 100 zusätzliche Magieresistenz)</number> und erlittenen normalen Schaden um <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 AP) (+0.5% / 100 zusätzliches Leben) (+4% / 100 zusätzliche Magieresistenz)</number>. Außerdem <status>verlangsamt</status> er sich selbst um <number of=\"SelfSlowPercent\" unit=\"%\">15%</number>.<br><br><release>Aktivierung:</release> Galio <status>verspottet</status> gegnerische Champions für <number of=\"CCDurationMin\">0.5</number> bis <number of=\"CCDurationMax\">1</number> Sekunden, fügt ihnen <magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% AP)</number></magicDamage> bis <magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% AP)</number> magischen Schaden</magicDamage> zu und erneuert die Schadensverringerung für <number of=\"DRLingerDuration\">2</number> Sekunden. Dauer, Schaden und Reichweite der Verspottung erhöhen sich mit der Aufladungsdauer."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                275
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GalioE",
+            "name": "Durchschlagende Gerechtigkeit",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Galio macht einen kleinen Schritt zurück, um dann anzugreifen und den ersten gegnerischen Champion, den er trifft, in die Luft zu schleudern.",
+            "description": "Galio springt mit einem mächtigen Hieb nach vorne, wodurch der erste getroffene Champion 0.75 Sekunden lang hochgeschleudert wird und 100/135/170/205/240 (+100% AP) magischen Schaden erleidet. Andere Gegner, die im Weg stehen, erleiden 80/108/136/164/192 (+80% AP) magischen Schaden.\nGalio bleibt stehen, wenn er Terrain trifft.",
+            "markup": "Galio springt mit einem mächtigen Hieb nach vorne, wodurch der erste getroffene Champion <number of=\"KnockupDuration\">0.75</number> Sekunden lang <status>hochgeschleudert</status> wird und <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+100% AP)</number> magischen Schaden</magicDamage> erleidet. Andere Gegner, die im Weg stehen, erleiden <magicDamage><number of=\"PVEDamage\">80/108/136/164/192 (+80% AP)</number> magischen Schaden</magicDamage>.<br><br>Galio bleibt stehen, wenn er Terrain trifft.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "MinRange": [
+                    250
+                ]
+            },
+            "formulas": {
+                "PVEDamage": {
+                    "text": "80/108/136/164/192 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                108,
+                                136,
+                                164,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GalioR",
+            "name": "Heldenhafter Auftritt",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "Galio wählt die Position eines verbündeten Champions als Landeplatz aus und gewährt allen Verbündeten in der Umgebung einen magischen Schild. Nach kurzer Verzögerung schlägt Galio am Zielort ein und schleudert nahe Gegner in die Luft.",
+            "description": "Galio wählt die Position eines verbündeten Champions als Landeplatz aus und gewährt allen verbündeten Champions im Wirkbereich 5 Sekunden lang den passiven Schild seines Schilds von Durand. Dann fliegt Galio zu seinem Zielort.\nWenn Galio landet, schleudert er Einheiten 0.75 Sekunden lang hoch und verursacht 150/250/350 (+70% AP) (+100% zusätzliche Magieresistenz) magischen Schaden.",
+            "markup": "Galio wählt die Position eines verbündeten Champions als Landeplatz aus und gewährt allen verbündeten Champions im Wirkbereich <number of=\"TemporaryWShieldDuration\">5</number> Sekunden lang den passiven <shield>Schild</shield> seines <spellName>Schilds von Durand</spellName>. Dann fliegt Galio zu seinem Zielort.<br><br>Wenn Galio landet, <status>schleudert</status> er Einheiten <number of=\"StunDurationOuter\">0.75</number> Sekunden lang hoch und verursacht <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% AP) (+100% zusätzliche Magieresistenz)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Reichweite",
+                    "text": "4000/4750/5500"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "180/160/140"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDurationOuter": [
+                    0.75
+                ],
+                "TemporaryWShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% AP) (+100% zusätzliche Magieresistenz)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "100% zusätzliche Magieresistenz",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            300,
+                            450
+                        ],
+                        "StunDurationOuter": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/300/450 (+70% AP) (+100% zusätzliche Magieresistenz)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        300,
+                                        450
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "100% zusätzliche Magieresistenz",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Galio wählt die Position eines verbündeten Champions als Landeplatz aus und gewährt allen verbündeten Champions im Wirkbereich 5 Sekunden lang den passiven Schild seines Schilds von Durand. Dann fliegt Galio zu seinem Zielort.\nWenn Galio landet, schleudert er Einheiten 1 Sekunden lang hoch und verursacht 150/300/450 (+70% AP) (+100% zusätzliche Magieresistenz) magischen Schaden.",
+                    "markup": "Galio wählt die Position eines verbündeten Champions als Landeplatz aus und gewährt allen verbündeten Champions im Wirkbereich <number of=\"TemporaryWShieldDuration\">5</number> Sekunden lang den passiven <shield>Schild</shield> seines <spellName>Schilds von Durand</spellName>. Dann fliegt Galio zu seinem Zielort.<br><br>Wenn Galio landet, <status>schleudert</status> er Einheiten <number of=\"StunDurationOuter\">1</number> Sekunden lang hoch und verursacht <magicDamage><number of=\"TotalDamage\">150/300/450 (+70% AP) (+100% zusätzliche Magieresistenz)</number> magischen Schaden</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.75
+            ],
+            "castRange": [
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Kampfzauberer",
+        "Massenkontrolle"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02274
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

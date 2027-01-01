@@ -1,0 +1,926 @@
+{
+    "id": 31,
+    "alias": "Chogath",
+    "name": "Cho'Gath",
+    "title": "der Schrecken der Leere",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/31.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.44,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 644,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 270,
+        "manaPerLevel": 60,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Carnivore",
+            "name": "Fleischfresser",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_tailspike.png",
+            "ranks": 1,
+            "summary": "Wenn Cho'Gath eine Einheit tötet, erhält er Leben und Mana zurück.",
+            "description": "Das Töten eines Gegners stellt 18–52 (Stufe 1–18) Leben und 4.72–9.48 (Stufe 1–18) Mana wieder her.",
+            "markup": "Das Töten eines Gegners stellt <scaleLevel><number of=\"ChogathCarnivoreHeal\">18–52 (Stufe 1–18)</number></scaleLevel> Leben und <scaleLevel><number of=\"ChogathCarnivoreMana\">4.72–9.48 (Stufe 1–18)</number></scaleLevel> Mana wieder her.",
+            "formulas": {
+                "ChogathCarnivoreHeal": {
+                    "text": "18–52 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40,
+                                42,
+                                44,
+                                46,
+                                48,
+                                50,
+                                52
+                            ]
+                        }
+                    ]
+                },
+                "ChogathCarnivoreMana": {
+                    "text": "4.72–9.48 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4.72,
+                                5,
+                                5.28,
+                                5.56,
+                                5.84,
+                                6.12,
+                                6.4,
+                                6.68,
+                                6.96,
+                                7.24,
+                                7.52,
+                                7.8,
+                                8.08,
+                                8.36,
+                                8.64,
+                                8.92,
+                                9.2,
+                                9.48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Rupture",
+            "name": "Riss",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_spikeslam.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Reißt den Boden am Zielort auf, schleudert gegnerische Einheiten in die Luft, fügt ihnen Schaden zu und verlangsamt sie.",
+            "description": "Cho'Gath lässt den Boden aufbrechen, schleudert Gegner 1 Sekunde lang in die Luft, verursacht 80/135/190/245/300 (+100% AP) magischen Schaden und verlangsamt sie 1.5 Sekunden lang um 60%.",
+            "markup": "Cho'Gath lässt den Boden aufbrechen, <status>schleudert</status> Gegner 1 Sekunde lang in die Luft, verursacht <magicDamage><number of=\"TotalDamageTooltip\">80/135/190/245/300 (+100% AP)</number> magischen Schaden</magicDamage> und <status>verlangsamt</status> sie 1.5 Sekunden lang um 60%.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/135/190/245/300 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340
+                        ],
+                        "SlowAmountPercentage": [
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "100/160/220/280/340 (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cho'Gath lässt den Boden aufbrechen, schleudert Gegner 1 Sekunde lang in die Luft, verursacht 100/160/220/280/340 (+100% AP) magischen Schaden und verlangsamt sie 1.5 Sekunden lang um 60%.",
+                    "markup": "Cho'Gath lässt den Boden aufbrechen, <status>schleudert</status> Gegner 1 Sekunde lang in die Luft, verursacht <magicDamage><number of=\"TotalDamageTooltip\">100/160/220/280/340 (+100% AP)</number> magischen Schaden</magicDamage> und <status>verlangsamt</status> sie 1.5 Sekunden lang um 60%."
+                }
+            },
+            "castTime": 0.672,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FeralScream",
+            "name": "Wilder Schrei",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feralscream.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Cho'Gath stößt einen schrecklichen Schrei aus, der in einem Kegel magischen Schaden verursacht und Gegner für einige Sekunden verstummen lässt.",
+            "description": "Cho'Gath brüllt, lässt Gegner 1.6/1.7/1.8/1.9/2 Sekunden lang verstummen und verursacht 80/130/180/230/280 (+70% AP) magischen Schaden.",
+            "markup": "Cho'Gath brüllt, lässt Gegner 1.6/1.7/1.8/1.9/2 Sekunden lang <status>verstummen</status> und verursacht <magicDamage><number of=\"TotalDamageTooltip\">80/130/180/230/280 (+70% AP)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Verstummungsdauer",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/130/180/230/280 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.64166665,
+            "castRange": [
+                300
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VorpalSpikes",
+            "name": "Dornentod",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_chitinousexoplates.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "recharge": [
+                6
+            ],
+            "range": [
+                40
+            ],
+            "summary": "Cho'Gaths Angriffe setzen tödliche Dornen frei, die allen gegnerischen Einheiten vor ihm Schaden zufügen und sie verlangsamen.",
+            "description": "Cho'Gaths nächste 3 normale Angriffe feuern Dornen ab, die magischen Schaden in Höhe von 30/50/70/90/110 (+30% AP) plus 2.5/2.85/3.2/3.55/3.9% (+0.5% pro Steigerung) des maximalen Lebens des Ziels verursachen und um 30/35/40/45/50% verlangsamen. Die Verlangsamung fällt über 1.5 Sekunden ab.",
+            "details": "Steigerungen von Fraß erhöhen die Breite der Dornen und den maximalen Lebensschaden um 0.5% pro Steigerung.\nDer prozentuale Lebensschaden gegen Monster wird durch 80/110/140/170/200 ersetzt.",
+            "markup": "Cho'Gaths nächste 3 normale Angriffe feuern Dornen ab, die <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"FlatDamageCalc\">30/50/70/90/110 (+30% AP)</number> plus <number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5% pro Steigerung)</number> des maximalen Lebens des Ziels verursachen und um <number of=\"SlowAmountPercentage\" unit=\"%\">30/35/40/45/50%</number> <status>verlangsamen</status>. Die Verlangsamung fällt über <number of=\"SlowDuration\">1.5</number> Sekunden ab.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Schaden abhängig vom maximalen Leben",
+                    "text": "2.5/2.85/3.2/3.55/3.9%"
+                },
+                {
+                    "name": "Schaden an Monstern",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "FeastStackMultiplier": [
+                    0.5
+                ],
+                "MaximumAttacks": [
+                    3
+                ],
+                "ModifiedMonsterCap": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCap": [
+                    200
+                ],
+                "PercentHealthDamage": [
+                    2.5,
+                    2.85,
+                    3.2,
+                    3.55,
+                    3.9
+                ],
+                "SlowAmountPercentage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "30/50/70/90/110 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthPercentCalc": {
+                    "text": "2.5/2.85/3.2/3.55/3.9% (+0.5% pro Steigerung)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.0285,
+                                0.032,
+                                0.0355,
+                                0.039
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% pro Steigerung",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            32,
+                            44,
+                            56,
+                            68,
+                            80
+                        ],
+                        "SlowAmountPercentage": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "FlatDamageCalc": {
+                            "text": "32/44/56/68/80 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        32,
+                                        44,
+                                        56,
+                                        68,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cho'Gaths nächste 3 normale Angriffe feuern Dornen ab, die magischen Schaden in Höhe von 32/44/56/68/80 (+30% AP) plus 2.5/2.85/3.2/3.55/3.9% (+0.5% pro Steigerung) des maximalen Lebens des Ziels verursachen und um 40/45/50/55/60% verlangsamen. Die Verlangsamung fällt über 1.5 Sekunden ab.",
+                    "markup": "Cho'Gaths nächste 3 normale Angriffe feuern Dornen ab, die <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"FlatDamageCalc\">32/44/56/68/80 (+30% AP)</number> plus <number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5% pro Steigerung)</number> des maximalen Lebens des Ziels verursachen und um <number of=\"SlowAmountPercentage\" unit=\"%\">40/45/50/55/60%</number> <status>verlangsamen</status>. Die Verlangsamung fällt über <number of=\"SlowDuration\">1.5</number> Sekunden ab."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VorpalSpikesMissle",
+                    "speed": 1475,
+                    "width": 170,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle2",
+                    "speed": 1475,
+                    "width": 185,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle3",
+                    "speed": 1475,
+                    "width": 190,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle4",
+                    "speed": 1475,
+                    "width": 205,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle5",
+                    "speed": 1475,
+                    "width": 220,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle6",
+                    "speed": 1475,
+                    "width": 235,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle7",
+                    "speed": 1475,
+                    "width": 250,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                40
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Feast",
+            "name": "Fraß",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feast.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                70,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                175
+            ],
+            "summary": "Verschlingt eine gegnerische Einheit und verursacht hohen absoluten Schaden. Wenn das Ziel getötet wird, wächst Cho'Gath und sein maximales Leben erhöht sich.",
+            "description": "Cho'Gath stürzt sich gefräßig auf einen Gegner. Dabei verursacht er 300/475/650 (+50% AP) (+10% zusätzliches Leben) absoluten Schaden an Champions und 1200 (+50% AP) (+10% zusätzliches Leben) an Vasallen oder Dschungelmonstern. Wenn das Ziel dadurch getötet wird, erhält Cho'Gath eine Steigerung, durch die er größer wird und die ihm 80/120/160 maximales Leben gewährt. Durch Vasallen und nicht-epische Dschungelmonster können maximal 6 Steigerungen erhalten werden.",
+            "details": "Aktuelle Steigerungen durch Vasallen und nicht epische Dschungelmonster: @f3@/6\nCho'Gath erhält zusätzliche Angriffsreichweite und Reichweite für Fraß basierend auf seinen Steigerungen:\n4.7/6.2/7.7 Angriffsreichweite pro Steigerung (maximal 75).\n2.5 Angriffsreichweite pro Steigerung (maximal 25).",
+            "markup": "Cho'Gath stürzt sich gefräßig auf einen Gegner. Dabei verursacht er <trueDamage><number of=\"RDamage\">300/475/650 (+50% AP) (+10% zusätzliches Leben)</number> absoluten Schaden</trueDamage> an Champions und <trueDamage><number of=\"RMonsterDamage\">1200 (+50% AP) (+10% zusätzliches Leben)</number></trueDamage> an Vasallen oder Dschungelmonstern. Wenn das Ziel dadurch getötet wird, erhält Cho'Gath eine Steigerung, durch die er größer wird und die ihm <healing><number of=\"RHealthPerStack\">80/120/160</number> maximales Leben</healing> gewährt. Durch Vasallen und nicht-epische Dschungelmonster können maximal <number of=\"RMinionMaxStacks\">6</number> Steigerungen erhalten werden.",
+            "levelUp": [
+                {
+                    "name": "Schaden an Champions",
+                    "text": "300/475/650"
+                },
+                {
+                    "name": "Leben pro Steigerung",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Angriffsreichweite pro Steigerung",
+                    "text": "4.7/6.2/7.7"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "80/70/60"
+                }
+            ],
+            "values": {
+                "AttackRangePerStack": [
+                    4.7,
+                    6.2,
+                    7.7
+                ],
+                "CastRangePerStack": [
+                    2.5
+                ],
+                "MaxBonusAttackRange": [
+                    75
+                ],
+                "MaxBonusCastRange": [
+                    25
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ],
+                "RBaseMonsterDamage": [
+                    1200
+                ],
+                "RHealthPerStack": [
+                    80,
+                    120,
+                    160
+                ],
+                "RMinionMaxStacks": [
+                    6
+                ],
+                "RStoneplateRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BonusAttackRange": {
+                    "text": "4.7/6.2/7.7 pro Steigerung",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "4.7/6.2/7.7 pro Steigerung",
+                            "values": [
+                                4.7,
+                                6.2,
+                                7.7
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "300/475/650 (+50% AP) (+10% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% zusätzliches Leben",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "RMonsterDamage": {
+                    "text": "1200 (+50% AP) (+10% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% zusätzliches Leben",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9f798bd0}": {
+                    "text": "2.5 pro Steigerung",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2.5 pro Steigerung",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            300,
+                            450,
+                            600
+                        ]
+                    },
+                    "formulas": {
+                        "RDamage": {
+                            "text": "300/450/600 (+50% AP) (+10% zusätzliches Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% zusätzliches Leben",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cho'Gath stürzt sich gefräßig auf einen Gegner. Dabei verursacht er 300/450/600 (+50% AP) (+10% zusätzliches Leben) absoluten Schaden an Champions und 1200 (+50% AP) (+10% zusätzliches Leben) an Vasallen oder Dschungelmonstern. Wenn das Ziel dadurch getötet wird, erhält Cho'Gath eine Steigerung, durch die er größer wird und die ihm 80/120/160 maximales Leben gewährt. Durch Vasallen und nicht-epische Dschungelmonster können maximal 6 Steigerungen erhalten werden.",
+                    "markup": "Cho'Gath stürzt sich gefräßig auf einen Gegner. Dabei verursacht er <trueDamage><number of=\"RDamage\">300/450/600 (+50% AP) (+10% zusätzliches Leben)</number> absoluten Schaden</trueDamage> an Champions und <trueDamage><number of=\"RMonsterDamage\">1200 (+50% AP) (+10% zusätzliches Leben)</number></trueDamage> an Vasallen oder Dschungelmonstern. Wenn das Ziel dadurch getötet wird, erhält Cho'Gath eine Steigerung, durch die er größer wird und die ihm <healing><number of=\"RHealthPerStack\">80/120/160</number> maximales Leben</healing> gewährt. Durch Vasallen und nicht-epische Dschungelmonster können maximal <number of=\"RMinionMaxStacks\">6</number> Steigerungen erhalten werden."
+                }
+            },
+            "live": [
+                "f3"
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                175
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Zäh",
+        "Massenkontrolle"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02524
+        },
+        {
+            "position": "TOP",
+            "share": 0.01427
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ChogathBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "ChogathCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "ChogathBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

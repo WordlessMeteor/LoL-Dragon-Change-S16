@@ -1,0 +1,987 @@
+{
+    "id": 51,
+    "alias": "Caitlyn",
+    "name": "凱特琳",
+    "title": "執法者",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/51.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 650,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 107,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 315,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CaitlynPassive",
+            "name": "爆頭",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynp.png",
+            "ranks": 1,
+            "summary": "每幾次基本攻擊，或攻擊踩到陷阱、被獵網命中的敵人，凱特琳就可以造成爆頭，額外傷害隨暴擊率成長。對踩到陷阱或被獵網命中的敵人，凱特琳的爆頭距離變為兩倍。",
+            "description": "每 5 次普攻，凱特琳會發射一次爆頭。在草叢中用普攻累積爆頭次數時會被計算為 2 次。\n爆頭造成額外 60/70/80% (等級 1/7/13) 物理攻擊 (+80% 物理攻擊 × 暴擊率) 物理傷害。她對被九零式獵網與捕獲陷阱影響的敵人擁有兩倍攻擊距離。爆頭對被捕獲陷阱命中的敵人額外再造成 35/80/125/170/215 (+30% 額外物理攻擊) 物理傷害。",
+            "details": "爆頭傷害隨等級、暴擊率和暴擊傷害而成長。\n爆頭對非英雄單位造成額外 50/40/30% (等級 1/7/13) 物理攻擊 物理傷害。\n對踩中陷阱的目標的額外傷害隨捕獲陷阱技能等級而提升。",
+            "markup": "每 <number of=\"AttacksPerHeadshot\">5</number> 次普攻，凱特琳會發射一次<keywordMajor>爆頭</keywordMajor>。在草叢中用普攻累積<keywordMajor>爆頭</keywordMajor>次數時會被計算為 <number of=\"BrushAttackTotal\">2</number> 次。<br><br><keywordMajor>爆頭</keywordMajor>造成額外 <physicalDamage><number of=\"HeadShotBonusDamage\">60/70/80% (等級 1/7/13) 物理攻擊 (+80% 物理攻擊 × 暴擊率)</number> 物理傷害</physicalDamage>。她對被<spellName>九零式獵網</spellName>與<spellName>捕獲陷阱</spellName>影響的敵人擁有兩倍攻擊距離。<keywordMajor>爆頭</keywordMajor>對被<spellName>捕獲陷阱</spellName>命中的敵人額外再造成 <physicalDamage><number of=\"CaitlynW:HeadShotBonusDamage\">35/80/125/170/215 (+30% 額外物理攻擊)</number> 物理傷害</physicalDamage>。",
+            "values": {
+                "AttacksPerHeadshot": [
+                    5
+                ],
+                "BrushStackBonus": [
+                    1
+                ],
+                "CriticalStrikeScaling": [
+                    0.8
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "CaitlynW:HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 額外物理攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotBonusDamage": {
+                    "text": "60/70/80% (等級 1/7/13) 物理攻擊 (+80% 物理攻擊 × 暴擊率)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/70/80% (等級 1/7/13) 物理攻擊",
+                            "levels": [
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% 物理攻擊 × 暴擊率",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% 物理攻擊 × 暴擊率",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotMinionBonusDamage": {
+                    "text": "50/40/30% (等級 1/7/13) 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/40/30% (等級 1/7/13) 物理攻擊",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{42962485}": {
+                    "text": "110% 物理攻擊 (+80% 物理攻擊 × 暴擊率)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110% 物理攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% 物理攻擊 × 暴擊率",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% 物理攻擊 × 暴擊率",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "CaitlynPassiveMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "CaitlynQ",
+            "name": "鎮暴射擊",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 魔力",
+            "range": [
+                1250
+            ],
+            "summary": "凱特琳瞄準後 1 秒發射穿透性射擊，造成物理傷害。（穿透後傷害衰減)。",
+            "description": "凱特琳瞄準後發射狹窄的穿透性射擊，造成 50/95/140/185/230 (+125/145/165/185/205% 物理攻擊) 物理傷害。在子彈命中首個單位後，子彈將展開，造成 30/57/84/111/138 (+75/87/99/111/123% 物理攻擊) 物理傷害。被 捕獲陷阱 揭露的敵人總會受到全額傷害。",
+            "markup": "凱特琳瞄準後發射狹窄的穿透性射擊，造成 <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/145/165/185/205% 物理攻擊)</number> 物理傷害</physicalDamage>。在子彈命中首個單位後，子彈將展開，造成 <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/87/99/111/123% 物理攻擊)</number> 物理傷害</physicalDamage>。<spellName>被 捕獲陷阱</spellName> 揭露的敵人總會受到全額傷害。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "50/95/140/185/230"
+                },
+                {
+                    "name": "總物理攻擊係數",
+                    "text": "125/145/165/185/205%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    95,
+                    140,
+                    185,
+                    230
+                ],
+                "SecondaryMult": [
+                    0.6
+                ],
+                "tADRatio": [
+                    1.25,
+                    1.45,
+                    1.65,
+                    1.85,
+                    2.05
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/95/140/185/230 (+125/145/165/185/205% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                95,
+                                140,
+                                185,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "125/145/165/185/205% 物理攻擊",
+                            "values": [
+                                1.25,
+                                1.45,
+                                1.65,
+                                1.85,
+                                2.05
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "30/57/84/111/138 (+75/87/99/111/123% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                57,
+                                84,
+                                111,
+                                138
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75/87/99/111/123% 物理攻擊",
+                            "values": [
+                                0.75,
+                                0.87,
+                                0.99,
+                                1.11,
+                                1.23
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% 物理攻擊",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% 物理攻擊",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "凱特琳瞄準後發射狹窄的穿透性射擊，造成 50/95/140/185/230 (+125/140/155/170/185% 物理攻擊) 物理傷害。在子彈命中首個單位後，子彈將展開，造成 30/57/84/111/138 (+75/84/93/102/111% 物理攻擊) 物理傷害。被 捕獲陷阱 揭露的敵人總會受到全額傷害。",
+                    "markup": "凱特琳瞄準後發射狹窄的穿透性射擊，造成 <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% 物理攻擊)</number> 物理傷害</physicalDamage>。在子彈命中首個單位後，子彈將展開，造成 <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% 物理攻擊)</number> 物理傷害</physicalDamage>。<spellName>被 捕獲陷阱</spellName> 揭露的敵人總會受到全額傷害。"
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% 物理攻擊",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% 物理攻擊",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "凱特琳瞄準後發射狹窄的穿透性射擊，造成 50/95/140/185/230 (+125/140/155/170/185% 物理攻擊) 物理傷害。在子彈命中首個單位後，子彈將展開，造成 30/57/84/111/138 (+75/84/93/102/111% 物理攻擊) 物理傷害。被 捕獲陷阱 揭露的敵人總會受到全額傷害。",
+                    "markup": "凱特琳瞄準後發射狹窄的穿透性射擊，造成 <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% 物理攻擊)</number> 物理傷害</physicalDamage>。在子彈命中首個單位後，子彈將展開，造成 <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% 物理攻擊)</number> 物理傷害</physicalDamage>。<spellName>被 捕獲陷阱</spellName> 揭露的敵人總會受到全額傷害。"
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "CaitlynQ",
+                    "speed": 2200,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "CaitlynQ2",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CaitlynW",
+            "name": "捕獲陷阱",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynw.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 魔力",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                26,
+                22,
+                18,
+                14,
+                10
+            ],
+            "range": [
+                800
+            ],
+            "summary": "凱特琳設置一個陷阱，當陷阱被觸動，會揭露且硬控場敵方英雄 1.5 秒，並給予凱特琳一次強化的爆頭。",
+            "description": "凱特琳設置一個陷阱，可定身踩中它的第一位英雄1.5秒，並獲得該英雄的真視視野，持續3秒。陷阱持續存在30/35/40/45/50秒，並可同時啟動最多3/3/4/4/5個陷阱。此技能有3/3/4/4/5次充能(充能時間26/22/18/14/10秒)。\n爆頭會對遭此技能定身的目標額外造成35/80/125/170/215 (+30% 額外物理攻擊)物理傷害。",
+            "markup": "凱特琳設置一個陷阱，可<status>定身</status>踩中它的第一位英雄<number of=\"RootDuration\">1.5</number>秒，並獲得該英雄的<keywordStealth>真視視野</keywordStealth>，持續3秒。陷阱持續存在<number of=\"TrapDuration\">30/35/40/45/50</number>秒，並可同時啟動最多<number of=\"MaximumTraps\">3/3/4/4/5</number>個陷阱。此技能有<number of=\"MaximumCharges\">3/3/4/4/5</number>次充能(充能時間26/22/18/14/10秒)。<br><br><keywordMajor>爆頭</keywordMajor>會對遭此技能定身的目標額外造成<physicalDamage><number of=\"HeadShotBonusDamage\">35/80/125/170/215 (+30% 額外物理攻擊)</number>物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "對受困目標的額外爆頭傷害",
+                    "text": "35/80/125/170/215"
+                },
+                {
+                    "name": "充能時間",
+                    "text": "26/22/18/14/10"
+                },
+                {
+                    "name": "最大陷阱數",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "陷阱持續時間",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    35,
+                    80,
+                    125,
+                    170,
+                    215
+                ],
+                "MaximumCharges": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MaximumTraps": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "TrapDuration": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ]
+            },
+            "formulas": {
+                "HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 額外物理攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CaitlynE",
+            "name": "九零式獵網",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlyne.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 魔力",
+            "range": [
+                750
+            ],
+            "summary": "凱特琳發射很重的鐵網來緩速目標。強大的後座力會讓凱特琳往後退。",
+            "description": "凱特琳射出一面獵網，將自身推往反方向。獵網對命中的第一個目標造成50%緩速，持續1秒，並造成80/130/180/230/280 (+80% 魔法攻擊)魔法傷害。",
+            "markup": "凱特琳射出一面獵網，將自身推往反方向。獵網對命中的第一個目標造成<number of=\"SlowAmount\" unit=\"%\">50%</number><status>緩速</status>，持續<number of=\"SlowDuration\">1</number>秒，並造成<magicDamage><number of=\"NetDamage\">80/130/180/230/280 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "CaitlynEMissile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CaitlynR",
+            "name": "王牌射手",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynr.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                3500
+            ],
+            "summary": "凱特琳花費時間準備一發完美射擊，可對遠距離的單一目標造成物理傷害。敵方英雄可為他的盟友攔截下子彈。",
+            "description": "凱特琳花費時間準備一發完美射擊，接著她會開火，造成300/475/650 (+100% 額外物理攻擊) (+90/142.5/195 × 暴擊率) (+30% 額外物理攻擊 × 暴擊率)物理傷害，但敵方英雄可站在射擊路徑上，幫目標擋子彈。技能發動期間，凱特琳獲得目標的真視視野。\n傷害會隨著凱特琳的暴擊率與暴擊傷害成長。",
+            "markup": "凱特琳花費時間準備一發完美射擊，接著她會開火，造成<physicalDamage><number of=\"RTotalDamage\">300/475/650 (+100% 額外物理攻擊) (+90/142.5/195 × 暴擊率) (+30% 額外物理攻擊 × 暴擊率)</number>物理傷害</physicalDamage>，但敵方英雄可站在射擊路徑上，幫目標擋子彈。技能發動期間，凱特琳獲得目標的<keywordStealth>真視視野</keywordStealth>。<br><br><rules>傷害會隨著凱特琳的暴擊率與暴擊傷害成長。</rules>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "300/475/650"
+                }
+            ],
+            "values": {
+                "CriticalStrikeModifier": [
+                    0.3
+                ],
+                "RADRatio": [
+                    1
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "300/475/650 (+100% 額外物理攻擊) (+90/142.5/195 × 暴擊率) (+30% 額外物理攻擊 × 暴擊率)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-30% 額外物理攻擊 × 暴擊率",
+                            "values": [
+                                -0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "60% 額外物理攻擊 × 暴擊率",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-90/-142.5/-195 × 暴擊率",
+                            "values": [
+                                -90,
+                                -142.5,
+                                -195
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "180/285/390 × 暴擊率",
+                            "values": [
+                                90,
+                                142.5,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3500
+            ],
+            "isChannel": true,
+            "canCancelChannel": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "普攻",
+        "爆發"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.06053
+        }
+    ],
+    "attack": {
+        "castTime": 0.26003426,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

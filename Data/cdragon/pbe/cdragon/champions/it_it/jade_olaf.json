@@ -1,0 +1,553 @@
+{
+    "id": 60002,
+    "alias": "Jade_Olaf",
+    "name": "Olaf",
+    "title": "Il berserker",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60002.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 3,
+        "attackDamage": 57.6,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 534,
+        "healthPerLevel": 93,
+        "healthRegen": 1.58,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 45,
+        "manaRegen": 1.415,
+        "manaRegenPerLevel": 0.115,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_OlafPassive",
+            "name": "Rabbia del berserker",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olaf_passive.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "La velocità d'attacco di Olaf aumenta man mano che la sua salute diminuisce.",
+            "description": "Olaf ottiene fino a 100% velocità d'attacco in base alla sua salute mancante.",
+            "markup": "Olaf ottiene fino a <attackSpeed><number of=\"AttackSpeedPerMissingHPPerc\" times=\"10000\" unit=\"%\">100%</number> velocità d'attacco</attackSpeed> in base alla sua salute mancante.",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.01
+                ]
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_OlafQ",
+            "name": "Ascia turbinante",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafaxethrow.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Olaf lancia un'ascia nel suolo in un punto bersaglio, infliggendo danni ai nemici colpiti lungo il suo percorso e rallentandone la velocità di movimento. Se Olaf raccoglie l'ascia, la ricarica dell'abilità viene ridotta.",
+            "description": "Olaf lancia un'ascia verso una posizione bersaglio, infliggendo 80/125/170/215/260 (+100% attacco fisico bonus) danni fisici alle unità che attraversa e rallentandole di un 24/28/32/36/40% nell'arco di 2.5 secondi.\nSe Olaf prende l'ascia, la ricarica dell'abilità è ridotta di 4.5 secondo/i.",
+            "markup": "Olaf lancia un'ascia verso una posizione bersaglio, infliggendo <physicalDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% attacco fisico bonus)</number> danni fisici</physicalDamage> alle unità che attraversa e <status>rallentandole</status> di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> nell'arco di <number of=\"DebuffDuration\">2.5</number> secondi. <br><br>Se Olaf prende l'ascia, la ricarica dell'abilità è ridotta di <number of=\"CooldownRefund\">4.5</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Costo in mana",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    4.5
+                ],
+                "DebuffDuration": [
+                    2.5
+                ],
+                "MinCastRange": [
+                    250
+                ],
+                "SlowAmount": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_OlafQThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_OlafQThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_OlafW",
+            "name": "Colpi feroci",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafviciousstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                700
+            ],
+            "summary": "L'attacco fisico di Olaf aumenta in base alla sua salute e ottiene un potente rubavita e rubavita magico.",
+            "description": "Olaf ottiene 10/17/24/31/38 (+1% salute massima) attacco fisico, 9/12/15/18/21% rubavita e rubavita magico per 6 secondi.",
+            "markup": "Olaf ottiene <physicalDamage><number of=\"{5a63f2d3}\">10/17/24/31/38 (+1% salute massima)</number> attacco fisico</physicalDamage>, <number of=\"LifeStealAmount\" times=\"100\" unit=\"%\">9/12/15/18/21%</number> rubavita e rubavita magico per <number of=\"Duration\">6</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Attacco fisico",
+                    "text": "10/17/24/31/38"
+                },
+                {
+                    "name": "% rubavita/rubavita magico",
+                    "text": "9/12/15/18/21%"
+                }
+            ],
+            "values": {
+                "AttackDamage": [
+                    10,
+                    17,
+                    24,
+                    31,
+                    38
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthPercent": [
+                    0.01
+                ],
+                "LifeStealAmount": [
+                    0.09,
+                    0.12,
+                    0.15,
+                    0.18,
+                    0.21
+                ]
+            },
+            "formulas": {
+                "{5a63f2d3}": {
+                    "text": "10/17/24/31/38 (+1% salute massima)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                17,
+                                24,
+                                31,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% salute massima",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_OlafE",
+            "name": "Attacco temerario",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafrecklessswing.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "Costa 40/64/88/112/136 salute",
+            "range": [
+                325
+            ],
+            "summary": "Olaf attacca con così tanta forza che infligge danni puri al suo bersaglio e a sé stesso.",
+            "description": "Olaf brandisce ferocemente le sue asce, infliggendo 100/160/220/280/340 danni puri al suo bersaglio.",
+            "markup": "Olaf brandisce ferocemente le sue asce, infliggendo <trueDamage><number of=\"TotalDamage\">100/160/220/280/340</number> danni puri</trueDamage> al suo bersaglio.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "100/160/220/280/340"
+                },
+                {
+                    "name": "Costo salute",
+                    "text": "40/64/88/112/136"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    160,
+                    220,
+                    280,
+                    340
+                ],
+                "BaseHealthCost": [
+                    40,
+                    64,
+                    88,
+                    112,
+                    136
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/160/220/280/340",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                160,
+                                220,
+                                280,
+                                340
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_OlafR",
+            "name": "Ragnarok",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafragnarok.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100,
+                75,
+                50
+            ],
+            "costText": "100/75/50 Mana",
+            "summary": "Olaf diventa temporaneamente immune ai controlli e ottiene armatura, resistenza magica e letalità bonus.",
+            "description": "Attiva: Olaf rimuove tutti gli effetti di immobilizzazione e impedimento su di sé e diventa immune a questi effetti per i prossimi 6 secondi. Durante questo periodo, Olaf ottiene 30/45/60 armatura e 30/45/60 resistenza magica.\nPassiva: Olaf ottiene 10/20/30 letalità aggiuntiva.",
+            "markup": "<spellActive>Attiva:</spellActive> Olaf rimuove tutti gli effetti di <status>immobilizzazione</status> e <status>impedimento</status> su di sé e diventa immune a questi effetti per i prossimi <number of=\"Duration\">6</number> secondi. Durante questo periodo, Olaf ottiene <scaleArmor><number of=\"Resists\">30/45/60</number> armatura</scaleArmor> e <scaleMR><number of=\"Resists\">30/45/60</number> resistenza magica</scaleMR>.<br><br><spellPassive>Passiva:</spellPassive> Olaf ottiene <number of=\"ArmorPen\">10/20/30</number> letalità aggiuntiva.",
+            "levelUp": [
+                {
+                    "name": "Resistenza magica e armatura",
+                    "text": "30/45/60"
+                },
+                {
+                    "name": "Letalità",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "ArmorPen": [
+                    10,
+                    20,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "Resists": [
+                    30,
+                    45,
+                    60
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Duellante",
+        "Auto-guarigione"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,770 @@
+{
+    "id": 60111,
+    "alias": "Jade_Nautilus",
+    "name": "Наутилус",
+    "title": "Титан глубин",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60111.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 55.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 86,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 50,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NautilusPassive",
+            "name": "Ошеломляющий удар",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "Автоатаки Наутилуса наносят доп. физ. урон и обездвиживают цели. Эффект срабатывает не чаще раза в несколько секунд для 1 цели.",
+            "description": "Первая автоатака Наутилуса против цели дополнительно наносит 8–110 (Уровень 1–18) ед. физ. урона, обездвиживая ее на 0.5/0.75/1 (Уровень 1/7/13) сек.\nПерезарядка: 9.75 сек.",
+            "markup": "Первая автоатака Наутилуса против цели дополнительно наносит <physicalDamage><number of=\"BonusDamage\">8–110 (Уровень 1–18)</number> ед. физ. урона</physicalDamage>, <status>обездвиживая</status> ее на <number of=\"RootDuration\">0.5/0.75/1 (Уровень 1/7/13)</number> сек.<br><br>Перезарядка: <number of=\"PerTargetCD\">9.75</number> сек.",
+            "formulas": {
+                "BonusDamage": {
+                    "text": "8–110 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110
+                            ]
+                        }
+                    ]
+                },
+                "PerTargetCD": {
+                    "text": "9.75",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.5/0.75/1 (Уровень 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NautilusQ",
+            "name": "Якорная цепь",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Мана",
+            "range": [
+                1150
+            ],
+            "summary": "Наутилус бросает вперед свой якорь. Поразив им врага, Наутилус притягивает того к себе и притягивается к нему сам. Поразив элемент ландшафта, Наутилус притягивается к нему и сокращает перезарядку Якорной цепи.",
+            "description": "Наутилус бросает вперед якорь. Если якорь попадает во врага, они с Наутилусом притягиваются друг к другу, цель получает 60/105/150/195/240 (+75% силы умений) ед. маг. урона и ненадолго оглушается.\nЕсли якорь попадает в элемент ландшафта, он подтягивает Наутилуса, сокращая перезарядку умения на 50%.",
+            "markup": "Наутилус бросает вперед якорь. Если якорь попадает во врага, они с Наутилусом притягиваются друг к другу, цель получает <magicDamage><number of=\"QDamageCalc\">60/105/150/195/240 (+75% силы умений)</number> ед. маг. урона</magicDamage> и ненадолго <status>оглушается</status>.<br><br>Если якорь попадает в элемент ландшафта, он <status>подтягивает</status> Наутилуса, сокращая перезарядку умения на <number of=\"TerrainCDR\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "60/105/150/195/240 (+75% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% силы умений",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusQ_Missile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NautilusW",
+            "name": "Гнев титана",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Мана",
+            "range": [
+                350
+            ],
+            "summary": "Наутилус ненадолго накладывает на себя щит. Пока существует щит, автоатаки Наутилуса наносят периодический урон цели и окружающим врагам.",
+            "description": "Наутилус окутывает себя покровом тьмы, получая щит прочностью 100/150/200/250/300 (+15% доп. здоровья) на 10 сек.\nПока существует щит, автоатаки Наутилуса наносят цели и врагам поблизости 40/65/90/115/140 (+40% силы умений) ед. маг. урона в течение 2 сек.",
+            "markup": "Наутилус окутывает себя покровом тьмы, получая <shield>щит прочностью <number of=\"ShieldCalc\">100/150/200/250/300 (+15% доп. здоровья)</number></shield> на <number of=\"ShieldDuration\">10</number> сек.<br><br>Пока существует <shield>щит</shield>, автоатаки Наутилуса наносят цели и врагам поблизости <magicDamage><number of=\"DotDamageCalc\">40/65/90/115/140 (+40% силы умений)</number> ед. маг. урона</magicDamage> в течение <number of=\"DotDuration\">2</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Прочность щита",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Магический урон",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "ShieldBase": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "ShieldDuration": [
+                    10
+                ],
+                "ShieldHealthRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "40/65/90/115/140 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "100/150/200/250/300 (+15% доп. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% доп. здоровья",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NautilusE",
+            "name": "Сейсмическая волна",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Мана",
+            "range": [
+                550
+            ],
+            "summary": "Наутилус бьет по земле, создавая сейсмическую волну, вызывающую 3 концентрических выброса воды. Каждый наносит урон и замедляет врагов.",
+            "description": "Наутилус бьет по земле, создавая 3 взрыва. Каждый наносит 60/100/140/180/220 (+50% силы умений) ед. маг. урона, замедляя врагов на 30/35/40/45/50% (ослабевает за 2 сек.). Если боец поражен не одним взрывом, от доп. взрывов он получает 30/50/70/90/110 (+25% силы умений) ед. урона.",
+            "markup": "Наутилус бьет по земле, создавая 3 взрыва. Каждый наносит <magicDamage><number of=\"DamageCalc\">60/100/140/180/220 (+50% силы умений)</number> ед. маг. урона</magicDamage>, <status>замедляя</status> врагов на <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> (ослабевает за <number of=\"SlowDuration\">2</number> сек.). Если боец поражен не одним взрывом, от доп. взрывов он получает <magicDamage><number of=\"{df5a5e5b}\">30/50/70/90/110 (+25% силы умений)</number> ед. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/100/140/180/220 (+50% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "50% силы умений",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{df5a5e5b}": {
+                    "text": "30/50/70/90/110 (+25% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% силы умений",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusE_Splash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NautilusR",
+            "name": "Глубинный заряд",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                825
+            ],
+            "summary": "Наутилус создает подземную ударную волну, преследующую выбранного вражеского чемпиона. По ходу движения волна разрывает землю над собой, нанося урон всем врагам на пути и подбрасывая их. Когда волна поражает цель, та тоже получает урон и подбрасывается, а затем оглушается.",
+            "description": "Наутилус выпускает ударную волну, преследующую вражеского чемпиона. Она наносит цели 200/325/450 (+80% силы умений) ед. маг. урона, подбрасывает и оглушает ее на 1/1.5/2 сек. Прочие пораженные волной враги тоже подбрасываются, оглушаются и получают 125/175/225 (+40% силы умений) ед. маг. урона.",
+            "markup": "Наутилус выпускает ударную волну, преследующую вражеского чемпиона. Она наносит цели <magicDamage><number of=\"PrimaryTargetDamage\">200/325/450 (+80% силы умений)</number> ед. маг. урона</magicDamage>, <status>подбрасывает</status> и <status>оглушает</status> ее на <number of=\"StunDuration\">1/1.5/2</number> сек. Прочие пораженные волной враги тоже <status>подбрасываются</status>, <status>оглушаются</status> и получают <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% силы умений)</number> ед. маг. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон от взрыва",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Продолжительность оглушения",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Урон при прохождении",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "200/325/450 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Инициатор",
+        "Контроль"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

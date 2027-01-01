@@ -1,0 +1,773 @@
+{
+    "id": 44,
+    "alias": "Taric",
+    "name": "Τάρικ",
+    "title": "η Ασπίδα του Βάλοραν",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 40,
+        "armorPerLevel": 4.3,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 99,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaricPassive",
+            "name": "Γενναιότητα",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_passive.png",
+            "ranks": 1,
+            "summary": "Η χρήση ικανοτήτων ενισχύει τις επόμενες 2 βασικές επιθέσεις του Τάρικ, οι οποίες προκαλούν μπόνους Μαγική Ζημιά, μειώνουν τον Χρόνο Επαναφόρτισης των ικανοτήτων του και εκτελούνται πολύ γρήγορα.",
+            "description": "Μετά τη χρήση μιας ικανότητας, οι επόμενες δύο επιθέσεις του Τάρικ εντός 5 δευτ. δίνουν 100% Ταχύτητα Επίθεσης, προκαλούν επιπλέον 25–93 (Επίπεδο 1–18) (+15% μπόνους Θωράκισης) Μαγική Ζημιά και μειώνουν τους Χρόνους Επαναφόρτισης της βασικής του ικανότητας κατά 1 δευτ.",
+            "markup": "Μετά τη χρήση μιας ικανότητας, οι επόμενες δύο επιθέσεις του Τάρικ εντός <number of=\"Duration\">5</number> δευτ. δίνουν <attackSpeed>100% Ταχύτητα Επίθεσης</attackSpeed>, προκαλούν επιπλέον <magicDamage><number of=\"TotalDamage\">25–93 (Επίπεδο 1–18) (+15% μπόνους Θωράκισης)</number> Μαγική Ζημιά</magicDamage> και μειώνουν τους Χρόνους Επαναφόρτισης της βασικής του ικανότητας κατά <number of=\"CDR\">1</number> δευτ.",
+            "values": {
+                "ArmorDamageValue": [
+                    0.15
+                ],
+                "BaseDamageMultiplierForModesBalance": [
+                    1
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "CDR": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25–93 (Επίπεδο 1–18) (+15% μπόνους Θωράκισης)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                45,
+                                49,
+                                53,
+                                57,
+                                61,
+                                65,
+                                69,
+                                73,
+                                77,
+                                81,
+                                85,
+                                89,
+                                93
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "15% μπόνους Θωράκισης",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaricQ",
+            "name": "Άγγιγμα Αστροφεγγιάς",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Μάνα, όλες οι φορτίσεις",
+            "recharge": [
+                15
+            ],
+            "range": [
+                325
+            ],
+            "summary": "Θεραπεύει κοντινούς σύμμαχους Ήρωες με βάση τις αποθηκευμένες φορτίσεις. Οι επιθέσεις που ενισχύονται με Γενναιότητα δίνουν μια φόρτιση Άγγιγμα Αστροφεγγιάς.",
+            "description": "Παθητική: Αποκτά μια στοίβα (μέγιστο 1/2/3/4/5) κάθε 15 δευτ. και όταν χτυπάει με μια επίθεση Γενναιότητας.\nΕνεργή: Καταναλώνει όλες τις στοίβες για να ανακτήσει 25 (+15% Ισχύος Ικανότητας) (+1% μέγιστης Ζωής) Ζωή ανά στοίβα σε κοντινούς συμμάχους Ήρωες (25/50/75/100/125 (+15/30/45/60/75% Ισχύος Ικανότητας) (+1/2/3/4/5% μέγιστης Ζωής) στις 1/2/3/4/5 στοίβες).",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Αποκτά μια στοίβα (μέγιστο <number of=\"MaxCharges\">1/2/3/4/5</number>) κάθε <number of=\"StackCooldown\">15</number> δευτ. και όταν χτυπάει με μια επίθεση <spellName>Γενναιότητας</spellName>.<br><br><spellActive>Ενεργή:</spellActive> Καταναλώνει όλες τις στοίβες για να ανακτήσει <healing><number of=\"HealingPerStack\">25 (+15% Ισχύος Ικανότητας) (+1% μέγιστης Ζωής)</number> Ζωή</healing> ανά στοίβα σε κοντινούς συμμάχους Ήρωες (<healing><number of=\"MaxStackHealing\">25/50/75/100/125 (+15/30/45/60/75% Ισχύος Ικανότητας) (+1/2/3/4/5% μέγιστης Ζωής)</number></healing> στις <number of=\"MaxCharges\">1/2/3/4/5</number> στοίβες).",
+            "levelUp": [
+                {
+                    "name": "Όλες οι φορτίσεις",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "Μέγιστη Θεραπεία",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "BaseHealMax": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "HealingAPRatio": [
+                    0.15
+                ],
+                "HealingHPRatio": [
+                    0.01
+                ],
+                "HealingPerStackBase": [
+                    25
+                ],
+                "MaxCharges": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "Recharge": [
+                    15
+                ]
+            },
+            "formulas": {
+                "HealingPerStack": {
+                    "text": "25 (+15% Ισχύος Ικανότητας) (+1% μέγιστης Ζωής)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% Ισχύος Ικανότητας",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% μέγιστης Ζωής",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MaxStackHealing": {
+                    "text": "25/50/75/100/125 (+15/30/45/60/75% Ισχύος Ικανότητας) (+1/2/3/4/5% μέγιστης Ζωής)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15/30/45/60/75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.15,
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1/2/3/4/5% μέγιστης Ζωής",
+                            "values": [
+                                0.01,
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StackCooldown": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealingAPRatio": [
+                            0.07
+                        ],
+                        "HealingHPRatio": [
+                            0.005
+                        ],
+                        "HealingPerStackBase": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingPerStack": {
+                            "text": "20 (+7% Ισχύος Ικανότητας) (+0.5% μέγιστης Ζωής)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5% μέγιστης Ζωής",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxStackHealing": {
+                            "text": "20/40/60/80/100 (+7/14/21/28/35% Ισχύος Ικανότητας) (+0.5/1/1.5/2/2.5% μέγιστης Ζωής)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7/14/21/28/35% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.07,
+                                        0.14,
+                                        0.21,
+                                        0.28,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5/1/1.5/2/2.5% μέγιστης Ζωής",
+                                    "values": [
+                                        0.005,
+                                        0.01,
+                                        0.015,
+                                        0.02,
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Παθητική: Αποκτά μια στοίβα (μέγιστο 1/2/3/4/5) κάθε 15 δευτ. και όταν χτυπάει με μια επίθεση Γενναιότητας.\nΕνεργή: Καταναλώνει όλες τις στοίβες για να ανακτήσει 20 (+7% Ισχύος Ικανότητας) (+0.5% μέγιστης Ζωής) Ζωή ανά στοίβα σε κοντινούς συμμάχους Ήρωες (20/40/60/80/100 (+7/14/21/28/35% Ισχύος Ικανότητας) (+0.5/1/1.5/2/2.5% μέγιστης Ζωής) στις 1/2/3/4/5 στοίβες).",
+                    "markup": "<spellPassive>Παθητική:</spellPassive> Αποκτά μια στοίβα (μέγιστο <number of=\"MaxCharges\">1/2/3/4/5</number>) κάθε <number of=\"StackCooldown\">15</number> δευτ. και όταν χτυπάει με μια επίθεση <spellName>Γενναιότητας</spellName>.<br><br><spellActive>Ενεργή:</spellActive> Καταναλώνει όλες τις στοίβες για να ανακτήσει <healing><number of=\"HealingPerStack\">20 (+7% Ισχύος Ικανότητας) (+0.5% μέγιστης Ζωής)</number> Ζωή</healing> ανά στοίβα σε κοντινούς συμμάχους Ήρωες (<healing><number of=\"MaxStackHealing\">20/40/60/80/100 (+7/14/21/28/35% Ισχύος Ικανότητας) (+0.5/1/1.5/2/2.5% μέγιστης Ζωής)</number></healing> στις <number of=\"MaxCharges\">1/2/3/4/5</number> στοίβες)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaricW",
+            "name": "Προτείχισμα",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Μάνα",
+            "range": [
+                800
+            ],
+            "summary": "Αυξάνει παθητικά τη Θωράκιση του Τάρικ και τυχόν συμμάχων ηρώων με το Προτείχισμα.\nΠροστατεύει ενεργά συμμάχους και τους παρέχει Προτείχισμα για όσο διάστημα παραμένουν κοντά στον Τάρικ. Με το Προτείχισμα, οι ικανότητες του Τάρικ εκτελούνται και από τους συμμάχους.",
+            "description": "Παθητική: Ο Τάρικ αποκτά 6/7/8/9/10% Θωράκισης Θωράκιση και δημιουργεί έναν δεσμό μεταξύ του ίδιου και ενός συμμάχου που συνδέεται με αυτήν την ικανότητα. Όσο βρίσκεται κοντά στον Τάρικ, ο σύμμαχος αποκτά 6/7/8/9/10% Θωράκισης Θωράκιση και ο Τάρικ χρησιμοποιεί όλες τις ικανότητές του, τόσο από τη δική του θέση όσο και από τη θέση του συνδεδεμένου συμμάχου.\nΕνεργή: Ο Τάρικ συνδέεται με έναν σύμμαχο Ήρωα και του δίνει Ασπίδα ίση με το 7/8/9/10/11% της μέγιστης Ζωής του για 2.5 δευτ.",
+            "details": "Οι επιδράσεις από τη μίμηση των ικανοτήτων δεν συσσωρεύονται.\nΜόνο ένας σύμμαχος μπορεί να είναι συνδεδεμένος τη φορά.",
+            "markup": "<spellPassive>Παθητική: </spellPassive>Ο Τάρικ αποκτά <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% Θωράκισης</number> Θωράκιση</scaleArmor> και δημιουργεί έναν δεσμό μεταξύ του ίδιου και ενός συμμάχου που συνδέεται με αυτήν την ικανότητα. Όσο βρίσκεται κοντά στον Τάρικ, ο σύμμαχος αποκτά <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% Θωράκισης</number> Θωράκιση</scaleArmor> και ο Τάρικ χρησιμοποιεί όλες τις ικανότητές του, τόσο από τη δική του θέση όσο και από τη θέση του συνδεδεμένου συμμάχου.<br><br><spellPassive>Ενεργή: </spellPassive>Ο Τάρικ συνδέεται με έναν σύμμαχο Ήρωα και του δίνει Ασπίδα ίση με το <shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> της μέγιστης Ζωής του</shield> για <number of=\"ShieldDuration\">2.5</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Παθητική Θωράκιση",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Αναλογία Ασπίδας",
+                    "text": "7/8/9/10/11%"
+                }
+            ],
+            "values": {
+                "ArmorBonusPercentage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "LeashBreakActualRange": [
+                    1300
+                ],
+                "LeashBreakWarningRange": [
+                    1000
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldHPRatio": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "6/7/8/9/10% Θωράκισης",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "6/7/8/9/10% Θωράκισης",
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorBonusPercentage": [
+                            0.045,
+                            0.05,
+                            0.055,
+                            0.06,
+                            0.065
+                        ]
+                    },
+                    "formulas": {
+                        "BonusArmor": {
+                            "text": "4.5/5/5.5/6/6.5% Θωράκισης",
+                            "parts": [
+                                {
+                                    "by": "armor",
+                                    "text": "4.5/5/5.5/6/6.5% Θωράκισης",
+                                    "values": [
+                                        0.045,
+                                        0.05,
+                                        0.055,
+                                        0.06,
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Παθητική: Ο Τάρικ αποκτά 4.5/5/5.5/6/6.5% Θωράκισης Θωράκιση και δημιουργεί έναν δεσμό μεταξύ του ίδιου και ενός συμμάχου που συνδέεται με αυτήν την ικανότητα. Όσο βρίσκεται κοντά στον Τάρικ, ο σύμμαχος αποκτά 4.5/5/5.5/6/6.5% Θωράκισης Θωράκιση και ο Τάρικ χρησιμοποιεί όλες τις ικανότητές του, τόσο από τη δική του θέση όσο και από τη θέση του συνδεδεμένου συμμάχου.\nΕνεργή: Ο Τάρικ συνδέεται με έναν σύμμαχο Ήρωα και του δίνει Ασπίδα ίση με το 7/8/9/10/11% της μέγιστης Ζωής του για 2.5 δευτ.",
+                    "markup": "<spellPassive>Παθητική: </spellPassive>Ο Τάρικ αποκτά <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% Θωράκισης</number> Θωράκιση</scaleArmor> και δημιουργεί έναν δεσμό μεταξύ του ίδιου και ενός συμμάχου που συνδέεται με αυτήν την ικανότητα. Όσο βρίσκεται κοντά στον Τάρικ, ο σύμμαχος αποκτά <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% Θωράκισης</number> Θωράκιση</scaleArmor> και ο Τάρικ χρησιμοποιεί όλες τις ικανότητές του, τόσο από τη δική του θέση όσο και από τη θέση του συνδεδεμένου συμμάχου.<br><br><spellPassive>Ενεργή: </spellPassive>Ο Τάρικ συνδέεται με έναν σύμμαχο Ήρωα και του δίνει Ασπίδα ίση με το <shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> της μέγιστης Ζωής του</shield> για <number of=\"ShieldDuration\">2.5</number> δευτ."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaricWAllyBuffMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaricE",
+            "name": "Εκθάμβωση",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Μάνα",
+            "range": [
+                610
+            ],
+            "summary": "Ο Τάρικ ετοιμάζει μια ακτίνα αστροφεγγιάς που, μετά από μια μικρή καθυστέρηση, προκαλεί ζημιά και εξουδετερώνει τους εχθρούς.",
+            "description": "Ο Τάρικ προβάλλει μια ακτίνα αστροφεγγιάς, που σκάει μετά από 1 δευτ., προκαλώντας 90/130/170/210/250 (+50% Ισχύος Ικανότητας) (+50% μπόνους Θωράκισης) Μαγική Ζημιά και Ακινητοποιώντας τους αντιπάλους για 1.5 δευτ.",
+            "details": "Αυτή η ικανότητα δεν χρησιμοποιείται από συμμάχους που εξαφανίζονται κατά τη διάρκεια των ικανοτήτων τους.",
+            "markup": "Ο Τάρικ προβάλλει μια ακτίνα αστροφεγγιάς, που σκάει μετά από <number of=\"ChargeDuration\">1</number> δευτ., προκαλώντας <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+50% Ισχύος Ικανότητας) (+50% μπόνους Θωράκισης)</number> Μαγική Ζημιά</magicDamage> και <status>Ακινητοποιώντας</status> τους αντιπάλους για <number of=\"StunDuration\">1.5</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ChargeDuration": [
+                    1
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+50% Ισχύος Ικανότητας) (+50% μπόνους Θωράκισης)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "50% μπόνους Θωράκισης",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaricR",
+            "name": "Κοσμική Ακτινοβολία",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "summary": "Στέλνει κοσμική ενέργεια στους κοντινούς σύμμαχους Ήρωες μετά από μια μικρή καθυστέρηση και τους καθιστά άτρωτους για σύντομο χρονικό διάστημα.",
+            "description": "Ο Τάρικ καλεί την προστασία των ουρανών. Μετά από 2.5 δευτ., οι κοντινοί σύμμαχοι Ήρωες αποκτούν ανοσία για 2.5 δευτ.",
+            "markup": "Ο Τάρικ καλεί την προστασία των ουρανών. Μετά από <number of=\"InitialDelay\">2.5</number> δευτ., οι κοντινοί σύμμαχοι Ήρωες αποκτούν ανοσία για <number of=\"InvulnDuration\">2.5</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "InitialDelay": [
+                    2.5
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InvulnDuration": [
+                            2
+                        ]
+                    },
+                    "description": "Ο Τάρικ καλεί την προστασία των ουρανών. Μετά από 2.5 δευτ., οι κοντινοί σύμμαχοι Ήρωες αποκτούν ανοσία για 2 δευτ.",
+                    "markup": "Ο Τάρικ καλεί την προστασία των ουρανών. Μετά από <number of=\"InitialDelay\">2.5</number> δευτ., οι κοντινοί σύμμαχοι Ήρωες αποκτούν ανοσία για <number of=\"InvulnDuration\">2</number> δευτ."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Ανθεκτικότητα",
+        "Προστασία συμμάχου"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaricBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

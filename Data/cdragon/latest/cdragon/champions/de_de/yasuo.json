@@ -1,0 +1,731 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "Yasuo",
+    "title": "der entehrte Krieger",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "Fluss",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.6,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "Weg des Wanderers",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "Yasuos Chance auf kritische Treffer ist erhöht. Zudem baut Yasuo einen Schild auf, wenn er sich bewegt. Der Schild wird ausgelöst, wenn er Schaden durch einen Champion oder ein Monster erleidet.",
+            "description": "Entschlossenheit: Bewegung baut Schwung auf, der in Yasuos Ressourcenleiste angezeigt wird. Eine schnellere Bewegung gewährt mehr Schwung. Bei maximalem Schwung erhält er kurzzeitig einen Schild in Höhe von 125–600 (Stufe 1–18), wenn er Schaden durch einen Champion oder ein Monster erleidet.\nAbsicht: Yasuos Chance auf kritische Treffer ist um 100% erhöht, aber sein kritischer Trefferschaden sinkt auf 200%. Er erhält 0.5 zusätzlichen Angriffsschaden für jedes Prozent seiner kritischen Trefferchance über 100 %.",
+            "details": "„Absicht“ wird nach anderen Effekten berechnet, die die kritische Trefferchance beeinflussen.\nAktueller Bonus: @f2@ % Chance auf kritische Treffer, @f3@ zusätzlicher Angriffsschaden.",
+            "markup": "<spellPassive>Entschlossenheit:</spellPassive> Bewegung baut <keywordMajor>Schwung</keywordMajor> auf, der in Yasuos Ressourcenleiste angezeigt wird. Eine schnellere Bewegung gewährt mehr <keywordMajor>Schwung</keywordMajor>. Bei maximalem <keywordMajor>Schwung</keywordMajor> erhält er kurzzeitig einen <shield>Schild in Höhe von <number of=\"ShieldValue\">125–600 (Stufe 1–18)</number></shield>, wenn er Schaden durch einen Champion oder ein Monster erleidet.<br><br><spellPassive>Absicht:</spellPassive> Yasuos Chance auf kritische Treffer ist um <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number> erhöht, aber sein kritischer Trefferschaden sinkt auf <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Er erhält <physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> zusätzlichen Angriffsschaden</physicalDamage> für jedes Prozent seiner kritischen Trefferchance über 100 %.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "Stahlsturm",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                475
+            ],
+            "summary": "Yasuo stößt sein Katana nach vorne und verursacht an allen Gegner in einer Linie Schaden.\nBei einem Treffer gewährt „Stahlsturm“ einige Sekunden lang 1 Steigerung „Aufziehender Sturm“. Bei 2 Steigerungen entfesselt „Stahlsturm“ einen Wirbelwind, der Gegner in die Luft schleudert.\n„Stahlsturm“ wird als normaler Angriff behandelt und skaliert mit den gleichen Effekten und Multiplikatoren.",
+            "description": "Yasuo stößt mit seinem Schwert zu und verursacht 20/45/70/95/120 (+100% AD) normalen Schaden. Wenn er trifft, erhält er 6 Sekunden lang eine Steigerung. Während er 2 Steigerungen hat, entfesselt seine nächste Fähigkeit einen Wirbelsturm, der denselben Schaden verursacht und das Ziel 1 Sekunde lang hochschleudert.\nWird die Fähigkeit während des Sprungs benutzt, trifft sie stattdessen in einem kreisförmigen Bereich.",
+            "details": "Diese Fähigkeit funktioniert wie ein Angriff: Sie kann kritisch treffen und dabei 20/45/70/95/120 (+200% AD) normalen Schaden verursachen, sie löst am ersten getroffenen Gegner Treffereffekte und Lebensraub aus, sie kann durch Massenkontrolle unterbrochen werden und ihre Abklingzeit und Ausführungsdauer verringern sich mit dem Angriffstempo.",
+            "markup": "Yasuo stößt mit seinem Schwert zu und verursacht <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% AD)</number> normalen Schaden</physicalDamage>. Wenn er trifft, erhält er <number of=\"GatheringStormDuration\">6</number> Sekunden lang eine Steigerung. Während er 2 Steigerungen hat, entfesselt seine nächste Fähigkeit einen Wirbelsturm, der denselben Schaden verursacht und das Ziel <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> Sekunde lang <status>hochschleudert</status>.<br><br>Wird die Fähigkeit während des Sprungs benutzt, trifft sie stattdessen in einem kreisförmigen Bereich.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "Windmauer",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                400
+            ],
+            "summary": "Erschafft eine Mauer, die alle gegnerischen Projektile 4 Sekunden lang abblockt.",
+            "description": "Yasuo beschwört eine Windmauer, die 4 Sekunden lang alle gegnerischen Geschosse abwehrt.",
+            "details": "Turmgeschosse und -strahlen werden nicht abgewehrt.",
+            "markup": "Yasuo beschwört eine Windmauer, die 4 Sekunden lang alle gegnerischen Geschosse abwehrt.",
+            "levelUp": [
+                {
+                    "name": "Breite",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "Sausende Klinge",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                475
+            ],
+            "summary": "Sprintet durch einen anvisierten Gegner hindurch und verursacht magischen Schaden. Jede Ausführung erhöht den Schaden des nachfolgenden Sprints, bis zu einer Maximalgrenze.\nKann einige Sekunden lang nicht erneut auf denselben Gegner angewendet werden.\nWenn „Stahlsturm“ während des Sprints ausgeführt wird, trifft er kreisförmig.",
+            "description": "Yasuo springt durch einen anvisierten Gegner hindurch und fügt ihm 70/85/100/115/130 (+60% AP) (+20% zusätzlicher Angriffsschaden) magischen Schaden zu. Jeder Einsatz dieser Fähigkeit gewährt 5 Sekunden lang zusätzlichen Schaden in Höhe von 17.5/21.25/25/28.75/32.5 (+15% AP) (+5% zusätzlicher Angriffsschaden) für nachfolgende Einsätze (bis zu 4-mal).\nDiese Fähigkeit hat eine Abklingzeit von 10/9/8/7/6 Sekunden pro Ziel.",
+            "markup": "Yasuo springt durch einen anvisierten Gegner hindurch und fügt ihm <magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% AP) (+20% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> zu. Jeder Einsatz dieser Fähigkeit gewährt <number of=\"StackDuration\">5</number> Sekunden lang zusätzlichen Schaden in Höhe von <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% AP) (+5% zusätzlicher Angriffsschaden)</number></magicDamage> für nachfolgende Einsätze (bis zu <number of=\"MaxStacks\">4</number>-mal).<br><br>Diese Fähigkeit hat eine Abklingzeit von <number of=\"PerTargetCooldown\">10/9/8/7/6</number> Sekunden pro Ziel.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "Abklingzeit pro Einheit",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% AP) (+5% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% AP) (+20% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "Windschwert",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                1400
+            ],
+            "summary": "Springt zu einem gegnerischen Champion, der sich in der Luft befindet, verursacht normalen Schaden und hält alle Gegner in der Nähe, die hochgeschleudert sind, in der Luft fest. Gewährt die maximale Anzahl an Steigerungen von „Entschlossenheit“, setzt aber alle Steigerungen von „Aufziehender Sturm“ zurück.\nYasuo erhält danach für eine moderate Zeitspanne zusätzliche Rüstungsdurchdringung auf seine kritischen Treffer.",
+            "description": "Yasuo teleportiert zu einem gegnerischen hochgeschleuderten Champion, fügt ihm 200/350/500 (+150% zusätzlicher Angriffsschaden) normalen Schaden zu und hält alle nahen hochgeschleuderten Gegner, weitere 1 Sekunde(n) in der Luft. Yasuo erhält außerdem maximale Steigerungen, verliert aber alle Steigerungen von Stahlsturm.\nDanach ignorieren Yasuos kritische Treffer 15 Sekunden lang 60% der zusätzlichen Rüstung.",
+            "markup": "Yasuo teleportiert zu einem gegnerischen <status>hochgeschleuderten</status> Champion, fügt ihm <physicalDamage><number of=\"Damage\">200/350/500 (+150% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu und hält alle nahen <status>hochgeschleuderten</status> Gegner, weitere <number of=\"RKnockupDuration\">1</number> Sekunde(n) in der Luft. Yasuo erhält außerdem maximale <keywordMajor>Steigerungen</keywordMajor>, verliert aber alle Steigerungen von <spellName>Stahlsturm</spellName>.<br><br>Danach ignorieren Yasuos kritische Treffer <number of=\"RBuffDuration\">15</number> Sekunden lang <scaleArmor><number of=\"RPercentArmorPen\" unit=\"%\">60%</number> der zusätzlichen Rüstung</scaleArmor>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Duellant",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04021
+        },
+        {
+            "position": "TOP",
+            "share": 0.016
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01316
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

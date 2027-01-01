@@ -1,0 +1,971 @@
+{
+    "id": 777,
+    "alias": "Yone",
+    "name": "Yone",
+    "title": "Wiecznie Żywy",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+    "resource": "Płynność",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.9,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 500,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YonePassive",
+            "name": "Szlak Łowcy",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonepassive.png",
+            "ranks": 1,
+            "summary": "Co drugi atak Yone zadaje obrażenia magiczne. Dodatkowo jego szansa na trafienie krytyczne jest zwiększona.",
+            "description": "Stal i Duch: Yone używa dwóch ostrzy, sprawiając, że co drugi atak zadaje 50% obrażeń magicznych.\nZamiar: Szansa na trafienie krytyczne Yonego jest zwiększona o 100%, ale jego obrażenia trafienia krytycznego zostają zmniejszone do 200%. Zyskujesz 0.5 pkt. dodatkowych obrażeń od ataku za każdy 1% szansy na trafienie krytyczne powyżej 100%.",
+            "details": "Zamiar jest naliczany po innych efektach wpływających na szansę na trafienie krytyczne.\nAktualna premia: @f2@% szansy na trafienie krytyczne, @f3@ pkt. dodatkowych obrażeń od ataku.",
+            "markup": "<spellPassive>Stal i Duch:</spellPassive> Yone używa dwóch ostrzy, sprawiając, że co drugi atak zadaje <magicDamage><number of=\"MagicDamageSplit\" times=\"100\" unit=\"%\">50%</number> obrażeń magicznych</magicDamage>.<br><br><spellPassive>Zamiar:</spellPassive> Szansa na trafienie krytyczne Yonego jest zwiększona o <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>, ale jego obrażenia trafienia krytycznego zostają zmniejszone do <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Zyskujesz <physicalDamage><number of=\"YoneCritToAD\" times=\"0.01\">0.5</number> pkt. dodatkowych obrażeń od ataku</physicalDamage> za każdy 1% szansy na trafienie krytyczne powyżej 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "MagicDamageSplit": [
+                    0.5
+                ],
+                "YoneCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YoneQ",
+            "name": "Śmiercionośna Stal",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoneq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Darmowa",
+            "range": [
+                450
+            ],
+            "summary": "Yone tnie w przód, zadając obrażenia wszystkim wrogom w linii.\nPrzy trafieniu umiejętność przyznaje ładunek Nadchodzącej Burzy na kilka sekund. Przy 2 ładunkach Śmiercionośna Stal Yone sprawia, że bohater doskakuje, generując falę, która wyrzuca wrogów w powietrze.",
+            "description": "Yone atakuje w przód, zadając 25/50/75/100/125 (+105% obrażeń od ataku) pkt. obrażeń fizycznych.\nPrzy trafieniu otrzymuje ładunek na 6 sek. Po uzyskaniu 2 ładunków ta umiejętność powoduje, że Yone doskakuje, generując falę wiatru, która podrzuca wrogów na 0.75 sek. i zadaje 25/50/75/100/125 (+105% obrażeń od ataku) pkt. obrażeń fizycznych.",
+            "details": "Ta umiejętność jest traktowana jak atak: może trafić krytycznie, zadając 25/50/75/100/125 (+210% obrażeń od ataku) pkt. obrażeń fizycznych. Ponadto nakłada efekty przy trafieniu i kradzież zdrowia na pierwszego trafionego wroga, można ją przerwać za pomocą kontroli tłumu, a jej czas odnowienia i rzucenia są skracane przez prędkość ataku.",
+            "markup": "Yone atakuje w przód, zadając <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br>Przy trafieniu otrzymuje ładunek na <number of=\"BuffDuration\">6</number> sek. Po uzyskaniu 2 ładunków ta umiejętność powoduje, że Yone doskakuje, generując falę wiatru, która <status>podrzuca</status> wrogów na <number of=\"Q3KnockupDuration\">0.75</number> sek. i zadaje <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Q3AoESize": [
+                    100
+                ],
+                "Q3DashSpeed": [
+                    1500
+                ],
+                "Q3KnockupDuration": [
+                    0.75
+                ],
+                "Q3KnockupHeight": [
+                    0.5
+                ],
+                "Q3MaxDistance": [
+                    450
+                ],
+                "Q3MinDistance": [
+                    450
+                ],
+                "QAttackSpeedCDMax": [
+                    0.66667
+                ],
+                "QAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "QBaseCastTime": [
+                    0.35
+                ],
+                "Width": [
+                    80
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "25/50/75/100/125 (+105% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% obrażeń od ataku",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "25/50/75/100/125 (+210% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% obrażeń od ataku",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "YoneQ3Missile",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YoneW",
+            "name": "Duchowe Rozpłatanie",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonew.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Darmowa",
+            "range": [
+                700
+            ],
+            "summary": "Tnie w przód, zadając obrażenia wszystkim wrogom na obszarze w kształcie stożka. Przyznaje Yone tarczę, której wytrzymałość wzrasta wraz z liczbą trafionych atakiem bohaterów.\nCzas odnowienia i czas rzucenia Duchowego Rozpłatania skalują się z prędkością ataku.",
+            "description": "Yone tnie w przód, zadając wrogom obrażenia fizyczne w wysokości 5/10/15/20/25 pkt. + 4/4.5/5/5.5/6% ich maksymalnego zdrowia i obrażenia magiczne w wysokości 5/10/15/20/25 pkt. + 4/4.5/5/5.5/6% ich maksymalnego zdrowia.\nPrzy trafieniu Yone zyskuje 40–90 (Poziom 1–18) (+65% dodatkowych obrażeń od ataku) pkt. wytrzymałości tarczy na 1.5 sek. Wytrzymałość tarczy zwiększa się za każdego trafionego bohatera.",
+            "details": "Wytrzymałość tarczy zwiększa się o 100% za trafienie pierwszego bohatera i o 50% za kolejnych bohaterów.\nCzasy odnowienia i rzucenia tej umiejętności są zmniejszane przez prędkość ataku.\nZadaje min. 30–400 (Poziom 1–18) pkt. całkowitych obrażeń stworom.",
+            "markup": "Yone tnie w przód, zadając wrogom <physicalDamage>obrażenia fizyczne w wysokości <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> pkt. + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> ich maksymalnego zdrowia</physicalDamage> i <magicDamage>obrażenia magiczne w wysokości <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> pkt. + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> ich maksymalnego zdrowia</magicDamage>.<br><br>Przy trafieniu Yone zyskuje <shield><number of=\"WShield\">40–90 (Poziom 1–18) (+65% dodatkowych obrażeń od ataku)</number> pkt. wytrzymałości tarczy</shield> na <number of=\"ShieldDuration\">1.5</number> sek. Wytrzymałość <shield>tarczy</shield> zwiększa się za każdego trafionego bohatera.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Całkowite obrażenia od maksymalnego zdrowia",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealing": [
+                    0
+                ],
+                "BaseShield": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "ConeWidth": [
+                    40
+                ],
+                "FirstChampShieldMultiplier": [
+                    1
+                ],
+                "HealthStealMultiplier": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ],
+                "MinionMod": [
+                    0.25
+                ],
+                "SecondChampShieldMultiplier": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldbADRatio": [
+                    0.65
+                ],
+                "WAttackSpeedCDMax": [
+                    0.57142
+                ],
+                "WAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "WAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "WAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "WBaseCastTime": [
+                    0.5
+                ],
+                "WCritMultiplier": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinimumDamageMinions": {
+                    "text": "30–400 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                240,
+                                280,
+                                320,
+                                360,
+                                400
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150–320 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270,
+                                280,
+                                290,
+                                300,
+                                310,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "WDamage": {
+                    "text": "10/20/30/40/50 (+100% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "WShield": {
+                    "text": "40–90 (Poziom 1–18) (+65% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                42.9412,
+                                45.8824,
+                                48.8235,
+                                51.7647,
+                                54.7059,
+                                57.6471,
+                                60.5882,
+                                63.5294,
+                                66.4706,
+                                69.4118,
+                                72.3529,
+                                75.2941,
+                                78.2353,
+                                81.1765,
+                                84.1176,
+                                87.0588,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "{8dfeb810}": {
+                    "text": "20–100% (Poziom 1–18) obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20–100% (Poziom 1–18) obrażeń od ataku",
+                            "levels": [
+                                0.2,
+                                0.247059,
+                                0.294118,
+                                0.341176,
+                                0.388235,
+                                0.435294,
+                                0.482353,
+                                0.529412,
+                                0.576471,
+                                0.623529,
+                                0.670588,
+                                0.717647,
+                                0.764706,
+                                0.811765,
+                                0.858824,
+                                0.905882,
+                                0.952941,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldbADRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "WShield": {
+                            "text": "40–90 (Poziom 1–18) (+75% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        42.9412,
+                                        45.8824,
+                                        48.8235,
+                                        51.7647,
+                                        54.7059,
+                                        57.6471,
+                                        60.5882,
+                                        63.5294,
+                                        66.4706,
+                                        69.4118,
+                                        72.3529,
+                                        75.2941,
+                                        78.2353,
+                                        81.1765,
+                                        84.1176,
+                                        87.0588,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone tnie w przód, zadając wrogom obrażenia fizyczne w wysokości 5/10/15/20/25 pkt. + 4/4.5/5/5.5/6% ich maksymalnego zdrowia i obrażenia magiczne w wysokości 5/10/15/20/25 pkt. + 4/4.5/5/5.5/6% ich maksymalnego zdrowia.\nPrzy trafieniu Yone zyskuje 40–90 (Poziom 1–18) (+75% dodatkowych obrażeń od ataku) pkt. wytrzymałości tarczy na 1.5 sek. Wytrzymałość tarczy zwiększa się za każdego trafionego bohatera.",
+                    "markup": "Yone tnie w przód, zadając wrogom <physicalDamage>obrażenia fizyczne w wysokości <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> pkt. + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> ich maksymalnego zdrowia</physicalDamage> i <magicDamage>obrażenia magiczne w wysokości <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> pkt. + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> ich maksymalnego zdrowia</magicDamage>.<br><br>Przy trafieniu Yone zyskuje <shield><number of=\"WShield\">40–90 (Poziom 1–18) (+75% dodatkowych obrażeń od ataku)</number> pkt. wytrzymałości tarczy</shield> na <number of=\"ShieldDuration\">1.5</number> sek. Wytrzymałość <shield>tarczy</shield> zwiększa się za każdego trafionego bohatera."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YoneE",
+            "name": "Wyzwolona Dusza",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonee.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "costText": "Darmowa",
+            "range": [
+                25000
+            ],
+            "summary": "Duch Yone zostawia za sobą jego ciało, zyskując prędkość ruchu. Po zakończeniu działania tej umiejętności duch Yone powraca do jego ciała i ponownie zadaje część obrażeń, które zadał jako duch.",
+            "description": "Yone przyjmuje duchową postać na 5 sek., zyskując od 10% do 30% zwiększającej się prędkości ruchu i zostawiając za sobą cielesną powłokę na czas trwania tej umiejętności.\nGdy duchowa postać przeminie, Yone powróci do swego ciała i zada 25/27.5/30/32.5/35% wszystkich obrażeń od ataków i umiejętności, które zadał bohaterom jako duch. Możesz ponownie użyć tej umiejętności w czasie trwania duchowej postaci.\nPonowne użycie: Zakończ duchową postać wcześniej.",
+            "details": "Yone nie może powrócić do swojego ciała, gdy jest pod wpływem twardej kontroli tłumu.",
+            "markup": "Yone przyjmuje duchową postać na <number of=\"ReturnTimer\">5</number> sek., zyskując od <speed><number of=\"StartingMS\" times=\"100\" unit=\"%\">10%</number></speed> do <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30%</number> zwiększającej się prędkości ruchu</speed> i zostawiając za sobą cielesną powłokę na czas trwania tej umiejętności.<br><br>Gdy duchowa postać przeminie, Yone powróci do swego ciała i zada <number of=\"DeathmarkPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number> wszystkich obrażeń od ataków i umiejętności, które zadał bohaterom jako duch. Możesz <recast>ponownie użyć</recast> tej umiejętności w czasie trwania duchowej postaci.<br><br><recast>Ponowne użycie: </recast>Zakończ duchową postać wcześniej.",
+            "levelUp": [
+                {
+                    "name": "Powtórzone Obrażenia",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "DeathmarkBase": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "DeathmarkPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "EDashRange": [
+                    300
+                ],
+                "EDashSpeed": [
+                    1200
+                ],
+                "MissingHealthPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "MovementSpeed": [
+                    0.3
+                ],
+                "OnHitIncrease": [
+                    0.25
+                ],
+                "RecastLockout": [
+                    0.5
+                ],
+                "ReturnTimer": [
+                    5
+                ],
+                "StartingMS": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{df232269}": {
+                    "text": "20/35/50/65/80 (+25% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% obrażeń od ataku",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "YoneR",
+            "name": "Przypieczętowany Los",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoner.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Darmowa",
+            "range": [
+                1000
+            ],
+            "summary": "Yone miga za ostatniego bohatera w linii i wykonuje cięcie tak mocne, że przyciąga do siebie wszystkich trafionych wrogów.",
+            "description": "Yone uderza wszystkich wrogów na swej drodze, zadając 100/200/300 (+40% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych oraz 100/200/300 (+40% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych, po czym pojawia się za ostatnim trafionym celem, podrzuca ofiary i przyciąga je do siebie.",
+            "details": "Jeśli Yone nie trafi żadnego wrogiego bohatera, mignie na maksymalną odległość.",
+            "markup": "Yone uderza wszystkich wrogów na swej drodze, zadając <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+40% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> oraz <magicDamage><number of=\"TooltipDamage\">100/200/300 (+40% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage>, po czym pojawia się za ostatnim trafionym celem, <status>podrzuca</status> ofiary i przyciąga je do siebie.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "BlinkDistanceBehindTarget": [
+                    200
+                ],
+                "RKnockTowardsDampener": [
+                    0.8
+                ],
+                "RKnockTowardsSpeed": [
+                    3000
+                ],
+                "RKnockupDuration": [
+                    0.75
+                ],
+                "RKnockupHeight": [
+                    0.5
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+80% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TooltipDamage": {
+                    "text": "100/200/300 (+40% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "200/400/600 (+100% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipDamage": {
+                            "text": "100/200/300 (+50% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone uderza wszystkich wrogów na swej drodze, zadając 100/200/300 (+50% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych oraz 100/200/300 (+50% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych, po czym pojawia się za ostatnim trafionym celem, podrzuca ofiary i przyciąga je do siebie.",
+                    "markup": "Yone uderza wszystkich wrogów na swej drodze, zadając <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+50% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> oraz <magicDamage><number of=\"TooltipDamage\">100/200/300 (+50% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage>, po czym pojawia się za ostatnim trafionym celem, <status>podrzuca</status> ofiary i przyciąga je do siebie."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilny",
+        "Pojedynkowicz"
+    ],
+    "since": "10.16",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03713
+        },
+        {
+            "position": "TOP",
+            "share": 0.03513
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YoneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

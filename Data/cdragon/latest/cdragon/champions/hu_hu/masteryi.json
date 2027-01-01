@@ -1,0 +1,1036 @@
+{
+    "id": 11,
+    "alias": "MasterYi",
+    "name": "Master Yi",
+    "title": "a wuju nagymester",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/11.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 251,
+        "manaPerLevel": 42,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MasterYiPassive",
+            "name": "Kettős vágás",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_passive1.png",
+            "ranks": 1,
+            "summary": "Master Yi egymást követő alaptámadásai alkalmanként kettős csapást váltanak ki.",
+            "description": "Master Yi minden 4. alaptámadása kettős csapás lesz. A második támadás 50% sebzés fizikai sebzést okoz.",
+            "details": "A második támadás normál támadásnak felel meg, okozhat kritikus találatot és alkalmazza a találati hatásokat.",
+            "markup": "Master Yi minden <number of=\"AttackCount\">4</number>. alaptámadása kettős csapás lesz. A második támadás <physicalDamage><number of=\"TotalDamage\">50% sebzés</number> fizikai sebzést okoz</physicalDamage>.",
+            "values": {
+                "AttackCount": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AlphaStrike",
+            "name": "Alfa-csapás",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_q.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19.5,
+                19,
+                18.5,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Master Yi szemkápráztató sebességgel átteleportál a harcmezőn, és fizikai sebzést okoz az útjába eső ellenfeleknek, miközben nem lehet őt megcélozni. Az Alfa-csapás kritikus találatot jelenthet, valamint bónusz fizikai sebzést okoz a szörnyeknek. Az alaptámadások csökkentik az Alfa-csapás töltési idejét.",
+            "description": "Master Yi megcélozhatatlanná válik, és teleportálással csap le a célpont közelében lévő ellenfelekre. 4 találat után 20/40/60/80/100 (+60% sebzés) fizikai sebzést okoz minden eltalált ellenfélnek.\nHa nincs másik célpont, a képesség újra és újra lecsaphat ugyanarra az ellenfélre, és az elsőt követő találatok 25% fizikai sebzést okoznak (5/10/15/20/25 (+15% sebzés)), de egy célpont ellen maximum 35/70/105/140/175 (+105% sebzés) fizikai sebzést.",
+            "details": "75% sebzéssel alkalmazza a találati hatásokat. Az egymást követő találatok sebzése ennek 25%-a lesz.\nElérhet kritikus csapást, amely 20/40/60/80/100 (+60% sebzés) fizikai sebzést okoz. Az elsőt követő találatok sebzése ennek 25%-ára csökken (egy célpont ellen maximum 70/140/210/280/350 (+210% sebzés)).\nA dzsungelbeli szörnyek csapásonként 60/85/110/135/160 bónusz sebzést szenvednek el.\nA támadások 1 másodperccel csökkentik a képesség töltési idejét.\nAz Alfa-csapás nem csökkenti a saját töltési idejét, és nem halmozza a Kettős vágás találati hatásait.\nMaster Yi az eredeti célpont közelében jelenik meg újra.",
+            "markup": "Master Yi megcélozhatatlanná válik, és teleportálással csap le a célpont közelében lévő ellenfelekre. <number of=\"AlphaStrikeBounces\">4</number> találat után <physicalDamage><number of=\"TotalDamage\">20/40/60/80/100 (+60% sebzés)</number> fizikai sebzést</physicalDamage> okoz minden eltalált ellenfélnek. <br><br>Ha nincs másik célpont, a képesség újra és újra lecsaphat ugyanarra az ellenfélre, és az elsőt követő találatok <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number> fizikai sebzést okoznak (<physicalDamage><number of=\"SubesquentDamage\">5/10/15/20/25 (+15% sebzés)</number></physicalDamage>), de egy célpont ellen maximum <physicalDamage><number of=\"SingleTotalDamage\">35/70/105/140/175 (+105% sebzés)</number> fizikai sebzést</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Szörnyek elleni bónusz sebzés",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "20/19.5/19/18.5/18"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AlphaStrikeBounces": [
+                    4
+                ],
+                "AttackDamageRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "BaseOnHitMultiplier": [
+                    0.75
+                ],
+                "BasicAttackCDR": [
+                    1
+                ],
+                "BonusCritDamageRatio": [
+                    1
+                ],
+                "BonusMonsterDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "SubsequentHitMultiplier": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritBonus": {
+                    "text": "20/40/60/80/100 (+60% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                -20,
+                                -40,
+                                -60,
+                                -80,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-60% sebzés",
+                            "values": [
+                                -0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "120% sebzés",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "40/80/120/160/200",
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "SingleCritTotalDamage": {
+                    "text": "70/140/210/280/350 (+210% sebzés)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% sebzés",
+                            "values": [
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "70/140/210/280/350",
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "SingleTotalDamage": {
+                    "text": "35/70/105/140/175 (+105% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% sebzés",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "SubesquentDamage": {
+                    "text": "5/10/15/20/25 (+15% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% sebzés",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/40/60/80/100 (+60% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% sebzés",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{b0f66055}": {
+                    "text": "5/10/15/20/25 (+15% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                -5,
+                                -10,
+                                -15,
+                                -20,
+                                -25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-15% sebzés",
+                            "values": [
+                                -0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "30% sebzés",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10/20/30/40/50",
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackDamageRatio": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            20,
+                            45,
+                            70,
+                            95,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "CritBonus": {
+                            "text": "20/45/70/95/120 (+40% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -20,
+                                        -45,
+                                        -70,
+                                        -95,
+                                        -120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-40% sebzés",
+                                    "values": [
+                                        -0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "80% sebzés",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "40/90/140/190/240",
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleCritTotalDamage": {
+                            "text": "70/157.5/245/332.5/420 (+140% sebzés)",
+                            "parts": [
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "140% sebzés",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "70/157.5/245/332.5/420",
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleTotalDamage": {
+                            "text": "35/78.75/122.5/166.25/210 (+70% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70% sebzés",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "SubesquentDamage": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10% sebzés",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "20/45/70/95/120 (+40% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% sebzés",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b0f66055}": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -5,
+                                        -11.25,
+                                        -17.5,
+                                        -23.75,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-10% sebzés",
+                                    "values": [
+                                        -0.1
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "20% sebzés",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "10/22.5/35/47.5/60",
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Master Yi megcélozhatatlanná válik, és teleportálással csap le a célpont közelében lévő ellenfelekre. 4 találat után 20/45/70/95/120 (+40% sebzés) fizikai sebzést okoz minden eltalált ellenfélnek.\nHa nincs másik célpont, a képesség újra és újra lecsaphat ugyanarra az ellenfélre, és az elsőt követő találatok 25% fizikai sebzést okoznak (5/11.25/17.5/23.75/30 (+10% sebzés)), de egy célpont ellen maximum 35/78.75/122.5/166.25/210 (+70% sebzés) fizikai sebzést.",
+                    "markup": "Master Yi megcélozhatatlanná válik, és teleportálással csap le a célpont közelében lévő ellenfelekre. <number of=\"AlphaStrikeBounces\">4</number> találat után <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+40% sebzés)</number> fizikai sebzést</physicalDamage> okoz minden eltalált ellenfélnek. <br><br>Ha nincs másik célpont, a képesség újra és újra lecsaphat ugyanarra az ellenfélre, és az elsőt követő találatok <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number> fizikai sebzést okoznak (<physicalDamage><number of=\"SubesquentDamage\">5/11.25/17.5/23.75/30 (+10% sebzés)</number></physicalDamage>), de egy célpont ellen maximum <physicalDamage><number of=\"SingleTotalDamage\">35/78.75/122.5/166.25/210 (+70% sebzés)</number> fizikai sebzést</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AlphaStrikeBounce",
+                    "movement": "time",
+                    "travelTime": 0.18,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissile",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissileReturn",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "MasterYi_Q_Reposition",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Meditate",
+            "name": "Meditáció",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 mana (+6% maximális mana másodpercenként)",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi pusztán a tudata erejével felfrissíti magát, visszatölti az életerejét, valamint a töltés ideje alatt kevesebb sebzést szenved el. Ezenfelül Master Yi Kettős vágás-jelzőket gyűjt, és minden másodpercnyi varázslással szünetelteti a Wuju stílus és a Hegylakó időtartamát.",
+            "description": "Master Yi varázsolni kezd, és 4 másodperc alatt 120/200/280/360/440 (+100% varázserő) életerőt nyer vissza. A gyógyítás Master Yi hiányzó életerejének függvényében legfeljebb 100%-kal növekedhet.\nVarázslás közben, majd még 0.5 másodpercig Master Yi 70% ponttal csökkentett sebzést szenved el, ami 45/47.5/50/52.5/55%-ra csökken az első 0.5 másodperc után.",
+            "details": "Master Yi Kettős vágás-jelzőket gyűjt.\nA sebzéscsökkentő hatás tornyok ellen feleződik.",
+            "markup": "Master Yi varázsolni kezd, és <number of=\"HealDuration\">4</number> másodperc alatt <healing><number of=\"TotalHeal\">120/200/280/360/440 (+100% varázserő)</number> életerőt</healing> nyer vissza. A gyógyítás Master Yi hiányzó életerejének függvényében legfeljebb <number of=\"MaxMissingHealthPercent\" times=\"100\" unit=\"%\">100%</number>-kal növekedhet.<br><br>Varázslás közben, majd még <number of=\"DRLinger\">0.5</number> másodpercig Master Yi <number of=\"InitialDR\" times=\"100\" unit=\"%\">70%</number> ponttal csökkentett sebzést szenved el, ami <number of=\"DamageReduction\" times=\"100\" unit=\"%\">45/47.5/50/52.5/55%</number>-ra csökken az első <number of=\"InitialExtraDRDuration\">0.5</number> másodperc után.",
+            "levelUp": [
+                {
+                    "name": "Visszanyert életerő",
+                    "text": "120/200/280/360/440"
+                },
+                {
+                    "name": "Sebzéscsökkentés",
+                    "text": "45/47.5/50/52.5/55%"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    120,
+                    200,
+                    280,
+                    360,
+                    440
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DRLinger": [
+                    0.5
+                ],
+                "DamageReduction": [
+                    0.45,
+                    0.475,
+                    0.5,
+                    0.525,
+                    0.55
+                ],
+                "DamageReductionTowerMod": [
+                    0.5
+                ],
+                "HealDuration": [
+                    4
+                ],
+                "InitialExtraDR": [
+                    0.25,
+                    0.225,
+                    0.2,
+                    0.175,
+                    0.15
+                ],
+                "InitialExtraDRDuration": [
+                    0.5
+                ],
+                "MaxMissingHealthPercent": [
+                    1
+                ],
+                "PercentManaCostPerSecond": [
+                    0.06
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "InitialDR": {
+                    "text": "70%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "120/200/280/360/440 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280,
+                                360,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WujuStyle",
+            "name": "Wuju stílus",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                20
+            ],
+            "summary": "Az alaptámadások bónusz tényleges sebzést okoznak.",
+            "description": "Master Yi támadásai 5 másodpercig további 20/25/30/35/40 (+35% bónusz sebzés) tényleges sebzést okoznak.",
+            "details": "A Wuju stílus hátralévő időtartama nem csökken a Alfa-csapás és a Meditáció használata során.",
+            "markup": "Master Yi támadásai <number of=\"Duration\">5</number> másodpercig további <trueDamage><number of=\"TotalDamage\">20/25/30/35/40 (+35% bónusz sebzés)</number> tényleges sebzést</trueDamage> okoznak.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "Duration": [
+                    5
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/25/30/35/40 (+35% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% bónusz sebzés",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "15/20/25/30/35 (+20% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% bónusz sebzés",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Master Yi támadásai 5 másodpercig további 15/20/25/30/35 (+20% bónusz sebzés) tényleges sebzést okoznak.",
+                    "markup": "Master Yi támadásai <number of=\"Duration\">5</number> másodpercig további <trueDamage><number of=\"TotalDamage\">15/20/25/30/35 (+20% bónusz sebzés)</number> tényleges sebzést</trueDamage> okoznak."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Highlander",
+            "name": "Hegylakó",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_r.png",
+            "ranks": 3,
+            "cooldown": [
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Master Yi páratlan ügyességgel mozog, átmenetileg megnő a mozgási és a támadási sebessége, és immunissá válik a lassító hatásokra. Mialatt a képesség aktív, a hősgyilkosságok és az asszisztok meghosszabbítják a Hegylakó időtartamát. A gyilkosságok és az asszisztok passzívan csökkentik a többi képesség töltési idejét.",
+            "description": "Passzív: a hősök kiiktatása 70%-kal csökkenti Master Yi alapképességeinek megmaradt töltési idejét.\nAktív: Master Yi révületbe kerül, amely a mozgási sebességet 25/45/65%-kal, a támadási sebességet pedig 40/50/60%-kal növeli, és 7 másodpercre ellenállóvá teszi őt a lassító hatásokkal szemben. A hősök kiiktatása 7 másodperccel meghosszabbítja a képesség időtartamát.",
+            "details": "A Hegylakó hátralévő időtartama nem csökken az Alfa-csapás és a Meditáció használata során.",
+            "markup": "<spellPassive>Passzív:</spellPassive> a hősök kiiktatása <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">70%</number>-kal csökkenti Master Yi alapképességeinek megmaradt töltési idejét.<br><br><spellActive>Aktív:</spellActive> Master Yi révületbe kerül, amely a <speed>mozgási sebességet <number of=\"RASBonus\" unit=\"%\">25/45/65%</number>-kal</speed>, <attackSpeed>a támadási sebességet pedig <number of=\"RMSBonus\" unit=\"%\">40/50/60%</number>-kal</attackSpeed> növeli, és <number of=\"RDuration\">7</number> másodpercre ellenállóvá teszi őt a <status>lassító</status> hatásokkal szemben. A hősök kiiktatása <number of=\"RKillAssistExtension\">7</number> másodperccel meghosszabbítja a képesség időtartamát.",
+            "levelUp": [
+                {
+                    "name": "Támadási sebesség",
+                    "text": "25/45/65%"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    25,
+                    45,
+                    65
+                ],
+                "RCooldownRefund": [
+                    0.7
+                ],
+                "RDuration": [
+                    7
+                ],
+                "RKillAssistExtension": [
+                    7
+                ],
+                "RMSBonus": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RCooldownRefund": [
+                            0.5
+                        ],
+                        "RDuration": [
+                            5
+                        ],
+                        "RKillAssistExtension": [
+                            5
+                        ]
+                    },
+                    "description": "Passzív: a hősök kiiktatása 50%-kal csökkenti Master Yi alapképességeinek megmaradt töltési idejét.\nAktív: Master Yi révületbe kerül, amely a mozgási sebességet 25/45/65%-kal, a támadási sebességet pedig 40/50/60%-kal növeli, és 5 másodpercre ellenállóvá teszi őt a lassító hatásokkal szemben. A hősök kiiktatása 5 másodperccel meghosszabbítja a képesség időtartamát.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> a hősök kiiktatása <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">50%</number>-kal csökkenti Master Yi alapképességeinek megmaradt töltési idejét.<br><br><spellActive>Aktív:</spellActive> Master Yi révületbe kerül, amely a <speed>mozgási sebességet <number of=\"RASBonus\" unit=\"%\">25/45/65%</number>-kal</speed>, <attackSpeed>a támadási sebességet pedig <number of=\"RMSBonus\" unit=\"%\">40/50/60%</number>-kal</attackSpeed> növeli, és <number of=\"RDuration\">5</number> másodpercre ellenállóvá teszi őt a <status>lassító</status> hatásokkal szemben. A hősök kiiktatása <number of=\"RKillAssistExtension\">5</number> másodperccel meghosszabbítja a képesség időtartamát."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Alaptámadás",
+        "Szuperlövész"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

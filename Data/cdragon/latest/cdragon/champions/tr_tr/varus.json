@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "Varus",
+    "title": "İntikam Oku",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "Canlı İntikam",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "Katletme veya asist halinde Varus, geçici olarak saldırı gücü ve yetenek gücü kazanır. Rakip şampiyonsa bu ilave daha da büyük olur.",
+            "description": "Varus bir rakibi katlettiğinde 5/7/9/11 (Seviye 1/6/11/16) saniyeliğine 10/15/20% (Seviye 1/7/13) Saldırı Hızı, 14 × ilave Saldırı Hızı Saldırı Gücü ve 14 × ilave Saldırı Hızı Yetenek Gücü kazanır.\nAlt edilen şampiyonlar saldırı hızı sınırını aşabilecek şekilde 30% Saldırı Hızı, 42 × ilave Saldırı Hızı Saldırı Gücü ve 42 × ilave Saldırı Hızı Yetenek Gücü kazandırır.",
+            "markup": "Varus bir rakibi katlettiğinde <number of=\"ASDuration\">5/7/9/11 (Seviye 1/6/11/16)</number> saniyeliğine <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Seviye 1/7/13)</number> Saldırı Hızı</attackSpeed>, <scaleAD><number of=\"MinionAD\">14 × ilave Saldırı Hızı</number> Saldırı Gücü</scaleAD> ve <scaleAP><number of=\"MinionAP\">14 × ilave Saldırı Hızı</number> Yetenek Gücü</scaleAP> kazanır.<br><br>Alt edilen şampiyonlar saldırı hızı sınırını aşabilecek şekilde <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> Saldırı Hızı</attackSpeed>, <scaleAD><number of=\"ChampionAD\">42 × ilave Saldırı Hızı</number> Saldırı Gücü</scaleAD> ve <scaleAP><number of=\"ChampionAP\">42 × ilave Saldırı Hızı</number> Yetenek Gücü</scaleAP> kazandırır.",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (Seviye 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × ilave Saldırı Hızı",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × ilave Saldırı Hızı",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × ilave Saldırı Hızı",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × ilave Saldırı Hızı",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × ilave Saldırı Hızı",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × ilave Saldırı Hızı",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × ilave Saldırı Hızı",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × ilave Saldırı Hızı",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (Seviye 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × ilave Saldırı Hızı",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × ilave Saldırı Hızı",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × ilave Saldırı Hızı",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × ilave Saldırı Hızı",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × ilave Saldırı Hızı",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × ilave Saldırı Hızı",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × ilave Saldırı Hızı",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × ilave Saldırı Hızı",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Varus bir rakibi katlettiğinde 5/7/9/11 (Seviye 1/6/11/16) saniyeliğine 10/15/20% (Seviye 1/7/13) Saldırı Hızı, 15 × ilave Saldırı Hızı Saldırı Gücü ve 15 × ilave Saldırı Hızı Yetenek Gücü kazanır.\nAlt edilen şampiyonlar saldırı hızı sınırını aşabilecek şekilde 30% Saldırı Hızı, 30 × ilave Saldırı Hızı Saldırı Gücü ve 30 × ilave Saldırı Hızı Yetenek Gücü kazandırır.",
+                    "markup": "Varus bir rakibi katlettiğinde <number of=\"ASDuration\">5/7/9/11 (Seviye 1/6/11/16)</number> saniyeliğine <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Seviye 1/7/13)</number> Saldırı Hızı</attackSpeed>, <scaleAD><number of=\"MinionAD\">15 × ilave Saldırı Hızı</number> Saldırı Gücü</scaleAD> ve <scaleAP><number of=\"MinionAP\">15 × ilave Saldırı Hızı</number> Yetenek Gücü</scaleAP> kazanır.<br><br>Alt edilen şampiyonlar saldırı hızı sınırını aşabilecek şekilde <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> Saldırı Hızı</attackSpeed>, <scaleAD><number of=\"ChampionAD\">30 × ilave Saldırı Hızı</number> Saldırı Gücü</scaleAD> ve <scaleAP><number of=\"ChampionAP\">30 × ilave Saldırı Hızı</number> Yetenek Gücü</scaleAP> kazandırır."
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "Deşen Ok",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Varus yayını gerer ve bırakmaya hazırlandığı süre arttıkça fazladan menzil ve hasar kazanan güçlü bir atış yapar.",
+            "description": "Güç Toplamaya Başla: Varus yayını çekerek kendisini %20 yavaşlatır. Varus 4 saniyenin ardından oku fırlatmazsa yeteneği iptal eder ve mana bedelinin %50 kadarını geri kazanır.\nBırak: Varus oku atarak 50/100/150/200/250 (+80% ilave SG) Fiziksel Hasar verir. Bu hasar, isabet alan rakip başına %15 azalır (en az %33). Hasar ve Maraz patlama etkileri, güç toplama süresine bağlı olarak en fazla %70 artar (en fazla 85/170/255/340/425 (+136% ilave SG) Fiziksel Hasar).",
+            "markup": "<attention>Güç Toplamaya Başla:</attention> Varus yayını çekerek kendisini %<number of=\"MoveSpeedMod\" times=\"-100\">20</number> <status>yavaşlatır</status>. Varus <number of=\"MaxChannelDuration\">4</number> saniyenin ardından oku fırlatmazsa yeteneği iptal eder ve mana bedelinin %<number of=\"ManaRefund\" times=\"100\">50</number> kadarını geri kazanır.<br><br><attention>Bırak:</attention> Varus oku atarak <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+80% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir. Bu hasar, isabet alan rakip başına %<number of=\"FalloffPercent\" times=\"100\">15</number> azalır (en az %<number of=\"MinDamagePercent\" times=\"100\">33</number>). Hasar ve <keywordMajor>Maraz</keywordMajor> patlama etkileri, güç toplama süresine bağlı olarak en fazla %<number of=\"MaxChannelAmp\" times=\"100\">70</number> artar (en fazla <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+136% ilave SG)</number> Fiziksel Hasar</physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% ilave SG",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% ilave SG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% ilave SG",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% ilave SG",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Güç Toplamaya Başla: Varus yayını çekerek kendisini %20 yavaşlatır. Varus 4 saniyenin ardından oku fırlatmazsa yeteneği iptal eder ve mana bedelinin %50 kadarını geri kazanır.\nBırak: Varus oku atarak 50/100/150/200/250 (+90% ilave SG) Fiziksel Hasar verir. Bu hasar, isabet alan rakip başına %15 azalır (en az %33). Hasar ve Maraz patlama etkileri, güç toplama süresine bağlı olarak en fazla %70 artar (en fazla 85/170/255/340/425 (+153% ilave SG) Fiziksel Hasar).",
+                    "markup": "<attention>Güç Toplamaya Başla:</attention> Varus yayını çekerek kendisini %<number of=\"MoveSpeedMod\" times=\"-100\">20</number> <status>yavaşlatır</status>. Varus <number of=\"MaxChannelDuration\">4</number> saniyenin ardından oku fırlatmazsa yeteneği iptal eder ve mana bedelinin %<number of=\"ManaRefund\" times=\"100\">50</number> kadarını geri kazanır.<br><br><attention>Bırak:</attention> Varus oku atarak <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir. Bu hasar, isabet alan rakip başına %<number of=\"FalloffPercent\" times=\"100\">15</number> azalır (en az %<number of=\"MinDamagePercent\" times=\"100\">33</number>). Hasar ve <keywordMajor>Maraz</keywordMajor> patlama etkileri, güç toplama süresine bağlı olarak en fazla %<number of=\"MaxChannelAmp\" times=\"100\">70</number> artar (en fazla <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% ilave SG)</number> Fiziksel Hasar</physicalDamage>)."
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% ilave SG",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% ilave SG",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Güç Toplamaya Başla: Varus yayını çekerek kendisini %20 yavaşlatır. Varus 4 saniyenin ardından oku fırlatmazsa yeteneği iptal eder ve mana bedelinin %50 kadarını geri kazanır.\nBırak: Varus oku atarak 50/100/150/200/250 (+90% ilave SG) Fiziksel Hasar verir. Bu hasar, isabet alan rakip başına %15 azalır (en az %33). Hasar ve Maraz patlama etkileri, güç toplama süresine bağlı olarak en fazla %70 artar (en fazla 85/170/255/340/425 (+153% ilave SG) Fiziksel Hasar).",
+                    "markup": "<attention>Güç Toplamaya Başla:</attention> Varus yayını çekerek kendisini %<number of=\"MoveSpeedMod\" times=\"-100\">20</number> <status>yavaşlatır</status>. Varus <number of=\"MaxChannelDuration\">4</number> saniyenin ardından oku fırlatmazsa yeteneği iptal eder ve mana bedelinin %<number of=\"ManaRefund\" times=\"100\">50</number> kadarını geri kazanır.<br><br><attention>Bırak:</attention> Varus oku atarak <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir. Bu hasar, isabet alan rakip başına %<number of=\"FalloffPercent\" times=\"100\">15</number> azalır (en az %<number of=\"MinDamagePercent\" times=\"100\">33</number>). Hasar ve <keywordMajor>Maraz</keywordMajor> patlama etkileri, güç toplama süresine bağlı olarak en fazla %<number of=\"MaxChannelAmp\" times=\"100\">70</number> artar (en fazla <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% ilave SG)</number> Fiziksel Hasar</physicalDamage>)."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "Maraz Sadağı",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                750
+            ],
+            "summary": "Pasif: Varus'un normal saldırıları ilave büyü hasarı verir ve Maraz bulaştırır. Varus'un diğer yetenekleri Maraz'ı patlatıp hedefin azami canına bağlı olarak büyü hasarı vermesini sağlar. Aktif: Varus bir sonraki Deşen Ok'unu güçlendirir.",
+            "description": "Pasif: Varus'un saldırıları fazladan 4/10/16/22/28 (+30% YG) (+20% ilave SG) Büyü Hasarı verir ve 6 saniyeliğine Maraz yükü uygular. En fazla 3 yük birikebilir.\nVarus'un diğer yetenekleri Maraz yüklerini patlatarak yük başına azami canın 2.5/3/3.5/4/4.5% (+1.4% / 100 YG) kadarına eşdeğer miktarda büyü hasarı verir. Bu hasar en fazla 7.5/9/10.5/12/13.5% (+4.2% / 100 YG) Azami Can Hasarı olabilir. Şampiyonlar ve destansı canavarların üstündeki Maraz yüklerini patlatmak ayrıca Varus'un temel yeteneklerinin bekleme sürelerini yük başına %11 azaltır.\nAktif: Varus'un sonraki Deşen Ok yeteneği hedeflere eksik canlarının 6/7/8/9/10% kadarına eşdeğer miktarda fazladan büyü hasarı verir. Bu hasar güç toplama süresine bağlı olarak en fazla 10.2/11.9/13.6/15.3/17% Eksik Can Hasarı olabilir.",
+            "details": "Maraz patlamalarının pasif hasarı, orman canavarlarına karşı yük başına en fazla 120 olabilir.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Varus'un saldırıları fazladan <magicDamage><number of=\"OnHitDamage\">4/10/16/22/28 (+30% YG) (+20% ilave SG)</number> Büyü Hasarı</magicDamage> verir ve <number of=\"DebuffDuration\">6</number> saniyeliğine <keywordMajor>Maraz</keywordMajor> yükü uygular. En fazla <number of=\"MaxStacks\">3</number> yük birikebilir.<br><br>Varus'un diğer yetenekleri <keywordMajor>Maraz</keywordMajor> yüklerini patlatarak yük başına <magicDamage>azami canın <number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 YG)</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir. Bu hasar en fazla <magicDamage><number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 YG)</number> Azami Can Hasarı</magicDamage> olabilir. Şampiyonlar ve destansı canavarların üstündeki <keywordMajor>Maraz</keywordMajor> yüklerini patlatmak ayrıca Varus'un temel yeteneklerinin bekleme sürelerini yük başına %<number of=\"CDRPerBlightStack\" times=\"100\">11</number> azaltır.<br><br><spellActive>Aktif:</spellActive> Varus'un sonraki <spellName>Deşen Ok</spellName> yeteneği hedeflere <magicDamage>eksik canlarının <number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number> kadarına eşdeğer miktarda fazladan büyü hasarı</magicDamage> verir. Bu hasar güç toplama süresine bağlı olarak en fazla <magicDamage><number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number> Eksik Can Hasarı</magicDamage> olabilir.",
+            "levelUp": [
+                {
+                    "name": "Saldırı Hasarı",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "Azami Can Hasarı",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "Eksik Can Hasarı",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 YG",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% YG) (+20% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% ilave SG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 YG",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "Ok Yağmuru",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Varus'un ok yağmuru, alana fiziksel hasar vererek zemini habisleştirir. Habis zemin, rakiplerin hareket hızı ile kendi kendini iyileştirme ve yenilenme hızlarını azaltır.",
+            "description": "Varus'un yağdırdığı oklar 60/90/120/150/180 (+90% ilave SG) Fiziksel Hasar vererek zemini 4 saniyeliğine habisleştirir. Habis Zemin, rakipleri %30/35/40/45/50 yavaşlatır ve %40 etkili Ağır Yara uygular.",
+            "details": "Ağır Yara iyileştirme ve yenileme etkilerini zayıflatır.",
+            "markup": "Varus'un yağdırdığı oklar <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+90% ilave SG)</number> Fiziksel Hasar</physicalDamage> vererek zemini <number of=\"GroundDuration\">4</number> saniyeliğine habisleştirir. Habis Zemin, rakipleri %<number of=\"SlowPercent\" times=\"-100\">30/35/40/45/50</number> <status>yavaşlatır</status> ve %<number of=\"GrievousAmount\" times=\"100\">40</number> etkili Ağır Yara uygular.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% ilave SG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% ilave SG",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Varus'un yağdırdığı oklar 60/90/120/150/180 (+110% ilave SG) Fiziksel Hasar vererek zemini 4 saniyeliğine habisleştirir. Habis Zemin, rakipleri %30/35/40/45/50 yavaşlatır ve %40 etkili Ağır Yara uygular.",
+                    "markup": "Varus'un yağdırdığı oklar <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+110% ilave SG)</number> Fiziksel Hasar</physicalDamage> vererek zemini <number of=\"GroundDuration\">4</number> saniyeliğine habisleştirir. Habis Zemin, rakipleri %<number of=\"SlowPercent\" times=\"-100\">30/35/40/45/50</number> <status>yavaşlatır</status> ve %<number of=\"GrievousAmount\" times=\"100\">40</number> etkili Ağır Yara uygular."
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "Musibet Zinciri",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Varus çarptığı ilk şampiyonu hareketsiz bıraktıktan sonra, çevredeki etkilenmeyen şampiyonlara da yayılarak temas anında onları da hareketsiz bırakan bir musibet sarmaşığı fırlatır.",
+            "description": "Varus'un fırlattığı musibet sarmaşığı, isabet ettiği ilk şampiyonu 2 saniyeliğine sabitler ve ona 150/250/350 (+100% YG) Büyü Hasarı verir. Sabitlenen rakipler süre boyunca 3 Maraz yükü kazanır.\nYozlaşma, ilk hedeften yayılarak henüz etkilenmemiş rakip şampiyonlara bulaşır. Bulaşması halinde aynı miktarda hasar verir ve sabitler.",
+            "markup": "Varus'un fırlattığı musibet sarmaşığı, isabet ettiği ilk şampiyonu <number of=\"RootDuration\">2</number> saniyeliğine <status>sabitler</status> ve ona <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% YG)</number> Büyü Hasarı</magicDamage> verir. <status>Sabitlenen</status> rakipler süre boyunca <number of=\"PassiveStacks\">3</number> <keywordMajor>Maraz</keywordMajor> yükü kazanır.<br><br>Yozlaşma, ilk hedeften yayılarak henüz etkilenmemiş rakip şampiyonlara bulaşır. Bulaşması halinde aynı miktarda hasar verir ve <status>sabitler</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Uzun Menzilli",
+        "Normal Saldırı"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01706
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

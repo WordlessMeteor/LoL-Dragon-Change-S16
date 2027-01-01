@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "Yorick",
+    "title": "Groparul",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "Legământ necurat",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "Yorick suferă daune reduse, iar atacurile sale de bază provoacă mai multe daune pentru fiecare moroi activ. Între timp, puterea moroilor lui Yorick crește în funcție de daunele din atac și de viața lui Yorick.",
+            "description": "Abilitățile de bază ale lui Yorick invocă moroi care au 35% AD daune din atac, 35% viață maximă viață și 0/40/90/150 (Nivel 1/6/9/12) viteză de mișcare bonus.\nYorick suferă cu 5% mai puține daune, iar atacurile sale de bază provoacă cu 5% mai multe daune pentru fiecare moroi activ.",
+            "details": "Moroii pierd 20% viață maximă pe secundă.\nMoroii suferă 50% daune de la abilitățile AoE.\nMoroii sunt imuni la încetiniri.",
+            "markup": "Abilitățile de bază ale lui Yorick invocă <keywordMajor>moroi</keywordMajor> care au <physicalDamage><number of=\"{6a50b248}\">35% AD</number> daune din atac</physicalDamage>, <scaleHealth><number of=\"{1b1dbaeb}\">35% viață maximă</number> viață</scaleHealth> și <speed><number of=\"{72c6b852}\">0/40/90/150 (Nivel 1/6/9/12)</number> viteză de mișcare bonus</speed>.<br><br>Yorick suferă cu <number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number> mai puține daune, iar atacurile sale de bază provoacă cu <number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number> mai multe daune pentru fiecare <keywordMajor>moroi</keywordMajor> activ.",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% viață maximă",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% viață maximă",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% AD",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (Nivel 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "Prevestirea războiului",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "summary": "Următorul atac al lui Yorick va provoca daune bonus și va invoca un moroi spectral care provoacă daune suplimentare și se mișcă mai repede decât ceilalți moroi ai lui Yorick. Cât timp moroiul spectral e în viață, Yorick se mișcă și el mai repede.",
+            "description": "Următorul atac al lui Yorick va provoca 30/60/90/120/150 (+120% AD) daune fizice și va invoca un moroi spectral timp de 5 secunde.\nMoroii spectrali au 8/16/24/32/40 daune bonus din atac și 15/20/25/30/35% viteză de mișcare bonus. Cât timp moroiul este activ, Yorick primește și el 15/20/25/30/35% viteză de mișcare.",
+            "details": "30/60/90/120/150 (+240% AD) daune fizice provocate cj un atac critic",
+            "markup": "Următorul atac al lui Yorick va provoca <scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% AD)</number> daune fizice</scaleAD> și va invoca un <keywordMajor>moroi spectral</keywordMajor> timp de <number of=\"GhoulTime\">5</number> secunde.<br><br><keywordMajor>Moroii spectrali</keywordMajor> au <scaleAD><number of=\"BaseSpectralAD\">8/16/24/32/40</number> daune bonus din atac</scaleAD> și <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> viteză de mișcare bonus</speed>. Cât timp moroiul este activ, Yorick primește și el <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> viteză de mișcare</speed>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Daune din atac moroi",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% AD",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% AD",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "Prevestirea molimei",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Yorick invocă un moroi în descompunere, care sosește cu o explozie violentă, provocând daune și încetinind inamicii din apropiere. Moroiul în descompunere încetinește inamicii din apropiere.",
+            "description": "Yorick declanșează o explozie violentă care provoacă 60/95/130/165/200 (+100% AP) daune magice și încetinește inamicii din zonă cu 20/25/30/35/40% timp de 1.5 secunde și invocă un moroi în descompunere timp de 5 secunde.\nMoroii în descompunere încetinesc inamicii din apropiere cu 10/12.5/15/17.5/20%.",
+            "markup": "Yorick declanșează o explozie violentă care provoacă <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% AP)</number> daune magice</magicDamage> și <status>încetinește</status> inamicii din zonă cu <number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> timp de <number of=\"ActiveSlowDuration\">1.5</number> secunde și invocă un <keywordMajor>moroi în descompunere</keywordMajor> timp de <number of=\"GhoulTime\">5</number> secunde.<br><br><keywordMajor>Moroii în descompunere</keywordMajor> <status>încetinesc</status> inamicii din apropiere cu <number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Încetinire inițială",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Încetinire persistentă",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "Prevestirea foametei",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Yorick fură forța vitală a țintei și invocă un moroi vorace care îl vindecă pentru daunele provocate.",
+            "description": "Yorick provoacă 55/85/115/145/175 (+100% AD bonus) daune magice și se vindecă cu până la 40% din daunele provocate. Un moroi vorace este invocat în spatele țintei sale timp de până la 5 secunde.\nMoroii voraci îl vindecă pe Yorick în valoare de 40% din daunele provocate. Vindecarea are o eficiență de doar 50% împotriva minionilor.",
+            "markup": "Yorick provoacă <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% AD bonus)</number> daune magice</magicDamage> și <healing>se vindecă</healing> cu până la <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> din daunele provocate. Un <keywordMajor>moroi vorace</keywordMajor> este invocat în spatele țintei sale timp de până la <number of=\"GhoulTime\">5</number> secunde.<br><br><keywordMajor>Moroii voraci</keywordMajor> îl vindecă pe Yorick în valoare de <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> din daunele provocate. Vindecarea are o eficiență de doar <number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number> împotriva minionilor.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "Prevestirea morții",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                850
+            ],
+            "summary": "Yorick invocă o stafie cu înfățișarea unuia dintre aliații săi. Dacă aliatul respectiv moare cât timp stafia lui e în viață, stafia se sacrifică pentru a-l reanima pe aliat și a-i lăsa timp să se răzbune.",
+            "description": "Yorick invocă o stafie cu înfățișarea unui campion aliat, care provoacă 45/60/75% din daunele din atac ale aliatului țintă și rezistă timp de 10 secunde. Dacă aliatul respectiv moare cât timp stafia lui e în viață, stafia se sacrifică pentru a-l reanima timp de 10 secunde.\nStafia poate fi controlată ținând apăsată tasta Alt și dând clic dreapta sau prin reactivarea abilității.",
+            "markup": "Yorick invocă o stafie cu înfățișarea unui campion aliat, care provoacă <scaleAD><number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number> din daunele din atac ale aliatului țintă</scaleAD> și rezistă timp de <number of=\"CloneDuration\">10</number> secunde. Dacă aliatul respectiv moare cât timp stafia lui e în viață, stafia se sacrifică pentru a-l reanima timp de <number of=\"ReviveDuration\">10</number> secunde.<br><br>Stafia poate fi controlată ținând apăsată tasta Alt și dând clic dreapta sau prin reactivarea abilității.",
+            "levelUp": [
+                {
+                    "name": "Procent daune",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocare",
+        "Duelist"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

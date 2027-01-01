@@ -1,0 +1,642 @@
+{
+    "id": 60067,
+    "alias": "Jade_Vayne",
+    "name": "Vayne",
+    "title": "Die Jägerin der Nacht",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60067.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 16.7,
+        "armorPerLevel": 3.4,
+        "attackDamage": 53.25,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 442,
+        "healthPerLevel": 83,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VaynePassive",
+            "name": "Jägerin der Nacht",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_nighthunter.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "Vayne jagt unbarmherzig Übeltäter. Sie erhält zusätzliches Lauftempo, wenn sie sich auf gegnerische Champions in der Nähe zubewegt.",
+            "description": "Vayne jagt unbarmherzig Übeltäter. Sie erhält 30 Lauftempo, wenn sie sich auf gegnerische Champions in der Nähe zubewegt.",
+            "markup": "Vayne jagt unbarmherzig Übeltäter. Sie erhält <speed><number of=\"MovementSpeed\">30</number> Lauftempo</speed>, wenn sie sich auf gegnerische Champions in der Nähe zubewegt.",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VayneQ",
+            "name": "Hechtrolle",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_tumble.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Vayne vollführt eine kurze Hechtrolle und bringt sich für ihren nächsten Schuss in Position. Ihr nächster Angriff verursacht zusätzlichen Schaden.",
+            "description": "Rollt eine kurze Strecke. Der nächste normale Angriff innerhalb von 7 Sekunde(n) verursacht 30/35/40/45/50% AD zusätzlichen normalen Schaden.",
+            "markup": "Rollt eine kurze Strecke. Der nächste normale Angriff innerhalb von <number of=\"BuffDuration\">7</number> Sekunde(n) verursacht <physicalDamage><number of=\"{7f17b837}\">30/35/40/45/50% AD</number> zusätzlichen normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "Angriffsschadenskalierung",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "Cooldown": [
+                    6,
+                    5,
+                    4,
+                    3,
+                    2
+                ],
+                "ScalingDamage": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "scalingDamageUlt": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "500 (+100% Lauftempo)",
+                    "parts": [
+                        {
+                            "values": [
+                                500
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Lauftempo",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{7f17b837}": {
+                    "text": "30/35/40/45/50% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30/35/40/45/50% AD",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_Attack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VayneW",
+            "name": "Silberbolzen",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_silveredbolts.png",
+            "ranks": 5,
+            "costText": "Passiv",
+            "range": [
+                750
+            ],
+            "summary": "Vayne versieht ihre Bolzen mit Spitzen aus seltenem Metall, die das Böse vergiften. Der dritte Angriff in Folge, ob normaler Angriff oder Fähigkeit, auf dasselbe Ziel verursacht einen prozentualen Teil des maximalen Lebens des Ziels als absoluten Schaden.",
+            "description": "Jeder dritte Angriff bzw. Fähigkeit in Folge gegen denselben Gegner verursacht zusätzlich 20/30/40/50/60 plus 4/5/6/7/8% des maximalen Lebens des Gegners als absoluten Schaden. (Max. Schaden gegen Monster: 200)",
+            "markup": "Jeder dritte Angriff bzw. Fähigkeit in Folge gegen denselben Gegner verursacht zusätzlich <number of=\"BaseDamage\">20/30/40/50/60</number> plus <number of=\"MaxHealthRatio\" times=\"100\" unit=\"%\">4/5/6/7/8%</number> des maximalen Lebens des Gegners als <trueDamage>absoluten Schaden</trueDamage>. (Max. Schaden gegen Monster: <number of=\"MonsterDamageCap\">200</number>)",
+            "levelUp": [
+                {
+                    "name": "Grundschaden",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Schaden abhängig vom maximalen Leben",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MonsterDamageCap": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/30/40/50/60 (+4/5/6/7/8% maximales Leben des Ziels)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "4/5/6/7/8% maximales Leben des Ziels",
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VayneE",
+            "name": "Verdammen",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_condemn.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Vayne zieht ihre schwere Armbrust von ihrem Rücken und feuert einen riesigen Bolzen auf ihr Ziel, der Schaden verursacht und es zurückstößt. Kollidiert es mit der Umgebung, wird es gepfählt, erleidet zusätzlichen Schaden und wird betäubt.",
+            "description": "Feuert einen Bolzen ab, der 45/80/115/150/185 (+50% zusätzlicher Angriffsschaden) normalen Schaden verursacht und den Gegner zurückstößt. Gegner, die mit Terrain kollidieren, erleiden 45/80/115/150/185 (+50% zusätzlicher Angriffsschaden) zusätzlichen normalen Schaden und werden 1.5 Sekunden lang betäubt.",
+            "markup": "Feuert einen Bolzen ab, der <physicalDamage><number of=\"TotalDamage\">45/80/115/150/185 (+50% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht und den Gegner zurückstößt. Gegner, die mit Terrain kollidieren, erleiden <physicalDamage><number of=\"{d1c3872a}\">45/80/115/150/185 (+50% zusätzlicher Angriffsschaden)</number> zusätzlichen normalen Schaden</physicalDamage> und werden <number of=\"StunDuration\">1.5</number> Sekunden lang <status>betäubt</status>.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Grundschaden",
+                    "text": "45/80/115/150/185"
+                }
+            ],
+            "values": {
+                "FirstHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "SecondHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "45/80/115/150/185 (+50% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{d1c3872a}": {
+                    "text": "45/80/115/150/185 (+50% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneE_Missile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VayneR",
+            "name": "Letzte Stunde",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_inquisition.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Vayne bereitet sich auf eine epische Konfrontation vor. Sie erhält zusätzlichen Angriffsschaden, Unsichtbarkeit während „Hechtrolle“ und stark erhöhtes zusätzliches Lauftempo von „Jägerin der Nacht“.",
+            "description": "Vayne bereitet sich auf eine epische Konfrontation vor und erhält 8/10/12 Sekunden lang 25/40/55 zusätzlichen Angriffsschaden. Während der Aktivierung gewährt „Hechtrolle“ 1 Sekunden lang Unsichtbarkeit und das zusätzliche Lauftempo von Jägerin der Nacht wird auf 90 erhöht.",
+            "details": "Unsichtbare Einheiten können nur durch Türme oder absolute Sicht aufgedeckt werden.",
+            "markup": "Vayne bereitet sich auf eine epische Konfrontation vor und erhält <number of=\"Duration\">8/10/12</number> Sekunden lang <physicalDamage><number of=\"ADMod\">25/40/55</number> zusätzlichen Angriffsschaden</physicalDamage>. Während der Aktivierung gewährt „Hechtrolle“ <number of=\"InvisibilityDuration\">1</number> Sekunden lang <keywordStealth>Unsichtbarkeit</keywordStealth> und das zusätzliche <speed>Lauftempo</speed> von <spellName>Jägerin der Nacht</spellName> wird auf <number of=\"UltimateMovementSpeed\">90</number> erhöht.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Dauer",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "Angriffsschaden",
+                    "text": "25/40/55"
+                }
+            ],
+            "values": {
+                "ADMod": [
+                    25,
+                    40,
+                    55
+                ],
+                "Duration": [
+                    8,
+                    10,
+                    12
+                ],
+                "InvisibilityDuration": [
+                    1
+                ],
+                "UltimateMovementSpeed": [
+                    90
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_VayneR_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Tarnung"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

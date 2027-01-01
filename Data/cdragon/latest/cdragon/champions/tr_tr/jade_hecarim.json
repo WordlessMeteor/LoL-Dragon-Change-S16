@@ -1,0 +1,1060 @@
+{
+    "id": 60120,
+    "alias": "Jade_Hecarim",
+    "name": "Hecarim",
+    "title": "Savaşın Gölgesi",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60120.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 535,
+        "healthPerLevel": 95,
+        "healthRegen": 1.75,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 40,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_HecarimPassive",
+            "name": "Savaş Yolu",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_passive.png",
+            "ranks": 1,
+            "summary": "Hecarim ilave hareket hızının belli bir yüzdesine eşdeğer miktarda saldırı gücü kazanır.",
+            "description": "Hecarim hayalet etkisi kazanır ve 10–25% (Seviye 1–18) ilave Hareket Hızı Saldırı Gücü kazanır.",
+            "details": "Hayalet etkisine sahip birimler, diğer birimlerin içinden geçebilir.",
+            "markup": "Hecarim <status>hayalet etkisi kazanır</status> ve <physicalDamage><number of=\"BonusAD\">10–25% (Seviye 1–18) ilave Hareket Hızı</number> Saldırı Gücü</physicalDamage> kazanır.",
+            "formulas": {
+                "ADPercent": {
+                    "text": "10–25% (Seviye 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "BonusAD": {
+                    "text": "10–25% (Seviye 1–18) ilave Hareket Hızı",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "10–25% (Seviye 1–18) ilave Hareket Hızı",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_HecarimQ",
+            "name": "Galeyan",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_rampage.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                24,
+                28,
+                32,
+                36,
+                40
+            ],
+            "costText": "24/28/32/36/40 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Hecarim yakındaki rakipleri biçerek onlara fiziksel hasar verir.",
+            "description": "Hecarim yakındaki rakipleri biçerek onlara 60/95/130/165/200 (+60% ilave SG) Fiziksel Hasar verir.\nHecarim bu saldırıyla en az bir rakibe hasar verirse bir Galeyan yükü kazanır ve kısa süreliğine yeteneğin taban bekleme süresini 1 saniye azaltır. Bu etki en fazla 2 defa birikebilir.",
+            "details": "Minyonlara ve canavarlara %66 Hasar verir.",
+            "markup": "Hecarim yakındaki rakipleri biçerek onlara <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>Hecarim bu saldırıyla en az bir rakibe hasar verirse bir <spellName>Galeyan</spellName> yükü kazanır ve kısa süreliğine yeteneğin taban bekleme süresini <number of=\"RampageCooldownReduction\">1</number> saniye azaltır. Bu etki en fazla <attention><number of=\"MaxStacks\">2</number></attention> defa birikebilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "24/28/32/36/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "BaseDamageBonusAD": [
+                    0.6
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    2
+                ],
+                "MinionDamageRatio": [
+                    0.66
+                ],
+                "RampageBonusRatio": [
+                    0
+                ],
+                "RampageCooldownReduction": [
+                    1
+                ],
+                "RampageDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "39.6/62.7/85.8/108.9/132 (+39.6% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                39.6,
+                                62.7,
+                                85.8,
+                                108.9,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "39.6% ilave SG",
+                            "values": [
+                                0.396
+                            ]
+                        }
+                    ]
+                },
+                "RampageBonusDamagePerc": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% ilave SG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "MinionDamage": {
+                            "text": "46.2/62.7/79.2/95.7/112.2 (+39.6% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        46.2,
+                                        62.7,
+                                        79.2,
+                                        95.7,
+                                        112.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "39.6% ilave SG",
+                                    "values": [
+                                        0.396
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% ilave SG",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim yakındaki rakipleri biçerek onlara 70/95/120/145/170 (+60% ilave SG) Fiziksel Hasar verir.\nHecarim bu saldırıyla en az bir rakibe hasar verirse bir Galeyan yükü kazanır ve kısa süreliğine yeteneğin taban bekleme süresini 1 saniye azaltır. Bu etki en fazla 2 defa birikebilir.",
+                    "markup": "Hecarim yakındaki rakipleri biçerek onlara <physicalDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>Hecarim bu saldırıyla en az bir rakibe hasar verirse bir <spellName>Galeyan</spellName> yükü kazanır ve kısa süreliğine yeteneğin taban bekleme süresini <number of=\"RampageCooldownReduction\">1</number> saniye azaltır. Bu etki en fazla <attention><number of=\"MaxStacks\">2</number></attention> defa birikebilir."
+                },
+                "URF": {
+                    "values": {
+                        "RampageCooldownReduction": [
+                            0
+                        ]
+                    },
+                    "description": "Hecarim yakındaki rakipleri biçerek onlara 60/95/130/165/200 (+60% ilave SG) Fiziksel Hasar verir.\nHecarim bu saldırıyla en az bir rakibe hasar verirse bir Galeyan yükü kazanır ve kısa süreliğine yeteneğin taban bekleme süresini 0 saniye azaltır. Bu etki en fazla 2 defa birikebilir.",
+                    "markup": "Hecarim yakındaki rakipleri biçerek onlara <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>Hecarim bu saldırıyla en az bir rakibe hasar verirse bir <spellName>Galeyan</spellName> yükü kazanır ve kısa süreliğine yeteneğin taban bekleme süresini <number of=\"RampageCooldownReduction\">0</number> saniye azaltır. Bu etki en fazla <attention><number of=\"MaxStacks\">2</number></attention> defa birikebilir."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_HecarimW",
+            "name": "Dehşetin Ruhu",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_spiritofdread.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Hecarim kısa süreliğine yakındaki rakiplere büyü hasarı verir. Hecarim rakiplerinin aldığı hasarın yüzdelik bir bölümüne eşdeğer miktarda can kazanır.",
+            "description": "Hecarim 4 saniye boyunca yakındaki bütün rakiplere 80/120/160/200/240 (+80% YG) Büyü Hasarı verir. Hecarim bu rakiplerin herhangi bir kaynaktan aldığı hasarın %10/15/20/25/30 kadarına eşdeğer miktarda can yeniler.",
+            "details": "Hecarim minyonlardan ve canavarlardan en fazla 60/90/120/150/180 Can yenileyebilir.",
+            "markup": "Hecarim <number of=\"BuffDuration\">4</number> saniye boyunca yakındaki bütün rakiplere <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% YG)</number> Büyü Hasarı</magicDamage> verir. Hecarim bu rakiplerin herhangi bir kaynaktan aldığı hasarın <attention>%<number of=\"DamageLeechPerc\">10/15/20/25/30</number></attention> kadarına eşdeğer miktarda <healing>can yeniler</healing>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "İyileşme Sınırı",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageLeechPerc": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "HealBonusADRatio": [
+                    0
+                ],
+                "MinionHealCap": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NonSelfLeechRatio": [
+                    1
+                ],
+                "ResistAmount": [
+                    0
+                ],
+                "TickTime": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AllyTooltipLeachValue": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "LeechAmount": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "DamageLeechPerc": [
+                            35
+                        ],
+                        "HealBonusADRatio": [
+                            0.03
+                        ]
+                    },
+                    "formulas": {
+                        "AllyTooltipLeachValue": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeechAmount": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+120% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% YG",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim 4 saniye boyunca yakındaki bütün rakiplere 80/120/160/200/240 (+120% YG) Büyü Hasarı verir. Hecarim bu rakiplerin herhangi bir kaynaktan aldığı hasarın %35 kadarına eşdeğer miktarda can yeniler.",
+                    "markup": "Hecarim <number of=\"BuffDuration\">4</number> saniye boyunca yakındaki bütün rakiplere <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+120% YG)</number> Büyü Hasarı</magicDamage> verir. Hecarim bu rakiplerin herhangi bir kaynaktan aldığı hasarın <attention>%<number of=\"DamageLeechPerc\">35</number></attention> kadarına eşdeğer miktarda <healing>can yeniler</healing>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_HecarimE",
+            "name": "Yıkıcı Saldırı",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_devastingcharge.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Hecarim kısa süreliğine giderek artacak şekilde hareket hızı kazanır. İlk saldırısı hedefi geri savurur ve Hecarim, yeteneği etkinleştirdiğinden beri katettiği mesafeye bağlı olarak fazladan fiziksel hasar verir.",
+            "description": "Hecarim 4 saniyeliğine hareket hızı (%25 ila %75) kazanır. Bir sonraki saldırısı hedefi geri savurur ve Hecarim'in Yıkıcı Saldırı esnasında katettiği mesafeye bağlı olarak 40/75/110/145/180 (+50% ilave SG) ila 80/150/220/290/360 (+100% ilave SG) Fiziksel Hasar verir.",
+            "markup": "Hecarim <number of=\"Duration\">4</number> saniyeliğine <speed>hareket hızı</speed> (%<number of=\"MinMoveSpeed\" times=\"100\">25</number> ila %<number of=\"MaxMoveSpeed\" times=\"100\">75</number>) kazanır. Bir sonraki saldırısı hedefi <status>geri savurur</status> ve Hecarim'in <spellName>Yıkıcı Saldırı</spellName> esnasında katettiği mesafeye bağlı olarak <physicalDamage><number of=\"MinDamage\">40/75/110/145/180 (+50% ilave SG)</number> ila <number of=\"MaxDamage\">80/150/220/290/360 (+100% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "En Az Hasar",
+                    "text": "40/75/110/145/180"
+                },
+                {
+                    "name": "En Fazla Hasar",
+                    "text": "80/150/220/290/360"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "DistanceToMaxDamage": [
+                    1200
+                ],
+                "Duration": [
+                    4
+                ],
+                "Knockback": [
+                    300
+                ],
+                "MaxBaseDamage": [
+                    80,
+                    150,
+                    220,
+                    290,
+                    360
+                ],
+                "MaxMoveSpeed": [
+                    0.75
+                ],
+                "MinBaseDamage": [
+                    40,
+                    75,
+                    110,
+                    145,
+                    180
+                ],
+                "MinMoveSpeed": [
+                    0.25
+                ],
+                "TimeToMaxMoveSpeed": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "80/150/220/290/360 (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                150,
+                                220,
+                                290,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "40/75/110/145/180 (+50% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                75,
+                                110,
+                                145,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ilave SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.6
+                        ],
+                        "MaxBaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ],
+                        "MinBaseDamage": [
+                            50,
+                            65,
+                            80,
+                            95,
+                            110
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "100/130/160/190/220 (+120% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% ilave SG",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "50/65/80/95/110 (+60% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% ilave SG",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim 4 saniyeliğine hareket hızı (%25 ila %75) kazanır. Bir sonraki saldırısı hedefi geri savurur ve Hecarim'in Yıkıcı Saldırı esnasında katettiği mesafeye bağlı olarak 50/65/80/95/110 (+60% ilave SG) ila 100/130/160/190/220 (+120% ilave SG) Fiziksel Hasar verir.",
+                    "markup": "Hecarim <number of=\"Duration\">4</number> saniyeliğine <speed>hareket hızı</speed> (%<number of=\"MinMoveSpeed\" times=\"100\">25</number> ila %<number of=\"MaxMoveSpeed\" times=\"100\">75</number>) kazanır. Bir sonraki saldırısı hedefi <status>geri savurur</status> ve Hecarim'in <spellName>Yıkıcı Saldırı</spellName> esnasında katettiği mesafeye bağlı olarak <physicalDamage><number of=\"MinDamage\">50/65/80/95/110 (+60% ilave SG)</number> ila <number of=\"MaxDamage\">100/130/160/190/220 (+120% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_HecarimR",
+            "name": "Gölgelerin Hücumu",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_onslaughtofshadows.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                50000
+            ],
+            "summary": "Hecarim hayalet süvariler çağırarak hücum eder ve düz bir hat boyunca rakiplere büyü hasarı verir. Hücumu bittiğinde yakındaki rakiplerin dehşet içinde kaçmalarına sebep olan bir şok dalgası oluşturur.",
+            "description": "Hecarim hayalet süvariler çağırarak hücum eder ve saldırdığı bütün rakiplere 150/250/350 (+100% YG) Büyü Hasarı verir.\nHecarim hücumunu tamamladığında bir şok dalgası yayarak yakındaki rakipleri 1 saniyeliğine korkutur.",
+            "details": "Hecarim yalnızca hedeflenen konuma ilerler. Süvariler her zaman tüm mesafeyi kat eder.",
+            "markup": "Hecarim hayalet süvariler çağırarak hücum eder ve saldırdığı bütün rakiplere <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% YG)</number> Büyü Hasarı</magicDamage> verir. <br><br>Hecarim hücumunu tamamladığında bir şok dalgası yayarak yakındaki rakipleri <number of=\"FearDuration\">1</number> saniyeliğine <status>korkutur</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DashSpeed": [
+                    1100
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "MaxDashRange": [
+                    1000
+                ],
+                "RangeForMaxFearDuration": [
+                    950
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+130% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% YG",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim hayalet süvariler çağırarak hücum eder ve saldırdığı bütün rakiplere 150/250/350 (+130% YG) Büyü Hasarı verir.\nHecarim hücumunu tamamladığında bir şok dalgası yayarak yakındaki rakipleri 1 saniyeliğine korkutur.",
+                    "markup": "Hecarim hayalet süvariler çağırarak hücum eder ve saldırdığı bütün rakiplere <magicDamage><number of=\"TotalDamage\">150/250/350 (+130% YG)</number> Büyü Hasarı</magicDamage> verir. <br><br>Hecarim hücumunu tamamladığında bir şok dalgası yayarak yakındaki rakipleri <number of=\"FearDuration\">1</number> saniyeliğine <status>korkutur</status>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_HecarimRMissile",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrab",
+                    "speed": 1200,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrabEmpty",
+                    "speed": 1200,
+                    "width": 180,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4Audio",
+                    "speed": 1100,
+                    "width": 280,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4C",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                50000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hareketli",
+        "Akıncı"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_HecarimBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_HecarimCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_HecarimBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

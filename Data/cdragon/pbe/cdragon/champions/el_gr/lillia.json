@@ -1,0 +1,1131 @@
+{
+    "id": 876,
+    "alias": "Lillia",
+    "name": "Λίλια",
+    "title": "το Ντροπαλό Άνθος",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/876.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 325,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 605,
+        "healthPerLevel": 105,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LilliaP",
+            "name": "Ονειροφόρο Κλωνάρι",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_passive.png",
+            "ranks": 1,
+            "summary": "Όταν χτυπάει κάποιον Ήρωα ή τέρας με μια ικανότητα, προκαλεί πρόσθετη ζημιά βάσει μέγιστης Ζωής με την πάροδο του χρόνου.",
+            "description": "Οι ικανότητες της Λίλια εφαρμόζουν Ονειρόσκονη, προκαλώντας Μαγική Ζημιά ίση με το 5% (+1.25% / 100 Ισχύος Ικανότητας) της μέγιστης Ζωής για 3 δευτ. Η Λίλια αναπληρώνει 39 (+15% Ισχύος Ικανότητας) Ζωή σε βάθος χρόνου ενάντια σε μεγάλα τέρατα Ζούγκλας και 6–90 (Επίπεδο 1–18) (+30% Ισχύος Ικανότητας) Ζωή ενάντια σε Ήρωες.",
+            "details": "Η Ονειρόσκονη προκαλεί μέγιστη ζημιά 70–180 (Επίπεδο 1–18) στα τέρατα Ζούγκλας όσο διαρκεί η επίδρασή της.\nΗ θεραπεία από την Ονειρόσκονη είναι 15% αποτελεσματική για κάθε πηγή μετά την πρώτη.\nΗ Ονειρόσκονη μπορεί να θεραπεύσει μόνο ένα τέρας Ζούγκλας τη φορά.",
+            "markup": "Οι ικανότητες της Λίλια εφαρμόζουν <keywordMajor>Ονειρόσκονη</keywordMajor>, προκαλώντας <magicDamage>Μαγική Ζημιά ίση με το <number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">5% (+1.25% / 100 Ισχύος Ικανότητας)</number> της μέγιστης Ζωής</magicDamage> για <number of=\"Duration\">3</number> δευτ. Η Λίλια αναπληρώνει <healing><number of=\"MonsterHealTT\">39 (+15% Ισχύος Ικανότητας)</number> Ζωή</healing> σε βάθος χρόνου ενάντια σε μεγάλα τέρατα Ζούγκλας και <healing><number of=\"ChampionHealTT\">6–90 (Επίπεδο 1–18) (+30% Ισχύος Ικανότητας)</number> Ζωή</healing> ενάντια σε Ήρωες.",
+            "values": {
+                "ChampionHealingPercent": [
+                    1
+                ],
+                "DotDamagePercent": [
+                    5
+                ],
+                "DotTicks": [
+                    6
+                ],
+                "Duration": [
+                    3
+                ],
+                "LargeMonsterHealMod": [
+                    1.5
+                ],
+                "MonsterHealingPercent": [
+                    0.25
+                ],
+                "MultiHealMod": [
+                    0.15
+                ],
+                "SmallMonsterHealMod": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "1–15 (Επίπεδο 1–18) (+5% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.59294,
+                                2.21471,
+                                2.86529,
+                                3.54471,
+                                4.25294,
+                                4.99,
+                                5.75588,
+                                6.55059,
+                                7.37412,
+                                8.22647,
+                                9.10765,
+                                10.0176,
+                                10.9565,
+                                11.9241,
+                                12.9206,
+                                13.9459,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% Ισχύος Ικανότητας",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "ChampionHealTT": {
+                    "text": "6–90 (Επίπεδο 1–18) (+30% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                9.55765,
+                                13.2882,
+                                17.1918,
+                                21.2682,
+                                25.5176,
+                                29.94,
+                                34.5353,
+                                39.3035,
+                                44.2447,
+                                49.3588,
+                                54.6459,
+                                60.1059,
+                                65.7388,
+                                71.5447,
+                                77.5235,
+                                83.6753,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTooltip": {
+                    "text": "5% (+1.25% / 100 Ισχύος Ικανότητας)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.25% / 100 Ισχύος Ικανότητας",
+                            "values": [
+                                0.000125
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTotal": {
+                    "text": "500% (+125% / 100 Ισχύος Ικανότητας)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% / 100 Ισχύος Ικανότητας",
+                            "values": [
+                                0.0125
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "70–180 (Επίπεδο 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                76.4706,
+                                82.9412,
+                                89.4118,
+                                95.8824,
+                                102.353,
+                                108.824,
+                                115.294,
+                                121.765,
+                                128.235,
+                                134.706,
+                                141.176,
+                                147.647,
+                                154.118,
+                                160.588,
+                                167.059,
+                                173.529,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealTT": {
+                    "text": "39 (+15% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                39
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% Ισχύος Ικανότητας",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{395ffd44}": {
+                    "text": "1.63 (+0.625% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.625
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.625% Ισχύος Ικανότητας",
+                            "values": [
+                                0.00625
+                            ]
+                        }
+                    ]
+                },
+                "{7969ffc2}": {
+                    "text": "9.75 (+3.75% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.0375
+                            ]
+                        }
+                    ]
+                },
+                "{b5d0316f}": {
+                    "text": "6.5 (+2.5% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                6.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% Ισχύος Ικανότητας",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DotDamagePercent": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "DotPercentTooltip": {
+                            "text": "3% (+1.25% / 100 Ισχύος Ικανότητας)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.25% / 100 Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.000125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DotPercentTotal": {
+                            "text": "300% (+125% / 100 Ισχύος Ικανότητας)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "125% / 100 Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.0125
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Οι ικανότητες της Λίλια εφαρμόζουν Ονειρόσκονη, προκαλώντας Μαγική Ζημιά ίση με το 3% (+1.25% / 100 Ισχύος Ικανότητας) της μέγιστης Ζωής για 3 δευτ. Η Λίλια αναπληρώνει 39 (+15% Ισχύος Ικανότητας) Ζωή σε βάθος χρόνου ενάντια σε μεγάλα τέρατα Ζούγκλας και 6–90 (Επίπεδο 1–18) (+30% Ισχύος Ικανότητας) Ζωή ενάντια σε Ήρωες.",
+                    "markup": "Οι ικανότητες της Λίλια εφαρμόζουν <keywordMajor>Ονειρόσκονη</keywordMajor>, προκαλώντας <magicDamage>Μαγική Ζημιά ίση με το <number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">3% (+1.25% / 100 Ισχύος Ικανότητας)</number> της μέγιστης Ζωής</magicDamage> για <number of=\"Duration\">3</number> δευτ. Η Λίλια αναπληρώνει <healing><number of=\"MonsterHealTT\">39 (+15% Ισχύος Ικανότητας)</number> Ζωή</healing> σε βάθος χρόνου ενάντια σε μεγάλα τέρατα Ζούγκλας και <healing><number of=\"ChampionHealTT\">6–90 (Επίπεδο 1–18) (+30% Ισχύος Ικανότητας)</number> Ζωή</healing> ενάντια σε Ήρωες."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "LilliaQ",
+            "name": "Ανθισμένα Χτυπήματα",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Μάνα",
+            "range": [
+                450
+            ],
+            "summary": "Η Λίλια κερδίζει παθητικά Ταχύτητα Κίνησης σε στοίβες όταν χτυπάει εχθρούς με ικανότητες. Μπορεί να ενεργοποιήσει την ικανότητα για να προκαλέσει Μαγική Ζημιά σε κοντινούς εχθρούς, προκαλώντας επιπλέον Πραγματική Ζημιά στο άκρο.",
+            "description": "Παθητική: Τα χτυπήματα με τις ικανότητες της Λίλια δίνουν 3/4/5/6/7% (+3% / 100 Ισχύος Ικανότητας) Ταχύτητα Κίνησης για 6.5 δευτ., η οποία συσσωρεύεται έως 4 φορές.\nΕνεργή: Η Λίλια στριφογυρίζει το θυμιατό της, προκαλώντας 35/45/55/65/75 (+35% Ισχύος Ικανότητας) Μαγική Ζημιά συν 35/45/55/65/75 (+35% Ισχύος Ικανότητας) Πραγματική Ζημιά στο εξωτερικό άκρο.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Τα χτυπήματα με τις ικανότητες της Λίλια δίνουν <speed><number of=\"PranceSpeed\" times=\"100\" unit=\"%\">3/4/5/6/7% (+3% / 100 Ισχύος Ικανότητας)</number> Ταχύτητα Κίνησης</speed> για <number of=\"PranceDuration\">6.5</number> δευτ., η οποία συσσωρεύεται έως <number of=\"PranceMaxStacks\">4</number> φορές.<br><br><spellActive>Ενεργή:</spellActive> Η Λίλια στριφογυρίζει το θυμιατό της, προκαλώντας <magicDamage><number of=\"TotalDamage\">35/45/55/65/75 (+35% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> συν <trueDamage><number of=\"BonusTrueDamage\">35/45/55/65/75 (+35% Ισχύος Ικανότητας)</number> Πραγματική Ζημιά</trueDamage> στο εξωτερικό άκρο.",
+            "levelUp": [
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "6/5.5/5/4.5/4"
+                },
+                {
+                    "name": "Ταχύτητα Κίνησης",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "Μαγική Ζημιά",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Πραγματική Ζημιά",
+                    "text": "35/45/55/65/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "CAST_VARS": [
+                    0
+                ],
+                "FlatDamageBase": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "FlatDamageTrue": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "MaximumRadius": [
+                    485
+                ],
+                "MinimumRadius": [
+                    225
+                ],
+                "MinionDamageMod": [
+                    1
+                ],
+                "PRANCE_VARS": [
+                    0
+                ],
+                "PranceBonusPerStack": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "PranceDuration": [
+                    6.5
+                ],
+                "PranceFalloffTime": [
+                    1
+                ],
+                "PranceMaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusTrueDamage": {
+                    "text": "35/45/55/65/75 (+35% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% Ισχύος Ικανότητας",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "PranceSpeed": {
+                    "text": "3/4/5/6/7% (+3% / 100 Ισχύος Ικανότητας)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 Ισχύος Ικανότητας",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "35/45/55/65/75 (+35% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% Ισχύος Ικανότητας",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.3
+                        ],
+                        "PranceBonusPerStack": [
+                            0.02,
+                            0.03,
+                            0.04,
+                            0.05,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "BonusTrueDamage": {
+                            "text": "35/45/55/65/75 (+30% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "PranceSpeed": {
+                            "text": "2/3/4/5/6% (+3% / 100 Ισχύος Ικανότητας)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.03,
+                                        0.04,
+                                        0.05,
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "35/45/55/65/75 (+30% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Παθητική: Τα χτυπήματα με τις ικανότητες της Λίλια δίνουν 2/3/4/5/6% (+3% / 100 Ισχύος Ικανότητας) Ταχύτητα Κίνησης για 6.5 δευτ., η οποία συσσωρεύεται έως 4 φορές.\nΕνεργή: Η Λίλια στριφογυρίζει το θυμιατό της, προκαλώντας 35/45/55/65/75 (+30% Ισχύος Ικανότητας) Μαγική Ζημιά συν 35/45/55/65/75 (+30% Ισχύος Ικανότητας) Πραγματική Ζημιά στο εξωτερικό άκρο.",
+                    "markup": "<spellPassive>Παθητική:</spellPassive> Τα χτυπήματα με τις ικανότητες της Λίλια δίνουν <speed><number of=\"PranceSpeed\" times=\"100\" unit=\"%\">2/3/4/5/6% (+3% / 100 Ισχύος Ικανότητας)</number> Ταχύτητα Κίνησης</speed> για <number of=\"PranceDuration\">6.5</number> δευτ., η οποία συσσωρεύεται έως <number of=\"PranceMaxStacks\">4</number> φορές.<br><br><spellActive>Ενεργή:</spellActive> Η Λίλια στριφογυρίζει το θυμιατό της, προκαλώντας <magicDamage><number of=\"TotalDamage\">35/45/55/65/75 (+30% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> συν <trueDamage><number of=\"BonusTrueDamage\">35/45/55/65/75 (+30% Ισχύος Ικανότητας)</number> Πραγματική Ζημιά</trueDamage> στο εξωτερικό άκρο."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LilliaW",
+            "name": "Πρόσεχε, Ιιι!",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Μάνα",
+            "range": [
+                500
+            ],
+            "summary": "Η Λίλια προκαλεί ζημιά σε μια κοντινή περιοχή, προκαλώντας μεγάλη ζημιά στο κέντρο.",
+            "description": "Η Λίλια προετοιμάζεται να ρίξει ένα πολύ δυνατό χτύπημα και προκαλεί 80/100/120/140/160 (+35% Ισχύος Ικανότητας) Μαγική Ζημιά. Οι αντίπαλοι στο κέντρο δέχονται 240/300/360/420/480 (+105% Ισχύος Ικανότητας) ζημιά.",
+            "details": "Η Λίλια δεν εφορμά πάνω από στοιχεία εδάφους με αυτήν την ικανότητα.\nΠροκαλεί 50% λιγότερη ζημιά σε υπηρέτες.",
+            "markup": "Η Λίλια προετοιμάζεται να ρίξει ένα πολύ δυνατό χτύπημα και προκαλεί <magicDamage><number of=\"FlatDamage\">80/100/120/140/160 (+35% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>. Οι αντίπαλοι στο κέντρο δέχονται <magicDamage><number of=\"FlatDamageSweetSpot\">240/300/360/420/480 (+105% Ισχύος Ικανότητας)</number> ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "80/100/120/140/160"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AnimRangeCutoff": [
+                    300
+                ],
+                "FlatDamageBase": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "LandingOffset": [
+                    150
+                ],
+                "MaxSpeed": [
+                    500
+                ],
+                "MaximumCastTime": [
+                    0.75
+                ],
+                "MaximumDistance": [
+                    700
+                ],
+                "MinimumCastTime": [
+                    0.6
+                ],
+                "MinimumDistance": [
+                    500
+                ],
+                "MinimumRadius": [
+                    250
+                ],
+                "MinionDamageMod": [
+                    0.5
+                ],
+                "SweetSpotBonus": [
+                    3
+                ],
+                "SweetSpotRadius": [
+                    65
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "80/100/120/140/160 (+35% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% Ισχύος Ικανότητας",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamageSweetSpot": {
+                    "text": "240/300/360/420/480 (+105% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                300,
+                                360,
+                                420,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% Ισχύος Ικανότητας",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LilliaE",
+            "name": "Περιστρεφόσπορος",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Μάνα",
+            "range": [
+                700
+            ],
+            "summary": "Η Λίλια εκτοξεύει έναν σπόρο που κάνει ζημιά και επιβραδύνει αυτούς στους οποίους προσγειώνεται. Εάν δεν χτυπήσει τίποτα, θα συνεχίσει να κυλάει μέχρι να χτυπήσει τοίχο ή στόχο.",
+            "description": "Η Λίλια εκτοξεύει ψηλά έναν Περιστρεφόσπορο, προκαλώντας 60/85/110/135/160 (+50% Ισχύος Ικανότητας) Μαγική Ζημιά εκεί που προσγειώνεται, αποκαλύπτοντας τους εχθρούς και Επιβραδύνοντάς τους κατά 40% για 3 δευτ. Εάν δεν χτυπήσει κανέναν εχθρό, ο σπόρος κυλάει μέχρι να χτυπήσει έναν εχθρό ή να συγκρουστεί με το έδαφος.",
+            "markup": "Η Λίλια εκτοξεύει ψηλά έναν Περιστρεφόσπορο, προκαλώντας <magicDamage><number of=\"ImpactDamageTotal\">60/85/110/135/160 (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> εκεί που προσγειώνεται, αποκαλύπτοντας τους εχθρούς και <status>Επιβραδύνοντάς</status> τους κατά <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> για <number of=\"SlowDuration\">3</number> δευτ. Εάν δεν χτυπήσει κανέναν εχθρό, ο σπόρος κυλάει μέχρι να χτυπήσει έναν εχθρό ή να συγκρουστεί με το έδαφος.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AnimCutoffRange": [
+                    350
+                ],
+                "BounceRange": [
+                    25000
+                ],
+                "HitboxLength": [
+                    200
+                ],
+                "HitboxWidth": [
+                    350
+                ],
+                "ImpactDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "ImpactRangeCheck": [
+                    115
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ImpactDamageTotal": {
+                    "text": "60/85/110/135/160 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "LilliaE",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LilliaERollingMissile",
+                    "speed": 1150,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LilliaR",
+            "name": "Λιγυρό Νανούρισμα",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Μάνα",
+            "range": [
+                1600
+            ],
+            "summary": "Η Λίλια κάνει όλους τους εχθρούς που έχουν πάνω τους Ονειρόσκονη να Νυστάξουν προτού κοιμηθούν. Οι εχθροί αυτοί θα δεχτούν πρόσθετη ζημιά όταν ξυπνήσουν δια της βίας.",
+            "description": "Η Λίλια κάνει όλους τους αντιπάλους Ήρωες που έχουν πάνω τους Ονειρόσκονη να Νυστάξουν για 1.5 δευτ. Μετά, Κοιμούνται για 2.5/2.75/3 δευτ.\nΌταν ξυπνήσουν από ζημιά, δέχονται επιπλέον 100/150/200 (+40% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "details": "Οι Νυσταγμένες μονάδες επιβραδύνονται κατά τη διάρκεια και μετά Κοιμούνται.\nΟι Κοιμισμένες μονάδες δεν μπορούν να κινηθούν ή να δράσουν μέχρι να δεχτούν ζημιά από έναν εχθρό χωρίς περιοδική ζημιά.",
+            "markup": "Η Λίλια κάνει όλους τους αντιπάλους Ήρωες που έχουν πάνω τους <keywordMajor>Ονειρόσκονη</keywordMajor> να <status>Νυστάξουν</status> για <number of=\"DrowsyDuration\">1.5</number> δευτ. Μετά, <status>Κοιμούνται</status> για <number of=\"SleepDuration\">2.5/2.75/3</number> δευτ.<br><br>Όταν ξυπνήσουν από ζημιά, δέχονται επιπλέον <magicDamage><number of=\"TotalDamage\">100/150/200 (+40% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "Ζημιά Θραύσης",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Διάρκεια",
+                    "text": "2.5/2.75/3"
+                }
+            ],
+            "values": {
+                "BreakDamageBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "DrowsyDuration": [
+                    1.5
+                ],
+                "ImpactDamage": [
+                    25
+                ],
+                "InitialSlow": [
+                    -0.1
+                ],
+                "SleepDuration": [
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "SlowIncrement": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+40% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% Ισχύος Ικανότητας",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "LilliaR",
+                    "movement": "time",
+                    "width": 100,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        1600
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissileTwo",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                }
+            ],
+            "castRange": [
+                1600
+            ],
+            "displayRange": [
+                1600
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Κινητικότητα",
+        "Ζημιά σε Βάθος Χρόνου"
+    ],
+    "since": "10.15",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0239
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LilliaBasicAttack1",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LilliaCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

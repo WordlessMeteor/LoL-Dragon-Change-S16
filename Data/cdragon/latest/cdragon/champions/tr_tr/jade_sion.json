@@ -1,0 +1,583 @@
+{
+    "id": 60014,
+    "alias": "Jade_Sion",
+    "name": "Sion",
+    "title": "Ölü Savaşçı",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60014.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 58.7075,
+        "attackDamagePerLevel": 3.1875,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.63,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 507,
+        "healthPerLevel": 104,
+        "healthRegen": 1.77,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SionPassive",
+            "name": "Acı Yok",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_feelnopain.png",
+            "ranks": 1,
+            "summary": "Sion saldırıya uğradığında hasarın bir kısmını yok sayabilir.",
+            "description": "Sion aldığı saldırı hasarını %40 ihtimalle 30/40/50 (Seviye 1/7/13) azaltır.",
+            "markup": "Sion aldığı <physicalDamage>saldırı hasarını</physicalDamage> %<number of=\"PassiveBlockChance\">40</number> ihtimalle <number of=\"{6c3efacf}\">30/40/50 (Seviye 1/7/13)</number> azaltır.",
+            "values": {
+                "PassiveBlockChance": [
+                    40
+                ]
+            },
+            "formulas": {
+                "{6c3efacf}": {
+                    "text": "30/40/50 (Seviye 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SionQ",
+            "name": "Gizemli Bakış",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_crypticgaze.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Sion'un bakışı bir rakibi dehşete düşürerek ona hasar verir ve onu sersemletir.",
+            "description": "Sion bir rakibe saldırır, ona 70/125/180/240/300 (+90% YG) Büyü Hasarı verir ve onu 1.5 saniyeliğine sersemletir.",
+            "markup": "Sion bir rakibe saldırır, ona <magicDamage><number of=\"TotalDamage\">70/125/180/240/300 (+90% YG)</number> Büyü Hasarı</magicDamage> verir ve onu <number of=\"StunDuration\">1.5</number> saniyeliğine <status>sersemletir</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/125/180/240/300"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    125,
+                    180,
+                    240,
+                    300
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/125/180/240/300 (+90% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                125,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SionQ",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SionW",
+            "name": "Ölümün Dokunuşu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_deathscaress.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                100
+            ],
+            "summary": "Sion kendini hasar soğuran bir kalkanla çevreler. Kalkan kırılmazsa patlar ve çevresindeki rakiplere hasar verir. Sion kalkanı erkenden patlatmak için yeteneği yeniden kullanabilir.",
+            "description": "Sion kendini 100/150/200/250/300 (+90% YG) Hasar soğuran bir kalkanla çevreler. Kalkan 10 saniye içinde kırılmazsa patlar ve çevredeki rakiplere 100/150/200/250/300 (+90% YG) Büyü Hasarı verir.\nKalkanı manuel olarak patlatmak için 4 saniye sonra yeteneği yeniden kullan.",
+            "markup": "Sion kendini <shield><number of=\"TotalShield\">100/150/200/250/300 (+90% YG)</number> Hasar</shield> soğuran bir kalkanla çevreler. Kalkan <number of=\"ShieldDuration\">10</number> saniye içinde kırılmazsa patlar ve çevredeki rakiplere <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br><recast>Kalkanı manuel olarak patlatmak için <number of=\"RecastDelay\">4</number> saniye sonra yeteneği yeniden kullan</recast>.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Damage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "RecastDelay": [
+                    4
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/150/200/250/300 (+90% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SionE",
+            "name": "Hiddet",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_spiritrage.png",
+            "ranks": 5,
+            "costText": "Saldırı başına 6/8/10/12/14 Can tüketir.",
+            "summary": "Etkinken Sion her normal saldırıda can karşılığında saldırı gücü kazanır. Ayrıca bir birimi katlettiğinde azami canını kalıcı olarak arttırır.",
+            "description": "Aç/Kapa: Sion'un saldırı gücü 25/35/45/55/65 artar ve Sion her katletme başına kalıcı olarak 1/1.5/2/2.5/3 Azami Can kazanır. Bu ilave; şampiyonlar, büyük minyonlar ve büyük canavarlara karşı iki katına çıkar.\nKazanılan Toplam Can: +@f1@",
+            "markup": "<toggle>Aç/Kapa: </toggle>Sion'un <physicalDamage>saldırı gücü</physicalDamage> <number of=\"BonusDamage\">25/35/45/55/65</number> artar ve Sion her katletme başına kalıcı olarak <scaleHealth><number of=\"HPGainReduced\">1/1.5/2/2.5/3</number> Azami Can</scaleHealth> kazanır. Bu ilave; şampiyonlar, büyük minyonlar ve büyük canavarlara karşı iki katına çıkar.<br><br><scaleHealth>Kazanılan Toplam Can: +@f1@</scaleHealth>",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Katletme Başına Can",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Can Bedeli",
+                    "text": "6/8/10/12/14"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "HPGainBase": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "HPGainReduced": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "HealthCost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ]
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SionR",
+            "name": "Yamyamlık",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_cannibalism.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                100
+            ],
+            "summary": "Sion her saldırısında rakiplerinin yaşam gücünün bir kısmını emer ve kendisiyle yakındaki takım arkadaşlarının canını yeniler. Et kokusu Sion'un coşkusunu da tazeler ve saldırı hızını arttırır.",
+            "description": "Sion 20 saniyeliğine %50/75/100 Can Çalma ve %50 Saldırı Hızı kazanır. Ayrıca Sion çevredeki takım arkadaşlarını normal saldırılarıyla verdiği hasarın %25/37.5/50 kadarına eşdeğer miktarda iyileştirir.",
+            "markup": "Sion <number of=\"BuffDuration\">20</number> saniyeliğine <lifeSteal>%<number of=\"LifestealPercent\" times=\"100\">50/75/100</number> Can Çalma</lifeSteal> ve <attackSpeed>%<number of=\"AttackSpeedMod\" times=\"100\">50</number> Saldırı Hızı</attackSpeed> kazanır. Ayrıca Sion çevredeki takım arkadaşlarını normal saldırılarıyla verdiği hasarın %<number of=\"HealPercent\" times=\"100\">25/37.5/50</number> kadarına eşdeğer miktarda <healing>iyileştirir</healing>.",
+            "levelUp": [
+                {
+                    "name": "Takım Arkadaşına Yönelik İyileştirme",
+                    "text": "25/37.5/50%"
+                },
+                {
+                    "name": "Can Çalma",
+                    "text": "50/75/100%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    20
+                ],
+                "HealPercent": [
+                    0.25,
+                    0.375,
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.5,
+                    0.75,
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Dayanıklı",
+        "Kitle Kontrolü"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SionBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SionCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower2",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

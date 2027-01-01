@@ -1,0 +1,1561 @@
+{
+    "id": 35,
+    "alias": "Shaco",
+    "name": "Shaco",
+    "title": "the Demon Jester",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/35.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 297,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ShacoPassive",
+            "name": "Backstab",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "Shaco's basic attacks and Two-Shiv Poison deal additional damage when striking from behind.",
+            "description": "When striking enemies that are facing away from him:\n• Shaco's Attacks deal an additional 20–35 (level 1–18) (+20% bonus AD) physical damage that can critically strike.\n• Two-Shiv Poison deals an additional 15–30 (level 1–18) (+10% AP) (+10% bonus AD) magic damage, increased to 22.5–45 (level 1–18) (+15% AP) (+15% bonus AD) magic damage if the target is below 30% Health.",
+            "markup": "When striking enemies that are facing away from him:<li>Shaco's Attacks deal an additional <physicalDamage><number of=\"BasicAttackDamage\">20–35 (level 1–18) (+20% bonus AD)</number> physical damage</physicalDamage> that can critically strike.<li><spellName>Two-Shiv Poison</spellName> deals an additional <magicDamage><number of=\"ShivDamage\">15–30 (level 1–18) (+10% AP) (+10% bonus AD)</number> magic damage</magicDamage>, increased to <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (level 1–18) (+15% AP) (+15% bonus AD)</number> magic damage</magicDamage> if the target is below 30% Health.",
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackBonusADRatio": [
+                    0.2
+                ],
+                "CloneMult": [
+                    0.75
+                ],
+                "MonsterCritMod": [
+                    2
+                ],
+                "PerUnitCD": [
+                    3
+                ],
+                "ShivExecuteDamagePercent": [
+                    1.5
+                ],
+                "ShivSlowAmount": [
+                    -0.4
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicAttackDamage": {
+                    "text": "20–35 (level 1–18) (+20% bonus AD)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bonus AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageTooltip": {
+                    "text": "200% AD (+40% AP) (+100% AD × bonus crit damage)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% AD",
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% AD × bonus crit damage",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamage": {
+                    "text": "15–30 (level 1–18) (+10% AP) (+10% bonus AD)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15.8824,
+                                16.7647,
+                                17.6471,
+                                18.5294,
+                                19.4118,
+                                20.2941,
+                                21.1765,
+                                22.0588,
+                                22.9412,
+                                23.8235,
+                                24.7059,
+                                25.5882,
+                                26.4706,
+                                27.3529,
+                                28.2353,
+                                29.1176,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% bonus AD",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamageExecute": {
+                    "text": "22.5–45 (level 1–18) (+15% AP) (+15% bonus AD)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22.5,
+                                23.8235,
+                                25.1471,
+                                26.4706,
+                                27.7941,
+                                29.1176,
+                                30.4412,
+                                31.7647,
+                                33.0882,
+                                34.4118,
+                                35.7353,
+                                37.0588,
+                                38.3824,
+                                39.7059,
+                                41.0294,
+                                42.3529,
+                                43.6765,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% bonus AD",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (level 1–18) (+40% bonus AD)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% bonus AD",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "When striking enemies that are facing away from him:\n• Shaco's Attacks deal an additional 20–35 (level 1–18) (+40% bonus AD) physical damage that can critically strike.\n• Two-Shiv Poison deals an additional 15–30 (level 1–18) (+10% AP) (+10% bonus AD) magic damage, increased to 22.5–45 (level 1–18) (+15% AP) (+15% bonus AD) magic damage if the target is below 30% Health.",
+                    "markup": "When striking enemies that are facing away from him:<li>Shaco's Attacks deal an additional <physicalDamage><number of=\"BasicAttackDamage\">20–35 (level 1–18) (+40% bonus AD)</number> physical damage</physicalDamage> that can critically strike.<li><spellName>Two-Shiv Poison</spellName> deals an additional <magicDamage><number of=\"ShivDamage\">15–30 (level 1–18) (+10% AP) (+10% bonus AD)</number> magic damage</magicDamage>, increased to <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (level 1–18) (+15% AP) (+15% bonus AD)</number> magic damage</magicDamage> if the target is below 30% Health."
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (level 1–18) (+40% bonus AD)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% bonus AD",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "When striking enemies that are facing away from him:\n• Shaco's Attacks deal an additional 20–35 (level 1–18) (+40% bonus AD) physical damage that can critically strike.\n• Two-Shiv Poison deals an additional 15–30 (level 1–18) (+10% AP) (+10% bonus AD) magic damage, increased to 22.5–45 (level 1–18) (+15% AP) (+15% bonus AD) magic damage if the target is below 30% Health.",
+                    "markup": "When striking enemies that are facing away from him:<li>Shaco's Attacks deal an additional <physicalDamage><number of=\"BasicAttackDamage\">20–35 (level 1–18) (+40% bonus AD)</number> physical damage</physicalDamage> that can critically strike.<li><spellName>Two-Shiv Poison</spellName> deals an additional <magicDamage><number of=\"ShivDamage\">15–30 (level 1–18) (+10% AP) (+10% bonus AD)</number> magic damage</magicDamage>, increased to <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (level 1–18) (+15% AP) (+15% bonus AD)</number> magic damage</magicDamage> if the target is below 30% Health."
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (level 1–18) (+40% bonus AD)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% bonus AD",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "When striking enemies that are facing away from him:\n• Shaco's Attacks deal an additional 20–35 (level 1–18) (+40% bonus AD) physical damage that can critically strike.\n• Two-Shiv Poison deals an additional 15–30 (level 1–18) (+10% AP) (+10% bonus AD) magic damage, increased to 22.5–45 (level 1–18) (+15% AP) (+15% bonus AD) magic damage if the target is below 30% Health.",
+                    "markup": "When striking enemies that are facing away from him:<li>Shaco's Attacks deal an additional <physicalDamage><number of=\"BasicAttackDamage\">20–35 (level 1–18) (+40% bonus AD)</number> physical damage</physicalDamage> that can critically strike.<li><spellName>Two-Shiv Poison</spellName> deals an additional <magicDamage><number of=\"ShivDamage\">15–30 (level 1–18) (+10% AP) (+10% bonus AD)</number> magic damage</magicDamage>, increased to <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (level 1–18) (+15% AP) (+15% bonus AD)</number> magic damage</magicDamage> if the target is below 30% Health."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Deceive",
+            "name": "Deceive",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Shaco becomes Invisible and teleports to target location.\nHis first attack while Invisible is empowered, dealing bonus damage and critically striking if he attacks from behind.",
+            "description": "Shaco teleports and becomes Invisible for 2.5/2.75/3/3.25/3.5 seconds. Using Jack In The Box or Hallucinate does not break Invisibility.\nShaco's next Attack while Invisible deals an additional 25/35/45/55/65 (+60% bonus AD) physical damage. If striking from behind, this Attack critically strikes for 160% damage.",
+            "details": "The bonus damage on Attack can critically strike.\nInvisible units cannot be revealed except by turrets or True Sight.",
+            "markup": "Shaco teleports and becomes <keywordStealth>Invisible</keywordStealth> for <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> seconds. Using <spellName>Jack In The Box</spellName> or <spellName>Hallucinate</spellName> does not break <keywordStealth>Invisibility</keywordStealth>.<br><br>Shaco's next Attack while <keywordStealth>Invisible</keywordStealth> deals an additional <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+60% bonus AD)</number> physical damage</physicalDamage>. If striking from behind, this Attack critically strikes for <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> damage.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Stealth Duration",
+                    "text": "2.5/2.75/3/3.25/3.5"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12.5/12/11.5/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "CDRefund": [
+                    2.5
+                ],
+                "ExtraAATime": [
+                    0.25
+                ],
+                "NonCritBackstabMod": [
+                    0.6
+                ],
+                "PseudoCastTime": [
+                    0.125
+                ],
+                "StealthDuration": [
+                    2.5,
+                    2.75,
+                    3,
+                    3.25,
+                    3.5
+                ]
+            },
+            "formulas": {
+                "QCritDamageMod": {
+                    "text": "160%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "120%",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/35/45/55/65 (+60% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bonus AD",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% bonus AD",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco teleports and becomes Invisible for 2.5/2.75/3/3.25/3.5 seconds. Using Jack In The Box or Hallucinate does not break Invisibility.\nShaco's next Attack while Invisible deals an additional 25/35/45/55/65 (+85% bonus AD) physical damage. If striking from behind, this Attack critically strikes for 160% damage.",
+                    "markup": "Shaco teleports and becomes <keywordStealth>Invisible</keywordStealth> for <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> seconds. Using <spellName>Jack In The Box</spellName> or <spellName>Hallucinate</spellName> does not break <keywordStealth>Invisibility</keywordStealth>.<br><br>Shaco's next Attack while <keywordStealth>Invisible</keywordStealth> deals an additional <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% bonus AD)</number> physical damage</physicalDamage>. If striking from behind, this Attack critically strikes for <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> damage."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            45,
+                            65,
+                            85,
+                            105,
+                            125
+                        ],
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "45/65/85/105/125 (+85% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        65,
+                                        85,
+                                        105,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% bonus AD",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco teleports and becomes Invisible for 2.5/2.75/3/3.25/3.5 seconds. Using Jack In The Box or Hallucinate does not break Invisibility.\nShaco's next Attack while Invisible deals an additional 45/65/85/105/125 (+85% bonus AD) physical damage. If striking from behind, this Attack critically strikes for 160% damage.",
+                    "markup": "Shaco teleports and becomes <keywordStealth>Invisible</keywordStealth> for <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> seconds. Using <spellName>Jack In The Box</spellName> or <spellName>Hallucinate</spellName> does not break <keywordStealth>Invisibility</keywordStealth>.<br><br>Shaco's next Attack while <keywordStealth>Invisible</keywordStealth> deals an additional <physicalDamage><number of=\"TotalDamage\">45/65/85/105/125 (+85% bonus AD)</number> physical damage</physicalDamage>. If striking from behind, this Attack critically strikes for <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> damage."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% bonus AD",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco teleports and becomes Invisible for 2.5/2.75/3/3.25/3.5 seconds. Using Jack In The Box or Hallucinate does not break Invisibility.\nShaco's next Attack while Invisible deals an additional 25/35/45/55/65 (+85% bonus AD) physical damage. If striking from behind, this Attack critically strikes for 160% damage.",
+                    "markup": "Shaco teleports and becomes <keywordStealth>Invisible</keywordStealth> for <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> seconds. Using <spellName>Jack In The Box</spellName> or <spellName>Hallucinate</spellName> does not break <keywordStealth>Invisibility</keywordStealth>.<br><br>Shaco's next Attack while <keywordStealth>Invisible</keywordStealth> deals an additional <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% bonus AD)</number> physical damage</physicalDamage>. If striking from behind, this Attack critically strikes for <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> damage."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "JackInTheBox",
+            "name": "Jack In The Box",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                65,
+                60,
+                55,
+                50
+            ],
+            "costText": "70/65/60/55/50 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Shaco creates a hidden animated Jack-in-the-Box. When triggered, it will fear and attack nearby enemies.",
+            "description": "Shaco creates a trap that stealths itself after 2 seconds and lasts for 40 (+10% AP) seconds. It activates when an enemy comes near or when revealed, Fearing nearby enemy Champions for 0.5/0.75/1/1.25/1.5 seconds, or 2 seconds for minions and jungle monsters.\nOnce activated, the trap fires at all nearby enemies for 5 seconds, dealing 10/15/20/25/30 (+10% AP) magic damage, or 25/40/55/70/85 (+15% AP) damage if focused on a single target.\nJack in the Box's attacks deal an additional 20/35/50/65/80 damage to monsters.",
+            "markup": "Shaco creates a trap that stealths itself after <number of=\"ArmTime\">2</number> seconds and lasts for <number of=\"TrapDuration\">40 (+10% AP)</number> seconds. It activates when an enemy comes near or when revealed, <status>Fearing</status> nearby enemy Champions for <number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number> seconds, or <number of=\"MinionFearDuration\">2</number> seconds for minions and jungle monsters.<br><br>Once activated, the trap fires at all nearby enemies for 5 seconds, dealing <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% AP)</number> magic damage</magicDamage>, or <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% AP)</number> damage</magicDamage> if focused on a single target.<br><br>Jack in the Box's attacks deal an additional <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage> damage to monsters.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Damage",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Bonus Monster Damage",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Fear Duration",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/65/60/55/50"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmTime": [
+                    2
+                ],
+                "BoxDuration": [
+                    40
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinionFearDuration": [
+                    2
+                ],
+                "MonsterBonusDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "STBaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "WAoEAPRatio": [
+                    0.1
+                ],
+                "WSingleTargetAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/15/20/25/30 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/40/55/70/85 (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TrapDuration": {
+                    "text": "40 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "FearDuration": [
+                            0.5,
+                            0.625,
+                            0.75,
+                            0.875,
+                            1
+                        ],
+                        "MaxTraps": [
+                            6
+                        ]
+                    },
+                    "description": "Shaco creates a trap that stealths itself after 2 seconds and lasts for 40 (+10% AP) seconds. It activates when an enemy comes near or when revealed, Fearing nearby enemy Champions for 0.5/0.625/0.75/0.875/1 seconds, or 2 seconds for minions and jungle monsters.\nOnce activated, the trap fires at all nearby enemies for 5 seconds, dealing 10/15/20/25/30 (+10% AP) magic damage, or 25/40/55/70/85 (+15% AP) damage if focused on a single target.\nJack in the Box's attacks deal an additional 20/35/50/65/80 damage to monsters.",
+                    "markup": "Shaco creates a trap that stealths itself after <number of=\"ArmTime\">2</number> seconds and lasts for <number of=\"TrapDuration\">40 (+10% AP)</number> seconds. It activates when an enemy comes near or when revealed, <status>Fearing</status> nearby enemy Champions for <number of=\"FearDuration\">0.5/0.625/0.75/0.875/1</number> seconds, or <number of=\"MinionFearDuration\">2</number> seconds for minions and jungle monsters.<br><br>Once activated, the trap fires at all nearby enemies for 5 seconds, dealing <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% AP)</number> magic damage</magicDamage>, or <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% AP)</number> damage</magicDamage> if focused on a single target.<br><br>Jack in the Box's attacks deal an additional <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage> damage to monsters."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TwoShivPoison",
+            "name": "Two-Shiv Poison",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Shaco's Shivs passively poison targets on hit, slowing their Move Speed. He can throw his Shivs to deal damage and poison the target. The thrown Shiv deals bonus damage if the target is below 30% health.",
+            "description": "Passive: While this Ability is off Cooldown, Shaco's Attacks Slow the target by 20/22.5/25/27.5/30% for 2 seconds.\nActive: Shaco throws a shiv, dealing 70/95/120/145/170 (+60% AP) (+80% bonus AD) magic damage and Slowing by 20/22.5/25/27.5/30% for 3 seconds. If the target has less than 30% Health, the shiv deals 105/142.5/180/217.5/255 (+90% AP) (+120% bonus AD) damage instead.",
+            "markup": "<spellPassive>Passive:</spellPassive> While this Ability is off Cooldown, Shaco's Attacks <status>Slow</status> the target by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> for <number of=\"SlowDurationPassive\">2</number> seconds.<br><br><spellActive>Active:</spellActive> Shaco throws a shiv, dealing <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% AP) (+80% bonus AD)</number> magic damage</magicDamage> and <status>Slowing</status> by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> for <number of=\"SlowDurationActive\">3</number> seconds. If the target has less than <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Health, the shiv deals <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% AP) (+120% bonus AD)</number> damage</magicDamage> instead.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Slow",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "ExecuteDamagePercent": [
+                    1.5
+                ],
+                "ExecuteHealthThreshold": [
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.225,
+                    -0.25,
+                    -0.275,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+60% AP) (+80% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bonus AD",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalExecuteDamage": {
+                    "text": "105/142.5/180/217.5/255 (+90% AP) (+120% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                142.5,
+                                180,
+                                217.5,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% bonus AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% AP) (+100% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bonus AD",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% AP) (+150% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% bonus AD",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive: While this Ability is off Cooldown, Shaco's Attacks Slow the target by 20/22.5/25/27.5/30% for 2 seconds.\nActive: Shaco throws a shiv, dealing 70/95/120/145/170 (+60% AP) (+100% bonus AD) magic damage and Slowing by 20/22.5/25/27.5/30% for 3 seconds. If the target has less than 30% Health, the shiv deals 105/142.5/180/217.5/255 (+90% AP) (+150% bonus AD) damage instead.",
+                    "markup": "<spellPassive>Passive:</spellPassive> While this Ability is off Cooldown, Shaco's Attacks <status>Slow</status> the target by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> for <number of=\"SlowDurationPassive\">2</number> seconds.<br><br><spellActive>Active:</spellActive> Shaco throws a shiv, dealing <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% AP) (+100% bonus AD)</number> magic damage</magicDamage> and <status>Slowing</status> by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> for <number of=\"SlowDurationActive\">3</number> seconds. If the target has less than <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Health, the shiv deals <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% AP) (+150% bonus AD)</number> damage</magicDamage> instead."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+50% AP) (+100% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bonus AD",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+75% AP) (+150% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% bonus AD",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive: While this Ability is off Cooldown, Shaco's Attacks Slow the target by 20/22.5/25/27.5/30% for 2 seconds.\nActive: Shaco throws a shiv, dealing 70/95/120/145/170 (+50% AP) (+100% bonus AD) magic damage and Slowing by 20/22.5/25/27.5/30% for 3 seconds. If the target has less than 30% Health, the shiv deals 105/142.5/180/217.5/255 (+75% AP) (+150% bonus AD) damage instead.",
+                    "markup": "<spellPassive>Passive:</spellPassive> While this Ability is off Cooldown, Shaco's Attacks <status>Slow</status> the target by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> for <number of=\"SlowDurationPassive\">2</number> seconds.<br><br><spellActive>Active:</spellActive> Shaco throws a shiv, dealing <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+50% AP) (+100% bonus AD)</number> magic damage</magicDamage> and <status>Slowing</status> by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> for <number of=\"SlowDurationActive\">3</number> seconds. If the target has less than <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Health, the shiv deals <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+75% AP) (+150% bonus AD)</number> damage</magicDamage> instead."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% AP) (+100% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bonus AD",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% AP) (+150% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% bonus AD",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive: While this Ability is off Cooldown, Shaco's Attacks Slow the target by 20/22.5/25/27.5/30% for 2 seconds.\nActive: Shaco throws a shiv, dealing 70/95/120/145/170 (+60% AP) (+100% bonus AD) magic damage and Slowing by 20/22.5/25/27.5/30% for 3 seconds. If the target has less than 30% Health, the shiv deals 105/142.5/180/217.5/255 (+90% AP) (+150% bonus AD) damage instead.",
+                    "markup": "<spellPassive>Passive:</spellPassive> While this Ability is off Cooldown, Shaco's Attacks <status>Slow</status> the target by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> for <number of=\"SlowDurationPassive\">2</number> seconds.<br><br><spellActive>Active:</spellActive> Shaco throws a shiv, dealing <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% AP) (+100% bonus AD)</number> magic damage</magicDamage> and <status>Slowing</status> by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> for <number of=\"SlowDurationActive\">3</number> seconds. If the target has less than <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Health, the shiv deals <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% AP) (+150% bonus AD)</number> damage</magicDamage> instead."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HallucinateFull",
+            "name": "Hallucinate",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Shaco creates an illusion of himself near him, which can attack nearby enemies (Deals reduced damage to turrets). Upon death, it explodes, spawning three mini Jack in the Boxes and dealing damage to nearby enemies.",
+            "description": "Shaco briefly disappears, then reappears with a clone that lasts 18 seconds and detonates when it dies, dealing 150/225/300 (+70% AP) magic damage and spawning three mini Jack in the Boxes that trigger immediately. The clone deals 60% of Shaco's damage and receives 50% increased damage.\nMini Jack in the Boxes deal 10/20/30 (+10% AP) magic damage, or 25/50/75 (+15% AP) magic damage if firing at only one enemy, and Fear for 1 second.",
+            "details": "The clone can be controlled using the Alt key and right click, or by Recasting this Ability.",
+            "markup": "Shaco briefly disappears, then reappears with a clone that lasts <number of=\"CloneLifetime\">18</number> seconds and detonates when it dies, dealing <magicDamage><number of=\"ExplosionTotalDamage\">150/225/300 (+70% AP)</number> magic damage</magicDamage> and spawning three mini <spellName>Jack in the Boxes</spellName> that trigger immediately. The clone deals <number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number> of Shaco's damage and receives <number of=\"CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number> increased damage.<br><br>Mini <spellName>Jack in the Boxes</spellName> deal <magicDamage><number of=\"AoEDamage\">10/20/30 (+10% AP)</number> magic damage</magicDamage>, or <magicDamage><number of=\"STDamage\">25/50/75 (+15% AP)</number> magic damage</magicDamage> if firing at only one enemy, and <status>Fear</status> for <number of=\"BoxFearDuration\">1</number> second.<br>",
+            "levelUp": [
+                {
+                    "name": "On Death Damage",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Mini Box Damage",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    20,
+                    30
+                ],
+                "BoxArmTime": [
+                    2
+                ],
+                "BoxFearDuration": [
+                    1
+                ],
+                "BoxLifetime": [
+                    6
+                ],
+                "CloneAADamagePercent": [
+                    0.6
+                ],
+                "CloneIncomingDamagePercent": [
+                    0.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "STBaseDamage": [
+                    25,
+                    50,
+                    75
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/20/30 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionTotalDamage": {
+                    "text": "150/225/300 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/50/75 (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "HallucinateGuide",
+                    "name": "Command: Hallucinate",
+                    "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "No Cost",
+                    "range": [
+                        20000
+                    ],
+                    "description": "Shaco commands his clone to move to target location or attack target enemy.\nThis clone lasts up to 18 seconds and detonates when it dies, dealing 150/225/300 (+70% AP) magic damage to nearby enemies and spawning three mini Jack in the Boxes.\n• Mini boxes deal 10/20/30 (+10% AP) magic damage, or 25/50/75 (+15% AP) magic damage if attacking only one enemy, and Fears enemies for 1 second(s).\n• Clone deals 60% of Shaco's damage and receives 50% increased damage.\nThe clone can also be controlled by holding the Alt key and using the right mouse button.",
+                    "markup": "Shaco commands his clone to move to target location or attack target enemy.<br><br>This clone lasts up to <number of=\"HallucinateFull:CloneLifetime\">18</number> seconds and detonates when it dies, dealing <magicDamage><number of=\"HallucinateFull:ExplosionTotalDamage\">150/225/300 (+70% AP)</number> magic damage</magicDamage> to nearby enemies and spawning three mini <spellName>Jack in the Boxes</spellName>.<ul><li>Mini boxes deal <magicDamage><number of=\"HallucinateFull:AoEDamage\">10/20/30 (+10% AP)</number> magic damage</magicDamage>, or <magicDamage><number of=\"HallucinateFull:STDamage\">25/50/75 (+15% AP)</number> magic damage</magicDamage> if attacking only one enemy, and <status>Fears</status> enemies for <number of=\"HallucinateFull:BoxFearDuration\">1</number> second(s).</li><li>Clone deals <number of=\"HallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number> of Shaco's damage and receives <number of=\"HallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number> increased damage.</li></ul><br>The clone can also be controlled by holding the Alt key and using the right mouse button.",
+                    "formulas": {
+                        "HallucinateFull:AoEDamage": {
+                            "text": "10/20/30 (+10% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% AP",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:BoxFearDuration": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneAADamagePercent": {
+                            "text": "0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:ExplosionTotalDamage": {
+                            "text": "150/225/300 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:STDamage": {
+                            "text": "25/50/75 (+15% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% AP",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Stealth",
+        "Summon"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02244
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

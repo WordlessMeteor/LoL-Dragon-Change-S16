@@ -1,0 +1,554 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "Rammus",
+    "title": "Das Panzergürteltier",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "Stachelpanzer",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "Rammus verursacht zusätzlichen Schaden, da seine Haut verstärkt wird. Ein Teil seiner Rüstung wird in Angriffsschaden umgewandelt.",
+            "description": "Rammus wandelt 25% seiner Rüstung in Angriffsschaden um.\nZusätzlicher Angriffsschaden: @f1@",
+            "markup": "Rammus wandelt <number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number> seiner Rüstung in <physicalDamage>Angriffsschaden</physicalDamage> um.<br><br><physicalDamage>Zusätzlicher Angriffsschaden: @f1@</physicalDamage>",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% Rüstung",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% Rüstung",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "Dornenwalze",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus rollt als dornige Kugel auf seine Gegner zu und wird immer schneller. Dabei verursacht er Schaden und verlangsamt die Ziele, die vom Aufprall betroffen sind.",
+            "description": "Rammus rollt 7 Sek. lang als Kugel auf seine Gegner zu, fügt nahen Gegnern beim Aufprall 100/150/200/250/300 (+100% AP) magischen Schaden zu und verlangsamt sie 3 Sek. lang um 20/25/30/35/40%.\nReaktivierung entfernt diesen Effekt.",
+            "details": "OK",
+            "markup": "Rammus rollt <number of=\"Duration\">7</number> Sek. lang als Kugel auf seine Gegner zu, fügt nahen Gegnern beim Aufprall <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% AP)</number> magischen Schaden</magicDamage> zu und <status>verlangsamt</status> sie <number of=\"SlowDuration\">3</number> Sek. lang um <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>.<br><br><recast>Reaktivierung</recast> entfernt diesen Effekt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "Eingerollte Abwehrhaltung",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus nimmt eine Abwehrhaltung ein, in der seine Rüstung und seine Magieresistenz deutlich ansteigen, während Schaden an Angreifer reflektiert wird.",
+            "description": "Rammus nimmt 6 Sek. lang eine Abwehrhaltung ein, wodurch seine Rüstung und Magieresistenz um 40/60/80/100/120 erhöht werden und er Angreifern 15/25/35/45/55 (+10% Rüstung) magischen Schaden zufügt.\nReaktivierung entfernt diesen Effekt.",
+            "details": "OK",
+            "markup": "Rammus nimmt <number of=\"Duration\">6</number> Sek. lang eine Abwehrhaltung ein, wodurch seine <scaleArmor>Rüstung</scaleArmor> und <scaleMR>Magieresistenz</scaleMR> um <number of=\"Armour\">40/60/80/100/120</number> erhöht werden und er Angreifern <magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% Rüstung)</number> magischen Schaden</magicDamage> zufügt.<br><br><recast>Reaktivierung</recast> entfernt diesen Effekt.",
+            "levelUp": [
+                {
+                    "name": "Schaden (Rückweg)",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Zusätzliche Rüstung",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Zusätzliche Magieresistenz",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% Rüstung)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% Rüstung",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "Durchdringender Spott",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Rammus verspottet einen gegnerischen Champion oder ein Monster und stachelt sie so zu einem leichtsinnigen Angriff gegen seinen harten Panzer an, wodurch die Rüstung vorübergehend verringert wird.",
+            "description": "Rammus verspottet den gegnerischen Champion oder das Monster, bis diese ihn völlig kopflos angreifen. Dabei ist ihre Rüstung um 10/15/20/25/30 verringert und sie können den Angriff auf Rammus 1/1.5/2/2.5/3 Sekunden lang nicht abbrechen.",
+            "details": "OK",
+            "markup": "<mainText>Rammus <status>verspottet</status> den gegnerischen Champion oder das Monster, bis diese ihn völlig kopflos angreifen. Dabei ist ihre Rüstung um <number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number> verringert und sie können den Angriff auf Rammus <number of=\"Duration\">1/1.5/2/2.5/3</number> Sekunden lang nicht abbrechen.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Dauer",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Manakosten",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Rüstungsverringerung",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "Beben",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Rammus erzeugt Zerstörungswellen, die durch den Boden pulsieren und Einheiten sowie Gebäuden in seiner Nähe Schaden zufügen.",
+            "description": "Rammus lässt die Erde beben und fügt dabei 8 Sek. lang Einheiten und Gebäuden in seiner Nähe 65/130/195 (+30% AP) magischen Schaden pro Sekunde zu.",
+            "details": "OK",
+            "markup": "Rammus lässt die Erde beben und fügt dabei <number of=\"Duration\">8</number> Sek. lang Einheiten und Gebäuden in seiner Nähe <magicDamage><number of=\"TotalDamage\">65/130/195 (+30% AP)</number> magischen Schaden</magicDamage> pro Sekunde zu.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Massenkontrolle"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

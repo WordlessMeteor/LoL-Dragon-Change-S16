@@ -1,0 +1,730 @@
+{
+    "id": 60133,
+    "alias": "Jade_Quinn",
+    "name": "Quinn",
+    "title": "Aripile Demaciei",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60133.png",
+    "resource": "Mană",
+    "stats": {
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 85,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 245,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_QuinnPassive",
+            "name": "Vânătoare",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_passive.png",
+            "ranks": 1,
+            "summary": "Valor însemnează periodic inamicii ca fiind vulnerabili, pe care Quinn îi poate ataca pentru a provoca daune bonus.",
+            "description": "Valor însemnează periodic un inamic din apropiere ca fiind vulnerabil timp de 4.5 secunde. Atacurile lui Quinn împotriva inamicilor vulnerabili provoacă 25–215 (Nivel 1–18) (+50% AD bonus) daune fizice bonus.",
+            "details": "Timpul de reactivare este de 10 secunde, redus la 7.5–4.5 (Nivel 1–18) în cazul în care Quinn consumă însemnul.",
+            "markup": "Valor însemnează periodic un inamic din apropiere ca fiind <keywordMajor>vulnerabil</keywordMajor> timp de <number of=\"MarkDuration\">4.5</number> secunde. Atacurile lui Quinn împotriva inamicilor <keywordMajor>vulnerabili</keywordMajor> provoacă <physicalDamage><number of=\"BonusDamage\">25–215 (Nivel 1–18) (+50% AD bonus)</number> daune fizice bonus</physicalDamage>.",
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "MarkCooldownPassive": [
+                    10
+                ],
+                "MarkCooldownRandomAdd": [
+                    2
+                ],
+                "MarkDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "25–215 (Nivel 1–18) (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{66b382eb}": {
+                    "text": "7.5–4.5 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7.5,
+                                7.32353,
+                                7.14706,
+                                6.97059,
+                                6.79412,
+                                6.61765,
+                                6.44118,
+                                6.26471,
+                                6.08824,
+                                5.91176,
+                                5.73529,
+                                5.55882,
+                                5.38235,
+                                5.20588,
+                                5.02941,
+                                4.85294,
+                                4.67647,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_QuinnQ",
+            "name": "Atac orbitor",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                1025
+            ],
+            "summary": "Valor zboară în față și lovește primul inamic din cale, provocând daune și orbind toți inamicii din apropiere.",
+            "description": "Quinn: Valor zboară în față și lovește primul inamic din cale. Apoi atacă toți inamicii din apropiere, provocând 70/110/150/190/230 (+50% AP) (+65% AD bonus) daune fizice și orbindu-i timp de 1.5 secunde.\nValor: atacă toți inamicii din apropiere, provocându-le 70/110/150/190/230 (+50% AP) (+65% AD bonus) daune fizice și orbindu-i timp de 1.5 secunde.",
+            "markup": "<keywordMajor>Quinn</keywordMajor>: Valor zboară în față și lovește primul inamic din cale. Apoi atacă toți inamicii din apropiere, provocând <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% AP) (+65% AD bonus)</number> daune fizice</physicalDamage> și <status>orbindu-i</status> timp de <number of=\"BlindDuration\">1.5</number> secunde.<br><br><keywordMajor>Valor</keywordMajor>: atacă toți inamicii din apropiere, provocându-le <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% AP) (+65% AD bonus)</number> daune fizice</physicalDamage> și <status>orbindu-i</status> timp de <number of=\"BlindDuration\">1.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.65
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BlindDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% AP) (+65% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% AD bonus",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnQ",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        1050
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnQMelee",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        275
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_QuinnW",
+            "name": "Simțuri ascuțite",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "Fără cost",
+            "range": [
+                2100
+            ],
+            "summary": "Pasivă cu Quinn: primește viteză de atac și de mișcare timp de câteva secunde când declanșează ''Vânătoarea''.\nPasivă cu Valor: primește viteză de atac.\nActivă: dezvăluie o zonă mare din jurul lui Quinn și Valor.",
+            "description": "Pasivă cu Quinn: când atacă o țintă vulnerabilă, Quinn primește 20/25/30/35/40% viteză de atac și 20/30/40/50/60 viteză de mișcare timp de 3 secunde.\nPasivă cu Valor: primește 40/50/60/70/80% viteză de atac.\nActivă: timp de 2 secunde, Valor dezvăluie o zonă întinsă din apropiere.",
+            "markup": "<keywordMajor>Pasivă cu Quinn</keywordMajor>: când atacă o țintă <keywordMajor>vulnerabilă</keywordMajor>, Quinn primește <speed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> viteză de atac</speed> și <speed><number of=\"MovespeedAmount\">20/30/40/50/60</number> viteză de mișcare</speed> timp de <number of=\"BuffDuration\">3</number> secunde.<br><br><keywordMajor>Pasivă cu Valor</keywordMajor>: primește <speed><number of=\"ValorAttackSpeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> viteză de atac</speed>.<br><br><keywordMajor>Activă</keywordMajor>: timp de <number of=\"VisionDuration\">2</number> secunde, Valor dezvăluie o zonă întinsă din apropiere.",
+            "levelUp": [
+                {
+                    "name": "Viteză de atac",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Viteză de atac",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "MovespeedAmount": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ValorAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "VisionDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    1950
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnWEnhanced",
+                    "speed": 2000,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnWTimingMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        150
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2100
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_QuinnE",
+            "name": "Boltă",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                700
+            ],
+            "summary": "Quinn sau Valor se năpustește spre un inamic, provocându-i daune, aruncându-l în spate și încetinindu-l. Dacă Quinn folosește abilitatea, ea sare în spate după ce lovește ținta, păstrând distanța în timp ce Valor o însemnează cu ''Vânătoare''.",
+            "description": "Quinn sau Valor: se năpustește la un inamic, provocându-i 40/70/100/130/160 (+20% AD bonus) daune fizice, aruncându-l în spate și încetinindu-l cu 50%, valoare ce scade de-a lungul a 2 secunde.\nQuinn: în plus, ricoșează din ținta sa, iar Valor o însemnează ca fiind vulnerabilă.",
+            "details": "Quinn se năpustește mai departe dacă inițial a fost aproape de țintă.",
+            "markup": "<keywordMajor>Quinn sau Valor</keywordMajor>: se năpustește la un inamic, provocându-i <physicalDamage><number of=\"TotalDamage\">40/70/100/130/160 (+20% AD bonus)</number> daune fizice</physicalDamage>, <status>aruncându-l în spate</status> și <status>încetinindu-l</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>, valoare ce scade de-a lungul a <number of=\"SlowDecayTime\">2</number> secunde.<br><br><keywordMajor>Quinn</keywordMajor>: în plus, ricoșează din ținta sa, iar Valor o însemnează ca fiind <keywordMajor>vulnerabilă</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDecayTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/70/100/130/160 (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                725
+            ],
+            "displayRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_QuinnR",
+            "name": "Luptă în echipă",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                700
+            ],
+            "summary": "Valor o înlocuiește pe Quinn pe câmpul de luptă ca un atacator melee mobil, primind viteză de mișcare și modificându-i abilitățile. Poate fi folosită din nou pentru a activa ''Lovitura din înalturi'', provocându-le daune tuturor inamicilor din apropiere.",
+            "description": "Quinn: Valor o înlocuiește pe Quinn pe câmpul de luptă ca un atacator melee mobil timp de 20 secunde. Valor are efectul ''Fantomă'' și primește 80/90/100% viteză de mișcare, valoare ce scade la 20/30/40% în timpul luptei. Valor poate apoi să folosească ''Lovitura din înalturi''.\nValor: ''Lovitură din înalturi'': Quinn revine, provocându-le 100/150/200 (+50% AD bonus)-200/300/400 (+100% AD bonus) daune fizice tuturor inamicilor dintr-o zonă mare, în funcție de viața lipsă.",
+            "details": "Dacă ''Lovitura din înalturi'' nu a fost folosită înainte de sfârșitul abilității, aceasta este folosită automat.\nDaunele maxime sunt provocate la 25% viață actuală.",
+            "markup": "<keywordMajor>Quinn</keywordMajor>: Valor o înlocuiește pe Quinn pe câmpul de luptă ca un atacator melee mobil timp de <number of=\"TransformDuration\">20</number> secunde. Valor are efectul <status>''Fantomă''</status> și primește <speed><number of=\"OoCMoveSpeed\" times=\"100\" unit=\"%\">80/90/100%</number> viteză de mișcare</speed>, valoare ce scade la <number of=\"CombatMoveSpeed\" times=\"100\" unit=\"%\">20/30/40%</number> în timpul luptei. Valor poate apoi să folosească <keywordMajor>''Lovitura din înalturi''</keywordMajor>.<br><br><keywordMajor>Valor: ''Lovitură din înalturi''</keywordMajor>: Quinn revine, provocându-le <physicalDamage><number of=\"TotalDamage\">100/150/200 (+50% AD bonus)</number>-<number of=\"{ea331176}\">200/300/400 (+100% AD bonus)</number> daune fizice</physicalDamage> tuturor inamicilor dintr-o zonă mare, în funcție de viața lipsă.",
+            "levelUp": [
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "80/90/100%"
+                },
+                {
+                    "name": "Viteză de mișcare minimă",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Daune minime",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "BonusAttackRange": [
+                    -400
+                ],
+                "CombatMoveSpeed": [
+                    0.2,
+                    0.3,
+                    0.4
+                ],
+                "MSLossPerSecond": [
+                    0.5
+                ],
+                "MaximumDamageMod": [
+                    2
+                ],
+                "OoCMoveSpeed": [
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "OoCTimer": [
+                    4
+                ],
+                "TargetHPforMaxDamage": [
+                    0.25
+                ],
+                "TransformDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{ea331176}": {
+                    "text": "200/300/400 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attack": {
+        "castTime": 0.26263264,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_QuinnBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_QuinnCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

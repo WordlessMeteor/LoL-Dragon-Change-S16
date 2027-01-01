@@ -1,0 +1,1187 @@
+{
+    "id": 17,
+    "alias": "Teemo",
+    "name": "Teemo",
+    "title": "a fürge felderítő",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/17.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 615,
+        "healthPerLevel": 104,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 334,
+        "manaPerLevel": 25,
+        "manaRegen": 1.92,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TeemoPassive",
+            "name": "Gerilla-hadviselés",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemopassive.png",
+            "ranks": 1,
+            "summary": "Ha Teemo rövid ideig nem mozdul és nem cselekszik, akkor korlátlan ideig lopakodhat. A bokrokban Teemo mozgás közben is képes lopakodni. A lopakodásból kilépve Teemo elnyeri a Meglepetés erejét, amely néhány másodpercre megnöveli a támadási sebességét.",
+            "description": "Ha Teemo 1.5 másodpercig nem mozdul, és nem szenved el sebzést, lopakodás hatást kap, amíg meg nem moccan. A bokorban mozgás közben is fenntarthatja a lopakodást.\nA lopakodásból kilépő Teemo 5 másodpercre 20/40/60/80% (Szint 1/5/10/15) támadási sebességet nyer.",
+            "details": "A lopakodó egységeket csak tornyok vagy az Igazlátás fedheti fel.",
+            "markup": "Ha Teemo <number of=\"StealthCooldownDuration\">1.5</number> másodpercig nem mozdul, és nem szenved el sebzést, <keywordStealth>lopakodás</keywordStealth> hatást kap, amíg meg nem moccan. A bokorban mozgás közben is fenntarthatja a <keywordStealth>lopakodást</keywordStealth>.<br><br>A <keywordStealth>lopakodásból</keywordStealth> kilépő Teemo <number of=\"AttackSpeedDuration\">5</number> másodpercre <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">20/40/60/80% (Szint 1/5/10/15)</number> támadási sebességet</attackSpeed> nyer.",
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "StealthCooldownDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "20/40/60/80% (Szint 1/5/10/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "TeemoQ",
+            "name": "Vakító lövés",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoq.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                680
+            ],
+            "summary": "Erős méreggel homályosítja el a célpont látását, és sebzést okoz neki, illetve megvakítja a hatás időtartamára.",
+            "description": "Teemo kilő egy nyilat, ezzel 2/2.25/2.5/2.75/3 másodpercre megvakítja a célpontot, és 80/125/170/215/260 (+70% varázserő) varázssebzést okoz.",
+            "details": "A minionok és dzsungelszörnyek esetében a vakítás 200%-kal tovább tart.",
+            "markup": "Teemo kilő egy nyilat, ezzel <number of=\"BlindDuration\">2/2.25/2.5/2.75/3</number> másodpercre <status>megvakítja</status> a célpontot, és <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Mana költség",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Időtartam",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "MinionMonsterDurationMod": [
+                    2
+                ],
+                "MissChance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{0f87e4ba}": {
+                    "text": "4/4.5/5/5.5/6",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BlindDuration": [
+                            1.5,
+                            1.75,
+                            2,
+                            2.25,
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "{0f87e4ba}": {
+                            "text": "3/3.5/4/4.5/5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        3.5,
+                                        4,
+                                        4.5,
+                                        5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo kilő egy nyilat, ezzel 1.5/1.75/2/2.25/2.5 másodpercre megvakítja a célpontot, és 80/125/170/215/260 (+70% varázserő) varázssebzést okoz.",
+                    "markup": "Teemo kilő egy nyilat, ezzel <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> másodpercre <status>megvakítja</status> a célpontot, és <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% varázserő)</number> varázssebzést</magicDamage> okoz."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TeemoW",
+            "name": "Gyors futás",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemow.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Teemo nekiiramodik, és passzívan növeli a mozgási sebességét, amíg el nem találja egy ellenséges hős vagy torony. Teemo sprintelhet is, ilyenkor egy rövid ideig a mozgási sebessége tovább nő, és a hatás találat esetén sem szakad meg.",
+            "description": "Passzív: Teemo mozgási sebessége 12/16/20/24/28%-kal nő, ha az elmúlt 5 másodpercben nem szenvedett sebzést ellenséges hőstől vagy toronytól.\nAktív: Teemo futásnak ered, és 3 másodperc erejéig a mozgási sebessége 24/32/40/48/56%-kal nő, ami találat esetén sem veszik el.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Teemo <speed>mozgási sebessége <number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">12/16/20/24/28%</number>-kal</speed> nő, ha az elmúlt <number of=\"PassiveCooldownOnDamageTaken\">5</number> másodpercben nem szenvedett sebzést ellenséges hőstől vagy toronytól.<br><br><spellActive>Aktív:</spellActive> Teemo futásnak ered, és <number of=\"ActiveMoveSpeedBuffDuration\">3</number> másodperc erejéig a <speed>mozgási sebessége <number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">24/32/40/48/56%</number>-kal</speed> nő, ami találat esetén sem veszik el.",
+            "levelUp": [
+                {
+                    "name": "Passzív mozgási sebesség",
+                    "text": "12/16/20/24/28%"
+                },
+                {
+                    "name": "Aktív mozgási sebesség",
+                    "text": "24/32/40/48/56%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.24,
+                    0.32,
+                    0.4,
+                    0.48,
+                    0.56
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.12,
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "TeemoE",
+            "name": "Méreglövedék",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoe.png",
+            "ranks": 5,
+            "costText": "Passzív",
+            "range": [
+                680
+            ],
+            "summary": "Találat esetén Teemo minden támadása mérgezi a célpontot, és a becsapódáskor, illetve a következő 4 másodperc minden másodpercében sebzést okoz.",
+            "description": "Passzív: Teemo támadásai találat esetén mérget vetnek be, így további 9/23/37/51/65 (+30% varázserő) (+5% bónusz sebzés) varázssebzést plusz 4 másodperc alatt 24/48/72/96/120 (+40% varázserő) (+10% bónusz sebzés) varázssebzést okoznak.",
+            "details": "Ez a méreg 160% sebzést okoz a dzsungelszörnyeknek.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Teemo támadásai  <OnHit>találat</OnHit> esetén mérget vetnek be, így további <magicDamage><number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% varázserő) (+5% bónusz sebzés)</number> varázssebzést</magicDamage> plusz <number of=\"PoisonDuration\">4</number> másodperc alatt <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% varázserő) (+10% bónusz sebzés)</number> varázssebzést</magicDamage> okoznak.",
+            "levelUp": [
+                {
+                    "name": "Becsapódási sebzés",
+                    "text": "9/23/37/51/65"
+                },
+                {
+                    "name": "Másodpercenkénti sebzés",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    9,
+                    23,
+                    37,
+                    51,
+                    65
+                ],
+                "ImpactBonusADRatio": [
+                    0.05
+                ],
+                "MonsterMod": [
+                    1.6
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickBonusADRatio": [
+                    0.025
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "9/23/37/51/65 (+30% varázserő) (+5% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                9,
+                                23,
+                                37,
+                                51,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% bónusz sebzés",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% varázserő) (+2.5% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% varázserő",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% bónusz sebzés",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% varázserő) (+10% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% bónusz sebzés",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{8b70cfd6}": {
+                    "text": "14.4/36.8/59.2/81.6/104 (+48% varázserő) (+8% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                14.4,
+                                36.8,
+                                59.2,
+                                81.6,
+                                104
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% varázserő",
+                            "values": [
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "8% bónusz sebzés",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{938cba49}": {
+                    "text": "9.6/19.2/28.8/38.4/48 (+16% varázserő) (+4% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.6,
+                                19.2,
+                                28.8,
+                                38.4,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% varázserő",
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% bónusz sebzés",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ImpactBonusADRatio": [
+                            0.1
+                        ],
+                        "TickBonusADRatio": [
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "ImpactCalculatedDamage": {
+                            "text": "9/23/37/51/65 (+30% varázserő) (+10% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9,
+                                        23,
+                                        37,
+                                        51,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% varázserő",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% bónusz sebzés",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TickCalculatedDamage": {
+                            "text": "6/12/18/24/30 (+10% varázserő) (+5% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        12,
+                                        18,
+                                        24,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% varázserő",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% bónusz sebzés",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDotDamage": {
+                            "text": "24/48/72/96/120 (+40% varázserő) (+20% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% bónusz sebzés",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{8b70cfd6}": {
+                            "text": "14.4/36.8/59.2/81.6/104 (+48% varázserő) (+16% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14.4,
+                                        36.8,
+                                        59.2,
+                                        81.6,
+                                        104
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "48% varázserő",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "16% bónusz sebzés",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "{938cba49}": {
+                            "text": "9.6/19.2/28.8/38.4/48 (+16% varázserő) (+8% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9.6,
+                                        19.2,
+                                        28.8,
+                                        38.4,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "16% varázserő",
+                                    "values": [
+                                        0.16
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% bónusz sebzés",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: Teemo támadásai találat esetén mérget vetnek be, így további 9/23/37/51/65 (+30% varázserő) (+10% bónusz sebzés) varázssebzést plusz 4 másodperc alatt 24/48/72/96/120 (+40% varázserő) (+20% bónusz sebzés) varázssebzést okoznak.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> Teemo támadásai  <OnHit>találat</OnHit> esetén mérget vetnek be, így további <magicDamage><number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% varázserő) (+10% bónusz sebzés)</number> varázssebzést</magicDamage> plusz <number of=\"PoisonDuration\">4</number> másodperc alatt <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% varázserő) (+20% bónusz sebzés)</number> varázssebzést</magicDamage> okoznak."
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "TeemoEAttack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "TeemoECrit",
+                    "speed": 1500,
+                    "castRange": [
+                        200
+                    ]
+                },
+                {
+                    "spell": "TeemoEDot",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TeemoR",
+            "name": "Veszedelmes csapda",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemor.png",
+            "ranks": 3,
+            "cooldown": [
+                0.25
+            ],
+            "cost": [
+                75,
+                55,
+                35
+            ],
+            "costText": "75/55/35 Mana",
+            "charges": [
+                3,
+                4,
+                5
+            ],
+            "recharge": [
+                35,
+                30,
+                25
+            ],
+            "range": [
+                600,
+                750,
+                900
+            ],
+            "summary": "Teemo felhasználja a táskájában tárolt gombák egyikét, és eldob egy robbanást produkáló, mérges csapdát. Ha egy ellenfél rálép a csapdára, az egy mérgező felhőt bocsát ki, amely lassítja és folyamatosan sebzi az ellenfeleket. Ha Teemo egy másik gombára dobja a gombát, az továbbpattan, így messzebbre juttatható el.",
+            "description": "Teemo elhajít egy gombacsapdát, amely felrobban, ha rálépnek. A csapdák 4 másodperc alatt 30/40/50%-os lassítást és 200/325/450 (+50% varázserő) varázssebzést okoznak. Az ellenfelek erre az időtartamra láthatóvá is válnak.\nA csapdák 5 percig maradnak meg, és láthatatlanok. Egy másik gombára dobott gomba pattan egyet, mielőtt a helyére érkezne. A képességnek 3/4/5 töltete van (35/30/25 másodperc újratöltési idő).",
+            "markup": "Teemo elhajít egy gombacsapdát, amely felrobban, ha rálépnek. A csapdák <number of=\"DebuffDuration\">4</number> másodperc alatt <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number>-os <status>lassítást</status> és <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% varázserő)</number> varázssebzést</magicDamage> okoznak. Az ellenfelek erre az időtartamra láthatóvá is válnak.<br><br>A csapdák <number of=\"MushroomDuration\">5</number> percig maradnak meg, és láthatatlanok. Egy másik gombára dobott gomba pattan egyet, mielőtt a helyére érkezne. A képességnek 3/4/5 töltete van (35/30/25 másodperc újratöltési idő).<br>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Hajítási hatótáv",
+                    "text": "600/750/900"
+                },
+                {
+                    "name": "Maximális továbbpattanási távolság",
+                    "text": "360/440/550"
+                },
+                {
+                    "name": "Csapdák maximális száma",
+                    "text": "3/4/5"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "75/55/35"
+                }
+            ],
+            "values": {
+                "APRatioPerTick": [
+                    0.5
+                ],
+                "ArmTime": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "ExplosionRadius": [
+                    450
+                ],
+                "MaxAmmo": [
+                    3,
+                    4,
+                    5
+                ],
+                "MaxBounceDistance": [
+                    360,
+                    440,
+                    550
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinTossDistanceBounceThreshold": [
+                    220,
+                    500,
+                    500
+                ],
+                "MushroomDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ],
+                "TriggerRadius": [
+                    160
+                ],
+                "VisionRadius": [
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo elhajít egy gombacsapdát, amely felrobban, ha rálépnek. A csapdák 4 másodperc alatt 20%-os lassítást és 180/290/400 (+40% varázserő) varázssebzést okoznak. Az ellenfelek erre az időtartamra láthatóvá is válnak.\nA csapdák 3 percig maradnak meg, és láthatatlanok. Egy másik gombára dobott gomba pattan egyet, mielőtt a helyére érkezne. A képességnek 3/4/5 töltete van (35/30/25 másodperc újratöltési idő).",
+                    "markup": "Teemo elhajít egy gombacsapdát, amely felrobban, ha rálépnek. A csapdák <number of=\"DebuffDuration\">4</number> másodperc alatt <number of=\"SlowAmount\" unit=\"%\">20%</number>-os <status>lassítást</status> és <magicDamage><number of=\"TotalDamage\">180/290/400 (+40% varázserő)</number> varázssebzést</magicDamage> okoznak. Az ellenfelek erre az időtartamra láthatóvá is válnak.<br><br>A csapdák <number of=\"MushroomDuration\">3</number> percig maradnak meg, és láthatatlanok. Egy másik gombára dobott gomba pattan egyet, mielőtt a helyére érkezne. A képességnek 3/4/5 töltete van (35/30/25 másodperc újratöltési idő).<br>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            150,
+                            250,
+                            350
+                        ],
+                        "SlowAmount": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+45% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% varázserő",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo elhajít egy gombacsapdát, amely felrobban, ha rálépnek. A csapdák 4 másodperc alatt 20/30/40%-os lassítást és 150/250/350 (+45% varázserő) varázssebzést okoznak. Az ellenfelek erre az időtartamra láthatóvá is válnak.\nA csapdák 5 percig maradnak meg, és láthatatlanok. Egy másik gombára dobott gomba pattan egyet, mielőtt a helyére érkezne. A képességnek 3/4/5 töltete van (35/30/25 másodperc újratöltési idő).",
+                    "markup": "Teemo elhajít egy gombacsapdát, amely felrobban, ha rálépnek. A csapdák <number of=\"DebuffDuration\">4</number> másodperc alatt <number of=\"SlowAmount\" unit=\"%\">20/30/40%</number>-os <status>lassítást</status> és <magicDamage><number of=\"TotalDamage\">150/250/350 (+45% varázserő)</number> varázssebzést</magicDamage> okoznak. Az ellenfelek erre az időtartamra láthatóvá is válnak.<br><br>A csapdák <number of=\"MushroomDuration\">5</number> percig maradnak meg, és láthatatlanok. Egy másik gombára dobott gomba pattan egyet, mielőtt a helyére érkezne. A képességnek 3/4/5 töltete van (35/30/25 másodperc újratöltési idő).<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo elhajít egy gombacsapdát, amely felrobban, ha rálépnek. A csapdák 4 másodperc alatt 20%-os lassítást és 180/290/400 (+40% varázserő) varázssebzést okoznak. Az ellenfelek erre az időtartamra láthatóvá is válnak.\nA csapdák 3 percig maradnak meg, és láthatatlanok. Egy másik gombára dobott gomba pattan egyet, mielőtt a helyére érkezne. A képességnek 3/4/5 töltete van (35/30/25 másodperc újratöltési idő).",
+                    "markup": "Teemo elhajít egy gombacsapdát, amely felrobban, ha rálépnek. A csapdák <number of=\"DebuffDuration\">4</number> másodperc alatt <number of=\"SlowAmount\" unit=\"%\">20%</number>-os <status>lassítást</status> és <magicDamage><number of=\"TotalDamage\">180/290/400 (+40% varázserő)</number> varázssebzést</magicDamage> okoznak. Az ellenfelek erre az időtartamra láthatóvá is válnak.<br><br>A csapdák <number of=\"MushroomDuration\">3</number> percig maradnak meg, és láthatatlanok. Egy másik gombára dobott gomba pattan egyet, mielőtt a helyére érkezne. A képességnek 3/4/5 töltete van (35/30/25 másodperc újratöltési idő).<br>"
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            200,
+                            300,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "200/300/400 (+45% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        300,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% varázserő",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo elhajít egy gombacsapdát, amely felrobban, ha rálépnek. A csapdák 4 másodperc alatt 30/40/50%-os lassítást és 200/300/400 (+45% varázserő) varázssebzést okoznak. Az ellenfelek erre az időtartamra láthatóvá is válnak.\nA csapdák 5 percig maradnak meg, és láthatatlanok. Egy másik gombára dobott gomba pattan egyet, mielőtt a helyére érkezne. A képességnek 3/4/5 töltete van (35/30/25 másodperc újratöltési idő).",
+                    "markup": "Teemo elhajít egy gombacsapdát, amely felrobban, ha rálépnek. A csapdák <number of=\"DebuffDuration\">4</number> másodperc alatt <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number>-os <status>lassítást</status> és <magicDamage><number of=\"TotalDamage\">200/300/400 (+45% varázserő)</number> varázssebzést</magicDamage> okoznak. Az ellenfelek erre az időtartamra láthatóvá is válnak.<br><br>A csapdák <number of=\"MushroomDuration\">5</number> percig maradnak meg, és láthatatlanok. Egy másik gombára dobott gomba pattan egyet, mielőtt a helyére érkezne. A képességnek 3/4/5 töltete van (35/30/25 másodperc újratöltési idő).<br>"
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            12
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoRTrap",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                600,
+                750,
+                900
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Folyamatos sebzés",
+        "Láthatatlanság"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02106
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1001 @@
+{
+    "id": 526,
+    "alias": "Rell",
+    "name": "Rell",
+    "title": "a Vasszűz",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/526.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 104,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.8,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 315,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RellP",
+            "name": "Formabontás",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellp.png",
+            "ranks": 1,
+            "range": [
+                1500
+            ],
+            "summary": "Rell támadásai és képességei találatkor bónusz varázssebzést okoznak, valamint páncélt és varázsellenállást lopnak.",
+            "description": "Rell támadásai és képességei 3% páncélt és 3% varázsellenállást lopnak 5 másodpercre. Legfeljebb: 15%. Az alaptámadások találatkor 5% páncél (+5% varázsellenállás) varázssebzést okoznak.",
+            "details": "A lopott érték legalább 1.5–3 (Szint 1–18). Minionokra és hatalmas dzsungelszörnyekre nem hat.",
+            "markup": "Rell támadásai és képességei <scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number> páncélt</scaleArmor> és <scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number> varázsellenállást</scaleMR> lopnak <number of=\"ShredDuration\">5</number> másodpercre. Legfeljebb: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>. Az alaptámadások találatkor <magicDamage><number of=\"OnHitDamage\">5% páncél (+5% varázsellenállás)</number> varázssebzést</magicDamage> okoznak.",
+            "values": {
+                "MaxPercentTooltipOnly": [
+                    15
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "RefreshDuration": [
+                    3.5
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "StealPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "5% páncél (+5% varázsellenállás)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "5% páncél",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "5% varázsellenállás",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StealFloor": {
+                    "text": "1.5–3 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.58824,
+                                1.67647,
+                                1.76471,
+                                1.85294,
+                                1.94118,
+                                2.02941,
+                                2.11765,
+                                2.20588,
+                                2.29412,
+                                2.38235,
+                                2.47059,
+                                2.55882,
+                                2.64706,
+                                2.73529,
+                                2.82353,
+                                2.91176,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "Rell támadásai és képességei 2% páncélt és 2% varázsellenállást lopnak 5 másodpercre. Legfeljebb: 15%. Az alaptámadások találatkor 5% páncél (+5% varázsellenállás) varázssebzést okoznak.",
+                    "markup": "Rell támadásai és képességei <scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number> páncélt</scaleArmor> és <scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number> varázsellenállást</scaleMR> lopnak <number of=\"ShredDuration\">5</number> másodpercre. Legfeljebb: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>. Az alaptámadások találatkor <magicDamage><number of=\"OnHitDamage\">5% páncél (+5% varázsellenállás)</number> varázssebzést</magicDamage> okoznak."
+                }
+            },
+            "castRange": [
+                1500
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RellQ",
+            "name": "Morzsoló csapás",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellq.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Rell varázssebzést okoz egy vonal mentén, valamint elpusztítja az eltalált ellenfelek pajzsát, és elkábítja őket.",
+            "description": "Rell előredöf a lándzsájával, 0.65 másodpercre elkábítja a célpontokat, és elpusztít minden pajzsot, valamint 60/100/140/180/220 (+60% varázserő) varázssebzést okoz.",
+            "details": "Nem töri át a szörnyek pajzsát.",
+            "markup": "Rell előredöf a lándzsájával, <number of=\"StunDuration\">0.65</number> másodpercre <shield>elkábítja</shield> a célpontokat, és elpusztít minden <status>pajzsot</status>, valamint <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "11/10.5/10/9.5/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "StunDuration": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RellW_Dismount",
+            "name": "Fémmágia: Lesújtás",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Lovas alakban: Rell leszáll a lováról, páncélt ölt, és a földre sújt, fellökve az ellenfeleket és erős pajzsot szerezve. Gyalogos alakban páncélt, varázsellenállást, megnövelt támadási sebességet és támadási hatótávot kap, de lelassul.\nGyalogos alakban: Rell újraformálja a hátasát, rövid időre felgyorsul, és fellöki a következő megtámadott ellenfelet.",
+            "description": "Passzív – Fürge lovas: Rell a hátasán ülve 20/25/30/35/40 mozgási sebességet kap.\nAktív – Fémmágia: Lesújtás: Rell lepattan a nyeregből, fellöki az ellenfeleket, és 60/90/120/150/180 (+60% varázserő) varázssebzést okoz nekik. Rell 20/40/60/80/100 (+11% maximális életerő) pajzsra tesz szert, amely addig tart, amíg vissza nem száll a lovára.\nRell ezután felveszi a páncélos alakját, 15%-kal megnövelt páncélt és varázsellenállást, 20% támadási sebességet és 75 támadási hatótávot kap. Páncélos alakban képessé válik a Fémmágia: Nyeregbe! használatára.",
+            "details": "Aktív – Fémmágia: Nyeregbe!: Rell felszáll a lovára, és rövid időre 30%, fokozatosan csökkenő mozgási sebességet kap. 3.5 másodpercen belül a következő támadása fellöki és maga mögé hajítja az ellenfeleket, további 10/25/40/55/70 (+40% varázserő) varázssebzést okozva nekik.",
+            "markup": "<spellPassive>Passzív – Fürge lovas:</spellPassive> Rell a hátasán ülve <speed><number of=\"MountedMoveSpeed\">20/25/30/35/40</number> mozgási sebességet</speed> kap.<br><br><spellActive>Aktív – Fémmágia: Lesújtás:</spellActive> Rell lepattan a nyeregből, <status>fellöki</status> az ellenfeleket, és <magicDamage><number of=\"DismountDamage\">60/90/120/150/180 (+60% varázserő)</number> varázssebzést</magicDamage> okoz nekik. Rell <shield><number of=\"Shield\">20/40/60/80/100 (+11% maximális életerő)</number> pajzsra</shield> tesz szert, amely addig tart, amíg vissza nem száll a lovára.<br><br>Rell ezután felveszi a páncélos alakját, <scaleArmor><number of=\"ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number>-kal megnövelt páncélt</scaleArmor> és <scaleMR>varázsellenállást</scaleMR>, <attackSpeed><number of=\"DismountedASBoost\" times=\"100\" unit=\"%\">20%</number> támadási sebességet</attackSpeed> és <number of=\"DismountedRangeBoost\">75</number> támadási hatótávot kap. Páncélos alakban képessé válik a <spellName>Fémmágia: Nyeregbe!</spellName> használatára.",
+            "levelUp": [
+                {
+                    "name": "Földre ugrás sebzése",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Pajzserő",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Átdobás sebzése",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Passzív mozgási sebesség",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "CrashDownDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CrashDownKnockupDuration": [
+                    0.4
+                ],
+                "CrashDownStunDuration": [
+                    0.8
+                ],
+                "DismountedASBoost": [
+                    0.2
+                ],
+                "DismountedRangeBoost": [
+                    75
+                ],
+                "FlipBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "FlipKnockupDuration": [
+                    0.4
+                ],
+                "FlipStunDuration": [
+                    0.6
+                ],
+                "MountUpDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "MountUpSpeed": [
+                    0.3
+                ],
+                "MountUpSpeedDuration": [
+                    3.5
+                ],
+                "MountedMoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ResistanceIncrease": [
+                    0.15
+                ],
+                "ShieldBase": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "ShieldHealthRatio": [
+                    0.11
+                ],
+                "SlideDistance": [
+                    320
+                ]
+            },
+            "formulas": {
+                "DismountDamage": {
+                    "text": "60/90/120/150/180 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "FlipDamage": {
+                    "text": "10/25/40/55/70 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Shield": {
+                    "text": "20/40/60/80/100 (+11% maximális életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "11% maximális életerő",
+                            "values": [
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "{a71a11d7}": {
+                    "text": "2 × eltelt idő",
+                    "parts": [
+                        {
+                            "by": "elapsed",
+                            "text": "2 × eltelt idő",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "RellW_MountUp",
+                    "name": "Fémmágia: Nyeregbe!",
+                    "icon": "game/assets/characters/rell/hud/icons2d/rellmount.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "Lovas alakban: Rell leszáll a lováról, páncélt ölt, és a földre sújt, fellökve az ellenfeleket és erős pajzsot szerezve. Gyalogos alakban páncélt, varázsellenállást, megnövelt támadási sebességet és támadási hatótávot kap, de lelassul.\nGyalogos alakban: Rell újraformálja a hátasát, rövid időre felgyorsul, és fellöki a következő megtámadott ellenfelet.",
+                    "description": "Passzív – Gyalogos szívósság: Rell 15%-kal megnövelt páncélt és varázsellenállást, 20% támadási sebességet és 75 támadási hatótávot kap a lóról leszállva.\nAktív – Fémmágia: Nyeregbe!: Rell felszáll a lovára, és rövid időre 30%, fokozatosan csökkenő mozgási sebességet kap. 3.5 másodpercen belül a következő támadása fellöki és maga mögé hajítja az ellenfeleket, további 10/25/40/55/70 (+40% varázserő) varázssebzést okozva nekik.\nRell ezután felveszi lovas alakját, és 20/25/30/35/40 mozgási sebességet kap. Lovas alakban Rell képessé válik a Fémmágia: Lesújtás használatára.",
+                    "details": "Aktív – Fémmágia: Lesújtás: Rell lepattan a nyeregből, fellöki az ellenfeleket, és 60/90/120/150/180 (+60% varázserő) varázssebzést okoz nekik. Rell 20/40/60/80/100 (+11% maximális életerő) pajzsra tesz szert, amely addig tart, amíg vissza nem száll a lovára.",
+                    "markup": "<spellPassive>Passzív – Gyalogos szívósság:</spellPassive> Rell <scaleArmor><number of=\"RellW_Dismount:ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number>-kal megnövelt páncélt</scaleArmor> és <scaleMR>varázsellenállást</scaleMR>, <attackSpeed><number of=\"RellW_Dismount:DismountedASBoost\" times=\"100\" unit=\"%\">20%</number> támadási sebességet</attackSpeed> és <number of=\"RellW_Dismount:DismountedRangeBoost\">75</number> támadási hatótávot kap a lóról leszállva.<br><br><spellActive>Aktív – Fémmágia: Nyeregbe!:</spellActive> Rell felszáll a lovára, és rövid időre <speed><number of=\"RellW_Dismount:MountUpSpeed\" times=\"100\" unit=\"%\">30%</number>, fokozatosan csökkenő mozgási sebességet</speed> kap. <number of=\"RellW_Dismount:MountUpSpeedDuration\">3.5</number> másodpercen belül a következő támadása <status>fellöki</status> és maga mögé hajítja az ellenfeleket, további <magicDamage><number of=\"RellW_Dismount:FlipDamage\">10/25/40/55/70 (+40% varázserő)</number> varázssebzést</magicDamage> okozva nekik.<br><br>Rell ezután felveszi lovas alakját, és <speed><number of=\"RellW_Dismount:MountedMoveSpeed\">20/25/30/35/40</number> mozgási sebességet</speed> kap. Lovas alakban Rell képessé válik a <spellName>Fémmágia: Lesújtás</spellName> használatára.",
+                    "levelUp": [
+                        {
+                            "name": "Átdobás sebzése",
+                            "text": "10/25/40/55/70"
+                        },
+                        {
+                            "name": "Passzív mozgási sebesség",
+                            "text": "20/25/30/35/40"
+                        },
+                        {
+                            "name": "Földre ugrás sebzése",
+                            "text": "60/90/120/150/180"
+                        },
+                        {
+                            "name": "Pajzserő",
+                            "text": "20/40/60/80/100"
+                        }
+                    ],
+                    "values": {
+                        "CrashDownTooltip": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ],
+                        "FlipAttackTooltip": [
+                            10,
+                            25,
+                            40,
+                            55,
+                            70
+                        ],
+                        "HasteTooltip": [
+                            0.3
+                        ],
+                        "MoveSpeedTooltip": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "ShieldBaseTooltip": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ]
+                    },
+                    "formulas": {
+                        "RellW_Dismount:DismountedASBoost": {
+                            "text": "0.2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:DismountedRangeBoost": {
+                            "text": "75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:FlipDamage": {
+                            "text": "10/25/40/55/70 (+40% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        25,
+                                        40,
+                                        55,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeed": {
+                            "text": "0.3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeedDuration": {
+                            "text": "3.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountedMoveSpeed": {
+                            "text": "20/25/30/35/40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:ResistanceIncrease": {
+                            "text": "0.15",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a71a11d7}": {
+                            "text": "2 × eltelt idő",
+                            "parts": [
+                                {
+                                    "by": "elapsed",
+                                    "text": "2 × eltelt idő",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "displayRange": [
+                450
+            ],
+            "targeting": "clampedArea"
+        },
+        {
+            "slot": "E",
+            "spell": "RellE",
+            "name": "Vad roham",
+            "icon": "game/assets/characters/rell/hud/icons2d/relle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Passzív: Rell harcon kívüli mozgási sebessége megnő.\nAktív: Rell és egy szövetségese növekvő mozgási sebességre tesz szert, amely ellenfelek és egymás felé haladva megkétszereződik. A következő támadása felrobban és varázssebzést okoz.",
+            "description": "Rell és egy szövetséges rohamot indít, amivel 3 másodpercig 15% mozgási sebességre tesz szert, ami 30%-ra nő, ha ellenséges hősök vagy egymás felé fordulnak. Rell következő támadása vagy Morzsoló csapás képessége egy területen felrobban, a maximális életerő 5/5.5/6/6.5/7% (+3% / 100 varázserő)-ával egyenlő varázssebzést okozva.",
+            "details": "A sebzés értéke legfeljebb 150–300 (Szint 1–18) lehet dzsungelszörnyek és építmények ellen.",
+            "markup": "Rell és egy szövetséges rohamot indít, amivel <number of=\"Duration\">3</number> másodpercig <speed><number of=\"MinMS\" times=\"100\" unit=\"%\">15%</number> mozgási sebességre tesz szert</speed>, ami <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">30%</number>-ra</speed> nő, ha ellenséges hősök vagy egymás felé fordulnak. Rell következő támadása vagy <spellName>Morzsoló csapás</spellName> képessége egy területen felrobban, <magicDamage>a maximális életerő <number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7% (+3% / 100 varázserő)</number>-ával egyenlő varázssebzést</magicDamage> okozva.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "EmpowermentBuffer": [
+                    2
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "MSModPhase1": [
+                    1
+                ],
+                "MaxMS": [
+                    0.3
+                ],
+                "MinMS": [
+                    0.15
+                ],
+                "PassiveMSCombatPenalty": [
+                    0.5
+                ],
+                "PercentHealthDamage": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "Phase2Start": [
+                    0
+                ],
+                "Phase3Start": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamageCalc": {
+                    "text": "5/5.5/6/6.5/7% (+3% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 varázserő",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamageCap": {
+                    "text": "150–300 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                158.824,
+                                167.647,
+                                176.471,
+                                185.294,
+                                194.118,
+                                202.941,
+                                211.765,
+                                220.588,
+                                229.412,
+                                238.235,
+                                247.059,
+                                255.882,
+                                264.706,
+                                273.529,
+                                282.353,
+                                291.176,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RellE_Ready",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RellE_Target1",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RellR",
+            "name": "Mágneses vihar",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Rell mágneses energiát szabadít fel, és nagy erővel maga felé húzza a közeli ellenfeleket. Ezután Rell rövid ideig folyamatosan maga felé húzza a közeli ellenfeleket, és folyamatos varázssebzést okoz.",
+            "description": "Rell mágneses energiát szabadít fel, és nagy erővel maga felé húzza a közeli ellenfeleket. Ezután Rell folyamatosan maga felé húzza a közeli ellenfeleket, és 150/250/350 (+110% varázserő) varázssebzést okoz a következő 2 másodperc alatt.",
+            "markup": "Rell mágneses energiát szabadít fel, és nagy erővel maga felé <status>húzza</status> a közeli ellenfeleket. Ezután Rell folyamatosan maga felé <status>húzza</status> a közeli ellenfeleket, és <magicDamage><number of=\"TotalDamage\">150/250/350 (+110% varázserő)</number> varázssebzést</magicDamage> okoz a következő <number of=\"Duration\">2</number> másodperc alatt.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    75,
+                    125,
+                    175
+                ],
+                "Duration": [
+                    2
+                ],
+                "GravityForce": [
+                    300
+                ],
+                "GravityHorizon": [
+                    225
+                ],
+                "GravityRadius": [
+                    375
+                ],
+                "InitialRadius": [
+                    425
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "75/125/175 (+55% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% varázserő",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+110% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% varázserő",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Tömegirányítás",
+        "Kezdeményező"
+    ],
+    "since": "10.25",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01792
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RellBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "RellCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "RellBasicAttack2",
+            "probability": 0,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

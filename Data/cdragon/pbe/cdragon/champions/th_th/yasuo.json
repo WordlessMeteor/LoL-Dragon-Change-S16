@@ -1,0 +1,730 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "Yasuo",
+    "title": "ผู้ไม่อาจให้อภัย",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "กระแสพลัง",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.9,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "Way of the Wanderer",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "โอกาสคริติคอลของ Yasuo เพิ่มขึ้น นอกจากนี้ Yasuo จะสร้างโล่สายลมขึ้นอย่างต่อเนื่องในขณะที่เขากำลังเคลื่อนที่ แล้วโล่สายลมนี้จะถูกนำมาใช้ป้องกันความเสียหายให้ตอนที่เขาได้รับความเสียหายจากแชมเปี้ยนหรือสัตว์ป่า",
+            "description": "Resolve: การเคลื่อนที่จะมอบ Flow โดยสามารถดูได้ที่หลอดทรัพยากรของ Yasuo ยิ่งเคลื่อนที่เร็วก็ยิ่งมอบ Flow ให้มากขึ้น ที่สแตค Flow สูงสุด การได้รับความเสียหายจากแชมเปี้ยนหรือมอนสเตอร์จะมอบโล่ป้องกัน 125–600 (เลเวล 1–18) หน่วย ให้ในเวลาสั้น ๆ\nIntent: โอกาสคริติคอลของ Yasuo จะเพิ่มขึ้น 100% แต่ความเสียหายคริติคอลจะลดลงเหลือ 200% ได้รับโบนัสพลังโจมตี 0.5 หน่วยต่อทุก ๆ โอกาสคริติคอล 1% ที่เกินมาจาก 100%",
+            "details": "Intent จะถูกคำนวณหลังโอกาสคริติคอลที่มาจากแหล่งอื่น ๆ\nโบนัสปัจจุบัน: โอกาสคริติคอล @f2@% และโบนัสพลังโจมตี @f3@ หน่วย",
+            "markup": "<spellPassive>Resolve:</spellPassive> การเคลื่อนที่จะมอบ <keywordMajor>Flow</keywordMajor> โดยสามารถดูได้ที่หลอดทรัพยากรของ Yasuo ยิ่งเคลื่อนที่เร็วก็ยิ่งมอบ <keywordMajor>Flow</keywordMajor> ให้มากขึ้น ที่สแตค <keywordMajor>Flow</keywordMajor> สูงสุด การได้รับความเสียหายจากแชมเปี้ยนหรือมอนสเตอร์จะมอบ<shield>โล่ป้องกัน <number of=\"ShieldValue\">125–600 (เลเวล 1–18)</number> หน่วย</shield> ให้ในเวลาสั้น ๆ<br><br><spellPassive>Intent:</spellPassive> โอกาสคริติคอลของ Yasuo จะเพิ่มขึ้น <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number> แต่ความเสียหายคริติคอลจะลดลงเหลือ <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number> ได้รับ<physicalDamage>โบนัสพลังโจมตี <number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> หน่วย</physicalDamage>ต่อทุก ๆ โอกาสคริติคอล 1% ที่เกินมาจาก 100%",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (เลเวล 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "Steel Tempest",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                475
+            ],
+            "summary": "แทงดาบไปด้านหน้า สร้างความเสียหายให้กับศัตรูทุกตัวในเส้นทาง\nเมื่อใช้โดน จะได้รับสแตค Gathering Storm เป็นช่วงเวลาหนึ่ง ที่ 2 สแตค Steel Tempest จะยิงลมพายุออกไป ซึ่งมันจะกระแทกศัตรูให้ลอยบนอากาศ\nSteel Tempest ถือว่าเป็นการโจมตีปกติและจะได้รับโบนัสต่าง ๆ เหมือนกัน",
+            "description": "Yasuo แทงดาบออกไป สร้างความเสียหายกายภาพ 20/45/70/95/120 (+100% พลังโจมตี) หน่วย หากโจมตีโดน เขาจะได้รับสแตคเป็นเวลา 6 วินาที ในขณะที่เขามี 2 สแตค การใช้สกิลนี้ในครั้งถัดไปจะสร้างพายุหมุนจากระยะไกล สร้างความเสียหายเท่าเดิมและกระแทกศัตรูให้ลอยขึ้นเป็นเวลา 1 วินาที\nหากใช้สกิลขณะที่พุ่งอยู่ สกิลนี้จะโจมตีเป็นแนววงกลมแทนการแทง",
+            "details": "สกิลนี้ถือเป็นการโจมตี: สามารถติดคริติคอลเป็นความเสียหายกายภาพ 20/45/70/95/120 (+200% พลังโจมตี) หน่วย ส่งผลเอฟเฟกต์ On-hit และดูดเลือดให้กับศัตรูตัวแรกที่โดน สกิลนี้ถูกขัดขวางได้ด้วย CC และคูลดาวน์ และระยะเวลาร่ายของมันจะลดลงตามความเร็วโจมตี",
+            "markup": "Yasuo แทงดาบออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">20/45/70/95/120 (+100% พลังโจมตี)</number> หน่วย</physicalDamage> หากโจมตีโดน เขาจะได้รับสแตคเป็นเวลา <number of=\"GatheringStormDuration\">6</number> วินาที ในขณะที่เขามี 2 สแตค การใช้สกิลนี้ในครั้งถัดไปจะสร้างพายุหมุนจากระยะไกล สร้างความเสียหายเท่าเดิมและ<status>กระแทกศัตรูให้ลอยขึ้น</status>เป็นเวลา <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> วินาที<br><br>หากใช้สกิลขณะที่พุ่งอยู่ สกิลนี้จะโจมตีเป็นแนววงกลมแทนการแทง",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "Wind Wall",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                400
+            ],
+            "summary": "สร้างกำแพงที่จะพุ่งออกไปด้านหน้าและปัดป้องการโจมตีระยะไกลทุกอย่างของศัตรู เป็นเวลา 4 วินาที",
+            "description": "Yasuo สร้างกำแพงลมที่จะพุ่งออกไปด้านหน้า และปัดป้องการโจมตีทุกอย่างที่เป็นกระสุนของศัตรู เป็นเวลา 4 วินาที",
+            "details": "การโจมตีจากป้อมปราการและการโจมตีแบบลำแสงจะไม่ถูกบล็อก",
+            "levelUp": [
+                {
+                    "name": "ความกว้าง",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "Sweeping Blade",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                475
+            ],
+            "summary": "พุ่งตัวผ่านเป้าหมายศัตรู และสร้างความเสียหายเวท การร่ายแต่ละครั้งจะเพิ่มความเสียหายของการพุ่งครั้งถัดไป โดยเพิ่มได้สูงสุดจำนวนหนึ่ง\nไม่สามารถกดใช้ใส่ศัตรูตัวเดิมได้ภายในช่วงเวลาหนึ่ง\nถ้าหากใช้ Steel Tempest ในระหว่างที่กำลังพุ่งอยู่ มันจะจู่โจมเป็นรูปวงกลม",
+            "description": "Yasuo พุ่งตัวผ่านเป้าหมาย สร้างความเสียหายเวท 70/85/100/115/130 (+60% พลังเวท) (+20% โบนัสพลังโจมตี) หน่วย การร่ายแต่ละครั้งจะเพิ่มโบนัสความเสียหาย 17.5/21.25/25/28.75/32.5 (+15% พลังเวท) (+5% โบนัสพลังโจมตี) หน่วย สำหรับการใช้ครั้งถัดไปภายในเวลา 5 วินาที สแตคได้สูงสุด 4 ครั้ง\nสกิลนี้มีคูลดาวน์ 10/9/8/7/6 วินาทีต่อเป้าหมาย",
+            "markup": "Yasuo พุ่งตัวผ่านเป้าหมาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">70/85/100/115/130 (+60% พลังเวท) (+20% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> การร่ายแต่ละครั้งจะเพิ่มโบนัสความเสียหาย <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% พลังเวท) (+5% โบนัสพลังโจมตี)</number></magicDamage> หน่วย สำหรับการใช้ครั้งถัดไปภายในเวลา <number of=\"StackDuration\">5</number> วินาที สแตคได้สูงสุด <number of=\"MaxStacks\">4</number> ครั้ง<br><br>สกิลนี้มีคูลดาวน์ <number of=\"PerTargetCooldown\">10/9/8/7/6</number> วินาทีต่อเป้าหมาย",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "คูลดาวน์ต่อยูนิต",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% พลังเวท) (+5% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% พลังเวท",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% โบนัสพลังโจมตี",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% พลังเวท) (+20% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% โบนัสพลังโจมตี",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "Last Breath",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                1400
+            ],
+            "summary": "วาร์ปไปหาแชมเปี้ยนศัตรูที่ลอยอยู่ สร้างความเสียหายกายภาพและจับศัตรูทุกตัวที่ลอยอยู่ไว้บนอากาศ ได้รับค่า Flow จำนวนสูงสุด แต่จะรีเซ็ตสแตค Gathering Storm\nหลังจากนั้นเป็นช่วงเวลาหนึ่ง การโจมตีคริติคอลของ Yasuo จะได้รับค่าเจาะเกราะโบนัสอย่างมาก",
+            "description": "Yasuo เทเลพอร์ตไปหาแชมเปี้ยนศัตรูที่ลอยอยู่ สร้างความเสียหายกายภาพ 200/350/500 (+150% โบนัสพลังโจมตี) หน่วย และตรึงศัตรูทั้งหมดที่ลอยอยู่ให้ลอยค้างเพิ่มอีก 1 วินาที Yasuo จะได้รับ Flow เต็มอีกด้วย แต่จะสูญเสียสแตค Steel Tempest ทั้งหมด\nหลังจากนั้น การโจมตีคริติคอลของ Yasuo จะได้รับโบนัสเจาะเกราะ 60% เป็นเวลา 15 วินาที",
+            "markup": "Yasuo เทเลพอร์ตไปหาแชมเปี้ยนศัตรูที่<status>ลอยอยู่</status> สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"Damage\">200/350/500 (+150% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และตรึงศัตรูทั้งหมดที่<status>ลอยอยู่</status>ให้ลอยค้างเพิ่มอีก <number of=\"RKnockupDuration\">1</number> วินาที Yasuo จะได้รับ <keywordMajor>Flow</keywordMajor> เต็มอีกด้วย แต่จะสูญเสียสแตค <spellName>Steel Tempest</spellName> ทั้งหมด<br><br>หลังจากนั้น การโจมตีคริติคอลของ Yasuo จะได้รับ<scaleArmor>โบนัสเจาะเกราะ <number of=\"RPercentArmorPen\" unit=\"%\">60%</number></scaleArmor> เป็นเวลา <number of=\"RBuffDuration\">15</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% โบนัสพลังโจมตี",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "นักดวล",
+        "คล่องตัวสูง"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04124
+        },
+        {
+            "position": "TOP",
+            "share": 0.01565
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01434
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

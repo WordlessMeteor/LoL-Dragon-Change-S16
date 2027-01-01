@@ -1,0 +1,966 @@
+{
+    "id": 62,
+    "alias": "MonkeyKing",
+    "name": "ووكونغ",
+    "title": "ملك القرود",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/62.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 175,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 99,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MonkeyKingPassive",
+            "name": "جلد حجري",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingstoneskin.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "summary": "يكسب ووكونغ دروعًا متكدسة وتجدد صحة قصوى أثناء قتال الأبطال والوحوش.",
+            "description": "يكسب ووكونغ 4.5–10 (المستوى 1–18) دروعًا ويعيد توليد 0.35% صحة قصوى كل 5 ثواني. تزداد هذه المكافآت بنسبة 100% لمدة 5 من الثواني كلما أصاب هو أو نسخته بطلًا معاديًا أو وحش أدغال عبر هجوم أو تعويذة، تتكدس حتى 5 من المرات.",
+            "markup": "يكسب ووكونغ <scaleArmor><number of=\"BonusArmor\">4.5–10 (المستوى 1–18)</number> دروعًا</scaleArmor> ويعيد توليد <healing><number of=\"HealthPercentPer5\" times=\"100\" unit=\"%\">0.35%</number> صحة قصوى كل 5 ثواني</healing>. تزداد هذه المكافآت بنسبة <number of=\"StackMultiplier\" times=\"100\" unit=\"%\">100%</number> لمدة <number of=\"StackDuration\">5</number> من الثواني كلما أصاب هو أو <keywordMajor>نسخته</keywordMajor> بطلًا معاديًا أو وحش أدغال عبر هجوم أو تعويذة، تتكدس حتى <number of=\"MaxStacks\">5</number> من المرات.",
+            "values": {
+                "CombatDuration": [
+                    3
+                ],
+                "FallOffRate": [
+                    1
+                ],
+                "HealthPercentPer5": [
+                    0.0035
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StackMultiplier": [
+                    1
+                ],
+                "TooltipMaxHealthPercentPer5": [
+                    2.1
+                ],
+                "TooltipMult": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "4.5–10 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4.5,
+                                4.82353,
+                                5.14706,
+                                5.47059,
+                                5.79412,
+                                6.11765,
+                                6.44118,
+                                6.76471,
+                                7.08824,
+                                7.41176,
+                                7.73529,
+                                8.05882,
+                                8.38235,
+                                8.70588,
+                                9.02941,
+                                9.35294,
+                                9.67647,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "TooltipMaxArmor": {
+                    "text": "27–60 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                27,
+                                28.9412,
+                                30.8824,
+                                32.8235,
+                                34.7647,
+                                36.7059,
+                                38.6471,
+                                40.5882,
+                                42.5294,
+                                44.4706,
+                                46.4118,
+                                48.3529,
+                                50.2941,
+                                52.2353,
+                                54.1765,
+                                56.1176,
+                                58.0588,
+                                60
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MonkeyKingDoubleAttack",
+            "name": "الضربة الساحقة",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingcrushingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 المانا",
+            "range": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "summary": "يلحق هجوم ووكونغ التالي ضررًا إضافيًا ويقلص دروع الهدف لبضع ثوان.",
+            "description": "يكسب الهجوم التالي الذي يشنه ووكونغ و نسخته 135/145/155/165/175 مدى، ويلحق 20/45/70/95/120 (+50% ضرر الهجوم الإضافي) ضرر مادي إضافي، كما يزيل 10/15/20/25/30% من الدروع لمدة 3ث.\nتتقلص فترة التبريد هذه بمقدار 0.5ث كلما أصاب ووكونغ أو نسخته عدوًا بهجوم أو قدرة.\nتفعّل هذه القدرة تأثيرات التعويذة عند إلحاق الضرر.",
+            "markup": "يكسب الهجوم التالي الذي يشنه ووكونغ و <keywordMajor>نسخته</keywordMajor> <number of=\"AttackRangeBonus\">135/145/155/165/175</number> مدى، ويلحق <physicalDamage><number of=\"BonusDamageTT\">20/45/70/95/120 (+50% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> إضافي، كما يزيل <scaleArmor><number of=\"ArmorShredPercent\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> من الدروع</scaleArmor> لمدة <number of=\"ShredDuration\">3</number>ث.<br><br>تتقلص فترة التبريد هذه بمقدار <number of=\"CooldownDecrease\">0.5</number>ث كلما أصاب ووكونغ أو <keywordMajor>نسخته</keywordMajor> عدوًا بهجوم أو قدرة.<br><br><rules>تفعّل هذه القدرة تأثيرات التعويذة عند إلحاق الضرر.</rules>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "% تقليص الدروع",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "المدى",
+                    "text": "135/145/155/165/175"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "ArmorShredPercent": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "AttackRangeBonus": [
+                    135,
+                    145,
+                    155,
+                    165,
+                    175
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "CooldownDecrease": [
+                    0.5
+                ],
+                "ShredDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "BonusDamageTT": {
+                    "text": "20/45/70/95/120 (+50% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+50% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.35
+                        ],
+                        "BaseDamage": [
+                            10,
+                            30,
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTT": {
+                            "text": "10/30/50/70/90 (+35% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        30,
+                                        50,
+                                        70,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "10/30/50/70/90 (+35% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        30,
+                                        50,
+                                        70,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يكسب الهجوم التالي الذي يشنه ووكونغ و نسخته 135/145/155/165/175 مدى، ويلحق 10/30/50/70/90 (+35% ضرر الهجوم الإضافي) ضرر مادي إضافي، كما يزيل 10/15/20/25/30% من الدروع لمدة 3ث.\nتتقلص فترة التبريد هذه بمقدار 0.5ث كلما أصاب ووكونغ أو نسخته عدوًا بهجوم أو قدرة.\nتفعّل هذه القدرة تأثيرات التعويذة عند إلحاق الضرر.",
+                    "markup": "يكسب الهجوم التالي الذي يشنه ووكونغ و <keywordMajor>نسخته</keywordMajor> <number of=\"AttackRangeBonus\">135/145/155/165/175</number> مدى، ويلحق <physicalDamage><number of=\"BonusDamageTT\">10/30/50/70/90 (+35% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> إضافي، كما يزيل <scaleArmor><number of=\"ArmorShredPercent\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> من الدروع</scaleArmor> لمدة <number of=\"ShredDuration\">3</number>ث.<br><br>تتقلص فترة التبريد هذه بمقدار <number of=\"CooldownDecrease\">0.5</number>ث كلما أصاب ووكونغ أو <keywordMajor>نسخته</keywordMajor> عدوًا بهجوم أو قدرة.<br><br><rules>تفعّل هذه القدرة تأثيرات التعويذة عند إلحاق الضرر.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MonkeyKingDecoy",
+            "name": "محتال محارب",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingdecoy.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 المانا",
+            "range": [
+                275
+            ],
+            "summary": "يصبح ووكونغ غير مرئي ويندفع في اتجاه معين، تاركًا خلفه نسخة عنه تهاجم الأعداء في الجوار.",
+            "description": "يندفع ووكونغ ويصبح غير مرئي لمدة 1 ثانية، حيث يترك خلفه نسخة ثابتة لمدة 4 ثانية.\nوتهاجم النسخة الأعداء في الجوار الذين ألحق ووكونغ الضرر بهم مؤخرًا، وتحاكي قدرته الخارقة، حيث تلحق بهم 35/40/45/50/55% من الضرر العادي.",
+            "details": "الوحداتالخفية لا تستطيع أن تُكشف إلا من طرف أبراج الحماية أو الرؤية الحقيقية.",
+            "markup": "يندفع ووكونغ ويصبح <keywordStealth>غير مرئي</keywordStealth> لمدة <number of=\"StealthDuration\">1</number> ثانية، حيث يترك خلفه <keywordMajor>نسخة</keywordMajor> ثابتة لمدة <number of=\"CloneDuration\">4</number> ثانية.<br><br>وتهاجم <keywordMajor>النسخة</keywordMajor> الأعداء في الجوار الذين ألحق ووكونغ الضرر بهم مؤخرًا، وتحاكي قدرته الخارقة، حيث تلحق بهم <number of=\"CloneDamageMod\" times=\"100\" unit=\"%\">35/40/45/50/55%</number> من الضرر العادي.",
+            "levelUp": [
+                {
+                    "name": "النسبة المئوية للضرر",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/55/50/45/40"
+                }
+            ],
+            "values": {
+                "CloneDamageMod": [
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55
+                ],
+                "CloneDuration": [
+                    4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MinRange": [
+                    100
+                ],
+                "RangeClamp": [
+                    300
+                ],
+                "StealthDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                275
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MonkeyKingNimbus",
+            "name": "ضربة السحاب القاتم",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingnimbusstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.25,
+                8.5,
+                7.75,
+                7
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 المانا",
+            "range": [
+                650
+            ],
+            "summary": "يندفع ووكونغ نحو العدو المستهدف ويرسل توائمه لمهاجمة الأعداء بالقرب من هدفه، مما يلحق ضررًا بكل الأعداء المضروبين.",
+            "description": "يندفع ووكونغ نحو أحد الأعداء، حيث يرسل نسخًا عنه تحاكي الاندفاعة على ما يصل إلى 2 من الأعداء الإضافيين في الجوار. وكل عدو تتم إصابته يتلقى 80/120/160/200/240 (+100% قوة القدرة) ضرر سحر. هو و نسخته يكسبان 40/45/50/55/60% سرعة هجوم لمدة 5 من الثواني.",
+            "markup": "يندفع ووكونغ نحو أحد الأعداء، حيث يرسل <keywordMajor>نسخًا</keywordMajor> عنه تحاكي الاندفاعة على ما يصل إلى <number of=\"ExtraTargets\">2</number> من الأعداء الإضافيين في الجوار. وكل عدو تتم إصابته يتلقى <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+100% قوة القدرة)</number> ضرر سحر</magicDamage>. هو و <keywordMajor>نسخته</keywordMajor> يكسبان <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> سرعة هجوم</attackSpeed> لمدة <number of=\"AttackSpeedDuration\">5</number> من الثواني.<br><br>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9.25/8.5/7.75/7"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "EndPointOffsetDistance": [
+                    75
+                ],
+                "ExtraTargetRange": [
+                    700
+                ],
+                "ExtraTargets": [
+                    2
+                ],
+                "MonsterDamageRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageMonsters": {
+                    "text": "80/120/160/200/240 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.2,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MonkeyKingSpinToWin",
+            "name": "الإعصار",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingcyclone.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                120,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                315
+            ],
+            "summary": "يمد ووكونغ عصاه ويديرها في الأرجاء بشكل متكرر، فيكسب سرعة حركة.\nيتلقى الأعداء المصابون بها ضررًا، وتتم الإطاحة بهم في الهواء.",
+            "description": "يكسب ووكونغ 20% سرعة حركة ويدوّر ووكونغ عصاه في المكان ثم يطيح بالأعداء في الجوار لمدة 0.6ث ويتلقى 275% ضرر الهجوم بالإضافة إلى 8/12/16% من الضرر المادي المتناسب مع الصحة القصوى خلال 2ث.\nيمكن إلقاء هذه القدرة مرة ثانية خلال 8ث قبل أن تدخل فترة التبريد.",
+            "details": "يبلغ سقف الضرر الملحق بوحوش الأدغال 400/800/1200 (المستوى 1/11/16) ضررًا خلال 2ث.",
+            "markup": "يكسب ووكونغ <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">20%</number> سرعة حركة</speed> ويدوّر ووكونغ عصاه في المكان ثم <status>يطيح</status> بالأعداء في الجوار لمدة <number of=\"KnockupDuration\">0.6</number>ث ويتلقى <physicalDamage><number of=\"TotalDamageTT\">275% ضرر الهجوم</number> بالإضافة إلى <number of=\"PercentHPDamageTT\" times=\"100\" unit=\"%\">8/12/16%</number> من الضرر المادي المتناسب مع الصحة القصوى</physicalDamage> خلال <number of=\"SpinDuration\">2</number>ث.<br><br>يمكن إلقاء هذه القدرة مرة ثانية خلال <number of=\"RecastWindow\">8</number>ث قبل أن تدخل فترة التبريد.",
+            "levelUp": [
+                {
+                    "name": "ضرر الصحة القصوى",
+                    "text": "8/12/16%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "130/120/110"
+                }
+            ],
+            "values": {
+                "ADRatioPerSecond": [
+                    1.375
+                ],
+                "BasePercentMaxHPDmgPerSec": [
+                    0.04,
+                    0.06,
+                    0.08
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "LockoutTimeBetweenCasts": [
+                    1
+                ],
+                "MoveSpeed": [
+                    0.2
+                ],
+                "RecastWindow": [
+                    8
+                ],
+                "SecondsPerTick": [
+                    0.25
+                ],
+                "SpinDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "DamagePerSecondTotal": {
+                    "text": "137.5% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "137.5% ضرر الهجوم",
+                            "values": [
+                                1.375
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "200/400/600 (المستوى 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                600,
+                                600,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCapTT": {
+                    "text": "400/800/1200 (المستوى 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                1200,
+                                1200,
+                                1200
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamageTT": {
+                    "text": "8/12/16%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.12,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "275% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "275% ضرر الهجوم",
+                            "values": [
+                                2.75
+                            ]
+                        }
+                    ]
+                },
+                "{26c20668}": {
+                    "text": "4/6/8%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatioPerSecond": [
+                            1.1
+                        ],
+                        "BasePercentMaxHPDmgPerSec": [
+                            0.03,
+                            0.045,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecondTotal": {
+                            "text": "110% ضرر الهجوم",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "110% ضرر الهجوم",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHPDamageTT": {
+                            "text": "6/9/12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06,
+                                        0.09,
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTT": {
+                            "text": "220% ضرر الهجوم",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "220% ضرر الهجوم",
+                                    "values": [
+                                        2.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{26c20668}": {
+                            "text": "3/4.5/6%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.045,
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يكسب ووكونغ 20% سرعة حركة ويدوّر ووكونغ عصاه في المكان ثم يطيح بالأعداء في الجوار لمدة 0.6ث ويتلقى 220% ضرر الهجوم بالإضافة إلى 6/9/12% من الضرر المادي المتناسب مع الصحة القصوى خلال 2ث.\nيمكن إلقاء هذه القدرة مرة ثانية خلال 8ث قبل أن تدخل فترة التبريد.",
+                    "markup": "يكسب ووكونغ <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">20%</number> سرعة حركة</speed> ويدوّر ووكونغ عصاه في المكان ثم <status>يطيح</status> بالأعداء في الجوار لمدة <number of=\"KnockupDuration\">0.6</number>ث ويتلقى <physicalDamage><number of=\"TotalDamageTT\">220% ضرر الهجوم</number> بالإضافة إلى <number of=\"PercentHPDamageTT\" times=\"100\" unit=\"%\">6/9/12%</number> من الضرر المادي المتناسب مع الصحة القصوى</physicalDamage> خلال <number of=\"SpinDuration\">2</number>ث.<br><br>يمكن إلقاء هذه القدرة مرة ثانية خلال <number of=\"RecastWindow\">8</number>ث قبل أن تدخل فترة التبريد."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                315
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "اندفاع",
+        "تأثير منطقة"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03213
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MonkeyKingBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "MonkeyKingCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MonkeyKingBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

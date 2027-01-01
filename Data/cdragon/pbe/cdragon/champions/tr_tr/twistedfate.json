@@ -1,0 +1,1039 @@
+{
+    "id": 4,
+    "alias": "TwistedFate",
+    "name": "Twisted Fate",
+    "title": "İskambil Ustası",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4.35,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 604,
+        "healthPerLevel": 108,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 333,
+        "manaPerLevel": 39,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SecondSight",
+            "name": "Hileli Zar",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_sealfate.png",
+            "ranks": 1,
+            "summary": "Twisted Fate katlettiği her birim için ''şanslı'' zarını atarak fazladan 1 ila 6 altın alır.",
+            "description": "Twisted Fate katlettiği her birim için ''şanslı'' zarını atarak fazladan 1 ila 6 Altın kazanır.",
+            "details": "Kazanılan Toplam Altın: @f1@\nKritik Vuruş Sonucu Kazanılan Altın: @f2@\nBu yetenek kritik vuruş gerçekleştirebilir.",
+            "values": {
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldRatioMaxCherry": [
+                    0.08
+                ],
+                "GoldRatioMinCherry": [
+                    0.02
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Twisted Fate rakip şampiyonlara hasar verdiğinde hasarın %2 ila %8 kadarına eşdeğer miktarda altın kazanır.",
+                    "markup": "Twisted Fate rakip şampiyonlara hasar verdiğinde hasarın %<number of=\"GoldRatioMinCherry\" times=\"100\">2</number> ila %<number of=\"GoldRatioMaxCherry\" times=\"100\">8</number> kadarına eşdeğer miktarda altın kazanır."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "WildCards",
+            "name": "Koz: Ölüm",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.75,
+                5.5,
+                5.25,
+                5
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                10000
+            ],
+            "summary": "Twisted Fate'in attığı üç kart, içinden geçtiği her rakibe hasar verir.",
+            "description": "Twisted Fate her biri 60/105/150/195/240 (+85% YG) (+50% ilave SG) Büyü Hasarı veren üç kart fırlatır.",
+            "details": "Rakipler yalnızca kartların birinden hasar alabilir.",
+            "markup": "Twisted Fate her biri <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+85% YG) (+50% ilave SG)</number> Büyü Hasarı</magicDamage> veren üç kart fırlatır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "6/5.75/5.5/5.25/5"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+85% YG) (+50% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% YG",
+                            "values": [
+                                0.85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ilave SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/120/170/220/270 (+100% YG) (+50% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% YG",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% ilave SG",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Twisted Fate her biri 70/120/170/220/270 (+100% YG) (+50% ilave SG) Büyü Hasarı veren üç kart fırlatır.",
+                    "markup": "Twisted Fate her biri <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% YG) (+50% ilave SG)</number> Büyü Hasarı</magicDamage> veren üç kart fırlatır."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PickACard",
+            "name": "Bir Kart Seç",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate destesinden büyülü bir kart seçer ve kullanarak bir sonraki saldırısına ek etkiler kazandırır.",
+            "description": "Twisted Fate destesini karıştırmaya başlar. Yeteneği yeniden kullanır ve üç karttan birini seçerek bir sonraki saldırısını güçlendirebilir.\n• Mavi Kart 40/60/80/100/120 (+100% SG) (+100% YG) (+23/34.5/46/57.5/69 × Kritik Vuruş İhtimali) (+57.5% SG × Kritik Vuruş İhtimali) (+57.5% YG × Kritik Vuruş İhtimali) Büyü Hasarı verir ve 70/90/110/130/150 Mana yeniler.\n• Kırmızı Kart yakınındaki rakiplere 30/45/60/75/90 (+100% SG) (+70% YG) (+10.5/15.75/21/26.25/31.5 × Kritik Vuruş İhtimali) (+35% SG × Kritik Vuruş İhtimali) (+24.5% YG × Kritik Vuruş İhtimali) Büyü Hasarı verir ve onları 2,5 saniyeliğine %30/35/40/45/50 yavaşlatır.\n• Altın Kart 15/22.5/30/37.5/45 (+100% SG) (+50% YG) (+3.75/5.63/7.5/9.38/11.25 × Kritik Vuruş İhtimali) (+25% SG × Kritik Vuruş İhtimali) (+12.5% YG × Kritik Vuruş İhtimali) Büyü Hasarı verir ve 1/1.25/1.5/1.75/2 saniyeliğine sersemletir.",
+            "details": "Twisted Fate destesini karıştırmaya başlar. Yeteneği yeniden kullandığında üç karttan birini seçerek bir sonraki saldırısını güçlendirir.\n• Mavi Kart kritik vuruş ihtimaline bağlı olarak en fazla %57.5 artabilen 40/60/80/100/120 (+100% SG) (+100% YG) (+23/34.5/46/57.5/69 × Kritik Vuruş İhtimali) (+57.5% SG × Kritik Vuruş İhtimali) (+57.5% YG × Kritik Vuruş İhtimali) = (40/60/80/100/120 + %100 + %100 ) Büyü Hasarı verir ve 70/90/110/130/150 Mana yeniler.\n• Kırmızı Kart yakınındaki rakiplere kritik vuruş ihtimaline bağlı olarak en fazla %35 artabilen 30/45/60/75/90 (+100% SG) (+70% YG) (+10.5/15.75/21/26.25/31.5 × Kritik Vuruş İhtimali) (+35% SG × Kritik Vuruş İhtimali) (+24.5% YG × Kritik Vuruş İhtimali) = (30/45/60/75/90 + %100 + %70 ) Büyü Hasarı verir ve onları 2,5 saniyeliğine %30/35/40/45/50 yavaşlatır.\n• Altın Kart kritik vuruş ihtimaline bağlı olarak en fazla %25 artabilen 15/22.5/30/37.5/45 (+100% SG) (+50% YG) (+3.75/5.63/7.5/9.38/11.25 × Kritik Vuruş İhtimali) (+25% SG × Kritik Vuruş İhtimali) (+12.5% YG × Kritik Vuruş İhtimali) = (15/22.5/30/37.5/45 + %100 + %50 ) Büyü Hasarı verir ve 1/1.25/1.5/1.75/2 saniyeliğine sersemletir.",
+            "markup": "Twisted Fate destesini karıştırmaya başlar. Yeteneği <recast>yeniden kullanır</recast> ve üç karttan birini seçerek bir sonraki saldırısını güçlendirebilir.<br><li>Mavi Kart <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% SG) (+100% YG) (+23/34.5/46/57.5/69 × Kritik Vuruş İhtimali) (+57.5% SG × Kritik Vuruş İhtimali) (+57.5% YG × Kritik Vuruş İhtimali)</number> Büyü Hasarı</magicDamage> verir ve <scaleMana>70/90/110/130/150 Mana</scaleMana> yeniler.<li>Kırmızı Kart yakınındaki rakiplere <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% SG) (+70% YG) (+10.5/15.75/21/26.25/31.5 × Kritik Vuruş İhtimali) (+35% SG × Kritik Vuruş İhtimali) (+24.5% YG × Kritik Vuruş İhtimali)</number> Büyü Hasarı</magicDamage> verir ve onları 2,5 saniyeliğine %30/35/40/45/50 <status>yavaşlatır</status>.<li>Altın Kart <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% SG) (+50% YG) (+3.75/5.63/7.5/9.38/11.25 × Kritik Vuruş İhtimali) (+25% SG × Kritik Vuruş İhtimali) (+12.5% YG × Kritik Vuruş İhtimali)</number> Büyü Hasarı</magicDamage> verir ve 1/1.25/1.5/1.75/2 saniyeliğine <status>sersemletir</status>.",
+            "levelUp": [
+                {
+                    "name": "Mavi Kart Hasarı",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Mavi Kart Mana Yenilenmesi",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Kırmızı Kart Hasarı",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Kırmızı Kart Yavaşlatma Yüzdesi",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Altın Kart Hasarı",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Altın Kart Sersemletme Süresi",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BlueCritMultiplier": [
+                    0.575
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "GoldCritMultiplier": [
+                    0.25
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "RedCritMultiplier": [
+                    0.35
+                ],
+                "ttAD": [
+                    1
+                ],
+                "ttBlueAP": [
+                    1
+                ],
+                "ttGoldAP": [
+                    0.5
+                ],
+                "ttRedAP": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% SG) (+100% YG) (+23/34.5/46/57.5/69 × Kritik Vuruş İhtimali) (+57.5% SG × Kritik Vuruş İhtimali) (+57.5% YG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% YG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × Kritik Vuruş İhtimali",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% SG) (+50% YG) (+3.75/5.63/7.5/9.38/11.25 × Kritik Vuruş İhtimali) (+25% SG × Kritik Vuruş İhtimali) (+12.5% YG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% YG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × Kritik Vuruş İhtimali",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% SG) (+70% YG) (+10.5/15.75/21/26.25/31.5 × Kritik Vuruş İhtimali) (+35% SG × Kritik Vuruş İhtimali) (+24.5% YG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% YG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × Kritik Vuruş İhtimali",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                },
+                "ttBlueDamage": {
+                    "text": "40/60/80/100/120 (+100% SG) (+100% YG) (+23/34.5/46/57.5/69 × Kritik Vuruş İhtimali) (+57.5% SG × Kritik Vuruş İhtimali) (+57.5% YG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% YG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × Kritik Vuruş İhtimali",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "ttGoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% SG) (+50% YG) (+3.75/5.63/7.5/9.38/11.25 × Kritik Vuruş İhtimali) (+25% SG × Kritik Vuruş İhtimali) (+12.5% YG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% YG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × Kritik Vuruş İhtimali",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "ttRedDamage": {
+                    "text": "30/45/60/75/90 (+100% SG) (+70% YG) (+10.5/15.75/21/26.25/31.5 × Kritik Vuruş İhtimali) (+35% SG × Kritik Vuruş İhtimali) (+24.5% YG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% YG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × Kritik Vuruş İhtimali",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CardmasterStack",
+            "name": "Şans Destesi",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_rapidtoss.png",
+            "ranks": 5,
+            "costText": "Pasif",
+            "summary": "Twisted Fate her 4 saldırıda bir ilave hasar verir. Ayrıca, saldırı hızı artar.",
+            "description": "Pasif: Twisted Fate %15/25/35/45/55 Saldırı Hızı kazanır ve her 4. saldırısıyla fazladan 65/90/115/140/165 (+40% YG) (+20% ilave SG) Büyü Hasarı verir.",
+            "details": "Yapılara karşı %50 etkilidir.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Twisted Fate <attackSpeed>%<number of=\"AttackSpeedBonus\">15/25/35/45/55</number> Saldırı Hızı</attackSpeed> kazanır ve her 4. saldırısıyla fazladan <magicDamage><number of=\"BonusDamage\">65/90/115/140/165 (+40% YG) (+20% ilave SG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "İlave Hasar",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "15/25/35/45/55%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedBonus": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BonusADRatio": [
+                    0.2
+                ],
+                "Damage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "TowerEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "65/90/115/140/165 (+40% YG) (+20% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% ilave SG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "Damage": [
+                            65,
+                            115,
+                            165,
+                            215,
+                            265
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "65/115/165/215/265 (+40% YG) (+20% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        115,
+                                        165,
+                                        215,
+                                        265
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% YG",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% ilave SG",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Twisted Fate %15/25/35/45/55 Saldırı Hızı kazanır ve her 4. saldırısıyla fazladan 65/115/165/215/265 (+40% YG) (+20% ilave SG) Büyü Hasarı verir.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Twisted Fate <attackSpeed>%<number of=\"AttackSpeedBonus\">15/25/35/45/55</number> Saldırı Hızı</attackSpeed> kazanır ve her 4. saldırısıyla fazladan <magicDamage><number of=\"BonusDamage\">65/115/165/215/265 (+40% YG) (+20% ilave SG)</number> Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Destiny",
+            "name": "Kader",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                140,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Twisted Fate baktığı fal ile bütün rakiplerinin görünmesine ve Kapı büyüsünün kullanılmasına olanak sağlar. Kapı, Twisted Fate'i 1,5 saniye içinde herhangi bir hedef noktaya ışınlar.",
+            "description": "Twisted Fate kartlarına odaklanarak 6/8/10 saniyeliğine haritadaki bütün rakip şampiyonlara yönelik Gerçek Görüş sağlar ve yeteneği yeniden kullanabilir.\nYeniden Kullanım: Twisted Fate en fazla 5500 Birim uzağa ışınlanır.",
+            "details": "Engelleyici etkiler, ışınlanmayı bozar.",
+            "markup": "Twisted Fate kartlarına odaklanarak 6/8/10 saniyeliğine haritadaki bütün rakip şampiyonlara yönelik <keywordStealth>Gerçek Görüş</keywordStealth> sağlar ve yeteneği <recast>yeniden kullanabilir</recast>.<br><br><recast>Yeniden Kullanım:</recast> Twisted Fate en fazla 5500 Birim uzağa ışınlanır.",
+            "levelUp": [
+                {
+                    "name": "Süre",
+                    "text": "6/8/10"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "170/140/110"
+                }
+            ],
+            "values": {
+                "RecastDuration": [
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RecastDuration": [
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Gate",
+                    "name": "Kapı",
+                    "icon": "game/assets/spells/icons2d/cardmaster_premonition.png",
+                    "ranks": 3,
+                    "range": [
+                        5500
+                    ],
+                    "description": "Twisted Fate'i 1,5 saniye içinde hedef konuma ışınlar.",
+                    "castTime": 0,
+                    "castRange": [
+                        5500
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                5500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Anlık Hasar",
+        "Normal Saldırı"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02834
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

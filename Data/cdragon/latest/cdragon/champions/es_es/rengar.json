@@ -1,0 +1,1804 @@
+{
+    "id": 107,
+    "alias": "Rengar",
+    "name": "Rengar",
+    "title": "El Acechador Orgulloso",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/107.png",
+    "resource": "Ferocidad",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 4,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RengarPassive",
+            "name": "Depredador invisible",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_p.png",
+            "ranks": 1,
+            "summary": "Cuando está en la maleza, Rengar se abalanza sobre su objetivo con su ataque básico.\nRengar genera ferocidad cuando lanza una habilidad. Al llegar al máximo de ferocidad, su siguiente habilidad está potenciada.\nAl asesinar campeones enemigos, el Collar dientehueso de Rengar obtiene trofeos que otorgan daño de ataque adicional.",
+            "description": "Mientras está en la maleza, Rengar salta hacia los enemigos a los que ataca.\nRengar genera 1 de Ferocidad cuando utiliza una habilidad básica. Al principio del salto, Depredador invisible genera 1 de Ferocidad si no ha generado de esta forma nada de su Ferocidad actual.\nAl llegar a 4 de Ferocidad, su siguiente habilidad que no sea la definitiva queda potenciada. Al usar una habilidad potenciada, Rengar obtiene un 30/40/50% (Nivel 1/7/13) de velocidad de movimiento durante 1.5 s.\nLos asesinatos y asistencias únicos aumentan el daño de ataque de Rengar proveniente de Collar dientehueso.",
+            "details": "Rengar pierde toda su Ferocidad tras permanecer 10 s fuera de combate.\nRengar obtiene daño de ataque adicional al asesinar a Kha'Zix.",
+            "markup": "Mientras está en la maleza, Rengar salta hacia los enemigos a los que ataca.<br><br>Rengar genera <keywordMajor>1 de Ferocidad</keywordMajor> cuando utiliza una habilidad básica. Al principio del salto, Depredador invisible genera <keywordMajor>1 de Ferocidad</keywordMajor> si no ha generado de esta forma nada de su Ferocidad actual.<br> <br>Al llegar a <keywordMajor><number of=\"MaxFerocity\">4</number> de Ferocidad</keywordMajor>, su siguiente habilidad que no sea la definitiva queda potenciada. Al usar una habilidad potenciada, Rengar obtiene un <speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">30/40/50% (Nivel 1/7/13)</number> de velocidad de movimiento</speed> durante <number of=\"EmpoweredMSDuration\">1.5</number> s.<br><br>Los asesinatos y asistencias únicos aumentan el <physicalDamage>daño de ataque</physicalDamage> de Rengar proveniente de <keywordMajor>Collar dientehueso</keywordMajor>.",
+            "values": {
+                "BonusLeapRange": [
+                    620
+                ],
+                "EmpoweredMSDuration": [
+                    1.5
+                ],
+                "InCombatTimer": [
+                    10
+                ],
+                "InCombatTimerVisual": [
+                    10
+                ],
+                "LeapFerocityGeneration": [
+                    1
+                ],
+                "MaxFerocity": [
+                    4
+                ],
+                "RengarPassiveRangeIncrease": [
+                    620
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "30/40/50% (Nivel 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RengarQ",
+            "name": "Fiereza",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengarq.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "Genera 1 de Ferocidad",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "range": [
+                450
+            ],
+            "summary": "El siguiente ataque de Rengar apuñala brutalmente a su objetivo y le inflige daño adicional.\nEfecto de ferocidad: inflige daño aumentado y otorga velocidad de ataque.",
+            "description": "Los siguientes 2 ataques de Rengar obtienen un 40% de velocidad de ataque. El primer ataque inflige 20/55/90/125/160 (+105% DA) de daño físico.\nFerocidad máxima: El primer ataque inflige 35–240 (Nivel 1–18) (+120% DA) de daño físico y otorga a Rengar un 50–101% (Nivel 1–18) de velocidad de ataque durante 5 s.",
+            "details": "El daño adicional de esta habilidad contra estructuras se reduce al 60%.",
+            "markup": "Los siguientes 2 ataques de Rengar obtienen un <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> de velocidad de ataque</attackSpeed>. El primer ataque inflige <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+105% DA)</number> de daño físico</physicalDamage>.<br><br><keywordMajor>Ferocidad máxima:</keywordMajor> El primer ataque inflige <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Nivel 1–18) (+120% DA)</number> de daño físico</physicalDamage> y otorga a Rengar un <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Nivel 1–18)</number> de velocidad de ataque</attackSpeed> durante <number of=\"ASDuration\">5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "20/55/90/125/160"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    40
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BaseADRatio": [
+                    0.05
+                ],
+                "BaseADRatioTooltip": [
+                    5
+                ],
+                "BaseDamage": [
+                    20,
+                    55,
+                    90,
+                    125,
+                    160
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "EmpoweredADRatio": [
+                    0.2
+                ],
+                "TowerMod": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "EmpoweredQAS": {
+                    "text": "50–101% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.53,
+                                0.56,
+                                0.59,
+                                0.62,
+                                0.65,
+                                0.68,
+                                0.71,
+                                0.74,
+                                0.77,
+                                0.8,
+                                0.83,
+                                0.86,
+                                0.89,
+                                0.92,
+                                0.95,
+                                0.98,
+                                1.01
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredQTotalDamage": {
+                    "text": "35–240 (Nivel 1–18) (+120% DA)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% DA",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "QBonusDamage": {
+                    "text": "20/55/90/125/160 (+5% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "5% DA",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QTotalDamage": {
+                    "text": "20/55/90/125/160 (+105% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% DA",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{95c7ca04}": {
+                    "text": "12/33/54/75/96 (+3% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                33,
+                                54,
+                                75,
+                                96
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "3% DA",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "{d4a43abe}": {
+                    "text": "35–240 (Nivel 1–18) (+20% DA)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% DA",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{f2ca2500}": {
+                    "text": "21–144 (Nivel 1–18) (+12% DA)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                30,
+                                39,
+                                48,
+                                57,
+                                66,
+                                75,
+                                84,
+                                90,
+                                96,
+                                102,
+                                108,
+                                114,
+                                120,
+                                126,
+                                132,
+                                138,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% DA",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Nivel 1–18) (+140% DA)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% DA",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% DA",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% DA",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% DA",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Nivel 1–18) (+40% DA)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% DA",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Nivel 1–18) (+24% DA)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% DA",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Los siguientes 2 ataques de Rengar obtienen un 40% de velocidad de ataque. El primer ataque inflige 20/55/90/125/160 (+110/113.75/117.5/121.25/125% DA) de daño físico.\nFerocidad máxima: El primer ataque inflige 35–240 (Nivel 1–18) (+140% DA) de daño físico y otorga a Rengar un 50–101% (Nivel 1–18) de velocidad de ataque durante 5 s.",
+                    "markup": "Los siguientes 2 ataques de Rengar obtienen un <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> de velocidad de ataque</attackSpeed>. El primer ataque inflige <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% DA)</number> de daño físico</physicalDamage>.<br><br><keywordMajor>Ferocidad máxima:</keywordMajor> El primer ataque inflige <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Nivel 1–18) (+140% DA)</number> de daño físico</physicalDamage> y otorga a Rengar un <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Nivel 1–18)</number> de velocidad de ataque</attackSpeed> durante <number of=\"ASDuration\">5</number> s."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "BaseDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ],
+                        "EmpoweredADRatio": [
+                            0.55
+                        ],
+                        "TotalADRatio": [
+                            1.05,
+                            1.1,
+                            1.15,
+                            1.2,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.55
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Nivel 1–18) (+155% DA)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "155% DA",
+                                    "values": [
+                                        1.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "40/80/120/160/200 (+5/10/15/20/25% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "5/10/15/20/25% DA",
+                                    "values": [
+                                        0.05,
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "40/80/120/160/200 (+105/110/115/120/125% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "105/110/115/120/125% DA",
+                                    "values": [
+                                        1.05,
+                                        1.1,
+                                        1.15,
+                                        1.2,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "24/48/72/96/120 (+3/6/9/12/15% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "3/6/9/12/15% DA",
+                                    "values": [
+                                        0.03,
+                                        0.06,
+                                        0.09,
+                                        0.12,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Nivel 1–18) (+55% DA)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "55% DA",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Nivel 1–18) (+33% DA)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "33% DA",
+                                    "values": [
+                                        0.33
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Los siguientes 2 ataques de Rengar obtienen un 40% de velocidad de ataque. El primer ataque inflige 40/80/120/160/200 (+105/110/115/120/125% DA) de daño físico.\nFerocidad máxima: El primer ataque inflige 35–240 (Nivel 1–18) (+155% DA) de daño físico y otorga a Rengar un 50–101% (Nivel 1–18) de velocidad de ataque durante 5 s.",
+                    "markup": "Los siguientes 2 ataques de Rengar obtienen un <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> de velocidad de ataque</attackSpeed>. El primer ataque inflige <physicalDamage><number of=\"QTotalDamage\">40/80/120/160/200 (+105/110/115/120/125% DA)</number> de daño físico</physicalDamage>.<br><br><keywordMajor>Ferocidad máxima:</keywordMajor> El primer ataque inflige <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Nivel 1–18) (+155% DA)</number> de daño físico</physicalDamage> y otorga a Rengar un <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Nivel 1–18)</number> de velocidad de ataque</attackSpeed> durante <number of=\"ASDuration\">5</number> s."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            1.1,
+                            1.1375,
+                            1.175,
+                            1.2125,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Nivel 1–18) (+140% DA)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% DA",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% DA",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% DA",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% DA",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Nivel 1–18) (+40% DA)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% DA",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Nivel 1–18) (+24% DA)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% DA",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Los siguientes 2 ataques de Rengar obtienen un 40% de velocidad de ataque. El primer ataque inflige 20/55/90/125/160 (+110/113.75/117.5/121.25/125% DA) de daño físico.\nFerocidad máxima: El primer ataque inflige 35–240 (Nivel 1–18) (+140% DA) de daño físico y otorga a Rengar un 50–101% (Nivel 1–18) de velocidad de ataque durante 5 s.",
+                    "markup": "Los siguientes 2 ataques de Rengar obtienen un <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> de velocidad de ataque</attackSpeed>. El primer ataque inflige <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% DA)</number> de daño físico</physicalDamage>.<br><br><keywordMajor>Ferocidad máxima:</keywordMajor> El primer ataque inflige <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Nivel 1–18) (+140% DA)</number> de daño físico</physicalDamage> y otorga a Rengar un <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Nivel 1–18)</number> de velocidad de ataque</attackSpeed> durante <number of=\"ASDuration\">5</number> s."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RengarW",
+            "name": "Rugido de batalla",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "Genera 1 de Ferocidad",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "range": [
+                450
+            ],
+            "summary": "Rengar profiere un rugido de batalla que daña a los enemigos y le cura parte del daño que ha recibido recientemente.\nEfecto de Ferocidad: además, elimina los efectos de control de adversario.",
+            "description": "Rengar ruge, lo que inflige 50/80/110/140/170 (+80% PH) de daño mágico a los enemigos cercanos y restaura un 50% del daño recibido durante los últimos 1.5 s como vida.\nFerocidad máxima: Inflige 50–220 (Nivel 1–18) (+80% PH) de daño mágico y elimina los efectos de control de adversario que afecten a Rengar.",
+            "details": "Inflige 65–130 (Nivel 1–18) de daño mágico adicional a los monstruos de la jungla. Restaura un 100% del daño recibido de monstruos de la jungla.",
+            "markup": "Rengar ruge, lo que inflige <magicDamage><number of=\"TotalDamage\">50/80/110/140/170 (+80% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos y restaura un <healing><number of=\"DamagePercentageHealed\" unit=\"%\">50%</number></healing> del daño recibido durante los últimos <number of=\"HealingWindow\">1.5</number> s como vida.<br><br><keywordMajor>Ferocidad máxima:</keywordMajor> Inflige <magicDamage><number of=\"TotalDamageEmpowered\">50–220 (Nivel 1–18) (+80% PH)</number> de daño mágico</magicDamage> y elimina los efectos de control de adversario que afecten a Rengar.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "CCImmuneDuration": [
+                    1.5
+                ],
+                "DamagePercentageHealed": [
+                    50
+                ],
+                "EmpoweredAPRatio": [
+                    0.8
+                ],
+                "HealingWindow": [
+                    1.5
+                ],
+                "MonsterHealingMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusMonsterDamage": {
+                    "text": "65–130 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                68.8235,
+                                72.6471,
+                                76.4706,
+                                80.2941,
+                                84.1176,
+                                87.9412,
+                                91.7647,
+                                95.5882,
+                                99.4118,
+                                103.235,
+                                107.059,
+                                110.882,
+                                114.706,
+                                118.529,
+                                122.353,
+                                126.176,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/80/110/140/170 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageEmpowered": {
+                    "text": "50–220 (Nivel 1–18) (+80% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "BaseDamage": [
+                            60,
+                            100,
+                            140,
+                            180,
+                            220
+                        ],
+                        "DamagePercentageHealed": [
+                            60
+                        ],
+                        "EmpoweredAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/100/140/180/220 (+120% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        100,
+                                        140,
+                                        180,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% PH",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageEmpowered": {
+                            "text": "50–220 (Nivel 1–18) (+120% PH)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% PH",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar ruge, lo que inflige 60/100/140/180/220 (+120% PH) de daño mágico a los enemigos cercanos y restaura un 60% del daño recibido durante los últimos 1.5 s como vida.\nFerocidad máxima: Inflige 50–220 (Nivel 1–18) (+120% PH) de daño mágico y elimina los efectos de control de adversario que afecten a Rengar.",
+                    "markup": "Rengar ruge, lo que inflige <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+120% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos y restaura un <healing><number of=\"DamagePercentageHealed\" unit=\"%\">60%</number></healing> del daño recibido durante los últimos <number of=\"HealingWindow\">1.5</number> s como vida.<br><br><keywordMajor>Ferocidad máxima:</keywordMajor> Inflige <magicDamage><number of=\"TotalDamageEmpowered\">50–220 (Nivel 1–18) (+120% PH)</number> de daño mágico</magicDamage> y elimina los efectos de control de adversario que afecten a Rengar."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RengarE",
+            "name": "Golpe bola",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "Genera 1 de Ferocidad",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                10
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Rengar lanza una boleadora que ralentiza durante unos momentos al primer objetivo al que alcanza.\nEfecto de Ferocidad: Enraíza al objetivo.",
+            "description": "Rengar lanza una boleadora que inflige 55/100/145/190/235 (+80% DA adicional) de daño físico al primer enemigo golpeado, lo revela y lo ralentiza un 30/45/60/75/90% durante 1.75 s.\nFerocidad máxima: Inflige 50–305 (Nivel 1–18) (+80% DA adicional) de daño físico y enraíza al objetivo durante 1.75 s.",
+            "details": "Revela a los enemigos durante 2 s.\nGolpe bola no tiene tiempo de lanzamiento al saltar.",
+            "markup": "Rengar lanza una boleadora que inflige <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+80% DA adicional)</number> de daño físico</physicalDamage> al primer enemigo golpeado, lo revela y lo <status>ralentiza</status> un <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> durante <number of=\"CCDuration\">1.75</number> s.<br><br><keywordMajor>Ferocidad máxima:</keywordMajor> Inflige <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Nivel 1–18) (+80% DA adicional)</number> de daño físico</physicalDamage> y <status>enraíza</status> al objetivo durante <number of=\"CCDuration\">1.75</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "55/100/145/190/235"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "30/45/60/75/90%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    100,
+                    145,
+                    190,
+                    235
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "CCDuration": [
+                    1.75
+                ],
+                "RevealDuration": [
+                    2
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/100/145/190/235 (+80% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                100,
+                                145,
+                                190,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% DA adicional",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "50–305 (Nivel 1–18) (+80% DA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275,
+                                290,
+                                305
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% DA adicional",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% DA adicional",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (Nivel 1–18) (+100% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% DA adicional",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar lanza una boleadora que inflige 55/100/145/190/235 (+100% DA adicional) de daño físico al primer enemigo golpeado, lo revela y lo ralentiza un 30/45/60/75/90% durante 1.75 s.\nFerocidad máxima: Inflige 50–305 (Nivel 1–18) (+100% DA adicional) de daño físico y enraíza al objetivo durante 1.75 s.",
+                    "markup": "Rengar lanza una boleadora que inflige <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% DA adicional)</number> de daño físico</physicalDamage> al primer enemigo golpeado, lo revela y lo <status>ralentiza</status> un <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> durante <number of=\"CCDuration\">1.75</number> s.<br><br><keywordMajor>Ferocidad máxima:</keywordMajor> Inflige <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Nivel 1–18) (+100% DA adicional)</number> de daño físico</physicalDamage> y <status>enraíza</status> al objetivo durante <number of=\"CCDuration\">1.75</number> s."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% DA adicional",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (Nivel 1–18) (+100% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% DA adicional",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar lanza una boleadora que inflige 55/100/145/190/235 (+100% DA adicional) de daño físico al primer enemigo golpeado, lo revela y lo ralentiza un 30/45/60/75/90% durante 1.75 s.\nFerocidad máxima: Inflige 50–305 (Nivel 1–18) (+100% DA adicional) de daño físico y enraíza al objetivo durante 1.75 s.",
+                    "markup": "Rengar lanza una boleadora que inflige <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% DA adicional)</number> de daño físico</physicalDamage> al primer enemigo golpeado, lo revela y lo <status>ralentiza</status> un <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> durante <number of=\"CCDuration\">1.75</number> s.<br><br><keywordMajor>Ferocidad máxima:</keywordMajor> Inflige <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Nivel 1–18) (+100% DA adicional)</number> de daño físico</physicalDamage> y <status>enraíza</status> al objetivo durante <number of=\"CCDuration\">1.75</number> s."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RengarEMis",
+                    "speed": 1500,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RengarR",
+            "name": "Emoción por la cacería",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "costText": "Sin coste",
+            "range": [
+                2500,
+                3000,
+                3500
+            ],
+            "summary": "Los instintos de depredador de Rengar toman el control y, además de camuflarlo, le revelan la presencia del campeón más próximo en una zona de amplio radio. Durante Emoción por la cacería, Rengar aumenta su velocidad de movimiento y puede abalanzarse sobre los enemigos aunque no esté en la maleza y reducir su armadura cuando lo hace.",
+            "description": "Pasiva: Rengar también se abalanzará para atacar cuando esté camuflado.\nActiva: Rengar obtiene un 40/50/60% de velocidad de movimiento y visión verdadera en una pequeña zona alrededor del campeón enemigo más cercano durante 12/16/20 s.\nTras 2 s, Rengar se camufla y puede abalanzarse sobre un enemigo sin estar en la maleza. Saltar hasta el campeón más cercano inflige 100% DA de daño físico adicional, reduce 15/20/25 de armadura durante 4 s y pone fin a esta habilidad.",
+            "details": "No se puede ver a las unidades camufladas a no ser que un campeón enemigo entre en el radio de detección.",
+            "markup": "<spellPassive>Pasiva</spellPassive>: Rengar también se abalanzará para atacar cuando esté <keywordStealth>camuflado</keywordStealth>.<br><br><spellActive>Activa</spellActive>: Rengar obtiene un <speed><number of=\"StealthMS\" unit=\"%\">40/50/60%</number> de velocidad de movimiento</speed> y <keywordStealth>visión verdadera</keywordStealth> en una pequeña zona alrededor del campeón enemigo más cercano durante <number of=\"StealthDuration\">12/16/20</number> s.<br><br>Tras <number of=\"FadeTime\">2</number> s, Rengar se <keywordStealth>camufla</keywordStealth> y puede abalanzarse sobre un enemigo sin estar en la maleza. Saltar hasta el campeón más cercano inflige <physicalDamage><number of=\"BonusDamage\">100% DA</number> de daño físico</physicalDamage> adicional, reduce <scaleArmor><number of=\"ArmorShred\">15/20/25</number> de armadura</scaleArmor> durante <number of=\"ArmorShredDuration\">4</number> s y pone fin a esta habilidad.",
+            "levelUp": [
+                {
+                    "name": "Reducción de armadura",
+                    "text": "15/20/25"
+                },
+                {
+                    "name": "Duración",
+                    "text": "12/16/20"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Alcance de seguimiento",
+                    "text": "2500/3000/3500"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    15,
+                    20,
+                    25
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "EnemyDetectionRange": [
+                    1600
+                ],
+                "FadeTime": [
+                    2
+                ],
+                "LeapRange": [
+                    725
+                ],
+                "SelfRevealRange": [
+                    750
+                ],
+                "SelfVisionRange": [
+                    2500,
+                    3000,
+                    3500
+                ],
+                "StealthDuration": [
+                    12,
+                    16,
+                    20
+                ],
+                "StealthMS": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "100% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealthMS": [
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "description": "Pasiva: Rengar también se abalanzará para atacar cuando esté camuflado.\nActiva: Rengar obtiene un 50/70/90% de velocidad de movimiento y visión verdadera en una pequeña zona alrededor del campeón enemigo más cercano durante 12/16/20 s.\nTras 2 s, Rengar se camufla y puede abalanzarse sobre un enemigo sin estar en la maleza. Saltar hasta el campeón más cercano inflige 100% DA de daño físico adicional, reduce 15/20/25 de armadura durante 4 s y pone fin a esta habilidad.",
+                    "markup": "<spellPassive>Pasiva</spellPassive>: Rengar también se abalanzará para atacar cuando esté <keywordStealth>camuflado</keywordStealth>.<br><br><spellActive>Activa</spellActive>: Rengar obtiene un <speed><number of=\"StealthMS\" unit=\"%\">50/70/90%</number> de velocidad de movimiento</speed> y <keywordStealth>visión verdadera</keywordStealth> en una pequeña zona alrededor del campeón enemigo más cercano durante <number of=\"StealthDuration\">12/16/20</number> s.<br><br>Tras <number of=\"FadeTime\">2</number> s, Rengar se <keywordStealth>camufla</keywordStealth> y puede abalanzarse sobre un enemigo sin estar en la maleza. Saltar hasta el campeón más cercano inflige <physicalDamage><number of=\"BonusDamage\">100% DA</number> de daño físico</physicalDamage> adicional, reduce <scaleArmor><number of=\"ArmorShred\">15/20/25</number> de armadura</scaleArmor> durante <number of=\"ArmorShredDuration\">4</number> s y pone fin a esta habilidad."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                2500,
+                3000,
+                3500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Sigilo",
+        "Daño explosivo"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02001
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RengarBasicAttack",
+            "probability": 0.45,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RengarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "probability": 0.45
+        },
+        {
+            "kind": "extra",
+            "probability": 0.1
+        },
+        {
+            "kind": "extra",
+            "spell": "RengarPassiveAttack",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

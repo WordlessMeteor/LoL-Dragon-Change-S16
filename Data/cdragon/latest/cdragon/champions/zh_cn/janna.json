@@ -1,0 +1,996 @@
+{
+    "id": 40,
+    "alias": "Janna",
+    "name": "迦娜",
+    "title": "风暴之怒",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/40.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 28,
+        "armorPerLevel": 4.5,
+        "attackDamage": 47,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TailwindSelf",
+            "name": "顺风而行",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannap.png",
+            "ranks": 1,
+            "range": [
+                1200
+            ],
+            "summary": "迦娜的友军在朝她移动时获得移动速度。\n迦娜的普攻和【和风守护】会附带一部分额外移动速度的额外魔法伤害。",
+            "description": "迦娜的友军在朝她移动时获得6%移动速度。\n迦娜的普攻和和风守护会附带30% 额外移动速度额外魔法伤害 攻击特效。",
+            "markup": "迦娜的友军在朝她移动时获得<speed><number of=\"MSPercentAlly\" times=\"100\" unit=\"%\">6%</number>移动速度</speed>。<br><br>迦娜的普攻和<keywordMajor>和风守护</keywordMajor>会附带<magicDamage><number of=\"BonusDamage\">30% 额外移动速度</number>额外魔法伤害</magicDamage> <OnHit>攻击特效</OnHit>。",
+            "values": {
+                "MSBonusMagicDamage": [
+                    0.3
+                ],
+                "MSPercentAlly": [
+                    0.06
+                ],
+                "MSPercentSelf": [
+                    0
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30% 额外移动速度",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% 额外移动速度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MSToOnHitConversionRate": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSBonusMagicDamage": [
+                            0.4
+                        ],
+                        "MSPercentAlly": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "40% 额外移动速度",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% 额外移动速度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MSToOnHitConversionRate": {
+                            "text": "40%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "迦娜的友军在朝她移动时获得8%移动速度。\n迦娜的普攻和和风守护会附带40% 额外移动速度额外魔法伤害 攻击特效。",
+                    "markup": "迦娜的友军在朝她移动时获得<speed><number of=\"MSPercentAlly\" times=\"100\" unit=\"%\">8%</number>移动速度</speed>。<br><br>迦娜的普攻和<keywordMajor>和风守护</keywordMajor>会附带<magicDamage><number of=\"BonusDamage\">40% 额外移动速度</number>额外魔法伤害</magicDamage> <OnHit>攻击特效</OnHit>。"
+                }
+            },
+            "castRange": [
+                1200
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "HowlingGale",
+            "name": "飓风呼啸",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 法力",
+            "range": [
+                1075
+            ],
+            "summary": "迦娜改变气压和温度，在目标区域召唤小型风暴，风暴体积随时间增大。她可以再次施放该技能来释放风暴。风暴会朝向施放方向飞行，对沿途的所有单位造成伤害和击飞效果。",
+            "description": "迦娜召唤一道在3秒里持续聚集的飓风，随后沿路猛刮出去。飓风对目标造成55/90/125/160/195 (+50% 法术强度) - 85/135/185/235/285 (+80% 法术强度)魔法伤害和0.5 - 1.25秒击飞。移动距离、伤害和击飞时长都基于飓风聚集的时长。迦娜可以再次施放来提前将飓风刮出去。",
+            "details": "飓风每聚集1秒，就会造成额外的10/15/20/25/30 (+10% 法术强度)魔法伤害、额外0.25秒击飞和20%移动距离，并且飓风总会在1.25秒时到达它的终点。",
+            "markup": "迦娜召唤一道在<number of=\"MaxDuration\">3</number>秒里持续聚集的飓风，随后沿路猛刮出去。飓风对目标造成<magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% 法术强度)</number> - <number of=\"MaxDamage\">85/135/185/235/285 (+80% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"BaseKnockup\">0.5</number> - <number of=\"MaxKnockup\">1.25</number>秒<status>击飞</status>。移动距离、伤害和<status>击飞</status>时长都基于飓风聚集的时长。迦娜可以<recast>再次施放</recast>来提前将飓风刮出去。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "55/90/125/160/195"
+                },
+                {
+                    "name": "每秒蓄力伤害",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "BaseKnockup": [
+                    0.5
+                ],
+                "BaseRange": [
+                    1100
+                ],
+                "BonusDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusRatio": [
+                    0.1
+                ],
+                "ChargeDistancePercent": [
+                    20
+                ],
+                "ChargeKnockup": [
+                    0.25
+                ],
+                "MaxDuration": [
+                    3
+                ],
+                "MinDamage": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "MinimumRatio": [
+                    0.5
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "MissileTravelTime": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "ExtraDamagePerSecondCharged": {
+                    "text": "10/15/20/25/30 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "85/135/185/235/285 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "MaxKnockup": {
+                    "text": "1.25",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "MinimumDamage": {
+                    "text": "55/90/125/160/195 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamage": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "BonusRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "ExtraDamagePerSecondCharged": {
+                            "text": "20/25/30/35/40 (+20% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 法术强度",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "115/165/215/265/315 (+110% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        115,
+                                        165,
+                                        215,
+                                        265,
+                                        315
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% 法术强度",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "迦娜召唤一道在3秒里持续聚集的飓风，随后沿路猛刮出去。飓风对目标造成55/90/125/160/195 (+50% 法术强度) - 115/165/215/265/315 (+110% 法术强度)魔法伤害和0.5 - 1.25秒击飞。移动距离、伤害和击飞时长都基于飓风聚集的时长。迦娜可以再次施放来提前将飓风刮出去。",
+                    "markup": "迦娜召唤一道在<number of=\"MaxDuration\">3</number>秒里持续聚集的飓风，随后沿路猛刮出去。飓风对目标造成<magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% 法术强度)</number> - <number of=\"MaxDamage\">115/165/215/265/315 (+110% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"BaseKnockup\">0.5</number> - <number of=\"MaxKnockup\">1.25</number>秒<status>击飞</status>。移动距离、伤害和<status>击飞</status>时长都基于飓风聚集的时长。迦娜可以<recast>再次施放</recast>来提前将飓风刮出去。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "HowlingGaleSpell",
+                    "speed": 667.667,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "isChannel": true
+        },
+        {
+            "slot": "W",
+            "spell": "SowTheWind",
+            "name": "和风守护",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                -1
+            ],
+            "summary": "迦娜召唤出一个空气元素灵体，来被动地提升她的移动速度，并使她能够穿越单位。她也可以主动激活这个技能，来对一个敌人造成伤害和减速效果。",
+            "description": "被动：迦娜获得6/7/8/9/10% (+2% / 100 法术强度)移动速度并处在幽灵状态。\n主动：迦娜的风灵打击一名敌人，对其造成持续2秒的20/24/28/32/36% (+6% / 100 法术强度)减速和55/85/115/145/175 (+50% 法术强度) + 30% 额外移动速度魔法伤害。",
+            "details": "幽灵状态的单位无视其它单位的碰撞体积。",
+            "markup": "<spellPassive>被动：</spellPassive>迦娜获得<speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 法术强度)</number>移动速度</speed>并处在幽灵状态。<br><br><spellActive>主动：</spellActive>迦娜的风灵打击一名敌人，对其造成持续<number of=\"SlowDuration\">2</number>秒的<number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 法术强度)</number><status>减速</status>和<magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% 法术强度)</number> + <number of=\"TailwindSelf:BonusDamage\">30% 额外移动速度</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "减速",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "被动移动速度",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "MSAPRatio": [
+                    0.0002
+                ],
+                "MSPercent": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ]
+            },
+            "formulas": {
+                "TailwindSelf:BonusDamage": {
+                    "text": "30% 额外移动速度",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% 额外移动速度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "6/7/8/9/10% (+2% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 法术强度",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "20/24/28/32/36% (+6% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 法术强度",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "TailwindSelf:BonusDamage": {
+                            "text": "40% 额外移动速度",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% 额外移动速度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：迦娜获得6/7/8/9/10% (+2% / 100 法术强度)移动速度并处在幽灵状态。\n主动：迦娜的风灵打击一名敌人，对其造成持续2秒的20/24/28/32/36% (+6% / 100 法术强度)减速和55/85/115/145/175 (+50% 法术强度) + 40% 额外移动速度魔法伤害。",
+                    "markup": "<spellPassive>被动：</spellPassive>迦娜获得<speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 法术强度)</number>移动速度</speed>并处在幽灵状态。<br><br><spellActive>主动：</spellActive>迦娜的风灵打击一名敌人，对其造成持续<number of=\"SlowDuration\">2</number>秒的<number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 法术强度)</number><status>减速</status>和<magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% 法术强度)</number> + <number of=\"TailwindSelf:BonusDamage\">40% 额外移动速度</number>魔法伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0.245,
+            "missiles": [
+                {
+                    "spell": "SowTheWind",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                -1
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EyeOfTheStorm",
+            "name": "风暴之眼",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannae.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 法力",
+            "range": [
+                800
+            ],
+            "summary": "迦娜制造出一阵防御性的气旋，来为目标友军或防御塔吸收即将到来的伤害，并提高目标的攻击力。",
+            "description": "迦娜为一个友军或防御塔提供持续4秒的80/120/160/200/240 (+55% 法术强度)护盾值。在护盾存在时，该友军目标获得10/15/20/25/30 (+10% 法术强度)攻击力。\n迦娜在每次用一个技能使一名敌方英雄的移动速度受损时，会使这个冷却时间缩短20%。",
+            "markup": "迦娜为一个友军或防御塔提供持续<number of=\"ShieldDuration\">4</number>秒的<shield><number of=\"TotalShield\">80/120/160/200/240 (+55% 法术强度)</number>护盾值</shield>。在护盾存在时，该友军目标获得<scaleAD><number of=\"TotalAD\">10/15/20/25/30 (+10% 法术强度)</number>攻击力</scaleAD>。<br><br>迦娜在每次用一个技能使一名敌方英雄的移动速度受损时，会使这个冷却时间缩短<number of=\"ECDRefundforCC\" times=\"100\" unit=\"%\">20%</number>。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "攻击力",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADAPRatio": [
+                    0.1
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DecayGracePeriod": [
+                    4
+                ],
+                "ECDRefundforCC": [
+                    0.2
+                ],
+                "EmpowerDuration": [
+                    5
+                ],
+                "EmpowerPercent": [
+                    0
+                ],
+                "ShieldAPRatio": [
+                    0.55
+                ],
+                "ShieldDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalAD": {
+                    "text": "10/15/20/25/30 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/120/160/200/240 (+55% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 法术强度",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ReapTheWhirlwind",
+            "name": "复苏季风",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannar.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                725
+            ],
+            "summary": "迦娜召唤魔法风暴围绕自己，将敌人击退。在风暴平息后，当技能仍处在激活状态时，和风将治疗附近的友军。",
+            "description": "迦娜召唤一阵魔法季风，击退附近的敌人们然后在3秒里持续治疗附近的友军共300/450/600 (+150% 法术强度)生命值。移动或使用技能都会提前结束这阵季风。",
+            "details": "击退无法将敌人推过墙体。",
+            "markup": "迦娜召唤一阵魔法季风，<status>击退</status>附近的敌人们然后在<number of=\"Duration\">3</number>秒里持续治疗附近的友军共<healing><number of=\"TotalHeal\">300/450/600 (+150% 法术强度)</number>生命值</healing>。移动或使用技能都会提前结束这阵季风。",
+            "levelUp": [
+                {
+                    "name": "每秒治疗",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "HealBasePerSecond": [
+                    100,
+                    150,
+                    200
+                ],
+                "KnockbackBaseRange": [
+                    875
+                ],
+                "KnockbackDuration": [
+                    0.5
+                ],
+                "KnockbackGravity": [
+                    10
+                ],
+                "KnockbackSpeed": [
+                    1200
+                ],
+                "MaxKnockback": [
+                    875
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "HealPerSecond": {
+                    "text": "100/150/200 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "300/450/600 (+150% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 法术强度",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "控制",
+        "友军保护"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01818
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JannaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "JannaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "JannaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

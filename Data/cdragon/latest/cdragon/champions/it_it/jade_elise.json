@@ -1,0 +1,1155 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "Elise",
+    "title": "La regina dei ragni",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "Regina dei ragni",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "Forma umana: i colpi dell'abilità accumulano Ragnetti dormienti. Forma aracnide: gli attacchi infliggono danni magici bonus e i tuoi ragnetti attaccano insieme a te.",
+            "description": "Forma umana: mettere a segno le abilità conferisce Ragnetti, fino a 2/3/4/5.\nForma aracnide: gli attacchi infliggono 10/20/30/40 (+30% potere magico) danni magici bonus e i tuoi Ragnetti attaccano i nemici vicini infliggendo 10/20/30/40 (+10% potere magico) danni fisici ciascuno.",
+            "details": "I Ragnetti hanno 90–260 (Livello 1–18) salute, 30/50/70/90 armatura, 50/70/90/110 resistenza magica e subiscono solo il 75% dei danni ad area.",
+            "markup": "<keywordMajor>Forma umana</keywordMajor>: mettere a segno le abilità conferisce <keywordMajor>Ragnetti</keywordMajor>, fino a <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus>.<br><br><keywordMajor>Forma aracnide</keywordMajor>: gli attacchi infliggono <magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% potere magico)</number> danni magici bonus</magicDamage> e i tuoi <keywordMajor>Ragnetti</keywordMajor> attaccano i nemici vicini infliggendo <physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% potere magico)</number> danni fisici</physicalDamage> ciascuno.",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "Neurotossina/morso velenoso",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Forma umana: i danni aumentano in base alla salute attuale del nemico. Forma aracnide: ti scagli contro un nemico, infliggendo più danni man mano che la sua salute diminuisce.",
+            "description": "Forma umana: sputa una neurotossina, infliggendo 40/80/120/160/200 più 8% (+3% / 100 potere magico) della salute attuale del bersaglio come danni magici. I danni in base alla salute sono limitati a 60/120/180/240/300 contro i mostri.",
+            "details": "Forma aracnide: ti scagli contro un nemico, infliggendo 60/110/160/210/260 più 8% (+3% / 100 potere magico) della salute mancante del bersaglio come danni magici. I danni in base alla salute sono limitati a 60/120/180/240/300 contro i mostri.",
+            "markup": "<keywordMajor>Forma umana</keywordMajor>: sputa una neurotossina, infliggendo <magicDamage><number of=\"BaseDamage\">40/80/120/160/200</number> più <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 potere magico)</number> della salute attuale del bersaglio come danni magici</magicDamage>. I danni in base alla salute sono limitati a <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> contro i mostri.",
+            "levelUp": [
+                {
+                    "name": "Danni Neurotossina",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Limite ai danni inflitti ai mostri da Neurotossina",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Costo in mana",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "Danni Morso velenoso",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Limite ai danni inflitti ai mostri da Morso velenoso",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 potere magico",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% salute attuale del bersaglio) (+0.03% potere magico × salute attuale del bersaglio)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% potere magico × salute attuale del bersaglio",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% salute attuale del bersaglio",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "Morso velenoso/neurotossina",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "Ti scagli contro un nemico, infliggendo più danni man mano che la sua salute diminuisce.",
+                    "description": "Forma aracnide: ti scagli contro un nemico, infliggendo 60/110/160/210/260 più 8% (+3% / 100 potere magico) della salute mancante del bersaglio come danni magici. I danni in base alla salute sono limitati a 60/120/180/240/300 contro i mostri.",
+                    "details": "Forma umana: sputa una neurotossina, infliggendo 40/80/120/160/200 più 8% (+3% / 100 potere magico) della salute attuale del bersaglio come danni magici. I danni in base alla salute sono limitati a 60/120/180/240/300 contro i mostri.",
+                    "markup": "<keywordMajor>Forma aracnide</keywordMajor>: ti scagli contro un nemico, infliggendo <magicDamage><number of=\"BaseDamage\">60/110/160/210/260</number> più <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 potere magico)</number> della salute mancante del bersaglio come danni magici</magicDamage>. I danni in base alla salute sono limitati a <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> contro i mostri.",
+                    "levelUp": [
+                        {
+                            "name": "Danni Neurotossina",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "Limite ai danni inflitti ai mostri da Neurotossina",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "Costo in mana",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "Danni Morso velenoso",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "Limite ai danni inflitti ai mostri da Morso velenoso",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 potere magico)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 potere magico",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% salute mancante del bersaglio) (+0.03% potere magico × salute mancante del bersaglio)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% potere magico × salute mancante del bersaglio",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% salute mancante del bersaglio",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "Larva instabile/furia chitinosa",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Liberi un Ragnetto esplosivo che insegue i nemici vicini.",
+            "description": "Forma umana: evochi un Ragnetto esplosivo che insegue i nemici vicini, esplodendo al contatto o dopo 3 secondo/i infliggendo 75/125/175/225/275 (+80% potere magico) danni magici.",
+            "details": "Passiva Forma aracnide: i Ragnetti ottengono 5/10/15/20/25% velocità d'attacco.\nAttiva: conferisce a te e ai tuoi Ragnetti 60/80/100/120/140% velocità d'attacco per 3 secondo/i. Durante la frenesia, i tuoi attacchi e quelli dei tuoi Ragnetti ti curano di 4 (+4% potere magico) salute.",
+            "markup": "<keywordMajor>Forma umana</keywordMajor>: evochi un Ragnetto esplosivo che insegue i nemici vicini, esplodendo al contatto o dopo <number of=\"TimeToExplode\">3</number> secondo/i infliggendo <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni Larva instabile",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Costo in mana di Larva instabile",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Velocità d'attacco passiva Ragnetto",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Velocità d'attacco Furia chitinosa",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "Furia chitinosa",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "I Ragnetti ottengono velocità d'attacco passiva. Attiva per aumentare la velocità d'attacco di Elise e dei suoi Ragnetti, e per curare Elise quando attaccano.",
+                    "description": "Passiva Forma aracnide: i Ragnetti ottengono 5/10/15/20/25% velocità d'attacco.\nAttiva: conferisce a te e ai tuoi Ragnetti 60/80/100/120/140% velocità d'attacco per 3 secondo/i. Durante la frenesia, i tuoi attacchi e quelli dei tuoi Ragnetti ti curano di 4 (+4% potere magico) salute.",
+                    "details": "Forma umana: evochi un Ragnetto esplosivo che insegue i nemici vicini, esplodendo al contatto o dopo 3 secondo/i infliggendo 75/125/175/225/275 (+80% potere magico) danni magici.",
+                    "markup": "<spellPassive>Passiva</spellPassive> <keywordMajor>Forma aracnide</keywordMajor>: i <keywordMajor>Ragnetti</keywordMajor> ottengono <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> velocità d'attacco</attackSpeed>.<br><br><spellActive>Attiva:</spellActive> conferisce a te e ai tuoi <keywordMajor>Ragnetti</keywordMajor> <attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number> velocità d'attacco</attackSpeed> per <number of=\"SpiderWDuration\">3</number> secondo/i. Durante la frenesia, i tuoi attacchi e quelli dei tuoi Ragnetti ti curano di <healing><number of=\"TotalHealing\">4 (+4% potere magico)</number> salute</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Danni Larva instabile",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "Costo in mana di Larva instabile",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "Velocità d'attacco passiva Ragnetto",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Velocità d'attacco Furia chitinosa",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% potere magico",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "Bozzolo/calata",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Lancia un bozzolo che stordisce il primo nemico colpito e lo rivela se è visibile.",
+            "description": "Forma umana: lanci un bozzolo che stordisce per 1.5 secondo/i e rivela il bersaglio.",
+            "details": "Bozzolo non rivela le unità invisibili.",
+            "markup": "<keywordMajor>Forma umana</keywordMajor>: lanci un bozzolo che <status>stordisce</status> per <number of=\"HumanEDuration\">1.5</number> secondo/i e <status>rivela</status> il bersaglio.",
+            "levelUp": [
+                {
+                    "name": "Tempo di ricarica di Bozzolo",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Tempo di ricarica di Calata",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "Calata/bozzolo",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "Ti sollevi insieme ai tuoi Ragnetti, diventando non bersagliabile, poi scendi su un nemico.",
+                    "description": "Forma aracnide: ti sollevi insieme ai tuoi Ragnetti, diventando non bersagliabile e rivelando i nemici nelle vicinanze. Rilancia su un nemico per scendere su di lui.",
+                    "details": "Forma umana: lanci un bozzolo che stordisce per 1.5 secondo/i e rivela il bersaglio.",
+                    "markup": "<keywordMajor>Forma aracnide</keywordMajor>: ti sollevi insieme ai tuoi <keywordMajor>Ragnetti</keywordMajor>, diventando non bersagliabile e rivelando i nemici nelle vicinanze. <recast>Rilancia</recast> su un nemico per scendere su di lui.",
+                    "levelUp": [
+                        {
+                            "name": "Tempo di ricarica di Bozzolo",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "Tempo di ricarica di Calata",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "Forma aracnide",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Ti trasformi in un ragno, ottenendo attacchi corpo a corpo, velocità di movimento, nuove abilità e i tuoi Ragnetti dormienti.",
+            "description": "Assumi la Forma aracnide diventando un campione da mischia e puoi infliggere 10/20/30/40 (+30% potere magico) danni magici bonus sul colpo ed evocare i tuoi Ragnetti dormienti, che attaccano infliggendo 10/20/30/40 (+10% potere magico) danni fisici ognuno.",
+            "details": "Torni alla Forma umana. I tuoi Ragnetti diventano dormienti.",
+            "markup": "Assumi la <keywordMajor>Forma aracnide</keywordMajor> diventando un campione da mischia e puoi infliggere <magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% potere magico)</number> danni magici bonus</magicDamage> sul colpo ed evocare i tuoi <keywordMajor>Ragnetti</keywordMajor> dormienti, che attaccano infliggendo <physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% potere magico)</number> danni fisici</physicalDamage> ognuno.",
+            "levelUp": [
+                {
+                    "name": "Attacco fisico Forma aracnide",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Attacco fisico Ragnetto",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Ragnetti massimi",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Armatura Ragnetto",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Resistenza magica Ragnetto",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "Forma umana",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "Torni alla Forma umana e conservi i tuoi Ragnetti per la prossima trasformazione.",
+                    "description": "Torni alla Forma umana. I tuoi Ragnetti diventano dormienti.",
+                    "details": "Assumi la Forma aracnide diventando un campione da mischia e puoi infliggere 10/20/30/40 (+30% potere magico) danni magici bonus sul colpo ed evocare i tuoi Ragnetti dormienti, che attaccano infliggendo 10/20/30/40 (+10% potere magico) danni fisici ognuno.",
+                    "markup": "Torni alla <keywordMajor>Forma umana</keywordMajor>. I tuoi <keywordMajor>Ragnetti</keywordMajor> diventano dormienti.",
+                    "levelUp": [
+                        {
+                            "name": "Attacco fisico Forma aracnide",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Attacco fisico Ragnetto",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Ragnetti massimi",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Armatura Ragnetto",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Resistenza magica Ragnetto",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mutaforma",
+        "Raffica"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

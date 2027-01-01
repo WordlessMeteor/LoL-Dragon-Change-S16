@@ -1,0 +1,622 @@
+{
+    "id": 92,
+    "alias": "Riven",
+    "name": "リヴェン",
+    "title": "贖罪の追放者",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/92.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RivenPassive",
+            "name": "ルーンブレード",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenrunicblades.png",
+            "ranks": 1,
+            "summary": "スキルを使用すると剣に力が宿り、通常攻撃でその力を消費して追加ダメージを与える。",
+            "description": "スキルを使用すると6秒間チャージを獲得する(最大3)。通常攻撃でチャージを消費し、30–45% (レベル 1–18) 攻撃力の物理ダメージを追加で与える。",
+            "details": "追加ダメージはクリティカル判定を持つ。\nモンスターには50の追加ダメージを与える。",
+            "markup": "スキルを使用すると6秒間チャージを獲得する(最大<number of=\"Charges\">3</number>)。通常攻撃でチャージを消費し、<physicalDamage><number of=\"TotalDamage\">30–45% (レベル 1–18) 攻撃力</number>の物理ダメージ</physicalDamage>を追加で与える。",
+            "values": {
+                "Charges": [
+                    3
+                ],
+                "MonsterBonusDamage": [
+                    50
+                ],
+                "TowerRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–45% (レベル 1–18) 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30–45% (レベル 1–18) 攻撃力",
+                            "levels": [
+                                0.3,
+                                0.308824,
+                                0.317647,
+                                0.326471,
+                                0.335294,
+                                0.344118,
+                                0.352941,
+                                0.361765,
+                                0.370588,
+                                0.379412,
+                                0.388235,
+                                0.397059,
+                                0.405882,
+                                0.414706,
+                                0.423529,
+                                0.432353,
+                                0.441176,
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RivenTriCleave",
+            "name": "折れた翼",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbrokenwings.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "costText": "コスト無し",
+            "range": [
+                275
+            ],
+            "summary": "連続して敵を斬りつける。断続的に3回まで再使用でき、3回目を命中させると周囲の敵をノックアップさせる。",
+            "description": "前方にダッシュして45/75/105/135/165 (+60/65/70/75/80% 増加攻撃力)の物理ダメージを与える。このスキルは2回再発動できる。1回目の再発動は通常の効果と同じだが、2回目の再発動では別の効果を獲得する:\n再発動: 前方に跳躍して剣を叩きつけ、周囲の敵に45/75/105/135/165 (+60/65/70/75/80% 増加攻撃力)の物理ダメージを与えて、0.75秒間ノックアップさせる。",
+            "details": "このスキルは最後の発動のみ地形を越えられる。\nカーソルを合わせているユニットを対象とし、対象がいない場合は前方にダッシュする。",
+            "markup": "前方にダッシュして<physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。このスキルは2回<recast>再発動</recast>できる。1回目の<recast>再発動</recast>は通常の効果と同じだが、2回目の再発動では別の効果を獲得する:<br><br><recast>再発動</recast>: 前方に跳躍して剣を叩きつけ、周囲の敵に<physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて、0.75秒間<status>ノックアップ</status>させる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "攻撃力反映率",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "FirstSlashDamage": {
+                    "text": "45/75/105/135/165 (+60/65/70/75/80% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/65/70/75/80% 増加攻撃力",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                275
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RivenMartyr",
+            "name": "気功破",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenkishout.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "コスト無し",
+            "range": [
+                260
+            ],
+            "summary": "「気功破」を放ち、周囲にいる敵にダメージを与えてスタン効果を付与する。",
+            "description": "剣からルーンの力を解き放ち、65/95/125/155/185 (+100% 増加攻撃力)の物理ダメージを与えて、0.75秒間スタンさせる。",
+            "markup": "剣からルーンの力を解き放ち、<physicalDamage><number of=\"TotalDamage\">65/95/125/155/185 (+100% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて、<number of=\"StunDuration\">0.75</number>秒間<status>スタン</status>させる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2667,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                260
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RivenFeint",
+            "name": "勇躍",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenpathoftheexile.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "コスト無し",
+            "range": [
+                250
+            ],
+            "summary": "前方へ短いステップを踏み、敵の攻撃を軽減するシールドを身にまとう。",
+            "description": "素早くダッシュして1.5秒間耐久値70/95/120/145/170 (+110% 増加攻撃力)のシールドを獲得する。",
+            "details": "このダッシュでは地形を越えられない。",
+            "markup": "素早くダッシュして1.5秒間<shield>耐久値<number of=\"TotalShield\">70/95/120/145/170 (+110% 増加攻撃力)</number>のシールド</shield>を獲得する。",
+            "levelUp": [
+                {
+                    "name": "シールド量",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/95/120/145/170 (+110% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% 増加攻撃力",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RivenFengShuiEngine",
+            "name": "追放者の剣",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbladeoftheexile.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "コスト無し",
+            "range": [
+                200
+            ],
+            "summary": "神秘的な力によって砕けた剣を再生させ、攻撃力と射程を増加させる。さらに効果時間中、強力な遠隔攻撃である「ウィンドスラッシュ」を一度だけ発動できる。",
+            "description": "剣が神秘的な力に包まれ、15秒間攻撃力が20% 攻撃力増加して、攻撃スキルと通常攻撃の射程が増加する。また、効果時間中はこのスキルを再発動できる。\n再発動: 風の斬撃を放ち、対象の減少体力に応じて100/150/200 (+55% 増加攻撃力) - 300/450/600 (+165% 増加攻撃力)の物理ダメージを与える。",
+            "details": "射程距離が75増加する。",
+            "markup": "剣が神秘的な力に包まれ、<number of=\"Duration\">15</number>秒間<physicalDamage>攻撃力が<number of=\"BonusAD\">20% 攻撃力</number></physicalDamage>増加して、攻撃スキルと通常攻撃の射程が増加する。また、効果時間中はこのスキルを<recast>再発動</recast>できる。<br><br><recast>再発動:</recast> 風の斬撃を放ち、対象の減少体力に応じて<physicalDamage><number of=\"MinDamage\">100/150/200 (+55% 増加攻撃力)</number></physicalDamage> - <physicalDamage><number of=\"MaxDamage\">300/450/600 (+165% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "「ウィンドスラッシュ」最小ダメージ",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "「ウィンドスラッシュ」最大ダメージ",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/90/60"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    15
+                ],
+                "MaxBase": [
+                    300,
+                    450,
+                    600
+                ],
+                "MinBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentBonusAD": [
+                    0.2
+                ],
+                "TooltipAttackRange": [
+                    75
+                ]
+            },
+            "formulas": {
+                "BonusAD": {
+                    "text": "20% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% 攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "300/450/600 (+165% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% 増加攻撃力",
+                            "values": [
+                                1.65
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "100/150/200 (+55% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% 増加攻撃力",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "機動性",
+        "デュエリスト"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01346
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RivenBasicAttack",
+            "probability": 0.34,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RivenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack3",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

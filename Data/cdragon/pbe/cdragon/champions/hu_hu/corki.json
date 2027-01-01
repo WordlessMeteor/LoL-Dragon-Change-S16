@@ -1,0 +1,874 @@
+{
+    "id": 42,
+    "alias": "Corki",
+    "name": "Corki",
+    "title": "a vakmerő tüzér",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/42.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.5,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 100,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RapidReload",
+            "name": "Hextech lőszer",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_rapidreload.png",
+            "ranks": 1,
+            "summary": "A Corki alaptámadása által okozott sebzés egy része bónusz tényleges sebzést okoz.",
+            "description": "Corki támadásai és Varázspengéi 20% bónusz tényleges sebzést okoznak.\nTámadások: 20% sebzés.\nKritikus csapások: 40% sebzés.",
+            "markup": "Corki támadásai és <keywordMajor>Varázspengéi</keywordMajor> <trueDamage><number of=\"AttackConversion\" times=\"100\" unit=\"%\">20%</number> bónusz tényleges sebzést</trueDamage> okoznak.<br>Támadások: <trueDamage><number of=\"BasicAttackTOOLTIP\">20% sebzés</number></trueDamage>.<br>Kritikus csapások: <trueDamage><number of=\"CriticalStrikeTOOLTIP\">40% sebzés</number></trueDamage>.",
+            "values": {
+                "AttackConversion": [
+                    0.2
+                ],
+                "BonusMS": [
+                    0.4
+                ],
+                "InitialCD": [
+                    10
+                ],
+                "PackageDuration": [
+                    45
+                ],
+                "SubsequentCD": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BasicAttackTOOLTIP": {
+                    "text": "20% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "CriticalStrikeTOOLTIP": {
+                    "text": "40% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "40% sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "PhosphorusBomb",
+            "name": "Foszforlövedék",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_phosphorusbomb.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Corki villanógránátot lő egy célpontra, varázssebzést okozva a területen belül tartózkodó ellenfeleknek. A támadás ezenkívül a hatóideje alatt felfedi az ott tartózkodó rejtőzködő ellenfeleket.",
+            "description": "Corki elhajít egy bombát, amely 60/105/150/195/240 (+100% varázserő) (+125% bónusz sebzés) varázssebzést okoz. Az eltalált terület és az eltalált hősök 6 másodpercre láthatóvá válnak.",
+            "markup": "Corki elhajít egy bombát, amely <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+100% varázserő) (+125% bónusz sebzés)</number> varázssebzést</magicDamage> okoz. Az eltalált terület és az eltalált hősök <number of=\"RevealDuration\">6</number> másodpercre láthatóvá válnak.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.25
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+100% varázserő) (+125% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "125% bónusz sebzés",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "PhosphorusBombMissile",
+                    "speed": 1100,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "PhosphorusBombMissileMin",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.227,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CarpetBomb",
+            "name": "Valkűr",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_valkyrie.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Corki végigrepül egy rövid útvonalon, miközben bombákat szór, amelyek lángoló nyomvonalat hagynak maguk után, amely folyamatosan sebzi a tűzben ragadó ellenfeleket.",
+            "description": "Corki átrepül egy terület felett, és 2.5 másodpercre lángba borítja. A tűzben álló ellenfelek 150/225/300/375/450 (+150% varázserő) (+200% bónusz sebzés) varázssebzést szenvednek el az időtartam alatt.",
+            "markup": "Corki átrepül egy terület felett, és <number of=\"TrailDuration\">2.5</number> másodpercre lángba borítja. A tűzben álló ellenfelek <magicDamage><number of=\"MaximumDamage\">150/225/300/375/450 (+150% varázserő) (+200% bónusz sebzés)</number> varázssebzést</magicDamage> szenvednek el az időtartam alatt.",
+            "levelUp": [
+                {
+                    "name": "Folyamatos sebzés",
+                    "text": "150/225/300/375/450"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    2
+                ],
+                "APRatio": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    150,
+                    225,
+                    300,
+                    375,
+                    450
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DashSpeedBase": [
+                    650
+                ],
+                "DashSpeedRatio": [
+                    1
+                ],
+                "MaximumRange": [
+                    600
+                ],
+                "MaximumTicks": [
+                    5
+                ],
+                "MinimumRange": [
+                    300
+                ],
+                "TicksPerSecond": [
+                    2
+                ],
+                "TrailDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "650 (+100% mozgási sebesség)",
+                    "parts": [
+                        {
+                            "values": [
+                                650
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% mozgási sebesség",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaximumDamage": {
+                    "text": "150/225/300/375/450 (+150% varázserő) (+200% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300,
+                                375,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% varázserő",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% bónusz sebzés",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.8
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumDamage": {
+                            "text": "150/225/300/375/450 (+180% varázserő) (+200% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300,
+                                        375,
+                                        450
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "180% varázserő",
+                                    "values": [
+                                        1.8
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "200% bónusz sebzés",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Corki átrepül egy terület felett, és 2.5 másodpercre lángba borítja. A tűzben álló ellenfelek 150/225/300/375/450 (+180% varázserő) (+200% bónusz sebzés) varázssebzést szenvednek el az időtartam alatt.",
+                    "markup": "Corki átrepül egy terület felett, és <number of=\"TrailDuration\">2.5</number> másodpercre lángba borítja. A tűzben álló ellenfelek <magicDamage><number of=\"MaximumDamage\">150/225/300/375/450 (+180% varázserő) (+200% bónusz sebzés)</number> varázssebzést</magicDamage> szenvednek el az időtartam alatt."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GGun",
+            "name": "Golyószóró",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_gatlinggun.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Corki a gépágyújával tölcsér alakban gyorstüzelés alá vonja az előtte fekvő területet, és megsebzi az ott tartózkodókat, illetve csökkenti az ellenfelek páncélját és varázsellenállását.",
+            "description": "Corki folyamatosan tüzel a golyószórójával, amivel 4 másodpercig 80/130/180/230/280 (+240% bónusz sebzés) fizikai sebzést okoz, és legfeljebb 12/14/16/18/20 páncéltól és varázsellenállástól fosztja meg az áldozatot.",
+            "details": "A csökkentő hatás a találatot követő 2 másodpercben marad aktív.",
+            "markup": "Corki folyamatosan tüzel a golyószórójával, amivel <number of=\"SprayDuration\">4</number> másodpercig <physicalDamage><number of=\"TotalDamage\">80/130/180/230/280 (+240% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és legfeljebb <scaleArmor><number of=\"ShredMax\" times=\"-1\">12/14/16/18/20</number> páncéltól</scaleArmor> és <scaleMR>varázsellenállástól</scaleMR> fosztja meg az áldozatot.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Védelemcsökkentés",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    2.4
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "ShredCap": [
+                    4
+                ],
+                "ShredDuration": [
+                    2
+                ],
+                "ShredMax": [
+                    -12,
+                    -14,
+                    -16,
+                    -18,
+                    -20
+                ],
+                "SprayDuration": [
+                    4
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+240% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "240% bónusz sebzés",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MissileBarrage",
+            "name": "Rakétatűz",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_missilebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "charges": [
+                4
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                1225
+            ],
+            "summary": "Corki egy rakétát lő ki a célterületre, amely a becsapódáskor felrobban, és sebzést okoz a hatóterületen tartózkodó ellenfeleknek. Corki az idő múlásával kilőhető rakétákat halmoz fel (egy adott mennyiségig). Minden harmadik kilőtt rakéta egy Nagy Bumm lesz, amely extra sebzést okoz.",
+            "description": "Corki kilő egy lövedéket, amely az első eltalált ellenfélnél felrobban, és 100/190/280 (+90% bónusz sebzés) fizikai sebzést okoz a közelben tartózkodó ellenfeleknek. Minden harmadik lövedék viszont 200/380/560 (+180% bónusz sebzés) fizikai sebzést okoz.\nA képességnek legfeljebb 4 töltete lehet. A hősök elleni alaptámadások találatkor 2 (+4 × kritikus csapási esély) másodperccel csökkentik a töltetek elsütése közötti időt.",
+            "markup": "Corki kilő egy lövedéket, amely az első eltalált ellenfélnél felrobban, és <physicalDamage><number of=\"RSmallMissileDamage\">100/190/280 (+90% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz a közelben tartózkodó ellenfeleknek. Minden harmadik lövedék viszont <physicalDamage><number of=\"RBigMissileDamage\">200/380/560 (+180% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz.<br><br>A képességnek legfeljebb <number of=\"MaxAmmoTOOLTIP\">4</number> töltete lehet. A hősök elleni alaptámadások találatkor <attention><number of=\"AttackRefund\">2 (+4 × kritikus csapási esély)</number></attention> másodperccel csökkentik a töltetek elsütése közötti időt.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "100/190/280"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "AmmoWhenLearned": [
+                    2
+                ],
+                "BaseDamage": [
+                    100,
+                    190,
+                    280
+                ],
+                "CDReductionOnHit": [
+                    2
+                ],
+                "MaxAmmoTOOLTIP": [
+                    4
+                ],
+                "RBaseMissileRadius": [
+                    200
+                ],
+                "RBigOneMissileRadius": [
+                    300
+                ],
+                "RBigOneMultiplier": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AttackRefund": {
+                    "text": "2 (+4 × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "4 × kritikus csapási esély",
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "RBigMissileDamage": {
+                    "text": "200/380/560 (+180% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                380,
+                                560
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% bónusz sebzés",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "RSmallMissileDamage": {
+                    "text": "100/190/280 (+90% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                190,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bónusz sebzés",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.8
+                        ],
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            100,
+                            200,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "RBigMissileDamage": {
+                            "text": "200/400/600 (+160% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "160% bónusz sebzés",
+                                    "values": [
+                                        1.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "RSmallMissileDamage": {
+                            "text": "100/200/300 (+80% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "80% bónusz sebzés",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Corki kilő egy lövedéket, amely az első eltalált ellenfélnél felrobban, és 100/200/300 (+80% bónusz sebzés) fizikai sebzést okoz a közelben tartózkodó ellenfeleknek. Minden harmadik lövedék viszont 200/400/600 (+160% bónusz sebzés) fizikai sebzést okoz.\nA képességnek legfeljebb 4 töltete lehet. A hősök elleni alaptámadások találatkor 2 (+4 × kritikus csapási esély) másodperccel csökkentik a töltetek elsütése közötti időt.",
+                    "markup": "Corki kilő egy lövedéket, amely az első eltalált ellenfélnél felrobban, és <physicalDamage><number of=\"RSmallMissileDamage\">100/200/300 (+80% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz a közelben tartózkodó ellenfeleknek. Minden harmadik lövedék viszont <physicalDamage><number of=\"RBigMissileDamage\">200/400/600 (+160% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz.<br><br>A képességnek legfeljebb <number of=\"MaxAmmoTOOLTIP\">4</number> töltete lehet. A hősök elleni alaptámadások találatkor <attention><number of=\"AttackRefund\">2 (+4 × kritikus csapási esély)</number></attention> másodperccel csökkentik a töltetek elsütése közötti időt."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MissileBarrageMissile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "MissileBarrageMissile2",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1225
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Alaptámadás",
+        "Területre ható képesség"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02974
+        }
+    ],
+    "attack": {
+        "castTime": 0.17997624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CorkiBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.18,
+            "totalTime": 1.553,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "CorkiCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "CorkiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

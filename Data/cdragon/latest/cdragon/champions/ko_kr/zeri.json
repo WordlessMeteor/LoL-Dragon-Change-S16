@@ -1,0 +1,1515 @@
+{
+    "id": 221,
+    "alias": "Zeri",
+    "name": "제리",
+    "title": "자운의 불꽃",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/221.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 40,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 110,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 250,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZeriPassive",
+            "name": "살아있는 배터리",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriqpassivecharged.png",
+            "ranks": 1,
+            "summary": "제리의 기본 공격은 마법 피해를 입히며 스킬로 간주됩니다. 이동하거나 집중 사격을 사용하면 제리의 스파크 팩에 에너지가 쌓입니다. 완전히 충전되면 제리의 다음 기본 공격이 추가 피해를 입힙니다.",
+            "description": "제리의 기본 공격은 스킬로 간주되며, 이동하거나 집중 사격을 사용해 충전할 수 있습니다. 충전되지 않은 기본 공격은 충전된 에너지의 일부를 소모하며 10–25 (레벨 1–18) (+3% 주문력)의 마법 피해를 입히고 체력 70–160 (레벨 1–18) (+20% 주문력) 아래의 적을 처형 합니다. 완전히 충전된 기본 공격은 75–160 (레벨 1–18) (+110% 주문력)+최대 체력의 1–11% (레벨 1–18)에 해당하는 마법 피해를 입히고 충전된 에너지를 전부 소모합니다.",
+            "details": "정글 몬스터의 경우 체력 비례 피해량은 최대 300까지만 입힐 수 있습니다.",
+            "markup": "제리의 기본 공격은 스킬로 간주되며, 이동하거나 <spellName>집중 사격</spellName>을 사용해 충전할 수 있습니다. 충전되지 않은 기본 공격은 충전된 에너지의 일부를 소모하며 <magicDamage><number of=\"ZeriQ:MinDamage\">10–25 (레벨 1–18) (+3% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <attention>체력 <number of=\"ZeriQ:PassiveExecuteThreshold\">70–160 (레벨 1–18) (+20% 주문력)</number></attention> 아래의 적을 <danger>처형</danger> 합니다. 완전히 충전된 기본 공격은 <magicDamage><number of=\"ZeriQ:PassiveMaxDamage\">75–160 (레벨 1–18) (+110% 주문력)</number>+최대 체력의 <number of=\"ZeriQ:PassiveMaxChargePercentHealth\" times=\"100\" unit=\"%\">1–11% (레벨 1–18)</number>에 해당하는 마법 피해</magicDamage>를 입히고 충전된 에너지를 전부 소모합니다.",
+            "values": {
+                "ChampHitHasteDuration": [
+                    1.5
+                ],
+                "EnergizedDuration": [
+                    2
+                ],
+                "HastePercent": [
+                    0.1
+                ],
+                "PercentShieldSteal": [
+                    0.45
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PassiveAttackSpeed": {
+                    "text": "0.2/0.25/0.3 (레벨 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:MinDamage": {
+                    "text": "10–25 (레벨 1–18) (+3% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% 주문력",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveExecuteThreshold": {
+                    "text": "70–160 (레벨 1–18) (+20% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 주문력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxDamage": {
+                    "text": "75–160 (레벨 1–18) (+110% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 주문력",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriPShieldMissile",
+                    "movement": "time",
+                    "travelTime": 0.3,
+                    "castRange": [
+                        80000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "ZeriQ",
+            "name": "집중 사격",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriq.png",
+            "ranks": 5,
+            "costText": "소모값 없음",
+            "range": [
+                700
+            ],
+            "summary": "처음 적중한 적에게 물리 피해를 입히는 공격 7발을 발사합니다. 이 스킬은 기본 공격으로 간주됩니다.",
+            "description": "제리가 단숨에 7발을 발사해 처음 적중하는 적에게 22/26/30/34/38 (+102/104/106/108/110% 공격력)의 물리 피해를 입힙니다. 이 스킬은 기본 공격으로 간주됩니다.",
+            "details": "이 스킬을 사용해 입히는 피해에는 치명타가 적용될 수 있고, 대상당 한 번 적중 시 효과를 적용합니다. 기본 공격할 수 있는 대상이라면 무엇이든 맞힐 수 있습니다. 재사용 대기시간과 시전 시간이 공격 속도(최대 초당 공격 횟수 1.5회)에 따라 감소합니다. 공격 속도 초과분의 60%가 공격력으로 전환됩니다.",
+            "markup": "제리가 단숨에 <number of=\"NumberOfMissiles\">7</number>발을 발사해 처음 적중하는 적에게 <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+102/104/106/108/110% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 이 스킬은 기본 공격으로 간주됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "22/26/30/34/38"
+                },
+                {
+                    "name": "총 공격력 %",
+                    "text": "102/104/106/108/110%"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    1.02,
+                    1.04,
+                    1.06,
+                    1.08,
+                    1.1
+                ],
+                "ActivePercentDamageToTowers": [
+                    1
+                ],
+                "AttackSpeedCap": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    22,
+                    26,
+                    30,
+                    34,
+                    38
+                ],
+                "ChargeDistanceMultiplier": [
+                    0.025
+                ],
+                "ChargePerAttack": [
+                    10
+                ],
+                "EnergizedMissiles": [
+                    3
+                ],
+                "ExcessAttackSpeedToADMult": [
+                    0.6
+                ],
+                "MaxPercentHealthToMonsters": [
+                    300
+                ],
+                "MinCooldown": [
+                    0.5
+                ],
+                "NumberOfMissiles": [
+                    7
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "ActiveDamageThatCanCrit": {
+                    "text": "22/26/30/34/38 (+102/104/106/108/110% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                26,
+                                30,
+                                34,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "102/104/106/108/110% 공격력",
+                            "values": [
+                                1.02,
+                                1.04,
+                                1.06,
+                                1.08,
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "CurrentCritDamage": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "10–25 (레벨 1–18) (+3% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% 주문력",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PassiveExecuteThreshold": {
+                    "text": "70–160 (레벨 1–18) (+20% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 주문력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxDamage": {
+                    "text": "75–160 (레벨 1–18) (+110% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 주문력",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveADRatio": [
+                            1.07,
+                            1.09,
+                            1.11,
+                            1.13,
+                            1.15
+                        ],
+                        "ExcessAttackSpeedToADMult": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamageThatCanCrit": {
+                            "text": "22/26/30/34/38 (+107/109/111/113/115% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        26,
+                                        30,
+                                        34,
+                                        38
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "107/109/111/113/115% 공격력",
+                                    "values": [
+                                        1.07,
+                                        1.09,
+                                        1.11,
+                                        1.13,
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "제리가 단숨에 7발을 발사해 처음 적중하는 적에게 22/26/30/34/38 (+107/109/111/113/115% 공격력)의 물리 피해를 입힙니다. 이 스킬은 기본 공격으로 간주됩니다.",
+                    "markup": "제리가 단숨에 <number of=\"NumberOfMissiles\">7</number>발을 발사해 처음 적중하는 적에게 <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+107/109/111/113/115% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 이 스킬은 기본 공격으로 간주됩니다."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriQMis",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpowered",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierce",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        825
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierce",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZeriW",
+            "name": "초강력 레이저",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 마나",
+            "range": [
+                1150
+            ],
+            "summary": "제리가 전기 파동을 발사해 처음 적중하는 적을 둔화시키고 피해를 입힙니다. 파동이 벽에 맞으면 장거리 레이저로 확산됩니다.",
+            "description": "제리가 전기 파동을 발사해 처음 적중하는 적에게 30/70/110/150/190 (+100% 공격력) (+50% 주문력)의 물리 피해를 입히고 2초 동안 30/35/40/45/50% 둔화시킵니다.\n파동이 지형에 맞으면 광선으로 확산되어 범위 내 모든 적에게 같은 효과를 적용하고 챔피언과 몬스터에게 치명타가 적용되어 45/105/165/225/285 (+150% 공격력) (+75% 주문력)의 물리 피해를 입힙니다.",
+            "details": "이 스킬의 시전 시간은 공격 속도에 따라 감소합니다.\n강화된 피해량은 치명타 피해량에 따라 50%만큼 증가합니다.",
+            "markup": "제리가 전기 파동을 발사해 처음 적중하는 적에게 <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% 공격력) (+50% 주문력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> <status>둔화</status>시킵니다.<br><br>파동이 지형에 맞으면 광선으로 확산되어 범위 내 모든 적에게 같은 효과를 적용하고 챔피언과 몬스터에게 치명타가 적용되어 <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% 공격력) (+75% 주문력)</number>의 물리 피해</physicalDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "30/70/110/150/190"
+                },
+                {
+                    "name": "둔화",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "ASpeedCastTimeScalarPerHundrethSecond": [
+                    0.09
+                ],
+                "BaseCastTime": [
+                    0.55
+                ],
+                "BeamCastTime": [
+                    0.85
+                ],
+                "BeamWidth": [
+                    200
+                ],
+                "CriticalEffectiveness": [
+                    0.5
+                ],
+                "Damage": [
+                    30,
+                    70,
+                    110,
+                    150,
+                    190
+                ],
+                "MinCastTime": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "WallBeamRange": [
+                    1500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/70/110/150/190 (+100% 공격력) (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                70,
+                                110,
+                                150,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "WallDamage": {
+                    "text": "45/105/165/225/285 (+150% 공격력) (+75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 주문력",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "30/70/110/150/190",
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30/70/110/150/190 (+100% 공격력) (+100% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        70,
+                                        110,
+                                        150,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 주문력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "WallDamage": {
+                            "text": "45/105/165/225/285 (+150% 공격력) (+150% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% 공격력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "100% 공격력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "100% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "30/70/110/150/190",
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "제리가 전기 파동을 발사해 처음 적중하는 적에게 30/70/110/150/190 (+100% 공격력) (+100% 주문력)의 물리 피해를 입히고 2초 동안 30/35/40/45/50% 둔화시킵니다.\n파동이 지형에 맞으면 광선으로 확산되어 범위 내 모든 적에게 같은 효과를 적용하고 챔피언과 몬스터에게 치명타가 적용되어 45/105/165/225/285 (+150% 공격력) (+150% 주문력)의 물리 피해를 입힙니다.",
+                    "markup": "제리가 전기 파동을 발사해 처음 적중하는 적에게 <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% 공격력) (+100% 주문력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> <status>둔화</status>시킵니다.<br><br>파동이 지형에 맞으면 광선으로 확산되어 범위 내 모든 적에게 같은 효과를 적용하고 챔피언과 몬스터에게 치명타가 적용되어 <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% 공격력) (+150% 주문력)</number>의 물리 피해</physicalDamage>를 입힙니다."
+                }
+            },
+            "castTime": 0.55,
+            "missiles": [
+                {
+                    "spell": "ZeriW",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "wallDetection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZeriE",
+            "name": "스파크 돌진",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerie.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "cost": [
+                90,
+                85,
+                80,
+                75,
+                70
+            ],
+            "costText": "90/85/80/75/70 마나",
+            "range": [
+                25000
+            ],
+            "summary": "제리가 짧은 거리를 돌진하며 집중 사격을 충전합니다. 충전된 집중 사격은 적을 꿰뚫습니다. 돌진 시 맞닥트리는 지형을 모두 뛰어넘습니다.",
+            "description": "제리가 짧은 거리를 돌진하며 맞닥트리는 지형을 모두 뛰어넘습니다. 지형을 뛰어넘으면 돌진 거리가 크게 늘어납니다. 5초 동안 집중 사격의 다음 사격이 적을 꿰뚫어, 두 번째 적부터는 80/85/90/95/100%의 피해를 입히며 처음 적중한 대상에게 22/24/26/28/30 (+20% 주문력) (+22/24/26/28/30 × 치명타 확률) (+20% 주문력 × 치명타 확률)의 마법 피해를 추가로 입힙니다.\n기본 공격으로 적을 맞히면 이 스킬의 재사용 대기시간이 0.5초 감소합니다. 치명타 적중 시 재사용 대기시간이 1.5초 감소합니다.",
+            "details": "적중 시 피해량은 제리의 치명타 확률 및 치명타 피해량에 따라 100%만큼 증가합니다.\n첫 적을 꿰뚫은 후에도 치명타가 적용될 수 있지만, 적중 시 효과는 적용되지 않습니다.",
+            "markup": "제리가 짧은 거리를 돌진하며 맞닥트리는 지형을 모두 뛰어넘습니다. 지형을 뛰어넘으면 돌진 거리가 크게 늘어납니다. <number of=\"BuffDuration\">5</number>초 동안 <spellName>집중 사격</spellName>의 다음 사격이 적을 꿰뚫어, 두 번째 적부터는 <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number>의 피해를 입히며 처음 적중한 대상에게 <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+20% 주문력) (+22/24/26/28/30 × 치명타 확률) (+20% 주문력 × 치명타 확률)</number>의 마법 피해</magicDamage>를 추가로 입힙니다. <br><br>기본 공격으로 적을 맞히면 이 스킬의 재사용 대기시간이 <number of=\"CDReductionPerHit\">0.5</number>초 감소합니다. 치명타 적중 시 재사용 대기시간이 <number of=\"CritCDReductionPerHit\">1.5</number>초 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "비례 피해량",
+                    "text": "80/85/90/95/100%"
+                },
+                {
+                    "name": "기본 피해량",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "24/22.5/21/19.5/18"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "90/85/80/75/70"
+                }
+            ],
+            "values": {
+                "BonusAPRatio": [
+                    0.2
+                ],
+                "BonusDamageBase": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CDReductionModNonChamp": [
+                    1
+                ],
+                "CDReductionPerHit": [
+                    0.5
+                ],
+                "CritCDReductionPerHit": [
+                    1.5
+                ],
+                "CritScalingMod": [
+                    1
+                ],
+                "IndicatorRevealTime": [
+                    0.75
+                ],
+                "MaxDistance": [
+                    300
+                ],
+                "MaxDistanceOverWalls": [
+                    3000
+                ],
+                "MediumHopAnimCutoff": [
+                    550
+                ],
+                "NumberOfPierceShots": [
+                    3
+                ],
+                "PenDamagePercent": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "RevealRangeOverWalls": [
+                    1500
+                ],
+                "ShortHopAnimCutoff": [
+                    250
+                ]
+            },
+            "formulas": {
+                "BonusDamageTotal": {
+                    "text": "22/24/26/28/30 (+20% 주문력) (+22/24/26/28/30 × 치명타 확률) (+20% 주문력 × 치명타 확률)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 주문력",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-20% 주문력 × 치명타 확률",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "40% 주문력 × 치명타 확률",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22/-24/-26/-28/-30 × 치명타 확률",
+                            "values": [
+                                -22,
+                                -24,
+                                -26,
+                                -28,
+                                -30
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44/48/52/56/60 × 치명타 확률",
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "600 (+100% 이동 속도)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 이동 속도",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{93e3e1a0}": {
+                    "text": "600 (+100% 이동 속도)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 이동 속도",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAPRatio": [
+                            0.3
+                        ],
+                        "CDReductionPerHit": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTotal": {
+                            "text": "22/24/26/28/30 (+30% 주문력) (+22/24/26/28/30 × 치명타 확률) (+30% 주문력 × 치명타 확률)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 주문력",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-30% 주문력 × 치명타 확률",
+                                    "values": [
+                                        -0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "60% 주문력 × 치명타 확률",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22/-24/-26/-28/-30 × 치명타 확률",
+                                    "values": [
+                                        -22,
+                                        -24,
+                                        -26,
+                                        -28,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "44/48/52/56/60 × 치명타 확률",
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "제리가 짧은 거리를 돌진하며 맞닥트리는 지형을 모두 뛰어넘습니다. 지형을 뛰어넘으면 돌진 거리가 크게 늘어납니다. 5초 동안 집중 사격의 다음 사격이 적을 꿰뚫어, 두 번째 적부터는 80/85/90/95/100%의 피해를 입히며 처음 적중한 대상에게 22/24/26/28/30 (+30% 주문력) (+22/24/26/28/30 × 치명타 확률) (+30% 주문력 × 치명타 확률)의 마법 피해를 추가로 입힙니다.\n기본 공격으로 적을 맞히면 이 스킬의 재사용 대기시간이 1초 감소합니다. 치명타 적중 시 재사용 대기시간이 1.5초 감소합니다.",
+                    "markup": "제리가 짧은 거리를 돌진하며 맞닥트리는 지형을 모두 뛰어넘습니다. 지형을 뛰어넘으면 돌진 거리가 크게 늘어납니다. <number of=\"BuffDuration\">5</number>초 동안 <spellName>집중 사격</spellName>의 다음 사격이 적을 꿰뚫어, 두 번째 적부터는 <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number>의 피해를 입히며 처음 적중한 대상에게 <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+30% 주문력) (+22/24/26/28/30 × 치명타 확률) (+30% 주문력 × 치명타 확률)</number>의 마법 피해</magicDamage>를 추가로 입힙니다. <br><br>기본 공격으로 적을 맞히면 이 스킬의 재사용 대기시간이 <number of=\"CDReductionPerHit\">1</number>초 감소합니다. 치명타 적중 시 재사용 대기시간이 <number of=\"CritCDReductionPerHit\">1.5</number>초 감소합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "wallDetection",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZeriR",
+            "name": "번개 방출",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerir.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                75,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                800
+            ],
+            "summary": "제리가 전류를 방출하고 자신을 과충전해, 피해량과 이동 속도가 증가합니다. 제리가 적 챔피언을 맞힐 때마다 이동 속도 증가 효과가 중첩되고 지속시간이 회복됩니다. 과충전된 동안 집중 사격이 더욱 빠른 3연발 사격으로 바뀌며, 대상 주변 적에게 번개가 연쇄적으로 튑니다.",
+            "description": "제리가 전류를 방출해 근처 적에게 150/250/350 (+110% 주문력) (+60% 추가 공격력)의 마법 피해를 입힙니다. 적 챔피언에게 적중하면 제리가 5초 동안 공격 속도 30%와 이동 속도15%를 얻습니다. 기본 공격이나 스킬로 적 챔피언을 맞히면 스킬 지속시간이 증가하고 2.5초 동안 과충전 중첩이 1 쌓입니다. 치명타 적중 시 추가 중첩이 2 쌓입니다. 중첩 하나당 이동 속도가 1.5% 증가합니다.\n이 동안 집중 사격이 더욱 빠른 3연발 사격으로 바뀌어 대상 주변 적에게 추가 40% 공격력의 물리 피해를 연쇄적으로 입힙니다.",
+            "details": "공격 속도 증가 효과는 제리의 최대 공격 속도도 증가시킵니다. 연쇄 번개에는 치명타가 적용될 수 있지만 적중 시 효과는 적용하지 않습니다. 충전되지 않은 기본 공격은 이 스킬의 중첩을 쌓거나 지속시간을 초기화시키지 않습니다.\n스킬 지속시간은 기존 지속시간인 5초를 초과할 수 없습니다.",
+            "markup": "제리가 전류를 방출해 근처 적에게 <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% 주문력) (+60% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다. 적 챔피언에게 적중하면 제리가 <number of=\"RDuration\">5</number>초 동안 <attackSpeed>공격 속도 <number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number></attackSpeed>와 <speed>이동 속도<number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">15%</number></speed>를 얻습니다. 기본 공격이나 스킬로 적 챔피언을 맞히면 스킬 지속시간이 증가하고 <number of=\"MaxHyperchargeDuration\">2.5</number>초 동안 과충전 중첩이 1 쌓입니다. 치명타 적중 시 추가 중첩이 2 쌓입니다. 중첩 하나당 <speed>이동 속도가 <number of=\"MSPercent\" times=\"100\" unit=\"%\">1.5%</number></speed> 증가합니다.<br><br>이 동안 <spellName>집중 사격</spellName>이 더욱 빠른 3연발 사격으로 바뀌어 대상 주변 적에게 추가 <physicalDamage><number of=\"ChainPhysicalDamage\">40% 공격력</number>의 물리 피해</physicalDamage>를 연쇄적으로 입힙니다.<br><br>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "1.5%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "80/75/70"
+                }
+            ],
+            "values": {
+                "ActiveDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BaseASPercent": [
+                    0.3
+                ],
+                "BaseBonusMS": [
+                    0.15
+                ],
+                "BonusMagicDamage": [
+                    5,
+                    10,
+                    15
+                ],
+                "ChainADRatio": [
+                    0.4
+                ],
+                "DurationIncreasePerHit": [
+                    2.5
+                ],
+                "MSPercent": [
+                    0.015
+                ],
+                "MaxChainTargets": [
+                    5
+                ],
+                "MaxHyperchargeDuration": [
+                    2.5
+                ],
+                "MaxStacks": [
+                    100000
+                ],
+                "NovaRange": [
+                    825
+                ],
+                "RDuration": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StacksPerHit": [
+                    0
+                ]
+            },
+            "formulas": {
+                "ChainPhysicalDamage": {
+                    "text": "40% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% 공격력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalActiveDamage": {
+                    "text": "150/250/350 (+110% 주문력) (+60% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 주문력",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 추가 공격력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "5/10/15 (+15% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 주문력",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseBonusMS": [
+                            0.2
+                        ],
+                        "MSPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "제리가 전류를 방출해 근처 적에게 150/250/350 (+110% 주문력) (+60% 추가 공격력)의 마법 피해를 입힙니다. 적 챔피언에게 적중하면 제리가 5초 동안 공격 속도 30%와 이동 속도20%를 얻습니다. 기본 공격이나 스킬로 적 챔피언을 맞히면 스킬 지속시간이 증가하고 2.5초 동안 과충전 중첩이 1 쌓입니다. 치명타 적중 시 추가 중첩이 2 쌓입니다. 중첩 하나당 이동 속도가 2% 증가합니다.\n이 동안 집중 사격이 더욱 빠른 3연발 사격으로 바뀌어 대상 주변 적에게 추가 40% 공격력의 물리 피해를 연쇄적으로 입힙니다.",
+                    "markup": "제리가 전류를 방출해 근처 적에게 <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% 주문력) (+60% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다. 적 챔피언에게 적중하면 제리가 <number of=\"RDuration\">5</number>초 동안 <attackSpeed>공격 속도 <number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number></attackSpeed>와 <speed>이동 속도<number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">20%</number></speed>를 얻습니다. 기본 공격이나 스킬로 적 챔피언을 맞히면 스킬 지속시간이 증가하고 <number of=\"MaxHyperchargeDuration\">2.5</number>초 동안 과충전 중첩이 1 쌓입니다. 치명타 적중 시 추가 중첩이 2 쌓입니다. 중첩 하나당 <speed>이동 속도가 <number of=\"MSPercent\" times=\"100\" unit=\"%\">2%</number></speed> 증가합니다.<br><br>이 동안 <spellName>집중 사격</spellName>이 더욱 빠른 3연발 사격으로 바뀌어 대상 주변 적에게 추가 <physicalDamage><number of=\"ChainPhysicalDamage\">40% 공격력</number>의 물리 피해</physicalDamage>를 연쇄적으로 입힙니다.<br><br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3
+    },
+    "tags": [
+        "기동력",
+        "폭발적 피해"
+    ],
+    "since": "12.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02208
+        }
+    ],
+    "attack": {
+        "castTime": 0.237462
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

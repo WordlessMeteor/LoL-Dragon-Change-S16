@@ -1,0 +1,1557 @@
+{
+    "id": 166,
+    "alias": "Akshan",
+    "name": "アクシャン",
+    "title": "流浪の番人",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/166.png",
+    "resource": "マナ",
+    "stats": {
+        "armor": 26,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.4,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkshanPassive",
+            "name": "ダーティーファイト",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_p.png",
+            "ranks": 1,
+            "summary": "通常攻撃かスキルを3回使用するごとに追加ダメージを与え、対象がチャンピオンだった場合はシールドを獲得する。\n通常攻撃時に追加で通常攻撃を行う。ただし、その際のダメージは低下する。追加の通常攻撃をキャンセルすると、代わりに移動速度が増加する。",
+            "description": "通常攻撃後に追加射撃を行い、50% 攻撃力の物理ダメージを与える。追加射撃はキャンセルすることが可能で、その場合は代わりに移動速度が20–75 (レベル 1–18) (+20–75 (レベル 1–18) × 増加攻撃速度)増加する。この移動速度は1秒かけて元に戻る。\n通常攻撃かスキルが3回命中するたびに15/40/80/150 (レベル 1/6/11/16) (+60% 魔力)の魔法ダメージを追加で与える。対象がチャンピオンの場合は2秒間、耐久値40–280 (レベル 1–18) (+35% 増加攻撃力)のシールドも獲得する(クールダウン16/12/8/4 (レベル 1/6/11/16)秒)。",
+            "details": "2回目の通常攻撃は100%の効果でクリティカル判定を持つ。\n2回目の通常攻撃はミニオンに対して100%のダメージを与える。\n追加射撃のキャンセルによる移動速度は攻撃速度の100%分増加する。",
+            "markup": "通常攻撃後に追加射撃を行い、<physicalDamage><number of=\"SecondAutoDamage\">50% 攻撃力</number>の物理ダメージ</physicalDamage>を与える。追加射撃はキャンセルすることが可能で、その場合は代わりに<speed>移動速度が<number of=\"ASModdedMS\">20–75 (レベル 1–18) (+20–75 (レベル 1–18) × 増加攻撃速度)</number></speed>増加する。この移動速度は<number of=\"HasteDuration\">1</number>秒かけて元に戻る。<br><br>通常攻撃かスキルが3回命中するたびに<magicDamage><number of=\"PassiveProcDamage\">15/40/80/150 (レベル 1/6/11/16) (+60% 魔力)</number>の魔法ダメージ</magicDamage>を追加で与える。対象がチャンピオンの場合は<number of=\"ShieldDuration\">2</number>秒間、<shield>耐久値<number of=\"TotalShieldAmount\">40–280 (レベル 1–18) (+35% 増加攻撃力)</number>のシールド</shield>も獲得する(クールダウン<number of=\"PassiveCooldown\">16/12/8/4 (レベル 1/6/11/16)</number>秒)。<br><br>",
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "DebuffDuration": [
+                    4.5
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "SecondAutoADRatio": [
+                    0.5
+                ],
+                "SecondAutoCritRatio": [
+                    1
+                ],
+                "SecondAutoFlexedAttackRange": [
+                    200
+                ],
+                "ShieldBADRatio": [
+                    0.35
+                ],
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ASModdedMS": {
+                    "text": "20–75 (レベル 1–18) (+20–75 (レベル 1–18) × 増加攻撃速度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "20–75 (レベル 1–18) × 増加攻撃速度",
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "MS": {
+                    "text": "20–75 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "16/12/8/4 (レベル 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveProcDamage": {
+                    "text": "15/40/80/150 (レベル 1/6/11/16) (+60% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                80,
+                                80,
+                                80,
+                                80,
+                                80,
+                                150,
+                                150,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SecondAutoDamage": {
+                    "text": "50% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% 攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldAmount": {
+                    "text": "40–280 (レベル 1–18) (+35% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50.1647,
+                                60.8235,
+                                71.9765,
+                                83.6235,
+                                95.7647,
+                                108.4,
+                                121.529,
+                                135.153,
+                                149.271,
+                                163.882,
+                                178.988,
+                                194.588,
+                                210.682,
+                                227.271,
+                                244.353,
+                                261.929,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% 増加攻撃力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{82593567}": {
+                    "text": "100% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AkshanPassiveAttack",
+                    "speed": 5000,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AkshanQ",
+            "name": "報復のブーメラン",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 マナ",
+            "range": [
+                850
+            ],
+            "summary": "ブーメランを投げる。ブーメランは往路と復路でダメージを与え、敵に命中するたびに射程が増加する。",
+            "description": "ブーメランを投げ、45/75/105/135/165 (+70% 増加攻撃力)の物理ダメージを与える。ブーメランは敵に命中するたびに射程が増加する。\nチャンピオンに命中すると、自身の移動速度が20% (+5% / 100 魔力)増加する。この移動速度は1秒かけて元に戻る。",
+            "details": "チャンピオン以外には40/50/60/70/80%のダメージを与える。命中した敵は少しの間可視化される。",
+            "markup": "ブーメランを投げ、<physicalDamage><number of=\"FinalDamage\">45/75/105/135/165 (+70% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。ブーメランは敵に命中するたびに射程が増加する。<br><br>チャンピオンに命中すると、自身の<speed>移動速度が<number of=\"TotalHaste\" times=\"100\" unit=\"%\">20% (+5% / 100 魔力)</number></speed>増加する。この移動速度は<number of=\"HasteDuration\">1</number>秒かけて元に戻る。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "ミニオンダメージ%",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "ExtensionDistance": [
+                    500
+                ],
+                "HasteAPRatio": [
+                    0.0005
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "HasteValue": [
+                    0.2
+                ],
+                "RevealDuration": [
+                    1
+                ],
+                "SecondaryTargetDamage": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "45/75/105/135/165 (+70% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% 増加攻撃力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHaste": {
+                    "text": "20% (+5% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 魔力",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            55,
+                            95,
+                            135,
+                            175,
+                            215
+                        ],
+                        "HasteValue": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "55/95/135/175/215 (+90% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        135,
+                                        175,
+                                        215
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 増加攻撃力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHaste": {
+                            "text": "40% (+5% / 100 魔力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 魔力",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ブーメランを投げ、55/95/135/175/215 (+90% 増加攻撃力)の物理ダメージを与える。ブーメランは敵に命中するたびに射程が増加する。\nチャンピオンに命中すると、自身の移動速度が40% (+5% / 100 魔力)増加する。この移動速度は1秒かけて元に戻る。",
+                    "markup": "ブーメランを投げ、<physicalDamage><number of=\"FinalDamage\">55/95/135/175/215 (+90% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。ブーメランは敵に命中するたびに射程が増加する。<br><br>チャンピオンに命中すると、自身の<speed>移動速度が<number of=\"TotalHaste\" times=\"100\" unit=\"%\">40% (+5% / 100 魔力)</number></speed>増加する。この移動速度は<number of=\"HasteDuration\">1</number>秒かけて元に戻る。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkshanQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanQMissileReturn",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkshanW",
+            "name": "義賊の流儀",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                14,
+                10,
+                6,
+                2
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 マナ",
+            "range": [
+                5500
+            ],
+            "summary": "自動効果で味方チャンピオンを倒した敵チャンピオンを「悪党」としてマークする。自分が「悪党」をキルすると、その「悪党」にキルされていた味方が復活し、追加ゴールドを獲得する。その際、すべてのマークが除去される。\n発動するとカモフラージュ状態になり、「悪党」に向かっている間は移動速度とマナ自動回復が増加する。茂みの外に出るか地形から離れると、カモフラージュ状態がすぐに解除される。",
+            "description": "自動効果: 味方をキルした敵チャンピオンを60秒間悪党としてマークする。アクシャンがダメージを与えた悪党が3秒以内に倒されると、アクシャンは100ゴールドを獲得し、その敵に倒された味方を蘇生する。その際、他のすべての敵から悪党のマークが解除される。\n発動効果: 2秒間カモフラージュ状態になる。自身が壁または茂みの近くにいる場合は、この効果が無限に続く。この方法でカモフラージュ中は、悪党に向かって移動する際に移動速度が80/90/100/110/120増加し、12%の減少マナ自動回復を獲得する。",
+            "details": "カモフラージュ状態のユニットは敵チャンピオンが検出範囲内に入ってこない限り可視化されない。\n発動中は悪党に向かう通り道が見える。\n自分が生存していなければ悪党を倒したことにならない。\n合計獲得ゴールド: @f2@",
+            "markup": "<spellPassive>自動効果</spellPassive>: 味方をキルした敵チャンピオンを<number of=\"VengeanceDuration\">60</number>秒間<keywordMajor>悪党</keywordMajor>としてマークする。アクシャンがダメージを与えた<keywordMajor>悪党</keywordMajor>が<number of=\"RecentlyDamagedWindow\">3</number>秒以内に倒されると、アクシャンは<number of=\"GoldReward\">100</number>ゴールドを獲得し、その敵に倒された味方を蘇生する。その際、他のすべての敵から<keywordMajor>悪党</keywordMajor>のマークが解除される。<br><br><spellActive>発動効果</spellActive>: <number of=\"WallGracePeriod\">2</number>秒間<keywordStealth>カモフラージュ</keywordStealth>状態になる。自身が壁または茂みの近くにいる場合は、この効果が無限に続く。この方法で<keywordStealth>カモフラージュ</keywordStealth>中は、<keywordMajor>悪党</keywordMajor>に向かって移動する際に<speed>移動速度が<number of=\"MSValue\">80/90/100/110/120</number></speed>増加し、<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number>の減少マナ自動回復</scaleMana>を獲得する。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "18/14/10/6/2"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/30/20/10/0"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "DeathTimer": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldReward": [
+                    100
+                ],
+                "MSValue": [
+                    80,
+                    90,
+                    100,
+                    110,
+                    120
+                ],
+                "MissingManaRegen": [
+                    0.12
+                ],
+                "PassiveSecondAutoRatio": [
+                    0.46,
+                    0.52,
+                    0.58,
+                    0.64,
+                    0.7
+                ],
+                "PassiveWallRange": [
+                    175
+                ],
+                "RecentlyDamagedWindow": [
+                    3
+                ],
+                "ReviveHealthPercent": [
+                    1
+                ],
+                "ShredValue": [
+                    15,
+                    17.5,
+                    20,
+                    22.5,
+                    25
+                ],
+                "StealthDetectionRange": [
+                    800
+                ],
+                "VFXTrailSpeed": [
+                    3
+                ],
+                "VengeanceDuration": [
+                    60
+                ],
+                "WallGracePeriod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "SecondAutoDamage": {
+                    "text": "46/52/58/64/70% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "46/52/58/64/70% 攻撃力",
+                            "values": [
+                                0.46,
+                                0.52,
+                                0.58,
+                                0.64,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "自動効果: 味方をキルした敵チャンピオンを10秒間悪党としてマークする。アクシャンがダメージを与えた悪党が3秒以内に倒されると、アクシャンは100ゴールドを獲得し、その敵に倒された味方を蘇生する。その際、他のすべての敵から悪党のマークが解除される。\n発動効果: 2秒間カモフラージュ状態になる。自身が壁または茂みの近くにいる場合は、この効果が無限に続く。この方法でカモフラージュ中は、悪党に向かって移動する際に移動速度が80/90/100/110/120増加し、12%の減少マナ自動回復を獲得する。",
+                    "markup": "<spellPassive>自動効果</spellPassive>: 味方をキルした敵チャンピオンを<number of=\"VengeanceDuration\">10</number>秒間<keywordMajor>悪党</keywordMajor>としてマークする。アクシャンがダメージを与えた<keywordMajor>悪党</keywordMajor>が<number of=\"RecentlyDamagedWindow\">3</number>秒以内に倒されると、アクシャンは<number of=\"GoldReward\">100</number>ゴールドを獲得し、その敵に倒された味方を蘇生する。その際、他のすべての敵から<keywordMajor>悪党</keywordMajor>のマークが解除される。<br><br><spellActive>発動効果</spellActive>: <number of=\"WallGracePeriod\">2</number>秒間<keywordStealth>カモフラージュ</keywordStealth>状態になる。自身が壁または茂みの近くにいる場合は、この効果が無限に続く。この方法で<keywordStealth>カモフラージュ</keywordStealth>中は、<keywordMajor>悪党</keywordMajor>に向かって移動する際に<speed>移動速度が<number of=\"MSValue\">80/90/100/110/120</number></speed>増加し、<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number>の減少マナ自動回復</scaleMana>を獲得する。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ],
+                        "GoldReward": [
+                            200
+                        ],
+                        "ReviveHealthPercent": [
+                            0.6
+                        ],
+                        "StealthDetectionRange": [
+                            600
+                        ]
+                    },
+                    "description": "自動効果: 味方をキルした敵チャンピオンを60秒間悪党としてマークする。アクシャンがダメージを与えた悪党が3秒以内に倒されると、アクシャンとパートナーは200ゴールドを獲得する。その際、他のすべての敵から悪党のマークが解除される。\n発動効果: 2秒間カモフラージュ状態になる。自身が壁または茂みの近くにいる場合は、この効果が無限に続く。この方法でカモフラージュ中は、悪党に向かって移動する際に移動速度が80/90/100/110/120増加し、12%の減少マナ自動回復を獲得する。",
+                    "markup": "<spellPassive>自動効果</spellPassive>: 味方をキルした敵チャンピオンを<number of=\"VengeanceDuration\">60</number>秒間<keywordMajor>悪党</keywordMajor>としてマークする。アクシャンがダメージを与えた<keywordMajor>悪党</keywordMajor>が<number of=\"RecentlyDamagedWindow\">3</number>秒以内に倒されると、アクシャンとパートナーは<number of=\"GoldReward\">200</number>ゴールドを獲得する。その際、他のすべての敵から<keywordMajor>悪党</keywordMajor>のマークが解除される。<br><br><spellActive>発動効果</spellActive>: <number of=\"WallGracePeriod\">2</number>秒間<keywordStealth>カモフラージュ</keywordStealth>状態になる。自身が壁または茂みの近くにいる場合は、この効果が無限に続く。この方法で<keywordStealth>カモフラージュ</keywordStealth>中は、<keywordMajor>悪党</keywordMajor>に向かって移動する際に<speed>移動速度が<number of=\"MSValue\">80/90/100/110/120</number></speed>増加し、<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number>の減少マナ自動回復</scaleMana>を獲得する。"
+                },
+                "KIWI": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "自動効果: 味方をキルした敵チャンピオンを10秒間悪党としてマークする。アクシャンがダメージを与えた悪党が3秒以内に倒されると、アクシャンは100ゴールドを獲得し、その敵に倒された味方を蘇生する。その際、他のすべての敵から悪党のマークが解除される。\n発動効果: 2秒間カモフラージュ状態になる。自身が壁または茂みの近くにいる場合は、この効果が無限に続く。この方法でカモフラージュ中は、悪党に向かって移動する際に移動速度が80/90/100/110/120増加し、12%の減少マナ自動回復を獲得する。",
+                    "markup": "<spellPassive>自動効果</spellPassive>: 味方をキルした敵チャンピオンを<number of=\"VengeanceDuration\">10</number>秒間<keywordMajor>悪党</keywordMajor>としてマークする。アクシャンがダメージを与えた<keywordMajor>悪党</keywordMajor>が<number of=\"RecentlyDamagedWindow\">3</number>秒以内に倒されると、アクシャンは<number of=\"GoldReward\">100</number>ゴールドを獲得し、その敵に倒された味方を蘇生する。その際、他のすべての敵から<keywordMajor>悪党</keywordMajor>のマークが解除される。<br><br><spellActive>発動効果</spellActive>: <number of=\"WallGracePeriod\">2</number>秒間<keywordStealth>カモフラージュ</keywordStealth>状態になる。自身が壁または茂みの近くにいる場合は、この効果が無限に続く。この方法で<keywordStealth>カモフラージュ</keywordStealth>中は、<keywordMajor>悪党</keywordMajor>に向かって移動する際に<speed>移動速度が<number of=\"MSValue\">80/90/100/110/120</number></speed>増加し、<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number>の減少マナ自動回復</scaleMana>を獲得する。"
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.5,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5500
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AkshanE",
+            "name": "ヒーロースイング",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 マナ",
+            "range": [
+                800
+            ],
+            "summary": "地形に向けてグラップルフックを発射し、その周囲をスイングしながら最も近い敵に繰り返し射撃を行う。チャンピオンか地形に衝突すると、その時点で飛び降りる。自ら早めに飛び降りることもできる。",
+            "description": "発動1回目: グラップルフックを発射し、最初に命中した地形に突き刺す。\n発動2回目: 地形の周囲をスイングし、最も近い敵を連続で攻撃して、1発ごとに12/21/30/39/48 (+25% 攻撃力) (+3.6/6.3/9/11.7/14.4 × 増加攻撃速度) (+7.5% 攻撃力 × 増加攻撃速度)の物理ダメージを与える。\n発動3回目: ロープから飛び降りて最後の一撃を放つ。\n敵チャンピオンか地形に衝突した場合は、スイングが早めに終了する。\nチャンピオンからキルまたはアシストを奪うと、このスキルのクールダウンが解消される。",
+            "details": "ダーティーファイトでマークしたチャンピオンを優先して射撃する。\nダメージは増加攻撃速度の30%増加する。\n通常攻撃は、通常攻撃時効果および通常攻撃開始時効果を30%の効果で付与する。\n通常攻撃はクリティカル判定を持ち、クリティカル時に18/31.5/45/58.5/72 (+37.5% 攻撃力) (+5.4/9.45/13.5/17.55/21.6 × 増加攻撃速度) (+11.25% 攻撃力 × 増加攻撃速度)の物理ダメージを与える。",
+            "markup": "<spellActive>発動1回目:</spellActive> グラップルフックを発射し、最初に命中した地形に突き刺す。<br><br><spellActive>発動2回目:</spellActive> 地形の周囲をスイングし、最も近い敵を連続で攻撃して、1発ごとに<physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+25% 攻撃力) (+3.6/6.3/9/11.7/14.4 × 増加攻撃速度) (+7.5% 攻撃力 × 増加攻撃速度)</number>の物理ダメージ</physicalDamage>を与える。<br><br><spellActive>発動3回目:</spellActive> ロープから飛び降りて最後の一撃を放つ。<br><br>敵チャンピオンか地形に衝突した場合は、スイングが早めに終了する。<br><br>チャンピオンからキルまたはアシストを奪うと、このスキルのクールダウンが解消される。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "12/21/30/39/48"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "AnchorLifetime": [
+                    3
+                ],
+                "AttackFrequency": [
+                    0.2
+                ],
+                "AttackSpeedCoefficient": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    12,
+                    21,
+                    30,
+                    39,
+                    48
+                ],
+                "CritDamageMod": [
+                    0.5
+                ],
+                "DistanceShiftTowardsWall": [
+                    175
+                ],
+                "E3LockoutDuration": [
+                    0.5
+                ],
+                "EdgeToEdgeCollisionRadius": [
+                    50
+                ],
+                "MinJumpbackDistance": [
+                    250
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "ResetCooldownToSet": [
+                    0.5
+                ],
+                "SpinDuration": [
+                    25000
+                ],
+                "TimeToCastE2": [
+                    2
+                ]
+            },
+            "formulas": {
+                "CriticalCalc": {
+                    "text": "18/31.5/45/58.5/72 (+37.5% 攻撃力) (+5.4/9.45/13.5/17.55/21.6 × 増加攻撃速度) (+11.25% 攻撃力 × 増加攻撃速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12.5% 攻撃力",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "3.75% 攻撃力 × 増加攻撃速度",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed*crit damage",
+                            "text": "7.5% 攻撃力 × 増加攻撃速度",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "25% 攻撃力",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.8/3.15/4.5/5.85/7.2 × 増加攻撃速度",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed*crit damage",
+                            "text": "3.6/6.3/9/11.7/14.4 × 増加攻撃速度",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "12/21/30/39/48",
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        }
+                    ]
+                },
+                "DamageToDeal": {
+                    "text": "12/21/30/39/48 (+25% 攻撃力) (+3.6/6.3/9/11.7/14.4 × 増加攻撃速度) (+7.5% 攻撃力 × 増加攻撃速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                21,
+                                30,
+                                39,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% 攻撃力",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "7.5% 攻撃力 × 増加攻撃速度",
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "3.6/6.3/9/11.7/14.4 × 増加攻撃速度",
+                            "values": [
+                                3.6,
+                                6.3,
+                                9,
+                                11.7,
+                                14.4
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.225
+                        ],
+                        "EdgeToEdgeCollisionRadius": [
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalCalc": {
+                            "text": "18/31.5/45/58.5/72 (+33.75% 攻撃力) (+5.4/9.45/13.5/17.55/21.6 × 増加攻撃速度) (+10.13% 攻撃力 × 増加攻撃速度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "11.25% 攻撃力",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "3.38% 攻撃力 × 増加攻撃速度",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed*crit damage",
+                                    "text": "6.75% 攻撃力 × 増加攻撃速度",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "22.5% 攻撃力",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "1.8/3.15/4.5/5.85/7.2 × 増加攻撃速度",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed*crit damage",
+                                    "text": "3.6/6.3/9/11.7/14.4 × 増加攻撃速度",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "12/21/30/39/48",
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamageToDeal": {
+                            "text": "12/21/30/39/48 (+22.5% 攻撃力) (+3.6/6.3/9/11.7/14.4 × 増加攻撃速度) (+6.75% 攻撃力 × 増加攻撃速度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        21,
+                                        30,
+                                        39,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "22.5% 攻撃力",
+                                    "values": [
+                                        0.225
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "6.75% 攻撃力 × 増加攻撃速度",
+                                    "values": [
+                                        0.0675
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "3.6/6.3/9/11.7/14.4 × 増加攻撃速度",
+                                    "values": [
+                                        3.6,
+                                        6.3,
+                                        9,
+                                        11.7,
+                                        14.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "発動1回目: グラップルフックを発射し、最初に命中した地形に突き刺す。\n発動2回目: 地形の周囲をスイングし、最も近い敵を連続で攻撃して、1発ごとに12/21/30/39/48 (+22.5% 攻撃力) (+3.6/6.3/9/11.7/14.4 × 増加攻撃速度) (+6.75% 攻撃力 × 増加攻撃速度)の物理ダメージを与える。\n発動3回目: ロープから飛び降りて最後の一撃を放つ。\n敵チャンピオンか地形に衝突した場合は、スイングが早めに終了する。\nチャンピオンからキルまたはアシストを奪うと、このスキルのクールダウンが解消される。",
+                    "markup": "<spellActive>発動1回目:</spellActive> グラップルフックを発射し、最初に命中した地形に突き刺す。<br><br><spellActive>発動2回目:</spellActive> 地形の周囲をスイングし、最も近い敵を連続で攻撃して、1発ごとに<physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+22.5% 攻撃力) (+3.6/6.3/9/11.7/14.4 × 増加攻撃速度) (+6.75% 攻撃力 × 増加攻撃速度)</number>の物理ダメージ</physicalDamage>を与える。<br><br><spellActive>発動3回目:</spellActive> ロープから飛び降りて最後の一撃を放つ。<br><br>敵チャンピオンか地形に衝突した場合は、スイングが早めに終了する。<br><br>チャンピオンからキルまたはアシストを奪うと、このスキルのクールダウンが解消される。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AkshanEAttack",
+                    "speed": 3000,
+                    "width": 60,
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "AkshanEMissile",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalCounterClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "AkshanR",
+            "name": "当然の報い",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                2500
+            ],
+            "summary": "敵チャンピオンをロックオンして弾丸のチャージを開始する。チャージ終了時にすべての弾丸を発射し、最初に命中したチャンピオン、ミニオン、または建造物に減少体力に応じたダメージを与える。",
+            "description": "チャンピオンをロックオンして、最大2.5秒間銃をオーバーチャージし、最大5/6/7発の弾を溜める。\n再発動: チャージした弾を発射し、最初に命中した敵または建造物に、1発あたり最小25/35/45 (+15% 攻撃力) (+7.5/10.5/13.5 × クリティカル率) (+4.5% 攻撃力 × クリティカル率)の物理ダメージを与える。このダメージは減少体力に応じて最大75/105/135 (+45% 攻撃力) (+22.5/31.5/40.5 × クリティカル率) (+13.5% 攻撃力 × クリティカル率)の物理ダメージまで増加する。",
+            "details": "弾はミニオンにとどめを刺し、通常攻撃時効果および通常攻撃開始時効果を30%の効果で付与し、ライフスティールを最大効果で適用する。\n弾のダメージはクリティカル率とクリティカルダメージに応じて、30%の効果で増加する。",
+            "markup": "チャンピオンをロックオンして、最大<number of=\"ChannelDuration\">2.5</number>秒間銃をオーバーチャージし、最大<number of=\"NumberOfBullets\">5/6/7</number>発の弾を溜める。<br><br><recast>再発動:</recast> チャージした弾を発射し、最初に命中した敵または建造物に、1発あたり最小<physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+15% 攻撃力) (+7.5/10.5/13.5 × クリティカル率) (+4.5% 攻撃力 × クリティカル率)</number>の物理ダメージ</physicalDamage>を与える。このダメージは減少体力に応じて最大<physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+45% 攻撃力) (+22.5/31.5/40.5 × クリティカル率) (+13.5% 攻撃力 × クリティカル率)</number>の物理ダメージ</physicalDamage>まで増加する。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "最大弾数",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "25/35/45"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "BonusDamage": [
+                    25,
+                    35,
+                    45
+                ],
+                "CastTimePerBullet": [
+                    0.15
+                ],
+                "ChannelDuration": [
+                    2.5
+                ],
+                "CritDamageMod": [
+                    0.3
+                ],
+                "GraceCooldown": [
+                    5
+                ],
+                "MaxIncrease": [
+                    3
+                ],
+                "MinimumChannelDuration": [
+                    0.5
+                ],
+                "NumberOfBullets": [
+                    5,
+                    6,
+                    7
+                ],
+                "OnHitRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "DamagePerBulletWithCrit": {
+                    "text": "25/35/45 (+15% 攻撃力) (+7.5/10.5/13.5 × クリティカル率) (+4.5% 攻撃力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% 攻撃力",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-4.5% 攻撃力 × クリティカル率",
+                            "values": [
+                                -0.045
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "9% 攻撃力 × クリティカル率",
+                            "values": [
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-7.5/-10.5/-13.5 × クリティカル率",
+                            "values": [
+                                -7.5,
+                                -10.5,
+                                -13.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "15/21/27 × クリティカル率",
+                            "values": [
+                                7.5,
+                                10.5,
+                                13.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerBullet": {
+                    "text": "75/105/135 (+45% 攻撃力) (+22.5/31.5/40.5 × クリティカル率) (+13.5% 攻撃力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "45% 攻撃力",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-13.5% 攻撃力 × クリティカル率",
+                            "values": [
+                                -0.135
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "27% 攻撃力 × クリティカル率",
+                            "values": [
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22.5/-31.5/-40.5 × クリティカル率",
+                            "values": [
+                                -22.5,
+                                -31.5,
+                                -40.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "45/63/81 × クリティカル率",
+                            "values": [
+                                22.5,
+                                31.5,
+                                40.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerBulletWithCrit": {
+                            "text": "25/35/45 (+20% 攻撃力) (+7.5/10.5/13.5 × クリティカル率) (+6% 攻撃力 × クリティカル率)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "20% 攻撃力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-6% 攻撃力 × クリティカル率",
+                                    "values": [
+                                        -0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "12% 攻撃力 × クリティカル率",
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-7.5/-10.5/-13.5 × クリティカル率",
+                                    "values": [
+                                        -7.5,
+                                        -10.5,
+                                        -13.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "15/21/27 × クリティカル率",
+                                    "values": [
+                                        7.5,
+                                        10.5,
+                                        13.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamagePerBullet": {
+                            "text": "75/105/135 (+60% 攻撃力) (+22.5/31.5/40.5 × クリティカル率) (+18% 攻撃力 × クリティカル率)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "60% 攻撃力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-18% 攻撃力 × クリティカル率",
+                                    "values": [
+                                        -0.18
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "36% 攻撃力 × クリティカル率",
+                                    "values": [
+                                        0.18
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22.5/-31.5/-40.5 × クリティカル率",
+                                    "values": [
+                                        -22.5,
+                                        -31.5,
+                                        -40.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "45/63/81 × クリティカル率",
+                                    "values": [
+                                        22.5,
+                                        31.5,
+                                        40.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "チャンピオンをロックオンして、最大2.5秒間銃をオーバーチャージし、最大5/6/7発の弾を溜める。\n再発動: チャージした弾を発射し、最初に命中した敵または建造物に、1発あたり最小25/35/45 (+20% 攻撃力) (+7.5/10.5/13.5 × クリティカル率) (+6% 攻撃力 × クリティカル率)の物理ダメージを与える。このダメージは減少体力に応じて最大75/105/135 (+60% 攻撃力) (+22.5/31.5/40.5 × クリティカル率) (+18% 攻撃力 × クリティカル率)の物理ダメージまで増加する。",
+                    "markup": "チャンピオンをロックオンして、最大<number of=\"ChannelDuration\">2.5</number>秒間銃をオーバーチャージし、最大<number of=\"NumberOfBullets\">5/6/7</number>発の弾を溜める。<br><br><recast>再発動:</recast> チャージした弾を発射し、最初に命中した敵または建造物に、1発あたり最小<physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+20% 攻撃力) (+7.5/10.5/13.5 × クリティカル率) (+6% 攻撃力 × クリティカル率)</number>の物理ダメージ</physicalDamage>を与える。このダメージは減少体力に応じて最大<physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+60% 攻撃力) (+22.5/31.5/40.5 × クリティカル率) (+18% 攻撃力 × クリティカル率)</number>の物理ダメージ</physicalDamage>まで増加する。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.5
+            ],
+            "missiles": [
+                {
+                    "spell": "AkshanRAmmo",
+                    "movement": "circle",
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanRMissile",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "機動性",
+        "ステルス"
+    ],
+    "since": "11.15",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01052
+        }
+    ],
+    "attack": {
+        "castTime": 0.20898642,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkshanBasicAttack",
+            "castTime": 0.2,
+            "totalTime": 1.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "AkshanCritAttack",
+            "spellSpeed": 20,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack2",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack3",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

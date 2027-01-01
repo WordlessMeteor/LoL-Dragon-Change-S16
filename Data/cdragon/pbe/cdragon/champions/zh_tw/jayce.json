@@ -1,0 +1,1034 @@
+{
+    "id": 126,
+    "alias": "Jayce",
+    "name": "杰西",
+    "title": "明日守護者",
+    "roles": [
+        "fighter",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/126.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 200,
+        "armor": 22,
+        "armorPerLevel": 5,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 4.25,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JaycePassive",
+            "name": "海克斯電容器",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycep_melee.png",
+            "ranks": 1,
+            "summary": "每當杰西切換武器時，他會獲得短暫的跑速加成。",
+            "description": "杰西從 1 等開始就可以使用水星加農 / 水星戰錘來切換近戰和遠程武器。切換武器的同時也會切換他的所有技能，並為他提供持續 0.75 秒的 30 跑速。",
+            "markup": "杰西從 1 等開始就可以使用<spellName>水星加農 / 水星戰錘</spellName>來切換近戰和遠程武器。切換武器的同時也會切換他的所有技能，並為他提供持續 <number of=\"MovementSpeedDuration\">0.75</number> 秒的 <speed><number of=\"FlatMovementSpeed\">30</number> 跑速</speed>。",
+            "values": {
+                "FlatMovementSpeed": [
+                    30
+                ],
+                "MovementSpeedDuration": [
+                    0.75
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "JaycePassiveRangedAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        485.6
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JayceToTheSkies",
+            "name": "浩瀚無垠／電磁脈衝",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                600
+            ],
+            "summary": "戰鎚型態：跳至指定區域，對該區域的敵人造成物理傷害與緩速效果。\n加農型態：擊發一枚電球，在接觸敵人或是抵達擊發終點時會產生爆炸，對所有擊中敵人造成物理傷害。",
+            "description": "水星戰錘：杰西跳向一名敵人，對周圍的敵人造成 60/110/160/210/260/310 (+135% 額外物理攻擊) 物理傷害和持續 2 秒的 35/40/45/50/55/60% 緩速效果。",
+            "details": "對野怪造成10額外傷害。",
+            "markup": "<keywordMajor>水星戰錘：</keywordMajor>杰西跳向一名敵人，對周圍的敵人造成 <physicalDamage><number of=\"Damage\">60/110/160/210/260/310 (+135% 額外物理攻擊)</number> 物理傷害</physicalDamage>和持續 <number of=\"SlowDuration\">2</number> 秒的 <number of=\"Slow\" times=\"-100\" unit=\"%\">35/40/45/50/55/60%</number> <status>緩速</status>效果。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/110/160/210/260/310"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/14/12/10/8/6"
+                },
+                {
+                    "name": "緩速",
+                    "text": "35/40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "MonsterBonusDamage": [
+                    10
+                ],
+                "Slow": [
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/110/160/210/260/310 (+135% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% 額外物理攻擊",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "JayceShockBlast",
+                    "name": "電磁脈衝",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        8
+                    ],
+                    "cost": [
+                        55,
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "55/60/65/70/75/80 魔力",
+                    "range": [
+                        1050
+                    ],
+                    "summary": "擊發一枚電球，在接觸敵人或是抵達擊發終點時會產生爆炸，對範圍內所有敵人造成物理傷害。",
+                    "description": "水星加農：杰西發射一枚電球，對命中的第一個敵人及其周圍的所有敵人造成 80/121/162/203/244/285 (+130% 額外物理攻擊) 物理傷害。如果球體穿過中子加速裝置則會提升距離和速度，並使傷害提升為 112/169.4/226.8/284.2/341.6/399 (+182% 額外物理攻擊)。",
+                    "details": "對野怪造成10額外傷害。",
+                    "markup": "<keywordMajor>水星加農</keywordMajor>：杰西發射一枚電球，對命中的第一個敵人及其周圍的所有敵人造成 <physicalDamage><number of=\"Damage\">80/121/162/203/244/285 (+130% 額外物理攻擊)</number> 物理傷害</physicalDamage>。如果球體穿過<spellName>中子加速裝置</spellName>則會提升距離和速度，並使傷害提升為 <physicalDamage><number of=\"EmpoweredDamage\">112/169.4/226.8/284.2/341.6/399 (+182% 額外物理攻擊)</number></physicalDamage>。",
+                    "levelUp": [
+                        {
+                            "name": "傷害",
+                            "text": "80/121/162/203/244/285"
+                        },
+                        {
+                            "name": "魔力消耗",
+                            "text": "55/60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ADRatio": [
+                            1.3
+                        ],
+                        "BaseDamage": [
+                            80,
+                            121,
+                            162,
+                            203,
+                            244,
+                            285
+                        ],
+                        "EmpowerMultiplier": [
+                            1.4
+                        ],
+                        "MonsterBonusDamage": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "80/121/162/203/244/285 (+130% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        121,
+                                        162,
+                                        203,
+                                        244,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "130% 額外物理攻擊",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "EmpoweredDamage": {
+                            "text": "112/169.4/226.8/284.2/341.6/399 (+182% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        112,
+                                        169.4,
+                                        226.8,
+                                        284.2,
+                                        341.6,
+                                        399
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "182% 額外物理攻擊",
+                                    "values": [
+                                        1.82
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.2143,
+                    "missiles": [
+                        {
+                            "spell": "JayceShockBlastMis",
+                            "speed": 1450,
+                            "width": 70,
+                            "castRange": [
+                                1300
+                            ]
+                        },
+                        {
+                            "spell": "JayceShockBlastWallMis",
+                            "speed": 2350,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        1050
+                    ],
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JayceStaticField",
+            "name": "離子領域／超頻導體",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                285
+            ],
+            "summary": "戰鎚型態：被動 ─ 每一下普攻都可以回復魔力。主動 ─ 創造一個閃電力場，對周圍敵人造成傷害，持續數秒。\n加農型態：激發潛藏的力量，大幅提高接下來數次普攻的攻速。",
+            "description": "水星戰錘─被動：杰西的戰錘攻擊會提供 15/17/19/21/23/25 魔力。\n水星戰錘─主動：杰西建立雷電力場，在 4 秒內持續造成共 140/200/260/320/380/440 (+100% 魔法攻擊) 魔法傷害。",
+            "details": "水星加農：杰西超載充能他的加農炮，使他接下來 3 次攻擊獲得最大 攻擊速度。這些攻擊造成 70/78/86/94/102/110% 物理攻擊 物理傷害。",
+            "markup": "<keywordMajor>水星戰錘─被動：</keywordMajor>杰西的<keywordMajor>戰錘</keywordMajor>攻擊會提供 <scaleMana><number of=\"ManaGain\">15/17/19/21/23/25</number> 魔力</scaleMana>。<br><br><keywordMajor>水星戰錘─主動：</keywordMajor>杰西建立雷電力場，在 <number of=\"Duration\">4</number> 秒內持續造成共 <magicDamage><number of=\"Damage\">140/200/260/320/380/440 (+100% 魔法攻擊)</number> 魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "140/200/260/320/380/440"
+                },
+                {
+                    "name": "魔力回復",
+                    "text": "15/17/19/21/23/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    140,
+                    200,
+                    260,
+                    320,
+                    380,
+                    440
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaGain": [
+                    15,
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "140/200/260/320/380/440 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                200,
+                                260,
+                                320,
+                                380,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "JayceHyperCharge",
+                    "name": "超頻導體",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        13,
+                        11.4,
+                        9.8,
+                        8.2,
+                        6.6,
+                        5
+                    ],
+                    "cost": [
+                        40
+                    ],
+                    "costText": "40 魔力",
+                    "range": [
+                        50000
+                    ],
+                    "summary": "能量激發！接下來的數次攻擊將大幅提高攻擊速度。",
+                    "description": "水星加農：杰西超載充能他的加農炮，使他接下來 3 次攻擊獲得最大 攻擊速度。這些攻擊造成 70/78/86/94/102/110% 物理攻擊 物理傷害。",
+                    "details": "水星戰錘─被動：杰西的戰錘攻擊會提供 15/17/19/21/23/25 魔力。\n水星戰錘─主動：杰西建立雷電力場，在 4 秒內持續造成共 140/200/260/320/380/440 (+100% 魔法攻擊) 魔法傷害。",
+                    "markup": "<keywordMajor>水星加農：</keywordMajor>杰西超載充能他的加農炮，使他接下來 <number of=\"NumAttacks\">3</number> 次攻擊獲得最大 <attackSpeed>攻擊速度</attackSpeed>。這些攻擊造成 <physicalDamage><number of=\"ActualDamage\">70/78/86/94/102/110% 物理攻擊</number> 物理傷害</physicalDamage>。",
+                    "levelUp": [
+                        {
+                            "name": "每一擊發傷害",
+                            "text": "70/78/86/94/102/110%"
+                        },
+                        {
+                            "name": "冷卻時間",
+                            "text": "13/11.4/9.8/8.2/6.6/5"
+                        }
+                    ],
+                    "values": {
+                        "DamagePerc": [
+                            0.7,
+                            0.78,
+                            0.86,
+                            0.94,
+                            1.02,
+                            1.1
+                        ],
+                        "Duration": [
+                            3.6
+                        ],
+                        "NumAttacks": [
+                            3
+                        ],
+                        "PercentIncreasedAS": [
+                            3.6
+                        ]
+                    },
+                    "formulas": {
+                        "ActualDamage": {
+                            "text": "70/78/86/94/102/110% 物理攻擊",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "70/78/86/94/102/110% 物理攻擊",
+                                    "values": [
+                                        0.7,
+                                        0.78,
+                                        0.86,
+                                        0.94,
+                                        1.02,
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "PercentIncreasedAS": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "JayceHyperChargeRangedAttack",
+                            "speed": 1800,
+                            "castRange": [
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                284.6
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        50000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                285
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JayceThunderingBlow",
+            "name": "風馳電掣／中子加速裝置",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 魔力",
+            "range": [
+                240
+            ],
+            "summary": "戰鎚型態：對敵人造成魔法傷害，並擊退他們一小段距離。\n加農型態：部署一道中子加速裝置，讓通過的友軍都獲得跑速的提升。如果通過的是電磁脈衝，則它的飛行速度、射程與傷害將會增加。",
+            "description": "戰錘形態：杰西揮舞他的戰錘，擊退他的目標並造成 100% 額外物理攻擊 加上 8/10.8/13.6/16.4/19.2/22% 最大生命的魔法傷害。",
+            "details": "戰錘揮舞對野怪的最大傷害為 200/300/400/500/600/700 魔法傷害。",
+            "markup": "<keywordMajor>戰錘形態</keywordMajor>：杰西揮舞他的戰錘，<status>擊退</status>他的目標並造成 <magicDamage><number of=\"FlatDamage\">100% 額外物理攻擊</number> 加上 <number of=\"PercHPDamage\" times=\"100\" unit=\"%\">8/10.8/13.6/16.4/19.2/22%</number> 最大生命的魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "最大生命百分比",
+                    "text": "8/10.8/13.6/16.4/19.2/22%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "20/18/16/14/12/10"
+                },
+                {
+                    "name": "對野怪最大傷害",
+                    "text": "200/300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "KnockbackDistance": [
+                    600
+                ],
+                "KnockbackDuration": [
+                    0.35
+                ],
+                "MonsterCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "PercHPDamage": [
+                    0.08,
+                    0.108,
+                    0.136,
+                    0.164,
+                    0.192,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "100% 額外物理攻擊",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "JayceAccelerationGate",
+                    "name": "中子加速裝置",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        16
+                    ],
+                    "cost": [
+                        50
+                    ],
+                    "costText": "50 魔力",
+                    "range": [
+                        685
+                    ],
+                    "summary": "部署一道中子加速裝置，使所有通過的友軍英雄提升跑速。\n如果電磁脈衝穿過加速裝置，則它的飛行速度、距離與傷害將會增加。",
+                    "description": "水星加農：杰西部署一道持續 4 秒的中子加速裝置，可在友方英雄通過它時提供在 3 秒內衰減至失效的 35/40/45/50/55/60% 跑速。",
+                    "details": "戰錘形態：杰西揮舞他的戰錘，擊退他的目標並造成 100% 額外物理攻擊 加上 8/10.8/13.6/16.4/19.2/22% 最大生命的魔法傷害。",
+                    "markup": "<keywordMajor>水星加農</keywordMajor>：杰西部署一道持續 <number of=\"Duration\">4</number> 秒的中子加速裝置，可在友方英雄通過它時提供在 <number of=\"HasteDuration\">3</number> 秒內衰減至失效的 <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">35/40/45/50/55/60%</number> 跑速</speed>。",
+                    "levelUp": [
+                        {
+                            "name": "跑速",
+                            "text": "35/40/45/50/55/60%"
+                        }
+                    ],
+                    "values": {
+                        "Duration": [
+                            4
+                        ],
+                        "GateVisionSegments": [
+                            10
+                        ],
+                        "GateWidth": [
+                            750
+                        ],
+                        "HasteDuration": [
+                            3
+                        ],
+                        "MovementSpeed": [
+                            0.35,
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ],
+                        "ShockBlastAmp": [
+                            0.4
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        685
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                240
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JayceStanceHtG",
+            "name": "水星加農／水星戰鎚",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_ranged.png",
+            "ranks": 3,
+            "cooldown": [
+                6
+            ],
+            "costText": "無消耗",
+            "range": [
+                600
+            ],
+            "summary": "戰鎚型態：將水星戰鎚轉變成水星加農，杰西獲得新的技能和提高普攻的距離。此型態的第一下攻擊將會降低目標的物理防禦和魔法防禦。\n加農型態：將水星加農轉變成水星戰鎚，杰西獲得新的技能，提高物理防禦和魔法防禦。此型態的第一下攻擊將會獲得額外魔法傷害。",
+            "description": "水星戰錘：杰西將他的武器變形為水星加農 ，獲得攻擊距離和全新的一套技能。杰西的下一次攻擊移除 20/25/30/35% (等級 1/6/11/16) 物理防禦和魔法防禦，持續 5 秒。",
+            "details": "水星加農：杰西將他的武器變形為水星戰鎚，變為近戰並且獲得全新的一套技能和 5/12/19/26 (等級 1/6/11/16) (+7.5% 額外物理攻擊) 物理防禦與 魔法防禦。杰西的下一次攻擊造成額外 25/60/95/130 (等級 1/6/11/16) (+30% 額外物理攻擊) 魔法傷害。",
+            "markup": "<keywordMajor>水星戰錘：</keywordMajor>杰西將他的武器變形為<keywordMajor>水星加農 </keywordMajor>，獲得攻擊距離和全新的一套技能。杰西的下一次攻擊移除 <scaleArmor><number of=\"RangedFormShred\" times=\"100\" unit=\"%\">20/25/30/35% (等級 1/6/11/16)</number> 物理防禦</scaleArmor>和<scaleMR>魔法防禦</scaleMR>，持續 <number of=\"ShredDuration\">5</number> 秒。",
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "RangedFormRangeIncrease": [
+                    375
+                ],
+                "ShredDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/60/95/130 (等級 1/6/11/16) (+30% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                95,
+                                95,
+                                95,
+                                95,
+                                95,
+                                130,
+                                130,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 額外物理攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RangedFormShred": {
+                    "text": "20/25/30/35% (等級 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "Resists": {
+                    "text": "5/12/19/26 (等級 1/6/11/16) (+7.5% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                26,
+                                26,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% 額外物理攻擊",
+                            "values": [
+                                0.075
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "JayceStanceGtH",
+                    "name": "水星戰鎚／水星加農",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_melee.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "無消耗",
+                    "range": [
+                        600
+                    ],
+                    "summary": "將水星加農轉換成水星戰鎚時，杰西會獲得新的技能並提高物理與魔法防禦。他的第一下攻擊會造成額外魔法傷害。",
+                    "description": "水星加農：杰西將他的武器變形為水星戰鎚，變為近戰並且獲得全新的一套技能和 5/12/19/26 (等級 1/6/11/16) (+7.5% 額外物理攻擊) 物理防禦與 魔法防禦。杰西的下一次攻擊造成額外 25/60/95/130 (等級 1/6/11/16) (+30% 額外物理攻擊) 魔法傷害。",
+                    "details": "水星戰錘：杰西將他的武器變形為水星加農 ，獲得攻擊距離和全新的一套技能。杰西的下一次攻擊移除 20/25/30/35% (等級 1/6/11/16) 物理防禦和魔法防禦，持續 5 秒。",
+                    "markup": "<keywordMajor>水星加農：</keywordMajor>杰西將他的武器變形為<keywordMajor>水星戰鎚</keywordMajor>，變為近戰並且獲得全新的一套技能和 <scaleArmor><number of=\"JayceStanceHtG:Resists\">5/12/19/26 (等級 1/6/11/16) (+7.5% 額外物理攻擊)</number> 物理防禦</scaleArmor>與 <scaleMR>魔法防禦</scaleMR>。杰西的下一次攻擊造成額外 <magicDamage><number of=\"JayceStanceHtG:Damage\">25/60/95/130 (等級 1/6/11/16) (+30% 額外物理攻擊)</number> 魔法傷害</magicDamage>。",
+                    "formulas": {
+                        "JayceStanceHtG:Damage": {
+                            "text": "25/60/95/130 (等級 1/6/11/16) (+30% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        130,
+                                        130,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "30% 額外物理攻擊",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "JayceStanceHtG:Resists": {
+                            "text": "5/12/19/26 (等級 1/6/11/16) (+7.5% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        26,
+                                        26,
+                                        26
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7.5% 額外物理攻擊",
+                                    "values": [
+                                        0.075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        600
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "變形",
+        "遠距攻擊"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02459
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.02148
+        }
+    ],
+    "attack": {
+        "castTime": 0.1443769
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JayceBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "JayceCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

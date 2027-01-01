@@ -1,0 +1,631 @@
+{
+    "id": 60064,
+    "alias": "Jade_LeeSin",
+    "name": "리 신",
+    "title": "눈먼 수도승",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60064.png",
+    "resource": "기력",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.7,
+        "armorPerLevel": 3.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.39,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 350,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeeSinPassive",
+            "name": "질풍격",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leesinpassive.png",
+            "ranks": 1,
+            "summary": "리 신은 스킬을 사용하면 다음 기본 공격 시 공격 속도를 얻고 기력을 회복합니다.",
+            "description": "리 신은 스킬을 사용하면 다음 2회의 기본 공격 시 40%의 공격 속도를 얻고 15의 기력을 회복합니다.",
+            "markup": "리 신은 스킬을 사용하면 다음 <number of=\"TotalHits\">2</number>회의 기본 공격 시 <attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number>의 공격 속도</attackSpeed>를 얻고 <number of=\"EnergyPerHit\">15</number>의 기력을 회복합니다.",
+            "values": {
+                "EnergyPerHit": [
+                    15
+                ],
+                "PassiveAS": [
+                    40
+                ],
+                "TotalHits": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeeSinQOne",
+            "name": "음파 / 공명의 일격",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkqone.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 기력",
+            "range": [
+                1100
+            ],
+            "summary": "음파: 리 신이 불협화음으로 된 음파를 발사하여 적의 위치를 드러내고, 처음 적중한 적에게 피해를 입힙니다. 음파를 맞혔다면 공명의 일격을 사용할 수 있습니다.\n공명의 일격: 리 신이 음파에 맞은 적에게 돌진하여 피해를 입힙니다. 대상의 잃은 체력에 비례하여 피해량이 증가합니다.",
+            "description": "음파: 리 신이 불협화음으로 된 음파를 발사하여 적의 위치를 드러내고, 처음 적중한 적에게 50/80/110/140/170 (+90% 추가 공격력)의 물리 피해를 입힙니다. 음파를 맞혔다면 다음 3초 내로 공명의 일격을 사용할 수 있습니다.\n공명의 일격: 리 신이 음파에 맞은 적에게 돌진하여, 50/80/110/140/170 (+90% 추가 공격력)의 물리 피해+대상이 잃은 체력의 8%에 해당하는 추가 피해를 입힙니다.",
+            "details": "몬스터 대상 잃은 체력 비례 피해량은 최대 400입니다.",
+            "markup": "<spellName>음파: </spellName>리 신이 불협화음으로 된 음파를 발사하여 적의 위치를 드러내고, 처음 적중한 적에게 <physicalDamage><number of=\"InitialDamage\">50/80/110/140/170 (+90% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. <spellName>음파</spellName>를 맞혔다면 다음 3초 내로 <spellName>공명의 일격</spellName>을 사용할 수 있습니다.<br><br><spellName>공명의 일격: </spellName>리 신이 음파에 맞은 적에게 돌진하여, <physicalDamage><number of=\"RecastDamage\">50/80/110/140/170 (+90% 추가 공격력)</number>의 물리 피해</physicalDamage>+대상이 잃은 체력의 <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">8%</number>에 해당하는 추가 피해를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxMonsterHealthDamage": [
+                    400
+                ],
+                "MissingHealthDamage": [
+                    0.08
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+90% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 추가 공격력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "50/80/110/140/170 (+90% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 추가 공격력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                1150
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeeSinWOne",
+            "name": "방호 / 강철의 의지",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkwone.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 기력",
+            "range": [
+                700
+            ],
+            "summary": "방호: 리 신이 지정한 아군에게 돌진하여, 대상과 자신에게 보호막을 부여합니다. 방호를 사용하면 강철의 의지를 사용할 수 있습니다.\n강철의 의지: 고된 수행이 전투에서 진가를 발휘하여, 리 신이 생명력 흡수, 주문 흡혈, 방어력을 얻습니다.",
+            "description": "방호: 리 신이 지정한 아군에게 돌진하여, 대상과 자신에게 다음 5초 동안 40/80/120/160/200 (+80% 주문력)의 피해를 흡수하는 보호막을 부여합니다. 방호를 사용하면 다음 3초 내로 강철의 의지를 사용할 수 있습니다.\n강철의 의지: 리 신의 고된 수행이 전투에서 진가를 발휘합니다. 리 신이 5초 동안 5/9/13/17/21%의 생명력 흡수와 주문 흡혈, 10/15/20/25/30의 방어력을 얻습니다.",
+            "markup": "<spellName>방호: </spellName>리 신이 지정한 아군에게 돌진하여, 대상과 자신에게 다음 <number of=\"ShieldDuration\">5</number>초 동안 <number of=\"ShieldAmount\">40/80/120/160/200 (+80% 주문력)</number>의 피해를 흡수하는 <shield>보호막</shield>을 부여합니다. <spellName>방호</spellName>를 사용하면 다음 <number of=\"W1ReactivateTime\">3</number>초 내로 <spellName>강철의 의지</spellName>를 사용할 수 있습니다.<br><br><spellName>강철의 의지: </spellName>리 신의 고된 수행이 전투에서 진가를 발휘합니다. 리 신이 <number of=\"LifestealAndSpellVampTime\">5</number>초 동안 <number of=\"LifestealAndSpellVamp\" unit=\"%\">5/9/13/17/21%</number>의 생명력 흡수와 주문 흡혈, <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number>의 방어력</scaleArmor>을 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "방호 보호막 흡수량",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "강철의 의지 생명력 흡수 / 주문 흡혈 %",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "강철의 의지 방어력",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    5,
+                    9,
+                    13,
+                    17,
+                    21
+                ],
+                "LifestealAndSpellVampTime": [
+                    5
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldValue": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "40/80/120/160/200 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeeSinEOne",
+            "name": "폭풍 / 무력화",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkeone.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 기력",
+            "range": [
+                425
+            ],
+            "summary": "폭풍: 리 신이 지면을 내리쳐, 적중한 적 유닛에게 마법 피해를 입히고 위치를 드러내는 충격파를 발생시킵니다. 적에게 폭풍을 맞혔다면 다음 3초 내로 무력화를 사용할 수 있습니다.\n무력화: 리 신이 폭풍으로 위치가 드러난 주변 적을 무력화하여, 4초 동안 이동 속도 및 공격 속도를 감소시킵니다. 감소한 이동 속도와 공격 속도는 시간이 지남에 따라 점차 원래대로 돌아옵니다.",
+            "description": "폭풍: 리 신이 지면을 내리쳐, 적중한 적 유닛에게 60/95/130/165/200 (+100% 추가 공격력)의 마법 피해를 입히고 4초 동안 위치를 드러내는 충격파를 발생시킵니다. 적에게 폭풍을 맞혔다면 다음 3초 내로 무력화를 사용할 수 있습니다.\n무력화: 리 신이 폭풍으로 위치가 드러낸 주변 적을 무력화하여, 4초 동안 이동 속도와 공격 속도를 30/37.5/45/52.5/60% 둔화시킵니다. 감소한 이동 속도와 공격 속도는 시간이 지남에 따라 점차 원래대로 돌아옵니다.",
+            "markup": "<spellName>폭풍: </spellName>리 신이 지면을 내리쳐, 적중한 적 유닛에게 <magicDamage><number of=\"InitialDamage\">60/95/130/165/200 (+100% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히고 4초 동안 위치를 드러내는 충격파를 발생시킵니다. 적에게 <spellName>폭풍</spellName>을 맞혔다면 다음 3초 내로 <spellName>무력화</spellName>를 사용할 수 있습니다.<br><br><spellName>무력화: </spellName>리 신이 <spellName>폭풍</spellName>으로 위치가 드러낸 주변 적을 무력화하여, 4초 동안 <speed>이동 속도</speed>와 <attackSpeed>공격 속도</attackSpeed>를 <number of=\"SlowAmount\" unit=\"%\">30/37.5/45/52.5/60%</number> <status>둔화</status>시킵니다. 감소한 <speed>이동 속도</speed>와 <attackSpeed>공격 속도</attackSpeed>는 시간이 지남에 따라 점차 원래대로 돌아옵니다.",
+            "levelUp": [
+                {
+                    "name": "폭풍 피해량",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "무력화 이동 속도 및 공격 속도 감소 %",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "E2PercentReducion": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    30,
+                    37.5,
+                    45,
+                    52.5,
+                    60
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60/95/130/165/200 (+100% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 추가 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinETwoMissile",
+                    "speed": 1600,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeeSinR",
+            "name": "용의 분노",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkr.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "range": [
+                375
+            ],
+            "summary": "리 신이 강력한 돌려차기로 대상을 뒤로 날려 보내, 대상 및 대상과 충돌하는 모든 적에게 물리 피해를 입힙니다. 대상과 충돌하는 적은 잠시 공중에 뜹니다. 리 신은 제시 페링에게 이 기술을 전수받았습니다. 그분과 달리 플레이어를 맵 밖으로 날려 버릴 정도는 아니지만요.",
+            "description": "리 신이 강력한 돌려차기로 대상을 뒤로 날려 보내, 대상 및 대상과 충돌하는 모든 적에게 200/400/600 (+200% 추가 공격력)의 물리 피해를 입힙니다. 대상과 충돌하는 적은 잠시 공중에 뜹니다.",
+            "details": "마치 운명과도 같이 적들을 차 날립니다.",
+            "markup": "리 신이 강력한 돌려차기로 대상을 <status>뒤로 날려 보내</status>, 대상 및 대상과 충돌하는 모든 적에게 <physicalDamage><number of=\"Damage\">200/400/600 (+200% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 대상과 충돌하는 적은 잠시 <status>공중에 뜹니다</status>.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+200% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% 추가 공격력",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "기동력",
+        "결투가"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

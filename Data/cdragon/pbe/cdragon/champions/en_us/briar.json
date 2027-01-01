@@ -1,0 +1,1223 @@
+{
+    "id": 233,
+    "alias": "Briar",
+    "name": "Briar",
+    "title": "the Restrained Hunger",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/233.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4.5,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 95,
+        "healthRegen": 0,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BriarP",
+            "name": "Crimson Curse",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarp.png",
+            "ranks": 1,
+            "summary": "Briar's attacks and abilities apply a stacking bleed that heals her for a portion of the damage it deals. Perpetually hungry, she gains increased healing based on her missing Health, but lacks innate Health Regeneration.",
+            "description": "Briar's Attacks and Abilities apply a bleed for 5 seconds, stacking up to 5 times. The bleed deals 10–50 (level 1–18) (+50% bonus AD) to 20–100 (level 1–18) (+100% bonus AD) physical damage based on stacks, and Heals Briar for 25% of the pre-mitigation damage.\nBriar gains up to 40% (+2.5% / 100 bonus health) increased Healing based on her missing Health. She has no Base Health Regeneration and her Abilities cost 5% current Health to cast.",
+            "details": "Briar heals for 125% of the remaining bleed damage when a bleeding enemy dies.",
+            "markup": "Briar's Attacks and Abilities apply a bleed for <number of=\"BleedDuration\">5</number> seconds, stacking up to <number of=\"MaxBleedStacks\">5</number> times. The bleed deals <physicalDamage><number of=\"BleedDamageOverDurationTooltip\">10–50 (level 1–18) (+50% bonus AD)</number> to <number of=\"BleedMaxDamageOverDurationTooltip\">20–100 (level 1–18) (+100% bonus AD)</number> physical damage</physicalDamage> based on stacks, and <healing>Heals Briar for <number of=\"HealPercent\" times=\"100\" unit=\"%\">25%</number> of the pre-mitigation damage</healing>.<br><br>Briar gains up to <health><number of=\"TotalHealPerMissingHPPercentTooltip\" unit=\"%\">40% (+2.5% / 100 bonus health)</number></health> increased <healing>Healing</healing> based on her missing Health. She has no Base Health Regeneration and her Abilities cost <font color='#CC3300'><number of=\"CurrentHealthPercentCost\" times=\"100\" unit=\"%\">5%</number> current Health</font> to cast.<br>",
+            "values": {
+                "BleedDuration": [
+                    5
+                ],
+                "BleedPercentAdd": [
+                    0.25
+                ],
+                "BleedTickRate": [
+                    0.5
+                ],
+                "CurrentHealthPercentCost": [
+                    0.05
+                ],
+                "HealPercent": [
+                    0.25
+                ],
+                "HealShieldPerMissingHPPercent": [
+                    0.4
+                ],
+                "MaxBleedStacks": [
+                    5
+                ],
+                "PercentOfBleedHealedOnKill": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "BleedDamageOverDurationTooltip": {
+                    "text": "10–50 (level 1–18) (+50% bonus AD)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonus AD",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BleedMaxDamageOverDurationTooltip": {
+                    "text": "20–100 (level 1–18) (+100% bonus AD)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24.7059,
+                                29.4118,
+                                34.1176,
+                                38.8235,
+                                43.5294,
+                                48.2353,
+                                52.9412,
+                                57.6471,
+                                62.3529,
+                                67.0588,
+                                71.7647,
+                                76.4706,
+                                81.1765,
+                                85.8824,
+                                90.5882,
+                                95.2941,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonus AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerMissingHPPercentTooltip": {
+                    "text": "40 (+2.5% bonus health)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% bonus health",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "{15da76ad}": {
+                    "text": "2–10 (level 1–18) (+10% bonus AD)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2.47059,
+                                2.94118,
+                                3.41176,
+                                3.88235,
+                                4.35294,
+                                4.82353,
+                                5.29412,
+                                5.76471,
+                                6.23529,
+                                6.70588,
+                                7.17647,
+                                7.64706,
+                                8.11765,
+                                8.58824,
+                                9.05882,
+                                9.52941,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% bonus AD",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b38f3487}": {
+                    "text": "0.4 (+0.025% bonus health)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.025% bonus health",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                },
+                "{f06e5a79}": {
+                    "text": "6–30 (level 1–18) (+30% bonus AD)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                7.41176,
+                                8.82353,
+                                10.2353,
+                                11.6471,
+                                13.0588,
+                                14.4706,
+                                15.8824,
+                                17.2941,
+                                18.7059,
+                                20.1176,
+                                21.5294,
+                                22.9412,
+                                24.3529,
+                                25.7647,
+                                27.1765,
+                                28.5882,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% bonus AD",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealShieldPerMissingHPPercent": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealPerMissingHPPercentTooltip": {
+                            "text": "35 (+2.5% bonus health)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "2.5% bonus health",
+                                    "values": [
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b38f3487}": {
+                            "text": "0.35 (+0.025% bonus health)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.025% bonus health",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Briar's Attacks and Abilities apply a bleed for 5 seconds, stacking up to 5 times. The bleed deals 10–50 (level 1–18) (+50% bonus AD) to 20–100 (level 1–18) (+100% bonus AD) physical damage based on stacks, and Heals Briar for 25% of the pre-mitigation damage.\nBriar gains up to 35% (+2.5% / 100 bonus health) increased Healing based on her missing Health. She has no Base Health Regeneration and her Abilities cost 5% current Health to cast.",
+                    "markup": "Briar's Attacks and Abilities apply a bleed for <number of=\"BleedDuration\">5</number> seconds, stacking up to <number of=\"MaxBleedStacks\">5</number> times. The bleed deals <physicalDamage><number of=\"BleedDamageOverDurationTooltip\">10–50 (level 1–18) (+50% bonus AD)</number> to <number of=\"BleedMaxDamageOverDurationTooltip\">20–100 (level 1–18) (+100% bonus AD)</number> physical damage</physicalDamage> based on stacks, and <healing>Heals Briar for <number of=\"HealPercent\" times=\"100\" unit=\"%\">25%</number> of the pre-mitigation damage</healing>.<br><br>Briar gains up to <health><number of=\"TotalHealPerMissingHPPercentTooltip\" unit=\"%\">35% (+2.5% / 100 bonus health)</number></health> increased <healing>Healing</healing> based on her missing Health. She has no Base Health Regeneration and her Abilities cost <font color='#CC3300'><number of=\"CurrentHealthPercentCost\" times=\"100\" unit=\"%\">5%</number> current Health</font> to cast.<br>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BriarQ",
+            "name": "Head Rush",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Costs 5% of current Health",
+            "range": [
+                475
+            ],
+            "summary": "Briar leaps to a unit and hits enemies with The Heel Wheel (of Pain), stunning them and breaking their Armor.",
+            "description": "Briar leaps to a target, Stunning it for 0.85 seconds, dealing 60/85/110/135/160 (+60% AP) (+60% bonus AD) physical damage and reducing 10/12.5/15/17.5/20% Armor and Magic Resist for 5 seconds.\nBriar will stop prioritizing champions if she casts this Ability on a minion or monster during Blood Frenzy.",
+            "details": "This Ability applies On-Hit effects.",
+            "markup": "Briar leaps to a target, <status>Stunning</status> it for <number of=\"StunDuration\">0.85</number> seconds, dealing <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% AP) (+60% bonus AD)</number> physical damage</physicalDamage> and reducing <number of=\"ShredPercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> for <number of=\"ShredDuration\">5</number> seconds.<br><br><rules>Briar will stop prioritizing champions if she casts this Ability on a minion or monster during <keywordMajor>Blood Frenzy</keywordMajor>.</rules>",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Armor and Magic Resist Shred",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DashSpeedBase": [
+                    600
+                ],
+                "ExtraDashSpeedBasedOnDistance": [
+                    300
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "ShredPercent": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "StunDuration": [
+                    0.85
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% AP) (+60% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bonus AD",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShredPercent": [
+                            0.08,
+                            0.1,
+                            0.12,
+                            0.14,
+                            0.16
+                        ],
+                        "StunDuration": [
+                            0.5
+                        ]
+                    },
+                    "description": "Briar leaps to a target, Stunning it for 0.5 seconds, dealing 60/85/110/135/160 (+60% AP) (+60% bonus AD) physical damage and reducing 8/10/12/14/16% Armor and Magic Resist for 5 seconds.\nBriar will stop prioritizing champions if she casts this Ability on a minion or monster during Blood Frenzy.",
+                    "markup": "Briar leaps to a target, <status>Stunning</status> it for <number of=\"StunDuration\">0.5</number> seconds, dealing <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% AP) (+60% bonus AD)</number> physical damage</physicalDamage> and reducing <number of=\"ShredPercent\" times=\"100\" unit=\"%\">8/10/12/14/16%</number> <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> for <number of=\"ShredDuration\">5</number> seconds.<br><br><rules>Briar will stop prioritizing champions if she casts this Ability on a minion or monster during <keywordMajor>Blood Frenzy</keywordMajor>.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BriarW",
+            "name": "Blood Frenzy / Snack Attack",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "costText": "Costs 5% of current Health",
+            "range": [
+                350
+            ],
+            "summary": "Briar leaps forward and shatters her pillory, entering a Blood Frenzy that causes her to relentlessly pursue the nearest enemy (prioritizing champions). While frenzied, she gains increased Attack Speed and Move Speed, and her attacks deal damage in an area around her target.\nBriar can reactivate this ability while frenzied to take a CHOMP out of her target on her next attack, dealing additional damage based on their missing Health, and healing Briar based on the damage she deals.",
+            "description": "Briar leaps and enters a Blood Frenzy, self-taunting to the nearest enemy for 5 seconds, prioritizing Champions. While in Blood Frenzy she gains 55/65/75/85/95% Attack Speed and 24/33/42/51/60% Move Speed, and her Attacks deal 60/70/80/90/100% AD physical damage to enemies surrounding her target.\nBriar can Recast this Ability to empower her next Attack. It deals 5/20/35/50/65 (+105% AD) + 9% (+2.5% / 100 bonus AD) missing Health physical damage and heals Briar for 5% max health + 24/28/32/36/40% of the damage dealt.",
+            "details": "The bite deals 10% increased damage to minions and monsters (Max 400 missing health damage).\nThis ability does not remove or replace Certain Death's empowered Blood Frenzy.",
+            "markup": "Briar leaps and enters a <keywordMajor>Blood Frenzy</keywordMajor>, self-taunting to the nearest enemy for <number of=\"BerserkDuration\">5</number> seconds, prioritizing Champions. While in <keywordMajor>Blood Frenzy</keywordMajor> she gains <attackSpeed><number of=\"BerserkAS\" times=\"100\" unit=\"%\">55/65/75/85/95%</number> Attack Speed</attackSpeed> and <speed><number of=\"BerserkMS\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> Move Speed</speed>, and her Attacks deal <physicalDamage><number of=\"TotalAoEDamage\">60/70/80/90/100% AD</number> physical damage</physicalDamage> to enemies surrounding her target.<br><br>Briar can <recast>Recast</recast> this Ability to empower her next Attack. It deals <physicalDamage><number of=\"TotalAttackBonusDamage\">5/20/35/50/65 (+105% AD)</number> + <number of=\"TotalAttackPercentMissingHealth\" unit=\"%\">9% (+2.5% / 100 bonus AD)</number> missing Health physical damage</physicalDamage> and <healing>heals Briar for <number of=\"AttackMaxHPHeal\">5% max health</number> + <number of=\"AttackHealPercent\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> of the damage dealt</healing>.<br>",
+            "levelUp": [
+                {
+                    "name": "Attack Speed",
+                    "text": "55/65/75/85/95%"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "24/33/42/51/60%"
+                },
+                {
+                    "name": "Area Damage AD Ratio",
+                    "text": "60/70/80/90/100%"
+                },
+                {
+                    "name": "Damage",
+                    "text": "5/20/35/50/65"
+                },
+                {
+                    "name": "Healing",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AoEAttackDamagePercent": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "AoEAttackRadius": [
+                    275
+                ],
+                "AttackBonusDamage": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "AttackHealPercent": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "AttackPercentMissingHealth": [
+                    9
+                ],
+                "BerserkAS": [
+                    0.55,
+                    0.65,
+                    0.75,
+                    0.85,
+                    0.95
+                ],
+                "BerserkDuration": [
+                    5
+                ],
+                "BerserkMS": [
+                    0.24,
+                    0.33,
+                    0.42,
+                    0.51,
+                    0.6
+                ],
+                "DashSpeed": [
+                    1200
+                ],
+                "MaxDashDistance": [
+                    300
+                ],
+                "MaxMonsterDamage": [
+                    400
+                ],
+                "MaxRangeOverWalls": [
+                    650
+                ],
+                "MinDashDistance": [
+                    75
+                ],
+                "MonsterAndMinionPercentMod": [
+                    0.1
+                ],
+                "TauntRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "AttackMaxHPHeal": {
+                    "text": "5% max health",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% max health",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalAoEDamage": {
+                    "text": "60/70/80/90/100% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/70/80/90/100% AD",
+                            "values": [
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.9,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackBonusDamage": {
+                    "text": "5/20/35/50/65 (+105% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% AD",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackPercentMissingHealth": {
+                    "text": "9 (+2.5% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% bonus AD",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BerserkAS": [
+                            0.5,
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9
+                        ]
+                    },
+                    "description": "Briar leaps and enters a Blood Frenzy, self-taunting to the nearest enemy for 5 seconds, prioritizing Champions. While in Blood Frenzy she gains 50/60/70/80/90% Attack Speed and 24/33/42/51/60% Move Speed, and her Attacks deal 60/70/80/90/100% AD physical damage to enemies surrounding her target.\nBriar can Recast this Ability to empower her next Attack. It deals 5/20/35/50/65 (+105% AD) + 9% (+2.5% / 100 bonus AD) missing Health physical damage and heals Briar for 5% max health + 24/28/32/36/40% of the damage dealt.",
+                    "markup": "Briar leaps and enters a <keywordMajor>Blood Frenzy</keywordMajor>, self-taunting to the nearest enemy for <number of=\"BerserkDuration\">5</number> seconds, prioritizing Champions. While in <keywordMajor>Blood Frenzy</keywordMajor> she gains <attackSpeed><number of=\"BerserkAS\" times=\"100\" unit=\"%\">50/60/70/80/90%</number> Attack Speed</attackSpeed> and <speed><number of=\"BerserkMS\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> Move Speed</speed>, and her Attacks deal <physicalDamage><number of=\"TotalAoEDamage\">60/70/80/90/100% AD</number> physical damage</physicalDamage> to enemies surrounding her target.<br><br>Briar can <recast>Recast</recast> this Ability to empower her next Attack. It deals <physicalDamage><number of=\"TotalAttackBonusDamage\">5/20/35/50/65 (+105% AD)</number> + <number of=\"TotalAttackPercentMissingHealth\" unit=\"%\">9% (+2.5% / 100 bonus AD)</number> missing Health physical damage</physicalDamage> and <healing>heals Briar for <number of=\"AttackMaxHPHeal\">5% max health</number> + <number of=\"AttackHealPercent\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> of the damage dealt</healing>.<br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BriarE",
+            "name": "Chilling Scream",
+            "icon": "game/assets/characters/briar/hud/icons2d/briare.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "costText": "Costs 5% of current Health",
+            "summary": "Briar refocuses her mind, removing Blood Frenzy and channeling energy into a powerful scream that damages and slows enemies. While charging, she takes reduced damage and heals for a portion of her max Health. A fully charged scream knocks foes back, dealing additional damage and stunning those who collide with a wall.",
+            "description": "Begin Charging: Briar removes Blood Frenzy and gathers energy, gaining 35% damage reduction and restoring 10/11.5/13/14.5/16% max health Health over 1 second.\nRelease: Briar unleashes a scream that deals up to 80/115/150/185/220 (+100% AP) (+100% bonus AD) magic damage based on time charged, and Slows by 80% for 0.5 seconds. When fully charged, the scream Knocks Back enemies, dealing 120/185/250/315/380 (+240% AP) (+200% bonus AD) magic damage to those who hit a wall and Stunning them for 1.5 seconds.",
+            "markup": "<charge>Begin Charging:</charge> Briar removes <keywordMajor>Blood Frenzy</keywordMajor> and gathers energy, gaining <number of=\"DRPercent\" unit=\"%\">35%</number> damage reduction and restoring <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% max health</number> Health</healing> over 1 second.<br><br><release>Release:</release> Briar unleashes a scream that deals up to <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% AP) (+100% bonus AD)</number> magic damage</magicDamage> based on time charged, and <status>Slows</status> by <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> for <number of=\"SlowDuration\">0.5</number> seconds. When fully charged, the scream <status>Knocks Back</status> enemies, dealing <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% AP) (+200% bonus AD)</number> magic damage</magicDamage> to those who hit a wall and <status>Stunning</status> them for <number of=\"WallStunDuration\">1.5</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Additional Damage",
+                    "text": "120/185/250/315/380"
+                },
+                {
+                    "name": "Heal Ratio",
+                    "text": "10/11.5/13/14.5/16%"
+                }
+            ],
+            "values": {
+                "DRPercent": [
+                    35
+                ],
+                "HealHPPercent": [
+                    0.1,
+                    0.115,
+                    0.13,
+                    0.145,
+                    0.16
+                ],
+                "KnockbackDistance": [
+                    575
+                ],
+                "MaxBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "MaxMissileRange": [
+                    600
+                ],
+                "MinMissileRange": [
+                    400
+                ],
+                "RKnockTowardsSpeed": [
+                    1800
+                ],
+                "RKnockupDuration": [
+                    0.5
+                ],
+                "RKnockupHeight": [
+                    2
+                ],
+                "RectangleDistanceBehindCaster": [
+                    100
+                ],
+                "RectangleDistanceInFrontOfCaster": [
+                    10
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "WallHitBaseDamage": [
+                    120,
+                    185,
+                    250,
+                    315,
+                    380
+                ],
+                "WallStunDuration": [
+                    1.5
+                ],
+                "Width": [
+                    380
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/115/150/185/220 (+100% AP) (+100% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonus AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PercentMaxHPHeal": {
+                    "text": "10/11.5/13/14.5/16% max health",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/11.5/13/14.5/16% max health",
+                            "values": [
+                                0.1,
+                                0.115,
+                                0.13,
+                                0.145,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "WallHitDamage": {
+                    "text": "120/185/250/315/380 (+240% AP) (+200% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                185,
+                                250,
+                                315,
+                                380
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "240% AP",
+                            "values": [
+                                2.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% bonus AD",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "DRPercent": [
+                            55
+                        ]
+                    },
+                    "description": "Begin Charging: Briar removes Blood Frenzy and gathers energy, gaining 55% damage reduction and restoring 10/11.5/13/14.5/16% max health Health over 1 second.\nRelease: Briar unleashes a scream that deals up to 80/115/150/185/220 (+100% AP) (+100% bonus AD) magic damage based on time charged, and Slows by 80% for 0.5 seconds. When fully charged, the scream Knocks Back enemies, dealing 120/185/250/315/380 (+240% AP) (+200% bonus AD) magic damage to those who hit a wall and Stunning them for 1.5 seconds.",
+                    "markup": "<charge>Begin Charging:</charge> Briar removes <keywordMajor>Blood Frenzy</keywordMajor> and gathers energy, gaining <number of=\"DRPercent\" unit=\"%\">55%</number> damage reduction and restoring <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% max health</number> Health</healing> over 1 second.<br><br><release>Release:</release> Briar unleashes a scream that deals up to <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% AP) (+100% bonus AD)</number> magic damage</magicDamage> based on time charged, and <status>Slows</status> by <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> for <number of=\"SlowDuration\">0.5</number> seconds. When fully charged, the scream <status>Knocks Back</status> enemies, dealing <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% AP) (+200% bonus AD)</number> magic damage</magicDamage> to those who hit a wall and <status>Stunning</status> them for <number of=\"WallStunDuration\">1.5</number> seconds."
+                },
+                "KIWI": {
+                    "values": {
+                        "DRPercent": [
+                            55
+                        ]
+                    },
+                    "description": "Begin Charging: Briar removes Blood Frenzy and gathers energy, gaining 55% damage reduction and restoring 10/11.5/13/14.5/16% max health Health over 1 second.\nRelease: Briar unleashes a scream that deals up to 80/115/150/185/220 (+100% AP) (+100% bonus AD) magic damage based on time charged, and Slows by 80% for 0.5 seconds. When fully charged, the scream Knocks Back enemies, dealing 120/185/250/315/380 (+240% AP) (+200% bonus AD) magic damage to those who hit a wall and Stunning them for 1.5 seconds.",
+                    "markup": "<charge>Begin Charging:</charge> Briar removes <keywordMajor>Blood Frenzy</keywordMajor> and gathers energy, gaining <number of=\"DRPercent\" unit=\"%\">55%</number> damage reduction and restoring <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% max health</number> Health</healing> over 1 second.<br><br><release>Release:</release> Briar unleashes a scream that deals up to <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% AP) (+100% bonus AD)</number> magic damage</magicDamage> based on time charged, and <status>Slows</status> by <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> for <number of=\"SlowDuration\">0.5</number> seconds. When fully charged, the scream <status>Knocks Back</status> enemies, dealing <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% AP) (+200% bonus AD)</number> magic damage</magicDamage> to those who hit a wall and <status>Stunning</status> them for <number of=\"WallStunDuration\">1.5</number> seconds."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "BriarEMis",
+                    "speed": 1900,
+                    "width": 190,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BriarEMisStrong",
+                    "speed": 1900,
+                    "width": 190,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BriarR",
+            "name": "Certain Death",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Costs 5% of current Health",
+            "range": [
+                12000
+            ],
+            "summary": "Briar kicks her pillory's hemolith gemstone, marking the first champion it hits as her prey. She then beelines straight to them, fearing other surrounding enemies upon arriving at her target, and enters a state of complete hemomania. She will pursue her prey until death, gaining the benefits of Blood Frenzy as well as additional Armor, Magic Resistance, Life Steal, and Move Speed.",
+            "description": "Briar kicks her pillory's hemolith gemstone and flies to the location of the first champion it hits, marking them as her prey. On landing, she deals 150/250/350 (+130% AP) magic damage to everything nearby and causes enemies who are not her prey to Flee for 1.5 seconds. She then enters an empowered Blood Frenzy and will pursue her prey until death. During this time, she gains 20% AD Armor and Magic Resist, 10/15/20% Lifesteal, and an additional 10/20/30% Move Speed.",
+            "details": "When the hemolith hits it interrupts channeled Abilities. Briar has True Sight of her prey.",
+            "markup": "Briar kicks her pillory's hemolith gemstone and flies to the location of the first champion it hits, marking them as her prey. On landing, she deals <magicDamage><number of=\"Damage\">150/250/350 (+130% AP)</number> magic damage</magicDamage> to everything nearby and causes enemies who are not her prey to <status>Flee</status> for <number of=\"FearDuration\">1.5</number> seconds. She then enters an empowered <keywordMajor>Blood Frenzy</keywordMajor> and will pursue her prey until death. During this time, she gains <number of=\"TotalResists\">20% AD</number> <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>, <number of=\"LifestealPercent\" times=\"100\" unit=\"%\">10/15/20%</number> Lifesteal, and an additional <speed><number of=\"ExtraMoveSpeedPercent\" times=\"100\" unit=\"%\">10/20/30%</number> Move Speed</speed>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Life Steal",
+                    "text": "10/15/20%"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    575
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ExtraMoveSpeedPercent": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "FearDuration": [
+                    1.5
+                ],
+                "FleeSlowPercent": [
+                    0.35
+                ],
+                "HuntDuration": [
+                    25000
+                ],
+                "IdealDashTime": [
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.1,
+                    0.15,
+                    0.2
+                ],
+                "MaxDashSpeed": [
+                    5000
+                ],
+                "MinDashSpeed": [
+                    2500
+                ],
+                "ResistADRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+130% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% AP",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalResists": {
+                    "text": "20% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            275,
+                            400
+                        ],
+                        "ResistADRatio": [
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/275/400 (+130% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        275,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% AP",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalResists": {
+                            "text": "10% AD",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "10% AD",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Briar kicks her pillory's hemolith gemstone and flies to the location of the first champion it hits, marking them as her prey. On landing, she deals 150/275/400 (+130% AP) magic damage to everything nearby and causes enemies who are not her prey to Flee for 1.5 seconds. She then enters an empowered Blood Frenzy and will pursue her prey until death. During this time, she gains 10% AD Armor and Magic Resist, 10/15/20% Lifesteal, and an additional 10/20/30% Move Speed.",
+                    "markup": "Briar kicks her pillory's hemolith gemstone and flies to the location of the first champion it hits, marking them as her prey. On landing, she deals <magicDamage><number of=\"Damage\">150/275/400 (+130% AP)</number> magic damage</magicDamage> to everything nearby and causes enemies who are not her prey to <status>Flee</status> for <number of=\"FearDuration\">1.5</number> seconds. She then enters an empowered <keywordMajor>Blood Frenzy</keywordMajor> and will pursue her prey until death. During this time, she gains <number of=\"TotalResists\">10% AD</number> <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>, <number of=\"LifestealPercent\" times=\"100\" unit=\"%\">10/15/20%</number> Lifesteal, and an additional <speed><number of=\"ExtraMoveSpeedPercent\" times=\"100\" unit=\"%\">10/20/30%</number> Move Speed</speed>."
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "BriarR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        12000
+                    ]
+                }
+            ],
+            "castRange": [
+                12000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Self Healing",
+        "Dive"
+    ],
+    "since": "13.18",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01926
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BriarBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.553,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "BriarCritAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "BriarCritAttackFrenzy",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack5",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack6",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

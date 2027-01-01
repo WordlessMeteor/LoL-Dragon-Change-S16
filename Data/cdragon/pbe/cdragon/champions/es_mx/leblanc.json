@@ -1,0 +1,1331 @@
+{
+    "id": 7,
+    "alias": "Leblanc",
+    "name": "LeBlanc",
+    "title": "la Maquiavélica",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/7.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 22,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.2,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 598,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeblancP",
+            "name": "Imagen Especular",
+            "icon": "game/assets/characters/leblanc/hud/icons2d/leblancp.png",
+            "ranks": 1,
+            "cooldown": [
+                60
+            ],
+            "summary": "Cuando LeBlanc cae por debajo del 40% de Vida, se vuelve invisible por 1 seg y crea una Imagen Especular que no inflige daño y permanece hasta por 8 seg.",
+            "description": "Cuando LeBlanc cae por debajo del 40% de Vida, se vuelve invisible durante 1 seg y crea un clon inofensivo durante 8 seg. LeBlanc puede mover al clon con la tecla ''Alt''.",
+            "details": "Las unidades invisibles solo pueden ser reveladas por torretas o visión verdadera.",
+            "markup": "Cuando LeBlanc cae por debajo del 40% de Vida, se vuelve <keywordStealth>invisible</keywordStealth> durante 1 seg y crea un clon inofensivo durante 8 seg. LeBlanc puede mover al clon con la tecla ''Alt''.",
+            "values": {
+                "Cooldown": [
+                    60
+                ],
+                "TooltipCooldown": [
+                    60
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            5
+                        ],
+                        "TooltipCooldown": [
+                            5
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeblancQ",
+            "name": "Sello de la Maldad",
+            "icon": "game/assets/characters/leblanc/hud/icons2d/leblancq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                700
+            ],
+            "summary": "LeBlanc proyecta un sello, el cual inflige daño sobre el objetivo y lo marca durante 3.5 seg. Si el objetivo marcado recibe daño de una habilidad, el sello se detona e inflige daño adicional. Si alguna de estas etapas mata al objetivo, LeBlanc restaura el costo de Maná y parte del enfriamiento restante del hechizo.",
+            "description": "LeBlanc proyecta un sello sobre un enemigo, lo que inflige 65/90/115/140/165 (+35% PH) de daño mágico y lo marca durante 3.5 seg.\nSi el enemigo marcado recibe daño de una habilidad, el sello se detona e inflige 65/90/115/140/165 (+35% PH) de daño mágico.\nSi alguna de estas etapas mata al objetivo, LeBlanc restaura un 100% del costo de Maná y un 30% del enfriamiento restante de este hechizo.\nEl sello inicial inflige 10–146 (Nivel 1–18) de daño adicional a súbditos.",
+            "markup": "LeBlanc proyecta un sello sobre un enemigo, lo que inflige <magicDamage><number of=\"Damage\">65/90/115/140/165 (+35% PH)</number> de daño mágico</magicDamage> y lo marca durante <number of=\"MarkDuration\">3.5</number> seg.<br><br>Si el enemigo marcado recibe daño de una habilidad, el sello se detona e inflige <magicDamage><number of=\"MarkDamage\">65/90/115/140/165 (+35% PH)</number> de daño mágico</magicDamage>.<br><br>Si alguna de estas etapas mata al objetivo, LeBlanc restaura un <number of=\"ManaRefund\" times=\"100\" unit=\"%\">100%</number> del costo de Maná y un <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">30%</number> del enfriamiento restante de este hechizo.<br><br><rules>El sello inicial inflige <number of=\"BonusMinionDamage\">10–146 (Nivel 1–18)</number> de daño adicional a súbditos. </rules>",
+            "levelUp": [
+                {
+                    "name": "Daño del sello",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Daño de detonación",
+                    "text": "65/90/115/140/165"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "BaseMarkDamage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "CooldownRefund": [
+                    0.3
+                ],
+                "ManaRefund": [
+                    1
+                ],
+                "MarkDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "BonusMinionDamage": {
+                    "text": "10–146 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                18,
+                                26,
+                                34,
+                                42,
+                                50,
+                                58,
+                                66,
+                                74,
+                                82,
+                                90,
+                                98,
+                                106,
+                                114,
+                                122,
+                                130,
+                                138,
+                                146
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "65/90/115/140/165 (+35% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MarkDamage": {
+                    "text": "65/90/115/140/165 (+35% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            105,
+                            130,
+                            155,
+                            180,
+                            205
+                        ],
+                        "CooldownRefund": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "105/130/155/180/205 (+35% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        130,
+                                        155,
+                                        180,
+                                        205
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% PH",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "LeBlanc proyecta un sello sobre un enemigo, lo que inflige 105/130/155/180/205 (+35% PH) de daño mágico y lo marca durante 3.5 seg.\nSi el enemigo marcado recibe daño de una habilidad, el sello se detona e inflige 65/90/115/140/165 (+35% PH) de daño mágico.\nSi alguna de estas etapas mata al objetivo, LeBlanc restaura un 100% del costo de Maná y un 100% del enfriamiento restante de este hechizo.\nEl sello inicial inflige 10–146 (Nivel 1–18) de daño adicional a súbditos.",
+                    "markup": "LeBlanc proyecta un sello sobre un enemigo, lo que inflige <magicDamage><number of=\"Damage\">105/130/155/180/205 (+35% PH)</number> de daño mágico</magicDamage> y lo marca durante <number of=\"MarkDuration\">3.5</number> seg.<br><br>Si el enemigo marcado recibe daño de una habilidad, el sello se detona e inflige <magicDamage><number of=\"MarkDamage\">65/90/115/140/165 (+35% PH)</number> de daño mágico</magicDamage>.<br><br>Si alguna de estas etapas mata al objetivo, LeBlanc restaura un <number of=\"ManaRefund\" times=\"100\" unit=\"%\">100%</number> del costo de Maná y un <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">100%</number> del enfriamiento restante de este hechizo.<br><br><rules>El sello inicial inflige <number of=\"BonusMinionDamage\">10–146 (Nivel 1–18)</number> de daño adicional a súbditos. </rules>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeblancQ",
+                    "speed": 2000,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeblancW",
+            "name": "Distorsión",
+            "icon": "game/assets/characters/leblanc/hud/icons2d/leblancw.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                13.75,
+                12.5,
+                11.25,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                600
+            ],
+            "summary": "LeBlanc se desplaza hacia una ubicación, lo que inflige daño a los enemigos cercanos en la zona. En los 4 seg siguientes, podrás reactivar Distorsión para regresar a tu ubicación inicial.",
+            "description": "LeBlanc se desplaza e inflige 75/115/155/195/235 (+90% PH) de daño mágico a los enemigos cercanos. Tras 4 seg después de deslizarse, LeBlanc puede relanzar la habilidad.\nReactivación: LeBlanc regresa a su ubicación inicial.",
+            "markup": "LeBlanc se desplaza e inflige <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+90% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos. Tras <number of=\"SnapbackTimeAllowed\">4</number> seg después de deslizarse, LeBlanc puede <recast>relanzar</recast> la habilidad.<br><br><recast>Reactivación:</recast> LeBlanc regresa a su ubicación inicial.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "15/13.75/12.5/11.25/10"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "SnapbackDelay": [
+                    0.2
+                ],
+                "SnapbackQueueWindow": [
+                    0.2
+                ],
+                "SnapbackTimeAllowed": [
+                    4
+                ],
+                "SpellMaxRange": [
+                    600
+                ],
+                "WAPRatio": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "WAPRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/115/155/195/235 (+70% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        115,
+                                        155,
+                                        195,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "LeBlanc se desplaza e inflige 75/115/155/195/235 (+70% PH) de daño mágico a los enemigos cercanos. Tras 4 seg después de deslizarse, LeBlanc puede relanzar la habilidad.\nReactivación: LeBlanc regresa a su ubicación inicial.",
+                    "markup": "LeBlanc se desplaza e inflige <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+70% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos. Tras <number of=\"SnapbackTimeAllowed\">4</number> seg después de deslizarse, LeBlanc puede <recast>relanzar</recast> la habilidad.<br><br><recast>Reactivación:</recast> LeBlanc regresa a su ubicación inicial."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "LeblancWReturn",
+                    "name": "Distorsión, regreso",
+                    "icon": "game/assets/characters/leblanc/hud/icons2d/leblancwreturn.png",
+                    "ranks": 5,
+                    "range": [
+                        25000
+                    ],
+                    "description": "LeBlanc vuelve a su marcador amarillo.",
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "queueThreshold": 0.3,
+                    "targeting": "location"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeblancE",
+            "name": "Cadenas Etéreas",
+            "icon": "game/assets/characters/leblanc/hud/icons2d/leblance.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.25,
+                12.5,
+                11.75,
+                11
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                925
+            ],
+            "summary": "LeBlanc arroja una cadena que la vincula con el primer enemigo alcanzado. Si el objetivo permanece encadenado por 1.5 seg, LeBlanc lo inmoviliza y le inflige daño adicional.",
+            "description": "LeBlanc lanza una cadena que encadena al primer enemigo que golpea, lo que inflige 50/70/90/110/130 (+40% PH) de daño mágico y otorga Visión Verdadera.\nSi permanece encadenado durante 1.5 seg, LeBlanc lo inmoviliza durante 1.5 seg y le inflige 80/120/160/200/240 (+85% PH) de daño mágico adicional.",
+            "markup": "LeBlanc lanza una cadena que encadena al primer enemigo que golpea, lo que inflige <magicDamage><number of=\"InitialDamage\">50/70/90/110/130 (+40% PH)</number> de daño mágico</magicDamage> y otorga <keywordStealth>Visión Verdadera</keywordStealth>.<br><br>Si permanece encadenado durante <number of=\"TetherDuration\">1.5</number> seg, LeBlanc lo <status>inmoviliza</status> durante <number of=\"RootDuration\">1.5</number> seg y le inflige <magicDamage><number of=\"DelayedDamage\">80/120/160/200/240 (+85% PH)</number> de daño mágico</magicDamage> adicional.",
+            "levelUp": [
+                {
+                    "name": "Daño de cadena",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Daño de inmovilización",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "14/13.25/12.5/11.75/11"
+                }
+            ],
+            "values": {
+                "BaseDelayedDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BaseInitialDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "DelayedAPRatio": [
+                    0.85
+                ],
+                "InitialAPRatio": [
+                    0.4
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "TetherDistance": [
+                    865
+                ],
+                "TetherDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DelayedDamage": {
+                    "text": "80/120/160/200/240 (+85% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% PH",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "50/70/90/110/130 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDelayedDamage": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ]
+                    },
+                    "formulas": {
+                        "DelayedDamage": {
+                            "text": "100/140/180/220/260 (+85% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "85% PH",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "LeBlanc lanza una cadena que encadena al primer enemigo que golpea, lo que inflige 50/70/90/110/130 (+40% PH) de daño mágico y otorga Visión Verdadera.\nSi permanece encadenado durante 1.5 seg, LeBlanc lo inmoviliza durante 1.5 seg y le inflige 100/140/180/220/260 (+85% PH) de daño mágico adicional.",
+                    "markup": "LeBlanc lanza una cadena que encadena al primer enemigo que golpea, lo que inflige <magicDamage><number of=\"InitialDamage\">50/70/90/110/130 (+40% PH)</number> de daño mágico</magicDamage> y otorga <keywordStealth>Visión Verdadera</keywordStealth>.<br><br>Si permanece encadenado durante <number of=\"TetherDuration\">1.5</number> seg, LeBlanc lo <status>inmoviliza</status> durante <number of=\"RootDuration\">1.5</number> seg y le inflige <magicDamage><number of=\"DelayedDamage\">100/140/180/220/260 (+85% PH)</number> de daño mágico</magicDamage> adicional."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeblancEMissile",
+                    "speed": 1750,
+                    "width": 55,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeblancR",
+            "name": "Mímica",
+            "icon": "game/assets/characters/leblanc/hud/icons2d/leblancr.png",
+            "ranks": 3,
+            "cooldown": [
+                45,
+                35,
+                25
+            ],
+            "costText": "Sin costo",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                5
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "LeBlanc lanza una versión copiada de uno de sus hechizos básicos.",
+            "description": "LeBlanc copia su habilidad más reciente y la vuelve a lanzar. La habilidad copiada inflige daño aumentado.\nMímica: Sello de la Maldad inflige 70/150/230 (+40% PH) de daño mágico al aplicarse y 140/300/460 (+80% PH) de daño mágico al consumirse.\nMímica: Distorsión inflige 150/315/480 (+90% PH) de daño mágico.\nMímica: Cadenas Etéreas inflige 70/150/230 (+40% PH) de daño mágico al encadenar y 140/300/460 (+85% PH) de daño mágico al inmovilizar.",
+            "markup": "LeBlanc copia su habilidad más reciente y la vuelve a lanzar. La habilidad copiada inflige daño aumentado.<br><br><spellName>Mímica: Sello de la Maldad</spellName> inflige <magicDamage><number of=\"RQ1Damage\">70/150/230 (+40% PH)</number> de daño mágico</magicDamage> al aplicarse y <magicDamage><number of=\"RQ2Damage\">140/300/460 (+80% PH)</number> de daño mágico</magicDamage> al consumirse.<br><spellName>Mímica: Distorsión</spellName> inflige <magicDamage><number of=\"RWDamage\">150/315/480 (+90% PH)</number> de daño mágico</magicDamage>.<br><spellName>Mímica: Cadenas Etéreas</spellName> inflige <magicDamage><number of=\"RE1Damage\">70/150/230 (+40% PH)</number> de daño mágico</magicDamage> al encadenar y <magicDamage><number of=\"RE2Damage\">140/300/460 (+85% PH)</number> de daño mágico</magicDamage> al <status>inmovilizar</status>.",
+            "levelUp": [
+                {
+                    "name": "Daño de Mímica: Sello de la Maldad / Mímica: Cadenas Etéreas",
+                    "text": "70/150/230"
+                },
+                {
+                    "name": "Daño de marca o de inmovilización de Mímica",
+                    "text": "140/300/460"
+                },
+                {
+                    "name": "Daño de Mímica: Distorsión",
+                    "text": "150/315/480"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "45/35/25"
+                }
+            ],
+            "values": {
+                "RE1Base": [
+                    70,
+                    150,
+                    230
+                ],
+                "RE2Base": [
+                    140,
+                    300,
+                    460
+                ],
+                "RQ1Base": [
+                    70,
+                    150,
+                    230
+                ],
+                "RQ1RE1BaseAPRatio": [
+                    0.4
+                ],
+                "RQ2Base": [
+                    140,
+                    300,
+                    460
+                ],
+                "RQMarkDuration": [
+                    3.5
+                ],
+                "RWBase": [
+                    150,
+                    315,
+                    480
+                ]
+            },
+            "formulas": {
+                "RE1Damage": {
+                    "text": "70/150/230 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                150,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "RE2Damage": {
+                    "text": "140/300/460 (+85% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                300,
+                                460
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% PH",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "RQ1Damage": {
+                    "text": "70/150/230 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                150,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "RQ2Damage": {
+                    "text": "140/300/460 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                300,
+                                460
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "RWDamage": {
+                    "text": "150/315/480 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                315,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RE1Base": [
+                            90,
+                            160,
+                            230
+                        ],
+                        "RQ1Base": [
+                            90,
+                            160,
+                            230
+                        ],
+                        "RQ1RE1BaseAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "RE1Damage": {
+                            "text": "90/160/230 (+50% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        160,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "RQ1Damage": {
+                            "text": "90/160/230 (+50% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        160,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "LeBlanc copia su habilidad más reciente y la vuelve a lanzar. La habilidad copiada inflige daño aumentado.\nMímica: Sello de la Maldad inflige 90/160/230 (+50% PH) de daño mágico al aplicarse y 140/300/460 (+80% PH) de daño mágico al consumirse.\nMímica: Distorsión inflige 150/315/480 (+90% PH) de daño mágico.\nMímica: Cadenas Etéreas inflige 90/160/230 (+50% PH) de daño mágico al encadenar y 140/300/460 (+85% PH) de daño mágico al inmovilizar.",
+                    "markup": "LeBlanc copia su habilidad más reciente y la vuelve a lanzar. La habilidad copiada inflige daño aumentado.<br><br><spellName>Mímica: Sello de la Maldad</spellName> inflige <magicDamage><number of=\"RQ1Damage\">90/160/230 (+50% PH)</number> de daño mágico</magicDamage> al aplicarse y <magicDamage><number of=\"RQ2Damage\">140/300/460 (+80% PH)</number> de daño mágico</magicDamage> al consumirse.<br><spellName>Mímica: Distorsión</spellName> inflige <magicDamage><number of=\"RWDamage\">150/315/480 (+90% PH)</number> de daño mágico</magicDamage>.<br><spellName>Mímica: Cadenas Etéreas</spellName> inflige <magicDamage><number of=\"RE1Damage\">90/160/230 (+50% PH)</number> de daño mágico</magicDamage> al encadenar y <magicDamage><number of=\"RE2Damage\">140/300/460 (+85% PH)</number> de daño mágico</magicDamage> al <status>inmovilizar</status>."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "LeblancRE",
+                    "name": "Mímica: Cadenas Etéreas",
+                    "icon": "game/assets/characters/leblanc/hud/icons2d/leblancre.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        45,
+                        35,
+                        25
+                    ],
+                    "range": [
+                        925
+                    ],
+                    "description": "LeBlanc copia Cadenas Etéreas, lo que inflige 70/150/230 (+40% PH) de daño mágico al encadenar y 140/300/460 (+85% PH) de daño mágico al inmovilizar.",
+                    "markup": "LeBlanc copia <spellName>Cadenas Etéreas</spellName>, lo que inflige <magicDamage><number of=\"LeblancR:RE1Damage\">70/150/230 (+40% PH)</number> de daño mágico</magicDamage> al encadenar y <magicDamage><number of=\"LeblancR:RE2Damage\">140/300/460 (+85% PH)</number> de daño mágico</magicDamage> al <status>inmovilizar</status>.",
+                    "formulas": {
+                        "LeblancR:RE1Damage": {
+                            "text": "70/150/230 (+40% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        150,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeblancR:RE2Damage": {
+                            "text": "140/300/460 (+85% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        300,
+                                        460
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "85% PH",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "CHERRY": {
+                            "values": {},
+                            "formulas": {
+                                "LeblancR:RE1Damage": {
+                                    "text": "90/160/230 (+50% PH)",
+                                    "parts": [
+                                        {
+                                            "values": [
+                                                90,
+                                                160,
+                                                230
+                                            ]
+                                        },
+                                        {
+                                            "by": "ap",
+                                            "text": "50% PH",
+                                            "values": [
+                                                0.5
+                                            ]
+                                        }
+                                    ]
+                                }
+                            },
+                            "description": "LeBlanc copia Cadenas Etéreas, lo que inflige 90/160/230 (+50% PH) de daño mágico al encadenar y 140/300/460 (+85% PH) de daño mágico al inmovilizar.",
+                            "markup": "LeBlanc copia <spellName>Cadenas Etéreas</spellName>, lo que inflige <magicDamage><number of=\"LeblancR:RE1Damage\">90/160/230 (+50% PH)</number> de daño mágico</magicDamage> al encadenar y <magicDamage><number of=\"LeblancR:RE2Damage\">140/300/460 (+85% PH)</number> de daño mágico</magicDamage> al <status>inmovilizar</status>."
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "LeblancREMissile",
+                            "speed": 1750,
+                            "width": 55,
+                            "castRange": [
+                                950
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        925
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "R",
+                    "spell": "LeblancRQ",
+                    "name": "Mímica: Sello de la Maldad",
+                    "icon": "game/assets/characters/leblanc/hud/icons2d/leblancrq.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        45,
+                        35,
+                        25
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "description": "LeBlanc imita el Sello de la Maldad, lo que inflige 70/150/230 (+40% PH) de daño mágico al aplicarlo y 140/300/460 (+80% PH) de daño mágico al consumirse.\nSi alguna de estas etapas mata al objetivo, LeBlanc restaura un 100% del costo de Maná y un 30% del enfriamiento restante de este hechizo.\nEl sello inflige 10–146 (Nivel 1–18) de daño adicional a súbditos.",
+                    "markup": "LeBlanc imita el <spellName>Sello de la Maldad</spellName>, lo que inflige <magicDamage><number of=\"LeblancR:RQ1Damage\">70/150/230 (+40% PH)</number> de daño mágico</magicDamage> al aplicarlo y <magicDamage><number of=\"LeblancR:RQ2Damage\">140/300/460 (+80% PH)</number> de daño mágico</magicDamage> al consumirse.<br><br>Si alguna de estas etapas mata al objetivo, LeBlanc restaura un <number of=\"LeblancQ:ManaRefund\" times=\"100\" unit=\"%\">100%</number> del costo de Maná y un <number of=\"LeblancQ:CooldownRefund\" times=\"100\" unit=\"%\">30%</number> del enfriamiento restante de este hechizo.<br><br><rules>El sello inflige <number of=\"LeblancQ:BonusMinionDamage\">10–146 (Nivel 1–18)</number> de daño adicional a súbditos. </rules>",
+                    "formulas": {
+                        "LeblancQ:BonusMinionDamage": {
+                            "text": "10–146 (Nivel 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        10,
+                                        18,
+                                        26,
+                                        34,
+                                        42,
+                                        50,
+                                        58,
+                                        66,
+                                        74,
+                                        82,
+                                        90,
+                                        98,
+                                        106,
+                                        114,
+                                        122,
+                                        130,
+                                        138,
+                                        146
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeblancQ:CooldownRefund": {
+                            "text": "0.3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeblancQ:ManaRefund": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeblancR:RQ1Damage": {
+                            "text": "70/150/230 (+40% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        150,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeblancR:RQ2Damage": {
+                            "text": "140/300/460 (+80% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        300,
+                                        460
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% PH",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "CHERRY": {
+                            "values": {},
+                            "formulas": {
+                                "LeblancQ:CooldownRefund": {
+                                    "text": "1",
+                                    "parts": [
+                                        {
+                                            "values": [
+                                                1
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "LeblancR:RQ1Damage": {
+                                    "text": "90/160/230 (+50% PH)",
+                                    "parts": [
+                                        {
+                                            "values": [
+                                                90,
+                                                160,
+                                                230
+                                            ]
+                                        },
+                                        {
+                                            "by": "ap",
+                                            "text": "50% PH",
+                                            "values": [
+                                                0.5
+                                            ]
+                                        }
+                                    ]
+                                }
+                            },
+                            "description": "LeBlanc imita el Sello de la Maldad, lo que inflige 90/160/230 (+50% PH) de daño mágico al aplicarlo y 140/300/460 (+80% PH) de daño mágico al consumirse.\nSi alguna de estas etapas mata al objetivo, LeBlanc restaura un 100% del costo de Maná y un 100% del enfriamiento restante de este hechizo.\nEl sello inflige 10–146 (Nivel 1–18) de daño adicional a súbditos.",
+                            "markup": "LeBlanc imita el <spellName>Sello de la Maldad</spellName>, lo que inflige <magicDamage><number of=\"LeblancR:RQ1Damage\">90/160/230 (+50% PH)</number> de daño mágico</magicDamage> al aplicarlo y <magicDamage><number of=\"LeblancR:RQ2Damage\">140/300/460 (+80% PH)</number> de daño mágico</magicDamage> al consumirse.<br><br>Si alguna de estas etapas mata al objetivo, LeBlanc restaura un <number of=\"LeblancQ:ManaRefund\" times=\"100\" unit=\"%\">100%</number> del costo de Maná y un <number of=\"LeblancQ:CooldownRefund\" times=\"100\" unit=\"%\">100%</number> del enfriamiento restante de este hechizo.<br><br><rules>El sello inflige <number of=\"LeblancQ:BonusMinionDamage\">10–146 (Nivel 1–18)</number> de daño adicional a súbditos. </rules>"
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "LeblancRQ",
+                            "speed": 2000,
+                            "castRange": [
+                                700
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        700
+                    ],
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "R",
+                    "spell": "LeblancRW",
+                    "name": "Mímica: Distorsión",
+                    "icon": "game/assets/characters/leblanc/hud/icons2d/leblancrw.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        45,
+                        35,
+                        25
+                    ],
+                    "range": [
+                        600
+                    ],
+                    "description": "LeBlanc copia Distorsión, lo que inflige 150/315/480 (+90% PH) de daño mágico.",
+                    "markup": "LeBlanc copia <spellName>Distorsión</spellName>, lo que inflige <magicDamage><number of=\"LeblancR:RWDamage\">150/315/480 (+90% PH)</number> de daño mágico</magicDamage>.",
+                    "formulas": {
+                        "LeblancR:RWDamage": {
+                            "text": "150/315/480 (+90% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        315,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% PH",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        600
+                    ],
+                    "queueThreshold": 0.5,
+                    "targeting": "area",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "R",
+                    "spell": "LeblancRWReturn",
+                    "name": "Mímica: Distorsión, regreso",
+                    "icon": "game/assets/characters/leblanc/hud/icons2d/leblancrwreturn.png",
+                    "ranks": 3,
+                    "range": [
+                        25000
+                    ],
+                    "description": "LeBlanc regresa a su marcador rojo.",
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "queueThreshold": 0.3,
+                    "targeting": "location"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Ráfaga",
+        "Móvil"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02174
+        }
+    ],
+    "attack": {
+        "castTime": 0.2532928,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeblancBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "LeblancCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "LeblancBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1399 @@
+{
+    "id": 102,
+    "alias": "Shyvana",
+    "name": "Shyvana",
+    "title": "il mezzo-drago",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/102.png",
+    "resource": "Furia",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 95,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 350,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ShyvanaPassive",
+            "name": "Cotta di scaglie",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_passive.png",
+            "ranks": 1,
+            "summary": "Le eliminazioni di campioni nemici, minion grandi e mostri grandi conferiscono a Shyvana cariche di Cotta di scaglie, migliorando le sue difese.",
+            "description": "Le eliminazioni di campioni, minion grandi e mostri fanno guadagnare a Shyvana cariche di Cotta di scaglie ; ogni carica garantisce a Shyvana 0.3 armatura e 0.3 resistenza magica permanenti.\nArmatura bonus: 0.3 per carica\nResistenza magica bonus: 0.3 per carica",
+            "details": "I mostri grandi e i minion d'assedio forniscono 1 carica.\nI campioni e i mostri epici concedono 3 cariche.",
+            "markup": "Le eliminazioni di campioni, minion grandi e mostri fanno guadagnare a Shyvana cariche di <spellName>Cotta di scaglie </spellName>; ogni carica garantisce a Shyvana <scaleArmor><number of=\"BonusArmor\">0.3</number> armatura</scaleArmor> e <scaleMR><number of=\"BonusMagicResist\">0.3</number> resistenza magica</scaleMR> permanenti.<br><br><scaleArmor>Armatura bonus: <number of=\"Calc_Bonus_Armor\">0.3 per carica</number></scaleArmor><br><scaleMR>Resistenza magica bonus: <number of=\"Calc_Bonus_MR\">0.3 per carica</number></scaleMR>",
+            "values": {
+                "BonusArmor": [
+                    0.3
+                ],
+                "BonusMagicResist": [
+                    0.3
+                ],
+                "PassiveScale": [
+                    0.3
+                ],
+                "Stacks_Per_Buff_Monster": [
+                    1
+                ],
+                "Stacks_Per_Champion": [
+                    3
+                ],
+                "Stacks_Per_Epic_Monster": [
+                    3
+                ],
+                "Stacks_Per_Large_Monster": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Bonus_Armor": {
+                    "text": "0.3 per carica",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.3 per carica",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Bonus_MR": {
+                    "text": "0.3 per carica",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.3 per carica",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusArmor": [
+                            1.2
+                        ],
+                        "BonusMagicResist": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Bonus_Armor": {
+                            "text": "1.2 per carica",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "1.2 per carica",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Bonus_MR": {
+                            "text": "0.8 per carica",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.8 per carica",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Le eliminazioni di campioni, minion grandi e mostri fanno guadagnare a Shyvana cariche di Cotta di scaglie ; ogni carica garantisce a Shyvana 1.2 armatura e 0.8 resistenza magica permanenti.\nArmatura bonus: 1.2 per carica\nResistenza magica bonus: 0.8 per carica",
+                    "markup": "Le eliminazioni di campioni, minion grandi e mostri fanno guadagnare a Shyvana cariche di <spellName>Cotta di scaglie </spellName>; ogni carica garantisce a Shyvana <scaleArmor><number of=\"BonusArmor\">1.2</number> armatura</scaleArmor> e <scaleMR><number of=\"BonusMagicResist\">0.8</number> resistenza magica</scaleMR> permanenti.<br><br><scaleArmor>Armatura bonus: <number of=\"Calc_Bonus_Armor\">1.2 per carica</number></scaleArmor><br><scaleMR>Resistenza magica bonus: <number of=\"Calc_Bonus_MR\">0.8 per carica</number></scaleMR>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ShyvanaQ",
+            "name": "Attacco cinereo",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                25000
+            ],
+            "summary": "Il prossimo attacco di Shyvana colpisce sia il bersaglio sia l'area circostante. Quest'abilità può essere rilanciata. Quando è in forma draconica, ottiene un ulteriore utilizzo, infliggendo ingenti danni a un singolo bersaglio.",
+            "description": "Passiva: gli attacchi di Shyvana infliggono 1% (+1.1% / 100 attacco fisico bonus) salute massima in danni magici sul colpo e riducono la ricarica dell'abilità di 0.5 secondo/i.\nAttiva: il prossimo attacco di Shyvana colpisce il bersaglio e l'area circostante, infliggendo 10/15/20/25/30 (+110% attacco fisico) (+30% potere magico) danni fisici. Questa abilità può essere rilanciata dopo un attacco o un breve intervallo entro i prossimi 4 secondo/i.\nForma del drago: Shyvana ottiene un rilancio aggiuntivo che la porta a mordere il bersaglio del suo prossimo attacco, infliggendo 15/22.5/30/37.5/45 (+165% attacco fisico) (+45% potere magico) danni puri.",
+            "details": "Infligge 10 danni aggiuntivi ai mostri.\nI danni in base alla salute massima non influiscono sulle strutture e contro i non campioni hanno un minimo di 10 e un massimo di 200.\nForma del drago non può infliggere colpi critici con il rilancio finale.",
+            "markup": "<spellPassive>Passiva:</spellPassive> gli attacchi di Shyvana infliggono <magicDamage><number of=\"Calc_Max_Health_Damage\" times=\"100\" unit=\"%\">1% (+1.1% / 100 attacco fisico bonus)</number> salute massima in danni magici</magicDamage> <OnHit> sul colpo</OnHit> e riducono la ricarica dell'abilità di <number of=\"Cooldown_Reduction\">0.5</number> secondo/i.<br><br><spellActive>Attiva:</spellActive> il prossimo attacco di Shyvana colpisce il bersaglio e l'area circostante, infliggendo <physicalDamage><number of=\"Calc_Damage\">10/15/20/25/30 (+110% attacco fisico) (+30% potere magico)</number> danni fisici</physicalDamage>. Questa abilità può essere <recast>rilanciata</recast> dopo un attacco o un breve intervallo entro i prossimi <number of=\"RecastDuration\">4</number> secondo/i.<br><br><keywordMajor>Forma del drago</keywordMajor>: Shyvana ottiene un <recast>rilancio</recast> aggiuntivo che la porta a mordere il bersaglio del suo prossimo attacco, infliggendo <trueDamage><number of=\"Calc_Dragon_Form_Damage\">15/22.5/30/37.5/45 (+165% attacco fisico) (+45% potere magico)</number> danni puri</trueDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Danni",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "Base_Damage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Bonus_Attack_Range": [
+                    50
+                ],
+                "Cooldown_Reduction": [
+                    0.5
+                ],
+                "Damage_AD_Ratio": [
+                    1.1
+                ],
+                "Damage_Monster_Bonus": [
+                    10
+                ],
+                "EnhanceDuration": [
+                    6
+                ],
+                "LockoutDuration": [
+                    1.5
+                ],
+                "Max_Health_AD_Ratio": [
+                    0.00011
+                ],
+                "Max_Health_Damage": [
+                    0.01
+                ],
+                "Q1Length": [
+                    450
+                ],
+                "Q2Radius": [
+                    275
+                ],
+                "RecastDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "10/15/20/25/30 (+110% attacco fisico) (+30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% attacco fisico",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Dragon_Form_Damage": {
+                    "text": "15/22.5/30/37.5/45 (+165% attacco fisico) (+45% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% attacco fisico",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% potere magico",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Damage": {
+                    "text": "1% (+1.1% / 100 attacco fisico bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.1% / 100 attacco fisico bonus",
+                            "values": [
+                                0.00011
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Maximum": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Minimum": {
+                    "text": "10",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Monster_Bonus": {
+                    "text": "10",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "{aee2a1e8}": {
+                    "text": "100%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_AD_Ratio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "10/15/20/25/30 (+100% attacco fisico) (+30% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% attacco fisico",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% potere magico",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Dragon_Form_Damage": {
+                            "text": "15/22.5/30/37.5/45 (+150% attacco fisico) (+45% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "150% attacco fisico",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% potere magico",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: gli attacchi di Shyvana infliggono 1% (+1.1% / 100 attacco fisico bonus) salute massima in danni magici sul colpo e riducono la ricarica dell'abilità di 0.5 secondo/i.\nAttiva: il prossimo attacco di Shyvana colpisce il bersaglio e l'area circostante, infliggendo 10/15/20/25/30 (+100% attacco fisico) (+30% potere magico) danni fisici. Questa abilità può essere rilanciata dopo un attacco o un breve intervallo entro i prossimi 4 secondo/i.\nForma del drago: Shyvana ottiene un rilancio aggiuntivo che la porta a mordere il bersaglio del suo prossimo attacco, infliggendo 15/22.5/30/37.5/45 (+150% attacco fisico) (+45% potere magico) danni puri.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> gli attacchi di Shyvana infliggono <magicDamage><number of=\"Calc_Max_Health_Damage\" times=\"100\" unit=\"%\">1% (+1.1% / 100 attacco fisico bonus)</number> salute massima in danni magici</magicDamage> <OnHit> sul colpo</OnHit> e riducono la ricarica dell'abilità di <number of=\"Cooldown_Reduction\">0.5</number> secondo/i.<br><br><spellActive>Attiva:</spellActive> il prossimo attacco di Shyvana colpisce il bersaglio e l'area circostante, infliggendo <physicalDamage><number of=\"Calc_Damage\">10/15/20/25/30 (+100% attacco fisico) (+30% potere magico)</number> danni fisici</physicalDamage>. Questa abilità può essere <recast>rilanciata</recast> dopo un attacco o un breve intervallo entro i prossimi <number of=\"RecastDuration\">4</number> secondo/i.<br><br><keywordMajor>Forma del drago</keywordMajor>: Shyvana ottiene un <recast>rilancio</recast> aggiuntivo che la porta a mordere il bersaglio del suo prossimo attacco, infliggendo <trueDamage><number of=\"Calc_Dragon_Form_Damage\">15/22.5/30/37.5/45 (+150% attacco fisico) (+45% potere magico)</number> danni puri</trueDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "W",
+            "spell": "ShyvanaW",
+            "name": "Egida infernale",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.25,
+                11.5,
+                10.75,
+                10
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                350
+            ],
+            "summary": "Shyvana ottiene uno scudo, velocità di movimento e, dopo un breve ritardo, l'area intorno a lei esplode. Quando è in forma draconica, l'esplosione le fornisce guarigione se colpisce un campione nemico.",
+            "description": "Shyvana si avvolge nelle fiamme per 2.5 secondo/i, ottenendo uno scudo da 60/80/100/120/140 (+12% salute bonus), aumentato di 18/24/30/36/42 (+3.6% salute bonus) per ogni campione nemico vicino, e 25% velocità di movimento che aumenta fino a 43.75% quando si muove verso i campioni nemici.\nQuando l'effetto termina, lo scudo si rompe, oppure al rilancio l'area intorno a lei esplode, infliggendo 80/100/120/140/160 (+65% potere magico) danni magici.\nForma del drago: se la detonazione colpisce un campione nemico, Shyvana rigenera 60–100 (Livello 1–18) + 4–8% (Livello 1–18) salute mancante.",
+            "markup": "Shyvana si avvolge nelle fiamme per <number of=\"Duration\">2.5</number> secondo/i, ottenendo uno <shield>scudo da <number of=\"Calc_Shield\">60/80/100/120/140 (+12% salute bonus)</number></shield>, aumentato di <shield><number of=\"Calc_Shield_Per_Nearby_Champion\">18/24/30/36/42 (+3.6% salute bonus)</number></shield> per ogni campione nemico vicino, e <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">25%</number> velocità di movimento</speed> che aumenta fino a <speed><number of=\"MoveSpeedTowardsEnemies\" times=\"100\" unit=\"%\">43.75%</number></speed> quando si muove verso i campioni nemici.<br><br>Quando l'effetto termina, lo <shield>scudo</shield> si rompe, oppure al <recast>rilancio</recast> l'area intorno a lei esplode, infliggendo <magicDamage><number of=\"Damage\">80/100/120/140/160 (+65% potere magico)</number> danni magici</magicDamage>.<br><br><keywordMajor>Forma del drago:</keywordMajor> se la detonazione colpisce un campione nemico, Shyvana rigenera <healing><number of=\"Calc_Base_Heal\">60–100 (Livello 1–18)</number> + <number of=\"Calc_Missing_Health_Heal\" times=\"100\" unit=\"%\">4–8% (Livello 1–18)</number> salute mancante</healing>.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "13/12.25/11.5/10.75/10"
+                },
+                {
+                    "name": "Quantità scudo",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Danni",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "BaseMoveSpeed": [
+                    0.25
+                ],
+                "Duration": [
+                    2.5
+                ],
+                "MissingHealthHealMultiplier": [
+                    2
+                ],
+                "MoveSpeedAmpTowardsEnemies": [
+                    1.75
+                ],
+                "Radius": [
+                    350
+                ],
+                "Shield": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "ShieldMaxHealth": [
+                    0.12
+                ],
+                "Shield_Radius": [
+                    600
+                ]
+            },
+            "formulas": {
+                "Calc_Base_Heal": {
+                    "text": "60–100 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                62.3529,
+                                64.7059,
+                                67.0588,
+                                69.4118,
+                                71.7647,
+                                74.1176,
+                                76.4706,
+                                78.8235,
+                                81.1765,
+                                83.5294,
+                                85.8824,
+                                88.2353,
+                                90.5882,
+                                92.9412,
+                                95.2941,
+                                97.6471,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Heal_Max": {
+                    "text": "150–400 (Livello 1–18) (+10% potere magico) (+20% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                164.706,
+                                179.412,
+                                194.118,
+                                208.824,
+                                223.529,
+                                238.235,
+                                252.941,
+                                267.647,
+                                282.353,
+                                297.059,
+                                311.765,
+                                326.471,
+                                341.176,
+                                355.882,
+                                370.588,
+                                385.294,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% attacco fisico bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Heal_Min": {
+                    "text": "75–200 (Livello 1–18) (+5% potere magico) (+10% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                82.3529,
+                                89.7059,
+                                97.0588,
+                                104.412,
+                                111.765,
+                                119.118,
+                                126.471,
+                                133.824,
+                                141.176,
+                                148.529,
+                                155.882,
+                                163.235,
+                                170.588,
+                                177.941,
+                                185.294,
+                                192.647,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% potere magico",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% attacco fisico bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Missing_Health_Heal": {
+                    "text": "4–8% (Livello 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0423529,
+                                0.0447059,
+                                0.0470588,
+                                0.0494118,
+                                0.0517647,
+                                0.0541176,
+                                0.0564706,
+                                0.0588235,
+                                0.0611765,
+                                0.0635294,
+                                0.0658824,
+                                0.0682353,
+                                0.0705882,
+                                0.0729412,
+                                0.0752941,
+                                0.0776471,
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "60/80/100/120/140 (+12% salute bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "12% salute bonus",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield_Per_Nearby_Champion": {
+                    "text": "18/24/30/36/42 (+3.6% salute bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                18,
+                                24,
+                                30,
+                                36,
+                                42
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3.6% salute bonus",
+                            "values": [
+                                0.036
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "80/100/120/140/160 (+65% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% potere magico",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeed": {
+                    "text": "25%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedTowardsEnemies": {
+                    "text": "43.75%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4375
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ShyvanaE",
+            "name": "Raffica pirica",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                800
+            ],
+            "summary": "Shyvana lancia una palla di fuoco che esplode colpendo un bersaglio grande e lo rallenta. In forma draconica, attraversa ed esplode colpendo i nemici di grandi dimensioni, lasciando dietro di sé una scia di fuoco.",
+            "description": "Shyvana lancia una palla di fuoco sulla posizione bersaglio, infliggendo 50/65/80/95/110 (+60/65/70/75/80% potere magico) + 5% salute massima come danni magici e rallentando di un 30% per 2 secondo/i. Esplode a contatto con un nemico o quando raggiunge la sua destinazione.\nForma del drago: la palla di fuoco di Shyvana è più grande e trafigge i nemici. Quando colpisce un campione, un mostro grande o raggiunge il suo limite massimo, scatena un'ondata di fuoco che infligge 62.5/81.25/100/118.75/137.5 (+75/81.25/87.5/93.75/100% potere magico) + 6.25% salute massima come danni magici e rallenta di un 30% per 2 secondo/i. La palla di fuoco lascia una scia per 2 secondo/i che infligge 15/20/25 (Livello 1/11/16) (+5% potere magico) danni magici al secondo.",
+            "details": "Le esplosioni sovrapposte di Forma del drago infliggono 40% danni.",
+            "markup": "Shyvana lancia una palla di fuoco sulla posizione bersaglio, infliggendo <magicDamage><number of=\"Damage\">50/65/80/95/110 (+60/65/70/75/80% potere magico)</number> + <number of=\"Calc_Max_Health_Damage\" times=\"100\" unit=\"%\">5%</number> salute massima come danni magici</magicDamage> e <status>rallentando di un <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number> per <number of=\"SlowDuration\">2</number> secondo/i</status>. Esplode a contatto con un nemico o quando raggiunge la sua destinazione.<br><br><keywordMajor>Forma del drago:</keywordMajor> la palla di fuoco di Shyvana è più grande e trafigge i nemici. Quando colpisce un campione, un mostro grande o raggiunge il suo limite massimo, scatena un'ondata di fuoco che infligge <magicDamage><number of=\"Calc_Dragon_Damage\">62.5/81.25/100/118.75/137.5 (+75/81.25/87.5/93.75/100% potere magico)</number> + <number of=\"Calc_Max_Health_Dragon_Damage\" times=\"100\" unit=\"%\">6.25%</number> salute massima come danni magici</magicDamage> e <status>rallenta di un <number of=\"Calc_Slow_Dragon\" times=\"100\" unit=\"%\">30%</number> per <number of=\"SlowDuration\">2</number> secondo/i</status>. La palla di fuoco lascia una scia per <number of=\"GroundLingerDuration\">2</number> secondo/i che infligge <magicDamage><number of=\"DamagePerSecond\">15/20/25 (Livello 1/11/16) (+5% potere magico)</number> danni magici al secondo</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Danni",
+                    "text": "50/65/80/95/110"
+                },
+                {
+                    "name": "Rapporto potere magico totale",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "BaseDamagePerSecond": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DamageAPRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageDragonMod": [
+                    1.25
+                ],
+                "DragonCastRangeScale": [
+                    0.4
+                ],
+                "DragonGroundRadius": [
+                    300
+                ],
+                "DragonTrailRadius": [
+                    100
+                ],
+                "GroundLingerDuration": [
+                    2
+                ],
+                "GroundRadius": [
+                    150
+                ],
+                "MaxHealthDamage": [
+                    0.05
+                ],
+                "RepeatExplosionDelay": [
+                    0.25
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "TrailRadius": [
+                    75
+                ]
+            },
+            "formulas": {
+                "Calc_Dragon_Damage": {
+                    "text": "62.5/81.25/100/118.75/137.5 (+75/81.25/87.5/93.75/100% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                62.5,
+                                81.25,
+                                100,
+                                118.75,
+                                137.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75/81.25/87.5/93.75/100% potere magico",
+                            "values": [
+                                0.75,
+                                0.8125,
+                                0.875,
+                                0.9375,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Damage": {
+                    "text": "5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Dragon_Damage": {
+                    "text": "6.25%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.0625
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Maximum": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Minimum": {
+                    "text": "0",
+                    "parts": []
+                },
+                "Calc_Multihit_Efficacy": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow_Dragon": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "50/65/80/95/110 (+60/65/70/75/80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60/65/70/75/80% potere magico",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "15/20/25 (Livello 1/11/16) (+5% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                25,
+                                25,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% potere magico",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ShyvanaE",
+                    "speed": 1500,
+                    "width": 75,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ShyvanaEDragon",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ShyvanaR",
+            "name": "Discesa del dragone",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_r.png",
+            "ranks": 3,
+            "costText": "Richiede 100 Furia del drago",
+            "range": [
+                1050
+            ],
+            "summary": "Shyvana si trasforma in drago e balza in avanti, facendo scappare i nemici sul suo cammino. Quando è in forma draconica, diventa più grande e le sue abilità di base sono potenziate.",
+            "description": "Passiva: Shyvana genera 1.25 Furia draconica colpendo i nemici con attacchi e abilità. La Furia aumenta di 200% in Forma del drago e diminuisce di 75% quando attacca in un'area contro non campioni.\nAttiva: Shyvana si trasforma nella sua Forma del drago, diventando inarrestabile, e vola verso la posizione bersaglio sputando fuoco sui nemici sottostanti, infliggendo 150/250/350 (+100% potere magico) danni magici e facendoli fuggire per 0.75 secondo/i.\nQuando è trasformata, le abilità base di Shyvana vengono potenziate, e lei ottiene 150/250/350 salute bonus, aumenta di dimensioni e guadagna gittata d'attacco. Shyvana perde Furia draconica nel tempo, e la sua trasformazione termina quando non le resta più Furia draconica.",
+            "details": "Shyvana ottiene un 1% di Furia in più da tutte le fonti per ogni punto di velocità abilità suprema. La velocità abilità suprema ottenuta da morta non ha effetto finché Shyvana non torna in vita.",
+            "markup": "<spellPassive>Passiva</spellPassive>: Shyvana genera <keywordMajor><number of=\"Fury_Generation\">1.25</number> Furia draconica</keywordMajor> colpendo i nemici con attacchi e abilità. La Furia aumenta di <number of=\"TT_Fury_Mult\" times=\"100\" unit=\"%\">200%</number> in <keywordMajor>Forma del drago</keywordMajor> e diminuisce di <number of=\"TT_Fury_AoE_Penalty\" times=\"100\" unit=\"%\">75%</number> quando attacca in un'area contro non campioni.<br><br><spellActive>Attiva</spellActive>: Shyvana si trasforma nella sua <keywordMajor>Forma del drago</keywordMajor>, diventando <attention>inarrestabile</attention>, e vola verso la posizione bersaglio sputando fuoco sui nemici sottostanti, infliggendo <magicDamage><number of=\"Damage\">150/250/350 (+100% potere magico)</number> danni magici</magicDamage> e facendoli <status>fuggire per <number of=\"FearDuration\">0.75</number> secondo/i</status>.<br><br>Quando è trasformata, le abilità base di Shyvana vengono potenziate, e lei ottiene <scaleHealth><number of=\"Calc_Bonus_Health\">150/250/350</number> salute bonus</scaleHealth>, aumenta di dimensioni e guadagna gittata d'attacco. Shyvana perde <keywordMajor>Furia draconica</keywordMajor> nel tempo, e la sua trasformazione termina quando non le resta più <keywordMajor>Furia draconica</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Generazione Furia del drago al secondo",
+                    "text": "0.5/0.75/1"
+                },
+                {
+                    "name": "Danni",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Salute bonus",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Dimensioni abilità",
+                    "text": "5/12.5/20%"
+                },
+                {
+                    "name": "Gittata d'attacco",
+                    "text": "25/50/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BonusAttackRange": [
+                    25,
+                    50,
+                    75
+                ],
+                "BonusHealth": [
+                    150,
+                    250,
+                    350
+                ],
+                "FearDuration": [
+                    0.75
+                ],
+                "FuryDragonFormMult": [
+                    3
+                ],
+                "FuryDrainPerSecond": [
+                    6.66666
+                ],
+                "FuryGain": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "FuryGainPerUltHaste": [
+                    0.01
+                ],
+                "Fury_AoE_Efficacy": [
+                    0.25
+                ],
+                "Fury_Generation": [
+                    1.25
+                ],
+                "JumpDampening": [
+                    70
+                ],
+                "JumpDelay": [
+                    0.15
+                ],
+                "JumpForwardMultiplier": [
+                    100
+                ],
+                "JumpGravity": [
+                    25
+                ],
+                "MinCastRange": [
+                    400
+                ],
+                "SizeScaling": [
+                    0.05,
+                    0.125,
+                    0.2
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Calc_Bonus_Health": {
+                    "text": "150/250/350",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "150/250/350 (+100% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% potere magico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TT_Fury_AoE_Penalty": {
+                    "text": "75%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TT_Fury_Mult": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "1050",
+                    "parts": [
+                        {
+                            "values": [
+                                1050
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "FuryDragonFormMult": [
+                            2
+                        ],
+                        "FuryGain": [
+                            5
+                        ],
+                        "Fury_Generation": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "TT_Fury_Mult": {
+                            "text": "100%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: Shyvana genera 2 Furia draconica colpendo i nemici con attacchi e abilità. La Furia aumenta di 100% in Forma del drago e diminuisce di 75% quando attacca in un'area contro non campioni.\nAttiva: Shyvana si trasforma nella sua Forma del drago, diventando inarrestabile, e vola verso la posizione bersaglio sputando fuoco sui nemici sottostanti, infliggendo 150/250/350 (+100% potere magico) danni magici e facendoli fuggire per 0.75 secondo/i.\nQuando è trasformata, le abilità base di Shyvana vengono potenziate, e lei ottiene 150/250/350 salute bonus, aumenta di dimensioni e guadagna gittata d'attacco. Shyvana perde Furia draconica nel tempo, e la sua trasformazione termina quando non le resta più Furia draconica.",
+                    "markup": "<spellPassive>Passiva</spellPassive>: Shyvana genera <keywordMajor><number of=\"Fury_Generation\">2</number> Furia draconica</keywordMajor> colpendo i nemici con attacchi e abilità. La Furia aumenta di <number of=\"TT_Fury_Mult\" times=\"100\" unit=\"%\">100%</number> in <keywordMajor>Forma del drago</keywordMajor> e diminuisce di <number of=\"TT_Fury_AoE_Penalty\" times=\"100\" unit=\"%\">75%</number> quando attacca in un'area contro non campioni.<br><br><spellActive>Attiva</spellActive>: Shyvana si trasforma nella sua <keywordMajor>Forma del drago</keywordMajor>, diventando <attention>inarrestabile</attention>, e vola verso la posizione bersaglio sputando fuoco sui nemici sottostanti, infliggendo <magicDamage><number of=\"Damage\">150/250/350 (+100% potere magico)</number> danni magici</magicDamage> e facendoli <status>fuggire per <number of=\"FearDuration\">0.75</number> secondo/i</status>.<br><br>Quando è trasformata, le abilità base di Shyvana vengono potenziate, e lei ottiene <scaleHealth><number of=\"Calc_Bonus_Health\">150/250/350</number> salute bonus</scaleHealth>, aumenta di dimensioni e guadagna gittata d'attacco. Shyvana perde <keywordMajor>Furia draconica</keywordMajor> nel tempo, e la sua trasformazione termina quando non le resta più <keywordMajor>Furia draconica</keywordMajor>."
+                },
+                "KIWI": {
+                    "values": {
+                        "Fury_Generation": [
+                            2.5
+                        ]
+                    },
+                    "description": "Passiva: Shyvana genera 2.5 Furia draconica colpendo i nemici con attacchi e abilità. La Furia aumenta di 200% in Forma del drago e diminuisce di 75% quando attacca in un'area contro non campioni.\nAttiva: Shyvana si trasforma nella sua Forma del drago, diventando inarrestabile, e vola verso la posizione bersaglio sputando fuoco sui nemici sottostanti, infliggendo 150/250/350 (+100% potere magico) danni magici e facendoli fuggire per 0.75 secondo/i.\nQuando è trasformata, le abilità base di Shyvana vengono potenziate, e lei ottiene 150/250/350 salute bonus, aumenta di dimensioni e guadagna gittata d'attacco. Shyvana perde Furia draconica nel tempo, e la sua trasformazione termina quando non le resta più Furia draconica.",
+                    "markup": "<spellPassive>Passiva</spellPassive>: Shyvana genera <keywordMajor><number of=\"Fury_Generation\">2.5</number> Furia draconica</keywordMajor> colpendo i nemici con attacchi e abilità. La Furia aumenta di <number of=\"TT_Fury_Mult\" times=\"100\" unit=\"%\">200%</number> in <keywordMajor>Forma del drago</keywordMajor> e diminuisce di <number of=\"TT_Fury_AoE_Penalty\" times=\"100\" unit=\"%\">75%</number> quando attacca in un'area contro non campioni.<br><br><spellActive>Attiva</spellActive>: Shyvana si trasforma nella sua <keywordMajor>Forma del drago</keywordMajor>, diventando <attention>inarrestabile</attention>, e vola verso la posizione bersaglio sputando fuoco sui nemici sottostanti, infliggendo <magicDamage><number of=\"Damage\">150/250/350 (+100% potere magico)</number> danni magici</magicDamage> e facendoli <status>fuggire per <number of=\"FearDuration\">0.75</number> secondo/i</status>.<br><br>Quando è trasformata, le abilità base di Shyvana vengono potenziate, e lei ottiene <scaleHealth><number of=\"Calc_Bonus_Health\">150/250/350</number> salute bonus</scaleHealth>, aumenta di dimensioni e guadagna gittata d'attacco. Shyvana perde <keywordMajor>Furia draconica</keywordMajor> nel tempo, e la sua trasformazione termina quando non le resta più <keywordMajor>Furia draconica</keywordMajor>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1050
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01764
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ShyvanaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "ShyvanaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "ShyvanaDragonCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaDragonBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaDragonBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttackDragon",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttackDragon2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttackDragon3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

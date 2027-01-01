@@ -1,0 +1,659 @@
+{
+    "id": 60079,
+    "alias": "Jade_Gragas",
+    "name": "Gragas",
+    "title": "Il provocatore delle masse",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60079.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 23.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 59.155,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 523,
+        "healthPerLevel": 89,
+        "healthRegen": 1.62,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 30,
+        "mana": 268,
+        "manaPerLevel": 47,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GragasPassive",
+            "name": "Happy Hour",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragaspassiveheal.png",
+            "ranks": 1,
+            "summary": "Quando usa un'abilità, Gragas beve un sorso, rigenerando parte della sua salute.",
+            "description": "Ogni volta che Gragas lancia un'abilità, recupera 2% salute massima salute nell'arco di 4 secondo/i.",
+            "markup": "Ogni volta che Gragas lancia un'abilità, recupera <healing><number of=\"HealAmount\">2% salute massima</number> salute</healing> nell'arco di <number of=\"HealDuration\">4</number> secondo/i.",
+            "values": {
+                "HealDuration": [
+                    4
+                ],
+                "HealRatio": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "2% salute massima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "2% salute massima",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{f5ba9851}": {
+                    "text": "0.5% salute massima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% salute massima",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GragasQ",
+            "name": "Barile rotolante",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                12.5,
+                11.5,
+                10.5,
+                9.5,
+                8.5
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Gragas lancia un barile che esplode dopo un breve ritardo, infliggendo danni e riducendo la velocità d'attacco. Rilancia per far detonare il barile in anticipo.",
+            "description": "Gragas fa rotolare un barile che esplode dopo 5 secondo/i, infliggendo 75/125/175/225/275 (+90% potere magico) danni magici e riducendo la velocità d'attacco di un 20/25/30/35/40% per 4 secondo/i.\nRilancio: fai detonare il barile in anticipo.",
+            "markup": "Gragas fa rotolare un barile che esplode dopo <number of=\"BarrelDuration\">5</number> secondo/i, infliggendo <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+90% potere magico)</number> danni magici</magicDamage> e <status>riducendo la velocità d'attacco</status> di un <number of=\"ASDebuff\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> per <number of=\"DebuffDuration\">4</number> secondo/i.<br><br><recast>Rilancio</recast>: fai detonare il barile in anticipo.",
+            "levelUp": [
+                {
+                    "name": "Danni base",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Riduzione velocità d'attacco",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "12.5/11.5/10.5/9.5/8.5"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "ASDebuff": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ],
+                "BarrelDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+90% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% potere magico",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GragasQ_Missile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GragasW",
+            "name": "Furia alcolica",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                30
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Gragas prende un sorso dal suo barile, rigenerando mana. Ottiene quindi attacco fisico e riduce i danni subiti per alcuni secondi.",
+            "description": "Gragas prende un sorso dal suo barile, rigenerando 30/45/60/75/90 mana. Ottiene quindi 30/40/50/60/70 attacco fisico e riduce i danni subiti di un 10/12/14/16/18% per 20 secondi.",
+            "markup": "Gragas prende un sorso dal suo barile, rigenerando <scaleMana><number of=\"ManaRestored\">30/45/60/75/90</number> mana</scaleMana>. Ottiene quindi <physicalDamage><number of=\"DamageIncrease\">30/40/50/60/70</number> attacco fisico</physicalDamage> e riduce i danni subiti di un <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> per <number of=\"Duration\">20</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Riduzione danni",
+                    "text": "10/12/14/16/18%"
+                },
+                {
+                    "name": "Danni bonus",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Ripristino mana",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "DamageIncrease": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DamageReduction": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "Duration": [
+                    20
+                ],
+                "ManaRestored": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ]
+            },
+            "formulas": {
+                "{dda2232f}": {
+                    "text": "15/22.5/30/37.5/45",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GragasE",
+            "name": "Urto devastante",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Gragas carica in avanti e si scontra con il primo nemico che incontra, infliggendo danni ai nemici vicini e rallentandoli.",
+            "description": "Gragas carica in avanti e si scontra con il primo nemico che incontra, suddividendo 80/120/160/200/240 (+66% attacco fisico) (+50% potere magico) danni magici tra i nemici vicini e rallentandoli di un 35% per 2.5 secondo/i.",
+            "details": "I nemici subiscono almeno 50/75/100/125/150 (+50% potere magico) danni.",
+            "markup": "Gragas carica in avanti e si scontra con il primo nemico che incontra, suddividendo <magicDamage><number of=\"{aaffb967}\">80/120/160/200/240 (+66% attacco fisico) (+50% potere magico)</number> danni magici</magicDamage> tra i nemici vicini e <status>rallentandoli</status> di un <number of=\"Slow\" times=\"-100\" unit=\"%\">35%</number> per <number of=\"SlowDuration\">2.5</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni base",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Danni minimi",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.66
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MinimumDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "MinimumDistance": [
+                    200
+                ],
+                "Slow": [
+                    -0.35
+                ],
+                "SlowDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "{aaffb967}": {
+                    "text": "80/120/160/200/240 (+66% attacco fisico) (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "66% attacco fisico",
+                            "values": [
+                                0.66
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{c529f643}": {
+                    "text": "50/75/100/125/150 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GragasR",
+            "name": "Barile esplosivo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Gragas lancia il suo barile, infliggendo danni e respingendo i nemici dalla zona di impatto.",
+            "description": "Gragas lancia il suo barile, infliggendo 200/325/450 (+100% potere magico) danni magici e respingendo i nemici dalla zona di impatto.",
+            "markup": "Gragas lancia il suo barile, infliggendo <magicDamage><number of=\"TotalDamage\">200/325/450 (+100% potere magico)</number> danni magici</magicDamage> e <status>respingendo</status> i nemici dalla zona di impatto.",
+            "levelUp": [
+                {
+                    "name": "Danni base",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% potere magico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GragasR_Boom",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_GragasR_Debuff",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Raffica",
+        "Effetti di controllo"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

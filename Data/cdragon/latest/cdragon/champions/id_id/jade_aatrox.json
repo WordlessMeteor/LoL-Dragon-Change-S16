@@ -1,0 +1,806 @@
+{
+    "id": 60266,
+    "alias": "Jade_Aatrox",
+    "name": "Aatrox",
+    "title": "The Darkin Blade",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60266.png",
+    "resource": "Blood Well",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 17.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 150,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 480,
+        "healthPerLevel": 85,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 75,
+        "manaPerLevel": 45,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AatroxPassive",
+            "name": "Blood Well",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Saat menggunakan ability yang memerlukan Health, Aatrox menyimpan damage yang diterima sendiri ke dalam Blood Well. Saat menerima damage fatal, Aatrox mengambil darah dari sumur dan memulihkannya sebagai health selama beberapa saat. Selain itu, Aatrox mendapatkan 1% Attack Speed untuk setiap 2% darah yang ada di sumur.",
+            "description": "Aatrox menyimpan damage yang diterima sendiri dari ability miliknya ke dalam Blood Well, mendapatkan 1% Attack Speed untuk setiap 2% yang disimpan.\nSaat menerima damage fatal, Aatrox mengosongkan Blood Well untuk menahan kematian, memulihkan 35% mana maksimum–135% mana maksimum Health selama 3 detik. Cooldown 225/200/175/150 (Level 1/6/11/16) detik.",
+            "details": "Blood Well milik Aatrox akan berkurang sebesar 2% mana maksimum per detik saat di luar combat.",
+            "markup": "Aatrox menyimpan damage yang diterima sendiri dari ability miliknya ke dalam <keywordMajor>Blood Well</keywordMajor>, mendapatkan <attackSpeed><number of=\"AttackSpeedGain\" unit=\"%\">1%</number> Attack Speed</attackSpeed> untuk setiap <number of=\"SpeedPerBloodWell\" unit=\"%\">2%</number> yang disimpan.<br><br>Saat menerima damage fatal, Aatrox mengosongkan <keywordMajor>Blood Well</keywordMajor> untuk menahan kematian, memulihkan <healing><number of=\"{e8933305}\">35% mana maksimum</number>–<number of=\"{735c0acf}\">135% mana maksimum</number> Health</healing> selama <number of=\"HealthGainDuration\">3</number> detik. Cooldown <number of=\"PassiveCooldown\">225/200/175/150 (Level 1/6/11/16)</number> detik.",
+            "values": {
+                "AttackSpeedGain": [
+                    1
+                ],
+                "DecayRate": [
+                    2
+                ],
+                "HealthGainDuration": [
+                    3
+                ],
+                "SpeedPerBloodWell": [
+                    2
+                ],
+                "TotalPoolPercentage": [
+                    35
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "225/200/175/150 (Level 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                225,
+                                225,
+                                225,
+                                225,
+                                225,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                175,
+                                175,
+                                175,
+                                175,
+                                175,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{735c0acf}": {
+                    "text": "135% mana maksimum",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "135% mana maksimum",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                },
+                "{a95da23c}": {
+                    "text": "2% mana maksimum",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% mana maksimum",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{e8933305}": {
+                    "text": "35% mana maksimum",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% mana maksimum",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AatroxQ",
+            "name": "Dark Flight",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "costText": "Menggunakan 10% Health saat ini (10% health saat ini).",
+            "range": [
+                650
+            ],
+            "summary": "Aatrox terbang dan menghantam lokasi target, menghasilkan damage serta knock up musuh yang berada di pusat hantaman.",
+            "description": "Aatrox terbang dan menghantam, menghasilkan 70/115/160/205/250 (+60% AD bonus) physical damage ke semua musuh di sekitar dan Knock Up target di pusat hantaman selama 1 detik.",
+            "markup": "Aatrox terbang dan menghantam, menghasilkan <physicalDamage><number of=\"QDamage\">70/115/160/205/250 (+60% AD bonus)</number> physical damage</physicalDamage> ke semua musuh di sekitar dan <status>Knock Up</status> target di pusat hantaman selama <number of=\"QKnockupDuration\">1</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "QBonusADRatio": [
+                    0.6
+                ],
+                "QDamageRadius": [
+                    310
+                ],
+                "QHealthCostPercent": [
+                    0.1
+                ],
+                "QKnockupDuration": [
+                    1
+                ],
+                "QKnockupRadius": [
+                    190
+                ],
+                "QMaxLeapRange": [
+                    650
+                ]
+            },
+            "formulas": {
+                "HealthCost": {
+                    "text": "10% health saat ini",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "10% health saat ini",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "70/115/160/205/250 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "area"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AatroxW",
+            "name": "Blood Thirst/Blood Price",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_w2.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "Tanpa Biaya",
+            "summary": "Saat diaktifkan, Aatrox menghasilkan damage bonus pada setiap serangan ketiga berturut-turut dengan mengorbankan Health-nya sendiri. Saat dinonaktifkan, Aatrox memulihkan Health pada setiap serangan ketiga berikutnya.",
+            "description": "Toggle: Aatrox berganti antara Blood Thirst dan Blood Price, mendapatkan efek bonus di setiap serangan ketiga.\nBlood Thirst: Aatrox memulihkan 20/25/30/35/40 (+25% AD bonus) Health, meningkat hingga 60/75/90/105/120 (+75% AD bonus) saat Health di bawah 50%.\nBlood Price: Aatrox menghasilkan 60/95/130/165/200 (+100% AD bonus) bonus physical damage dan kehilangan 15/23.75/32.5/41.25/50 (+25% AD bonus) Health.",
+            "markup": "<toggle>Toggle:</toggle> Aatrox berganti antara <keywordMajor>Blood Thirst</keywordMajor> dan <keywordMajor>Blood Price</keywordMajor>, mendapatkan efek bonus di setiap serangan <attention>ketiga</attention>.<br><br><keywordMajor>Blood Thirst: </keywordMajor>Aatrox memulihkan <healing><number of=\"{fc3ca7f8}\">20/25/30/35/40 (+25% AD bonus)</number> Health</healing>, meningkat hingga <healing><number of=\"{049d8bc1}\">60/75/90/105/120 (+75% AD bonus)</number></healing> saat Health di bawah <scaleHealth><number of=\"LowHealthPercent\" unit=\"%\">50%</number></scaleHealth>.<br><br><keywordMajor>Blood Price: </keywordMajor>Aatrox menghasilkan <physicalDamage><number of=\"WDamage\">60/95/130/165/200 (+100% AD bonus)</number> bonus physical damage</physicalDamage> dan <font color='#FF3300'>kehilangan <number of=\"{10284fb6}\">15/23.75/32.5/41.25/50 (+25% AD bonus)</number> Health</font>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Heal",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "LowHealthPercent": [
+                    50
+                ],
+                "WBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "WBaseHeal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WDamageADRatio": [
+                    1
+                ],
+                "WHealADRatio": [
+                    0.25
+                ],
+                "WLowHealthHealBonus": [
+                    3
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "60/95/130/165/200 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{049d8bc1}": {
+                    "text": "60/75/90/105/120 (+75% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% AD bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{10284fb6}": {
+                    "text": "15/23.75/32.5/41.25/50 (+25% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                23.75,
+                                32.5,
+                                41.25,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% AD bonus",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{4e552c11}": {
+                    "text": "60/75/90/105/120 (+75% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% AD bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{fc3ca7f8}": {
+                    "text": "20/25/30/35/40 (+25% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% AD bonus",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AatroxE",
+            "name": "Blades of Torment",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Menggunakan 5% Health saat ini (5% health saat ini).",
+            "range": [
+                1000
+            ],
+            "summary": "Aatrox melepaskan kekuatan pedangnya, menghasilkan damage ke semua musuh yang terkena dan menerapkan slow pada mereka.",
+            "description": "Aatrox melepaskan kekuatan pedangnya, menghasilkan 75/120/165/210/255 (+60% AP) (+60% AD bonus) magic damage ke semua musuh yang terkena dan menerapkan Slow pada mereka sebesar 40% selama 1.75/2/2.25/2.5/2.75 detik.",
+            "markup": "Aatrox melepaskan kekuatan pedangnya, menghasilkan <magicDamage><number of=\"EDamage\">75/120/165/210/255 (+60% AP) (+60% AD bonus)</number> magic damage</magicDamage> ke semua musuh yang terkena dan menerapkan <status>Slow</status> pada mereka sebesar <number of=\"ESlowAmount\" unit=\"%\">40%</number> selama <number of=\"ESlowDuration\">1.75/2/2.25/2.5/2.75</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Durasi",
+                    "text": "1.75/2/2.25/2.5/2.75"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "EAPRatio": [
+                    0.6
+                ],
+                "EBaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EBonusADRatio": [
+                    0.6
+                ],
+                "EHealthCostPercent": [
+                    0.05
+                ],
+                "ESlowAmount": [
+                    40
+                ],
+                "ESlowDuration": [
+                    1.75,
+                    2,
+                    2.25,
+                    2.5,
+                    2.75
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "75/120/165/210/255 (+60% AP) (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "HealthCost": {
+                    "text": "5% health saat ini",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "5% health saat ini",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxEConeMissile",
+                    "speed": 1250,
+                    "width": 40,
+                    "castRange": [
+                        1080
+                    ]
+                },
+                {
+                    "spell": "Jade_AatroxEConeMissile2",
+                    "speed": 1250,
+                    "width": 15,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AatroxR",
+            "name": "Massacre",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox menyerap darah musuh-musuhnya, menghasilkan damage kepada semua champion musuh di sekitarnya serta memperoleh peningkatan Attack Speed ​​dan bonus Attack Range selama beberapa saat.",
+            "description": "Aatrox menyerap darah musuh-musuhnya, menghasilkan 200/300/400 (+100% AP) magic damage kepada semua champion musuh di sekitarnya, meningkatkan Attack Speed-nya sebesar 40/50/60%, dan mendapatkan 175 Attack Range selama 12 detik.",
+            "markup": "Aatrox menyerap darah musuh-musuhnya, menghasilkan <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% AP)</number> magic damage</magicDamage> kepada semua champion musuh di sekitarnya, meningkatkan <attackSpeed>Attack Speed-nya sebesar <number of=\"RAttackSpeed\" times=\"100\" unit=\"%\">40/50/60%</number></attackSpeed>, dan mendapatkan <attention><number of=\"RBonusRange\">175</number> Attack Range</attention> selama <number of=\"RDuration\">12</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Attack Speed",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RBonusRange": [
+                    175
+                ],
+                "RDuration": [
+                    12
+                ],
+                "RRadius": [
+                    550
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxRHeal",
+                    "speed": 1500,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Sustained Damage",
+        "Heal Diri Sendiri"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack"
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack1"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

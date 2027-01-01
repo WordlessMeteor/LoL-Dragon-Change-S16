@@ -1,0 +1,714 @@
+{
+    "id": 60085,
+    "alias": "Jade_Kennen",
+    "name": "Kennen",
+    "title": "Fırtınanın Kalbi",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60085.png",
+    "resource": "Enerji",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 17.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 482,
+        "healthPerLevel": 79,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KennenPassive",
+            "name": "Fırtına İşareti",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_markofstorm.png",
+            "ranks": 1,
+            "summary": "Kennen yeteneklerle rakiplere hasar verdiğinde onları işaretler. Üç işaret uygulandığında hedef sersemler.",
+            "description": "Kennen'in yetenekleri rakiplere 6.25 saniyeliğine Fırtına İşareti ekler. Bir rakip 3 Fırtına İşareti aldığında 1.25 saniyeliğine sersemler ve Kennen 25 Enerji kazanır.\nAynı hedef 6 saniye içinde Fırtına İşareti ile tekrar sersemletilirse hedef 0.5 saniyeliğine sersemler.",
+            "markup": "Kennen'in yetenekleri rakiplere <number of=\"MarkDuration\">6.25</number> saniyeliğine <spellName>Fırtına İşareti</spellName> ekler. Bir rakip 3 <spellName>Fırtına İşareti</spellName> aldığında <number of=\"StunDuration\">1.25</number> saniyeliğine <status>sersemler</status> ve Kennen <keywordMajor><number of=\"EnergyRestore\">25</number> Enerji</keywordMajor> kazanır.<br><br>Aynı hedef <number of=\"DiminishingReturnDuration\">6</number> saniye içinde <spellName>Fırtına İşareti</spellName> ile tekrar <status>sersemletilirse</status> hedef <number of=\"ReducedStunDuration\">0.5</number> saniyeliğine <status>sersemler</status>.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6.25
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KennenQ",
+            "name": "Gürleyen Yıldız",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_thunderingshuriken.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                65,
+                60,
+                55,
+                50,
+                45
+            ],
+            "costText": "65/60/55/50/45 Enerji",
+            "range": [
+                1000
+            ],
+            "summary": "Kennen belli bir konuma hızla ilerleyen bir yıldız atar ve yıldız isabet ettiği rakibe hasar verirken aynı zamanda Fırtına İşareti uygular.",
+            "description": "Kennen isabet ettiği ilk rakibe 75/115/155/195/235 (+75% YG) Büyü Hasarı veren bir yıldız fırlatır.",
+            "markup": "Kennen isabet ettiği ilk rakibe <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+75% YG)</number> Büyü Hasarı</magicDamage> veren bir yıldız fırlatır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Enerji Bedeli",
+                    "text": "65/60/55/50/45"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+75% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% YG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenQ",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KennenW",
+            "name": "Elektrik Dalgası",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_electricalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Enerji",
+            "range": [
+                725
+            ],
+            "summary": "Kennen pasif olarak birkaç saldırıda bir fazladan hasar verir ve hedefini Fırtına İşareti ile damgalar. Bu yeteneği etkinleştirerek önceden Fırtına İşareti taşıyan hedeflere hasar verip bir Fırtına İşareti daha ekleyebilir.",
+            "description": "Pasif: Kennen her 5 saldırıda bir 25/40/55/70/85 (+100% ilave SG) Büyü Hasarı verir ve hedefine bir Fırtına İşareti ekler.\nAktif: Bir elektrik dalgası göndererek Fırtına İşareti'nden etkilenmiş yakındaki tüm hedeflere 65/95/125/155/185 (+55% YG) Büyü Hasarı verir.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Kennen her <number of=\"PassiveHitsRequired\">5</number> saldırıda bir <magicDamage><number of=\"TotalDamagePassive\">25/40/55/70/85 (+100% ilave SG)</number> Büyü Hasarı</magicDamage> verir ve hedefine bir <spellName>Fırtına İşareti</spellName> ekler.<br><br><spellActive>Aktif:</spellActive> Bir elektrik dalgası göndererek <spellName>Fırtına İşareti</spellName>'nden etkilenmiş yakındaki tüm hedeflere <magicDamage><number of=\"TotalDamageActive\">65/95/125/155/185 (+55% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Pasif Hasarı",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.55
+                ],
+                "BaseDamageActive": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamagePassive": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "PassiveHitsRequired": [
+                    5
+                ],
+                "PassiveOnHitADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "65/95/125/155/185 (+55% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% YG",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "25/40/55/70/85 (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenWPassiveProc",
+                    "speed": 1700,
+                    "castRange": [
+                        200
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KennenE",
+            "name": "Şimşek Gibi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lightningrush.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                100,
+                95,
+                90,
+                85,
+                80
+            ],
+            "costText": "100/95/90/85/80 Enerji",
+            "range": [
+                170
+            ],
+            "summary": "Kennen şimşek suretine bürünür ve birimlerin içinden geçebilir. İçinden geçtiği her rakip birime hasar verir ve Fırtına İşareti uygular.",
+            "description": "Kennen bir şimşek topuna dönüşerek %100 Hareket Hızı kazanır, deşip geçtiği rakiplere 85/125/165/205/245 (+60% YG) Büyü Hasarı verir ve 2.2 saniyeliğine hayalet etkisi elde eder. Ayrıca Kennen 4 saniyeliğine 10/20/30/40/50 Zırh ve 10/20/30/40/50 Büyü Direnci kazanır.\nKennen bir rakibi deşip geçerse 40 Enerji iade edilir ancak bu etkiyi yalnızca bir kez kazanabilir. Bu yetenek minyonlara karşı hasarın yarısını verir (42.5/62.5/82.5/102.5/122.5 (+30% YG)).",
+            "details": "Hayalet etkisine sahip birimler, diğer birimlerin içinden geçebilir.",
+            "markup": "Kennen bir şimşek topuna dönüşerek <speed>%<number of=\"MovementSpeed\" times=\"100\">100</number> Hareket Hızı</speed> kazanır, deşip geçtiği rakiplere <magicDamage><number of=\"TotalDamage\">85/125/165/205/245 (+60% YG)</number> Büyü Hasarı</magicDamage> verir ve <number of=\"DurationAsBall\">2.2</number> saniyeliğine hayalet etkisi elde eder. Ayrıca Kennen <number of=\"ResistancesDuration\">4</number> saniyeliğine <scaleArmor><number of=\"Resists\">10/20/30/40/50</number> Zırh</scaleArmor> ve <scaleMR><number of=\"Resists\">10/20/30/40/50</number> Büyü Direnci</scaleMR> kazanır.<br><br>Kennen bir rakibi deşip geçerse <keywordMajor><number of=\"EnergyRefund\">40</number> Enerji</keywordMajor> iade edilir ancak bu etkiyi yalnızca bir kez kazanabilir. Bu yetenek minyonlara karşı hasarın yarısını verir (<magicDamage><number of=\"{341aec2a}\">42.5/62.5/82.5/102.5/122.5 (+30% YG)</number></magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "85/125/165/205/245"
+                },
+                {
+                    "name": "Savunma İlavesi",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Enerji Bedeli",
+                    "text": "100/95/90/85/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.5
+                ],
+                "DurationAsBall": [
+                    2.2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "ResistancesDuration": [
+                    4
+                ],
+                "Resists": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/125/165/205/245 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "42.5/62.5/82.5/102.5/122.5 (+30% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                42.5,
+                                62.5,
+                                82.5,
+                                102.5,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_KennenECancel",
+                    "name": "Şimşek Gibi İptal",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lrcancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "Şimşek Gibi yeteneğini iptal et.",
+                    "markup": "<spellName>Şimşek Gibi</spellName> yeteneğini iptal et.",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KennenR",
+            "name": "Yıldırım Yağmuru",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_slicingmaelstrom.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Kennen'in çağırdığı fırtına, yakındaki rasgele rakip şampiyonları çarparak büyü hasarı verir.",
+            "description": "3 saniyeliğine büyülü bir fırtına çağırır ve her 0.5/0.4/0.3 saniyede bir Kennen'in yakınındaki rasgele bir rakip şampiyona 80/145/210 (+40% YG) Büyü Hasarı verir. Bu fırtına aynı hedefe en fazla 3 defa isabet edebilir.",
+            "markup": "<number of=\"Jade_KennenRDuration\">3</number> saniyeliğine büyülü bir fırtına çağırır ve her <number of=\"Jade_KennenRTickRate\">0.5/0.4/0.3</number> saniyede bir Kennen'in yakınındaki rasgele bir rakip şampiyona <magicDamage><number of=\"PerTickDamageCalculated\">80/145/210 (+40% YG)</number> Büyü Hasarı</magicDamage> verir. Bu fırtına aynı hedefe en fazla <number of=\"MaximumHitsPerCast\">3</number> defa isabet edebilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/145/210"
+                },
+                {
+                    "name": "Tetiklenmeler Arasındaki Süre",
+                    "text": "0.5/0.4/0.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    80,
+                    145,
+                    210
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "Jade_KennenRDefenses": [
+                    20,
+                    40,
+                    60
+                ],
+                "Jade_KennenRDuration": [
+                    3
+                ],
+                "Jade_KennenRTickRate": [
+                    0.5,
+                    0.4,
+                    0.3
+                ],
+                "MaximumHitsPerCast": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "80/145/210 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                145,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Anlık Hasar",
+        "Alan Etkili"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

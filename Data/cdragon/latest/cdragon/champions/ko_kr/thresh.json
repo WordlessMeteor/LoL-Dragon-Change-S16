@@ -1,0 +1,1010 @@
+{
+    "id": 412,
+    "alias": "Thresh",
+    "name": "쓰레쉬",
+    "title": "지옥의 간수",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/412.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 33,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.2,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 36,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 120,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.55,
+        "mana": 274,
+        "manaPerLevel": 44,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ThreshPassiveSouls",
+            "name": "지옥살이",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_passive.png",
+            "ranks": 1,
+            "summary": "쓰레쉬는 근처에서 처치된 적의 영혼을 포획해 방어력과 주문력을 영구적으로 올릴 수 있습니다.",
+            "description": "쓰레쉬가 처치된 적 근처로 지나가면 적의 영혼을 흡수합니다. 흡수된 영혼은 영구적으로 쓰레쉬의 방어력을 1, 주문력을 1만큼 올려줍니다.",
+            "details": "현재 영혼 추가 효과: 1/중첩 주문력, 1/중첩 방어력\n챔피언과 대형 미니언은 처치 시 항상 영혼이 생기며, 작은 미니언과 정글 몬스터는 가끔씩 영혼이 생깁니다. 에픽 정글 몬스터는 영혼이 두 개 생깁니다.",
+            "markup": "쓰레쉬가 처치된 적 근처로 지나가면 적의 <keywordMajor>영혼</keywordMajor>을 흡수합니다. 흡수된 <keywordMajor>영혼</keywordMajor>은 영구적으로 쓰레쉬의 방어력을 <scaleArmor><number of=\"StatValuePerSoul\">1</number></scaleArmor>, 주문력을 <scaleAP><number of=\"StatValuePerSoul\">1</number></scaleAP>만큼 올려줍니다.",
+            "values": {
+                "SoulsToGainOnPickUp": [
+                    1
+                ],
+                "StatValuePerSoul": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CurrentSoulBonus": {
+                    "text": "1/중첩",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1/중첩",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "BRAWL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "NEXUSBLITZ": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ONEFORALL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ULTBOOK": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ThreshQ",
+            "name": "사형 선고",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q.png",
+            "ranks": 5,
+            "cooldown": [
+                19,
+                16.5,
+                14,
+                11.5,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 마나",
+            "range": [
+                1075
+            ],
+            "summary": "쓰레쉬가 쇠사슬로 적을 묶어 자신 쪽으로 당겨옵니다. 스킬을 다시 사용하면 쓰레쉬가 적 쪽으로 당겨집니다.",
+            "description": "쓰레쉬가 낫을 던져 첫 번째로 맞힌 대상을 기절시키고 1.5초간 자신 쪽으로 당겨 옵니다. 대상에게 100/150/200/250/300 (+90% 주문력)의 마법 피해를 입히고 지속시간 동안 절대 시야를 얻습니다.\n이 스킬을 재사용하면 쓰레쉬가 잡힌 적 쪽으로 끌려갑니다.\n이 스킬로 적을 맞히면 재사용 대기시간이 2초 감소합니다.",
+            "markup": "쓰레쉬가 낫을 던져 첫 번째로 맞힌 대상을 <status>기절</status>시키고 <number of=\"TauntLength\">1.5</number>초간 자신 쪽으로 <status>당겨</status> 옵니다. 대상에게 <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% 주문력)</number>의 마법 피해</magicDamage>를 입히고 지속시간 동안 <keywordStealth>절대 시야</keywordStealth>를 얻습니다.<br><br>이 스킬을 <recast>재사용</recast>하면 쓰레쉬가 잡힌 적 쪽으로 끌려갑니다.<br><br>이 스킬로 적을 맞히면 재사용 대기시간이 <number of=\"HitBonusCooldown\">2</number>초 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "19/16.5/14/11.5/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "HitBonusCooldown": [
+                    2
+                ],
+                "SlowPercent": [
+                    75
+                ],
+                "TauntLength": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200/250/300 (+130% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% 주문력",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "쓰레쉬가 낫을 던져 첫 번째로 맞힌 대상을 기절시키고 1.5초간 자신 쪽으로 당겨 옵니다. 대상에게 100/150/200/250/300 (+130% 주문력)의 마법 피해를 입히고 지속시간 동안 절대 시야를 얻습니다.\n이 스킬을 재사용하면 쓰레쉬가 잡힌 적 쪽으로 끌려갑니다.\n이 스킬로 적을 맞히면 재사용 대기시간이 2초 감소합니다.",
+                    "markup": "쓰레쉬가 낫을 던져 첫 번째로 맞힌 대상을 <status>기절</status>시키고 <number of=\"TauntLength\">1.5</number>초간 자신 쪽으로 <status>당겨</status> 옵니다. 대상에게 <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+130% 주문력)</number>의 마법 피해</magicDamage>를 입히고 지속시간 동안 <keywordStealth>절대 시야</keywordStealth>를 얻습니다.<br><br>이 스킬을 <recast>재사용</recast>하면 쓰레쉬가 잡힌 적 쪽으로 끌려갑니다.<br><br>이 스킬로 적을 맞히면 재사용 대기시간이 <number of=\"HitBonusCooldown\">2</number>초 감소합니다."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "ThreshQLeap",
+                    "name": "죽음의 질주",
+                    "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q3.png",
+                    "ranks": 5,
+                    "range": [
+                        975
+                    ],
+                    "description": "희생자 쪽으로 자신의 몸을 끌어당깁니다.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "ThreshQMissile",
+                            "speed": 1900,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "ThreshQPullMissile",
+                            "speed": 1000,
+                            "width": 85,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ThreshQMissile",
+                    "speed": 1900,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "ThreshQPullMissile",
+                    "speed": 1000,
+                    "width": 85,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ThreshW",
+            "name": "어둠의 통로",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_w.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                950
+            ],
+            "summary": "쓰레쉬가 랜턴을 던져 근처의 아군 챔피언들을 피해로부터 보호합니다. 아군이 랜턴을 클릭하면 쓰레쉬에게 질주할 수 있습니다.",
+            "description": "쓰레쉬가 지정한 위치에 랜턴을 던지고 아군이 랜턴을 클릭하면 쓰레쉬에게 돌진합니다.\n랜턴을 가장 먼저 붙잡는 아군 하나와 쓰레쉬가 4초간 50/70/90/110/130 (+2/중첩)의 피해를 흡수하는 보호막을 얻습니다.",
+            "details": "보호막의 흡수량은 쓰레쉬가 흡수한 영혼의 수에 비례합니다. 쓰레쉬는 랜턴을 사용해 영혼을 획득할 수 있습니다.",
+            "markup": "쓰레쉬가 지정한 위치에 랜턴을 던지고 아군이 랜턴을 클릭하면 쓰레쉬에게 돌진합니다.<br><br>랜턴을 가장 먼저 붙잡는 아군 하나와 쓰레쉬가 <number of=\"ShieldDuration\">4</number>초간 <shield><number of=\"TotalShield\">50/70/90/110/130 (+2/중첩)</number>의 피해를 흡수하는 보호막</shield>을 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "보호막 흡수량",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseShieldValue": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "LanternDuration": [
+                    6
+                ],
+                "ShieldDuration": [
+                    4
+                ],
+                "ShieldPerSoul": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/70/90/110/130 (+2/중첩)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "2/중첩",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ThreshWLanternOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "ThreshWLanternReturn",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ThreshE",
+            "name": "사슬 채찍",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.25,
+                11.5,
+                10.75,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "range": [
+                500
+            ],
+            "summary": "쓰레쉬가 공격하기 위한 힘을 모아, 다음 공격까지 대기시간이 길수록 더 큰 피해를 가합니다. 활성화하면 쇠사슬을 휘둘러 맞은 적들을 휘두른 방향으로 밀어냅니다.",
+            "description": "기본 지속 효과: 기본 공격 시 마지막 공격 이후 공격을 하지 않고 있는 시간에 비례하여 추가 마법 피해를 입힙니다. 1.7/중첩~90/120/150/180/210% 공격력 (+1.7/중첩)의 마법 피해를 입힙니다.\n사용 시: 사슬을 휘둘러 휘두른 방향으로 적을 당기거나 밀어냅니다. 적중한 적은 1초 동안 20/25/30/35/40% 둔화되고 65/110/155/200/245 (+60% 주문력)의 마법 피해를 입습니다.",
+            "details": "기본 지속 효과 피해량은 흡수한 영혼의 수에 비례합니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 기본 공격 시 마지막 공격 이후 공격을 하지 않고 있는 시간에 비례하여 추가 마법 피해를 입힙니다. <magicDamage><number of=\"PAttackDamageMin\">1.7/중첩</number></magicDamage>~<magicDamage><number of=\"PAttackDamageMax\">90/120/150/180/210% 공격력 (+1.7/중첩)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><spellActive>사용 시:</spellActive> 사슬을 휘둘러 휘두른 방향으로 적을 <status>당기거나</status> <status>밀어냅니다</status>. 적중한 적은 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number> <status>둔화</status>되고 <magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입습니다.",
+            "levelUp": [
+                {
+                    "name": "기본 지속 효과 피해량",
+                    "text": "90/120/150/180/210%"
+                },
+                {
+                    "name": "사용 시 피해량",
+                    "text": "65/110/155/200/245"
+                },
+                {
+                    "name": "둔화",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "13/12.25/11.5/10.75/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ActiveBaseDamage": [
+                    65,
+                    110,
+                    155,
+                    200,
+                    245
+                ],
+                "ActiveSlowPercentage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "DmgPerSoul": [
+                    1.7
+                ],
+                "FullChargeDuration": [
+                    10
+                ],
+                "Icon1ThresholdPercentage": [
+                    0.3
+                ],
+                "Icon2ThresholdPercentage": [
+                    0.6
+                ],
+                "Icon3ThresholdPercentage": [
+                    0.975
+                ],
+                "PassiveADRatio": [
+                    90,
+                    120,
+                    150,
+                    180,
+                    210
+                ],
+                "PassiveADRatioTT": [
+                    0.9,
+                    1.2,
+                    1.5,
+                    1.8,
+                    2.1
+                ],
+                "PassiveDmgPerSoul": [
+                    1.5
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "PAttackDamageMax": {
+                    "text": "90/120/150/180/210% 공격력 (+1.7/중첩)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "90/120/150/180/210% 공격력",
+                            "values": [
+                                0.9,
+                                1.2,
+                                1.5,
+                                1.8,
+                                2.1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1.7/중첩",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "PAttackDamageMin": {
+                    "text": "1.7/중첩",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1.7/중첩",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/110/155/200/245 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                110,
+                                155,
+                                200,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "FullChargeDuration": [
+                            5
+                        ],
+                        "PassiveADRatio": [
+                            100,
+                            150,
+                            200,
+                            250,
+                            300
+                        ],
+                        "PassiveADRatioTT": [
+                            1,
+                            1.5,
+                            2,
+                            2.5,
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "PAttackDamageMax": {
+                            "text": "100/150/200/250/300% 공격력 (+1.7/중첩)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "100/150/200/250/300% 공격력",
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2,
+                                        2.5,
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "1.7/중첩",
+                                    "values": [
+                                        1.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+90% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 주문력",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 기본 공격 시 마지막 공격 이후 공격을 하지 않고 있는 시간에 비례하여 추가 마법 피해를 입힙니다. 1.7/중첩~100/150/200/250/300% 공격력 (+1.7/중첩)의 마법 피해를 입힙니다.\n사용 시: 사슬을 휘둘러 휘두른 방향으로 적을 당기거나 밀어냅니다. 적중한 적은 1초 동안 20/25/30/35/40% 둔화되고 65/110/155/200/245 (+90% 주문력)의 마법 피해를 입습니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 기본 공격 시 마지막 공격 이후 공격을 하지 않고 있는 시간에 비례하여 추가 마법 피해를 입힙니다. <magicDamage><number of=\"PAttackDamageMin\">1.7/중첩</number></magicDamage>~<magicDamage><number of=\"PAttackDamageMax\">100/150/200/250/300% 공격력 (+1.7/중첩)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><spellActive>사용 시:</spellActive> 사슬을 휘둘러 휘두른 방향으로 적을 <status>당기거나</status> <status>밀어냅니다</status>. 적중한 적은 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number> <status>둔화</status>되고 <magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+90% 주문력)</number>의 마법 피해</magicDamage>를 입습니다."
+                }
+            },
+            "castTime": 0.3889,
+            "missiles": [
+                {
+                    "spell": "ThreshEMissile1",
+                    "speed": 2000,
+                    "width": 110,
+                    "castRange": [
+                        1075
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ThreshRPenta",
+            "name": "영혼 감옥",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                450
+            ],
+            "summary": "벽으로 된 감옥이 부서지면 둔화를 일으키며 피해를 입힙니다.",
+            "description": "쓰레쉬가 영혼 감옥을 생성합니다. 장벽을 통과하는 적 챔피언은 2초 동안 99% 둔화되고 200/350/500 (+100% 주문력)의 마법 피해를 입습니다. 충돌하면 벽은 허물어집니다. 벽 하나가 무너지면 나머지 벽은 피해를 입히지 않고 둔화 지속시간이 절반만 적용됩니다.",
+            "markup": "쓰레쉬가 영혼 감옥을 생성합니다. 장벽을 통과하는 적 챔피언은 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">99%</number> <status>둔화</status>되고 <magicDamage><number of=\"TotalDamage\">200/350/500 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입습니다. 충돌하면 벽은 허물어집니다. 벽 하나가 무너지면 나머지 벽은 피해를 입히지 않고 <status>둔화</status> 지속시간이 절반만 적용됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "SlowAmount": [
+                    99
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "ThreshRCageRadius": [
+                    400
+                ],
+                "ThreshRWallLength": [
+                    470.228
+                ],
+                "ThreshRWallThickness": [
+                    30
+                ],
+                "WallDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ],
+                        "Damage": [
+                            350,
+                            500,
+                            650
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/500/650 (+130% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        500,
+                                        650
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% 주문력",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "쓰레쉬가 영혼 감옥을 생성합니다. 장벽을 통과하는 적 챔피언은 2초 동안 99% 둔화되고 350/500/650 (+130% 주문력)의 마법 피해를 입습니다. 충돌하면 벽은 허물어집니다. 벽 하나가 무너지면 나머지 벽은 피해를 입히지 않고 둔화 지속시간이 절반만 적용됩니다.",
+                    "markup": "쓰레쉬가 영혼 감옥을 생성합니다. 장벽을 통과하는 적 챔피언은 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">99%</number> <status>둔화</status>되고 <magicDamage><number of=\"TotalDamage\">350/500/650 (+130% 주문력)</number>의 마법 피해</magicDamage>를 입습니다. 충돌하면 벽은 허물어집니다. 벽 하나가 무너지면 나머지 벽은 피해를 입히지 않고 <status>둔화</status> 지속시간이 절반만 적용됩니다."
+                }
+            },
+            "castTime": 0.45,
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "전투 개시",
+        "아군 보호"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0675
+        }
+    ],
+    "attack": {
+        "castTime": 0.38333333
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ThreshBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "ThreshBasicAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1M",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1S",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1SFast"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2M",
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

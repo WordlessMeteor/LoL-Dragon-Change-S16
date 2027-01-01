@@ -1,0 +1,1001 @@
+{
+    "id": 234,
+    "alias": "Viego",
+    "name": "Viego",
+    "title": "Zniszczony Król",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+    "stats": {
+        "acquisitionRange": 775,
+        "armor": 34,
+        "armorPerLevel": 4.6,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4,
+        "attackRange": 200,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViegoPassive",
+            "name": "Dominacja Suwerena",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_passive.png",
+            "ranks": 1,
+            "summary": "Wrogowie, którzy zostaną pokonani przez Viego, staną się upiorami. Poprzez zaatakowanie upiora Viego przejmuje kontrolę nad martwym ciałem wroga, lecząc się o pewien procent maks. zdrowia celu i zyskując dostęp do podstawowych umiejętności i przedmiotów celu. Zamienia superumiejętność wroga na darmowe użycie swojej.",
+            "description": "Dusze wrogich bohaterów, których Viego trafił w ciągu ostatnich 3 sek., stają się upiorami. Viego może atakować upiory, by je przejąć, wyleczyć się o 2% (+2% / 100 mocy umiejętności) (+2.5% / 100 dodatkowych obrażeń od ataku) (+5% × dodatkowa prędkość ataku) (+0.4% / 100 dodatkowego zdrowia) maks. zdrowia celu i zyskać dostęp do podstawowych umiejętności, ataków i przedmiotów celu na 10 sek. Na ten sam czas Viego zamienia superumiejętność wroga na darmowe użycie swojej i zyskuje 10% prędkości ruchu, gdy porusza się w kierunku wrogich bohaterów.",
+            "details": "Viego zachowuje swoje czary przywoływacza, runy oraz talizmany podczas przejęcia i nie może używać przedmiotów do użycia i zaopatrzenia. Czas odnowienia biernych efektów przedmiotów jest dzielony między przejęciami.",
+            "markup": "Dusze wrogich bohaterów, których Viego trafił w ciągu ostatnich <number of=\"TakedownWindow\">3</number> sek., stają się upiorami. Viego może atakować upiory, by je <keywordMajor>przejąć</keywordMajor>, wyleczyć się o <healing><number of=\"PercentHealthHeal\" unit=\"%\">2% (+2% / 100 mocy umiejętności) (+2.5% / 100 dodatkowych obrażeń od ataku) (+5% × dodatkowa prędkość ataku) (+0.4% / 100 dodatkowego zdrowia)</number> maks. zdrowia celu</healing> i zyskać dostęp do podstawowych umiejętności, ataków i przedmiotów celu na <number of=\"TransformDuration\">10</number> sek. Na ten sam czas Viego zamienia superumiejętność wroga na darmowe użycie swojej i zyskuje <speed><number of=\"MoveSpeedPercent\" times=\"100\" unit=\"%\">10%</number> prędkości ruchu</speed>, gdy porusza się w kierunku wrogich bohaterów.",
+            "values": {
+                "BaseHealPercent": [
+                    2
+                ],
+                "InvulnTimeWhileAttackingSoul": [
+                    1
+                ],
+                "MoveSpeedPercent": [
+                    0.1
+                ],
+                "SoulDuration": [
+                    8
+                ],
+                "TakedownWindow": [
+                    3
+                ],
+                "TransformDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PercentHealthHeal": {
+                    "text": "2 (+2% mocy umiejętności) (+2.5% dodatkowych obrażeń od ataku) (+5 × dodatkowa prędkość ataku) (+0.4% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% mocy umiejętności",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "5 × dodatkowa prędkość ataku",
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% dodatkowego zdrowia",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViegoQ",
+            "name": "Ostrze Zniszczonego Króla",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "costText": "Darmowa",
+            "range": [
+                600
+            ],
+            "summary": "Widmowe ostrze Viego biernie zadaje dodatkowe obrażenia o wartości procenta aktualnego zdrowia przy trafieniu i dwukrotnie uderza wrogów, którzy zostali niedawno trafieni jego umiejętnościami, wykradając ich zdrowie.\nViego może użyć tej umiejętności, by pchnąć swoim mieczem naprzód, przebijając wrogów, którzy znajdują się przed nim.",
+            "description": "Biernie: Ataki Viego zadają dodatkowo obrażenia fizyczne równe 2/3/4/5/6% aktualnego zdrowia celu. Jego pierwszy atak przeciwko wrogowi, któremu niedawno zadał obrażenia za pomocą swojej umiejętności, trafia drugi raz, zadając 20% obrażeń od ataku (+15% mocy umiejętności) pkt. obrażeń fizycznych i lecząc Viego o 150% zadanych obrażeń. Te premie pozostają aktywne podczas przejęcia.\nUżycie: Viego dźga w przód, zadając 25/40/55/70/85 (+70% obrażeń od ataku) (+15/24/33/42/51 × szansa na trafienie krytyczne) (+42% obrażeń od ataku × szansa na trafienie krytyczne) pkt. obrażeń fizycznych.",
+            "details": "Drugie uderzenie może trafić krytycznie i nakłada efekty przy trafieniu, gdy Viego nie przejmuje wroga. Jego leczenie jest zmniejszone do 125% przeciwko potworom z dżungli i do 100% przeciwko stworom.\nDodatkowe obrażenia przy trafieniu mogą trafić krytycznie, aby zadać obrażenia równe 3.4/5.1/6.8/8.5/10.2% bieżącego zdrowia, przy czym zadają min. 10/15/20/25/30 pkt. obrażeń. Zadaje maks. 80 pkt. obrażeń potworom z dżungli.\nCzas rzucania tej umiejętności jest zmniejszany przez prędkość ataku. Obrażenia skalują się wraz z szansą i obrażeniami trafienia krytycznego z 60% skutecznością.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Ataki Viego zadają dodatkowo <physicalDamage>obrażenia fizyczne równe <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> aktualnego zdrowia celu</physicalDamage>. Jego pierwszy atak przeciwko wrogowi, któremu niedawno zadał obrażenia za pomocą swojej umiejętności, trafia drugi raz, zadając <physicalDamage><number of=\"SecondAttackDamage\">20% obrażeń od ataku (+15% mocy umiejętności)</number> pkt. obrażeń fizycznych</physicalDamage> i lecząc Viego o <healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> zadanych obrażeń</healing>. Te premie pozostają aktywne podczas <keywordMajor>przejęcia</keywordMajor>.<br><br><spellActive>Użycie:</spellActive> Viego dźga w przód, zadając <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% obrażeń od ataku) (+15/24/33/42/51 × szansa na trafienie krytyczne) (+42% obrażeń od ataku × szansa na trafienie krytyczne)</number> pkt. obrażeń fizycznych</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "% aktualnego zdrowia",
+                    "text": "2/3/4/5/6%"
+                },
+                {
+                    "name": "Minimalne obrażenia od aktualnego zdrowia",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    0.7
+                ],
+                "ActiveCritMod": [
+                    0.6
+                ],
+                "BonusDamageVsMonsters": [
+                    0
+                ],
+                "Damage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "HealModVsChamps": [
+                    1.5
+                ],
+                "HealModVsMinions": [
+                    1
+                ],
+                "HealModVsMonsters": [
+                    1.25
+                ],
+                "HealthCritMod": [
+                    0.7
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MinDamageOnHit": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MonsterCapOnHit": [
+                    80
+                ],
+                "PercentHealthOnHit": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "RectangleRange": [
+                    600
+                ],
+                "RectangleWidth": [
+                    125
+                ],
+                "SecondAttackAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "HealthCritDamage": {
+                    "text": "3.4/5.1/6.8/8.5/10.2%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.006,
+                                0.009,
+                                0.012,
+                                0.015,
+                                0.018
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.8/4.2/5.6/7/8.4%",
+                            "values": [
+                                0.014,
+                                0.021,
+                                0.028,
+                                0.035,
+                                0.042
+                            ]
+                        }
+                    ]
+                },
+                "SecondAttackDamage": {
+                    "text": "20% obrażeń od ataku (+15% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% obrażeń od ataku",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% mocy umiejętności",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+70% obrażeń od ataku) (+15/24/33/42/51 × szansa na trafienie krytyczne) (+42% obrażeń od ataku × szansa na trafienie krytyczne)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% obrażeń od ataku",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-42% obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                -0.42
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "84% obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-15/-24/-33/-42/-51 × szansa na trafienie krytyczne",
+                            "values": [
+                                -15,
+                                -24,
+                                -33,
+                                -42,
+                                -51
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "30/48/66/84/102 × szansa na trafienie krytyczne",
+                            "values": [
+                                15,
+                                24,
+                                33,
+                                42,
+                                51
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthOnHit": {
+                    "text": "2/3/4/5/6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondAttackAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "SecondAttackDamage": {
+                            "text": "20% obrażeń od ataku (+30% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "20% obrażeń od ataku",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% mocy umiejętności",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Ataki Viego zadają dodatkowo obrażenia fizyczne równe 2/3/4/5/6% aktualnego zdrowia celu. Jego pierwszy atak przeciwko wrogowi, któremu niedawno zadał obrażenia za pomocą swojej umiejętności, trafia drugi raz, zadając 20% obrażeń od ataku (+30% mocy umiejętności) pkt. obrażeń fizycznych i lecząc Viego o 150% zadanych obrażeń. Te premie pozostają aktywne podczas przejęcia.\nUżycie: Viego dźga w przód, zadając 25/40/55/70/85 (+70% obrażeń od ataku) (+15/24/33/42/51 × szansa na trafienie krytyczne) (+42% obrażeń od ataku × szansa na trafienie krytyczne) pkt. obrażeń fizycznych.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Ataki Viego zadają dodatkowo <physicalDamage>obrażenia fizyczne równe <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> aktualnego zdrowia celu</physicalDamage>. Jego pierwszy atak przeciwko wrogowi, któremu niedawno zadał obrażenia za pomocą swojej umiejętności, trafia drugi raz, zadając <physicalDamage><number of=\"SecondAttackDamage\">20% obrażeń od ataku (+30% mocy umiejętności)</number> pkt. obrażeń fizycznych</physicalDamage> i lecząc Viego o <healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> zadanych obrażeń</healing>. Te premie pozostają aktywne podczas <keywordMajor>przejęcia</keywordMajor>.<br><br><spellActive>Użycie:</spellActive> Viego dźga w przód, zadając <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% obrażeń od ataku) (+15/24/33/42/51 × szansa na trafienie krytyczne) (+42% obrażeń od ataku × szansa na trafienie krytyczne)</number> pkt. obrażeń fizycznych</physicalDamage>."
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViegoW",
+            "name": "Widmowa Paszcza",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Darmowa",
+            "summary": "Viego kumuluje mgłę, a następnie doskakuje i wypuszcza kulę skoncentrowanej Czarnej Mgły, która ogłusza pierwszego trafionego wroga.",
+            "description": "Ładowanie: Viego zaczyna zbierać Mgłę, spowalniając się o 10%.\nWypuszczenie: Viego doskakuje naprzód i ciska zebraną Mgłą. Zadaje 80/135/190/245/300 (+100% mocy umiejętności) pkt. obrażeń magicznych i ogłusza pierwszego trafionego wroga na 0.25-1.25 sek. w zależności od czasu ładowania.",
+            "details": "Czas odnowienia tej umiejętności wynosi 3 sek., jeśli ładowanie zostanie przerwane.",
+            "markup": "<charge>Ładowanie:</charge> Viego zaczyna zbierać Mgłę, <status>spowalniając</status> się o <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Wypuszczenie:</release> Viego doskakuje naprzód i ciska zebraną Mgłą. Zadaje <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>ogłusza</status> pierwszego trafionego wroga na <number of=\"StunDuration\">0.25</number>-<number of=\"MaxStunTT\">1.25</number> sek. w zależności od czasu ładowania.<br>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "CDWheninterrupted": [
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DashDistance": [
+                    300
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "MaxBonusMissileRange": [
+                    400
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxStunTT": [
+                    1.25
+                ],
+                "MinMissileRange": [
+                    500
+                ],
+                "SelfSlowPercent": [
+                    0.1
+                ],
+                "StunDuration": [
+                    0.25
+                ],
+                "StunMultPercent": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/135/190/245/300 (+150% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        135,
+                                        190,
+                                        245,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% mocy umiejętności",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ładowanie: Viego zaczyna zbierać Mgłę, spowalniając się o 10%.\nWypuszczenie: Viego doskakuje naprzód i ciska zebraną Mgłą. Zadaje 80/135/190/245/300 (+150% mocy umiejętności) pkt. obrażeń magicznych i ogłusza pierwszego trafionego wroga na 0.25-1.25 sek. w zależności od czasu ładowania.",
+                    "markup": "<charge>Ładowanie:</charge> Viego zaczyna zbierać Mgłę, <status>spowalniając</status> się o <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Wypuszczenie:</release> Viego doskakuje naprzód i ciska zebraną Mgłą. Zadaje <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+150% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>ogłusza</status> pierwszego trafionego wroga na <number of=\"StunDuration\">0.25</number>-<number of=\"MaxStunTT\">1.25</number> sek. w zależności od czasu ładowania.<br>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ViegoWMis",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViegoE",
+            "name": "Ścieżka Przerażenia",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Darmowa",
+            "range": [
+                750
+            ],
+            "summary": "Viego rozkazuje Czarnej Mgle, by nawiedziła i otoczyła część terenu. Viego może ukryć się we Mgle jako upiór, by zyskać kamuflaż, prędkość ruchu i prędkość ataku.",
+            "description": "Viego posyła widmo naprzód, by nawiedzało pierwszy trafiony teren, otaczając go Mgłą na 8 sek. Viego zyskuje kamuflaż, 25/27.5/30/32.5/35% (+4% / 100 mocy umiejętności) prędkości ruchu i 30/35/40/45/50% prędkości ataku, gdy znajduje się we Mgle.",
+            "details": "Zakamuflowane jednostki są niewidoczne, dopóki wrogi bohater nie znajdzie się w ich promieniu wykrycia.\nViego pokazuje się na 0.6 sek. po zaatakowaniu lub użyciu umiejętności.",
+            "markup": "Viego posyła widmo naprzód, by nawiedzało pierwszy trafiony teren, otaczając go Mgłą na <number of=\"MistDuration\">8</number> sek. Viego zyskuje <keywordStealth>kamuflaż</keywordStealth>, <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+4% / 100 mocy umiejętności)</number> prędkości ruchu</speed> i <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> prędkości ataku</attackSpeed>, gdy znajduje się we Mgle.",
+            "levelUp": [
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "CamoRadius": [
+                    450
+                ],
+                "MSAPRatio": [
+                    0.0004
+                ],
+                "MistDuration": [
+                    8
+                ],
+                "MoveSpeed": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "RestealthTime": [
+                    0.6
+                ],
+                "RestealthTimeAfterHittingLargeMonster": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalMovespeed": {
+                    "text": "25/27.5/30/32.5/35% (+4% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.275,
+                                0.3,
+                                0.325,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 mocy umiejętności",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSAPRatio": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMovespeed": {
+                            "text": "25/27.5/30/32.5/35% (+5% / 100 mocy umiejętności)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 mocy umiejętności",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Viego posyła widmo naprzód, by nawiedzało pierwszy trafiony teren, otaczając go Mgłą na 8 sek. Viego zyskuje kamuflaż, 25/27.5/30/32.5/35% (+5% / 100 mocy umiejętności) prędkości ruchu i 30/35/40/45/50% prędkości ataku, gdy znajduje się we Mgle.",
+                    "markup": "Viego posyła widmo naprzód, by nawiedzało pierwszy trafiony teren, otaczając go Mgłą na <number of=\"MistDuration\">8</number> sek. Viego zyskuje <keywordStealth>kamuflaż</keywordStealth>, <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+5% / 100 mocy umiejętności)</number> prędkości ruchu</speed> i <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> prędkości ataku</attackSpeed>, gdy znajduje się we Mgle."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ViegoEMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        775
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMis",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwise",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwiseHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViegoR",
+            "name": "Łamacz Serc",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Darmowa",
+            "range": [
+                500
+            ],
+            "summary": "Viego teleportuje się w pobliskie miejsce i atakuje wrogiego bohatera w momencie przybycia, przebijając jego serce i wywołując wokół swojego celu niszczycielską falę uderzeniową, która odrzuca pozostałych wrogów.",
+            "description": "Viego porzuca dusze, które przejmuje, i teleportuje się. W momencie przybycia atakuje bohatera o najniższym poziomie zdrowia, na krótko go spowalniając o 99% i zadając mu obrażenia fizyczne o wartości 120% obrażeń od ataku (+84% obrażeń od ataku × szansa na trafienie krytyczne) pkt. + 12/16/20% (+5% / 100 dodatkowych obrażeń od ataku) brakującego zdrowia celu. Inni pobliscy wrogowie zostają odrzuceni i otrzymują 120% obrażeń od ataku (+84% obrażeń od ataku × szansa na trafienie krytyczne) pkt. obrażeń fizycznych.",
+            "details": "Ta umiejętność nakłada na pierwotny cel efekty przy trafieniu i efekty zaklęć na wszystkie inne cele.\nObrażenia skalują się wraz z szansą i obrażeniami trafienia krytycznego z 70% skutecznością.",
+            "markup": "Viego porzuca dusze, które <keywordMajor>przejmuje</keywordMajor>, i teleportuje się. W momencie przybycia atakuje bohatera o najniższym poziomie zdrowia, na krótko go <status>spowalniając</status> o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">99%</number> i zadając mu <physicalDamage>obrażenia fizyczne o wartości <number of=\"TotalDamage\">120% obrażeń od ataku (+84% obrażeń od ataku × szansa na trafienie krytyczne)</number> pkt. + <number of=\"TotalPercentHealth\" unit=\"%\">12/16/20% (+5% / 100 dodatkowych obrażeń od ataku)</number> brakującego zdrowia celu</physicalDamage>. Inni pobliscy wrogowie zostają <status>odrzuceni</status> i otrzymują <physicalDamage><number of=\"TotalDamage\">120% obrażeń od ataku (+84% obrażeń od ataku × szansa na trafienie krytyczne)</number> pkt. obrażeń fizycznych</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia od brakującego zdrowia",
+                    "text": "12/16/20%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "CritMod": [
+                    0.7
+                ],
+                "KnockbackBonusRange": [
+                    100
+                ],
+                "KnockbackGravity": [
+                    15
+                ],
+                "KnockbackSpeed": [
+                    1000
+                ],
+                "LockoutTime": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    12,
+                    16,
+                    20
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120% obrażeń od ataku (+84% obrażeń od ataku × szansa na trafienie krytyczne)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% obrażeń od ataku",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-84% obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                -0.84
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "168% obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "12/16/20 (+5% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                16,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6666667,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Zmiennokształtny",
+        "Pojedynkowicz"
+    ],
+    "since": "11.2",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.04051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViegoBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

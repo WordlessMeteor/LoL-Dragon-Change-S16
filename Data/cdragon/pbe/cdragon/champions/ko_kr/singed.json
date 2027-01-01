@@ -1,0 +1,733 @@
+{
+    "id": 27,
+    "alias": "Singed",
+    "name": "신지드",
+    "title": "미친 화학자",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/27.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 300,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.7,
+        "attackSpeedPerLevel": 1.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 96,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SingedP",
+            "name": "독성 급류",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_passive.png",
+            "ranks": 1,
+            "range": [
+                225
+            ],
+            "summary": "신지드가 근처 챔피언을 회피하며 일시적으로 이동 속도가 증가합니다.",
+            "description": "신지드가 근처 아군 챔피언이나 적 챔피언을 회피하며 2초 동안 이동 속도가 25% 증가합니다. 이 효과에는 챔피언당 8초의 재사용 대기시간이 적용됩니다.",
+            "markup": "신지드가 근처 아군 챔피언이나 적 챔피언을 회피하며 <number of=\"MSDuration\">2</number>초 동안 <speed>이동 속도가 <number of=\"MSPercent\" times=\"100\" unit=\"%\">25%</number></speed> 증가합니다. 이 효과에는 챔피언당 <number of=\"PerTargetCD\">8</number>초의 재사용 대기시간이 적용됩니다.",
+            "values": {
+                "MSDuration": [
+                    2
+                ],
+                "MSPercent": [
+                    0.25
+                ],
+                "PerTargetCD": [
+                    8
+                ],
+                "TriggerArea": [
+                    225
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "신지드가 근처 아군 챔피언이나 적 챔피언을 회피하며 2초 동안 이동 속도가 20% 증가합니다. 이 효과에는 챔피언당 10초의 재사용 대기시간이 적용됩니다.",
+                    "markup": "신지드가 근처 아군 챔피언이나 적 챔피언을 회피하며 <number of=\"MSDuration\">2</number>초 동안 <speed>이동 속도가 <number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number></speed> 증가합니다. 이 효과에는 챔피언당 <number of=\"PerTargetCD\">10</number>초의 재사용 대기시간이 적용됩니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "신지드가 근처 아군 챔피언이나 적 챔피언을 회피하며 2초 동안 이동 속도가 20% 증가합니다. 이 효과에는 챔피언당 10초의 재사용 대기시간이 적용됩니다.",
+                    "markup": "신지드가 근처 아군 챔피언이나 적 챔피언을 회피하며 <number of=\"MSDuration\">2</number>초 동안 <speed>이동 속도가 <number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number></speed> 증가합니다. 이 효과에는 챔피언당 <number of=\"PerTargetCD\">10</number>초의 재사용 대기시간이 적용됩니다."
+                }
+            },
+            "castRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PoisonTrail",
+            "name": "맹독의 자취",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_q.png",
+            "ranks": 5,
+            "cost": [
+                13
+            ],
+            "costText": "초당 마나 13",
+            "range": [
+                20
+            ],
+            "summary": "신지드 뒤로 독구름을 남겨 구름에 들어가는 적에게 피해를 입힙니다.",
+            "description": "활성화/비활성화: 신지드가 초당 20/30/40/50/60 (+42.5% 주문력)의 마법 피해를 입히는 맹독의 자취를 남깁니다.",
+            "details": "바람 지속시간: 3.25초.\n맹독 지속시간: 2초.\n예상 총 피해량: 95/142.5/190/237.5/285 (+201.88% 주문력)의 마법 피해\n맹독의 자취 영향을 받는 동안 미니언이 미니언 피해로 죽으면 신지드가 처치한 것으로 간주됩니다.",
+            "markup": "<toggle>활성화/비활성화:</toggle> 신지드가 초당 <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+42.5% 주문력)</number>의 마법 피해</magicDamage>를 입히는 맹독의 자취를 남깁니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.425
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "CloudDuration": [
+                    3.25
+                ],
+                "DamagePerTick": [
+                    0
+                ],
+                "MaxLingerTicks": [
+                    8
+                ],
+                "PoisonDuration": [
+                    2
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "ToggleCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ApproximateTotalDamageTooltip": {
+                    "text": "95/142.5/190/237.5/285 (+201.88% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                142.5,
+                                190,
+                                237.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "201.88% 주문력",
+                            "values": [
+                                2.01875
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "20/30/40/50/60 (+42.5% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42.5% 주문력",
+                            "values": [
+                                0.425
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.325
+                        ],
+                        "BaseDamagePerSecond": [
+                            15,
+                            22.5,
+                            30,
+                            37.5,
+                            45
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "71.25/106.88/142.5/178.13/213.75 (+154.38% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.25,
+                                        106.875,
+                                        142.5,
+                                        178.125,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "154.38% 주문력",
+                                    "values": [
+                                        1.54375
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "15/22.5/30/37.5/45 (+32.5% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "32.5% 주문력",
+                                    "values": [
+                                        0.325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "활성화/비활성화: 신지드가 초당 15/22.5/30/37.5/45 (+32.5% 주문력)의 마법 피해를 입히는 맹독의 자취를 남깁니다.",
+                    "markup": "<toggle>활성화/비활성화:</toggle> 신지드가 초당 <magicDamage><number of=\"DamagePerSecond\">15/22.5/30/37.5/45 (+32.5% 주문력)</number>의 마법 피해</magicDamage>를 입히는 맹독의 자취를 남깁니다."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.375
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "95/142.5/190/237.5/285 (+178.13% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        142.5,
+                                        190,
+                                        237.5,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "178.13% 주문력",
+                                    "values": [
+                                        1.78125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "20/30/40/50/60 (+37.5% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "37.5% 주문력",
+                                    "values": [
+                                        0.375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "활성화/비활성화: 신지드가 초당 20/30/40/50/60 (+37.5% 주문력)의 마법 피해를 입히는 맹독의 자취를 남깁니다.",
+                    "markup": "<toggle>활성화/비활성화:</toggle> 신지드가 초당 <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+37.5% 주문력)</number>의 마법 피해</magicDamage>를 입히는 맹독의 자취를 남깁니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MegaAdhesive",
+            "name": "초강력 접착제",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 마나",
+            "range": [
+                1000
+            ],
+            "summary": "초강력 접착제가 든 시험관을 바닥에 던져 그 위를 지나가는 적을 둔화시키고 이동 스킬을 사용할 수 없게 합니다.",
+            "description": "신지드가 끈적한 액체가 든 통을 던져 해당 지역에 있는 적을 3초 동안 50/55/60/65/70% 둔화시키고 이동 스킬을 사용할 수 없게 합니다.",
+            "markup": "신지드가 끈적한 액체가 든 통을 던져 해당 지역에 있는 적을 <number of=\"WDuration\">3</number>초 동안 <number of=\"SlowPercent\" unit=\"%\">50/55/60/65/70%</number> <status>둔화</status>시키고 <status>이동 스킬을 사용할 수 없게</status> 합니다.",
+            "levelUp": [
+                {
+                    "name": "둔화",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DelayExecute": [
+                    0.375
+                ],
+                "Radius": [
+                    0
+                ],
+                "SlowPercent": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "WDuration": [
+                    3
+                ],
+                "WRadius": [
+                    265
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Fling",
+            "name": "던져넘기기",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 마나",
+            "range": [
+                125
+            ],
+            "summary": "적을 신지드 뒤편으로 높이 던지며 피해를 줍니다. 신지드가 뒤로 던진 대상이 초강력 접착제 위에 착지하면 속박 효과가 적용됩니다.",
+            "description": "신지드가 어깨 너머로 적을 던져 50/60/70/80/90 (+55% 주문력)+최대 체력의 6/6.5/7/7.5/8%에 해당하는 마법 피해를 입힙니다.\n신지드가 초강력 접착제 안으로 대상을 던져 넘기면 대상이 1/1.25/1.5/1.75/2초 동안 속박됩니다.",
+            "details": "미니언과 정글 몬스터가 대상일 때 최대 체력 비례 피해는 최대 300까지 입힐 수 있습니다.",
+            "markup": "신지드가 어깨 너머로 적을 던져 <magicDamage><number of=\"BaseDamage\">50/60/70/80/90 (+55% 주문력)</number>+최대 체력의 <number of=\"MaxHPDamage\" unit=\"%\">6/6.5/7/7.5/8%</number>에 해당하는 마법 피해</magicDamage>를 입힙니다.<br><br>신지드가 <spellName>초강력 접착제</spellName> 안으로 대상을 던져 넘기면 대상이 <number of=\"RootDuration\">1/1.25/1.5/1.75/2</number>초 동안 <status>속박</status>됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "적 최대 체력 비례 피해량",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "속박 지속시간",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "FlingDistance": [
+                    420
+                ],
+                "MaxHPDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "NonChampionDamageCap": [
+                    300
+                ],
+                "RootDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "50/60/70/80/90 (+55% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 주문력",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                125
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "InsanityPotion",
+            "name": "광기의 물약",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                20
+            ],
+            "summary": "신지드가 조합된 화학 물질을 마시고 향상된 전투 능력을 얻으며 맹독의 자취로 고통스러운 상처를 남깁니다.",
+            "description": "신지드가 화학 약품을 마셔 25초 동안 주문력, 방어력, 마법 저항력, 이동 속도, 체력 재생력, 마나 재생력이 25/55/85 증가합니다. 지속시간 동안 맹독의 자취가 1초 동안 40%의 고통스러운 상처를 남깁니다.",
+            "markup": "신지드가 화학 약품을 마셔 <number of=\"Duration\">25</number>초 동안 <scaleAP>주문력</scaleAP>, <scaleArmor>방어력</scaleArmor>, <scaleMR>마법 저항력</scaleMR>, <speed>이동 속도</speed>, <healing>체력 재생력</healing>, <scaleMana>마나 재생력</scaleMana>이 <number of=\"StatAmount\">25/55/85</number> 증가합니다. 지속시간 동안 <spellName>맹독의 자취</spellName>가 <number of=\"GrievousDuration\">1</number>초 동안 <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>의 고통스러운 상처를 남깁니다.",
+            "levelUp": [
+                {
+                    "name": "추가 능력치",
+                    "text": "25/55/85"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    25
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    1
+                ],
+                "StatAmount": [
+                    25,
+                    55,
+                    85
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StatAmount": [
+                            30,
+                            55,
+                            80
+                        ]
+                    },
+                    "description": "신지드가 화학 약품을 마셔 25초 동안 주문력, 방어력, 마법 저항력, 이동 속도, 체력 재생력, 마나 재생력이 30/55/80 증가합니다. 지속시간 동안 맹독의 자취가 1초 동안 40%의 고통스러운 상처를 남깁니다.",
+                    "markup": "신지드가 화학 약품을 마셔 <number of=\"Duration\">25</number>초 동안 <scaleAP>주문력</scaleAP>, <scaleArmor>방어력</scaleArmor>, <scaleMR>마법 저항력</scaleMR>, <speed>이동 속도</speed>, <healing>체력 재생력</healing>, <scaleMana>마나 재생력</scaleMana>이 <number of=\"StatAmount\">30/55/80</number> 증가합니다. 지속시간 동안 <spellName>맹독의 자취</spellName>가 <number of=\"GrievousDuration\">1</number>초 동안 <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>의 고통스러운 상처를 남깁니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "전투 마법사",
+        "지속 피해"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01047
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SingedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 700
+        },
+        {
+            "kind": "critical",
+            "spell": "SingedCritAttack",
+            "spellSpeed": 700
+        },
+        {
+            "kind": "extra",
+            "spell": "SingedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

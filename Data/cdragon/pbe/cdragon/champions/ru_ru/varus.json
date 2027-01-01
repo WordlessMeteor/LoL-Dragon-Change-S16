@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "Варус",
+    "title": "Стрела возмездия",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "Само возмездие",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "При участии в убийстве у Варуса на время увеличиваются сила атаки и сила умений. Прибавки будут больше, если враг – чемпион.",
+            "description": "Когда Варус убивает врага, он получает 10/15/20% (Уровень 1/7/13) скорости атаки, 14 × доп. скорость атаки силы атаки и 14 × доп. скорость атаки силы умений на 5/7/9/11 (Уровень 1/6/11/16) сек.\nЕсли цель – чемпион, Варус вместо этого получает 30% скорости атаки (прибавка может преодолевать предел скорости атаки), 42 × доп. скорость атаки силы атаки и 42 × доп. скорость атаки силы умений.",
+            "markup": "Когда Варус убивает врага, он получает <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Уровень 1/7/13)</number> скорости атаки</attackSpeed>, <scaleAD><number of=\"MinionAD\">14 × доп. скорость атаки</number> силы атаки</scaleAD> и <scaleAP><number of=\"MinionAP\">14 × доп. скорость атаки</number> силы умений</scaleAP> на <number of=\"ASDuration\">5/7/9/11 (Уровень 1/6/11/16)</number> сек.<br><br>Если цель – чемпион, Варус вместо этого получает <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> скорости атаки</attackSpeed> (прибавка может преодолевать предел скорости атаки), <scaleAD><number of=\"ChampionAD\">42 × доп. скорость атаки</number> силы атаки</scaleAD> и <scaleAP><number of=\"ChampionAP\">42 × доп. скорость атаки</number> силы умений</scaleAP>.",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (Уровень 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × доп. скорость атаки",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × доп. скорость атаки",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × доп. скорость атаки",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × доп. скорость атаки",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × доп. скорость атаки",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × доп. скорость атаки",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × доп. скорость атаки",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × доп. скорость атаки",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (Уровень 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × доп. скорость атаки",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × доп. скорость атаки",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × доп. скорость атаки",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × доп. скорость атаки",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × доп. скорость атаки",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × доп. скорость атаки",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × доп. скорость атаки",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × доп. скорость атаки",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Когда Варус убивает врага, он получает 10/15/20% (Уровень 1/7/13) скорости атаки, 15 × доп. скорость атаки силы атаки и 15 × доп. скорость атаки силы умений на 5/7/9/11 (Уровень 1/6/11/16) сек.\nЕсли цель – чемпион, Варус вместо этого получает 30% скорости атаки (прибавка может преодолевать предел скорости атаки), 30 × доп. скорость атаки силы атаки и 30 × доп. скорость атаки силы умений.",
+                    "markup": "Когда Варус убивает врага, он получает <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Уровень 1/7/13)</number> скорости атаки</attackSpeed>, <scaleAD><number of=\"MinionAD\">15 × доп. скорость атаки</number> силы атаки</scaleAD> и <scaleAP><number of=\"MinionAP\">15 × доп. скорость атаки</number> силы умений</scaleAP> на <number of=\"ASDuration\">5/7/9/11 (Уровень 1/6/11/16)</number> сек.<br><br>Если цель – чемпион, Варус вместо этого получает <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> скорости атаки</attackSpeed> (прибавка может преодолевать предел скорости атаки), <scaleAD><number of=\"ChampionAD\">30 × доп. скорость атаки</number> силы атаки</scaleAD> и <scaleAP><number of=\"ChampionAP\">30 × доп. скорость атаки</number> силы умений</scaleAP>."
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "Пробивающая стрела",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                925
+            ],
+            "summary": "Варус постепенно натягивает тетиву, а затем производит мощный выстрел. Чем дольше Варус готовится к выстрелу, тем дальше летит стрела и тем больше урона она наносит.",
+            "description": "Начало подготовки: Варус натягивает тетиву, замедляясь на 20%. Если он не выстреливает в течение 4 сек., умение отменяется и Варус восстанавливает 50% от затраченной маны.\nПрименение: Варус выпускает стрелу, нанося 50/100/150/200/250 (+80% доп. силы атаки) ед. физ. урона, снижающегося на 15% за каждого пораженного врага (мин. урон – 33%). Урон и сила эффектов взрыва от Осквернения растут вплоть до 70% в зависимости от времени подготовки (макс. 85/170/255/340/425 (+136% доп. силы атаки) ед. физ. урона).",
+            "markup": "<attention>Начало подготовки:</attention> Варус натягивает тетиву, <status>замедляясь</status> на <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. Если он не выстреливает в течение <number of=\"MaxChannelDuration\">4</number> сек., умение отменяется и Варус восстанавливает <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> от затраченной маны.<br><br><attention>Применение:</attention> Варус выпускает стрелу, нанося <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+80% доп. силы атаки)</number> ед. физ. урона</physicalDamage>, снижающегося на <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> за каждого пораженного врага (мин. урон – <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Урон и сила эффектов взрыва от <keywordMajor>Осквернения</keywordMajor> растут вплоть до <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> в зависимости от времени подготовки (макс. <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+136% доп. силы атаки)</number> ед. физ. урона</physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% доп. силы атаки",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% доп. силы атаки",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% доп. силы атаки",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% доп. силы атаки",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Начало подготовки: Варус натягивает тетиву, замедляясь на 20%. Если он не выстреливает в течение 4 сек., умение отменяется и Варус восстанавливает 50% от затраченной маны.\nПрименение: Варус выпускает стрелу, нанося 50/100/150/200/250 (+90% доп. силы атаки) ед. физ. урона, снижающегося на 15% за каждого пораженного врага (мин. урон – 33%). Урон и сила эффектов взрыва от Осквернения растут вплоть до 70% в зависимости от времени подготовки (макс. 85/170/255/340/425 (+153% доп. силы атаки) ед. физ. урона).",
+                    "markup": "<attention>Начало подготовки:</attention> Варус натягивает тетиву, <status>замедляясь</status> на <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. Если он не выстреливает в течение <number of=\"MaxChannelDuration\">4</number> сек., умение отменяется и Варус восстанавливает <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> от затраченной маны.<br><br><attention>Применение:</attention> Варус выпускает стрелу, нанося <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% доп. силы атаки)</number> ед. физ. урона</physicalDamage>, снижающегося на <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> за каждого пораженного врага (мин. урон – <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Урон и сила эффектов взрыва от <keywordMajor>Осквернения</keywordMajor> растут вплоть до <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> в зависимости от времени подготовки (макс. <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% доп. силы атаки)</number> ед. физ. урона</physicalDamage>)."
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% доп. силы атаки",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% доп. силы атаки",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Начало подготовки: Варус натягивает тетиву, замедляясь на 20%. Если он не выстреливает в течение 4 сек., умение отменяется и Варус восстанавливает 50% от затраченной маны.\nПрименение: Варус выпускает стрелу, нанося 50/100/150/200/250 (+90% доп. силы атаки) ед. физ. урона, снижающегося на 15% за каждого пораженного врага (мин. урон – 33%). Урон и сила эффектов взрыва от Осквернения растут вплоть до 70% в зависимости от времени подготовки (макс. 85/170/255/340/425 (+153% доп. силы атаки) ед. физ. урона).",
+                    "markup": "<attention>Начало подготовки:</attention> Варус натягивает тетиву, <status>замедляясь</status> на <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. Если он не выстреливает в течение <number of=\"MaxChannelDuration\">4</number> сек., умение отменяется и Варус восстанавливает <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> от затраченной маны.<br><br><attention>Применение:</attention> Варус выпускает стрелу, нанося <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% доп. силы атаки)</number> ед. физ. урона</physicalDamage>, снижающегося на <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> за каждого пораженного врага (мин. урон – <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Урон и сила эффектов взрыва от <keywordMajor>Осквернения</keywordMajor> растут вплоть до <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> в зависимости от времени подготовки (макс. <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% доп. силы атаки)</number> ед. физ. урона</physicalDamage>)."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "Оскверненный колчан",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                750
+            ],
+            "summary": "Пассивно: автоатаки Варуса наносят дополнительный магический урон и накладывают Осквернение. Другие умения Варуса поглощают заряды Осквернения, нанося цели дополнительный магический урон, зависящий от ее максимального запаса здоровья. Активно: Варус усиливает следующую Пробивающую стрелу.",
+            "description": "Пассивно: автоатаки Варуса дополнительно наносят 4/10/16/22/28 (+30% силы умений) (+20% доп. силы атаки) ед. маг. урона и накладывают на цели заряд Осквернения на 6 сек. (макс. заряды – 3).\nДругие умения Варуса взрывают заряды Осквернения, нанося маг. урон в размере 2.5/3/3.5/4/4.5% (+1.4% / 100 силы умений) от макс. здоровья за заряд (макс. урон – 7.5/9/10.5/12/13.5% (+4.2% / 100 силы умений) от макс. здоровья). Взрыв Осквернения на чемпионах и эпических монстрах также сокращает перезарядку баз. умений Варуса на 11% от макс. значения за заряд.\nАктивно: следующая Пробивающая стрела Варуса дополнительно наносит маг. урон в размере 6/7/8/9/10% от недост. здоровья. Урон растет до 10.2/11.9/13.6/15.3/17% от недост. здоровья в зависимости от времени подготовки.",
+            "details": "Максимальный урон от взрыва Осквернения за заряд против лесных монстров – 120.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> автоатаки Варуса дополнительно наносят <magicDamage><number of=\"OnHitDamage\">4/10/16/22/28 (+30% силы умений) (+20% доп. силы атаки)</number> ед. маг. урона</magicDamage> и накладывают на цели заряд <keywordMajor>Осквернения</keywordMajor> на <number of=\"DebuffDuration\">6</number> сек. (макс. заряды – <number of=\"MaxStacks\">3</number>).<br><br>Другие умения Варуса взрывают заряды <keywordMajor>Осквернения</keywordMajor>, нанося <magicDamage>маг. урон в размере <number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 силы умений)</number> от макс. здоровья</magicDamage> за заряд (макс. урон – <magicDamage><number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 силы умений)</number> от макс. здоровья</magicDamage>). Взрыв <keywordMajor>Осквернения</keywordMajor> на чемпионах и эпических монстрах также сокращает перезарядку баз. умений Варуса на <number of=\"CDRPerBlightStack\" times=\"100\" unit=\"%\">11%</number> от макс. значения за заряд.<br><br><spellActive>Активно:</spellActive> следующая <spellName>Пробивающая стрела</spellName> Варуса дополнительно наносит <magicDamage>маг. урон в размере <number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number> от недост. здоровья</magicDamage>. Урон растет до <magicDamage><number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number> от недост. здоровья</magicDamage> в зависимости от времени подготовки.",
+            "levelUp": [
+                {
+                    "name": "Урон при автоатаке",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "Коэффициент урона от макс. запаса здоровья",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "Коэффициент урона от недостающего здоровья",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 силы умений)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 силы умений",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% силы умений) (+20% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% доп. силы атаки",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 силы умений)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 силы умений",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "Град стрел",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Мана",
+            "range": [
+                925
+            ],
+            "summary": "Варус поражает указанную область градом стрел, оскверняя ее и нанося физический урон всем врагам в ее пределах. Кроме того, при нахождении на оскверненной земле скорость передвижения врагов уменьшается, а все эффекты самолечения ослабляются.",
+            "description": "Варус поражает указанную область градом стрел, оскверняя ее на 4 сек. Враги внутри получают 60/90/120/150/180 (+90% доп. силы атаки) ед. физ. урона и Страшные раны (40%), а также замедляются на 30/35/40/45/50%.",
+            "details": "Страшные раны уменьшают силу эффектов лечения и регенерации.",
+            "markup": "Варус поражает указанную область градом стрел, оскверняя ее на <number of=\"GroundDuration\">4</number> сек. Враги внутри получают <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+90% доп. силы атаки)</number> ед. физ. урона</physicalDamage> и Страшные раны (<number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>), а также <status>замедляются</status> на <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% доп. силы атаки",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% доп. силы атаки",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Варус поражает указанную область градом стрел, оскверняя ее на 4 сек. Враги внутри получают 60/90/120/150/180 (+110% доп. силы атаки) ед. физ. урона и Страшные раны (40%), а также замедляются на 30/35/40/45/50%.",
+                    "markup": "Варус поражает указанную область градом стрел, оскверняя ее на <number of=\"GroundDuration\">4</number> сек. Враги внутри получают <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+110% доп. силы атаки)</number> ед. физ. урона</physicalDamage> и Страшные раны (<number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>), а также <status>замедляются</status> на <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>."
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "Цепь порчи",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                1300
+            ],
+            "summary": "Варус выпускает в указанном направлении щупальце порчи, которое наносит магический урон и обездвиживает первого вражеского чемпиона на своем пути, а затем пытается дотянуться до еще не пораженных чемпионов поблизости, чтобы обездвижить их тоже и нанести им урон.",
+            "description": "Варус выпускает в указанном направлении щупальце порчи, обездвиживающее первого пораженного чемпиона на 2 сек. и наносящее ему 150/250/350 (+100% силы умений) ед. маг. урона. Обездвиженные враги получают 3 зар. Осквернения в ходе действия умения.\nПорча распространяется на еще не пораженных чемпионов поблизости, нанося им такой же урон и обездвиживая.",
+            "markup": "Варус выпускает в указанном направлении щупальце порчи, <status>обездвиживающее</status> первого пораженного чемпиона на <number of=\"RootDuration\">2</number> сек. и наносящее ему <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% силы умений)</number> ед. маг. урона</magicDamage>. <status>Обездвиженные</status> враги получают <number of=\"PassiveStacks\">3</number> зар. <keywordMajor>Осквернения</keywordMajor> в ходе действия умения.<br><br>Порча распространяется на еще не пораженных чемпионов поблизости, нанося им такой же урон и <status>обездвиживая</status>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Дальнобойность",
+        "Автоатаки"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01852
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

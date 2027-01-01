@@ -1,0 +1,829 @@
+{
+    "id": 266,
+    "alias": "Aatrox",
+    "name": "エイトロックス",
+    "title": "ダーキンの暴剣",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 38,
+        "armorPerLevel": 4.8,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 114,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AatroxPassive",
+            "name": "死兆の構え",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "一定時間ごとに、次の通常攻撃が対象の最大体力に応じた追加魔法ダメージを与え、同量の体力を回復する。",
+            "description": "通常攻撃が最大体力の4–10% (レベル 1–18)の魔法ダメージを追加で与え、与えたダメージの100%にあたる体力を回復する。ミニオンに対しては効果が25%に低下する。この効果には22–10 (レベル 1–18)秒のクールダウンがある。\nチャンピオンおよび大型ジャングルモンスターを通常攻撃またはスキルで攻撃すると、この効果のクールダウンが2秒短縮される。「ダーキンブレード」の剣先で攻撃した場合は4秒短縮される。",
+            "details": "モンスターに与えるダメージは100–320 (レベル 1–18)が上限。\n複数に命中するスキルでもクールダウンは1回しか短縮されない。",
+            "markup": "通常攻撃が<magicDamage>最大体力の<number of=\"PDamage\" times=\"100\" unit=\"%\">4–10% (レベル 1–18)</number>の魔法ダメージ</magicDamage>を追加で与え、<healing>与えたダメージの<number of=\"PHealingRatio\" times=\"100\" unit=\"%\">100%</number>にあたる体力</healing>を回復する。ミニオンに対しては効果が<number of=\"PHealingMinionMod\" times=\"100\" unit=\"%\">25%</number>に低下する。この効果には<number of=\"PCooldown\">22–10 (レベル 1–18)</number>秒のクールダウンがある。<br><br>チャンピオンおよび大型ジャングルモンスターを通常攻撃またはスキルで攻撃すると、この効果のクールダウンが2秒短縮される。<spellName>「ダーキンブレード」</spellName>の剣先で攻撃した場合は4秒短縮される。",
+            "values": {
+                "PBonusAARange": [
+                    50
+                ],
+                "PChargeRate": [
+                    2
+                ],
+                "PDamageTADBonusLevel1": [
+                    0.15
+                ],
+                "PDamageTADBonusLevel18": [
+                    0.25
+                ],
+                "PDebuffDuration": [
+                    3
+                ],
+                "PHealShieldReduction": [
+                    0.4
+                ],
+                "PHealingMinionMod": [
+                    0.25
+                ],
+                "PHealingRatio": [
+                    1
+                ],
+                "PStructureCap": [
+                    100
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCap": {
+                    "text": "100–320 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                112.941,
+                                125.882,
+                                138.824,
+                                151.765,
+                                164.706,
+                                177.647,
+                                190.588,
+                                203.529,
+                                216.471,
+                                229.412,
+                                242.353,
+                                255.294,
+                                268.235,
+                                281.176,
+                                294.118,
+                                307.059,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "PCooldown": {
+                    "text": "22–10 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                21.2941,
+                                20.5882,
+                                19.8824,
+                                19.1765,
+                                18.4706,
+                                17.7647,
+                                17.0588,
+                                16.3529,
+                                15.6471,
+                                14.9412,
+                                14.2353,
+                                13.5294,
+                                12.8235,
+                                12.1176,
+                                11.4118,
+                                10.7059,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "PDamage": {
+                    "text": "4–10% (レベル 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0435294,
+                                0.0470588,
+                                0.0505882,
+                                0.0541176,
+                                0.0576471,
+                                0.0611765,
+                                0.0647059,
+                                0.0682353,
+                                0.0717647,
+                                0.0752941,
+                                0.0788235,
+                                0.0823529,
+                                0.0858824,
+                                0.0894118,
+                                0.0929412,
+                                0.0964706,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AatroxQ",
+            "name": "ダーキンブレード",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "コスト無し",
+            "range": [
+                25000
+            ],
+            "summary": "大剣を叩きつけて物理ダメージを与える。剣を3回振ることが可能で、振るごとに効果範囲が変化する。",
+            "description": "大剣を叩きつけて10/25/40/55/70 (+60/67.5/75/82.5/90% 攻撃力)の物理ダメージを与える。剣先が当たった場合は対象を少しの間ノックアップさせて、代わりに17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% 攻撃力)のダメージを与える。このスキルは2回再発動可能で、発動するごとに効果範囲が変わり、ダメージも25%増加する。",
+            "details": "ミニオンに対するダメージは55/60/65/70% (レベル 1/6/11/16)になる。\nモンスターに対するノックアップは効果時間が2倍になり、25の追加ダメージを与える。",
+            "markup": "大剣を叩きつけて<physicalDamage><number of=\"QDamage\">10/25/40/55/70 (+60/67.5/75/82.5/90% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。剣先が当たった場合は対象を少しの間<status>ノックアップ</status>させて、代わりに<physicalDamage><number of=\"QEdgeDamage\">17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% 攻撃力)</number></physicalDamage>のダメージを与える。このスキルは2回<recast>再発動</recast>可能で、発動するごとに効果範囲が変わり、ダメージも25%増加する。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "合計攻撃力反映率",
+                    "text": "60/67.5/75/82.5/90%"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "QExtensionTime": [
+                    4
+                ],
+                "QKnockupDuration": [
+                    0.25
+                ],
+                "QMonsterBonus": [
+                    25
+                ],
+                "QRampBonus": [
+                    0.25
+                ],
+                "QSweetSpotBonus": [
+                    0.75
+                ],
+                "QTotalADRatio": [
+                    0.6,
+                    0.675,
+                    0.75,
+                    0.825,
+                    0.9
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+60/67.5/75/82.5/90% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60/67.5/75/82.5/90% 攻撃力",
+                            "values": [
+                                0.6,
+                                0.675,
+                                0.75,
+                                0.825,
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "QEdgeDamage": {
+                    "text": "17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                43.75,
+                                70,
+                                96.25,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105/118.13/131.25/144.38/157.5% 攻撃力",
+                            "values": [
+                                1.05,
+                                1.18125,
+                                1.3125,
+                                1.44375,
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "QMinionDamage": {
+                    "text": "55/60/65/70% (レベル 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "W",
+            "spell": "AatroxW",
+            "name": "炎獄の鎖",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "コスト無し",
+            "range": [
+                825
+            ],
+            "summary": "地面を叩きつけて、最初に命中した敵にダメージを与える。チャンピオンと大型モンスターは数秒以内に攻撃範囲から出なければ、中央に引き寄せられて再度ダメージを受ける。",
+            "description": "鎖を放ち、最初に命中した敵に1.5秒間25/27.5/30/32.5/35%のスロウ効果を与え、30/40/50/60/70 (+40% 攻撃力)の物理ダメージを与える。チャンピオンと大型ジャングルモンスターは、命中時に発生したエリアから1.5秒以内に出なければ、中心に向かって引き寄せられ、再び同量のダメージを受ける。",
+            "details": "ミニオンには2倍のダメージを与える。",
+            "markup": "鎖を放ち、最初に命中した敵に<number of=\"WSlowDuration\">1.5</number>秒間<number of=\"WSlowPercentage\" times=\"-100\" unit=\"%\">25/27.5/30/32.5/35%</number>の<status>スロウ効果</status>を与え、<physicalDamage><number of=\"WDamage\">30/40/50/60/70 (+40% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。チャンピオンと大型ジャングルモンスターは、命中時に発生したエリアから<number of=\"WSlowDuration\">1.5</number>秒以内に出なければ、中心に向かって<status>引き寄せられ</status>、再び同量のダメージを受ける。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "25/27.5/30/32.5/35%"
+                }
+            ],
+            "values": {
+                "WBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "WBonusADRatio": [
+                    0.4
+                ],
+                "WSlowDuration": [
+                    1.5
+                ],
+                "WSlowPercentage": [
+                    -0.25,
+                    -0.275,
+                    -0.3,
+                    -0.325,
+                    -0.35
+                ],
+                "WTotalADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "30/40/50/60/70 (+40% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% 攻撃力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AatroxW",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AatroxE",
+            "name": "影進撃",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "コスト無し",
+            "range": [
+                25000
+            ],
+            "summary": "自動効果として、敵チャンピオンにダメージを与えると体力が回復する。発動すると、指定方向に向かってダッシュする。",
+            "description": "自動効果: 敵チャンピオンに与えたダメージの16% (+1.3% / 100 増加体力)にあたる体力を回復する。\n発動効果: ダッシュする。このスキルは他のスキルの発動中にも使用できる。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 敵チャンピオンに与えたダメージの<lifeSteal><number of=\"TotalEVamp\" times=\"100\" unit=\"%\">16% (+1.3% / 100 増加体力)</number></lifeSteal>にあたる体力を回復する。<br><br><spellActive>発動効果:</spellActive> ダッシュする。このスキルは他のスキルの発動中にも使用できる。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "EBaseRechargeTime": [
+                    26,
+                    22,
+                    18,
+                    14,
+                    10
+                ],
+                "EBonusAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "EDashSpeed": [
+                    800
+                ],
+                "EDuration": [
+                    1.5
+                ],
+                "EMaxRange": [
+                    300
+                ],
+                "EMinRange": [
+                    75
+                ],
+                "EResistancePerAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ESpellVamp": [
+                    16
+                ],
+                "ESpellVampEmpowered": [
+                    16
+                ],
+                "EVampHPRatio": [
+                    0.013
+                ]
+            },
+            "formulas": {
+                "TotalEVamp": {
+                    "text": "16% (+1.3% / 100 増加体力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.3% / 100 増加体力",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EBaseRechargeTime": [
+                            22,
+                            19,
+                            16,
+                            13,
+                            10
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AatroxR",
+            "name": "ワールドエンダー",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "コスト無し",
+            "range": [
+                25000
+            ],
+            "summary": "悪魔形態を解放して周囲の敵ミニオンにフィアー効果を与え、攻撃力、回復量、移動速度が増加する。キルまたはアシストを獲得した場合、この効果が延長される。",
+            "description": "悪魔としての真の姿をさらし、3秒間周囲のミニオンにフィアー効果を与えて、移動速度が60/80/100%増加する(10秒かけて元に戻る)。また、この効果時間中は攻撃力が20/30/40%、自己回復量が50/75/100%増加する。\nチャンピオンからキルまたはアシストを奪うと効果時間が5秒延長されて、移動速度の増加効果が更新される。",
+            "details": "効果時間は10秒を超えて延長されることはない。",
+            "markup": "悪魔としての真の姿をさらし、<number of=\"RMinionFearDuration\">3</number>秒間周囲のミニオンに<status>フィアー効果</status>を与えて、<speed>移動速度が<number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number></speed>増加する(<number of=\"RDuration\">10</number>秒かけて元に戻る)。また、この効果時間中は<scaleAD>攻撃力が<number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">20/30/40%</number></scaleAD>、<healing>自己回復量が<number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing>増加する。<br><br>チャンピオンからキルまたはアシストを奪うと効果時間が<number of=\"RExtension\">5</number>秒延長されて、<speed>移動速度</speed>の増加効果が更新される。",
+            "levelUp": [
+                {
+                    "name": "合計攻撃力増加量",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "回復量増加",
+                    "text": "50/75/100%"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "60/80/100%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBonusADRange": [
+                    75
+                ],
+                "RChampionFearDuration": [
+                    1
+                ],
+                "RDuration": [
+                    10
+                ],
+                "RERechargeBonus": [
+                    0.5
+                ],
+                "RExtension": [
+                    5
+                ],
+                "RFXExtraDuration": [
+                    0.6
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealingAmp": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "RMinionFearDuration": [
+                    3
+                ],
+                "RMovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "RMovementSpeedBonus": [
+                    0.6,
+                    0.8,
+                    1
+                ],
+                "RPercentBloodWellToBoostToMax": [
+                    0.8
+                ],
+                "RSpeedMinDuration": [
+                    3
+                ],
+                "RTotalADAmp": [
+                    0.2,
+                    0.3,
+                    0.4
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RTotalADAmp": [
+                            0.3,
+                            0.425,
+                            0.55
+                        ]
+                    },
+                    "description": "悪魔としての真の姿をさらし、3秒間周囲のミニオンにフィアー効果を与えて、移動速度が60/80/100%増加する(10秒かけて元に戻る)。また、この効果時間中は攻撃力が30/42.5/55%、自己回復量が50/75/100%増加する。\nチャンピオンからキルまたはアシストを奪うと効果時間が5秒延長されて、移動速度の増加効果が更新される。",
+                    "markup": "悪魔としての真の姿をさらし、<number of=\"RMinionFearDuration\">3</number>秒間周囲のミニオンに<status>フィアー効果</status>を与えて、<speed>移動速度が<number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number></speed>増加する(<number of=\"RDuration\">10</number>秒かけて元に戻る)。また、この効果時間中は<scaleAD>攻撃力が<number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">30/42.5/55%</number></scaleAD>、<healing>自己回復量が<number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing>増加する。<br><br>チャンピオンからキルまたはアシストを奪うと効果時間が<number of=\"RExtension\">5</number>秒延長されて、<speed>移動速度</speed>の増加効果が更新される。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "サステインダメージ",
+        "自身を回復"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "AatroxCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxPassiveAttack",
+            "castTime": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

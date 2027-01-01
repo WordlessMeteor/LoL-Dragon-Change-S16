@@ -1,0 +1,1146 @@
+{
+    "id": 200,
+    "alias": "Belveth",
+    "name": "Bel'Veth",
+    "title": "împărăteasa Vidului",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/200.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 1.5,
+        "attackRange": 150,
+        "attackSpeed": 0.67,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 105,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BelvethPassive",
+            "name": "Levănțică mortală",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belveth_passive.png",
+            "ranks": 1,
+            "summary": "Bel'Veth primește permanent cumuluri de viteză de atac după ce doboară minioni și monștri mari și campioni. În plus, primește temporar viteză de atac bonus după ce folosește o abilitate.",
+            "description": "După ce folosește o abilitate, Bel'Veth primește efectul ''Fantomă'' și 20% viteză de atac timp de 3 secunde.\nBel'Veth primește 1 cumul de levănțică pentru doborârea minionilor și monștrilor mari și 2 cumuluri de levănțică pentru doborârea campionilor și monștrilor epici. Fiecare cumul îi oferă permanent 0.1–2% (Nivel 1–18) viteză de atac.\nTotal viteză de atac bonus: 0.1–2% (Nivel 1–18) per cumul",
+            "details": "Bel'Veth nu primește viteză de atac la creșterea în nivel și nu are limită de viteză de atac.\nUnitățile cu efectul ''Fantomă'' pot trece prin alte unități.",
+            "markup": "După ce folosește o abilitate, Bel'Veth primește efectul ''Fantomă'' și <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> viteză de atac</attackSpeed> timp de <number of=\"SheenDuration\">3</number> secunde.<br><br>Bel'Veth primește <keywordMajor><number of=\"MonsterStacks\">1</number> cumul de levănțică</keywordMajor> pentru doborârea minionilor și monștrilor mari și <keywordMajor><number of=\"ChampionStacks\">2</number> cumuluri de levănțică</keywordMajor> pentru doborârea campionilor și monștrilor epici. Fiecare cumul îi oferă permanent <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–2% (Nivel 1–18)</number> viteză de atac</attackSpeed>.<br><br>Total <attackSpeed>viteză de atac</attackSpeed> bonus: <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–2% (Nivel 1–18) per cumul</number></attackSpeed>",
+            "values": {
+                "ARAMBonusStacks": [
+                    1
+                ],
+                "ASPerStackInitialBonusPerLevel": [
+                    0.05
+                ],
+                "ASPerStackLevel11BonusPerLevel": [
+                    0.15
+                ],
+                "ASPerStackLevel1Value": [
+                    0.1
+                ],
+                "ASPerStackLevel6BonusPerLevel": [
+                    0.1
+                ],
+                "AdditionalBonusAtThisLevel": [
+                    0
+                ],
+                "AttackADRatio": [
+                    1
+                ],
+                "BaronBuffDuration": [
+                    180
+                ],
+                "BrawlBonusStacks": [
+                    2
+                ],
+                "ChampionStacks": [
+                    2
+                ],
+                "MonsterStacks": [
+                    1
+                ],
+                "OnHitRatio": [
+                    1
+                ],
+                "SheenDuration": [
+                    3
+                ],
+                "SheenNumberOfAttacks": [
+                    2
+                ],
+                "TakedownDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackSpeedPerStack": {
+                    "text": "0.1–2 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SheenSpeedPerStack": {
+                    "text": "20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackSpeedFromStacks": {
+                    "text": "0.1–2 (Nivel 1–18) per cumul",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.1–2 (Nivel 1–18) per cumul",
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ASPerStackLevel11BonusPerLevel": [
+                            0.1
+                        ],
+                        "ASPerStackLevel6BonusPerLevel": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "AttackSpeedPerStack": {
+                            "text": "0.1–1.5 (Nivel 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalAttackSpeedFromStacks": {
+                            "text": "0.1–1.5 (Nivel 1–18) per cumul",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.1–1.5 (Nivel 1–18) per cumul",
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "După ce folosește o abilitate, Bel'Veth primește efectul ''Fantomă'' și 20% viteză de atac timp de 3 secunde.\nBel'Veth primește 1 cumul de levănțică pentru doborârea minionilor și monștrilor mari și 2 cumuluri de levănțică pentru doborârea campionilor și monștrilor epici. Fiecare cumul îi oferă permanent 0.1–1.5% (Nivel 1–18) viteză de atac.\nTotal viteză de atac bonus: 0.1–1.5% (Nivel 1–18) per cumul",
+                    "markup": "După ce folosește o abilitate, Bel'Veth primește efectul ''Fantomă'' și <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> viteză de atac</attackSpeed> timp de <number of=\"SheenDuration\">3</number> secunde.<br><br>Bel'Veth primește <keywordMajor><number of=\"MonsterStacks\">1</number> cumul de levănțică</keywordMajor> pentru doborârea minionilor și monștrilor mari și <keywordMajor><number of=\"ChampionStacks\">2</number> cumuluri de levănțică</keywordMajor> pentru doborârea campionilor și monștrilor epici. Fiecare cumul îi oferă permanent <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–1.5% (Nivel 1–18)</number> viteză de atac</attackSpeed>.<br><br>Total <attackSpeed>viteză de atac</attackSpeed> bonus: <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–1.5% (Nivel 1–18) per cumul</number></attackSpeed>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "BelvethPassiveMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "BelvethQ",
+            "name": "Explozia Vidului",
+            "icon": "game/assets/characters/belveth/hud/icons2d/bv_q_1.png",
+            "ranks": 5,
+            "cooldown": [
+                4,
+                3.25,
+                2.5,
+                1.75,
+                1
+            ],
+            "costText": "Fără cost",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth se năpustește în direcția aleasă și le provoacă daune tuturor inamicilor prin care trece.",
+            "description": "Bel'Veth se năpustește, provocându-le 12/14/16/18/20 (+105% AD) daune fizice inamicilor prin care trece.\nFiecare direcție are un timp de reactivare unic de @f1@ secunde, care scade în funcție de viteza de atac.",
+            "details": "Aplică efectele la impact primei ținte lovite.\nFiecare 1% viteză de atac este echivalentul a 0.2 rapiditatea abilităților pentru timpii de reactivare per direcție ai acestei abilități.\nBel'Veth provoacă 70 daune fizice suplimentare împotriva monștrilor.",
+            "markup": "Bel'Veth se năpustește, provocându-le <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+105% AD)</number> daune fizice</physicalDamage> inamicilor prin care trece.<br><br>Fiecare direcție are un timp de reactivare unic de @f1@ secunde, care scade în funcție de <attackSpeed>viteza de atac</attackSpeed>.<br>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "Timp de reactivare per direcție",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "4/3.25/2.5/1.75/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "AttackSpeed": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    2
+                ],
+                "BaseDashSpeed": [
+                    850
+                ],
+                "BaseHealthSteal": [
+                    0.01,
+                    0.02,
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "CDReduction": [
+                    0.5
+                ],
+                "Damage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "DashDistance": [
+                    400
+                ],
+                "MaxDistanceOverWalls": [
+                    625
+                ],
+                "MinonMod": [
+                    1
+                ],
+                "MonsterMod": [
+                    70
+                ],
+                "NumberOfAttacks": [
+                    2
+                ],
+                "PerSideCDAttackSpeedMultiplier": [
+                    0.2
+                ],
+                "PerSideCooldown": [
+                    16,
+                    15,
+                    14,
+                    13,
+                    12
+                ],
+                "RiftDashSpeed": [
+                    1500
+                ],
+                "SpeedDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "12/14/16/18/20 (+105% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% AD",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{290ee56e}": {
+                    "text": "100% × viteză de atac",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "100% × viteză de atac",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "12/14/16/18/20 (+95% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        14,
+                                        16,
+                                        18,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "95% AD",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bel'Veth se năpustește, provocându-le 12/14/16/18/20 (+95% AD) daune fizice inamicilor prin care trece.\nFiecare direcție are un timp de reactivare unic de @f1@ secunde, care scade în funcție de viteza de atac.",
+                    "markup": "Bel'Veth se năpustește, provocându-le <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+95% AD)</number> daune fizice</physicalDamage> inamicilor prin care trece.<br><br>Fiecare direcție are un timp de reactivare unic de @f1@ secunde, care scade în funcție de <attackSpeed>viteza de atac</attackSpeed>.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "PerSideCooldown": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation"
+        },
+        {
+            "slot": "W",
+            "spell": "BelvethW",
+            "name": "Sus și jos",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Fără cost",
+            "range": [
+                715
+            ],
+            "summary": "Bel'Veth lovește pământul cu coada, provocându-le daune inamicilor, aruncându-i în sus și încetinindu-i.",
+            "description": "Bel'Veth lovește cu coada, provocându-le inamicilor 80/140/200/260/320 (+150% AP bonus) daune magice, aruncându-i în sus timp de 0.6/0.7/0.8/0.9/1 secunde și încetinindu-i cu 30% timp de 2 secunde. Dacă lovește un campion, resetează timpul de reactivare al ''Exploziei Vidului'' în acea direcție.",
+            "markup": "Bel'Veth lovește cu coada, provocându-le inamicilor <magicDamage><number of=\"Damage\">80/140/200/260/320 (+150% AP bonus)</number> daune magice</magicDamage>, <status>aruncându-i în sus</status> timp de <number of=\"Duration\">0.6/0.7/0.8/0.9/1</number> secunde și <status>încetinindu-i</status> cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30%</number> timp de <number of=\"SlowDuration\">2</number> secunde. Dacă lovește un campion, resetează timpul de reactivare al <spellName>''Exploziei Vidului''</spellName> în acea direcție.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Durată aruncare în sus",
+                    "text": "0.6/0.7/0.8/0.9/1"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "Duration": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+150% AP bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "150% AP bonus",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BelvethW",
+                    "speed": 300000,
+                    "width": 100,
+                    "castRange": [
+                        715
+                    ]
+                }
+            ],
+            "castRange": [
+                715
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BelvethE",
+            "name": "Vortex regal",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethe.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "costText": "Fără cost",
+            "range": [
+                500
+            ],
+            "summary": "Bel'Veth se țintuiește singură, pregătind o rafală de lovituri în jurul ei care țintesc inamicul cu viața cea mai scăzută și primind furt de viață și reducerea daunelor.",
+            "description": "Bel'Veth se pregătește și lovește în jurul său, primind 20/30/40/50/60% reducerea daunelor, 20/25/30/35/40% furt de viață și atacând de @f2.0@ ori de-a lungul a 1.5 secunde (numărul de atacuri crește în funcție de viteza de atac). Fiecare atac lovește inamicul cu viața cea mai scăzută, provocându-i între 10/12/14/16/18 (+12% AD) și 20/24/28/32/36 (+24% AD) daune fizice în funcție de viața lipsă a țintei.\nFolosirea altei abilități sau refolosirea acesteia îi încheie efectele mai devreme.",
+            "details": "Atacurile acestei abilități provoacă 200% daune împotriva monștrilor și aplică efectele la impact cu o eficiență între 12% și 24%, în funcție de viața lipsă a țintei.",
+            "markup": "Bel'Veth se pregătește și lovește în jurul său, primind <number of=\"DRPercent\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> reducerea daunelor, <number of=\"TotalLifesteal\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> furt de viață și atacând de @f2.0@ ori de-a lungul a <number of=\"TotalDuration\">1.5</number> secunde (numărul de atacuri crește în funcție de <attackSpeed>viteza de atac</attackSpeed>). Fiecare atac lovește inamicul cu viața cea mai scăzută, provocându-i între <physicalDamage><number of=\"DamagePerStrike\">10/12/14/16/18 (+12% AD)</number></physicalDamage> și <physicalDamage><number of=\"MaxDamagePerStrikeTooltip\">20/24/28/32/36 (+24% AD)</number> daune fizice</physicalDamage> în funcție de viața lipsă a țintei.<br><br>Folosirea altei abilități sau <recast>refolosirea</recast> acesteia îi încheie efectele mai devreme.<br>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "10/12/14/16/18"
+                },
+                {
+                    "name": "Reducere daune",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Furt de viață",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "24/21/18/15/12"
+                }
+            ],
+            "values": {
+                "AttackSpeedMult": [
+                    8
+                ],
+                "BonusLifeSteal": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "DRPercent": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "DamagePerHit": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18
+                ],
+                "MissingHealthMult": [
+                    1
+                ],
+                "MonsterMod": [
+                    2
+                ],
+                "NumberOfStrikes": [
+                    6
+                ],
+                "OnHitRatio": [
+                    0.12
+                ],
+                "TotalDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamagePerStrike": {
+                    "text": "10/12/14/16/18 (+12% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% AD",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerStrikeTooltip": {
+                    "text": "20/24/28/32/36 (+24% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "24% AD",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalLifesteal": {
+                    "text": "20/25/30/35/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalStrikes": {
+                    "text": "6 (+2.4 × viteză de atac bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "2.4 × viteză de atac bonus",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitRatio": [
+                            0.08
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f2.0"
+            ],
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "self",
+            "isChannel": true
+        },
+        {
+            "slot": "R",
+            "spell": "BelvethR",
+            "name": "Banchet etern",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethr.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "costText": "Fără cost",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth consumă ''Coralii Vidului'' rămași, adoptându-și adevărata formă și crescându-și viața maximă, raza de atac și viteza de atac. Consumarea ''Coralilor Vidului'' lăsați în urmă de un monstru epic din Vid îi vor oferi puterea de a invoca paraziți din Vid.",
+            "description": "Pasivă: atacurile provoacă 2/4/6 (+3% AD bonus) daune reale suplimentare, care se cumulează la infinit. Doborârile de campioni și monștri epici lasă în urmă ''Coralul Vidului''.\nActivă: Bel'Veth consumă ''Coralul Vidului'', primind 1 cumul de levănțică și activându-și adevărata formă. ''Coralul Vidului'' dintr-un monstru epic din Vid face minionii care mor în apropiere să devină paraziți din Vid. În timpul folosirii, Bel'Veth încetinește inamicii din apropiere înainte să explodeze, provocând daune reale în valoare de 150/200/250 (+150% AP) + 20% din viața lipsă.\nÎn adevărata sa formă, Bel'Veth primește 100/250/400 (+150% AP) (+150% AD bonus) viață maximă, 25/75/125 rază de atac, 6/13/20% viteză de atac totală, iar ''Explozia Vidului'' poate trece prin ziduri.\nAdevărata sa formă durează 45 secunde, valoare ce crește la 90 secunde când are 40 cumuluri de levănțică. La 80 cumuluri de levănțică, adevărata formă durează până când moare.",
+            "details": "Paraziții din Vid sunt luați în considerare ca minioni de pe culoar cu 20/45/70% viață și 110% daune din atac.\nÎncetinirea aplicată crește până la 99% cât timp Bel'Veth consumă ''Coralul Vidului''.\nPasiva provoacă maximum 16/32/48 (+24% AD bonus) daune reale împotriva monștrilor epici.\nCât timp are adevărata formă, consumarea ''Coralului Vidului'' reînnoiește durata și îi reface 100/250/400 viață.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> atacurile provoacă <trueDamage><number of=\"FinalOnHitDamage\">2/4/6 (+3% AD bonus)</number> daune reale</trueDamage> suplimentare, care se cumulează la infinit. Doborârile de campioni și monștri epici lasă în urmă ''Coralul Vidului''.<br><br><spellActive>Activă:</spellActive> Bel'Veth consumă ''Coralul Vidului'', primind <keywordMajor><number of=\"PassiveStacksOnDevour\">1</number> cumul de levănțică</keywordMajor> și activându-și adevărata formă. ''Coralul Vidului'' dintr-un monstru epic din Vid face minionii care mor în apropiere să devină paraziți din Vid. În timpul folosirii, Bel'Veth <status>încetinește</status> inamicii din apropiere înainte să explodeze, provocând <trueDamage>daune reale în valoare de <number of=\"TotalExplosionDamage\">150/200/250 (+150% AP)</number> + <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">20%</number> din viața lipsă</trueDamage>.<br><br>În adevărata sa formă, Bel'Veth primește <healing><number of=\"MaxHealthOnDevour\">100/250/400 (+150% AP) (+150% AD bonus)</number> viață maximă</healing>, <number of=\"BonusAARange\">25/75/125</number> rază de atac, <attackSpeed><number of=\"TotalASMod\" times=\"100\" unit=\"%\">6/13/20%</number> viteză de atac totală</attackSpeed>, iar <spellName>''Explozia Vidului''</spellName> poate trece prin ziduri.<br><br><rules>Adevărata sa formă durează <number of=\"SteroidDuration\">45</number> secunde, valoare ce crește la <number of=\"SteroidDurationUpgrade\">90</number> secunde când are <keywordMajor><number of=\"StackThresholdForUpgrade\">40</number> cumuluri de levănțică</keywordMajor>. La <keywordMajor><number of=\"StackThresholdForPermanent\">80</number> cumuluri de levănțică</keywordMajor>, adevărata formă durează până când moare.</rules><br><br><br>",
+            "levelUp": [
+                {
+                    "name": "Daune la impact",
+                    "text": "2/4/6"
+                },
+                {
+                    "name": "Daune explozie",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "Viață bonus",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Viteză de atac",
+                    "text": "6/13/20%"
+                },
+                {
+                    "name": "Rază",
+                    "text": "25/75/125"
+                },
+                {
+                    "name": "Viață paraziți din Vid",
+                    "text": "20/45/70%"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "BaseMaxHealth": [
+                    100,
+                    250,
+                    400
+                ],
+                "BonusAARange": [
+                    25,
+                    75,
+                    125
+                ],
+                "CorpseDuration": [
+                    15
+                ],
+                "MaxEpicMonsterStacks": [
+                    8
+                ],
+                "MaxExecuteVsMonsters": [
+                    1500
+                ],
+                "MeleeVoidlingSkinScaleMod": [
+                    0.15
+                ],
+                "MinionRadius": [
+                    1000
+                ],
+                "MissingHealthDamage": [
+                    0.2
+                ],
+                "OOCMS": [
+                    0
+                ],
+                "OnHitDamage": [
+                    2,
+                    4,
+                    6
+                ],
+                "PassiveStacksOnDevour": [
+                    1
+                ],
+                "RPassiveStackDuration": [
+                    5
+                ],
+                "SizeIncreasePercent": [
+                    0.05,
+                    0.13,
+                    0.21
+                ],
+                "StackThresholdForPermanent": [
+                    80
+                ],
+                "StackThresholdForUpgrade": [
+                    40
+                ],
+                "SteroidDuration": [
+                    45
+                ],
+                "SteroidDurationUpgrade": [
+                    90
+                ],
+                "TotalASMod": [
+                    0.06,
+                    0.13,
+                    0.2
+                ],
+                "VoidDuration": [
+                    180
+                ],
+                "VoidlingADScale": [
+                    1.1
+                ],
+                "VoidlingHPScale": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "VoidlingMovementSpeedMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "FinalOnHitDamage": {
+                    "text": "2/4/6 (+3% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                4,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% AD bonus",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthOnDevour": {
+                    "text": "100/250/400 (+150% AP) (+150% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                250,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% AD bonus",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxMonsterOnHitTooltip": {
+                    "text": "16/32/48 (+24% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                32,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "24% AD bonus",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "150/200/250 (+150% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Atacuri automate",
+        "Mobil"
+    ],
+    "since": "12.11",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01453
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BelvethBasicAttack",
+            "probability": 1,
+            "castTime": 0.22,
+            "totalTime": 1.493,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "BelvethBasicAttack2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,835 @@
+{
+    "id": 60062,
+    "alias": "Jade_Wukong",
+    "name": "悟空",
+    "title": "齊天大聖",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60062.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.7,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 38,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_WukongPassive",
+            "name": "仙山石猴",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongstoneskin.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "range": [
+                1400
+            ],
+            "summary": "悟空根據附近的敵方英雄數量增加雙防。",
+            "description": "附近每有一名敵方英雄，悟空就會獲得4/6/8 (等級 1/7/13)物防和4/6/8 (等級 1/7/13)魔防。",
+            "markup": "附近每有一名敵方英雄，悟空就會獲得<scaleArmor><number of=\"{4bc56931}\">4/6/8 (等級 1/7/13)</number>物防</scaleArmor>和<scaleMR><number of=\"{4bc56931}\">4/6/8 (等級 1/7/13)</number>魔防</scaleMR>。",
+            "formulas": {
+                "{4bc56931}": {
+                    "text": "4/6/8 (等級 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_WukongQ",
+            "name": "定海神兵",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongcrushingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "summary": "悟空下一次普攻的攻擊距離變大，造成額外傷害，並降低敵軍的物防。",
+            "description": "悟空下一次普攻的攻擊距離增加125，造成30/60/90/120/150 (+110% 物理攻擊)物理傷害，並使敵軍的物防降低30%，持續3秒。",
+            "markup": "悟空下一次普攻的攻擊距離增加<number of=\"BonusAttackRange\">125</number>，造成<physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+110% 物理攻擊)</number>物理傷害</physicalDamage>，並使敵軍的<scaleArmor>物防降低<number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30%</number></scaleArmor>，持續<number of=\"ShredDuration\">3</number>秒。",
+            "levelUp": [
+                {
+                    "name": "額外傷害",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3
+                ],
+                "BonusADPercent": [
+                    1.1
+                ],
+                "BonusAttackRange": [
+                    125
+                ],
+                "BonusDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "Duration": [
+                    6
+                ],
+                "ShredDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+110% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% 物理攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_WukongW",
+            "name": "神行百變",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongdecoy.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                275
+            ],
+            "summary": "悟空進入隱形狀態，並召喚一個無法控制的分身，該分身在短暫延遲後會對鄰近敵軍造成傷害。",
+            "description": "悟空進入隱形狀態1.5秒。留下一個無法控制的分身，1.5秒後對附近的敵軍造成70/115/160/205/250 (+60% 魔法攻擊)魔法傷害。",
+            "markup": "<mainText>悟空進入<keywordStealth>隱形</keywordStealth>狀態<number of=\"StealthDuration\">1.5</number>秒。留下一個無法控制的分身，<number of=\"CloneDuration\">1.5</number>秒後對附近的敵軍造成<magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CloneAPMod": [
+                    0.6
+                ],
+                "CloneBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "CloneDuration": [
+                    1.5
+                ],
+                "StealthDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                275
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_WukongE",
+            "name": "筋斗突擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongnimbusstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 魔力",
+            "range": [
+                650
+            ],
+            "summary": "悟空衝向敵方單位，同時放出分身額外攻擊最多2名鄰近目標之敵軍，造成物理傷害。",
+            "description": "悟空衝向敵方單位，並同時攻擊最多2名鄰近目標之敵軍，對每名敵軍造成60/105/150/195/240 (+80% 額外物理攻擊)物理傷害。悟空擊中目標時會增加30/35/40/45/50%攻速，持續4秒。",
+            "markup": "<mainText>悟空衝向敵方單位，並同時攻擊最多2名鄰近目標之敵軍，對每名敵軍造成<physicalDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% 額外物理攻擊)</number>物理傷害</physicalDamage>。悟空擊中目標時會增加<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>攻速</attackSpeed>，持續<number of=\"AttackSpeedDuration\">4</number>秒。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "攻擊速度",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "AttackSpeedDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "EndPointOffsetDistance": [
+                    75
+                ],
+                "ExtraTargetRange": [
+                    320
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 額外物理攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.2,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_WukongR",
+            "name": "無極風暴",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongcyclone.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                315
+            ],
+            "summary": "悟空將棍子變長，轉動攻擊敵軍，造成傷害並把敵人擊飛。技能持續時間內，悟空跑速增加。",
+            "description": "悟空的棍子向外伸長並旋轉，每秒對命中敵軍造成20/110/200 (+120% 物理攻擊)物理傷害，並擊飛敵軍。技能持續時間內，悟空跑速增加。持續4秒。重施技能：提早結束大絕。",
+            "markup": "<mainText>悟空的棍子向外伸長並旋轉，每秒對命中敵軍造成<physicalDamage><number of=\"DamagePerSecondTotal\">20/110/200 (+120% 物理攻擊)</number>物理傷害</physicalDamage>，並<status>擊飛</status>敵軍。技能持續時間內，悟空<speed>跑速</speed>增加。持續<number of=\"SpinDuration\">4</number>秒。<recast>重施技能：</recast>提早結束大絕。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "20/110/200"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "ADRatioPerSecond": [
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    110,
+                    200
+                ],
+                "BasePercentMaxHPDmgPerSec": [
+                    0.04,
+                    0.06,
+                    0.08
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "LockoutTimeBetweenCasts": [
+                    1
+                ],
+                "MoveSpeedModPerTick": [
+                    0.015
+                ],
+                "RecastWindow": [
+                    8
+                ],
+                "SecondsPerTick": [
+                    0.5
+                ],
+                "SpinDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecondTotal": {
+                    "text": "20/110/200 (+120% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                110,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% 物理攻擊",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "200/400/600 (等級 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                600,
+                                600,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCapTT": {
+                    "text": "800/1600/2400 (等級 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                1600,
+                                1600,
+                                1600,
+                                1600,
+                                1600,
+                                2400,
+                                2400,
+                                2400
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamageTT": {
+                    "text": "16/24/32%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16,
+                                0.24,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "80/440/800 (+480% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                440,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "480% 物理攻擊",
+                            "values": [
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "{26c20668}": {
+                    "text": "4/6/8%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatioPerSecond": [
+                            1.1
+                        ],
+                        "BasePercentMaxHPDmgPerSec": [
+                            0.03,
+                            0.045,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecondTotal": {
+                            "text": "20/110/200 (+110% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        110,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110% 物理攻擊",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHPDamageTT": {
+                            "text": "12/18/24%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12,
+                                        0.18,
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTT": {
+                            "text": "80/440/800 (+440% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        440,
+                                        800
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "440% 物理攻擊",
+                                    "values": [
+                                        4.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{26c20668}": {
+                            "text": "3/4.5/6%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.045,
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "悟空的棍子向外伸長並旋轉，每秒對命中敵軍造成20/110/200 (+110% 物理攻擊)物理傷害，並擊飛敵軍。技能持續時間內，悟空跑速增加。持續4秒。重施技能：提早結束大絕。",
+                    "markup": "<mainText>悟空的棍子向外伸長並旋轉，每秒對命中敵軍造成<physicalDamage><number of=\"DamagePerSecondTotal\">20/110/200 (+110% 物理攻擊)</number>物理傷害</physicalDamage>，並<status>擊飛</status>敵軍。技能持續時間內，悟空<speed>跑速</speed>增加。持續<number of=\"SpinDuration\">4</number>秒。<recast>重施技能：</recast>提早結束大絕。</mainText>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                315
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "後排切入",
+        "範圍"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_WukongBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WukongCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WukongBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

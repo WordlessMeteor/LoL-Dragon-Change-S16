@@ -1,0 +1,971 @@
+{
+    "id": 777,
+    "alias": "Yone",
+    "name": "犽凝",
+    "title": "不滅劍豪",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+    "resource": "風湧",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.6,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 500,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YonePassive",
+            "name": "獵人之道",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonepassive.png",
+            "ranks": 1,
+            "summary": "犽凝的每第二次攻擊造成魔法傷害。此外，他的暴擊率也有提升。",
+            "description": "鋼魂雙刀：犽凝使用兩把劍刃，每二下普攻都會造成50%魔法傷害。\n一心一意：犽凝的暴擊率增加100%，但他的暴擊傷害降低200%。暴擊率達100%後，每超過1%便增加0.5額外物理攻擊。",
+            "details": "一心一意的效果計算於其他暴擊率修正效果之後。\n目前加成：@f2@%暴擊率，@f3@額外物理攻擊。",
+            "markup": "<spellPassive>鋼魂雙刀：</spellPassive>犽凝使用兩把劍刃，每二下普攻都會造成<magicDamage><number of=\"MagicDamageSplit\" times=\"100\" unit=\"%\">50%</number>魔法傷害</magicDamage>。<br><br><spellPassive>一心一意：</spellPassive>犽凝的暴擊率增加<number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>，但他的暴擊傷害降低<number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>。暴擊率達100%後，每超過1%便增加<physicalDamage><number of=\"YoneCritToAD\" times=\"0.01\">0.5</number>額外物理攻擊</physicalDamage>。",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "MagicDamageSplit": [
+                    0.5
+                ],
+                "YoneCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YoneQ",
+            "name": "鋼鐵凡志",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoneq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "無消耗",
+            "range": [
+                450
+            ],
+            "summary": "向前突刺，傷害直線範圍的所有敵人。\n命中時獲得一層「天寒地凍」，持續數秒。達2層時，「鋼鐵凡志」會使犽凝向前衝刺，並伴隨一陣能使命中的敵人滯空的旋風。",
+            "description": "犽凝向前突刺，造成25/50/75/100/125 (+105% 物理攻擊)物理傷害。\n命中敵軍後獲得一層堆層，持續6秒。堆滿2層時，此技能會使犽凝向前衝刺並伴隨著一陣風暴，風暴會擊飛命中的敵軍0.75秒，並造成25/50/75/100/125 (+105% 物理攻擊)物理傷害。",
+            "details": "此技能的運作方式如同普攻：它可以暴擊並造成 25/50/75/100/125 (+210% 物理攻擊) 物理傷害；它可以對擊中的第一名敵人附加 命中效果及普攻吸血效果；它可以被控場效果打斷；且它的冷卻時間和施放時間會根據攻速而縮短。",
+            "markup": "犽凝向前突刺，造成<physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% 物理攻擊)</number>物理傷害</physicalDamage>。<br><br>命中敵軍後獲得一層堆層，持續<number of=\"BuffDuration\">6</number>秒。堆滿2層時，此技能會使犽凝向前衝刺並伴隨著一陣風暴，風暴會<status>擊飛</status>命中的敵軍<number of=\"Q3KnockupDuration\">0.75</number>秒，並造成<physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% 物理攻擊)</number>物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Q3AoESize": [
+                    100
+                ],
+                "Q3DashSpeed": [
+                    1500
+                ],
+                "Q3KnockupDuration": [
+                    0.75
+                ],
+                "Q3KnockupHeight": [
+                    0.5
+                ],
+                "Q3MaxDistance": [
+                    450
+                ],
+                "Q3MinDistance": [
+                    450
+                ],
+                "QAttackSpeedCDMax": [
+                    0.66667
+                ],
+                "QAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "QBaseCastTime": [
+                    0.35
+                ],
+                "Width": [
+                    80
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "25/50/75/100/125 (+105% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 物理攻擊",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "25/50/75/100/125 (+210% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% 物理攻擊",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "YoneQ3Missile",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YoneW",
+            "name": "滅魂斬",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonew.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "無消耗",
+            "range": [
+                700
+            ],
+            "summary": "向前切裂劈斬，對一個錐形內的所有敵人造成傷害。為犽凝提供一個護盾，護盾值會隨著被斬中的英雄數量而提升。\n滅魂斬的冷卻時間和施法時間會隨著攻速提升而減少。",
+            "description": "犽凝向前切裂劈斬，造成 5/10/15/20/25 + 目標 4/4.5/5/5.5/6% 最大生命的物理傷害 和 5/10/15/20/25 + 目標 4/4.5/5/5.5/6% 最大生命的魔法傷害。\n如果犽凝命中了敵方單位，他將獲得40–90 (等級 1–18) (+65% 額外物理攻擊) 護盾，持續 1.5 秒。每命中一名英雄，護盾值會提升。",
+            "details": "首個命中的英雄會使護盾值提升100%，此後命中的所有英雄會使護盾值提升50%。\n攻速可縮短此技能的冷卻時間與施放時間。\n對士兵的最小傷害為30–400 (等級 1–18)。",
+            "markup": "犽凝向前切裂劈斬，造成 <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + 目標 <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> 最大生命的物理傷害</physicalDamage> 和 <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + 目標 <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> 最大生命的魔法傷害</magicDamage>。<br><br>如果犽凝命中了敵方單位，他將獲得<shield><number of=\"WShield\">40–90 (等級 1–18) (+65% 額外物理攻擊)</number> 護盾</shield>，持續 <number of=\"ShieldDuration\">1.5</number> 秒。每命中一名英雄，<shield>護盾</shield>值會提升。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "最大生命傷害總和",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealing": [
+                    0
+                ],
+                "BaseShield": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "ConeWidth": [
+                    40
+                ],
+                "FirstChampShieldMultiplier": [
+                    1
+                ],
+                "HealthStealMultiplier": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ],
+                "MinionMod": [
+                    0.25
+                ],
+                "SecondChampShieldMultiplier": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldbADRatio": [
+                    0.65
+                ],
+                "WAttackSpeedCDMax": [
+                    0.57142
+                ],
+                "WAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "WAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "WAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "WBaseCastTime": [
+                    0.5
+                ],
+                "WCritMultiplier": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinimumDamageMinions": {
+                    "text": "30–400 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                240,
+                                280,
+                                320,
+                                360,
+                                400
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150–320 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270,
+                                280,
+                                290,
+                                300,
+                                310,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "WDamage": {
+                    "text": "10/20/30/40/50 (+100% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "WShield": {
+                    "text": "40–90 (等級 1–18) (+65% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                42.9412,
+                                45.8824,
+                                48.8235,
+                                51.7647,
+                                54.7059,
+                                57.6471,
+                                60.5882,
+                                63.5294,
+                                66.4706,
+                                69.4118,
+                                72.3529,
+                                75.2941,
+                                78.2353,
+                                81.1765,
+                                84.1176,
+                                87.0588,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% 額外物理攻擊",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "{8dfeb810}": {
+                    "text": "20–100% (等級 1–18) 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20–100% (等級 1–18) 物理攻擊",
+                            "levels": [
+                                0.2,
+                                0.247059,
+                                0.294118,
+                                0.341176,
+                                0.388235,
+                                0.435294,
+                                0.482353,
+                                0.529412,
+                                0.576471,
+                                0.623529,
+                                0.670588,
+                                0.717647,
+                                0.764706,
+                                0.811765,
+                                0.858824,
+                                0.905882,
+                                0.952941,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldbADRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "WShield": {
+                            "text": "40–90 (等級 1–18) (+75% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        42.9412,
+                                        45.8824,
+                                        48.8235,
+                                        51.7647,
+                                        54.7059,
+                                        57.6471,
+                                        60.5882,
+                                        63.5294,
+                                        66.4706,
+                                        69.4118,
+                                        72.3529,
+                                        75.2941,
+                                        78.2353,
+                                        81.1765,
+                                        84.1176,
+                                        87.0588,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% 額外物理攻擊",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "犽凝向前切裂劈斬，造成 5/10/15/20/25 + 目標 4/4.5/5/5.5/6% 最大生命的物理傷害 和 5/10/15/20/25 + 目標 4/4.5/5/5.5/6% 最大生命的魔法傷害。\n如果犽凝命中了敵方單位，他將獲得40–90 (等級 1–18) (+75% 額外物理攻擊) 護盾，持續 1.5 秒。每命中一名英雄，護盾值會提升。",
+                    "markup": "犽凝向前切裂劈斬，造成 <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + 目標 <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> 最大生命的物理傷害</physicalDamage> 和 <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + 目標 <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> 最大生命的魔法傷害</magicDamage>。<br><br>如果犽凝命中了敵方單位，他將獲得<shield><number of=\"WShield\">40–90 (等級 1–18) (+75% 額外物理攻擊)</number> 護盾</shield>，持續 <number of=\"ShieldDuration\">1.5</number> 秒。每命中一名英雄，<shield>護盾</shield>值會提升。"
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YoneE",
+            "name": "釋魂之刃",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonee.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "costText": "無消耗",
+            "range": [
+                25000
+            ],
+            "summary": "犽凝的靈體離開他的身體，並獲得跑速。當這個技能結束時，犽凝的靈體會被強制送回他的身體，並且他會再次造成他處於靈體狀態下所造成的一部分傷害。",
+            "description": "犽凝進入靈體狀態，持續5秒，期間會將身體留在原地，並獲得 10%至30%不斷提升的跑速。\n當靈體狀態結束時，犽凝會返回他的身體，並再次造成25/27.5/30/32.5/35%在此期間對英雄造成的普攻及技能傷害。你可以在靈體狀態期間再次施放此技能。\n重施技能：提前結束靈體狀態。",
+            "details": "犽凝在硬控場效果時無法返回身體。",
+            "markup": "犽凝進入靈體狀態，持續<number of=\"ReturnTimer\">5</number>秒，期間會將身體留在原地，並獲得 <speed><number of=\"StartingMS\" times=\"100\" unit=\"%\">10%</number></speed>至<speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30%</number>不斷提升的跑速</speed>。<br><br>當靈體狀態結束時，犽凝會返回他的身體，並再次造成<number of=\"DeathmarkPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number>在此期間對英雄造成的普攻及技能傷害。你可以在靈體狀態期間<recast>再次施放</recast>此技能。<br><br><recast>重施技能：</recast>提前結束靈體狀態。",
+            "levelUp": [
+                {
+                    "name": "重覆傷害",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "DeathmarkBase": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "DeathmarkPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "EDashRange": [
+                    300
+                ],
+                "EDashSpeed": [
+                    1200
+                ],
+                "MissingHealthPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "MovementSpeed": [
+                    0.3
+                ],
+                "OnHitIncrease": [
+                    0.25
+                ],
+                "RecastLockout": [
+                    0.5
+                ],
+                "ReturnTimer": [
+                    5
+                ],
+                "StartingMS": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{df232269}": {
+                    "text": "20/35/50/65/80 (+25% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% 物理攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "YoneR",
+            "name": "二刀流奧義 ─ 封‧命‧斬",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoner.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "無消耗",
+            "range": [
+                1000
+            ],
+            "summary": "犽凝沿著直線進行斬擊，閃擊至最後一名敵方英雄身後，並將命中的所有敵人拉向他。",
+            "description": "犽凝斬擊路徑上的所有敵人，造成 100/200/300 (+40% 額外物理攻擊) 物理傷害 與 100/200/300 (+40% 額外物理攻擊) 魔法傷害，傳送至命中的最後一名敵方英雄身後，並將所有命中的敵人 擊飛 至犽凝所在處。",
+            "details": "如果沒有命中任何敵方英雄，犽凝會轉而閃擊至技能的最大距離處。",
+            "markup": "犽凝斬擊路徑上的所有敵人，造成 <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+40% 額外物理攻擊)</number> 物理傷害</physicalDamage> 與 <magicDamage><number of=\"TooltipDamage\">100/200/300 (+40% 額外物理攻擊)</number> 魔法傷害</magicDamage>，傳送至命中的最後一名敵方英雄身後，並將所有命中的敵人 <status>擊飛</status> 至犽凝所在處。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "BlinkDistanceBehindTarget": [
+                    200
+                ],
+                "RKnockTowardsDampener": [
+                    0.8
+                ],
+                "RKnockTowardsSpeed": [
+                    3000
+                ],
+                "RKnockupDuration": [
+                    0.75
+                ],
+                "RKnockupHeight": [
+                    0.5
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+80% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 額外物理攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TooltipDamage": {
+                    "text": "100/200/300 (+40% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 額外物理攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "200/400/600 (+100% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 額外物理攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipDamage": {
+                            "text": "100/200/300 (+50% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 額外物理攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "犽凝斬擊路徑上的所有敵人，造成 100/200/300 (+50% 額外物理攻擊) 物理傷害 與 100/200/300 (+50% 額外物理攻擊) 魔法傷害，傳送至命中的最後一名敵方英雄身後，並將所有命中的敵人 擊飛 至犽凝所在處。",
+                    "markup": "犽凝斬擊路徑上的所有敵人，造成 <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+50% 額外物理攻擊)</number> 物理傷害</physicalDamage> 與 <magicDamage><number of=\"TooltipDamage\">100/200/300 (+50% 額外物理攻擊)</number> 魔法傷害</magicDamage>，傳送至命中的最後一名敵方英雄身後，並將所有命中的敵人 <status>擊飛</status> 至犽凝所在處。"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "高機動性",
+        "決鬥者"
+    ],
+    "since": "10.16",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03627
+        },
+        {
+            "position": "TOP",
+            "share": 0.03587
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YoneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

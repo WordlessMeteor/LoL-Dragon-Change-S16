@@ -1,0 +1,926 @@
+{
+    "id": 31,
+    "alias": "Chogath",
+    "name": "Cho'Gath",
+    "title": "az Üresség réme",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/31.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.44,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 644,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 270,
+        "manaPerLevel": 60,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Carnivore",
+            "name": "Húsevő",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_tailspike.png",
+            "ranks": 1,
+            "summary": "Amikor Cho'Gath megöl egy egységet, életerőt és manát nyer vissza. A visszanyert értékek Cho'Gath szintjével arányosan emelkednek.",
+            "description": "Egy ellenséges egység megölése 18–52 (Szint 1–18) egységnyi életerőt és 4.72–9.48 (Szint 1–18) egységnyi manát tölt vissza.",
+            "markup": "Egy ellenséges egység megölése <scaleLevel><number of=\"ChogathCarnivoreHeal\">18–52 (Szint 1–18)</number></scaleLevel> egységnyi életerőt és <scaleLevel><number of=\"ChogathCarnivoreMana\">4.72–9.48 (Szint 1–18)</number></scaleLevel> egységnyi manát tölt vissza.",
+            "formulas": {
+                "ChogathCarnivoreHeal": {
+                    "text": "18–52 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40,
+                                42,
+                                44,
+                                46,
+                                48,
+                                50,
+                                52
+                            ]
+                        }
+                    ]
+                },
+                "ChogathCarnivoreMana": {
+                    "text": "4.72–9.48 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4.72,
+                                5,
+                                5.28,
+                                5.56,
+                                5.84,
+                                6.12,
+                                6.4,
+                                6.68,
+                                6.96,
+                                7.24,
+                                7.52,
+                                7.8,
+                                8.08,
+                                8.36,
+                                8.64,
+                                8.92,
+                                9.2,
+                                9.48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Rupture",
+            "name": "Törésvonal",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_spikeslam.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                950
+            ],
+            "summary": "A célterületen felszakítja a földet, ezzel az ott tartózkodó ellenfeleket a levegőbe repíti, sebzést okoz nekik, illetve lelassítja őket.",
+            "description": "Cho'Gath feltépi a talajt, 1 másodpercre fellöki az ellenfeleket, és 80/135/190/245/300 (+100% varázserő) varázssebzést okoz nekik, majd 1.5 másodpercre 60%-kal lelassítja őket.",
+            "markup": "Cho'Gath feltépi a talajt, 1 másodpercre <status>fellöki</status> az ellenfeleket, és <magicDamage><number of=\"TotalDamageTooltip\">80/135/190/245/300 (+100% varázserő)</number> varázssebzést</magicDamage> okoz nekik, majd 1.5 másodpercre 60%-kal <status>lelassítja</status> őket.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/135/190/245/300 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340
+                        ],
+                        "SlowAmountPercentage": [
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "100/160/220/280/340 (+100% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% varázserő",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cho'Gath feltépi a talajt, 1 másodpercre fellöki az ellenfeleket, és 100/160/220/280/340 (+100% varázserő) varázssebzést okoz nekik, majd 1.5 másodpercre 60%-kal lelassítja őket.",
+                    "markup": "Cho'Gath feltépi a talajt, 1 másodpercre <status>fellöki</status> az ellenfeleket, és <magicDamage><number of=\"TotalDamageTooltip\">100/160/220/280/340 (+100% varázserő)</number> varázssebzést</magicDamage> okoz nekik, majd 1.5 másodpercre 60%-kal <status>lelassítja</status> őket."
+                }
+            },
+            "castTime": 0.672,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FeralScream",
+            "name": "Vad sikoly",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feralscream.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Cho'Gath félelmetes sikoltást hallat, ezzel egy tölcsér alakú területen varázssebzést okoz, és pár másodpercre elnémítja az ott tartózkodó ellenfeleket.",
+            "description": "Cho'Gath felbődül, ezzel 1.6/1.7/1.8/1.9/2 másodpercre elnémítja az ellenfeleket és 80/130/180/230/280 (+70% varázserő) varázssebzést okoz.",
+            "markup": "Cho'Gath felbődül, ezzel 1.6/1.7/1.8/1.9/2 másodpercre <status>elnémítja</status> az ellenfeleket és <magicDamage><number of=\"TotalDamageTooltip\">80/130/180/230/280 (+70% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Némítás időtartama",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/130/180/230/280 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.64166665,
+            "castRange": [
+                300
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VorpalSpikes",
+            "name": "Vorpális tüskék",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_chitinousexoplates.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "recharge": [
+                6
+            ],
+            "range": [
+                40
+            ],
+            "summary": "Cho'Gath támadásai halálos tüskéket lőnek ki, amelyek minden előtte álló ellenséges egységnek sebzést okoznak, és lelassítják őket.",
+            "description": "Cho'Gath következő 3 támadása tüskéket lő ki, amelyek 30/50/70/90/110 (+30% varázserő) plusz a célpont maximális életerejének 2.5/2.85/3.2/3.55/3.9% (+0.5% jelzőnként)-ával egyenlő varázssebzést okoznak, és 30/35/40/45/50%-kal lelassítják a célpontot. A hatás 1.5 másodperc alatt fokozatosan megszűnik.",
+            "details": "A Bekebelezés jelzők megnövelik a tüskék szélességét, és jelzőnként 0.5%-kal növelik a százalékos sebzést.\nA maximális életerővel arányos sebzés szörnyek ellen 80/110/140/170/200.",
+            "markup": "Cho'Gath következő 3 támadása tüskéket lő ki, amelyek <magicDamage><number of=\"FlatDamageCalc\">30/50/70/90/110 (+30% varázserő)</number> plusz a célpont maximális életerejének <number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5% jelzőnként)</number>-ával egyenlő varázssebzést</magicDamage> okoznak, és <number of=\"SlowAmountPercentage\" unit=\"%\">30/35/40/45/50%</number>-kal <status>lelassítják</status> a célpontot. A hatás <number of=\"SlowDuration\">1.5</number> másodperc alatt fokozatosan megszűnik.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Max. életerővel arányos sebzés",
+                    "text": "2.5/2.85/3.2/3.55/3.9%"
+                },
+                {
+                    "name": "Szörnyek elleni sebzés",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "FeastStackMultiplier": [
+                    0.5
+                ],
+                "MaximumAttacks": [
+                    3
+                ],
+                "ModifiedMonsterCap": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCap": [
+                    200
+                ],
+                "PercentHealthDamage": [
+                    2.5,
+                    2.85,
+                    3.2,
+                    3.55,
+                    3.9
+                ],
+                "SlowAmountPercentage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "30/50/70/90/110 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthPercentCalc": {
+                    "text": "2.5/2.85/3.2/3.55/3.9% (+0.5% jelzőnként)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.0285,
+                                0.032,
+                                0.0355,
+                                0.039
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% jelzőnként",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            32,
+                            44,
+                            56,
+                            68,
+                            80
+                        ],
+                        "SlowAmountPercentage": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "FlatDamageCalc": {
+                            "text": "32/44/56/68/80 (+30% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        32,
+                                        44,
+                                        56,
+                                        68,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% varázserő",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cho'Gath következő 3 támadása tüskéket lő ki, amelyek 32/44/56/68/80 (+30% varázserő) plusz a célpont maximális életerejének 2.5/2.85/3.2/3.55/3.9% (+0.5% jelzőnként)-ával egyenlő varázssebzést okoznak, és 40/45/50/55/60%-kal lelassítják a célpontot. A hatás 1.5 másodperc alatt fokozatosan megszűnik.",
+                    "markup": "Cho'Gath következő 3 támadása tüskéket lő ki, amelyek <magicDamage><number of=\"FlatDamageCalc\">32/44/56/68/80 (+30% varázserő)</number> plusz a célpont maximális életerejének <number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5% jelzőnként)</number>-ával egyenlő varázssebzést</magicDamage> okoznak, és <number of=\"SlowAmountPercentage\" unit=\"%\">40/45/50/55/60%</number>-kal <status>lelassítják</status> a célpontot. A hatás <number of=\"SlowDuration\">1.5</number> másodperc alatt fokozatosan megszűnik."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VorpalSpikesMissle",
+                    "speed": 1475,
+                    "width": 170,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle2",
+                    "speed": 1475,
+                    "width": 185,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle3",
+                    "speed": 1475,
+                    "width": 190,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle4",
+                    "speed": 1475,
+                    "width": 205,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle5",
+                    "speed": 1475,
+                    "width": 220,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle6",
+                    "speed": 1475,
+                    "width": 235,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle7",
+                    "speed": 1475,
+                    "width": 250,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                40
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Feast",
+            "name": "Bekebelezés",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feast.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                70,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                175
+            ],
+            "summary": "Felfal egy ellenséges egységet, és jelentős tényleges sebzést okoz. A célpont halála esetén Cho'Gath megnő, és több lesz a maximális életereje.",
+            "description": "Cho'Gath mohón felfal egy ellenséges egységet, amivel a hősöknek 300/475/650 (+50% varázserő) (+10% bónusz életerő) tényleges sebzést okoz, a minionoknak és a dzsungelszörnyeknek pedig 1200 (+50% varázserő) (+10% bónusz életerő) tényleges sebzést. Ha ez végez az áldozattal, Cho'Gath egy jelzőt kap, amelynek hatására megnő, maximális életereje pedig 80/120/160 ponttal növekszik. Minionokból és a nem hatalmas dzsungelszörnyekből összesen legfeljebb 6 jelzőt lehet szerezni.",
+            "details": "Jelenlegi jelzők minionokból és nem hatalmas szörnyekből: @f3@/6\nCho'Gath bónusz támadási hatótávra és megnövelt Bekebelezés hatótávolságra tesz szert ezen jelzők alapján:\n4.7/6.2/7.7 elsütési hatótáv jelzőnként (legfeljebb 75).\n2.5 elsütési hatótáv jelzőnként (legfeljebb 25).",
+            "markup": "Cho'Gath mohón felfal egy ellenséges egységet, amivel a hősöknek <trueDamage><number of=\"RDamage\">300/475/650 (+50% varázserő) (+10% bónusz életerő)</number> tényleges sebzést</trueDamage> okoz, a minionoknak és a dzsungelszörnyeknek pedig <trueDamage><number of=\"RMonsterDamage\">1200 (+50% varázserő) (+10% bónusz életerő)</number></trueDamage> tényleges sebzést. Ha ez végez az áldozattal, Cho'Gath egy jelzőt kap, amelynek hatására megnő, maximális életereje pedig <healing><number of=\"RHealthPerStack\">80/120/160</number> ponttal</healing> növekszik. Minionokból és a nem hatalmas dzsungelszörnyekből összesen legfeljebb <number of=\"RMinionMaxStacks\">6</number> jelzőt lehet szerezni.",
+            "levelUp": [
+                {
+                    "name": "Hősök elleni sebzés",
+                    "text": "300/475/650"
+                },
+                {
+                    "name": "Jelzőnkénti életerő",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Támadási hatótáv jelzőnként",
+                    "text": "4.7/6.2/7.7"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "80/70/60"
+                }
+            ],
+            "values": {
+                "AttackRangePerStack": [
+                    4.7,
+                    6.2,
+                    7.7
+                ],
+                "CastRangePerStack": [
+                    2.5
+                ],
+                "MaxBonusAttackRange": [
+                    75
+                ],
+                "MaxBonusCastRange": [
+                    25
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ],
+                "RBaseMonsterDamage": [
+                    1200
+                ],
+                "RHealthPerStack": [
+                    80,
+                    120,
+                    160
+                ],
+                "RMinionMaxStacks": [
+                    6
+                ],
+                "RStoneplateRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BonusAttackRange": {
+                    "text": "4.7/6.2/7.7 jelzőnként",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "4.7/6.2/7.7 jelzőnként",
+                            "values": [
+                                4.7,
+                                6.2,
+                                7.7
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "300/475/650 (+50% varázserő) (+10% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% bónusz életerő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "RMonsterDamage": {
+                    "text": "1200 (+50% varázserő) (+10% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% bónusz életerő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9f798bd0}": {
+                    "text": "2.5 jelzőnként",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2.5 jelzőnként",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            300,
+                            450,
+                            600
+                        ]
+                    },
+                    "formulas": {
+                        "RDamage": {
+                            "text": "300/450/600 (+50% varázserő) (+10% bónusz életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% bónusz életerő",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cho'Gath mohón felfal egy ellenséges egységet, amivel a hősöknek 300/450/600 (+50% varázserő) (+10% bónusz életerő) tényleges sebzést okoz, a minionoknak és a dzsungelszörnyeknek pedig 1200 (+50% varázserő) (+10% bónusz életerő) tényleges sebzést. Ha ez végez az áldozattal, Cho'Gath egy jelzőt kap, amelynek hatására megnő, maximális életereje pedig 80/120/160 ponttal növekszik. Minionokból és a nem hatalmas dzsungelszörnyekből összesen legfeljebb 6 jelzőt lehet szerezni.",
+                    "markup": "Cho'Gath mohón felfal egy ellenséges egységet, amivel a hősöknek <trueDamage><number of=\"RDamage\">300/450/600 (+50% varázserő) (+10% bónusz életerő)</number> tényleges sebzést</trueDamage> okoz, a minionoknak és a dzsungelszörnyeknek pedig <trueDamage><number of=\"RMonsterDamage\">1200 (+50% varázserő) (+10% bónusz életerő)</number></trueDamage> tényleges sebzést. Ha ez végez az áldozattal, Cho'Gath egy jelzőt kap, amelynek hatására megnő, maximális életereje pedig <healing><number of=\"RHealthPerStack\">80/120/160</number> ponttal</healing> növekszik. Minionokból és a nem hatalmas dzsungelszörnyekből összesen legfeljebb <number of=\"RMinionMaxStacks\">6</number> jelzőt lehet szerezni."
+                }
+            },
+            "live": [
+                "f3"
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                175
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Szívós",
+        "Tömegirányítás"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02524
+        },
+        {
+            "position": "TOP",
+            "share": 0.01427
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ChogathBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "ChogathCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "ChogathBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

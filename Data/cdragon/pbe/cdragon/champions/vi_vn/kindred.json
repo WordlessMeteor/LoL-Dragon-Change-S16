@@ -1,0 +1,1267 @@
+{
+    "id": 203,
+    "alias": "Kindred",
+    "name": "Kindred",
+    "title": "Thợ Săn Vĩnh Hằng",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KindredPassiveManager",
+            "name": "Đồng Nguyên Ấn",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_passive.png",
+            "ranks": 1,
+            "summary": "Kindred có thể đánh dấu mục tiêu để Đi Săn. Hoàn thành Cuộc Săn sẽ cường hóa vĩnh viễn các kỹ năng cơ bản của Kindred. Cứ mỗi 4 Cuộc Săn thành công, tầm đánh cơ bản của Kindred sẽ được tăng.",
+            "description": "Kindred có thể đánh dấu một tướng để đi săn bằng cách nhấn vào biểu tượng của tướng đó trên khung trang bị. Các mục tiêu để săn cũng sẽ tự động xuất hiện trong rừng với một biểu tượng hiển thị trên bản đồ nhỏ.\nTham gia hạ gục mục tiêu bị đánh dấu sẽ giúp Kindred nhận Ấn, giúp cường hóa mạnh mẽ. Sau 4 Ấn, Kindred được tăng 75 Tầm Đánh. Mỗi 3 Ấn sau ấn thứ tư sẽ tăng thêm 25 Tầm Đánh.\nẤn sẽ cường hóa các Kỹ năng cơ bản của Kindred:\n• Vũ Điệu Xạ Tiễn tăng thêm 5% mỗi cộng dồn Tốc Độ Đánh\n• Sói Cuồng Loạn gây thêm sát thương tương đương 1% mỗi cộng dồn Máu hiện tại.\n• Sợ Hãi Dâng Trào gây thêm sát thương tương đương 0.5% mỗi cộng dồn Máu đã mất.",
+            "details": "Hiện đang tăng @f1@ Tầm Đánh.\nQuái rừng bị đánh dấu sẽ dần thay đổi khi Kindred nhận thêm Ấn, mục tiêu dần chuyển vào sâu hơn trong rừng, và cuối cùng sẽ là quái khủng.",
+            "markup": "Kindred có thể đánh dấu một tướng để đi săn bằng cách nhấn vào biểu tượng của tướng đó trên khung trang bị. Các mục tiêu để săn cũng sẽ tự động xuất hiện trong rừng với một biểu tượng hiển thị trên bản đồ nhỏ.<br><br>Tham gia hạ gục mục tiêu bị đánh dấu sẽ giúp Kindred nhận <keywordMajor>Ấn</keywordMajor>, giúp cường hóa mạnh mẽ. Sau <number of=\"InitialMarkThreshold\">4</number> <keywordMajor>Ấn</keywordMajor>, Kindred được tăng <number of=\"{d34fc902}\">75</number> Tầm Đánh. Mỗi <number of=\"AdditionalMarkThreshold\">3</number> <keywordMajor>Ấn</keywordMajor> sau ấn thứ tư sẽ tăng thêm <number of=\"RangeIncrease\">25</number> Tầm Đánh.<br><br><keywordMajor>Ấn</keywordMajor> sẽ cường hóa các Kỹ năng cơ bản của Kindred:<li><spellName>Vũ Điệu Xạ Tiễn</spellName> tăng thêm <attackSpeed><number of=\"QMarkBonus\" times=\"100\" unit=\"%\">5% mỗi cộng dồn</number> Tốc Độ Đánh</attackSpeed><li><spellName>Sói Cuồng Loạn</spellName> gây thêm <magicDamage>sát thương tương đương <number of=\"WMarkBonus\" times=\"100\" unit=\"%\">1% mỗi cộng dồn</number> Máu hiện tại</magicDamage>.<li><spellName>Sợ Hãi Dâng Trào</spellName> gây thêm <physicalDamage>sát thương tương đương <number of=\"EMarkBonus\" times=\"100\" unit=\"%\">0.5% mỗi cộng dồn</number> Máu đã mất</physicalDamage>.",
+            "values": {
+                "ASPerMark": [
+                    0.05
+                ],
+                "AdditionalMarkThreshold": [
+                    3
+                ],
+                "BaseHealAmount": [
+                    45
+                ],
+                "EDamagePerMark": [
+                    0.5
+                ],
+                "FirstTierMultiplier": [
+                    3
+                ],
+                "HealAmountPerLevel": [
+                    2
+                ],
+                "InitialMarkThreshold": [
+                    4
+                ],
+                "RangeIncrease": [
+                    25
+                ]
+            },
+            "formulas": {
+                "EMarkBonus": {
+                    "text": "0.5% mỗi cộng dồn",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5% mỗi cộng dồn",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "QMarkBonus": {
+                    "text": "5% mỗi cộng dồn",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "5% mỗi cộng dồn",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "WMarkBonus": {
+                    "text": "1% mỗi cộng dồn",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1% mỗi cộng dồn",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{d34fc902}": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KindredMonsterBountyLockout",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KindredQ",
+            "name": "Vũ Điệu Xạ Tiễn",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Năng Lượng",
+            "range": [
+                340
+            ],
+            "summary": "Kindred nhào lộn và bắn ra ba mũi tên vào các đối tượng gần nhất.",
+            "description": "Kindred nhảy tới, bắn mũi tên vào tối đa 3 kẻ địch, gây 40/65/90/115/140 (+75% SMCK cộng thêm) sát thương vật lý và nhận thêm 35% (+5% mỗi cộng dồn) Tốc Độ Đánh trong 4 giây.\nKhi ở bên trong Sói Cuồng Loạn, Hồi Chiêu của Kỹ Năng này được giảm xuống còn 4/3.5/3/2.5/2 giây.",
+            "details": "Tốc độ Đánh sẽ tỉ lệ với số Ấn đang có.",
+            "markup": "Kindred nhảy tới, bắn mũi tên vào tối đa 3 kẻ địch, gây <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và nhận thêm <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% mỗi cộng dồn)</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"BaseASDuration\">4</number> giây.<br><br>Khi ở bên trong <spellName>Sói Cuồng Loạn</spellName>, Hồi Chiêu của Kỹ Năng này được giảm xuống còn <number of=\"CDNewValue\">4/3.5/3/2.5/2</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Hồi chiêu với Sói Cuồng Loạn",
+                    "text": "4/3.5/3/2.5/2"
+                }
+            ],
+            "values": {
+                "BaseASDuration": [
+                    4
+                ],
+                "BaseBonusAS": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "CDNewValue": [
+                    4,
+                    3.5,
+                    3,
+                    2.5,
+                    2
+                ],
+                "DashSpeed": [
+                    500
+                ],
+                "DashSpeedScaling": [
+                    12
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+75% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% SMCK cộng thêm",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalQAttackSpeed": {
+                    "text": "35% (+5% mỗi cộng dồn)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "5% mỗi cộng dồn",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CDNewValue": [
+                            1.5,
+                            1.25,
+                            1,
+                            0.75,
+                            0.5
+                        ]
+                    },
+                    "description": "Kindred nhảy tới, bắn mũi tên vào tối đa 3 kẻ địch, gây 40/65/90/115/140 (+75% SMCK cộng thêm) sát thương vật lý và nhận thêm 35% (+5% mỗi cộng dồn) Tốc Độ Đánh trong 4 giây.\nKhi ở bên trong Sói Cuồng Loạn, Hồi Chiêu của Kỹ Năng này được giảm xuống còn 1.5/1.25/1/0.75/0.5 giây.",
+                    "markup": "Kindred nhảy tới, bắn mũi tên vào tối đa 3 kẻ địch, gây <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và nhận thêm <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% mỗi cộng dồn)</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"BaseASDuration\">4</number> giây.<br><br>Khi ở bên trong <spellName>Sói Cuồng Loạn</spellName>, Hồi Chiêu của Kỹ Năng này được giảm xuống còn <number of=\"CDNewValue\">1.5/1.25/1/0.75/0.5</number> giây."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredQMissile",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQMissileMinor",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                340
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KindredW",
+            "name": "Sói Cuồng Loạn",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "range": [
+                560
+            ],
+            "summary": "Sói cuồng loạn, tấn công các kẻ địch xung quanh. Cừu tích cộng dồn khi di chuyển và tấn công. Khi tích đủ, đòn đánh kế tiếp của Cừu hồi máu cho Kindred.",
+            "description": "Nội tại: Kindred nhận cộng dồn khi di chuyển và tấn công. Khi đạt 100 cộng dồn, Đòn đánh kế tiếp của Kindred sẽ giúp hồi lại 47–81 (Cấp độ 1–18) Máu, lượng Máu sẽ dựa trên lượng đã mất.\nKích hoạt: Kindred đánh dấu một vùng lãnh thổ, ra lệnh cho Sói cắn vào kẻ địch mà Cừu tấn công. Phát cắn của Sói gây sát thương phép tương đương 25/30/35/40/45 (+20% SMPT) (+20% SMCK cộng thêm) cộng 1.5% (+1% mỗi cộng dồn) Máu hiện tại của mục tiêu.",
+            "details": "Sói tấn công nhanh hơn dựa trên Tốc Độ Đánh của Kindred. Đối với quái rừng, Sói gây thêm 65% sát thương và Làm Chậm chúng đi 50% trong 2 giây.",
+            "markup": "<spellPassive>Nội tại:</spellPassive> Kindred nhận cộng dồn khi di chuyển và tấn công. Khi đạt 100 cộng dồn, Đòn đánh kế tiếp của Kindred sẽ giúp hồi lại <healing><number of=\"AttackHeal\">47–81 (Cấp độ 1–18)</number> Máu</healing>, lượng Máu sẽ dựa trên lượng đã mất.<br><br><spellActive>Kích hoạt:</spellActive> Kindred đánh dấu một vùng lãnh thổ, ra lệnh cho Sói cắn vào kẻ địch mà Cừu tấn công. Phát cắn của Sói gây <magicDamage>sát thương phép tương đương <number of=\"BaseWolfDamage\">25/30/35/40/45 (+20% SMPT) (+20% SMCK cộng thêm)</number></magicDamage> cộng <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1.5% (+1% mỗi cộng dồn)</number> Máu hiện tại</magicDamage> của mục tiêu.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseCurrentHealthDamage": [
+                    1.5
+                ],
+                "CloneADRatio": [
+                    0.2
+                ],
+                "CloneBasePercentDamage": [
+                    0.015
+                ],
+                "CloneDamageFlat": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "ClonePercentDamagePerBounty": [
+                    0.01
+                ],
+                "LambToWolfAttackSpeedConversionPercent": [
+                    0.25
+                ],
+                "MonsterBonusDmg": [
+                    0.65
+                ],
+                "MonsterSlowAmount": [
+                    0.5
+                ],
+                "RingRange": [
+                    800
+                ],
+                "ZoneDuration": [
+                    8.5
+                ]
+            },
+            "formulas": {
+                "AttackHeal": {
+                    "text": "47–81 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                47,
+                                49,
+                                51,
+                                53,
+                                55,
+                                57,
+                                59,
+                                61,
+                                63,
+                                65,
+                                67,
+                                69,
+                                71,
+                                73,
+                                75,
+                                77,
+                                79,
+                                81
+                            ]
+                        }
+                    ]
+                },
+                "BaseWolfDamage": {
+                    "text": "25/30/35/40/45 (+20% SMPT) (+20% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% SMCK cộng thêm",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentWolfDamage": {
+                    "text": "1.5% (+1% mỗi cộng dồn)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.015
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1% mỗi cộng dồn",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{fe248f68}": {
+                    "text": "150% / 100 Máu hiện tại của mục tiêu (+100% / 100 Máu hiện tại của mục tiêu mỗi cộng dồn)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks*target's current health",
+                            "text": "100% / 100 Máu hiện tại của mục tiêu mỗi cộng dồn",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "150% / 100 Máu hiện tại của mục tiêu",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CloneADRatio": [
+                            0.1
+                        ],
+                        "CloneBasePercentDamage": [
+                            0.01
+                        ],
+                        "CloneDamageFlat": [
+                            10,
+                            15,
+                            20,
+                            25,
+                            30
+                        ],
+                        "ClonePercentDamagePerBounty": [
+                            0.005
+                        ]
+                    },
+                    "formulas": {
+                        "BaseWolfDamage": {
+                            "text": "10/15/20/25/30 (+20% SMPT) (+10% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% SMPT",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% SMCK cộng thêm",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentWolfDamage": {
+                            "text": "1% (+0.5% mỗi cộng dồn)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% mỗi cộng dồn",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "{fe248f68}": {
+                            "text": "100% / 100 Máu hiện tại của mục tiêu (+50% / 100 Máu hiện tại của mục tiêu mỗi cộng dồn)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "stacks*target's current health",
+                                    "text": "50% / 100 Máu hiện tại của mục tiêu mỗi cộng dồn",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "target's current health",
+                                    "text": "100% / 100 Máu hiện tại của mục tiêu",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội tại: Kindred nhận cộng dồn khi di chuyển và tấn công. Khi đạt 100 cộng dồn, Đòn đánh kế tiếp của Kindred sẽ giúp hồi lại 47–81 (Cấp độ 1–18) Máu, lượng Máu sẽ dựa trên lượng đã mất.\nKích hoạt: Kindred đánh dấu một vùng lãnh thổ, ra lệnh cho Sói cắn vào kẻ địch mà Cừu tấn công. Phát cắn của Sói gây sát thương phép tương đương 10/15/20/25/30 (+20% SMPT) (+10% SMCK cộng thêm) cộng 1% (+0.5% mỗi cộng dồn) Máu hiện tại của mục tiêu.",
+                    "markup": "<spellPassive>Nội tại:</spellPassive> Kindred nhận cộng dồn khi di chuyển và tấn công. Khi đạt 100 cộng dồn, Đòn đánh kế tiếp của Kindred sẽ giúp hồi lại <healing><number of=\"AttackHeal\">47–81 (Cấp độ 1–18)</number> Máu</healing>, lượng Máu sẽ dựa trên lượng đã mất.<br><br><spellActive>Kích hoạt:</spellActive> Kindred đánh dấu một vùng lãnh thổ, ra lệnh cho Sói cắn vào kẻ địch mà Cừu tấn công. Phát cắn của Sói gây <magicDamage>sát thương phép tương đương <number of=\"BaseWolfDamage\">10/15/20/25/30 (+20% SMPT) (+10% SMCK cộng thêm)</number></magicDamage> cộng <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1% (+0.5% mỗi cộng dồn)</number> Máu hiện tại</magicDamage> của mục tiêu."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredWPassiveHealMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                560
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KindredEWrapper",
+            "name": "Sợ Hãi Dâng Trào",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Năng Lượng",
+            "range": [
+                500
+            ],
+            "summary": "Cừu thận trọng bắn ra một mũi tên, làm chậm mục tiêu. Nếu Cừu tấn công mục tiêu thêm 2 lần nữa, đòn đánh thứ ba của cô sẽ điều khiển Sói nhảy thẳng vào mục tiêu, gây ra một lượng lớn sát thương.",
+            "description": "Kindred làm suy yếu kẻ địch, Làm Chậm chúng đi 30% (+5% / 100 SMPT) trong 1.5 giây.\nĐòn Đánh thứ ba của Kindred lên mục tiêu trong vòng 4 giây sẽ khiến Sói vồ lấy kẻ địch, gây thêm 80/110/140/170/200 (+100% SMCK cộng thêm) (+40/55/70/85/100 × Tỉ Lệ Chí Mạng) (+50% SMCK cộng thêm × Tỉ Lệ Chí Mạng) sát thương vật lý tương đương + 5% (+2.5% × Tỉ Lệ Chí Mạng) (+0.5% mỗi cộng dồn) (+0.25% × Tỉ Lệ Chí Mạng mỗi cộng dồn) Máu đã mất của mục tiêu.",
+            "details": "Sát thương tăng theo Tỉ Lệ Chí Mạng và Sát Thương Chí Mạng với 50% hiệu lực.\nSát thương theo máu đã mất tối đa lên quái rừng là 200.",
+            "markup": "Kindred làm suy yếu kẻ địch, <status>Làm Chậm</status> chúng đi <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 SMPT)</number> trong <number of=\"SlowDuration\">1.5</number> giây.<br><br>Đòn Đánh thứ ba của Kindred lên mục tiêu trong vòng <number of=\"TotalDuration\">4</number> giây sẽ khiến Sói vồ lấy kẻ địch, gây thêm <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% SMCK cộng thêm) (+40/55/70/85/100 × Tỉ Lệ Chí Mạng) (+50% SMCK cộng thêm × Tỉ Lệ Chí Mạng)</number></physicalDamage> sát thương vật lý tương đương + <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">5% (+2.5% × Tỉ Lệ Chí Mạng) (+0.5% mỗi cộng dồn) (+0.25% × Tỉ Lệ Chí Mạng mỗi cộng dồn)</number> Máu đã mất của mục tiêu</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/12.5/11/9.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BasePercentDamage": [
+                    0.05
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CritMod": [
+                    0.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "SlowAPRatio": [
+                    0.05
+                ],
+                "SlowAmount": [
+                    30
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "StacksToProc": [
+                    4
+                ],
+                "TotalDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "80/110/140/170/200 (+100% SMCK cộng thêm) (+40/55/70/85/100 × Tỉ Lệ Chí Mạng) (+50% SMCK cộng thêm × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-50% SMCK cộng thêm × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "100% SMCK cộng thêm × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-40/-55/-70/-85/-100 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -40,
+                                -55,
+                                -70,
+                                -85,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "80/110/140/170/200 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "CritDamage": {
+                    "text": "7.5% (+5% × Sát Thương Chí Mạng cộng thêm) (+3.75% × Tỉ Lệ Chí Mạng) (+0.75% mỗi cộng dồn) (+2.5% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng) (+0.5% × Sát Thương Chí Mạng cộng thêm mỗi cộng dồn) (+0.375% × Tỉ Lệ Chí Mạng mỗi cộng dồn) (+0.25% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng mỗi cộng dồn)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "5% × Sát Thương Chí Mạng cộng thêm",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "-2.5% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage",
+                            "text": "5% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage*stacks",
+                            "text": "0.5% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*stacks",
+                            "text": "-0.25% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*stacks",
+                            "text": "0.5% × Sát Thương Chí Mạng cộng thêm mỗi cộng dồn",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-3.75% × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "7.5% × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.75% × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                            "values": [
+                                0.00375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.375% × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                            "values": [
+                                -0.00375
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.75% mỗi cộng dồn",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PercentBiteDamage": {
+                    "text": "5% (+2.5% × Tỉ Lệ Chí Mạng) (+0.5% mỗi cộng dồn) (+0.25% × Tỉ Lệ Chí Mạng mỗi cộng dồn)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-2.5% × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "5% × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.5% × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.25% × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% mỗi cộng dồn",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "30 (+5% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% SMPT",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentDamage": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamage": {
+                            "text": "3% (+2% × Sát Thương Chí Mạng cộng thêm) (+1.5% × Tỉ Lệ Chí Mạng) (+0.75% mỗi cộng dồn) (+1% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng) (+0.5% × Sát Thương Chí Mạng cộng thêm mỗi cộng dồn) (+0.375% × Tỉ Lệ Chí Mạng mỗi cộng dồn) (+0.25% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng mỗi cộng dồn)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "2% × Sát Thương Chí Mạng cộng thêm",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance",
+                                    "text": "-1% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage",
+                                    "text": "2% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage*stacks",
+                                    "text": "0.5% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*stacks",
+                                    "text": "-0.25% × Sát Thương Chí Mạng cộng thêm × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*stacks",
+                                    "text": "0.5% × Sát Thương Chí Mạng cộng thêm mỗi cộng dồn",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1.5% × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        -0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "3% × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.75% × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                                    "values": [
+                                        0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.375% × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                                    "values": [
+                                        -0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.75% mỗi cộng dồn",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentBiteDamage": {
+                            "text": "2% (+1% × Tỉ Lệ Chí Mạng) (+0.5% mỗi cộng dồn) (+0.25% × Tỉ Lệ Chí Mạng mỗi cộng dồn)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1% × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "2% × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.5% × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.25% × Tỉ Lệ Chí Mạng mỗi cộng dồn",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% mỗi cộng dồn",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kindred làm suy yếu kẻ địch, Làm Chậm chúng đi 30% (+5% / 100 SMPT) trong 1.5 giây.\nĐòn Đánh thứ ba của Kindred lên mục tiêu trong vòng 4 giây sẽ khiến Sói vồ lấy kẻ địch, gây thêm 80/110/140/170/200 (+100% SMCK cộng thêm) (+40/55/70/85/100 × Tỉ Lệ Chí Mạng) (+50% SMCK cộng thêm × Tỉ Lệ Chí Mạng) sát thương vật lý tương đương + 2% (+1% × Tỉ Lệ Chí Mạng) (+0.5% mỗi cộng dồn) (+0.25% × Tỉ Lệ Chí Mạng mỗi cộng dồn) Máu đã mất của mục tiêu.",
+                    "markup": "Kindred làm suy yếu kẻ địch, <status>Làm Chậm</status> chúng đi <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 SMPT)</number> trong <number of=\"SlowDuration\">1.5</number> giây.<br><br>Đòn Đánh thứ ba của Kindred lên mục tiêu trong vòng <number of=\"TotalDuration\">4</number> giây sẽ khiến Sói vồ lấy kẻ địch, gây thêm <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% SMCK cộng thêm) (+40/55/70/85/100 × Tỉ Lệ Chí Mạng) (+50% SMCK cộng thêm × Tỉ Lệ Chí Mạng)</number></physicalDamage> sát thương vật lý tương đương + <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">2% (+1% × Tỉ Lệ Chí Mạng) (+0.5% mỗi cộng dồn) (+0.25% × Tỉ Lệ Chí Mạng mỗi cộng dồn)</number> Máu đã mất của mục tiêu</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredE",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredESpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredEWolfMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KindredR",
+            "name": "Cừu Cứu Sinh",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                500
+            ],
+            "summary": "Cừu ngăn cản mọi sinh vật sống trong khu vực khỏi cái chết. Cho đến khi hiệu ứng kết thúc, sẽ không ai có thể chết cả. Khi kết thúc, các mục tiêu sẽ được hồi máu.",
+            "description": "Kindred phù hộ một vùng trong 4 giây, không cho phép bất cứ đơn vị nào, đồng minh, kẻ địch, hay cả trung lập bị tiêu diệt khi ở trong. Khi chạm tới mốc 10% Máu, đơn vị không thể bị sát thương hoặc hồi máu khi vẫn còn ở trong vùng phù hộ.\nKhi hiệu ứng phù hộ kết thúc, tất cả các đơn vị bên trong sẽ được hồi lại 225/300/375 Máu.",
+            "markup": "Kindred phù hộ một vùng trong <number of=\"BuffDuration\">4</number> giây, không cho phép bất cứ đơn vị nào, đồng minh, kẻ địch, hay cả trung lập bị tiêu diệt khi ở trong. Khi chạm tới mốc 10% Máu, đơn vị không thể bị sát thương hoặc hồi máu khi vẫn còn ở trong vùng phù hộ.<br><br>Khi hiệu ứng phù hộ kết thúc, tất cả các đơn vị bên trong sẽ được hồi lại <healing><number of=\"HealFlat\">225/300/375</number> Máu</healing>.",
+            "levelUp": [
+                {
+                    "name": "Hồi Máu",
+                    "text": "225/300/375"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    530
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "HealFlat": [
+                    225,
+                    300,
+                    375
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredRSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Dùng Đòn Đánh Thường",
+        "Cơ Động"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01399
+        }
+    ],
+    "attack": {
+        "castTime": 0.28070176,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KindredBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KindredCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

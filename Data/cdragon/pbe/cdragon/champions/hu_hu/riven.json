@@ -1,0 +1,622 @@
+{
+    "id": 92,
+    "alias": "Riven",
+    "name": "Riven",
+    "title": "a száműzött",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/92.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RivenPassive",
+            "name": "Rúnapenge",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenrunicblades.png",
+            "ranks": 1,
+            "summary": "Riven képességei feltöltik a pengéjét, az alaptámadásai pedig felhasználják a tölteteket, további sebzést okozva ezzel.",
+            "description": "Az egyes képességek használatakor Riven 6 másodpercre egy töltetet kap (maximum 3 töltetig). Támadásai tölteteket használnak fel, amelyek további 30–45% (Szint 1–18) sebzés fizikai sebzést okoznak.",
+            "details": "A bónusz sebzés kritikus találatot eredményezhet.\nA szörnyeknek 50 bónusz sebzést okoz.",
+            "markup": "Az egyes képességek használatakor Riven 6 másodpercre egy töltetet kap (maximum <number of=\"Charges\">3</number> töltetig). Támadásai tölteteket használnak fel, amelyek további <physicalDamage><number of=\"TotalDamage\">30–45% (Szint 1–18) sebzés</number> fizikai sebzést</physicalDamage> okoznak.",
+            "values": {
+                "Charges": [
+                    3
+                ],
+                "MonsterBonusDamage": [
+                    50
+                ],
+                "TowerRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–45% (Szint 1–18) sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30–45% (Szint 1–18) sebzés",
+                            "levels": [
+                                0.3,
+                                0.308824,
+                                0.317647,
+                                0.326471,
+                                0.335294,
+                                0.344118,
+                                0.352941,
+                                0.361765,
+                                0.370588,
+                                0.379412,
+                                0.388235,
+                                0.397059,
+                                0.405882,
+                                0.414706,
+                                0.423529,
+                                0.432353,
+                                0.441176,
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RivenTriCleave",
+            "name": "Törött szárnyak",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbrokenwings.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                275
+            ],
+            "summary": "Riven sorozatos csapásokkal tör előre. Ez a képesség egy rövid időszakon belül háromszor aktiválható; a harmadik találat hátralöki a közelben tartózkodó ellenségeket.",
+            "description": "Riven előreront, és 45/75/105/135/165 (+60/65/70/75/80% bónusz sebzés) fizikai sebzést okoz. Ezt a képességet kétszer tudja újraaktiválni. Az első újraaktiválás ugyanolyan, mint az eredeti, de a másodiknak más a hatása:\nÚjraaktiválás: Riven előrevetődik, majd lesújt, amivel 45/75/105/135/165 (+60/65/70/75/80% bónusz sebzés) fizikai sebzést okoz, és 0,75 másodpercre fellöki a közeli ellenfeleket.",
+            "details": "A képesség csak az utolsó használatakor haladhat át a tereptárgyakon.\nRiven megcélozza a kurzorral kijelölt egységet, ha pedig nincs célpont, előretör.",
+            "markup": "Riven előreront, és <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz. Ezt a képességet kétszer tudja <recast>újraaktiválni</recast>. Az első <recast>újraaktiválás</recast> ugyanolyan, mint az eredeti, de a másodiknak más a hatása:<br><br><recast>Újraaktiválás</recast>: Riven előrevetődik, majd lesújt, amivel <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és 0,75 másodpercre <status>fellöki</status> a közeli ellenfeleket.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Sebzési arány",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "FirstSlashDamage": {
+                    "text": "45/75/105/135/165 (+60/65/70/75/80% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/65/70/75/80% bónusz sebzés",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                275
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RivenMartyr",
+            "name": "Ki csapás",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenkishout.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                260
+            ],
+            "summary": "Riven kibocsát egy Ki csapást, amely sebzi és elkábítja a közelben lévő ellenfeleket.",
+            "description": "Riven kardja egy rúnaenergia-kitörést bocsát ki, amely 65/95/125/155/185 (+100% bónusz sebzés) fizikai sebzést okoz, valamint 0.75 másodpercre elkábítja az ellenfelet.",
+            "markup": "Riven kardja egy rúnaenergia-kitörést bocsát ki, amely <physicalDamage><number of=\"TotalDamage\">65/95/125/155/185 (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, valamint <number of=\"StunDuration\">0.75</number> másodpercre <status>elkábítja</status> az ellenfelet.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2667,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                260
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RivenFeint",
+            "name": "Hősiesség",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenpathoftheexile.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                250
+            ],
+            "summary": "Riven röviden előreugrik, és egy pajzsot kap.",
+            "description": "Riven gyorsan rohamoz, és 1,5 másodpercre 70/95/120/145/170 (+110% bónusz sebzés) pajzsot is kap.",
+            "details": "A rohamozással nem juthat át a tereptárgyakon.",
+            "markup": "Riven gyorsan rohamoz, és 1,5 másodpercre <shield><number of=\"TotalShield\">70/95/120/145/170 (+110% bónusz sebzés)</number> pajzsot</shield> is kap.",
+            "levelUp": [
+                {
+                    "name": "Pajzs mértéke",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/95/120/145/170 (+110% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% bónusz sebzés",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RivenFengShuiEngine",
+            "name": "A száműzött pengéje",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbladeoftheexile.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                200
+            ],
+            "summary": "Riven energiával megerősíti relikviafegyverét, ezzel alaptámadásai bónusz sebzést és hatótávolságot kapnak. Ezen időn belül egyszer elsütheti a Vihartámadás képességet, amely egy erős távolsági támadás.",
+            "description": "Riven fegyverét spirituális energia járja át, ami további 20% sebzés sebzést biztosít neki, illetve a sebző képességek és a támadások hatótávját is megnöveli 15 másodpercre. Az időtartam alatt újraaktiválhatja ezt a képességet.\nÚjraaktiválás: Riven egy lökéshullámot indít, amely 100/150/200 (+55% bónusz sebzés) – 300/450/600 (+165% bónusz sebzés) fizikai sebzést okoz minden eltalált ellenségnek, a hiányzó életerejük mértékétől függően.",
+            "details": "75 támadási hatótávot biztosít",
+            "markup": "Riven fegyverét spirituális energia járja át, ami további <physicalDamage><number of=\"BonusAD\">20% sebzés</number> sebzést</physicalDamage> biztosít neki, illetve a sebző képességek és a támadások hatótávját is megnöveli <number of=\"Duration\">15</number> másodpercre. Az időtartam alatt <recast>újraaktiválhatja</recast> ezt a képességet.<br><br><recast>Újraaktiválás</recast>: Riven egy lökéshullámot indít, amely <physicalDamage><number of=\"MinDamage\">100/150/200 (+55% bónusz sebzés)</number></physicalDamage> – <physicalDamage><number of=\"MaxDamage\">300/450/600 (+165% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz minden eltalált ellenségnek, a hiányzó életerejük mértékétől függően.",
+            "levelUp": [
+                {
+                    "name": "A Lökéshullám minimális sebzése",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "A Lökéshullám maximális sebzése",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/90/60"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    15
+                ],
+                "MaxBase": [
+                    300,
+                    450,
+                    600
+                ],
+                "MinBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentBonusAD": [
+                    0.2
+                ],
+                "TooltipAttackRange": [
+                    75
+                ]
+            },
+            "formulas": {
+                "BonusAD": {
+                    "text": "20% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "300/450/600 (+165% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% bónusz sebzés",
+                            "values": [
+                                1.65
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "100/150/200 (+55% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% bónusz sebzés",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Párbajhős"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01422
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RivenBasicAttack",
+            "probability": 0.34,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RivenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack3",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

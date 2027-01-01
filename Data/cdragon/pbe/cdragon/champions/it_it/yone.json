@@ -1,0 +1,971 @@
+{
+    "id": 777,
+    "alias": "Yone",
+    "name": "Yone",
+    "title": "l'imperituro",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+    "resource": "Flusso",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.9,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 500,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YonePassive",
+            "name": "Via dello Shinigami",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonepassive.png",
+            "ranks": 1,
+            "summary": "Yone infligge danni magici a ogni secondo attacco. Inoltre, la sua probabilità di colpo critico aumenta.",
+            "description": "Spirito e acciaio: Yone usa due spade, e ogni secondo attacco infligge un 50% di danni magici.\nIntento: la probabilità di colpo critico di Yone aumenta di un 100% ma i suoi danni critici sono ridotti a 200%. Ottieni 0.5 attacco fisico bonus per ogni 1% di probabilità di colpo critico oltre il 100%.",
+            "details": "Intento viene calcolato dopo altri effetti che modificano la probabilità di colpo critico.\nBonus attuale: @f2@% probabilità di colpo critico, @f3@ attacco fisico bonus.",
+            "markup": "<spellPassive>Spirito e acciaio:</spellPassive> Yone usa due spade, e ogni secondo attacco infligge un <magicDamage><number of=\"MagicDamageSplit\" times=\"100\" unit=\"%\">50%</number> di danni magici</magicDamage>.<br><br><spellPassive>Intento:</spellPassive> la probabilità di colpo critico di Yone aumenta di un <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number> ma i suoi danni critici sono ridotti a <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Ottieni <physicalDamage><number of=\"YoneCritToAD\" times=\"0.01\">0.5</number> attacco fisico bonus</physicalDamage> per ogni 1% di probabilità di colpo critico oltre il 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "MagicDamageSplit": [
+                    0.5
+                ],
+                "YoneCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YoneQ",
+            "name": "Furia d'acciaio",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoneq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                450
+            ],
+            "summary": "Colpisce in avanti, danneggiando tutti i nemici lungo una linea.\nSul colpo, conferisce una carica di Tempesta incombente per qualche secondo. A 2 cariche, con Furia d'acciaio Yone scatta in avanti con una raffica di vento che lancia i nemici in aria.",
+            "description": "Yone esegue un affondo in avanti, infliggendo 25/50/75/100/125 (+105% attacco fisico) danni fisici.\nSul colpo conferisce una carica per 6 secondi. A 2 cariche, l'abilità fa scattare Yone in avanti con una raffica di vento che lancia in aria i nemici per 0.75 secondi e infligge 25/50/75/100/125 (+105% attacco fisico) danni fisici.",
+            "details": "Questa abilità agisce come un attacco: può mettere a segno colpi critici che infliggono 25/50/75/100/125 (+210% attacco fisico) danni fisici, applicare effetti sul colpo e rubavita al primo nemico colpito, essere interrotta dagli effetti di controllo; inoltre, la sua ricarica e tempo di lancio sono ridotti in base alla velocità d'attacco.",
+            "markup": "Yone esegue un affondo in avanti, infliggendo <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% attacco fisico)</number> danni fisici</physicalDamage>.<br><br>Sul colpo conferisce una carica per <number of=\"BuffDuration\">6</number> secondi. A 2 cariche, l'abilità fa scattare Yone in avanti con una raffica di vento che <status>lancia in aria</status> i nemici per <number of=\"Q3KnockupDuration\">0.75</number> secondi e infligge <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% attacco fisico)</number> danni fisici</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni base",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Q3AoESize": [
+                    100
+                ],
+                "Q3DashSpeed": [
+                    1500
+                ],
+                "Q3KnockupDuration": [
+                    0.75
+                ],
+                "Q3KnockupHeight": [
+                    0.5
+                ],
+                "Q3MaxDistance": [
+                    450
+                ],
+                "Q3MinDistance": [
+                    450
+                ],
+                "QAttackSpeedCDMax": [
+                    0.66667
+                ],
+                "QAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "QBaseCastTime": [
+                    0.35
+                ],
+                "Width": [
+                    80
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "25/50/75/100/125 (+105% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% attacco fisico",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "25/50/75/100/125 (+210% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% attacco fisico",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "YoneQ3Missile",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YoneW",
+            "name": "Fendente Reiatsu",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonew.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                700
+            ],
+            "summary": "Colpisce in avanti, danneggiando tutti i nemici in un'area a cono. Fornisce a Yone uno scudo il cui valore aumenta in base al numero dei campioni colpiti con la spazzata.\nIl tempo di ricarica e di lancio di Fendente Reiatsu si riducono con la velocità d'attacco.",
+            "description": "Yone colpisce davanti a sé, infliggendo 5/10/15/20/25 (+ 4/4.5/5/5.5/6% della salute massima del bersaglio) danni fisici e 5/10/15/20/25 (+ 4/4.5/5/5.5/6% della salute massima del bersaglio) danni magici.\nSe l'abilità va a segno, Yone ottiene uno scudo da 40–90 (Livello 1–18) (+65% attacco fisico bonus) per 1.5 secondi. Il valore dello scudo aumenta in base al numero di campioni colpiti.",
+            "details": "Lo scudo aumenta di un 100% per il primo campione colpito e di un 50% per tutti i campioni successivi.\nLa ricarica e il tempo di lancio di questa abilità si riducono in base alla velocità d'attacco.\nMinimo 30–400 (Livello 1–18) danni totali contro i minion.",
+            "markup": "Yone colpisce davanti a sé, infliggendo <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> (+ <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> della salute massima del bersaglio) danni fisici</physicalDamage> e <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> (+ <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> della salute massima del bersaglio) danni magici</magicDamage>.<br><br>Se l'abilità va a segno, Yone ottiene uno <shield>scudo da <number of=\"WShield\">40–90 (Livello 1–18) (+65% attacco fisico bonus)</number></shield> per <number of=\"ShieldDuration\">1.5</number> secondi. Il valore dello <shield>scudo</shield> aumenta in base al numero di campioni colpiti.",
+            "levelUp": [
+                {
+                    "name": "Danni base",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Danni totali salute massima",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealing": [
+                    0
+                ],
+                "BaseShield": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "ConeWidth": [
+                    40
+                ],
+                "FirstChampShieldMultiplier": [
+                    1
+                ],
+                "HealthStealMultiplier": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ],
+                "MinionMod": [
+                    0.25
+                ],
+                "SecondChampShieldMultiplier": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldbADRatio": [
+                    0.65
+                ],
+                "WAttackSpeedCDMax": [
+                    0.57142
+                ],
+                "WAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "WAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "WAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "WBaseCastTime": [
+                    0.5
+                ],
+                "WCritMultiplier": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinimumDamageMinions": {
+                    "text": "30–400 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                240,
+                                280,
+                                320,
+                                360,
+                                400
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150–320 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270,
+                                280,
+                                290,
+                                300,
+                                310,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "WDamage": {
+                    "text": "10/20/30/40/50 (+100% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "WShield": {
+                    "text": "40–90 (Livello 1–18) (+65% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                42.9412,
+                                45.8824,
+                                48.8235,
+                                51.7647,
+                                54.7059,
+                                57.6471,
+                                60.5882,
+                                63.5294,
+                                66.4706,
+                                69.4118,
+                                72.3529,
+                                75.2941,
+                                78.2353,
+                                81.1765,
+                                84.1176,
+                                87.0588,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% attacco fisico bonus",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "{8dfeb810}": {
+                    "text": "20–100% (Livello 1–18) attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20–100% (Livello 1–18) attacco fisico",
+                            "levels": [
+                                0.2,
+                                0.247059,
+                                0.294118,
+                                0.341176,
+                                0.388235,
+                                0.435294,
+                                0.482353,
+                                0.529412,
+                                0.576471,
+                                0.623529,
+                                0.670588,
+                                0.717647,
+                                0.764706,
+                                0.811765,
+                                0.858824,
+                                0.905882,
+                                0.952941,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldbADRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "WShield": {
+                            "text": "40–90 (Livello 1–18) (+75% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        42.9412,
+                                        45.8824,
+                                        48.8235,
+                                        51.7647,
+                                        54.7059,
+                                        57.6471,
+                                        60.5882,
+                                        63.5294,
+                                        66.4706,
+                                        69.4118,
+                                        72.3529,
+                                        75.2941,
+                                        78.2353,
+                                        81.1765,
+                                        84.1176,
+                                        87.0588,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% attacco fisico bonus",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone colpisce davanti a sé, infliggendo 5/10/15/20/25 (+ 4/4.5/5/5.5/6% della salute massima del bersaglio) danni fisici e 5/10/15/20/25 (+ 4/4.5/5/5.5/6% della salute massima del bersaglio) danni magici.\nSe l'abilità va a segno, Yone ottiene uno scudo da 40–90 (Livello 1–18) (+75% attacco fisico bonus) per 1.5 secondi. Il valore dello scudo aumenta in base al numero di campioni colpiti.",
+                    "markup": "Yone colpisce davanti a sé, infliggendo <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> (+ <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> della salute massima del bersaglio) danni fisici</physicalDamage> e <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> (+ <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> della salute massima del bersaglio) danni magici</magicDamage>.<br><br>Se l'abilità va a segno, Yone ottiene uno <shield>scudo da <number of=\"WShield\">40–90 (Livello 1–18) (+75% attacco fisico bonus)</number></shield> per <number of=\"ShieldDuration\">1.5</number> secondi. Il valore dello <shield>scudo</shield> aumenta in base al numero di campioni colpiti."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YoneE",
+            "name": "Scissione spirituale",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonee.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                25000
+            ],
+            "summary": "Lo spirito di Yone esce dal suo corpo, guadagnando velocità di movimento. Al termine di questa abilità, lo spirito di Yone torna nel suo corpo e ripete una parte dei danni inflitti in forma di spirito.",
+            "description": "Yone assume una forma spirituale per 5 secondi, abbandonando il suo corpo per tutta la durata e guadagnando da 10% a 30% velocità di movimento crescente.\nAllo scadere del tempo, Yone torna nel suo corpo e ripete un 25/27.5/30/32.5/35% di tutti i danni da attacchi e da abilità che ha inflitto ai campioni in quel periodo di tempo. È possibile rilanciare l'abilità in forma spirituale.\nRilancio: abbandona in anticipo la forma spirituale.",
+            "details": "Yone non può tornare al proprio corpo se colpiti da effetti di controllo pesanti.",
+            "markup": "Yone assume una forma spirituale per <number of=\"ReturnTimer\">5</number> secondi, abbandonando il suo corpo per tutta la durata e guadagnando da <speed><number of=\"StartingMS\" times=\"100\" unit=\"%\">10%</number></speed> a <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30%</number></speed> velocità di movimento crescente. <br><br>Allo scadere del tempo, Yone torna nel suo corpo e ripete un <number of=\"DeathmarkPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number> di tutti i danni da attacchi e da abilità che ha inflitto ai campioni in quel periodo di tempo. È possibile <recast>rilanciare</recast> l'abilità in forma spirituale.<br><br><recast>Rilancio: </recast>abbandona in anticipo la forma spirituale.",
+            "levelUp": [
+                {
+                    "name": "Danni ripetuti",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "DeathmarkBase": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "DeathmarkPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "EDashRange": [
+                    300
+                ],
+                "EDashSpeed": [
+                    1200
+                ],
+                "MissingHealthPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "MovementSpeed": [
+                    0.3
+                ],
+                "OnHitIncrease": [
+                    0.25
+                ],
+                "RecastLockout": [
+                    0.5
+                ],
+                "ReturnTimer": [
+                    5
+                ],
+                "StartingMS": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{df232269}": {
+                    "text": "20/35/50/65/80 (+25% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% attacco fisico",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "YoneR",
+            "name": "Rashomon",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoner.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                1000
+            ],
+            "summary": "Yone scatta alle spalle dell'ultimo nemico in una linea sferrando un fendente tanto potente da attirare tutti i nemici colpiti verso di sé.",
+            "description": "Yone colpisce tutti i nemici lungo una linea infliggendo 100/200/300 (+40% attacco fisico bonus) danni fisici e 100/200/300 (+40% attacco fisico bonus) danni magici, scattando alle spalle dell'ultimo campione colpito e lanciando in aria i nemici colpiti attirandoli verso di sé.",
+            "details": "Se nessun campione nemico viene colpito, Yone esegue invece uno scatto alla distanza massima.",
+            "markup": "Yone colpisce tutti i nemici lungo una linea infliggendo <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+40% attacco fisico bonus)</number> danni fisici</physicalDamage> e <magicDamage><number of=\"TooltipDamage\">100/200/300 (+40% attacco fisico bonus)</number> danni magici</magicDamage>, scattando alle spalle dell'ultimo campione colpito e <status>lanciando in aria</status> i nemici colpiti attirandoli verso di sé.",
+            "levelUp": [
+                {
+                    "name": "Danni base",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "BlinkDistanceBehindTarget": [
+                    200
+                ],
+                "RKnockTowardsDampener": [
+                    0.8
+                ],
+                "RKnockTowardsSpeed": [
+                    3000
+                ],
+                "RKnockupDuration": [
+                    0.75
+                ],
+                "RKnockupHeight": [
+                    0.5
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+80% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% attacco fisico bonus",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TooltipDamage": {
+                    "text": "100/200/300 (+40% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% attacco fisico bonus",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "200/400/600 (+100% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% attacco fisico bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipDamage": {
+                            "text": "100/200/300 (+50% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% attacco fisico bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone colpisce tutti i nemici lungo una linea infliggendo 100/200/300 (+50% attacco fisico bonus) danni fisici e 100/200/300 (+50% attacco fisico bonus) danni magici, scattando alle spalle dell'ultimo campione colpito e lanciando in aria i nemici colpiti attirandoli verso di sé.",
+                    "markup": "Yone colpisce tutti i nemici lungo una linea infliggendo <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+50% attacco fisico bonus)</number> danni fisici</physicalDamage> e <magicDamage><number of=\"TooltipDamage\">100/200/300 (+50% attacco fisico bonus)</number> danni magici</magicDamage>, scattando alle spalle dell'ultimo campione colpito e <status>lanciando in aria</status> i nemici colpiti attirandoli verso di sé."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilità",
+        "Duellante"
+    ],
+    "since": "10.16",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03713
+        },
+        {
+            "position": "TOP",
+            "share": 0.03513
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YoneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

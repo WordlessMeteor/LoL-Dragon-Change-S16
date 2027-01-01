@@ -1,0 +1,901 @@
+{
+    "id": 902,
+    "alias": "Milio",
+    "name": "Milio",
+    "title": "La Flama Gentil",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/902.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MilioPassive",
+            "name": "¡Encendido!",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_p.png",
+            "ranks": 1,
+            "range": [
+                25000
+            ],
+            "summary": "Las habilidades de Milio otorgan un encantamiento a sus aliados al tocarlos, lo que hace que su siguiente daño inflija una ráfaga de daño adicional y queme al objetivo.",
+            "description": "Cuando las habilidades de Milio tocan a los campeones aliados, su próximo ataque o habilidad inflige 7/11/15% (Nivel 1/6/9) del Daño de Ataque de los aliados como daño mágico adicional, más 10–50 (Nivel 1–18) (+20% PH) de daño mágico a lo largo de 1.5 seg.",
+            "details": "El daño de la quemadura no se acumula con varios impactos.",
+            "markup": "Cuando las habilidades de Milio tocan a los campeones aliados, su próximo ataque o habilidad inflige <physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Nivel 1/6/9)</number> del Daño de Ataque de los aliados</physicalDamage> como <magicDamage>daño mágico</magicDamage> adicional, más <magicDamage><number of=\"BurnDamage\">10–50 (Nivel 1–18) (+20% PH)</number> de daño mágico</magicDamage> a lo largo de <number of=\"BurnDuration\">1.5</number> seg.",
+            "values": {
+                "BaseDamageEnd": [
+                    50
+                ],
+                "BaseDamageStart": [
+                    10
+                ],
+                "BurnDuration": [
+                    1.5
+                ],
+                "MaxMonsterDamage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "ADBurstRatio": {
+                    "text": "7/11/15% (Nivel 1/6/9)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.11,
+                                0.11,
+                                0.11,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "BurnDamage": {
+                    "text": "10–50 (Nivel 1–18) (+20% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamageEnd": [
+                            100
+                        ],
+                        "BaseDamageStart": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "BurnDamage": {
+                            "text": "20–100 (Nivel 1–18) (+20% PH)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        24.7059,
+                                        29.4118,
+                                        34.1176,
+                                        38.8235,
+                                        43.5294,
+                                        48.2353,
+                                        52.9412,
+                                        57.6471,
+                                        62.3529,
+                                        67.0588,
+                                        71.7647,
+                                        76.4706,
+                                        81.1765,
+                                        85.8824,
+                                        90.5882,
+                                        95.2941,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% PH",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cuando las habilidades de Milio tocan a los campeones aliados, su próximo ataque o habilidad inflige 7/11/15% (Nivel 1/6/9) del Daño de Ataque de los aliados como daño mágico adicional, más 20–100 (Nivel 1–18) (+20% PH) de daño mágico a lo largo de 1.5 seg.",
+                    "markup": "Cuando las habilidades de Milio tocan a los campeones aliados, su próximo ataque o habilidad inflige <physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Nivel 1/6/9)</number> del Daño de Ataque de los aliados</physicalDamage> como <magicDamage>daño mágico</magicDamage> adicional, más <magicDamage><number of=\"BurnDamage\">20–100 (Nivel 1–18) (+20% PH)</number> de daño mágico</magicDamage> a lo largo de <number of=\"BurnDuration\">1.5</number> seg."
+                }
+            },
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "MilioQ",
+            "name": "Ultramegapatada de Fuego",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                1200
+            ],
+            "summary": "Lanza hacia atrás a un enemigo al patear una pelota. Esta sale disparada hacia arriba al ser pateada y cae en el objetivo, dañando y ralentizando a los enemigos de la zona donde impacta.",
+            "description": "Milio patea una bola de fuego que lanza hacia atrás al primer enemigo impactado. Si impacta al enemigo, la bola rebotará sobre él y explotará a sus espaldas, lo que infligirá 80/140/200/260/320 (+120% PH) de daño mágico a los enemigos cercanos y los ralentizará en 40/45/50/55/60% (+5% / 100 PH) durante 1.5 seg.\nImpactar al menos a un campeón enemigo con Ultramegapatada de Fuego reembolsa un 50% de su costo de Maná.",
+            "details": "Los súbditos y monstruos serán lanzados más lejos y crearán una explosión más grande.",
+            "markup": "Milio patea una bola de fuego que <status>lanza hacia atrás</status> al primer enemigo impactado. Si impacta al enemigo, la bola rebotará sobre él y explotará a sus espaldas, lo que infligirá <magicDamage><number of=\"Damage\">80/140/200/260/320 (+120% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos y los <status>ralentizará</status> en <number of=\"SlowAmountPercent\" times=\"100\" unit=\"%\">40/45/50/55/60% (+5% / 100 PH)</number> durante <number of=\"SlowDuration\">1.5</number> seg. <br><br>Impactar al menos a un campeón enemigo con <spellName>Ultramegapatada de Fuego</spellName> reembolsa un <number of=\"RefundRatio\" times=\"100\" unit=\"%\">50%</number> de su costo de Maná.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ExtraVisionDuration": [
+                    1.25
+                ],
+                "FallDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "FallRadius": [
+                    250
+                ],
+                "FallTime": [
+                    0.8
+                ],
+                "ImpactAdjustment": [
+                    50
+                ],
+                "KnockbackDistance": [
+                    140
+                ],
+                "KnockbackMinionDistance": [
+                    340
+                ],
+                "MinionFallRadius": [
+                    275
+                ],
+                "MinionFallTime": [
+                    0.9
+                ],
+                "RefundRatio": [
+                    0.5
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+120% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% PH",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountPercent": {
+                    "text": "40/45/50/55/60% (+5% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 PH",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MilioQ",
+                    "speed": 1200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "MilioQHit",
+                    "movement": "time",
+                    "travelTime": 0.8,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "MilioQHitMinion",
+                    "movement": "time",
+                    "travelTime": 0.9,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MilioW",
+            "name": "Fogata Hogareña",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                29,
+                27,
+                25,
+                23,
+                21
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Maná",
+            "range": [
+                350
+            ],
+            "summary": "Crea una zona de potenciación que cura a los aliados y aumenta el alcance del ataque para los que estén dentro de ella. La zona sigue al aliado más cercano al punto de lanzamiento.",
+            "description": "Milio crea un fogón que sigue a los campeones aliados durante 6 seg. Los campeones aliados cercanos obtienen 10/12.5/15/17.5/20% de Alcance de Ataque y se restauran 70/90/110/130/150 (+15% PH) de Vida durante el efecto. El fogón también aplica ¡Encendido! cada 3 seg.\nRelanzamiento: Cambia el aliado al que sigue el fogón.",
+            "markup": "Milio crea un fogón que sigue a los campeones aliados durante <number of=\"ZoneDuration\">6</number> seg. Los campeones aliados cercanos obtienen <number of=\"RangePercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> de Alcance de Ataque y se restauran <healing><number of=\"HealingOverTime\">70/90/110/130/150 (+15% PH)</number> de Vida</healing> durante el efecto. El fogón también aplica <spellName>¡Encendido!</spellName> cada <number of=\"HealFrequencySeconds\">3</number> seg.<br><br><recast>Relanzamiento:</recast> Cambia el aliado al que sigue el fogón.",
+            "levelUp": [
+                {
+                    "name": "Alcance",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Curación",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "29/27/25/23/21"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.15
+                ],
+                "HealFrequencySeconds": [
+                    3
+                ],
+                "Radius": [
+                    350
+                ],
+                "RangePctIncrease": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "TotalHealingOverTime": [
+                    70,
+                    90,
+                    110,
+                    130,
+                    150
+                ],
+                "ZoneDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "HealingOverTime": {
+                    "text": "70/90/110/130/150 (+15% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                90,
+                                110,
+                                130,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "RangePercent": {
+                    "text": "10/12.5/15/17.5/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "MilioWRetarget",
+                    "name": "¡Síguelos!",
+                    "icon": "game/assets/characters/milio/hud/icons2d/milio_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "range": [
+                        400
+                    ],
+                    "summary": "Milio le dice a su zona de mejoras que siga a un objetivo nuevo.",
+                    "description": "Cambia a quien sigue el fogón.",
+                    "castTime": 0,
+                    "castRange": [
+                        3000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "queueThreshold": 0.25,
+                    "canMoveWhileChanneling": true
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                350
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MilioE",
+            "name": "Abrazos Calientitos",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Maná",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                650
+            ],
+            "summary": "Milio lanza un escudo a un aliado que aumenta temporalmente su velocidad de movimiento. Esta habilidad tiene 2 cargas.",
+            "description": "Milio envuelve a un campeón aliado en flamas protectoras, lo que otorga 45/75/105/135/165 (+45% PH) de Escudo y un 12/14/16/18/20% de Velocidad de Movimiento durante 2.5 seg.\nEsta habilidad tiene 2 cargas y los efectos se acumulan al usarla de nuevo en el mismo objetivo.",
+            "markup": "Milio envuelve a un campeón aliado en flamas protectoras, lo que otorga <shield><number of=\"ShieldCalc\">45/75/105/135/165 (+45% PH)</number> de Escudo</shield> y un <speed><number of=\"MoveSpeedAmount\" times=\"100\" unit=\"%\">12/14/16/18/20%</number> de Velocidad de Movimiento</speed> durante <number of=\"MoveSpeedDuration\">2.5</number> seg.<br><br>Esta habilidad tiene 2 cargas y los efectos se acumulan al usarla de nuevo en el mismo objetivo.",
+            "levelUp": [
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Tiempo de recarga",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "DecayDelay": [
+                    0.15
+                ],
+                "MoveSpeedAmount": [
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18,
+                    0.2
+                ],
+                "MoveSpeedDuration": [
+                    2.5
+                ],
+                "ShieldBase": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "45/75/105/135/165 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MilioR",
+            "name": "Aliento de la Vida",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                700
+            ],
+            "summary": "Milio desata una oleada de flamas reconfortantes que curan y eliminan los efectos de control de masas de los aliados a su alcance.",
+            "description": "Milio libera una onda de flamas reconfortantes contra los campeones aliados cercanos, lo que purifica los efectos incapacitantes e inmovilizadores, restablece 150/250/350 (+50% PH) de Vida y otorga un 65% de Tenacidad durante 3 seg.",
+            "details": "No purifica los levantamientos.",
+            "markup": "Milio libera una onda de flamas reconfortantes contra los campeones aliados cercanos, lo que purifica los efectos <status>incapacitantes</status> e <status>inmovilizadores</status>, restablece <healing><number of=\"HealCalc\">150/250/350 (+50% PH)</number> de Vida</healing> y otorga un <number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number> de Tenacidad durante <number of=\"TenacityDuration\">3</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Curación",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "160/145/130"
+                }
+            ],
+            "values": {
+                "HealBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "HealFXDelay": [
+                    0.1
+                ],
+                "TenacityAmount": [
+                    0.65
+                ],
+                "TenacityDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "HealCalc": {
+                    "text": "150/250/350 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealBase": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "HealCalc": {
+                            "text": "200/350/500 (+50% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Milio libera una onda de flamas reconfortantes contra los campeones aliados cercanos, lo que purifica los efectos incapacitantes e inmovilizadores, restablece 200/350/500 (+50% PH) de Vida y otorga un 65% de Tenacidad durante 3 seg.",
+                    "markup": "Milio libera una onda de flamas reconfortantes contra los campeones aliados cercanos, lo que purifica los efectos <status>incapacitantes</status> e <status>inmovilizadores</status>, restablece <healing><number of=\"HealCalc\">200/350/500 (+50% PH)</number> de Vida</healing> y otorga un <number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number> de Tenacidad durante <number of=\"TenacityDuration\">3</number> seg."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Protector de aliados",
+        "Área de efecto"
+    ],
+    "since": "13.6",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02779
+        }
+    ],
+    "attack": {
+        "castTime": 0.2742857,
+        "missileSpeed": 1900
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MilioBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "critical",
+            "spell": "MilioCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "extra",
+            "spell": "MilioBasicAttack2",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

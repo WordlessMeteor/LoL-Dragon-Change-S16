@@ -1,0 +1,848 @@
+{
+    "id": 893,
+    "alias": "Aurora",
+    "name": "Aurora",
+    "title": "die Hexe zwischen den Welten",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/893.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 607,
+        "healthPerLevel": 110,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AuroraPassive",
+            "name": "Abschwörung der Geister",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorapassive.png",
+            "ranks": 1,
+            "summary": "Auroras Fähigkeiten und Angriffe befreien Geister aus Gegnern, denen sie Schaden zufügt. Die ausgetriebenen Geister folgen Aurora überall hin und heilen sie.",
+            "description": "Wenn Aurora einem Gegner 3-mal Schaden mit Fähigkeiten oder Angriffen zufügt, wird dieser exorziert und erleidet magischen Schaden in Höhe von 1% (+2.7% / 100 AP) des maximalen Lebens. Ist dieser Gegner ein Champion, wird ein Geist befreit, der Aurora 4 Sekunden lang folgt, sie jede Sekunde um 3–20 (Stufe 1–18) (+2% AP) heilt.",
+            "details": "Wenn Aurora einem Gegner 3-mal Schaden mit Fähigkeiten oder Angriffen zufügt, wird dieser exorziert und erleidet magischen Schaden in Höhe von 1% (+2.7% / 100 AP) des maximalen Lebens. Ist dieser Gegner ein Champion, wird ein Geist befreit, der Aurora 4 Sekunden lang folgt und sie jede Sekunde um 3–20 (Stufe 1–18) (+2% AP) heilt.\nDer auf dem maximalen Leben basierende magischen Schaden gegen Monster ist abhängig von Auroras Stufe auf 100–270 begrenzt.",
+            "markup": "Wenn Aurora einem Gegner 3-mal Schaden mit Fähigkeiten oder Angriffen zufügt, wird dieser exorziert und erleidet magischen Schaden in Höhe von <magicDamage><number of=\"ProcDamage\" times=\"100\" unit=\"%\">1% (+2.7% / 100 AP)</number> des maximalen Lebens</magicDamage>. Ist dieser Gegner ein Champion, wird ein Geist befreit, der Aurora <number of=\"SpiritModeDuration\">4</number> Sekunden lang folgt, sie jede Sekunde um <healing><number of=\"HealCalc\">3–20 (Stufe 1–18) (+2% AP)</number></healing> heilt.",
+            "values": {
+                "BaseHPDamage": [
+                    0.01
+                ],
+                "BonusMsIncrease": [
+                    0.02
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MSIncrease": [
+                    5
+                ],
+                "MonsterMaxDamage": [
+                    90
+                ],
+                "SpiritModeDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusMSCalc": {
+                    "text": "2% (+1.5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 AP",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "CooldownDuration": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "3–20 (Stufe 1–18) (+2% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% AP",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "5–8.6% (Stufe 1–18) (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.054,
+                                0.056,
+                                0.058,
+                                0.06,
+                                0.062,
+                                0.064,
+                                0.066,
+                                0.068,
+                                0.07,
+                                0.072,
+                                0.074,
+                                0.076,
+                                0.078,
+                                0.08,
+                                0.082,
+                                0.084,
+                                0.086
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "ProcDamage": {
+                    "text": "1% (+2.7% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.7% / 100 AP",
+                            "values": [
+                                0.00027
+                            ]
+                        }
+                    ]
+                },
+                "{394d1781}": {
+                    "text": "100–270 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270
+                            ]
+                        }
+                    ]
+                },
+                "{406b6e3e}": {
+                    "text": "1% maximales Leben des Ziels (+0.027% AP × maximales Leben des Ziels)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "0.027% AP × maximales Leben des Ziels",
+                            "values": [
+                                0.00027
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1% maximales Leben des Ziels",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AuroraQ",
+            "name": "Hex, hex!",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraq.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Aurora entsendet ein Geschoss, das jeden getroffenen Gegner verhext. Dann kann sie die Fähigkeit reaktivieren, um aktive Verhexungen zu sich zurückzuholen und unterwegs getroffenen Gegnern Schaden zuzufügen.",
+            "description": "Feuert verhexte Energie in eine Richtung, die Gegnern 45/70/95/120/145 (+40% AP)magischen Schaden zufügt und sie für 3.5 Sekunden verflucht.\nReaktivierung: Beendet die Verhexung und zieht einen Teil des Geists der Gegner zurück zu Aurora, wodurch auf dem Weg getroffene Gegner abhängig von ihrem fehlenden Leben 67.5/105/142.5/180/217.5 (+60% AP) magischen Schaden erleiden. Nach dem ersten Treffer wird der Schaden um 20 % verringert.\nWenn die Wirkung nachlässt, reaktiviert Aurora die Fähigkeit automatisch.",
+            "details": "Die Reaktivierung verursacht 40% Schaden an Vasallen und Monstern.",
+            "markup": "Feuert verhexte Energie in eine Richtung, die Gegnern <magicDamage><number of=\"Damage\">45/70/95/120/145 (+40% AP)</number>magischen Schaden</magicDamage> zufügt und sie für <number of=\"MarkDuration\">3.5</number> Sekunden verflucht.<br><br><recast>Reaktivierung:</recast> Beendet die Verhexung und zieht einen Teil des Geists der Gegner zurück zu Aurora, wodurch auf dem Weg getroffene Gegner abhängig von ihrem fehlenden Leben <magicDamage><number of=\"Q2DamageMax\">67.5/105/142.5/180/217.5 (+60% AP)</number> magischen Schaden</magicDamage> erleiden. Nach dem ersten Treffer wird der Schaden um 20 % verringert.<br><br>Wenn die Wirkung nachlässt, <recast>reaktiviert</recast> Aurora die Fähigkeit automatisch.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "DamageReduction": [
+                    0.2
+                ],
+                "MarkDuration": [
+                    3.5
+                ],
+                "MinionDamageReduction": [
+                    0.1
+                ],
+                "MissingHealthPercentMod": [
+                    0.5
+                ],
+                "Q2BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "Q2MinionMod": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Q2DamageMax": {
+                    "text": "67.5/105/142.5/180/217.5 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                67.5,
+                                105,
+                                142.5,
+                                180,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f7c018c7}": {
+                    "text": "45/70/95/120/145 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AuroraQ",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "AuroraQReturnMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuroraW",
+            "name": "Durch den Schleier",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Aurora springt in eine beliebige Richtung, betritt bei der Landung das Geisterreich, wird kurzzeitig unsichtbar und erhält währenddessen erhöhtes Lauftempo.",
+            "description": "Aurora hüpft in eine Richtung. Nach der Landung betrittst du das Geisterreich und wirst für 1/1.15/1.3/1.45/1.6 Sekunden unsichtbar. Du trittst in den Zustand Weltenhopser ein und erhältst 20/25/30/35/40% Lauftempo.\nErzielst du einen Kill gegen einen gegnerischen Champion, wird die Abklingzeit dieser Fähigkeit zurückgesetzt.",
+            "markup": "Aurora hüpft in eine Richtung. Nach der Landung betrittst du das Geisterreich und wirst für <number of=\"InvisDuration\">1/1.15/1.3/1.45/1.6</number> Sekunden <keywordStealth>unsichtbar</keywordStealth>. Du trittst in den Zustand <keywordMajor>Weltenhopser</keywordMajor> ein und erhältst <speed><number of=\"MoveSpeedBonus\" unit=\"%\">20/25/30/35/40%</number> Lauftempo</speed>.<br><br>Erzielst du einen Kill gegen einen gegnerischen Champion, wird die Abklingzeit dieser Fähigkeit zurückgesetzt.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Dauer",
+                    "text": "1/1.15/1.3/1.45/1.6"
+                },
+                {
+                    "name": "Lauftempo",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DashBonusSpeed": [
+                    350
+                ],
+                "InvisDuration": [
+                    1,
+                    1.15,
+                    1.3,
+                    1.45,
+                    1.6
+                ],
+                "JumpDistance": [
+                    300
+                ],
+                "MoveSpeedBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WallCheatDistance": [
+                    450
+                ]
+            },
+            "castTime": 0,
+            "displayRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AuroraE",
+            "name": "Geisterstunde",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorae.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Aurora vereint die beiden Welten und entfesselt eine Welle aus Geisterenergie, die Gegnern Schaden zufügt und sie verlangsamt, bevor Aurora zurück in Sicherheit hüpft.",
+            "description": "Aurora vereint die beiden Welten kurzzeitig und entfesselt eine Welle aus Geistmagie, die Gegnern im Bereich 80/120/160/200/240 (+70% AP) magischen Schaden zufügt und sie um 80% verlangsamt. Die Verlangsamung fällt im Verlauf von 1 Sekunden ab.\nAurora hüpft nach dem Wirken ein kleines Stück nach hinten.",
+            "markup": "Aurora vereint die beiden Welten kurzzeitig und entfesselt eine Welle aus Geistmagie, die Gegnern im Bereich <magicDamage><number of=\"DamageCalc\">80/120/160/200/240 (+70% AP)</number> magischen Schaden</magicDamage> zufügt und sie um <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">80%</number> <status>verlangsamt</status>. Die Verlangsamung fällt im Verlauf von <number of=\"SlowDuration\">1</number> Sekunden ab.<br><br>Aurora hüpft nach dem Wirken ein kleines Stück nach hinten.<br>",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "AoELength": [
+                    825
+                ],
+                "AoEWidth": [
+                    175
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "SelfKnockBackDistance": [
+                    250
+                ],
+                "SlowDecay": [
+                    0.85
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160/200/240 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AuroraR",
+            "name": "Zwischen den Welten",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorar.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Aurora springt in eine beliebige Richtung und entfesselt eine Schockwelle, die getroffenen Gegnern Schaden zufügt und sie verlangsamt. Anschließend erzeugt sie einen Bereich, in dem Gegner verlangsamt werden, und der es Aurora ermöglicht, sich von einer Seite zur anderen zu teleportieren.",
+            "description": "Aurora springt in eine Richtung. Aurora vereint bei der Landung beide Welten und setzt eine Welle aus Geistenergie frei, die 175/275/375 (+70% AP) magischen Schaden verursacht und getroffene Gegner 2 Sekunden lang um 30% verlangsamt.\nDie Überlagerung der Welten bleibt 3/3.5/4 Sekunden lang aktiv, wodurch Aurora 3/3.5/4 Sekunden lang Weltenhopser erhält und sie von einem Rand des Bereichs zum anderen springen kann.\nGegner, die den Bereich verlassen oder betreten wollen, werden 1.5/1.75/2 Sekunden lang um 50% verlangsamt.\nAurora kann diese Fähigkeit reaktivieren, um ihren Effekt frühzeitig zu beenden.",
+            "markup": "Aurora springt in eine Richtung. Aurora vereint bei der Landung beide Welten und setzt eine Welle aus Geistenergie frei, die <magicDamage><number of=\"DamageCalc\">175/275/375 (+70% AP)</number> magischen Schaden</magicDamage> verursacht und getroffene Gegner 2 Sekunden lang um <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> <status>verlangsamt</status>.<br><br>Die Überlagerung der Welten bleibt <number of=\"AreaDuration\">3/3.5/4</number> Sekunden lang aktiv, wodurch Aurora <number of=\"AreaDuration\">3/3.5/4</number> Sekunden lang <keywordMajor>Weltenhopser</keywordMajor> erhält und sie von einem Rand des Bereichs zum anderen springen kann.<br><br>Gegner, die den Bereich verlassen oder betreten wollen, werden <number of=\"StunDuration\">1.5/1.75/2</number> Sekunden lang um <number of=\"ExitSlowPercent\" times=\"-100\" unit=\"%\">50%</number> <status>verlangsamt</status>.<br><br>Aurora kann diese Fähigkeit <recast>reaktivieren</recast>, um ihren Effekt frühzeitig zu beenden.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "175/275/375"
+                },
+                {
+                    "name": "Dauer",
+                    "text": "3/3.5/4"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    700
+                ],
+                "AreaDuration": [
+                    3,
+                    3.5,
+                    4
+                ],
+                "BaseDamage": [
+                    175,
+                    275,
+                    375
+                ],
+                "ExitBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "ExitSlowPercent": [
+                    -0.5
+                ],
+                "JumpMaxDistance": [
+                    250
+                ],
+                "JumpMinDistance": [
+                    25
+                ],
+                "MSMultiplier": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "175/275/375 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                275,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AuroraRMissile",
+                    "speed": 700,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Burst",
+        "Tarnung"
+    ],
+    "since": "14.14",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01304
+        }
+    ],
+    "attack": {
+        "castTime": 0.3002021,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AuroraBasicAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AuroraCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AuroraBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

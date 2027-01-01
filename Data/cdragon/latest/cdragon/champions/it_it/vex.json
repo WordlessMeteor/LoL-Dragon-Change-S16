@@ -1,0 +1,1050 @@
+{
+    "id": 711,
+    "alias": "Vex",
+    "name": "Vex",
+    "title": "l'Ombramante",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/711.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 23,
+        "armorPerLevel": 4.45,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 490,
+        "manaPerLevel": 32,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VexP",
+            "name": "Noia e Dolore",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_passive.png",
+            "ranks": 1,
+            "range": [
+                1600
+            ],
+            "summary": "Vex viene periodicamente potenziata, permettendo alla sua abilità successiva di impaurire i nemici e di interrompere gli scatti. Ogni volta che un nemico vicino scatta, Vex applica un marchio che può essere consumato per infliggere danni bonus, riducendo anche la ricarica del suo stato potenziato.",
+            "description": "Ogni 25/22/19/16 (Livello 1/6/11/16) secondi Vex è affetta da Noia, che permette alla sua successiva abilità base di abbattere e impaurire i nemici per 0.75/1/1.25/1.5 (Livello 1/6/9/13) secondi.\nQuando un nemico vicino scatta o si teletrasporta, Vex lo marchia con Dolore per 6 secondi. Il prossimo attacco di Vex contro un nemico pieno di Dolore infligge 40–150 (Livello 1–18) (+25% potere magico) danni magici aggiuntivi e riduce del 25% il tempo di ricarica di quest'abilità.",
+            "details": "I bersagli non campioni subiscono 40/45/50/55/60% (Livello 1/6/9/13/16) danni e rimborsano il 10% del tempo di ricarica di quest'abilità.\nLa velocità di movimento dei nemici impauriti da quest'abilità diminuisce all'aumentare della distanza da Vex.",
+            "markup": "Ogni <number of=\"DoomCD\">25/22/19/16 (Livello 1/6/11/16)</number> secondi Vex è affetta da Noia, che permette alla sua successiva abilità base di <status>abbattere</status> e <status>impaurire</status> i nemici per <number of=\"FearDuration\">0.75/1/1.25/1.5 (Livello 1/6/9/13)</number> secondi.<br><br>Quando un nemico vicino scatta o si teletrasporta, Vex lo marchia con <keywordMajor>Dolore</keywordMajor> per <number of=\"GloomDuration\">6</number> secondi. Il prossimo attacco di Vex contro un nemico pieno di <keywordMajor>Dolore</keywordMajor> infligge <magicDamage><number of=\"GloomProcCalc\">40–150 (Livello 1–18) (+25% potere magico)</number> danni magici</magicDamage> aggiuntivi e riduce del <number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number> il tempo di ricarica di quest'abilità.",
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "DashListenerRange": [
+                    1600
+                ],
+                "DashLockoutTime": [
+                    0.5
+                ],
+                "EFearedMinionSpeed": [
+                    5
+                ],
+                "FearSlowPercentMax": [
+                    0.99
+                ],
+                "FearSlowPercentMin": [
+                    0.6
+                ],
+                "FearedMinionSpeed": [
+                    25
+                ],
+                "GloomCDChamp": [
+                    0.25
+                ],
+                "GloomCDNonChamp": [
+                    0.1
+                ],
+                "GloomDuration": [
+                    6
+                ],
+                "MaxDoomCD": [
+                    15
+                ],
+                "RangeOfMaxFearSlow": [
+                    800
+                ],
+                "RangeOfMinFearSlow": [
+                    250
+                ]
+            },
+            "formulas": {
+                "DoomCD": {
+                    "text": "25/22/19/16 (Livello 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                22,
+                                22,
+                                22,
+                                22,
+                                22,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                16,
+                                16,
+                                16
+                            ]
+                        }
+                    ]
+                },
+                "FearDuration": {
+                    "text": "0.75/1/1.25/1.5 (Livello 1/6/9/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "GloomMinionMod": {
+                    "text": "40/45/50/55/60% (Livello 1/6/9/13/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "GloomProcCalc": {
+                    "text": "40–150 (Livello 1–18) (+25% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                46.4706,
+                                52.9412,
+                                59.4118,
+                                65.8824,
+                                72.3529,
+                                78.8235,
+                                85.2941,
+                                91.7647,
+                                98.2353,
+                                104.706,
+                                111.176,
+                                117.647,
+                                124.118,
+                                130.588,
+                                137.059,
+                                143.529,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% potere magico",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{c21c264c}": {
+                    "text": "25000",
+                    "parts": [
+                        {
+                            "values": [
+                                25000
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "GloomProcCalc": {
+                            "text": "40–150 (Livello 1–18) (+40% potere magico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        46.4706,
+                                        52.9412,
+                                        59.4118,
+                                        65.8824,
+                                        72.3529,
+                                        78.8235,
+                                        85.2941,
+                                        91.7647,
+                                        98.2353,
+                                        104.706,
+                                        111.176,
+                                        117.647,
+                                        124.118,
+                                        130.588,
+                                        137.059,
+                                        143.529,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ogni 25/22/19/16 (Livello 1/6/11/16) secondi Vex è affetta da Noia, che permette alla sua successiva abilità base di abbattere e impaurire i nemici per 0.75/1/1.25/1.5 (Livello 1/6/9/13) secondi.\nQuando un nemico vicino scatta o si teletrasporta, Vex lo marchia con Dolore per 6 secondi. Il prossimo attacco di Vex contro un nemico pieno di Dolore infligge 40–150 (Livello 1–18) (+40% potere magico) danni magici aggiuntivi e riduce del 25% il tempo di ricarica di quest'abilità.",
+                    "markup": "Ogni <number of=\"DoomCD\">25/22/19/16 (Livello 1/6/11/16)</number> secondi Vex è affetta da Noia, che permette alla sua successiva abilità base di <status>abbattere</status> e <status>impaurire</status> i nemici per <number of=\"FearDuration\">0.75/1/1.25/1.5 (Livello 1/6/9/13)</number> secondi.<br><br>Quando un nemico vicino scatta o si teletrasporta, Vex lo marchia con <keywordMajor>Dolore</keywordMajor> per <number of=\"GloomDuration\">6</number> secondi. Il prossimo attacco di Vex contro un nemico pieno di <keywordMajor>Dolore</keywordMajor> infligge <magicDamage><number of=\"GloomProcCalc\">40–150 (Livello 1–18) (+40% potere magico)</number> danni magici</magicDamage> aggiuntivi e riduce del <number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number> il tempo di ricarica di quest'abilità."
+                }
+            },
+            "castRange": [
+                1600
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VexQ",
+            "name": "Spettropulsar",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_q01.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Lancia un proiettile che infligge danni e accelera durante il volo.",
+            "description": "Vex lancia un'onda di nebbia che infligge 70/115/160/205/250 (+70% potere magico) danni magici. Dopo un ritardo, l'onda diventa più piccola e veloce.\nConsuma Dolore sui nemici colpiti.",
+            "markup": "Vex lancia un'onda di nebbia che infligge <magicDamage><number of=\"QDamageCalc\">70/115/160/205/250 (+70% potere magico)</number> danni magici</magicDamage>. Dopo un ritardo, l'onda diventa più piccola e veloce.<br><br>Consuma <keywordMajor>Dolore</keywordMajor> sui nemici colpiti.",
+            "levelUp": [
+                {
+                    "name": "Costo in Mana",
+                    "text": "45/50/55/60/65"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Danni",
+                    "text": "70/115/160/205/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/115/160/205/250 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{7b4a4737}": {
+                    "text": "77/126.5/176/225.5/275 (+55% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                77,
+                                126.5,
+                                176,
+                                225.5,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% potere magico",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseDamage": [
+                            90,
+                            135,
+                            180,
+                            225,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "QDamageCalc": {
+                            "text": "90/135/180/225/270 (+70% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        135,
+                                        180,
+                                        225,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% potere magico",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "{7b4a4737}": {
+                            "text": "99/148.5/198/247.5/297 (+55% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        99,
+                                        148.5,
+                                        198,
+                                        247.5,
+                                        297
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% potere magico",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vex lancia un'onda di nebbia che infligge 90/135/180/225/270 (+70% potere magico) danni magici. Dopo un ritardo, l'onda diventa più piccola e veloce.\nConsuma Dolore sui nemici colpiti.",
+                    "markup": "Vex lancia un'onda di nebbia che infligge <magicDamage><number of=\"QDamageCalc\">90/135/180/225/270 (+70% potere magico)</number> danni magici</magicDamage>. Dopo un ritardo, l'onda diventa più piccola e veloce.<br><br>Consuma <keywordMajor>Dolore</keywordMajor> sui nemici colpiti."
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "VexQ",
+                    "speed": 600,
+                    "width": 180,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VexW",
+            "name": "Spazio personale",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_w01.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Ottiene uno scudo e danneggia i nemici vicini.",
+            "description": "Vex ottiene uno 50/75/100/125/150 (+75% potere magico) scudo per 2.5 secondi ed emette un'onda d'urto che infligge 80/120/160/200/240 (+30% potere magico) danni magici.\nConsuma Dolore sui nemici colpiti.",
+            "markup": "Vex ottiene uno <shield><number of=\"ShieldCalc\">50/75/100/125/150 (+75% potere magico)</number> scudo</shield> per <number of=\"ShieldDuration\">2.5</number> secondi ed emette un'onda d'urto che infligge <magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+30% potere magico)</number> danni magici</magicDamage>.<br><br>Consuma <keywordMajor>Dolore</keywordMajor> sui nemici colpiti.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Quantità scudo",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "AOERadius": [
+                    475
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAOERadiusVsDashes": [
+                    75
+                ],
+                "DamageAPRatio": [
+                    0.3
+                ],
+                "ShieldAmount": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/75/100/125/150 (+75% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% potere magico",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "WDamageCalc": {
+                    "text": "80/120/160/200/240 (+30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "WDamageCalc": {
+                            "text": "80/120/160/200/240 (+50% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% potere magico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vex ottiene uno 50/75/100/125/150 (+75% potere magico) scudo per 2.5 secondi ed emette un'onda d'urto che infligge 80/120/160/200/240 (+50% potere magico) danni magici.\nConsuma Dolore sui nemici colpiti.",
+                    "markup": "Vex ottiene uno <shield><number of=\"ShieldCalc\">50/75/100/125/150 (+75% potere magico)</number> scudo</shield> per <number of=\"ShieldDuration\">2.5</number> secondi ed emette un'onda d'urto che infligge <magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+50% potere magico)</number> danni magici</magicDamage>.<br><br>Consuma <keywordMajor>Dolore</keywordMajor> sui nemici colpiti."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VexE",
+            "name": "Nero potere",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_e01.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Evoca una zona di rallentamento che infligge danni e applica Dolore ai nemici.",
+            "description": "Vex ordina all'Ombra di volare verso una posizione, aumentando di dimensioni mentre si muove. Al suo arrivo infligge 50/70/90/110/130 (+40/45/50/55/60% potere magico) danni magici e rallenta di un 30/35/40/45/50% per 2 secondi.\nL'uccisione di un nemico con questa abilità riduce di un 10% la ricarica di Dolore e Noia.\nApplica Dolore ai nemici colpiti.",
+            "details": "L'uccisione di un campione rimborsa invece un 25% della ricarica di Dolore e Noia.\nI nemici impauriti da questa abilità si allontanano dal centro invece di allontanarsi da Vex.",
+            "markup": "Vex ordina all'Ombra di volare verso una posizione, aumentando di dimensioni mentre si muove. Al suo arrivo infligge <magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% potere magico)</number> danni magici</magicDamage> e <status>rallenta</status> di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> per <number of=\"SlowDuration\">2</number> secondi.<br><br>L'uccisione di un nemico con questa abilità riduce di un <number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number> la ricarica di <keywordMajor>Dolore e Noia</keywordMajor>.<br><br>Applica <keywordMajor>Dolore</keywordMajor> ai nemici colpiti.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Rapporto potere magico totale",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "GloomCDChampTooltip": [
+                    0.25
+                ],
+                "GloomCDNonChampTooltip": [
+                    0.1
+                ],
+                "MaxRadius": [
+                    300
+                ],
+                "RadiusGrowthRate": [
+                    13
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StartingRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "50/70/90/110/130 (+40/45/50/55/60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40/45/50/55/60% potere magico",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ]
+                    },
+                    "description": "Vex ordina all'Ombra di volare verso una posizione, aumentando di dimensioni mentre si muove. Al suo arrivo infligge 50/70/90/110/130 (+40/45/50/55/60% potere magico) danni magici e rallenta di un 40/45/50/55/60% per 2 secondi.\nL'uccisione di un nemico con questa abilità riduce di un 10% la ricarica di Dolore e Noia.\nApplica Dolore ai nemici colpiti.",
+                    "markup": "Vex ordina all'Ombra di volare verso una posizione, aumentando di dimensioni mentre si muove. Al suo arrivo infligge <magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% potere magico)</number> danni magici</magicDamage> e <status>rallenta</status> di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> per <number of=\"SlowDuration\">2</number> secondi.<br><br>L'uccisione di un nemico con questa abilità riduce di un <number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number> la ricarica di <keywordMajor>Dolore e Noia</keywordMajor>.<br><br>Applica <keywordMajor>Dolore</keywordMajor> ai nemici colpiti."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexE",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VexR",
+            "name": "Cucitura d'Ombra",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_r01.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Spara un proiettile che marchia un campione nemico. Rilancia per scattare verso di lui e infliggere danni.",
+            "description": "Ombra si spinge in avanti, infliggendo 75/125/175 (+20% potere magico) danni magici e marchiando per 4 secondi il primo campione nemico colpito.\nRilancio: scatta verso il campione marchiato, infliggendo 150/250/350 (+50% potere magico) danni magici quando arriva.\nSe il campione marchiato muore entro 8 secondi dopo aver subito danni da quest'abilità, il tempo di ricarica viene azzerato temporaneamente.",
+            "markup": "Ombra si spinge in avanti, infliggendo <magicDamage><number of=\"RDamageCalc\">75/125/175 (+20% potere magico)</number> danni magici</magicDamage> e marchiando per 4 secondi il primo campione nemico colpito.<br><br><recast>Rilancio</recast>: scatta verso il campione marchiato, infliggendo <magicDamage><number of=\"RecastDamageCalc\">150/250/350 (+50% potere magico)</number> danni magici</magicDamage> quando arriva.<br><br>Se il campione marchiato muore entro <number of=\"TakedownWindow\">8</number> secondi dopo aver subito danni da quest'abilità, il tempo di ricarica viene azzerato temporaneamente.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "Danni",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Danni rilancio",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Gittata",
+                    "text": "2000/2500/3000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "R2Duration": [
+                    4
+                ],
+                "RecastDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ResetWindow": [
+                    12
+                ],
+                "TakedownWindow": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RDamageCalc": {
+                    "text": "75/125/175 (+20% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamageCalc": {
+                    "text": "150/250/350 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexR",
+                    "speed": 1600,
+                    "width": 130,
+                    "castRange": [
+                        2000,
+                        2500,
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Raffica",
+        "Effetti di controllo"
+    ],
+    "since": "11.19",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01349
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VexBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VexCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VexBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

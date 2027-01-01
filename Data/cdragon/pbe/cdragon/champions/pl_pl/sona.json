@@ -1,0 +1,1103 @@
+{
+    "id": 37,
+    "alias": "Sona",
+    "name": "Sona",
+    "title": "Wirtuozka Strun",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/37.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 91,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SonaPassive",
+            "name": "Akord Potęgi",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_passive_charged.png",
+            "ranks": 1,
+            "summary": "Accelerando: Sona na stałe zyskuje przyspieszenie podstawowych umiejętności za ich poprawne używanie, aż do osiągnięcia limitu. Gdy to nastąpi, kolejne udane użycia będą skracać czas odnowienia jej superumiejętności.\nAkord Potęgi: Co kilka rzuconych zaklęć kolejny atak Sony zada dodatkowe obrażenia magiczne oraz wywoła specjalny efekt, w zależności od tego, której podstawowej umiejętności użyła jako ostatniej.",
+            "description": "Accelerando: Sona otrzymuje ładunki Accelerando dzięki poprawnemu używaniu swoich podstawowych umiejętności. Bohaterka na stałe otrzymuje +0.5 jedn. przyspieszenia podstawowych umiejętności za każdy ładunek, osiągając maks. 60 jedn. Po osiągnięciu 60 jedn., nie będzie już zdobywać więcej ładunków, ale czas odnowienia jej superumiejętności zostanie skrócony o 1.5 sek.\nAkord Potęgi: Po użyciu następującej liczby podstawowych umiejętności: 3 kolejny atak Sony zada dodatkowo 20–240 (Poziom 1–18) (+20% mocy umiejętności) pkt. obrażeń magicznych oraz będzie w stanie wywołać specjalny efekt, w zależności od tego, jakiej podstawowej umiejętności Sona użyła jako ostatniej.\n• Hymn Odwagi: Atak zadaje 30–360 (Poziom 1–18) (+30% mocy umiejętności) pkt. obrażeń magicznych.\n• Aria Wytrwałości: Cel zadaje o 25% (+4% / 100 mocy umiejętności) mniej obrażeń przez 3 sek.\n• Pieśń Prędkości: Cel zostaje spowolniony o 50% (+4% / 100 mocy umiejętności) na 2 sek.",
+            "markup": "<passive>Accelerando</passive>: Sona otrzymuje ładunki Accelerando dzięki poprawnemu używaniu swoich podstawowych umiejętności. Bohaterka na stałe otrzymuje +<number of=\"AccelerandoAHPerStack\">0.5</number> jedn. przyspieszenia podstawowych umiejętności za każdy ładunek, osiągając maks.  <number of=\"AccelerandoCap\">60</number> jedn. Po osiągnięciu  <number of=\"AccelerandoCap\">60</number> jedn., nie będzie już zdobywać więcej ładunków, ale czas odnowienia jej <keywordMajor>superumiejętności</keywordMajor> zostanie skrócony o <number of=\"AccelerandoUltCDR\">1.5</number> sek.<br><br><passive>Akord Potęgi</passive>: Po użyciu następującej liczby podstawowych umiejętności: <number of=\"PowerChordPassiveCountMax\">3</number> kolejny atak Sony zada dodatkowo <magicDamage><number of=\"PowerChordDamage\">20–240 (Poziom 1–18) (+20% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> oraz będzie w stanie wywołać specjalny efekt, w zależności od tego, jakiej podstawowej umiejętności Sona użyła jako ostatniej.<br><li><spellName>Hymn Odwagi:</spellName> Atak zadaje <magicDamage><number of=\"SonaQ:TotalStaccatoDamage\">30–360 (Poziom 1–18) (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<li><spellName>Aria Wytrwałości:</spellName> Cel zadaje o <number of=\"SonaW:TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 mocy umiejętności)</number> mniej obrażeń przez <number of=\"SonaW:DiminuendoDuration\">3</number> sek.<li><spellName>Pieśń Prędkości:</spellName> Cel zostaje <status>spowolniony</status> o <number of=\"SonaE:TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 mocy umiejętności)</number> na <number of=\"SonaE:TempoDuration\">2</number> sek.",
+            "values": {
+                "AccelerandoAHPerStack": [
+                    0.5
+                ],
+                "AccelerandoCap": [
+                    60
+                ],
+                "AccelerandoUltCDR": [
+                    1.5
+                ],
+                "PowerChordPassiveCountMax": [
+                    3
+                ],
+                "TempoDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AccelerandoAHCurrent": {
+                    "text": "0.5 za ładunek",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5 za ładunek",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PowerChordDamage": {
+                    "text": "20–240 (Poziom 1–18) (+20% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                105,
+                                120,
+                                135,
+                                150,
+                                165,
+                                180,
+                                195,
+                                210,
+                                225,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SonaE:TempoDuration": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SonaE:TotalTempoMoveSpeedSlow": {
+                    "text": "50% (+4% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 mocy umiejętności",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "SonaQ:TotalStaccatoDamage": {
+                    "text": "30–360 (Poziom 1–18) (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90,
+                                105,
+                                120,
+                                135,
+                                157.5,
+                                180,
+                                202.5,
+                                225,
+                                247.5,
+                                270,
+                                292.5,
+                                315,
+                                337.5,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SonaW:DiminuendoDuration": {
+                    "text": "3",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "SonaW:TotalDiminuendoWeakenPercent": {
+                    "text": "25% (+4% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 mocy umiejętności",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AccelerandoCap": [
+                            30
+                        ],
+                        "AccelerandoUltCDR": [
+                            1
+                        ]
+                    },
+                    "description": "Accelerando: Sona otrzymuje ładunki Accelerando dzięki poprawnemu używaniu swoich podstawowych umiejętności. Bohaterka na stałe otrzymuje +0.5 jedn. przyspieszenia podstawowych umiejętności za każdy ładunek, osiągając maks. 30 jedn. Po osiągnięciu 30 jedn., nie będzie już zdobywać więcej ładunków, ale czas odnowienia jej superumiejętności zostanie skrócony o 1 sek.\nAkord Potęgi: Po użyciu następującej liczby podstawowych umiejętności: 3 kolejny atak Sony zada dodatkowo 20–240 (Poziom 1–18) (+20% mocy umiejętności) pkt. obrażeń magicznych oraz będzie w stanie wywołać specjalny efekt, w zależności od tego, jakiej podstawowej umiejętności Sona użyła jako ostatniej.\n• Hymn Odwagi: Atak zadaje 30–360 (Poziom 1–18) (+30% mocy umiejętności) pkt. obrażeń magicznych.\n• Aria Wytrwałości: Cel zadaje o 25% (+4% / 100 mocy umiejętności) mniej obrażeń przez 3 sek.\n• Pieśń Prędkości: Cel zostaje spowolniony o 50% (+4% / 100 mocy umiejętności) na 2 sek.",
+                    "markup": "<passive>Accelerando</passive>: Sona otrzymuje ładunki Accelerando dzięki poprawnemu używaniu swoich podstawowych umiejętności. Bohaterka na stałe otrzymuje +<number of=\"AccelerandoAHPerStack\">0.5</number> jedn. przyspieszenia podstawowych umiejętności za każdy ładunek, osiągając maks.  <number of=\"AccelerandoCap\">30</number> jedn. Po osiągnięciu  <number of=\"AccelerandoCap\">30</number> jedn., nie będzie już zdobywać więcej ładunków, ale czas odnowienia jej <keywordMajor>superumiejętności</keywordMajor> zostanie skrócony o <number of=\"AccelerandoUltCDR\">1</number> sek.<br><br><passive>Akord Potęgi</passive>: Po użyciu następującej liczby podstawowych umiejętności: <number of=\"PowerChordPassiveCountMax\">3</number> kolejny atak Sony zada dodatkowo <magicDamage><number of=\"PowerChordDamage\">20–240 (Poziom 1–18) (+20% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> oraz będzie w stanie wywołać specjalny efekt, w zależności od tego, jakiej podstawowej umiejętności Sona użyła jako ostatniej.<br><li><spellName>Hymn Odwagi:</spellName> Atak zadaje <magicDamage><number of=\"SonaQ:TotalStaccatoDamage\">30–360 (Poziom 1–18) (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<li><spellName>Aria Wytrwałości:</spellName> Cel zadaje o <number of=\"SonaW:TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 mocy umiejętności)</number> mniej obrażeń przez <number of=\"SonaW:DiminuendoDuration\">3</number> sek.<li><spellName>Pieśń Prędkości:</spellName> Cel zostaje <status>spowolniony</status> o <number of=\"SonaE:TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 mocy umiejętności)</number> na <number of=\"SonaE:TempoDuration\">2</number> sek."
+                },
+                "KIWI": {
+                    "values": {
+                        "AccelerandoCap": [
+                            30
+                        ],
+                        "AccelerandoUltCDR": [
+                            1
+                        ]
+                    },
+                    "description": "Accelerando: Sona otrzymuje ładunki Accelerando dzięki poprawnemu używaniu swoich podstawowych umiejętności. Bohaterka na stałe otrzymuje +0.5 jedn. przyspieszenia podstawowych umiejętności za każdy ładunek, osiągając maks. 30 jedn. Po osiągnięciu 30 jedn., nie będzie już zdobywać więcej ładunków, ale czas odnowienia jej superumiejętności zostanie skrócony o 1 sek.\nAkord Potęgi: Po użyciu następującej liczby podstawowych umiejętności: 3 kolejny atak Sony zada dodatkowo 20–240 (Poziom 1–18) (+20% mocy umiejętności) pkt. obrażeń magicznych oraz będzie w stanie wywołać specjalny efekt, w zależności od tego, jakiej podstawowej umiejętności Sona użyła jako ostatniej.\n• Hymn Odwagi: Atak zadaje 30–360 (Poziom 1–18) (+30% mocy umiejętności) pkt. obrażeń magicznych.\n• Aria Wytrwałości: Cel zadaje o 25% (+4% / 100 mocy umiejętności) mniej obrażeń przez 3 sek.\n• Pieśń Prędkości: Cel zostaje spowolniony o 50% (+4% / 100 mocy umiejętności) na 2 sek.",
+                    "markup": "<passive>Accelerando</passive>: Sona otrzymuje ładunki Accelerando dzięki poprawnemu używaniu swoich podstawowych umiejętności. Bohaterka na stałe otrzymuje +<number of=\"AccelerandoAHPerStack\">0.5</number> jedn. przyspieszenia podstawowych umiejętności za każdy ładunek, osiągając maks.  <number of=\"AccelerandoCap\">30</number> jedn. Po osiągnięciu  <number of=\"AccelerandoCap\">30</number> jedn., nie będzie już zdobywać więcej ładunków, ale czas odnowienia jej <keywordMajor>superumiejętności</keywordMajor> zostanie skrócony o <number of=\"AccelerandoUltCDR\">1</number> sek.<br><br><passive>Akord Potęgi</passive>: Po użyciu następującej liczby podstawowych umiejętności: <number of=\"PowerChordPassiveCountMax\">3</number> kolejny atak Sony zada dodatkowo <magicDamage><number of=\"PowerChordDamage\">20–240 (Poziom 1–18) (+20% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> oraz będzie w stanie wywołać specjalny efekt, w zależności od tego, jakiej podstawowej umiejętności Sona użyła jako ostatniej.<br><li><spellName>Hymn Odwagi:</spellName> Atak zadaje <magicDamage><number of=\"SonaQ:TotalStaccatoDamage\">30–360 (Poziom 1–18) (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<li><spellName>Aria Wytrwałości:</spellName> Cel zadaje o <number of=\"SonaW:TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 mocy umiejętności)</number> mniej obrażeń przez <number of=\"SonaW:DiminuendoDuration\">3</number> sek.<li><spellName>Pieśń Prędkości:</spellName> Cel zostaje <status>spowolniony</status> o <number of=\"SonaE:TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 mocy umiejętności)</number> na <number of=\"SonaE:TempoDuration\">2</number> sek."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SonaPMissile",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SonaPMissile2",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SonaPMissile3",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SonaPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SonaQ",
+            "name": "Hymn Odwagi",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Sona gra Hymn Odwagi, wysyłając fale dźwiękowe, które zadają obrażenia magiczne dwóm najbliższym wrogom (priorytetowo traktuje bohaterów i potwory). Sona otrzymuje tymczasową aurę, która daje sojusznikom przebywającym w strefie wokół niej dodatkowe obrażenia przy ich następnym ataku.",
+            "description": "Sona zadaje 50/85/120/155/190 (+40% mocy umiejętności) pkt. obrażeń magicznych dwóm najbliższym wrogom (priorytetowo traktując bohaterów). Następnie zaczyna grać nową melodię. Otrzymujesz ładunek Accelerando za każdego bohatera, któremu zadasz obrażenia za pomocą tej umiejętności.\nMelodia: Sona na 3 sek. zyskuje aurę, która daje sojuszniczym bohaterom premię w wysokości 10/15/20/25/30 (+10% mocy umiejętności) pkt. obrażeń magicznych do ich kolejnego ataku wykonanego w ciągu 5 sek.\nAkord Potęgi — Staccato: Dodatkowe obrażenia Akordu Potęgi (w sumie 30–360 (Poziom 1–18) (+30% mocy umiejętności) pkt. obrażeń magicznych).",
+            "markup": "Sona zadaje <magicDamage><number of=\"TotalDamage\">50/85/120/155/190 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> dwóm najbliższym wrogom (priorytetowo traktując bohaterów). Następnie zaczyna grać nową <keywordMajor>melodię</keywordMajor>. Otrzymujesz ładunek <keywordMajor>Accelerando</keywordMajor> za każdego bohatera, któremu zadasz obrażenia za pomocą tej umiejętności.<br><br><keywordMajor>Melodia:</keywordMajor> Sona na <number of=\"AuraDuration\">3</number> sek. zyskuje aurę, która daje sojuszniczym bohaterom premię w wysokości <magicDamage><number of=\"TotalOnHitDamage\">10/15/20/25/30 (+10% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>  do ich kolejnego ataku wykonanego w ciągu <number of=\"OnHitDuration\">5</number> sek.<br><br><keywordMajor>Akord Potęgi — Staccato:</keywordMajor> Dodatkowe obrażenia Akordu Potęgi (w sumie <magicDamage><number of=\"TotalStaccatoDamage\">30–360 (Poziom 1–18) (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Obrażenia (użycie)",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "Obrażenia (melodia)",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AuraDuration": [
+                    3
+                ],
+                "AuraRange": [
+                    400
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "BaseGlobalCD": [
+                    0.5
+                ],
+                "BaseOnHitDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "EnemiesToHit": [
+                    2
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitProcs": [
+                    1
+                ],
+                "OnHitRatio": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalOnHitDamage": {
+                    "text": "10/15/20/25/30 (+10% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalStaccatoDamage": {
+                    "text": "30–360 (Poziom 1–18) (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90,
+                                105,
+                                120,
+                                135,
+                                157.5,
+                                180,
+                                202.5,
+                                225,
+                                247.5,
+                                270,
+                                292.5,
+                                315,
+                                337.5,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SonaQMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "SonaQPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SonaW",
+            "name": "Aria Wytrwałości",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Sona gra Arię Wytrwałości, wysyłając osłaniające melodie, które leczą Sonę i najbliższego rannego sojusznika. Sona otrzymuje tymczasową aurę, która daje sojusznikom przebywającym w strefie wokół niej tymczasową tarczę.",
+            "description": "Użycie: Sona przywraca 30/45/60/75/90 (+30% mocy umiejętności) pkt. zdrowia sobie i pobliskiemu sojuszniczemu bohaterowi (priorytetowo traktując bohaterów o najniższym poziomie zdrowia). Następnie zaczyna grać nową melodię.\nMelodia: Sona na 3 sek. zyskuje aurę, która zapewnia sojuszniczym bohaterom 25/45/65/85/105 (+25% mocy umiejętności) pkt. tarczy na 1.5 sek.\nZyskujesz ładunek Accelerando za każdym razem, gdy uleczysz rannego sojusznika lub za pomocą tarczy ochronisz sojusznika przed co najmniej 25/45/65/85/105 pkt. obrażeń.\nAkord Potęgi — Diminuendo: Akord Potęgi zmniejsza również obrażenia fizyczne i magiczne zadawane przez cel o 25% (+4% / 100 mocy umiejętności) na 3 sek.",
+            "markup": "<spellPassive>Użycie:</spellPassive> Sona przywraca <healing><number of=\"TotalHeal\">30/45/60/75/90 (+30% mocy umiejętności)</number> pkt. zdrowia</healing> sobie i pobliskiemu sojuszniczemu bohaterowi (priorytetowo traktując bohaterów o najniższym poziomie zdrowia). Następnie zaczyna grać nową <keywordMajor>melodię</keywordMajor>.<br><br><keywordMajor>Melodia:</keywordMajor> Sona na <number of=\"AuraDuration\">3</number> sek. zyskuje aurę, która zapewnia sojuszniczym bohaterom <shield><number of=\"TotalShield\">25/45/65/85/105 (+25% mocy umiejętności)</number> pkt. tarczy</shield> na <number of=\"ShieldDuration\">1.5</number> sek.<br><br>Zyskujesz ładunek <keywordMajor>Accelerando</keywordMajor> za każdym razem, gdy uleczysz rannego sojusznika lub za pomocą tarczy ochronisz sojusznika przed co najmniej <number of=\"AccelerandoShieldBreakpoint\">25/45/65/85/105</number> pkt. obrażeń.<br><br><keywordMajor>Akord Potęgi — Diminuendo:</keywordMajor> Akord Potęgi zmniejsza również obrażenia fizyczne i magiczne zadawane przez cel o <number of=\"TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 mocy umiejętności)</number> na <number of=\"DiminuendoDuration\">3</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Leczenie (użycie)",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Tarcza (melodia)",
+                    "text": "25/45/65/85/105"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "AccelerandoShieldBreakpoint": [
+                    25,
+                    45,
+                    65,
+                    85,
+                    105
+                ],
+                "AuraDuration": [
+                    3
+                ],
+                "AuraRange": [
+                    400
+                ],
+                "BaseGlobalCD": [
+                    0.5
+                ],
+                "BaseHeal": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BaseShield": [
+                    25,
+                    45,
+                    65,
+                    85,
+                    105
+                ],
+                "DiminuendoDuration": [
+                    3
+                ],
+                "HealRange": [
+                    1000
+                ],
+                "HealRatio": [
+                    0.3
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDiminuendoWeakenPercent": {
+                    "text": "25% (+4% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 mocy umiejętności",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "30/45/60/75/90 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/45/65/85/105 (+25% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                45,
+                                65,
+                                85,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% mocy umiejętności",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseShield": [
+                            65,
+                            75,
+                            85,
+                            95,
+                            105
+                        ],
+                        "HealRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "30/45/60/75/90 (+20% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        45,
+                                        60,
+                                        75,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% mocy umiejętności",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalShield": {
+                            "text": "65/75/85/95/105 (+25% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        75,
+                                        85,
+                                        95,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% mocy umiejętności",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Użycie: Sona przywraca 30/45/60/75/90 (+20% mocy umiejętności) pkt. zdrowia sobie i pobliskiemu sojuszniczemu bohaterowi (priorytetowo traktując bohaterów o najniższym poziomie zdrowia). Następnie zaczyna grać nową melodię.\nMelodia: Sona na 3 sek. zyskuje aurę, która zapewnia sojuszniczym bohaterom 65/75/85/95/105 (+25% mocy umiejętności) pkt. tarczy na 1.5 sek.\nZyskujesz ładunek Accelerando za każdym razem, gdy uleczysz rannego sojusznika lub za pomocą tarczy ochronisz sojusznika przed co najmniej 25/45/65/85/105 pkt. obrażeń.\nAkord Potęgi — Diminuendo: Akord Potęgi zmniejsza również obrażenia fizyczne i magiczne zadawane przez cel o 25% (+4% / 100 mocy umiejętności) na 3 sek.",
+                    "markup": "<spellPassive>Użycie:</spellPassive> Sona przywraca <healing><number of=\"TotalHeal\">30/45/60/75/90 (+20% mocy umiejętności)</number> pkt. zdrowia</healing> sobie i pobliskiemu sojuszniczemu bohaterowi (priorytetowo traktując bohaterów o najniższym poziomie zdrowia). Następnie zaczyna grać nową <keywordMajor>melodię</keywordMajor>.<br><br><keywordMajor>Melodia:</keywordMajor> Sona na <number of=\"AuraDuration\">3</number> sek. zyskuje aurę, która zapewnia sojuszniczym bohaterom <shield><number of=\"TotalShield\">65/75/85/95/105 (+25% mocy umiejętności)</number> pkt. tarczy</shield> na <number of=\"ShieldDuration\">1.5</number> sek.<br><br>Zyskujesz ładunek <keywordMajor>Accelerando</keywordMajor> za każdym razem, gdy uleczysz rannego sojusznika lub za pomocą tarczy ochronisz sojusznika przed co najmniej <number of=\"AccelerandoShieldBreakpoint\">25/45/65/85/105</number> pkt. obrażeń.<br><br><keywordMajor>Akord Potęgi — Diminuendo:</keywordMajor> Akord Potęgi zmniejsza również obrażenia fizyczne i magiczne zadawane przez cel o <number of=\"TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 mocy umiejętności)</number> na <number of=\"DiminuendoDuration\">3</number> sek."
+                },
+                "CHERRY": {
+                    "values": {
+                        "HealRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "30/45/60/75/90 (+20% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        45,
+                                        60,
+                                        75,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% mocy umiejętności",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Użycie: Sona przywraca 30/45/60/75/90 (+20% mocy umiejętności) pkt. zdrowia sobie i pobliskiemu sojuszniczemu bohaterowi (priorytetowo traktując bohaterów o najniższym poziomie zdrowia). Następnie zaczyna grać nową melodię.\nMelodia: Sona na 3 sek. zyskuje aurę, która zapewnia sojuszniczym bohaterom 25/45/65/85/105 (+25% mocy umiejętności) pkt. tarczy na 1.5 sek.\nZyskujesz ładunek Accelerando za każdym razem, gdy uleczysz rannego sojusznika lub za pomocą tarczy ochronisz sojusznika przed co najmniej 25/45/65/85/105 pkt. obrażeń.\nAkord Potęgi — Diminuendo: Akord Potęgi zmniejsza również obrażenia fizyczne i magiczne zadawane przez cel o 25% (+4% / 100 mocy umiejętności) na 3 sek.",
+                    "markup": "<spellPassive>Użycie:</spellPassive> Sona przywraca <healing><number of=\"TotalHeal\">30/45/60/75/90 (+20% mocy umiejętności)</number> pkt. zdrowia</healing> sobie i pobliskiemu sojuszniczemu bohaterowi (priorytetowo traktując bohaterów o najniższym poziomie zdrowia). Następnie zaczyna grać nową <keywordMajor>melodię</keywordMajor>.<br><br><keywordMajor>Melodia:</keywordMajor> Sona na <number of=\"AuraDuration\">3</number> sek. zyskuje aurę, która zapewnia sojuszniczym bohaterom <shield><number of=\"TotalShield\">25/45/65/85/105 (+25% mocy umiejętności)</number> pkt. tarczy</shield> na <number of=\"ShieldDuration\">1.5</number> sek.<br><br>Zyskujesz ładunek <keywordMajor>Accelerando</keywordMajor> za każdym razem, gdy uleczysz rannego sojusznika lub za pomocą tarczy ochronisz sojusznika przed co najmniej <number of=\"AccelerandoShieldBreakpoint\">25/45/65/85/105</number> pkt. obrażeń.<br><br><keywordMajor>Akord Potęgi — Diminuendo:</keywordMajor> Akord Potęgi zmniejsza również obrażenia fizyczne i magiczne zadawane przez cel o <number of=\"TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 mocy umiejętności)</number> na <number of=\"DiminuendoDuration\">3</number> sek."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SonaWMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "SonaWPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SonaE",
+            "name": "Pieśń Prędkości",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                430
+            ],
+            "summary": "Sona gra Pieśń Prędkości, zapewniając pobliskim sojusznikom dodatkową prędkość ruchu. Sona zyskuje tymczasową aurę, która daje sojuszniczym bohaterom przebywającym w strefie wokół niej dodatkową prędkość ruchu.",
+            "description": "Użycie: Sona zaczyna grać nową melodię i otrzymuje 20% (+2% / 100 mocy umiejętności) prędkości ruchu na 3 sek. Czas trwania efektu może zostać wydłużony do 7 sek., jeśli bohaterka nie otrzyma obrażeń.\nMelodia: Sona na 3 sek. zyskuje aurę, która zapewnia sojuszniczym bohaterom 10/12/14/16/18% (+2% / 100 mocy umiejętności) prędkości ruchu na 3 sek.\nAkord Potęgi — Tempo: Akord Potęgi na 2 sek. spowalnia cel o 50% (+4% / 100 mocy umiejętności).",
+            "markup": "<spellPassive>Użycie:</spellPassive> Sona zaczyna grać nową <keywordMajor>melodię</keywordMajor> i otrzymuje <speed><number of=\"TotalSelfMovementSpeed\" times=\"100\" unit=\"%\">20% (+2% / 100 mocy umiejętności)</number> prędkości ruchu</speed> na <number of=\"SelfMovementSpeedDurationMin\">3</number> sek. Czas trwania efektu może zostać wydłużony do <number of=\"SelfMovementSpeedDurationMax\">7</number> sek., jeśli bohaterka nie otrzyma obrażeń. <br><br><keywordMajor>Melodia:</keywordMajor> Sona na <number of=\"AuraDuration\">3</number> sek. zyskuje aurę, która zapewnia sojuszniczym bohaterom <speed><number of=\"TotalAllyMovementSpeed\" times=\"100\" unit=\"%\">10/12/14/16/18% (+2% / 100 mocy umiejętności)</number> prędkości ruchu</speed> na <number of=\"AllyMovementSpeedDuration\">3</number> sek.<br><br><keywordMajor>Akord Potęgi — Tempo:</keywordMajor> Akord Potęgi na <number of=\"TempoDuration\">2</number> sek. <status>spowalnia</status> cel o <number of=\"TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 mocy umiejętności)</number>.",
+            "levelUp": [
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "AllyBaseMovementSpeed": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "AllyMovementSpeedDuration": [
+                    3
+                ],
+                "AuraDuration": [
+                    3
+                ],
+                "AuraRange": [
+                    400
+                ],
+                "BaseGlobalCD": [
+                    0.5
+                ],
+                "SelfBaseMovementSpeed": [
+                    0.2
+                ],
+                "SelfMovementSpeedDurationMax": [
+                    7
+                ],
+                "SelfMovementSpeedDurationMin": [
+                    3
+                ],
+                "TempoDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalAllyMovementSpeed": {
+                    "text": "10/12/14/16/18% (+2% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.12,
+                                0.14,
+                                0.16,
+                                0.18
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 mocy umiejętności",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSelfMovementSpeed": {
+                    "text": "20% (+2% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 mocy umiejętności",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalTempoMoveSpeedSlow": {
+                    "text": "50% (+4% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 mocy umiejętności",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SonaEPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                430
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SonaR",
+            "name": "Crescendo",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Sona gra swoje arcydzieło, ogłuszając wrogich bohaterów, zmuszając ich do tańca i zadając im obrażenia magiczne.",
+            "description": "Sona gra hipnotyzującą melodię, która na 1.5 sek. ogłusza wroga i zadaje mu 150/250/350 (+50% mocy umiejętności) pkt. obrażeń magicznych.",
+            "details": "Wrogowie, którzy potrafią tańczyć, zaczną wywijać niczym na parkiecie w trakcie działania ogłuszenia.",
+            "markup": "Sona gra hipnotyzującą melodię, która na <number of=\"StunDuration\">1.5</number> sek. <status>ogłusza</status> wroga i zadaje mu <magicDamage><number of=\"TotalDamage\">150/250/350 (+50% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SonaR",
+                    "speed": 2400,
+                    "width": 140,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Ochrona sojusznika",
+        "Kontrola tłumu"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01615
+        }
+    ],
+    "attack": {
+        "castTime": 0.26680326,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "SonaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "SonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

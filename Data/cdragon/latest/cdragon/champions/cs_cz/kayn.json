@@ -1,0 +1,1181 @@
+{
+    "id": 141,
+    "alias": "Kayn",
+    "name": "Kayn",
+    "title": "Vraždící stín",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/141.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 103,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaynPassive",
+            "name": "Kosa darkinů",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_passive_primary.png",
+            "ranks": 1,
+            "summary": "Kayn třímá prastarou zbraň a s Rhaastem, darkinem přebývajícím v jejím nitru, bojuje o to, kdo si koho podmaní. Buď zvítězí darkin, nebo Kayn ovládne Rhaasta a stane se stínovým zabijákem.\nDarkin: Vyléčíš se ve výši části poškození, které způsobíš šampionům svými kouzly.\nStínový zabiják: Během několika prvních sekund boje s nepřátelskými šampiony jim způsobuješ bonusové poškození.",
+            "description": "Stínový zabiják Kayn zápasí s darkinem Rhaastem o kontrolu nad tělem. Jeden zvítězí, ten druhý zemře.\nZpůsobování poškození šampionům bojujícím na dálku nabíjí stínového zabijáka, způsobování poškození kontaktním šampionům nabíjí darkina. Jakmile Kayn dosáhne plného nabití, může se na fontáně trvale přeměnit.\nStínový zabiják: Po dobu 3 sek. od vstupu do boje způsobují Kaynovy útoky a schopnosti dodatečné magické poškození ve výši 20–40% (Úroveň 1–18) způsobeného poškození. Tento efekt se spustí, jen pokud byl Kayn alespoň 8 sek. mimo boj nebo použil Temného návštěvníka.\nDarkin: Kayn se léčí ve výši 25% (+0.5% / 100 bonusového zdraví) fyzického poškození způsobeného šampionům.",
+            "details": "4 min. po dosažení plného nabití některé z podob se může Kayn přeměnit do libovolné z nich, tedy i do té, kterou nemá plně nabitou. Při získávání nabití v jen částečně zaplněné podobě se ukazatel času zkracuje o 5 sekund.\nPo přeměně získá Kayn efekt Domobrana.",
+            "markup": "<keywordMajor>Stínový zabiják</keywordMajor> Kayn zápasí s <keywordMajor>darkinem</keywordMajor> Rhaastem o kontrolu nad tělem. Jeden zvítězí, ten druhý zemře.<br><br>Způsobování poškození šampionům bojujícím na dálku nabíjí <keywordMajor>stínového zabijáka</keywordMajor>, způsobování poškození kontaktním šampionům nabíjí <keywordMajor>darkina</keywordMajor>. Jakmile Kayn dosáhne plného nabití, může se na fontáně trvale přeměnit.<br><br><keywordMajor>Stínový zabiják:</keywordMajor> Po dobu <number of=\"PAmpDurationAss\">3</number> sek. od vstupu do boje způsobují Kaynovy útoky a schopnosti dodatečné <magicDamage>magické poškození ve výši <number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">20–40% (Úroveň 1–18)</number> způsobeného poškození</magicDamage>. Tento efekt se spustí, jen pokud byl Kayn alespoň <number of=\"PAmpCooldownAss\">8</number> sek. mimo boj nebo použil <spellName>Temného návštěvníka</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> Kayn se léčí ve výši <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 bonusového zdraví)</number> fyzického poškození způsobeného šampionům.",
+            "values": {
+                "BonusHealRatio": [
+                    5e-05
+                ],
+                "KaynAssMaxValue": [
+                    0.4
+                ],
+                "KaynAssMinValue": [
+                    0.2
+                ],
+                "PAmpCooldownAss": [
+                    8
+                ],
+                "PAmpDurationAss": [
+                    3
+                ],
+                "PAmpPercentBaseAss": [
+                    18.823
+                ],
+                "PAmpPercentPerLvlAss": [
+                    1.1777
+                ],
+                "PassiveSecondFormDelayTooltip": [
+                    4
+                ],
+                "SlayerHealing": [
+                    0.25
+                ],
+                "TransformationVariable": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "KaynAssBonusDamage": {
+                    "text": "20–40% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.211765,
+                                0.223529,
+                                0.235294,
+                                0.247059,
+                                0.258824,
+                                0.270588,
+                                0.282353,
+                                0.294118,
+                                0.305882,
+                                0.317647,
+                                0.329412,
+                                0.341176,
+                                0.352941,
+                                0.364706,
+                                0.376471,
+                                0.388235,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "KaynSlayerHealing": {
+                    "text": "25% (+0.5% / 100 bonusového zdraví)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 bonusového zdraví",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Úroveň 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Stínový zabiják Kayn zápasí s darkinem Rhaastem o kontrolu nad tělem. Jeden zvítězí, ten druhý zemře.\nZpůsobování poškození šampionům bojujícím na dálku nabíjí stínového zabijáka, způsobování poškození kontaktním šampionům nabíjí darkina. Jakmile Kayn dosáhne plného nabití, může se na fontáně trvale přeměnit.\nStínový zabiják: Po dobu 4 sek. od vstupu do boje způsobují Kaynovy útoky a schopnosti dodatečné magické poškození ve výši 35–55% (Úroveň 1–18) způsobeného poškození. Tento efekt se spustí, jen pokud byl Kayn alespoň 4 sek. mimo boj nebo použil Temného návštěvníka.\nDarkin: Kayn se léčí ve výši 25% (+0.5% / 100 bonusového zdraví) fyzického poškození způsobeného šampionům.",
+                    "markup": "<keywordMajor>Stínový zabiják</keywordMajor> Kayn zápasí s <keywordMajor>darkinem</keywordMajor> Rhaastem o kontrolu nad tělem. Jeden zvítězí, ten druhý zemře.<br><br>Způsobování poškození šampionům bojujícím na dálku nabíjí <keywordMajor>stínového zabijáka</keywordMajor>, způsobování poškození kontaktním šampionům nabíjí <keywordMajor>darkina</keywordMajor>. Jakmile Kayn dosáhne plného nabití, může se na fontáně trvale přeměnit.<br><br><keywordMajor>Stínový zabiják:</keywordMajor> Po dobu <number of=\"PAmpDurationAss\">4</number> sek. od vstupu do boje způsobují Kaynovy útoky a schopnosti dodatečné <magicDamage>magické poškození ve výši <number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Úroveň 1–18)</number> způsobeného poškození</magicDamage>. Tento efekt se spustí, jen pokud byl Kayn alespoň <number of=\"PAmpCooldownAss\">4</number> sek. mimo boj nebo použil <spellName>Temného návštěvníka</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> Kayn se léčí ve výši <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 bonusového zdraví)</number> fyzického poškození způsobeného šampionům."
+                },
+                "CHERRY": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PAmpPercentBaseAss": [
+                            28.2353
+                        ],
+                        "SlayerHealing": [
+                            0.15
+                        ],
+                        "TransformationVariable": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Úroveň 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "KaynSlayerHealing": {
+                            "text": "15% (+0.5% / 100 bonusového zdraví)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.5% / 100 bonusového zdraví",
+                                    "values": [
+                                        5e-05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Stínový zabiják Kayn zápasí s darkinem Rhaastem o kontrolu nad tělem. Jeden zvítězí, ten druhý zemře.\nZpůsobování poškození šampionům bojujícím na dálku nabíjí stínového zabijáka, způsobování poškození kontaktním šampionům nabíjí darkina. Jakmile Kayn dosáhne plného nabití, může se na fontáně trvale přeměnit.\nStínový zabiják: Po dobu 4 sek. od vstupu do boje způsobují Kaynovy útoky a schopnosti dodatečné magické poškození ve výši 35–55% (Úroveň 1–18) způsobeného poškození. Tento efekt se spustí, jen pokud byl Kayn alespoň 4 sek. mimo boj nebo použil Temného návštěvníka.\nDarkin: Kayn se léčí ve výši 15% (+0.5% / 100 bonusového zdraví) fyzického poškození způsobeného šampionům.",
+                    "markup": "<keywordMajor>Stínový zabiják</keywordMajor> Kayn zápasí s <keywordMajor>darkinem</keywordMajor> Rhaastem o kontrolu nad tělem. Jeden zvítězí, ten druhý zemře.<br><br>Způsobování poškození šampionům bojujícím na dálku nabíjí <keywordMajor>stínového zabijáka</keywordMajor>, způsobování poškození kontaktním šampionům nabíjí <keywordMajor>darkina</keywordMajor>. Jakmile Kayn dosáhne plného nabití, může se na fontáně trvale přeměnit.<br><br><keywordMajor>Stínový zabiják:</keywordMajor> Po dobu <number of=\"PAmpDurationAss\">4</number> sek. od vstupu do boje způsobují Kaynovy útoky a schopnosti dodatečné <magicDamage>magické poškození ve výši <number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Úroveň 1–18)</number> způsobeného poškození</magicDamage>. Tento efekt se spustí, jen pokud byl Kayn alespoň <number of=\"PAmpCooldownAss\">4</number> sek. mimo boj nebo použil <spellName>Temného návštěvníka</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> Kayn se léčí ve výši <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">15% (+0.5% / 100 bonusového zdraví)</number> fyzického poškození způsobeného šampionům."
+                },
+                "KIWI": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Úroveň 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Stínový zabiják Kayn zápasí s darkinem Rhaastem o kontrolu nad tělem. Jeden zvítězí, ten druhý zemře.\nZpůsobování poškození šampionům bojujícím na dálku nabíjí stínového zabijáka, způsobování poškození kontaktním šampionům nabíjí darkina. Jakmile Kayn dosáhne plného nabití, může se na fontáně trvale přeměnit.\nStínový zabiják: Po dobu 4 sek. od vstupu do boje způsobují Kaynovy útoky a schopnosti dodatečné magické poškození ve výši 35–55% (Úroveň 1–18) způsobeného poškození. Tento efekt se spustí, jen pokud byl Kayn alespoň 4 sek. mimo boj nebo použil Temného návštěvníka.\nDarkin: Kayn se léčí ve výši 25% (+0.5% / 100 bonusového zdraví) fyzického poškození způsobeného šampionům.",
+                    "markup": "<keywordMajor>Stínový zabiják</keywordMajor> Kayn zápasí s <keywordMajor>darkinem</keywordMajor> Rhaastem o kontrolu nad tělem. Jeden zvítězí, ten druhý zemře.<br><br>Způsobování poškození šampionům bojujícím na dálku nabíjí <keywordMajor>stínového zabijáka</keywordMajor>, způsobování poškození kontaktním šampionům nabíjí <keywordMajor>darkina</keywordMajor>. Jakmile Kayn dosáhne plného nabití, může se na fontáně trvale přeměnit.<br><br><keywordMajor>Stínový zabiják:</keywordMajor> Po dobu <number of=\"PAmpDurationAss\">4</number> sek. od vstupu do boje způsobují Kaynovy útoky a schopnosti dodatečné <magicDamage>magické poškození ve výši <number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Úroveň 1–18)</number> způsobeného poškození</magicDamage>. Tento efekt se spustí, jen pokud byl Kayn alespoň <number of=\"PAmpCooldownAss\">4</number> sek. mimo boj nebo použil <spellName>Temného návštěvníka</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> Kayn se léčí ve výši <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 bonusového zdraví)</number> fyzického poškození způsobeného šampionům."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KaynQ",
+            "name": "Vražedné seknutí",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_q_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Kayn se vrhne kupředu a sekne. V obou případech způsobí poškození.",
+            "description": "Kayn sprintem popoběhne a roztočenou kosou způsobí 75/105/135/165/195 (+85% bonusového ÚP) bodů fyzického poškození nepřátelům, kterými projde, a poté způsobí totéž poškození ještě jednou okolním protivníkům.\nDarkin: Místo uvedené hodnoty způsobí fyzické poškození ve výši 65% ÚP bodů plus 6% (+3.5% / 100 bonusového ÚP) maximálního zdraví.",
+            "details": "Poskokům a příšerám v džungli způsobuje schopnost dodatečných 40 bodů fyzického poškození (max.: 200/250/300/350/400).",
+            "markup": "Kayn sprintem popoběhne a roztočenou kosou způsobí <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> nepřátelům, kterými projde, a poté způsobí totéž poškození ještě jednou okolním protivníkům.<br><br><keywordMajor>Darkin:</keywordMajor> Místo uvedené hodnoty způsobí <physicalDamage>fyzické poškození ve výši <number of=\"DarkinFlatDamage\">65% ÚP</number> bodů plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 bonusového ÚP)</number> maximálního zdraví</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Základní poškození",
+                    "text": "75/105/135/165/195"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    75,
+                    105,
+                    135,
+                    165,
+                    195
+                ],
+                "BonusADRatio": [
+                    0.85
+                ],
+                "FlatBonusDmgToMonsters": [
+                    40
+                ],
+                "MaxDmgToMonsters": [
+                    200,
+                    250,
+                    300,
+                    350,
+                    400
+                ],
+                "SlayTADRatio": [
+                    0.65
+                ],
+                "SlayerBaseMaxHPDamage": [
+                    6
+                ],
+                "SlayerMaxHPPer100BAD": [
+                    3.5
+                ],
+                "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                    0.035
+                ]
+            },
+            "formulas": {
+                "DarkinFlatDamage": {
+                    "text": "65% ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "65% ÚP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "DarkinPercentDamage": {
+                    "text": "6% (+3.5% / 100 bonusového ÚP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 bonusového ÚP",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/105/135/165/195 (+85% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% bonusového ÚP",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% bonusového ÚP",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn sprintem popoběhne a roztočenou kosou způsobí 75/105/135/165/195 (+95% bonusového ÚP) bodů fyzického poškození nepřátelům, kterými projde, a poté způsobí totéž poškození ještě jednou okolním protivníkům.\nDarkin: Místo uvedené hodnoty způsobí fyzické poškození ve výši 65% ÚP bodů plus 6% (+3.5% / 100 bonusového ÚP) maximálního zdraví.",
+                    "markup": "Kayn sprintem popoběhne a roztočenou kosou způsobí <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> nepřátelům, kterými projde, a poté způsobí totéž poškození ještě jednou okolním protivníkům.<br><br><keywordMajor>Darkin:</keywordMajor> Místo uvedené hodnoty způsobí <physicalDamage>fyzické poškození ve výši <number of=\"DarkinFlatDamage\">65% ÚP</number> bodů plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 bonusového ÚP)</number> maximálního zdraví</physicalDamage>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "SlayerBaseMaxHPDamage": [
+                            3
+                        ],
+                        "SlayerMaxHPPer100BAD": [
+                            1.5
+                        ],
+                        "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "DarkinPercentDamage": {
+                            "text": "3% (+1.5% / 100 bonusového ÚP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 bonusového ÚP",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn sprintem popoběhne a roztočenou kosou způsobí 75/105/135/165/195 (+85% bonusového ÚP) bodů fyzického poškození nepřátelům, kterými projde, a poté způsobí totéž poškození ještě jednou okolním protivníkům.\nDarkin: Místo uvedené hodnoty způsobí fyzické poškození ve výši 65% ÚP bodů plus 3% (+1.5% / 100 bonusového ÚP) maximálního zdraví.",
+                    "markup": "Kayn sprintem popoběhne a roztočenou kosou způsobí <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> nepřátelům, kterými projde, a poté způsobí totéž poškození ještě jednou okolním protivníkům.<br><br><keywordMajor>Darkin:</keywordMajor> Místo uvedené hodnoty způsobí <physicalDamage>fyzické poškození ve výši <number of=\"DarkinFlatDamage\">65% ÚP</number> bodů plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">3% (+1.5% / 100 bonusového ÚP)</number> maximálního zdraví</physicalDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% bonusového ÚP",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn sprintem popoběhne a roztočenou kosou způsobí 75/105/135/165/195 (+95% bonusového ÚP) bodů fyzického poškození nepřátelům, kterými projde, a poté způsobí totéž poškození ještě jednou okolním protivníkům.\nDarkin: Místo uvedené hodnoty způsobí fyzické poškození ve výši 65% ÚP bodů plus 6% (+3.5% / 100 bonusového ÚP) maximálního zdraví.",
+                    "markup": "Kayn sprintem popoběhne a roztočenou kosou způsobí <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> nepřátelům, kterými projde, a poté způsobí totéž poškození ještě jednou okolním protivníkům.<br><br><keywordMajor>Darkin:</keywordMajor> Místo uvedené hodnoty způsobí <physicalDamage>fyzické poškození ve výši <number of=\"DarkinFlatDamage\">65% ÚP</number> bodů plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 bonusového ÚP)</number> maximálního zdraví</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaynW",
+            "name": "Pokosit",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_w_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Kayn způsobí poškození nepřátelům v řadě a zpomalí je.",
+            "description": "Kayn máchne svou kosou vzhůru, zasaženým nepřátelům tak způsobí 85/130/175/220/265 (+110% bonusového ÚP) bodů fyzického poškození a zpomalí je o 90%, tento postih během 1.5 sek. postupně odeznívá.\nStínový zabiják: Kayn se může během používání této schopnosti pohybovat a její dosah je delší.\nDarkin: Zasažení nepřátelé jsou navíc na 1 sek. vyhozeni do vzduchu.",
+            "markup": "Kayn máchne svou kosou vzhůru, zasaženým nepřátelům tak způsobí <physicalDamage><number of=\"TotalDamage\">85/130/175/220/265 (+110% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a <status>zpomalí</status> je o 90%, tento postih během 1.5 sek. postupně odeznívá.<br><br><keywordMajor>Stínový zabiják:</keywordMajor> Kayn se může během používání této schopnosti pohybovat a její dosah je delší.<br><br><keywordMajor>Darkin:</keywordMajor> Zasažení nepřátelé jsou navíc na 1 sek. <status>vyhozeni do vzduchu</status>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "85/130/175/220/265"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AssRange": [
+                    900
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    220,
+                    265
+                ],
+                "BoxWidth": [
+                    160
+                ],
+                "KnockupDuration": [
+                    1
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowIntensity": [
+                    -0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/220/265 (+110% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                220,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% bonusového ÚP",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.55,
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaynE",
+            "name": "Do stínů",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_e_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                19,
+                17,
+                15,
+                13
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "summary": "Kayn může procházet terénními překážkami.",
+            "description": "Kayn na 7/7.5/8/8.5/9 sek. získá 40% k rychlosti pohybu, obdrží efekt Duch a může procházet terénními překážkami. Při prvním vstupu do terénu si obnoví 90/100/110/120/130 (+45% bonusového ÚP) zdraví.\nPokud bude znehybněn nebo stráví nepřetržitě 1.5 sek. mimo terén, působení této schopnosti se předčasně ukončí.\nStínový zabiják: Získá 70% k rychlosti pohybu, bude imunním vůči zpomalení a přebíjecí doba se zkrátí na 10 sek.",
+            "details": "Jednotky s efektem Duch mohou procházet ostatními jednotkami.\nMaximální trvání během boje s nepřátelskými šampiony je 1.5 sek.",
+            "markup": "Kayn na 7/7.5/8/8.5/9 sek. získá <speed>40% k rychlosti pohybu</speed>, obdrží efekt Duch a může procházet terénními překážkami. Při prvním vstupu do terénu si obnoví <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% bonusového ÚP)</number> zdraví</healing>.<br><br>Pokud bude <status>znehybněn</status> nebo stráví nepřetržitě 1.5 sek. mimo terén, působení této schopnosti se předčasně ukončí.<br><br><keywordMajor>Stínový zabiják:</keywordMajor> Získá <speed>70% k rychlosti pohybu</speed>, bude imunním vůči <status>zpomalení</status> a přebíjecí doba se zkrátí na <number of=\"AssassinCDReduction\">10</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Trvání",
+                    "text": "7/7.5/8/8.5/9"
+                },
+                {
+                    "name": "Léčení",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "AssMS": [
+                    70
+                ],
+                "AssassinCDReduction": [
+                    10
+                ],
+                "HealAmount": [
+                    90,
+                    100,
+                    110,
+                    120,
+                    130
+                ],
+                "HealBADRatio": [
+                    0.45
+                ],
+                "LingerTime": [
+                    1.5
+                ],
+                "MS": [
+                    40
+                ],
+                "MaxInCombatTime": [
+                    1.5
+                ],
+                "WallWalkDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "WarningParticleRange": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/100/110/120/130 (+45% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% bonusového ÚP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn na 7/7.5/8/8.5/9 sek. získá 40% k rychlosti pohybu, obdrží efekt Duch a může procházet terénními překážkami. Při prvním vstupu do terénu si obnoví 90/100/110/120/130 (+45% bonusového ÚP) zdraví.\nPokud bude znehybněn nebo stráví nepřetržitě 1.5 sek. mimo terén, působení této schopnosti se předčasně ukončí.\nStínový zabiják: Získá 70% k rychlosti pohybu, bude imunním vůči zpomalení a přebíjecí doba se zkrátí na 7 sek.",
+                    "markup": "Kayn na 7/7.5/8/8.5/9 sek. získá <speed>40% k rychlosti pohybu</speed>, obdrží efekt Duch a může procházet terénními překážkami. Při prvním vstupu do terénu si obnoví <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% bonusového ÚP)</number> zdraví</healing>.<br><br>Pokud bude <status>znehybněn</status> nebo stráví nepřetržitě 1.5 sek. mimo terén, působení této schopnosti se předčasně ukončí.<br><br><keywordMajor>Stínový zabiják:</keywordMajor> Získá <speed>70% k rychlosti pohybu</speed>, bude imunním vůči <status>zpomalení</status> a přebíjecí doba se zkrátí na <number of=\"AssassinCDReduction\">7</number> sek."
+                },
+                "CHERRY": {
+                    "values": {
+                        "AssMS": [
+                            100
+                        ],
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn na 7/7.5/8/8.5/9 sek. získá 40% k rychlosti pohybu, obdrží efekt Duch a může procházet terénními překážkami. Při prvním vstupu do terénu si obnoví 90/100/110/120/130 (+45% bonusového ÚP) zdraví.\nPokud bude znehybněn nebo stráví nepřetržitě 1.5 sek. mimo terén, působení této schopnosti se předčasně ukončí.\nStínový zabiják: Získá 70% k rychlosti pohybu, bude imunním vůči zpomalení a přebíjecí doba se zkrátí na 7 sek.",
+                    "markup": "Kayn na 7/7.5/8/8.5/9 sek. získá <speed>40% k rychlosti pohybu</speed>, obdrží efekt Duch a může procházet terénními překážkami. Při prvním vstupu do terénu si obnoví <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% bonusového ÚP)</number> zdraví</healing>.<br><br>Pokud bude <status>znehybněn</status> nebo stráví nepřetržitě 1.5 sek. mimo terén, působení této schopnosti se předčasně ukončí.<br><br><keywordMajor>Stínový zabiják:</keywordMajor> Získá <speed>70% k rychlosti pohybu</speed>, bude imunním vůči <status>zpomalení</status> a přebíjecí doba se zkrátí na <number of=\"AssassinCDReduction\">7</number> sek."
+                },
+                "KIWI": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn na 7/7.5/8/8.5/9 sek. získá 40% k rychlosti pohybu, obdrží efekt Duch a může procházet terénními překážkami. Při prvním vstupu do terénu si obnoví 90/100/110/120/130 (+45% bonusového ÚP) zdraví.\nPokud bude znehybněn nebo stráví nepřetržitě 1.5 sek. mimo terén, působení této schopnosti se předčasně ukončí.\nStínový zabiják: Získá 70% k rychlosti pohybu, bude imunním vůči zpomalení a přebíjecí doba se zkrátí na 7 sek.",
+                    "markup": "Kayn na 7/7.5/8/8.5/9 sek. získá <speed>40% k rychlosti pohybu</speed>, obdrží efekt Duch a může procházet terénními překážkami. Při prvním vstupu do terénu si obnoví <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% bonusového ÚP)</number> zdraví</healing>.<br><br>Pokud bude <status>znehybněn</status> nebo stráví nepřetržitě 1.5 sek. mimo terén, působení této schopnosti se předčasně ukončí.<br><br><keywordMajor>Stínový zabiják:</keywordMajor> Získá <speed>70% k rychlosti pohybu</speed>, bude imunním vůči <status>zpomalení</status> a přebíjecí doba se zkrátí na <number of=\"AssassinCDReduction\">7</number> sek."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaynR",
+            "name": "Temný návštěvník",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r1_primary.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "recharge": [
+                12,
+                11,
+                10
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Kayn se ukryje v nepřítelově těle, a jakmile se z něj vyprostí, způsobí mu výrazné poškození.",
+            "description": "Pasivní efekt: Šampioni, kterým Kayn způsobí poškození, budou na 3,15 sek. označeni.\nKayn pronikne do těla označeného nepřítele a stane se nezaměřitelným. Po uplynutí 2.5 sek. nebo po opětovném seslání z něj Kayn prudce vyrazí a způsobí mu 150/250/350 (+150% bonusového ÚP) bodů fyzického poškození.\nStínový zabiják: Zvyšuje dosah této schopnosti, prodlužuje vzdálenost, na které se Kayn objeví po upuštění cíle, a obnoví při opuštění cíle přebíjecí dobu Kosy darkinů.\nDarkin: Namísto uvedené hodnoty způsobuje fyzické poškození ve výši 15% (+10% / 100 bonusového ÚP) maximálního zdraví a obnoví 11.25% (+7.5% / 100 bonusového ÚP) zdraví (75% poškození).",
+            "details": "Nezaměřitelné jednotky nemohou být ovlivněny nepřátelskými útoky či schopnostmi, které je nezasáhly již dříve.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Šampioni, kterým Kayn způsobí poškození, budou na 3,15 sek. označeni.<br><br>Kayn pronikne do těla označeného nepřítele a stane se nezaměřitelným. Po uplynutí <number of=\"InfestDuration\">2.5</number> sek. nebo po <recast>opětovném seslání</recast> z něj Kayn prudce vyrazí a způsobí mu <physicalDamage><number of=\"Damage\">150/250/350 (+150% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.<br><br><keywordMajor>Stínový zabiják:</keywordMajor> Zvyšuje dosah této schopnosti, prodlužuje vzdálenost, na které se Kayn objeví po upuštění cíle, a obnoví při opuštění cíle přebíjecí dobu <spellName>Kosy darkinů</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> Namísto uvedené hodnoty způsobuje <physicalDamage>fyzické poškození ve výši <number of=\"SlayerDamage\" times=\"100\" unit=\"%\">15% (+10% / 100 bonusového ÚP)</number> maximálního zdraví</physicalDamage> a obnoví <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">11.25% (+7.5% / 100 bonusového ÚP)</number> zdraví</healing> (<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">75%</number> poškození).",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AssCastRange": [
+                    750
+                ],
+                "AssassinCastRange": [
+                    750
+                ],
+                "AssassinJumpOutDistance": [
+                    500
+                ],
+                "BaseCastRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "InfestDuration": [
+                    2.5
+                ],
+                "JumpOutDistance": [
+                    300
+                ],
+                "MinimumInfestTime": [
+                    0.5
+                ],
+                "SlayerHealPercent": [
+                    0.75
+                ],
+                "SlayerMaxHPBaseDamage": [
+                    0.15
+                ],
+                "SlayerMaxHPDamagerPer100AD": [
+                    0.001
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+150% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bonusového ÚP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "HealValue": {
+                    "text": "11.25% (+7.5% / 100 bonusového ÚP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1125
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% / 100 bonusového ÚP",
+                            "values": [
+                                0.00075
+                            ]
+                        }
+                    ]
+                },
+                "SlayerDamage": {
+                    "text": "15% (+10% / 100 bonusového ÚP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% / 100 bonusového ÚP",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AssassinCastRange": [
+                            950
+                        ],
+                        "AssassinJumpOutDistance": [
+                            700
+                        ],
+                        "SlayerHealPercent": [
+                            0.5
+                        ],
+                        "SlayerMaxHPBaseDamage": [
+                            0.07
+                        ],
+                        "SlayerMaxHPDamagerPer100AD": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "HealValue": {
+                            "text": "3.5% (+2.5% / 100 bonusového ÚP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2.5% / 100 bonusového ÚP",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        },
+                        "SlayerDamage": {
+                            "text": "7% (+5% / 100 bonusového ÚP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% / 100 bonusového ÚP",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Šampioni, kterým Kayn způsobí poškození, budou na 3,15 sek. označeni.\nKayn pronikne do těla označeného nepřítele a stane se nezaměřitelným. Po uplynutí 2.5 sek. nebo po opětovném seslání z něj Kayn prudce vyrazí a způsobí mu 150/250/350 (+150% bonusového ÚP) bodů fyzického poškození.\nStínový zabiják: Zvyšuje dosah této schopnosti, prodlužuje vzdálenost, na které se Kayn objeví po upuštění cíle, a obnoví při opuštění cíle přebíjecí dobu Kosy darkinů.\nDarkin: Namísto uvedené hodnoty způsobuje fyzické poškození ve výši 7% (+5% / 100 bonusového ÚP) maximálního zdraví a obnoví 3.5% (+2.5% / 100 bonusového ÚP) zdraví (50% poškození).",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Šampioni, kterým Kayn způsobí poškození, budou na 3,15 sek. označeni.<br><br>Kayn pronikne do těla označeného nepřítele a stane se nezaměřitelným. Po uplynutí <number of=\"InfestDuration\">2.5</number> sek. nebo po <recast>opětovném seslání</recast> z něj Kayn prudce vyrazí a způsobí mu <physicalDamage><number of=\"Damage\">150/250/350 (+150% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.<br><br><keywordMajor>Stínový zabiják:</keywordMajor> Zvyšuje dosah této schopnosti, prodlužuje vzdálenost, na které se Kayn objeví po upuštění cíle, a obnoví při opuštění cíle přebíjecí dobu <spellName>Kosy darkinů</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> Namísto uvedené hodnoty způsobuje <physicalDamage>fyzické poškození ve výši <number of=\"SlayerDamage\" times=\"100\" unit=\"%\">7% (+5% / 100 bonusového ÚP)</number> maximálního zdraví</physicalDamage> a obnoví <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">3.5% (+2.5% / 100 bonusového ÚP)</number> zdraví</healing> (<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">50%</number> poškození)."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KaynRJumpOut",
+                    "name": "Temný návštěvník",
+                    "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r2_primary.png",
+                    "ranks": 3,
+                    "range": [
+                        500
+                    ],
+                    "description": "Předčasně ukončíš působení této schopnosti.",
+                    "castTime": 0,
+                    "channel": [
+                        2
+                    ],
+                    "castRange": [
+                        450
+                    ],
+                    "displayRange": [
+                        500
+                    ],
+                    "targeting": "clampedLocation",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilní",
+        "Výpady"
+    ],
+    "since": "7.14",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03243
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaynBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.495,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "KaynCritAttack",
+            "castTime": 0.28,
+            "totalTime": 1.8,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

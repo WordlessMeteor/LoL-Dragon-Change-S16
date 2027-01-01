@@ -1,0 +1,819 @@
+{
+    "id": 13,
+    "alias": "Ryze",
+    "name": "라이즈",
+    "title": "룬 마법사",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/13.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 124,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 300,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RyzePassive",
+            "name": "비전 연마",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_p.png",
+            "ranks": 1,
+            "range": [
+                625
+            ],
+            "description": "라이즈의 최대 마나량이 10% / 100 주문력 증가합니다. 스킬 사용 시 추가 마나에 비례하여 추가 피해를 입힙니다.",
+            "markup": "라이즈의 최대 마나량이 <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">10% / 100 주문력</number></scaleMana> 증가합니다. 스킬 사용 시 <scaleMana>추가 마나</scaleMana>에 비례하여 추가 피해를 입힙니다.",
+            "values": {
+                "APAmount": [
+                    100
+                ],
+                "PercentManaIncrease": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PassiveManaCalcTooltip": {
+                    "text": "10% 주문력",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{92bc0080}": {
+                    "text": "5% 주문력",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "5% 주문력",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentManaIncrease": [
+                            6.5
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveManaCalcTooltip": {
+                            "text": "6.5% 주문력",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "6.5% 주문력",
+                                    "values": [
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "라이즈의 최대 마나량이 6.5% / 100 주문력 증가합니다. 스킬 사용 시 추가 마나에 비례하여 추가 피해를 입힙니다.",
+                    "markup": "라이즈의 최대 마나량이 <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">6.5% / 100 주문력</number></scaleMana> 증가합니다. 스킬 사용 시 <scaleMana>추가 마나</scaleMana>에 비례하여 추가 피해를 입힙니다."
+                }
+            },
+            "castRange": [
+                625
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "RyzeQWrapper",
+            "name": "과부하",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                38,
+                36,
+                34,
+                32
+            ],
+            "costText": "40/38/36/34/32 마나",
+            "range": [
+                1000
+            ],
+            "summary": "기본 지속 효과로 라이즈가 다른 스킬을 사용하면 과부하의 재사용 대기시간이 초기화되고 룬 하나를 충전합니다. 룬이 2개 충전된 상태에서 과부하를 사용하면 이동 속도가 잠시 대폭 증가합니다.\n사용 시 라이즈가 순수한 에너지를 일직선으로 발사해 첫 번째 맞는 적에게 피해를 입힙니다. 대상에게 전이 표식이 있으면 과부하가 추가 피해를 입히고 전이 표식이 있는 주변 적에게 튕깁니다.",
+            "description": "기본 지속 효과: 룬 감옥과 주문 전이 사용 시 이 스킬의 재사용 대기시간이 초기화되고 4초 동안 룬이 충전됩니다. 룬은 최대 2개까지 충전됩니다.\n사용 시: 돌풍을 발사하여 처음으로 맞힌 적에게 75/95/115/135/155 (+60% 주문력) (+2% 추가 마나)의 마법 피해를 입힙니다. 대상에게 전이 표식이 있으면 과부하가 표식을 소모하여 40/70/100% 증가한 피해를 입히고 전이 표식이 있는 주변 적에게 튕깁니다.\n라이즈가 룬을 전부 방출합니다. 룬이 2개 충전되면 2초 동안 이동 속도가 30/35/40/45/50%상승합니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> <spellName>룬 감옥</spellName>과 <spellName>주문 전이</spellName> 사용 시 이 스킬의 재사용 대기시간이 초기화되고 <number of=\"RuneDuration\">4</number>초 동안 룬이 충전됩니다. 룬은 최대 <number of=\"MaximumRunes\">2</number>개까지 충전됩니다.<br><br><spellActive>사용 시:</spellActive> 돌풍을 발사하여 처음으로 맞힌 적에게 <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% 주문력) (+2% 추가 마나)</number>의 마법 피해</magicDamage>를 입힙니다. 대상에게 <keywordMajor>전이</keywordMajor> 표식이 있으면 과부하가 표식을 소모하여 <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">40/70/100%</number> 증가한 피해를 입히고 <keywordMajor>전이</keywordMajor> 표식이 있는 주변 적에게 튕깁니다.<br><br>라이즈가 룬을 전부 방출합니다. 룬이 <number of=\"MaximumRunes\">2</number>개 충전되면 <number of=\"MovementSpeedDuration\">2</number>초 동안 이동 속도가 <speed><number of=\"MovementSpeedAmount\" unit=\"%\">30/35/40/45/50%</number></speed>상승합니다.<br>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "40/38/36/34/32"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "DamageAmp": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "MaximumRunes": [
+                    2
+                ],
+                "MovementSpeedAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "RuneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "75/95/115/135/155 (+60% 주문력) (+2% 추가 마나)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% 추가 마나",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "RyzeR:OverloadDamageBonus": {
+                    "text": "40/70/100",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MovementSpeedAmount": [
+                            24,
+                            28,
+                            32,
+                            36,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RyzeR:OverloadDamageBonus": {
+                            "text": "30/50/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 룬 감옥과 주문 전이 사용 시 이 스킬의 재사용 대기시간이 초기화되고 4초 동안 룬이 충전됩니다. 룬은 최대 2개까지 충전됩니다.\n사용 시: 돌풍을 발사하여 처음으로 맞힌 적에게 75/95/115/135/155 (+60% 주문력) (+2% 추가 마나)의 마법 피해를 입힙니다. 대상에게 전이 표식이 있으면 과부하가 표식을 소모하여 30/50/70% 증가한 피해를 입히고 전이 표식이 있는 주변 적에게 튕깁니다.\n라이즈가 룬을 전부 방출합니다. 룬이 2개 충전되면 2초 동안 이동 속도가 24/28/32/36/40%상승합니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> <spellName>룬 감옥</spellName>과 <spellName>주문 전이</spellName> 사용 시 이 스킬의 재사용 대기시간이 초기화되고 <number of=\"RuneDuration\">4</number>초 동안 룬이 충전됩니다. 룬은 최대 <number of=\"MaximumRunes\">2</number>개까지 충전됩니다.<br><br><spellActive>사용 시:</spellActive> 돌풍을 발사하여 처음으로 맞힌 적에게 <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% 주문력) (+2% 추가 마나)</number>의 마법 피해</magicDamage>를 입힙니다. 대상에게 <keywordMajor>전이</keywordMajor> 표식이 있으면 과부하가 표식을 소모하여 <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">30/50/70%</number> 증가한 피해를 입히고 <keywordMajor>전이</keywordMajor> 표식이 있는 주변 적에게 튕깁니다.<br><br>라이즈가 룬을 전부 방출합니다. 룬이 <number of=\"MaximumRunes\">2</number>개 충전되면 <number of=\"MovementSpeedDuration\">2</number>초 동안 이동 속도가 <speed><number of=\"MovementSpeedAmount\" unit=\"%\">24/28/32/36/40%</number></speed>상승합니다.<br>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeQ",
+                    "speed": 1700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "RyzeQMissile",
+                    "speed": 1500,
+                    "width": 55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RyzeW",
+            "name": "룬 감옥",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_w.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 마나",
+            "range": [
+                615
+            ],
+            "summary": "라이즈가 대상을 룬 감옥에 가두고 피해를 입히며 이동 속도를 늦춥니다. 대상에게 전이 표식이 있으면 이동 속도를 늦추는 대신 속박합니다.",
+            "description": "60/90/120/150/180 (+70% 주문력) (+3% 추가 마나)의 마법 피해를 입히고 1.5초 동안 50% 둔화시킵니다. 전이 표식이 있는 대상에게는 표식을 소모하여 둔화시키는 대신 속박시킵니다.",
+            "markup": "<magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% 주문력) (+3% 추가 마나)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"CCDuration\">1.5</number>초 동안 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> <status>둔화</status>시킵니다. <keywordMajor>전이</keywordMajor> 표식이 있는 대상에게는 표식을 소모하여 <status>둔화</status>시키는 대신 <status>속박</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "WDamageCalc": {
+                    "text": "60/90/120/150/180 (+70% 주문력) (+3% 추가 마나)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "3% 추가 마나",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDuration": [
+                            1.25
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "description": "60/90/120/150/180 (+70% 주문력) (+3% 추가 마나)의 마법 피해를 입히고 1.25초 동안 40% 둔화시킵니다. 전이 표식이 있는 대상에게는 표식을 소모하여 둔화시키는 대신 속박시킵니다.",
+                    "markup": "<magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% 주문력) (+3% 추가 마나)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"CCDuration\">1.25</number>초 동안 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> <status>둔화</status>시킵니다. <keywordMajor>전이</keywordMajor> 표식이 있는 대상에게는 표식을 소모하여 <status>둔화</status>시키는 대신 <status>속박</status>시킵니다."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RyzeE",
+            "name": "주문 전이",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_e.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5,
+                3.25,
+                3,
+                2.75,
+                2.5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 마나",
+            "range": [
+                615
+            ],
+            "summary": "라이즈가 순수한 마법의 구체를 던져 적에게 피해를 입히고 주변 모든 적에게 표식을 남깁니다. 표식이 남은 적에게 라이즈가 스킬을 사용하면 추가 효과가 적용됩니다.",
+            "description": "라이즈가 구체를 던져 60/90/120/150/180 (+60% 주문력) (+2% 추가 마나)의 마법 피해를 입히고 대상과 주변 적에게 4초 동안 전이를 적용합니다. 전이 표식이 남아 있는 적들은 주변에 전이 표식을 퍼뜨립니다.",
+            "markup": "라이즈가 구체를 던져 <magicDamage><number of=\"EDamageCalc\">60/90/120/150/180 (+60% 주문력) (+2% 추가 마나)</number>의 마법 피해</magicDamage>를 입히고 대상과 주변 적에게 <number of=\"DebuffDuration\">4</number>초 동안 <keywordMajor>전이</keywordMajor>를 적용합니다. <keywordMajor>전이</keywordMajor> 표식이 남아 있는 적들은 주변에 <keywordMajor>전이</keywordMajor> 표식을 퍼뜨립니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "3.5/3.25/3/2.75/2.5"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BounceRadius": [
+                    350
+                ],
+                "BounceRadiusLargeUnit": [
+                    400
+                ],
+                "BounceRadiusQLargeUnit": [
+                    500
+                ],
+                "BounceRadiusQSmallUnit": [
+                    350
+                ],
+                "DamageAmp": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/90/120/150/180 (+60% 주문력) (+2% 추가 마나)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% 추가 마나",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RyzeE",
+                    "speed": 4000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "RyzeEMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RyzeR",
+            "name": "공간 왜곡",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                3000
+            ],
+            "summary": "기본 지속 효과로 과부하가 전이 표식이 있는 적에게 더 큰 피해를 입힙니다.\n사용 시 라이즈가 근처에 차원문을 생성합니다. 몇 초 후, 차원문 주변의 모든 아군이 대상 지점으로 순간이동 합니다.",
+            "description": "기본 지속 효과: 과부하 사용 시 전이 표식이 있는 적에게 40/70/100%의 추가 피해를 입힙니다.\n사용 시: 다른 위치로 이동하는 차원문을 엽니다. 2초 후, 차원문 근처의 모든 아군이 해당 위치로 순간이동합니다.",
+            "details": "이동 불가 상태나 스킬 사용 불가 상태가 되면 차원문이 취소됩니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> <spellName>과부하</spellName> 사용 시 <keywordMajor>전이</keywordMajor> 표식이 있는 적에게 <number of=\"OverloadDamageBonus\" unit=\"%\">40/70/100%</number>의 추가 피해를 입힙니다.<br><br><spellActive>사용 시:</spellActive> 다른 위치로 이동하는 차원문을 엽니다. <number of=\"ChargeTimeTooltip\">2</number>초 후, 차원문 근처의 모든 아군이 해당 위치로 순간이동합니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "180/160/140"
+                },
+                {
+                    "name": "과부하 피해량 증가",
+                    "text": "40/70/100%"
+                }
+            ],
+            "values": {
+                "AllyIndicatorBuffDuration": [
+                    0.75
+                ],
+                "ChargeTime": [
+                    2.1
+                ],
+                "ChargeTimeTooltip": [
+                    2
+                ],
+                "HealPercentMinionMod": [
+                    0.33
+                ],
+                "MinimumCastRange": [
+                    1000
+                ],
+                "OverloadDamageBonus": [
+                    40,
+                    70,
+                    100
+                ],
+                "OverloadHealPercent": [
+                    20,
+                    25,
+                    30
+                ],
+                "TeleportTime": [
+                    0.65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OverloadDamageBonus": [
+                            30,
+                            50,
+                            70
+                        ]
+                    },
+                    "description": "기본 지속 효과: 과부하 사용 시 전이 표식이 있는 적에게 30/50/70%의 추가 피해를 입힙니다.\n사용 시: 다른 위치로 이동하는 차원문을 엽니다. 2초 후, 차원문 근처의 모든 아군이 해당 위치로 순간이동합니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> <spellName>과부하</spellName> 사용 시 <keywordMajor>전이</keywordMajor> 표식이 있는 적에게 <number of=\"OverloadDamageBonus\" unit=\"%\">30/50/70%</number>의 추가 피해를 입힙니다.<br><br><spellActive>사용 시:</spellActive> 다른 위치로 이동하는 차원문을 엽니다. <number of=\"ChargeTimeTooltip\">2</number>초 후, 차원문 근처의 모든 아군이 해당 위치로 순간이동합니다."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeR2",
+                    "speed": 4000,
+                    "width": 55,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "전투 마법사",
+        "지속 피해"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00879
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RyzeBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack4",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

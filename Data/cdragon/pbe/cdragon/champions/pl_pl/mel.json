@@ -1,0 +1,1243 @@
+{
+    "id": 800,
+    "alias": "Mel",
+    "name": "Mel",
+    "title": "Odbicie Duszy",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 107,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 455,
+        "manaPerLevel": 38,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.18,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MelPassive",
+            "name": "Dojmująca Jasność",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_passive.png",
+            "ranks": 1,
+            "summary": "Po każdym użyciu umiejętności Mel zyskuje trzy dodatkowe pociski (maks. dziewięć) do swojego następnego ataku podstawowego.\nGdy Mel zadaje obrażenia od umiejętności lub ataku, nakłada Przytłoczenie, które kumuluje się w nieskończoność. Gdy wróg zostanie trafiony przez Mel wystarczającą liczbą obrażeń Przytłoczenia, skumulowane ładunki zostają zużyte, aby wykończyć wroga.",
+            "description": "Ataki i umiejętności Mel nakładają i odświeżają ładunki Przytłoczenia na 5 sek. za każdym razem, gdy zadadzą obrażenia. Każdy ładunek przechowuje 60/70/80 (+10% mocy umiejętności) pkt. plus 3/4/5 (+0.75% mocy umiejętności) pkt. obrażeń magicznych. Jeśli po nałożeniu przechowywane obrażenia przekroczą łączną wartość tarcz i zdrowia wroga, zostaje on wykończony.\nPo użyciu umiejętności następny atak Mel wystrzeliwuje następującą liczbę dodatkowych pocisków: 3, z których każdy zadaje 4–30 (Poziom 1–18) (+4% mocy umiejętności) pkt. obrażeń magicznych. Efekt kumuluje się do momentu zgromadzenia maksymalnie 9 dodatkowych pocisków.",
+            "details": "Pierwszy ładunek Przytłoczenia zadaje obrażenia przeciwko stworom zmniejszone o 55%.",
+            "markup": "Ataki i umiejętności Mel nakładają i odświeżają ładunki <keywordMajor>Przytłoczenia</keywordMajor> na <number of=\"OverwhelmDuration\">5</number> sek. za każdym razem, gdy zadadzą obrażenia. Każdy ładunek przechowuje <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% mocy umiejętności)</number> pkt. plus <number of=\"MelR:PassiveStackDamage\">3/4/5 (+0.75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Jeśli po nałożeniu przechowywane obrażenia przekroczą łączną wartość tarcz i zdrowia wroga, zostaje on wykończony.<br><br>Po użyciu umiejętności następny atak Mel wystrzeliwuje następującą liczbę dodatkowych pocisków: <number of=\"PassiveBonusMissiles\">3</number>, z których każdy zadaje <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Poziom 1–18) (+4% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Efekt kumuluje się do momentu zgromadzenia maksymalnie <number of=\"MaxPassiveBonusMissiles\">9</number> dodatkowych pocisków.",
+            "values": {
+                "BonusAttackDuration": [
+                    5
+                ],
+                "MaxPassiveBonusMissiles": [
+                    9
+                ],
+                "OverwhelmDuration": [
+                    5
+                ],
+                "PassiveBonusMissiles": [
+                    3
+                ]
+            },
+            "formulas": {
+                "MelR:PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MelR:PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% mocy umiejętności",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusMissileDamage": {
+                    "text": "4–30 (Poziom 1–18) (+4% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% mocy umiejętności",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "MelR:PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% mocy umiejętności",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ataki i umiejętności Mel nakładają i odświeżają ładunki Przytłoczenia na 5 sek. za każdym razem, gdy zadadzą obrażenia. Każdy ładunek przechowuje 60/70/80 (+10% mocy umiejętności) pkt. plus 5/6/7 (+0.75% mocy umiejętności) pkt. obrażeń magicznych. Jeśli po nałożeniu przechowywane obrażenia przekroczą łączną wartość tarcz i zdrowia wroga, zostaje on wykończony.\nPo użyciu umiejętności następny atak Mel wystrzeliwuje następującą liczbę dodatkowych pocisków: 3, z których każdy zadaje 4–30 (Poziom 1–18) (+4% mocy umiejętności) pkt. obrażeń magicznych. Efekt kumuluje się do momentu zgromadzenia maksymalnie 9 dodatkowych pocisków.",
+                    "markup": "Ataki i umiejętności Mel nakładają i odświeżają ładunki <keywordMajor>Przytłoczenia</keywordMajor> na <number of=\"OverwhelmDuration\">5</number> sek. za każdym razem, gdy zadadzą obrażenia. Każdy ładunek przechowuje <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% mocy umiejętności)</number> pkt. plus <number of=\"MelR:PassiveStackDamage\">5/6/7 (+0.75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Jeśli po nałożeniu przechowywane obrażenia przekroczą łączną wartość tarcz i zdrowia wroga, zostaje on wykończony.<br><br>Po użyciu umiejętności następny atak Mel wystrzeliwuje następującą liczbę dodatkowych pocisków: <number of=\"PassiveBonusMissiles\">3</number>, z których każdy zadaje <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Poziom 1–18) (+4% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Efekt kumuluje się do momentu zgromadzenia maksymalnie <number of=\"MaxPassiveBonusMissiles\">9</number> dodatkowych pocisków."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MelPassiveBonusMissileLeft",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelPassiveBonusMissileRight",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MelQ",
+            "name": "Świetlista Nawała",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Mel uwalnia salwę pocisków, które zadają obrażenia magiczne. Trafienie wrogiego bohatera skraca czas odnowienia tej umiejętności.",
+            "description": "Mel uwalnia salwę 6/7/8/9/10 pocisków, które wybuchają w wybranym miejscu. Przy pierwszym trafieniu wróg otrzymuje 60 (+25% mocy umiejętności) pkt. obrażeń magicznych, a każde kolejne trafienie zadaje 6/11/16/21/26 (+9% mocy umiejętności) pkt. obrażeń magicznych, do maksymalnie 90/126/172/228/294 (+70/79/88/97/106% mocy umiejętności) pkt. obrażeń magicznych.\nJeśli salwa trafi wrogiego bohatera co najmniej raz, czas odnowienia tej umiejętności zostanie skrócony o 0.5–1 (Poziom 1–18) sek.",
+            "markup": "Mel uwalnia salwę <number of=\"Count\">6/7/8/9/10</number> pocisków, które wybuchają w wybranym miejscu. Przy pierwszym trafieniu wróg otrzymuje <magicDamage><number of=\"InitialDamage\">60 (+25% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>, a każde kolejne trafienie zadaje <magicDamage><number of=\"{1baafc99}\">6/11/16/21/26 (+9% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>, do maksymalnie <magicDamage><number of=\"TotalDamageTT\">90/126/172/228/294 (+70/79/88/97/106% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Jeśli salwa trafi wrogiego bohatera co najmniej raz, czas odnowienia tej umiejętności zostanie skrócony o <number of=\"{b7b202ec}\">0.5–1 (Poziom 1–18)</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Kolejne obrażenia",
+                    "text": "6/11/16/21/26"
+                },
+                {
+                    "name": "Liczba pocisków",
+                    "text": "6/7/8/9/10"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatioInitial": [
+                    0.25
+                ],
+                "APRatioSubsuquent": [
+                    0.09
+                ],
+                "BaseDamageInitial": [
+                    60
+                ],
+                "BaseDamageSubsequent": [
+                    6,
+                    11,
+                    16,
+                    21,
+                    26
+                ],
+                "Count": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "PostCastTime": [
+                    0.5
+                ],
+                "Radius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60 (+25% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% mocy umiejętności",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "90/126/172/228/294 (+70/79/88/97/106% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                126,
+                                172,
+                                228,
+                                294
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/79/88/97/106% mocy umiejętności",
+                            "values": [
+                                0.7,
+                                0.79,
+                                0.88,
+                                0.97,
+                                1.06
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "6/11/16/21/26 (+9% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                11,
+                                16,
+                                21,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% mocy umiejętności",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "{b7b202ec}": {
+                    "text": "0.5–1 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "MelQMissile1",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile10",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile2",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile3",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile4",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile5",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile6",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile7",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile8",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile9",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissileBase",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.75,
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MelW",
+            "name": "Odbicie",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28.5,
+                27,
+                25.5,
+                24
+            ],
+            "cost": [
+                100,
+                75,
+                50,
+                25,
+                0
+            ],
+            "costText": "100/75/50/25/0 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Mel uwalnia nowę refrakcyjną, niszczącą wrogie pociski, z którymi się zderzy, i kontratakuje magicznymi pociskami.\nNowa zapewnia też tarczę i prędkość ruchu Mel oraz jej sojusznikom.",
+            "description": "Mel uwalnia nowę refrakcyjną, niszczącą wrogie pociski, z którymi się zderzy, zadając w odwecie 35/45/55/65/75 (+10% mocy umiejętności) pkt. obrażeń magicznych. Kolejne kontry przeciwko temu samemu wrogowi zadają zamiast tego 5/10/15/20/25 (+5% mocy umiejętności) pkt. obrażeń magicznych.\nNowa zapewnia też tarczę o wytrzymałości 50/90/130/170/210 (+50% mocy umiejętności) pkt. i 10–30% (Poziom 1–18) (+4% / 100 mocy umiejętności) prędkości ruchu na 2 sek. Mel oraz jej sojusznikom.",
+            "details": "Nie można skontrować tego samego wroga więcej niż 7 razy",
+            "markup": "Mel uwalnia nowę refrakcyjną, niszczącą wrogie pociski, z którymi się zderzy, zadając w odwecie <magicDamage><number of=\"InitialDamage\">35/45/55/65/75 (+10% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Kolejne kontry przeciwko temu samemu wrogowi zadają zamiast tego <magicDamage><number of=\"{1baafc99}\">5/10/15/20/25 (+5% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Nowa zapewnia też tarczę o wytrzymałości <shield><number of=\"TotalShield\">50/90/130/170/210 (+50% mocy umiejętności)</number> pkt.</shield> i <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10–30% (Poziom 1–18) (+4% / 100 mocy umiejętności)</number> prędkości ruchu</speed> na <number of=\"BuffDuration\">2</number> sek. Mel oraz jej sojusznikom.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "30/28.5/27/25.5/24"
+                },
+                {
+                    "name": "Koszt many",
+                    "text": "100/75/50/25/0"
+                },
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Obrażenia początkowe",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Kolejne obrażenia",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamageInitial": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "BaseDamageSubsequent": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseShield": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "MaxRetaliation": [
+                    7
+                ],
+                "Radius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/45/55/65/75 (+10% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "10–30% (Poziom 1–18) (+4% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.111765,
+                                0.123529,
+                                0.135294,
+                                0.147059,
+                                0.158824,
+                                0.170588,
+                                0.182353,
+                                0.194118,
+                                0.205882,
+                                0.217647,
+                                0.229412,
+                                0.241176,
+                                0.252941,
+                                0.264706,
+                                0.276471,
+                                0.288235,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 mocy umiejętności",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "50/90/130/170/210 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "5/10/15/20/25 (+5% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% mocy umiejętności",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MelWAbsorbMis",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis3",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis4",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis5",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "MelE",
+            "name": "Słoneczne Unieruchomienie",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Mel wystrzeliwuje świetlistą kulę naprzód. Jednostki w jej centrum zostają unieruchomione, a wrogowie w otaczającym kulę obszarze są spowolnieni i otrzymują obrażenia w czasie.",
+            "description": "Mel wystrzeliwuje świetlistą kulę, unieruchamiając wrogów w jej centrum na 0.8/0.85/0.9/0.95/1-1.6/1.75/1.9/2.05/2.2 sek. (zależnie od przebytego dystansu) i zadając im 60/105/150/195/240 (+70% mocy umiejętności) pkt. obrażeń magicznych.\nDookoła kuli powstaje nieprzyjazny obszar, który spowalnia wrogów o 20/25/30/35/40% i zadaje 16/28/40/52/64 (+8% mocy umiejętności) pkt. obrażeń magicznych na sekundę.",
+            "details": "Efekt spowolnienia oraz obrażenia w czasie utrzymują się na wrogach przez chwilę po opuszczeniu obszaru działania kuli.\nZadaje obrażenia przeciwko stworom zmniejszone o 50%.",
+            "markup": "Mel wystrzeliwuje świetlistą kulę, <status>unieruchamiając</status> wrogów w jej centrum na <number of=\"RootDurationMin\">0.8/0.85/0.9/0.95/1</number>-<number of=\"RootDurationMax\">1.6/1.75/1.9/2.05/2.2</number> sek. (zależnie od przebytego dystansu) i zadając im <magicDamage><number of=\"Damage\">60/105/150/195/240 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Dookoła kuli powstaje nieprzyjazny obszar, który <status>spowalnia</status> wrogów o <number of=\"AreaSlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> i zadaje <magicDamage><number of=\"AreaDamagePerSecond\">16/28/40/52/64 (+8% mocy umiejętności)</number> pkt. obrażeń magicznych na sekundę</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Obrażenia na sekundę",
+                    "text": "16/28/40/52/64"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Koszt many",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Maksymalny czas działania unieruchomienia",
+                    "text": "1.6/1.75/1.9/2.05/2.2"
+                }
+            ],
+            "values": {
+                "AreaAPRatio": [
+                    0.08
+                ],
+                "AreaSlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AreaSlowDuration": [
+                    0.25
+                ],
+                "AreaTicksPerSecond": [
+                    8
+                ],
+                "BaseAreaDamage": [
+                    16,
+                    28,
+                    40,
+                    52,
+                    64
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DoTDuration": [
+                    0.5
+                ],
+                "MaxAreaRadius": [
+                    230
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RootDurationMax": [
+                    1.6,
+                    1.75,
+                    1.9,
+                    2.05,
+                    2.2
+                ],
+                "RootDurationMin": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "TimeToMaxRadius": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AreaDamagePerSecond": {
+                    "text": "16/28/40/52/64 (+8% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                28,
+                                40,
+                                52,
+                                64
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% mocy umiejętności",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "60/105/150/195/240 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MinionModTooltip": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MelE",
+                    "speed": 1100,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MelR",
+            "name": "Złote Zaćmienie",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Mel uderza wszystkich wrogów oznaczonych Przytłoczeniem niezależnie od tego, jak daleko się znajdują, i zadaje dodatkowe obrażenia za każdy ładunek Przytłoczenia.\nWyższe poziomy Złotego Zaćmienia zwiększają obrażenia zadawane przez Przytłoczenie.",
+            "description": "Biernie: Obrażenia Przytłoczenia wzrastają do 60/70/80 (+10% mocy umiejętności) pkt. obrażeń magicznych plus 3/4/5 (+0.75% mocy umiejętności) pkt. obrażeń magicznych za każdy ładunek.\nUżycie: Mel uwalnia swoją moc, aby zaatakować wszystkich Przytłoczonych wrogów, zadając 125/200/275 (+30% mocy umiejętności) pkt. obrażeń magicznych plus 4/7/10 (+4% mocy umiejętności) pkt. obrażeń magicznych za każdy ładunek Przytłoczenia.\nUmiejętności można użyć tylko wtedy, gdy wrogi bohater jest Przytłoczony.",
+            "markup": "<spellPassive>Biernie</spellPassive>: Obrażenia <keywordMajor>Przytłoczenia</keywordMajor> wzrastają do <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% mocy umiejętności)</number> pkt. obrażeń magicznych plus <number of=\"PassiveStackDamage\">3/4/5 (+0.75% mocy umiejętności)</number> pkt. obrażeń magicznych za każdy ładunek</magicDamage>.<br><br><spellActive>Użycie</spellActive>: Mel uwalnia swoją moc, aby zaatakować wszystkich <keywordMajor>Przytłoczonych</keywordMajor> wrogów, zadając <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych plus <number of=\"UltStackDamage\">4/7/10 (+4% mocy umiejętności)</number> pkt. obrażeń magicznych za każdy ładunek <keywordMajor>Przytłoczenia</keywordMajor></magicDamage>.<br><br><rules>Umiejętności można użyć tylko wtedy, gdy wrogi bohater jest <keywordMajor>Przytłoczony</keywordMajor>.</rules>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia stałe Złotego Zaćmienia",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Obrażenia od ładunku Złotego Zaćmienia",
+                    "text": "4/7/10"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Obrażenia stałe Przytłoczenia",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Obrażenia od ładunku Przytłoczenia",
+                    "text": "3/4/5"
+                }
+            ],
+            "values": {
+                "BasePassiveFlatDamage": [
+                    60,
+                    70,
+                    80
+                ],
+                "BasePassiveStackDamage": [
+                    3,
+                    4,
+                    5
+                ],
+                "BaseUltFlatDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseUltStackDamage": [
+                    4,
+                    7,
+                    10
+                ],
+                "DisintegrateDelay": [
+                    0.9
+                ],
+                "FlatMinionMod": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% mocy umiejętności",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "UltFlatDamage": {
+                    "text": "125/200/275 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "UltStackDamage": {
+                    "text": "4/7/10 (+4% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% mocy umiejętności",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePassiveStackDamage": [
+                            5,
+                            6,
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% mocy umiejętności",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Obrażenia Przytłoczenia wzrastają do 60/70/80 (+10% mocy umiejętności) pkt. obrażeń magicznych plus 5/6/7 (+0.75% mocy umiejętności) pkt. obrażeń magicznych za każdy ładunek.\nUżycie: Mel uwalnia swoją moc, aby zaatakować wszystkich Przytłoczonych wrogów, zadając 125/200/275 (+30% mocy umiejętności) pkt. obrażeń magicznych plus 4/7/10 (+4% mocy umiejętności) pkt. obrażeń magicznych za każdy ładunek Przytłoczenia.\nUmiejętności można użyć tylko wtedy, gdy wrogi bohater jest Przytłoczony.",
+                    "markup": "<spellPassive>Biernie</spellPassive>: Obrażenia <keywordMajor>Przytłoczenia</keywordMajor> wzrastają do <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% mocy umiejętności)</number> pkt. obrażeń magicznych plus <number of=\"PassiveStackDamage\">5/6/7 (+0.75% mocy umiejętności)</number> pkt. obrażeń magicznych za każdy ładunek</magicDamage>.<br><br><spellActive>Użycie</spellActive>: Mel uwalnia swoją moc, aby zaatakować wszystkich <keywordMajor>Przytłoczonych</keywordMajor> wrogów, zadając <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych plus <number of=\"UltStackDamage\">4/7/10 (+4% mocy umiejętności)</number> pkt. obrażeń magicznych za każdy ładunek <keywordMajor>Przytłoczenia</keywordMajor></magicDamage>.<br><br><rules>Umiejętności można użyć tylko wtedy, gdy wrogi bohater jest <keywordMajor>Przytłoczony</keywordMajor>.</rules>"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daleki zasięg",
+        "Efekty obszarowe"
+    ],
+    "since": "15.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01026
+        }
+    ],
+    "attack": {
+        "castTime": 0.2496,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MelBasicAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MelCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1034 @@
+{
+    "id": 126,
+    "alias": "Jayce",
+    "name": "Jayce",
+    "title": "the Defender of Tomorrow",
+    "roles": [
+        "fighter",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/126.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 200,
+        "armor": 22,
+        "armorPerLevel": 5,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 4.25,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JaycePassive",
+            "name": "Hextech Capacitor",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycep_melee.png",
+            "ranks": 1,
+            "summary": "Saat mengganti senjata, Jayce mendapatkan Move Speed selama beberapa saat.",
+            "description": "Jayce dapat menukarkan melee dengan senjata jarak jauh menggunakan Mercury Cannon/Mercury Hammer mulai dari level 1. Menukar senjata juga akan menukar semua Ability-nya dan memberinya 30 Move Speed selama 0.75 detik.",
+            "markup": "Jayce dapat menukarkan melee dengan senjata jarak jauh menggunakan <spellName>Mercury Cannon/Mercury Hammer</spellName> mulai dari level 1. Menukar senjata juga akan menukar semua Ability-nya dan memberinya <speed><number of=\"FlatMovementSpeed\">30</number> Move Speed</speed> selama <number of=\"MovementSpeedDuration\">0.75</number> detik.",
+            "values": {
+                "FlatMovementSpeed": [
+                    30
+                ],
+                "MovementSpeedDuration": [
+                    0.75
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "JaycePassiveRangedAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        485.6
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JayceToTheSkies",
+            "name": "To the Skies!/Shock Blast",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Hammer Stance: Melompat ke musuh, menghasilkan physical damage dan menerapkan slow pada musuh.\nCannon Stance: Menembakkan orb listrik yang meledak saat mengenai musuh (atau mencapai akhir jalur), menghasilkan physical damage pada semua musuh yang terkena.",
+            "description": "Mercury Hammer: Jayce melompat ke musuh, menghasilkan 60/110/160/210/260/310 (+135% AD bonus) physical damage pada musuh di sekelilingnya dan menerapkan Slow pada mereka sebesar 35/40/45/50/55/60% selama 2 detik.",
+            "details": "Menghasilkan 10 damage bonus pada monster jungle.",
+            "markup": "<keywordMajor>Mercury Hammer:</keywordMajor> Jayce melompat ke musuh, menghasilkan <physicalDamage><number of=\"Damage\">60/110/160/210/260/310 (+135% AD bonus)</number> physical damage</physicalDamage> pada musuh di sekelilingnya dan menerapkan <status>Slow</status> pada mereka sebesar <number of=\"Slow\" times=\"-100\" unit=\"%\">35/40/45/50/55/60%</number> selama <number of=\"SlowDuration\">2</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/110/160/210/260/310"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "16/14/12/10/8/6"
+                },
+                {
+                    "name": "Slow",
+                    "text": "35/40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "MonsterBonusDamage": [
+                    10
+                ],
+                "Slow": [
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/110/160/210/260/310 (+135% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% AD bonus",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "JayceShockBlast",
+                    "name": "Shock Blast",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        8
+                    ],
+                    "cost": [
+                        55,
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "55/60/65/70/75/80 Mana",
+                    "range": [
+                        1050
+                    ],
+                    "summary": "Menembakkan orb listrik yang meledak saat mengenai musuh (atau mencapai akhir jalur), menghasilkan physical damage pada semua musuh di area ledakan.",
+                    "description": "Mercury Cannon: Jayce melepaskan orb listrik, menghasilkan 80/121/162/203/244/285 (+130% AD bonus) physical damage pada musuh pertama yang terkena dan semua musuh di sekelilingnya. Menembakkan orb ini melalui Acceleration Gate akan meningkatkan range, kecepatan, dan damage pada 112/169.4/226.8/284.2/341.6/399 (+182% AD bonus).",
+                    "details": "Menghasilkan 10 damage bonus pada monster jungle.",
+                    "markup": "<keywordMajor>Mercury Cannon</keywordMajor>: Jayce melepaskan orb listrik, menghasilkan <physicalDamage><number of=\"Damage\">80/121/162/203/244/285 (+130% AD bonus)</number> physical damage</physicalDamage> pada musuh pertama yang terkena dan semua musuh di sekelilingnya. Menembakkan orb ini melalui <spellName>Acceleration Gate</spellName> akan meningkatkan range, kecepatan, dan damage pada <physicalDamage><number of=\"EmpoweredDamage\">112/169.4/226.8/284.2/341.6/399 (+182% AD bonus)</number></physicalDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Damage",
+                            "text": "80/121/162/203/244/285"
+                        },
+                        {
+                            "name": "Mana Cost",
+                            "text": "55/60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ADRatio": [
+                            1.3
+                        ],
+                        "BaseDamage": [
+                            80,
+                            121,
+                            162,
+                            203,
+                            244,
+                            285
+                        ],
+                        "EmpowerMultiplier": [
+                            1.4
+                        ],
+                        "MonsterBonusDamage": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "80/121/162/203/244/285 (+130% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        121,
+                                        162,
+                                        203,
+                                        244,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "130% AD bonus",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "EmpoweredDamage": {
+                            "text": "112/169.4/226.8/284.2/341.6/399 (+182% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        112,
+                                        169.4,
+                                        226.8,
+                                        284.2,
+                                        341.6,
+                                        399
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "182% AD bonus",
+                                    "values": [
+                                        1.82
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.2143,
+                    "missiles": [
+                        {
+                            "spell": "JayceShockBlastMis",
+                            "speed": 1450,
+                            "width": 70,
+                            "castRange": [
+                                1300
+                            ]
+                        },
+                        {
+                            "spell": "JayceShockBlastWallMis",
+                            "speed": 2350,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        1050
+                    ],
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JayceStaticField",
+            "name": "Lightning Field/Hyper Charge",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                285
+            ],
+            "summary": "Hammer Stance: Pasif: Memulihkan Mana per serangan. Aktif: Menciptakan medan petir, memberi damage pada musuh di sekitar selama beberapa detik.\nCannon Stance: Mendapatkan luapan energi yang meningkatkan Attack Speed hingga maksimum untuk beberapa serangan.",
+            "description": "Mercury Hammer - Pasif: Serangan Hammer Jayce memberikan 15/17/19/21/23/25 Mana.\nMercury Hammer - Aktif: Jayce menciptakan aura elektrik yang menghasilkan 140/200/260/320/380/440 (+100% AP) magic damage selama 4 detik.",
+            "details": "Mercury Cannon: Jayce melakukan overcharge pada cannon-nya, mendapatkan Attack Speed maksimum untuk 3 Serangan berikutnya. Serangan ini menghasilkan 70/78/86/94/102/110% AD physical damage.",
+            "markup": "<keywordMajor>Mercury Hammer - Pasif:</keywordMajor> Serangan <keywordMajor>Hammer</keywordMajor> Jayce memberikan <scaleMana><number of=\"ManaGain\">15/17/19/21/23/25</number> Mana</scaleMana>.<br><br><keywordMajor>Mercury Hammer - Aktif:</keywordMajor> Jayce menciptakan aura elektrik yang menghasilkan <magicDamage><number of=\"Damage\">140/200/260/320/380/440 (+100% AP)</number> magic damage</magicDamage> selama <number of=\"Duration\">4</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "140/200/260/320/380/440"
+                },
+                {
+                    "name": "Pemulihan Mana",
+                    "text": "15/17/19/21/23/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    140,
+                    200,
+                    260,
+                    320,
+                    380,
+                    440
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaGain": [
+                    15,
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "140/200/260/320/380/440 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                200,
+                                260,
+                                320,
+                                380,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "JayceHyperCharge",
+                    "name": "Hyper Charge",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        13,
+                        11.4,
+                        9.8,
+                        8.2,
+                        6.6,
+                        5
+                    ],
+                    "cost": [
+                        40
+                    ],
+                    "costText": "40 Mana",
+                    "range": [
+                        50000
+                    ],
+                    "summary": "Mendapatkan luapan energi yang meningkatkan Attack Speed hingga maksimum untuk beberapa serangan.",
+                    "description": "Mercury Cannon: Jayce melakukan overcharge pada cannon-nya, mendapatkan Attack Speed maksimum untuk 3 Serangan berikutnya. Serangan ini menghasilkan 70/78/86/94/102/110% AD physical damage.",
+                    "details": "Mercury Hammer - Pasif: Serangan Hammer Jayce memberikan 15/17/19/21/23/25 Mana.\nMercury Hammer - Aktif: Jayce menciptakan aura elektrik yang menghasilkan 140/200/260/320/380/440 (+100% AP) magic damage selama 4 detik.",
+                    "markup": "<keywordMajor>Mercury Cannon</keywordMajor>: Jayce melakukan overcharge pada cannon-nya, mendapatkan <attackSpeed>Attack Speed</attackSpeed> maksimum untuk <number of=\"NumAttacks\">3</number> Serangan berikutnya. Serangan ini menghasilkan <physicalDamage><number of=\"ActualDamage\">70/78/86/94/102/110% AD</number> physical damage</physicalDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Damage per Shot",
+                            "text": "70/78/86/94/102/110%"
+                        },
+                        {
+                            "name": "Cooldown",
+                            "text": "13/11.4/9.8/8.2/6.6/5"
+                        }
+                    ],
+                    "values": {
+                        "DamagePerc": [
+                            0.7,
+                            0.78,
+                            0.86,
+                            0.94,
+                            1.02,
+                            1.1
+                        ],
+                        "Duration": [
+                            3.6
+                        ],
+                        "NumAttacks": [
+                            3
+                        ],
+                        "PercentIncreasedAS": [
+                            3.6
+                        ]
+                    },
+                    "formulas": {
+                        "ActualDamage": {
+                            "text": "70/78/86/94/102/110% AD",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "70/78/86/94/102/110% AD",
+                                    "values": [
+                                        0.7,
+                                        0.78,
+                                        0.86,
+                                        0.94,
+                                        1.02,
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "PercentIncreasedAS": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "JayceHyperChargeRangedAttack",
+                            "speed": 1800,
+                            "castRange": [
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                284.6
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        50000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                285
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JayceThunderingBlow",
+            "name": "Thundering Blow/Acceleration Gate",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                240
+            ],
+            "summary": "Hammer Stance: Menghasilkan magic damage pada musuh dan memukul mundur mereka dalam jarak dekat.\nCannon Stance: Mengeluarkan Acceleration Gate akan meningkatkan Move Speed semua champion sekutu yang melewatinya. Jika Shock Blast ditembakkan melalui gate, kecepatan, range, dan damage misil akan meningkat.",
+            "description": "Hammer Form: Jayce mengayunkan palu, Knock Back targetnya dan menghasilkan 100% AD bonus plus 8/10.8/13.6/16.4/19.2/22% magic damage Health maksimum.",
+            "details": "Ayunan Hammer menghasilkan maksimum 200/300/400/500/600/700 magic damage terhadap monster jungle.",
+            "markup": "<keywordMajor>Hammer Form</keywordMajor>: Jayce mengayunkan palu, <status>Knock Back</status> targetnya dan menghasilkan <magicDamage><number of=\"FlatDamage\">100% AD bonus</number> plus <number of=\"PercHPDamage\" times=\"100\" unit=\"%\">8/10.8/13.6/16.4/19.2/22%</number> magic damage Health maksimum</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "% Health Maksimum",
+                    "text": "8/10.8/13.6/16.4/19.2/22%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "20/18/16/14/12/10"
+                },
+                {
+                    "name": "Batas Damage Monster",
+                    "text": "200/300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "KnockbackDistance": [
+                    600
+                ],
+                "KnockbackDuration": [
+                    0.35
+                ],
+                "MonsterCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "PercHPDamage": [
+                    0.08,
+                    0.108,
+                    0.136,
+                    0.164,
+                    0.192,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "100% AD bonus",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "JayceAccelerationGate",
+                    "name": "Acceleration Gate",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        16
+                    ],
+                    "cost": [
+                        50
+                    ],
+                    "costText": "50 Mana",
+                    "range": [
+                        685
+                    ],
+                    "summary": "Mengeluarkan Acceleration Gate akan meningkatkan Move Speed semua champion sekutu yang melewatinya.\nJika Shock Blast ditembakkan melalui gate, kecepatan, range, dan damage misil akan meningkat.",
+                    "description": "Mercury Cannon: Jayce mengeluarkan acceleration gate selama 4 detik yang memberikan 35/40/45/50/55/60% Move Speed yang berkurang selama 3 detik pada champion sekutu yang melewatinya.",
+                    "details": "Hammer Form: Jayce mengayunkan palu, Knock Back targetnya dan menghasilkan 100% AD bonus plus 8/10.8/13.6/16.4/19.2/22% magic damage Health maksimum.",
+                    "markup": "<keywordMajor>Mercury Cannon</keywordMajor>: Jayce mengeluarkan acceleration gate selama <number of=\"Duration\">4</number> detik yang memberikan <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">35/40/45/50/55/60%</number> Move Speed</speed> yang berkurang selama <number of=\"HasteDuration\">3</number> detik pada champion sekutu yang melewatinya.",
+                    "levelUp": [
+                        {
+                            "name": "Move Speed",
+                            "text": "35/40/45/50/55/60%"
+                        }
+                    ],
+                    "values": {
+                        "Duration": [
+                            4
+                        ],
+                        "GateVisionSegments": [
+                            10
+                        ],
+                        "GateWidth": [
+                            750
+                        ],
+                        "HasteDuration": [
+                            3
+                        ],
+                        "MovementSpeed": [
+                            0.35,
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ],
+                        "ShockBlastAmp": [
+                            0.4
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        685
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                240
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JayceStanceHtG",
+            "name": "Mercury Cannon/Mercury Hammer",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_ranged.png",
+            "ranks": 3,
+            "cooldown": [
+                6
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                600
+            ],
+            "summary": "Hammer Stance: Mengubah Mercury Hammer menjadi Mercury Cannon, mendapatkan ability baru, serta meningkatkan range. Serangan pertama dalam bentuk ini mengurangi Armor dan Magic Resist target.\nCannon Stance: Mengubah Mercury Cannon menjadi Mercury Hammer, mendapatkan ability baru, serta meningkatkan Armor dan Magic Resist. Serangan pertama dalam wujud ini menghasilkan magic damage tambahan.",
+            "description": "Mercury Hammer: Jayce mengubah senjatanya menjadi Mercury Cannon, mendapatkan Attack Range dan Ability baru. Serangan Jayce berikutnya menghilangkan 20/25/30/35% (Level 1/6/11/16) Armor dan Magic Resist selama 5 detik.",
+            "details": "Mercury Cannon: Jayce mengubah senjatanya menjadi Mercury Hammer, menjadi melee jarak jauh, dan mendapatkan Ability baru serta 5/12/19/26 (Level 1/6/11/16) (+7.5% AD bonus) Armor dan Magic Resist. Serangan Jayce berikutnya menghasilkan 25/60/95/130 (Level 1/6/11/16) (+30% AD bonus) magic damage tambahan.",
+            "markup": "<keywordMajor>Mercury Hammer</keywordMajor>: Jayce mengubah senjatanya menjadi <keywordMajor>Mercury Cannon</keywordMajor>, mendapatkan Attack Range dan Ability baru. Serangan Jayce berikutnya menghilangkan <scaleArmor><number of=\"RangedFormShred\" times=\"100\" unit=\"%\">20/25/30/35% (Level 1/6/11/16)</number> Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR> selama <number of=\"ShredDuration\">5</number> detik.",
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "RangedFormRangeIncrease": [
+                    375
+                ],
+                "ShredDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/60/95/130 (Level 1/6/11/16) (+30% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                95,
+                                95,
+                                95,
+                                95,
+                                95,
+                                130,
+                                130,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% AD bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RangedFormShred": {
+                    "text": "20/25/30/35% (Level 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "Resists": {
+                    "text": "5/12/19/26 (Level 1/6/11/16) (+7.5% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                26,
+                                26,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% AD bonus",
+                            "values": [
+                                0.075
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "JayceStanceGtH",
+                    "name": "Mercury Hammer/Mercury Cannon",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_melee.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "Tanpa Biaya",
+                    "range": [
+                        600
+                    ],
+                    "summary": "Mengubah Mercury Cannon menjadi Mercury Hammer, mendapatkan ability baru, serta meningkatkan Armor dan Magic Resist. Serangan pertama dalam wujud ini menghasilkan magic damage tambahan.",
+                    "description": "Mercury Cannon: Jayce mengubah senjatanya menjadi Mercury Hammer, menjadi melee jarak jauh, dan mendapatkan Ability baru serta 5/12/19/26 (Level 1/6/11/16) (+7.5% AD bonus) Armor dan Magic Resist. Serangan Jayce berikutnya menghasilkan 25/60/95/130 (Level 1/6/11/16) (+30% AD bonus) magic damage tambahan.",
+                    "details": "Mercury Hammer: Jayce mengubah senjatanya menjadi Mercury Cannon, mendapatkan Attack Range dan Ability baru. Serangan Jayce berikutnya menghilangkan 20/25/30/35% (Level 1/6/11/16) Armor dan Magic Resist selama 5 detik.",
+                    "markup": "<keywordMajor>Mercury Cannon</keywordMajor>: Jayce mengubah senjatanya menjadi <keywordMajor>Mercury Hammer</keywordMajor>, menjadi melee jarak jauh, dan mendapatkan Ability baru serta <scaleArmor><number of=\"JayceStanceHtG:Resists\">5/12/19/26 (Level 1/6/11/16) (+7.5% AD bonus)</number> Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR>. Serangan Jayce berikutnya menghasilkan <magicDamage><number of=\"JayceStanceHtG:Damage\">25/60/95/130 (Level 1/6/11/16) (+30% AD bonus)</number> magic damage</magicDamage> tambahan.",
+                    "formulas": {
+                        "JayceStanceHtG:Damage": {
+                            "text": "25/60/95/130 (Level 1/6/11/16) (+30% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        130,
+                                        130,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "30% AD bonus",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "JayceStanceHtG:Resists": {
+                            "text": "5/12/19/26 (Level 1/6/11/16) (+7.5% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        26,
+                                        26,
+                                        26
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7.5% AD bonus",
+                                    "values": [
+                                        0.075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        600
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Shapeshift",
+        "Long Range"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02519
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.02272
+        }
+    ],
+    "attack": {
+        "castTime": 0.1443769
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JayceBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "JayceCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

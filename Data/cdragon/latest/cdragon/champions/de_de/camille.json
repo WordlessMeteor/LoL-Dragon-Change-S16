@@ -1,0 +1,829 @@
+{
+    "id": 164,
+    "alias": "Camille",
+    "name": "Camille",
+    "title": "der stählerne Schatten",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/164.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 52,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 280,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CamillePassive",
+            "name": "Adaptive Verteidigung",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_passive.png",
+            "ranks": 1,
+            "summary": "Normale Angriffe gegen Champions gewähren für kurze Zeit einen Schild gegen den Schadenstyp eines Angriffs (normal oder magisch) in Höhe eines Prozentsatzes des maximalen Lebens von Camille.",
+            "description": "Camilles Angriffe gegen Champions gewähren 2 Sekunden lang einen Schild in Höhe von 10/15/20% (Stufe 1/7/13) maximales Leben gegen ihren Schadenstyp (normal oder magisch). Dieser Effekt hat eine Abklingzeit von 14/11/8 (Stufe 1/7/13) Sekunden.",
+            "markup": "Camilles Angriffe gegen Champions gewähren <number of=\"ShieldDuration\">2</number> Sekunden lang einen <shield>Schild</shield> in Höhe von <number of=\"ShieldAmount\">10/15/20% (Stufe 1/7/13) maximales Leben</number> gegen ihren Schadenstyp (<physicalDamage>normal</physicalDamage> oder <magicDamage>magisch</magicDamage>). Dieser Effekt hat eine Abklingzeit von <number of=\"PassiveCooldown\">14/11/8 (Stufe 1/7/13)</number> Sekunden.",
+            "values": {
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "14/11/8 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAmount": {
+                    "text": "10/15/20% (Stufe 1/7/13) maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/15/20% (Stufe 1/7/13) maximales Leben",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "CamilleQ",
+            "name": "Präzisionsprotokoll",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Camilles nächster Angriff verursacht zusätzlichen Schaden und erhöht ihr Lauftempo. Diese Fähigkeit kann binnen kurzer Zeit erneut ausgeführt werden und verursacht stark erhöhten zusätzlichen Schaden, wenn Camille zwischen den beiden Angriffen Zeit verstreichen lässt.",
+            "description": "Camilles nächster Angriff verursacht zusätzlich 20/25/30/35/40% AD normalen Schaden und erhöht ihr Lauftempo 1 Sekunden lang um 25/30/35/40/45%. Diese Fähigkeit kann während der nächsten 3.5 Sekunden reaktiviert werden.\nWenn die Reaktivierung mindestens 1.5 Sekunde(n) nach dem ersten Angriff trifft, wird der zusätzliche Schaden auf 40/50/60/70/80% AD erhöht und 40–108% (Stufe 1–18) des Angriffsschadens werden in absoluten Schaden umgewandelt.\nDiese Fähigkeit löst Zaubereffekte aus, wenn sie Schaden verursacht.",
+            "markup": "Camilles nächster Angriff verursacht zusätzlich <physicalDamage><number of=\"BonusDamage\">20/25/30/35/40% AD</number> normalen Schaden</physicalDamage> und erhöht ihr <speed>Lauftempo</speed> <number of=\"MSDuration\">1</number> Sekunden lang um <number of=\"MSBonus\" times=\"100\" unit=\"%\">25/30/35/40/45%</number>. Diese Fähigkeit kann während der nächsten <number of=\"QTotalRecastTime\">3.5</number> Sekunden <recast>reaktiviert</recast> werden.<br><br>Wenn die <recast>Reaktivierung</recast> mindestens <number of=\"QRampUpTime\">1.5</number> Sekunde(n) nach dem ersten Angriff trifft, wird der zusätzliche Schaden auf <physicalDamage><number of=\"EmpoweredBonusDamage\">40/50/60/70/80% AD</number></physicalDamage> erhöht und <number of=\"DamageConversionPercentage\" times=\"100\" unit=\"%\">40–108% (Stufe 1–18)</number> des Angriffsschadens werden in <trueDamage>absoluten Schaden</trueDamage> umgewandelt.<br><br><rules>Diese Fähigkeit löst Zaubereffekte aus, wenn sie Schaden verursacht.</rules>",
+            "levelUp": [
+                {
+                    "name": "Skalierung mit Gesamtangriffsschaden",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Lauftempo",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "BonusAARange": [
+                    50
+                ],
+                "MSBonus": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "MSDuration": [
+                    1
+                ],
+                "Q2Duration": [
+                    2
+                ],
+                "QEmpoweredAmp": [
+                    2
+                ],
+                "QRampUpTime": [
+                    1.5
+                ],
+                "QTotalRecastTime": [
+                    3.5
+                ],
+                "TADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "20/25/30/35/40% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% AD",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamageConversionPercentage": {
+                    "text": "40–108% (Stufe 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.44,
+                                0.48,
+                                0.52,
+                                0.56,
+                                0.6,
+                                0.64,
+                                0.68,
+                                0.72,
+                                0.76,
+                                0.8,
+                                0.84,
+                                0.88,
+                                0.92,
+                                0.96,
+                                1,
+                                1.04,
+                                1.08
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredBonusDamage": {
+                    "text": "40/50/60/70/80% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/50/60/70/80% AD",
+                            "values": [
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CamilleW",
+            "name": "Taktischer Klingenfeger",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                610
+            ],
+            "summary": "Nach einer Verzögerung verursacht Camille in einem kegelförmigen Gebiet Schaden. Gegner in der äußeren Hälfte werden verlangsamt, erleiden zusätzlichen Schaden und heilen Camille.",
+            "description": "Camile holt aus und attackiert dann, wobei sie 60/85/110/135/160 (+60% zusätzlicher Angriffsschaden) normalen Schaden verursacht.\nVon der äußeren Hälfte getroffene Gegner werden um 80% verlangsamt, wobei dieser Effekt über 2 Sekunden hinweg abfällt. Zusätzlich erleiden sie 7/7.5/8/8.5/9% (+2.5% / 100 zusätzlicher Angriffsschaden) normalen Schaden. Camille stellt 100% des zusätzlich verursachten Schadens an Champions als Leben wieder her.",
+            "details": "Diese Fähigkeit fügt nicht-epischen Dschungelmonstern 50% weniger Schaden zu.\nMaximales Leben ist auf 300 gegen Dschungelmonster beschränkt.",
+            "markup": "Camile holt aus und attackiert dann, wobei sie <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht.<br><br>Von der äußeren Hälfte getroffene Gegner werden um <number of=\"SlowPercentage\" unit=\"%\">80%</number> <status>verlangsamt</status>, wobei dieser Effekt über <number of=\"SlowDuration\">2</number> Sekunden hinweg abfällt. Zusätzlich erleiden sie <physicalDamage><number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+2.5% / 100 zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>. Camille stellt <healing><number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> des zusätzlich verursachten Schadens an Champions als Leben wieder her</healing>.",
+            "levelUp": [
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Schaden abhängig vom maximalen Leben",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "ADRequiredFor1PercentDamage": [
+                    40
+                ],
+                "ADRequiredTooltipOnly": [
+                    0.00025
+                ],
+                "BADRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BlastLength": [
+                    650
+                ],
+                "ChargeDuration": [
+                    0.75
+                ],
+                "ConeAngle": [
+                    35
+                ],
+                "MonsterDamageReduction": [
+                    50
+                ],
+                "OuterConeHealingRatio": [
+                    100
+                ],
+                "OuterConeMaxHPDamage": [
+                    0.07,
+                    0.075,
+                    0.08,
+                    0.085,
+                    0.09
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercentage": [
+                    80
+                ]
+            },
+            "formulas": {
+                "BaseDamageTotal": {
+                    "text": "60/85/110/135/160 (+60% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealthDamageCap": {
+                    "text": "300",
+                    "parts": [
+                        {
+                            "values": [
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "OuterEdgeTooltip": {
+                    "text": "7/7.5/8/8.5/9% (+2.5% / 100 zusätzlicher Angriffsschaden)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRequiredTooltipOnly": [
+                            0.0003
+                        ]
+                    },
+                    "formulas": {
+                        "OuterEdgeTooltip": {
+                            "text": "7/7.5/8/8.5/9% (+3% / 100 zusätzlicher Angriffsschaden)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085,
+                                        0.09
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Camile holt aus und attackiert dann, wobei sie 60/85/110/135/160 (+60% zusätzlicher Angriffsschaden) normalen Schaden verursacht.\nVon der äußeren Hälfte getroffene Gegner werden um 80% verlangsamt, wobei dieser Effekt über 2 Sekunden hinweg abfällt. Zusätzlich erleiden sie 7/7.5/8/8.5/9% (+3% / 100 zusätzlicher Angriffsschaden) normalen Schaden. Camille stellt 100% des zusätzlich verursachten Schadens an Champions als Leben wieder her.",
+                    "markup": "Camile holt aus und attackiert dann, wobei sie <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht.<br><br>Von der äußeren Hälfte getroffene Gegner werden um <number of=\"SlowPercentage\" unit=\"%\">80%</number> <status>verlangsamt</status>, wobei dieser Effekt über <number of=\"SlowDuration\">2</number> Sekunden hinweg abfällt. Zusätzlich erleiden sie <physicalDamage><number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+3% / 100 zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>. Camille stellt <healing><number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> des zusätzlich verursachten Schadens an Champions als Leben wieder her</healing>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CamilleE",
+            "name": "Greifhaken",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Camille zieht sich an eine Mauer, stößt sich ab und schleudert beim Landen gegnerische Champions in die Luft.",
+            "description": "Camille schießt einen Greifhaken ab, der sich am Terrain festhakt. Er zieht sie 1 Sekunde lang heran, und die Fähigkeit kann reaktiviert werden.\nReaktivierung: Camille springt von der Mauer ab und kollidiert mit dem ersten getroffenen gegnerischen Champion. Bei der Landung erhält sie für 5 Sekunden 40/45/50/55/60% Angriffstempo, fügt nahen Gegnern 60/90/120/150/180 (+75% zusätzlicher Angriffsschaden) normalen Schaden zu und betäubt gegnerische Champions 0.75 Sekunden lang. Sprünge zu gegnerischen Champions haben doppelte Reichweite.",
+            "markup": "Camille schießt einen Greifhaken ab, der sich am Terrain festhakt. Er zieht sie 1 Sekunde lang heran, und die Fähigkeit kann <recast>reaktiviert</recast> werden.<br><br><recast>Reaktivierung:</recast> Camille springt von der Mauer ab und kollidiert mit dem ersten getroffenen gegnerischen Champion. Bei der Landung erhält sie für <number of=\"ASDuration\">5</number> Sekunden <attackSpeed><number of=\"ASBuff\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> Angriffstempo</attackSpeed>, fügt nahen Gegnern <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+75% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu und <status>betäubt</status> gegnerische Champions <number of=\"KnockupDuration\">0.75</number> Sekunden lang. Sprünge zu gegnerischen Champions haben doppelte Reichweite.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Angriffstempo",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "ASBuff": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BADRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "E2LongDashRange": [
+                    800
+                ],
+                "E2ShortDashRange": [
+                    400
+                ],
+                "ECollisionRange": [
+                    130
+                ],
+                "EMinionMonsterGhostDuration": [
+                    3
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "WallHangDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+75% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "CamilleELeftMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleEMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleERightMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CamilleR",
+            "name": "Das Hextech-Ultimatum",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Camille springt zu einem Champion und hält ihn in einem Gebiet gefangen. Außerdem verursacht sie zusätzlichen magischen Schaden mit ihren normalen Angriffen.",
+            "description": "Camille kann kurzzeitig nicht anvisiert werden, springt auf einen gegnerischen Champion, unterbricht Kanalisierungen und sperrt ihn 2.5/3.25/4 Sekunden lang in ein Areal ein, aus dem er nicht entkommen kann. Andere Gegner in der Nähe werden zurückgestoßen. Eure Angriffe gegen den eingeschlossenen Gegner verursachen zusätzlichen magischen Schaden in Höhe von 4/6/8% des aktuellen Lebens.",
+            "details": "Diese Fähigkeit endet, wenn Camille das Areal verlässt.",
+            "markup": "Camille kann kurzzeitig nicht anvisiert werden, springt auf einen gegnerischen Champion, unterbricht Kanalisierungen und sperrt ihn <number of=\"RDuration\">2.5/3.25/4</number> Sekunden lang in ein Areal ein, aus dem er nicht entkommen kann. Andere Gegner in der Nähe werden <status>zurückgestoßen</status>. Eure Angriffe gegen den eingeschlossenen Gegner verursachen zusätzlichen magischen Schaden in Höhe von <magicDamage><number of=\"RPercentCurrentHPDamage\" unit=\"%\">4/6/8%</number> des aktuellen Lebens.</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Aktueller Schaden abhängig von Leben",
+                    "text": "4/6/8%"
+                },
+                {
+                    "name": "Dauer",
+                    "text": "2.5/3.25/4"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RCircleRadius": [
+                    425
+                ],
+                "RDuration": [
+                    2.5,
+                    3.25,
+                    4
+                ],
+                "ROnHitDamage": [
+                    0
+                ],
+                "RPercentCurrentHPDamage": [
+                    4,
+                    6,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Stürmer",
+        "Duellant"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02266
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CamilleBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.552,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "CamilleCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack3",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

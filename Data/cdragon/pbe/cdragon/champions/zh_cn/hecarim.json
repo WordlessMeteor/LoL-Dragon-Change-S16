@@ -1,0 +1,1046 @@
+{
+    "id": 120,
+    "alias": "Hecarim",
+    "name": "赫卡里姆",
+    "title": "战争之影",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/120.png",
+    "resource": "法力",
+    "stats": {
+        "armor": 32,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.7,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 106,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HecarimPassive",
+            "name": "征战之路",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_passive.png",
+            "ranks": 1,
+            "summary": "赫卡里姆获得相当于他一部分额外移动速度的攻击力加成。",
+            "description": "赫卡里姆获得12–24% (等级 1–18) 额外移动速度攻击力，基于等级提升。",
+            "details": "攻击力随额外移动速度而增长。",
+            "markup": "赫卡里姆获得<scaleAD><number of=\"BonusAD\">12–24% (等级 1–18) 额外移动速度</number>攻击力</scaleAD>，基于等级提升。",
+            "formulas": {
+                "BonusAD": {
+                    "text": "12–24% (等级 1–18) 额外移动速度",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "12–24% (等级 1–18) 额外移动速度",
+                            "levels": [
+                                0.12,
+                                0.12,
+                                0.14,
+                                0.14,
+                                0.14,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.18,
+                                0.18,
+                                0.18,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.22,
+                                0.22,
+                                0.22,
+                                0.24
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HecarimRapidSlash",
+            "name": "暴走",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_rampage.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                28,
+                26,
+                24,
+                22,
+                20
+            ],
+            "costText": "28/26/24/22/20 法力",
+            "range": [
+                350
+            ],
+            "summary": "赫卡里姆猛劈周围的敌人，同时造成物理伤害。如果这个技能对至少一名敌人造成伤害，那么赫卡里姆会提升【暴走】的伤害并为随后施放的【暴走】缩短冷却时间。",
+            "description": "赫卡里姆猛劈周围的敌人，造成60/90/120/150/180 (+90% 额外攻击力)物理伤害。如果这个技能命中了敌人，那么他会获得一层效果，来使这次技能的冷却时间缩短0.75秒并提升此技能3% (+3% / 100 额外攻击力)伤害，持续8秒。至多可叠加3层。",
+            "details": "对小兵造成36/54/72/90/108 (+54% 额外攻击力)基础伤害。",
+            "markup": "赫卡里姆猛劈周围的敌人，造成<physicalDamage><number of=\"Damage\">60/90/120/150/180 (+90% 额外攻击力)</number>物理伤害</physicalDamage>。如果这个技能命中了敌人，那么他会获得一层效果，来使这次技能的冷却时间缩短<number of=\"RampageCooldownReduction\">0.75</number>秒并提升此技能<number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 额外攻击力)</number>伤害，持续<number of=\"BuffDuration\">8</number>秒。至多可叠加<number of=\"MaxStacks\">3</number>层。<br>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "28/26/24/22/20"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseDamageBonusAD": [
+                    0.9
+                ],
+                "BuffDuration": [
+                    8
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "MinionDamageRatio": [
+                    0.6
+                ],
+                "RampageBonusRatio": [
+                    3
+                ],
+                "RampageCooldownReduction": [
+                    0.75
+                ],
+                "RampageDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/90/120/150/180 (+90% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 额外攻击力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "36/54/72/90/108 (+54% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                54,
+                                72,
+                                90,
+                                108
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "54% 额外攻击力",
+                            "values": [
+                                0.54
+                            ]
+                        }
+                    ]
+                },
+                "RampageBonusDamagePerc": {
+                    "text": "3 (+3% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% 额外攻击力",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/95/120/145/170 (+90% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 额外攻击力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "42/57/72/87/102 (+54% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        42,
+                                        57,
+                                        72,
+                                        87,
+                                        102
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "54% 额外攻击力",
+                                    "values": [
+                                        0.54
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "赫卡里姆猛劈周围的敌人，造成70/95/120/145/170 (+90% 额外攻击力)物理伤害。如果这个技能命中了敌人，那么他会获得一层效果，来使这次技能的冷却时间缩短0.75秒并提升此技能3% (+3% / 100 额外攻击力)伤害，持续8秒。至多可叠加3层。",
+                    "markup": "赫卡里姆猛劈周围的敌人，造成<physicalDamage><number of=\"Damage\">70/95/120/145/170 (+90% 额外攻击力)</number>物理伤害</physicalDamage>。如果这个技能命中了敌人，那么他会获得一层效果，来使这次技能的冷却时间缩短<number of=\"RampageCooldownReduction\">0.75</number>秒并提升此技能<number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 额外攻击力)</number>伤害，持续<number of=\"BuffDuration\">8</number>秒。至多可叠加<number of=\"MaxStacks\">3</number>层。<br>"
+                },
+                "URF": {
+                    "values": {
+                        "RampageCooldownReduction": [
+                            0
+                        ]
+                    },
+                    "description": "赫卡里姆猛劈周围的敌人，造成60/90/120/150/180 (+90% 额外攻击力)物理伤害。如果这个技能命中了敌人，那么他会获得一层效果，来使这次技能的冷却时间缩短0秒并提升此技能3% (+3% / 100 额外攻击力)伤害，持续8秒。至多可叠加3层。",
+                    "markup": "赫卡里姆猛劈周围的敌人，造成<physicalDamage><number of=\"Damage\">60/90/120/150/180 (+90% 额外攻击力)</number>物理伤害</physicalDamage>。如果这个技能命中了敌人，那么他会获得一层效果，来使这次技能的冷却时间缩短<number of=\"RampageCooldownReduction\">0</number>秒并提升此技能<number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 额外攻击力)</number>伤害，持续<number of=\"BuffDuration\">8</number>秒。至多可叠加<number of=\"MaxStacks\">3</number>层。<br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HecarimW",
+            "name": "恐惧之灵",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_spiritofdread.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                525
+            ],
+            "summary": "赫卡里姆获得护甲和魔抗。赫卡里姆对附近敌人造成魔法伤害，并基于敌人所受的伤害来恢复生命值。",
+            "description": "赫卡里姆在4秒里对附近的敌人们持续造成共80/120/160/200/240 (+80% 法术强度)魔法伤害。\n赫卡里姆获得5/10/15/20/25 护甲和魔法抗性并治疗自身，治疗数额相当于这些敌人受到的来自赫卡里姆的25%伤害和来自赫卡里姆友军的12.5%伤害。",
+            "details": "赫卡里姆从小兵或野怪处获得的治疗效果无法超过120/150/180/210/240生命值。",
+            "markup": "赫卡里姆在<number of=\"BuffDuration\">4</number>秒里对附近的敌人们持续造成共<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% 法术强度)</number>魔法伤害</magicDamage>。<br><br>赫卡里姆获得<passive><number of=\"ResistAmount\">5/10/15/20/25</number></passive> <scaleArmor>护甲</scaleArmor>和<scaleMR>魔法抗性</scaleMR>并治疗自身，治疗数额相当于这些敌人受到的来自赫卡里姆的<healing><number of=\"LeechAmount\" unit=\"%\">25%</number>伤害</healing>和来自赫卡里姆友军的<healing><number of=\"AllyTooltipLeachValue\" unit=\"%\">12.5%</number>伤害</healing>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "额外双抗",
+                    "text": "5/10/15/20/25"
+                },
+                {
+                    "name": "治疗效果封顶值",
+                    "text": "120/150/180/210/240"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageLeechPerc": [
+                    25
+                ],
+                "HealBonusADRatio": [
+                    0.02
+                ],
+                "MinionHealCap": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "NonSelfLeechRatio": [
+                    0.5
+                ],
+                "ResistAmount": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "TickTime": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AllyTooltipLeachValue": {
+                    "text": "12.5",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5
+                            ]
+                        }
+                    ]
+                },
+                "LeechAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "DamageLeechPerc": [
+                            35
+                        ],
+                        "HealBonusADRatio": [
+                            0.03
+                        ]
+                    },
+                    "formulas": {
+                        "AllyTooltipLeachValue": {
+                            "text": "17.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeechAmount": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+120% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 法术强度",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "赫卡里姆在4秒里对附近的敌人们持续造成共80/120/160/200/240 (+120% 法术强度)魔法伤害。\n赫卡里姆获得5/10/15/20/25 护甲和魔法抗性并治疗自身，治疗数额相当于这些敌人受到的来自赫卡里姆的35%伤害和来自赫卡里姆友军的17.5%伤害。",
+                    "markup": "赫卡里姆在<number of=\"BuffDuration\">4</number>秒里对附近的敌人们持续造成共<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+120% 法术强度)</number>魔法伤害</magicDamage>。<br><br>赫卡里姆获得<passive><number of=\"ResistAmount\">5/10/15/20/25</number></passive> <scaleArmor>护甲</scaleArmor>和<scaleMR>魔法抗性</scaleMR>并治疗自身，治疗数额相当于这些敌人受到的来自赫卡里姆的<healing><number of=\"LeechAmount\" unit=\"%\">35%</number>伤害</healing>和来自赫卡里姆友军的<healing><number of=\"AllyTooltipLeachValue\" unit=\"%\">17.5%</number>伤害</healing>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HecarimRamp",
+            "name": "毁灭冲锋",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_devastingcharge.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 法力",
+            "range": [
+                300
+            ],
+            "summary": "赫卡里姆获得不断提升的移动速度加成并且移动时可以无视单位的碰撞体积。他的下一次攻击将会击退目标，并且造成额外物理伤害，伤害值基于他在激活该技能后所移动的距离。",
+            "description": "赫卡里姆变为幽灵状态，并获得25%移动速度，在4秒里持续提升至65%。他的下次攻击会击退目标并造成30/45/60/75/90 (+50% 额外攻击力)到60/90/120/150/180 (+100% 额外攻击力)物理伤害。击退距离和伤害随此技能期间的位移距离而增长。",
+            "details": "幽灵状态的单位无视其它单位的碰撞体积。\n这个技能的剩余持续时间会在暗影冲击期间时暂停。\n这个技能会在造成伤害时触发技能特效。",
+            "markup": "赫卡里姆变为幽灵状态，并获得<speed><number of=\"MinMoveSpeed\" times=\"100\" unit=\"%\">25%</number>移动速度</speed>，在<number of=\"Duration\">4</number>秒里持续提升至<speed><number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">65%</number></speed>。他的下次攻击会<status>击退</status>目标并造成<physicalDamage><number of=\"MinDamage\">30/45/60/75/90 (+50% 额外攻击力)</number></physicalDamage>到<physicalDamage><number of=\"MaxDamage\">60/90/120/150/180 (+100% 额外攻击力)</number>物理伤害</physicalDamage>。<status>击退</status>距离和伤害随此技能期间的位移距离而增长。",
+            "levelUp": [
+                {
+                    "name": "最小伤害",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "最大伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "DistanceToMaxDamage": [
+                    1200
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MaxKnockback": [
+                    350
+                ],
+                "MaxMoveSpeed": [
+                    0.65
+                ],
+                "MinBaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "MinKnockback": [
+                    150
+                ],
+                "MinMoveSpeed": [
+                    0.25
+                ],
+                "TimeToMaxMoveSpeed": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "60/90/120/150/180 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "30/45/60/75/90 (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.6
+                        ],
+                        "MaxBaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ],
+                        "MinBaseDamage": [
+                            50,
+                            65,
+                            80,
+                            95,
+                            110
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "100/130/160/190/220 (+120% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% 额外攻击力",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "50/65/80/95/110 (+60% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 额外攻击力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "赫卡里姆变为幽灵状态，并获得25%移动速度，在4秒里持续提升至65%。他的下次攻击会击退目标并造成50/65/80/95/110 (+60% 额外攻击力)到100/130/160/190/220 (+120% 额外攻击力)物理伤害。击退距离和伤害随此技能期间的位移距离而增长。",
+                    "markup": "赫卡里姆变为幽灵状态，并获得<speed><number of=\"MinMoveSpeed\" times=\"100\" unit=\"%\">25%</number>移动速度</speed>，在<number of=\"Duration\">4</number>秒里持续提升至<speed><number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">65%</number></speed>。他的下次攻击会<status>击退</status>目标并造成<physicalDamage><number of=\"MinDamage\">50/65/80/95/110 (+60% 额外攻击力)</number></physicalDamage>到<physicalDamage><number of=\"MaxDamage\">100/130/160/190/220 (+120% 额外攻击力)</number>物理伤害</physicalDamage>。<status>击退</status>距离和伤害随此技能期间的位移距离而增长。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HecarimUlt",
+            "name": "暗影冲击",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_onslaughtofshadows.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                50000
+            ],
+            "summary": "赫卡里姆召唤幽魂骑兵向前冲锋，对一条直线上的敌人造成魔法伤害。赫卡里姆会在完成他的冲锋时发出一道冲击波，来使周围的敌人惊慌失措地逃命。",
+            "description": "赫卡里姆召唤幽魂骑兵并向前冲锋，造成150/250/350 (+100% 法术强度)魔法伤害。赫卡里姆会在他冲锋的终点释放一道冲击波，来使敌人们恐惧0.75到1.5秒，随冲锋距离提升。",
+            "details": "赫卡里姆将移动至目标位置，但幽魂骑兵们总会冲完全程。",
+            "markup": "赫卡里姆召唤幽魂骑兵并向前冲锋，造成<magicDamage><number of=\"DamageDone\">150/250/350 (+100% 法术强度)</number>魔法伤害</magicDamage>。赫卡里姆会在他冲锋的终点释放一道冲击波，来使敌人们<status>恐惧</status><number of=\"FearDurationMin\">0.75</number>到<number of=\"FearDurationMax\">1.5</number>秒，随冲锋距离提升。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DashSpeed": [
+                    1100
+                ],
+                "FearDurationMax": [
+                    1.5
+                ],
+                "FearDurationMin": [
+                    0.75
+                ],
+                "MaxDashRange": [
+                    1000
+                ],
+                "RangeForMaxFearDuration": [
+                    950
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "150/250/350 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "DamageDone": {
+                            "text": "150/250/350 (+130% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% 法术强度",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "赫卡里姆召唤幽魂骑兵并向前冲锋，造成150/250/350 (+130% 法术强度)魔法伤害。赫卡里姆会在他冲锋的终点释放一道冲击波，来使敌人们恐惧0.75到1.5秒，随冲锋距离提升。",
+                    "markup": "赫卡里姆召唤幽魂骑兵并向前冲锋，造成<magicDamage><number of=\"DamageDone\">150/250/350 (+130% 法术强度)</number>魔法伤害</magicDamage>。赫卡里姆会在他冲锋的终点释放一道冲击波，来使敌人们<status>恐惧</status><number of=\"FearDurationMin\">0.75</number>到<number of=\"FearDurationMax\">1.5</number>秒，随冲锋距离提升。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "HecarimUltMissile",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileGrab",
+                    "speed": 1200,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileGrabEmpty",
+                    "speed": 1200,
+                    "width": 180,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4Audio",
+                    "speed": 1100,
+                    "width": 280,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4C",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4L1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4L2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4R1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4R2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                50000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "机动",
+        "陷阵"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02258
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HecarimBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "HecarimCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "HecarimBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

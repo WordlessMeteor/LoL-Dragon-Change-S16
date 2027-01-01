@@ -1,0 +1,843 @@
+{
+    "id": 16,
+    "alias": "Soraka",
+    "name": "ソラカ",
+    "title": "星の子",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/16.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 5,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.14,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 44.2,
+        "critDamage": 2,
+        "health": 605,
+        "healthPerLevel": 88,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 425,
+        "manaPerLevel": 40,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Consecration_Self",
+            "name": "救済の足音",
+            "icon": "game/assets/characters/soraka/hud/icons2d/soraka_passive.png",
+            "ranks": 1,
+            "range": [
+                2500
+            ],
+            "summary": "近くにいる体力の少ない味方に向かって移動する際に、ソラカの移動速度が増加する。",
+            "description": "体力が40%未満の味方チャンピオンへ向かっていく際、移動速度が90%増加する。",
+            "details": "味方は自身から範囲2500以内にいる必要がある。",
+            "markup": "体力が<number of=\"HealthThreshold\" times=\"100\" unit=\"%\">40%</number>未満の味方チャンピオンへ向かっていく際、移動速度が<speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">90%</number></speed>増加する。",
+            "values": {
+                "HealthThreshold": [
+                    0.4
+                ],
+                "MovementSpeed": [
+                    0.9
+                ]
+            },
+            "castRange": [
+                2500
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SorakaQ",
+            "name": "星のささやき",
+            "icon": "game/assets/characters/soraka/hud/icons2d/soraka_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 マナ",
+            "range": [
+                810
+            ],
+            "summary": "指定地点に流れ星が落ち、周囲の敵ユニットに魔法ダメージとスロウ効果を与える。敵チャンピオンに「星のささやき」が命中した場合、ソラカの体力が回復する。",
+            "description": "流れ星を落として85/120/155/190/225 (+35% 魔力)の魔法ダメージを与え、1.5秒間30%のスロウ効果を付与する。\n敵チャンピオンに命中すると「再生」を獲得し、2.5秒かけて60/75/90/105/120 (+30% 魔力)の体力を回復する。また、同じ時間をかけて減衰していく20/22.5/25/27.5/30%の移動速度を獲得する。",
+            "markup": "流れ星を落として<magicDamage><number of=\"TotalDamage\">85/120/155/190/225 (+35% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">1.5</number>秒間<number of=\"MoveSpeedSlow\" times=\"100\" unit=\"%\">30%</number>の<status>スロウ効果</status>を付与する。<br><br>敵チャンピオンに命中すると<keywordMajor>「再生」</keywordMajor>を獲得し、<number of=\"HotDuration\">2.5</number>秒かけて<healing><number of=\"TotalHot\">60/75/90/105/120 (+30% 魔力)</number>の体力</healing>を回復する。また、同じ時間をかけて減衰していく<speed><number of=\"MoveSpeedHaste\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number>の移動速度</speed>を獲得する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "85/120/155/190/225"
+                },
+                {
+                    "name": "体力回復(再生)",
+                    "text": "60/75/90/105/120"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    120,
+                    155,
+                    190,
+                    225
+                ],
+                "BaseHoT": [
+                    60,
+                    75,
+                    90,
+                    105,
+                    120
+                ],
+                "HealAPRatio": [
+                    0.3
+                ],
+                "HotDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2.5
+                ],
+                "MoveSpeedHaste": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeedSlow": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/120/155/190/225 (+35% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                120,
+                                155,
+                                190,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "TotalHot": {
+                    "text": "60/75/90/105/120 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseHoT": [
+                            75,
+                            90,
+                            105,
+                            120,
+                            135
+                        ],
+                        "HealAPRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHot": {
+                            "text": "75/90/105/120/135 (+40% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        90,
+                                        105,
+                                        120,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "流れ星を落として85/120/155/190/225 (+35% 魔力)の魔法ダメージを与え、1.5秒間30%のスロウ効果を付与する。\n敵チャンピオンに命中すると「再生」を獲得し、2.5秒かけて75/90/105/120/135 (+40% 魔力)の体力を回復する。また、同じ時間をかけて減衰していく20/22.5/25/27.5/30%の移動速度を獲得する。",
+                    "markup": "流れ星を落として<magicDamage><number of=\"TotalDamage\">85/120/155/190/225 (+35% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">1.5</number>秒間<number of=\"MoveSpeedSlow\" times=\"100\" unit=\"%\">30%</number>の<status>スロウ効果</status>を付与する。<br><br>敵チャンピオンに命中すると<keywordMajor>「再生」</keywordMajor>を獲得し、<number of=\"HotDuration\">2.5</number>秒かけて<healing><number of=\"TotalHot\">75/90/105/120/135 (+40% 魔力)</number>の体力</healing>を回復する。また、同じ時間をかけて減衰していく<speed><number of=\"MoveSpeedHaste\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number>の移動速度</speed>を獲得する。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseHoT": [
+                            80,
+                            110,
+                            140,
+                            170,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHot": {
+                            "text": "80/110/140/170/200 (+30% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        110,
+                                        140,
+                                        170,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔力",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "流れ星を落として85/120/155/190/225 (+35% 魔力)の魔法ダメージを与え、1.5秒間30%のスロウ効果を付与する。\n敵チャンピオンに命中すると「再生」を獲得し、2.5秒かけて80/110/140/170/200 (+30% 魔力)の体力を回復する。また、同じ時間をかけて減衰していく20/22.5/25/27.5/30%の移動速度を獲得する。",
+                    "markup": "流れ星を落として<magicDamage><number of=\"TotalDamage\">85/120/155/190/225 (+35% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">1.5</number>秒間<number of=\"MoveSpeedSlow\" times=\"100\" unit=\"%\">30%</number>の<status>スロウ効果</status>を付与する。<br><br>敵チャンピオンに命中すると<keywordMajor>「再生」</keywordMajor>を獲得し、<number of=\"HotDuration\">2.5</number>秒かけて<healing><number of=\"TotalHot\">80/110/140/170/200 (+30% 魔力)</number>の体力</healing>を回復する。また、同じ時間をかけて減衰していく<speed><number of=\"MoveSpeedHaste\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number>の移動速度</speed>を獲得する。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseHoT": [
+                            75,
+                            90,
+                            105,
+                            120,
+                            135
+                        ],
+                        "HealAPRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHot": {
+                            "text": "75/90/105/120/135 (+40% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        90,
+                                        105,
+                                        120,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "流れ星を落として85/120/155/190/225 (+35% 魔力)の魔法ダメージを与え、1.5秒間30%のスロウ効果を付与する。\n敵チャンピオンに命中すると「再生」を獲得し、2.5秒かけて75/90/105/120/135 (+40% 魔力)の体力を回復する。また、同じ時間をかけて減衰していく20/22.5/25/27.5/30%の移動速度を獲得する。",
+                    "markup": "流れ星を落として<magicDamage><number of=\"TotalDamage\">85/120/155/190/225 (+35% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">1.5</number>秒間<number of=\"MoveSpeedSlow\" times=\"100\" unit=\"%\">30%</number>の<status>スロウ効果</status>を付与する。<br><br>敵チャンピオンに命中すると<keywordMajor>「再生」</keywordMajor>を獲得し、<number of=\"HotDuration\">2.5</number>秒かけて<healing><number of=\"TotalHot\">75/90/105/120/135 (+40% 魔力)</number>の体力</healing>を回復する。また、同じ時間をかけて減衰していく<speed><number of=\"MoveSpeedHaste\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number>の移動速度</speed>を獲得する。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SorakaQMissile",
+                    "speed": 1100,
+                    "width": 1,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "SorakaQReturnMissile",
+                    "speed": 1400,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                810
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SorakaW",
+            "name": "星霊の癒し",
+            "icon": "game/assets/characters/soraka/hud/icons2d/soraka_w.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "最大体力の10%、40/45/50/55/60マナ",
+            "range": [
+                550
+            ],
+            "summary": "自身の体力を消費し、指定した味方チャンピオンの体力を回復する。",
+            "description": "自分以外の味方チャンピオン1体の体力を90/110/130/150/170 (+50% 魔力)回復する。\n自身が「再生」の効果を受けている場合、体力コストが80/85/90/95/100%減少し、対象に2.5秒間「再生」を付与する。",
+            "details": "このスキルは自身の体力が5% 最大体力未満だと発動できない。",
+            "markup": "自分以外の味方チャンピオン1体の<healing>体力を<number of=\"TotalHeal\">90/110/130/150/170 (+50% 魔力)</number></healing>回復する。<br><br>自身が<keywordMajor>「再生」</keywordMajor>の効果を受けている場合、体力コストが<number of=\"PercentHealthCostRefund\" times=\"100\" unit=\"%\">80/85/90/95/100%</number>減少し、対象に<number of=\"SorakaQ:HotDuration\">2.5</number>秒間<keywordMajor>「再生」</keywordMajor>を付与する。",
+            "levelUp": [
+                {
+                    "name": "体力回復量",
+                    "text": "90/110/130/150/170"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "体力コスト減少",
+                    "text": "80/85/90/95/100%"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    90,
+                    110,
+                    130,
+                    150,
+                    170
+                ],
+                "MinimumPercentHealth": [
+                    0.05
+                ],
+                "PercentHealthCost": [
+                    0.1
+                ],
+                "PercentHealthCostRefund": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ]
+            },
+            "formulas": {
+                "MinimumHealth": {
+                    "text": "5% 最大体力",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% 最大体力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "SorakaQ:HotDuration": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "90/110/130/150/170 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                110,
+                                130,
+                                150,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PercentHealthCost": [
+                            0.05
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "PercentHealthCost": [
+                            0.05
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SorakaE",
+            "name": "星の静寂",
+            "icon": "game/assets/characters/soraka/hud/icons2d/soraka_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "range": [
+                925
+            ],
+            "summary": "指定した場所に時空の渦を生じさせ、巻き込んだ敵チャンピオンすべてにサイレンス効果を付与する。さらに渦が消滅した瞬間に渦の範囲内に居るすべての敵チャンピオンにスネア効果を付与する。",
+            "description": "星々の渦巻くフィールドを作り出し、チャンピオンに70/95/120/145/170 (+40% 魔力)の魔法ダメージを与える。このフィールドは1.5秒間持続し、範囲内の敵にサイレンス効果を与える。フィールドが消滅した瞬間、範囲内に残っていたチャンピオンに1/1.25/1.5/1.75/2秒間のスネア効果を付与し、70/95/120/145/170 (+40% 魔力)の魔法ダメージを与える。",
+            "markup": "星々の渦巻くフィールドを作り出し、チャンピオンに<magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与える。このフィールドは<number of=\"RootDelay\">1.5</number>秒間持続し、範囲内の敵に<status>サイレンス効果</status>を与える。フィールドが消滅した瞬間、範囲内に残っていたチャンピオンに<number of=\"RootDuration\">1/1.25/1.5/1.75/2</number>秒間の<status>スネア効果</status>を付与し、<magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "スネア効果時間",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "RootDelay": [
+                    1.5
+                ],
+                "RootDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                875
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SorakaR",
+            "name": "星に願いを",
+            "icon": "game/assets/characters/soraka/hud/icons2d/soraka_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                25000
+            ],
+            "summary": "ソラカとすべての味方チャンピオンが降り注ぐ希望の光で満たされ、瞬時に体力が回復する。",
+            "description": "聖なる力を呼び覚まし、距離に関係なくすべての味方チャンピオンの体力を150/250/350 (+50% 魔力)回復する。体力が40%未満の対象は、回復量が225/375/525 (+75% 魔力)に増加する。",
+            "markup": "聖なる力を呼び覚まし、距離に関係なくすべての味方チャンピオンの<healing>体力を<number of=\"HealingCalc\">150/250/350 (+50% 魔力)</number></healing>回復する。体力が40%未満の対象は、回復量が<healing><number of=\"AmpedHealing\">225/375/525 (+75% 魔力)</number></healing>に増加する。",
+            "levelUp": [
+                {
+                    "name": "体力回復量",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    150,
+                    250,
+                    350
+                ],
+                "HealingAmpForLowHealthAllies": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AmpedHealing": {
+                    "text": "225/375/525 (+75% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "HealingCalc": {
+                    "text": "150/250/350 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "味方保護",
+        "行動妨害"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02144
+        }
+    ],
+    "attack": {
+        "castTime": 0.2992,
+        "missileSpeed": 1000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SorakaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "SorakaCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "SorakaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

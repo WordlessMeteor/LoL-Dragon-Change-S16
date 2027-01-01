@@ -1,0 +1,830 @@
+{
+    "id": 238,
+    "alias": "Zed",
+    "name": "劫",
+    "title": "影忍至尊",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/238.png",
+    "resource": "能量",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.7,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 654,
+        "healthPerLevel": 99,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 29,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZedPassive",
+            "name": "強者特權",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedp.png",
+            "ranks": 1,
+            "summary": "劫的普攻對低生命值的目標造成額外魔法傷害。此效果每隔幾秒只能在同一名敵方英雄身上作用一次。",
+            "description": "當劫對生命低於 50% 的敵人普攻時，會造成額外 5/7.5/10% (等級 1/7/17) 最大生命的魔法傷害。敵方英雄每 10 秒才能被此效果命中一次。",
+            "details": "此技能對野怪造成 75% 傷害。對史詩級野怪造成的傷害上限為 175 傷害。",
+            "markup": "當劫對生命低於 <number of=\"CurrentHealthThreshold\" times=\"100\" unit=\"%\">50%</number> 的敵人普攻時，會造成額外 <magicDamage><number of=\"MaxHPDamage\" times=\"100\" unit=\"%\">5/7.5/10% (等級 1/7/17)</number> 最大生命的魔法傷害</magicDamage>。敵方英雄每 <number of=\"PerUnitCD\">10</number> 秒才能被此效果命中一次。",
+            "values": {
+                "CurrentHealthThreshold": [
+                    0.5
+                ],
+                "MonsterDamageCap": [
+                    175
+                ],
+                "MonsterDamageMod": [
+                    0.75
+                ],
+                "PerUnitCD": [
+                    10
+                ],
+                "ShenZedQuestBonus": [
+                    0.02
+                ],
+                "ShenZedQuestKillCount": [
+                    2
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "5/7.5/10% (等級 1/7/17) 目標最大生命",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "5/7.5/10% (等級 1/7/17) 目標最大生命",
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxHPDamage": {
+                    "text": "5/7.5/10% (等級 1/7/17)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/7.5/10% (等級 1/7/17) 目標最大生命",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "5/7.5/10% (等級 1/7/17) 目標最大生命",
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{6a1a62e9}": {
+                    "text": "5/7.5/10% (等級 1/7/17)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{ad3d785f}": {
+                    "text": "7/9.5/12% (等級 1/7/17)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.12,
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerUnitCD": [
+                            6
+                        ]
+                    },
+                    "description": "當劫對生命低於 50% 的敵人普攻時，會造成額外 5/7.5/10% (等級 1/7/17) 最大生命的魔法傷害。敵方英雄每 6 秒才能被此效果命中一次。",
+                    "markup": "當劫對生命低於 <number of=\"CurrentHealthThreshold\" times=\"100\" unit=\"%\">50%</number> 的敵人普攻時，會造成額外 <magicDamage><number of=\"MaxHPDamage\" times=\"100\" unit=\"%\">5/7.5/10% (等級 1/7/17)</number> 最大生命的魔法傷害</magicDamage>。敵方英雄每 <number of=\"PerUnitCD\">6</number> 秒才能被此效果命中一次。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ZedQ",
+            "name": "風魔手裡劍",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75,
+                70,
+                65,
+                60,
+                55
+            ],
+            "costText": "75/70/65/60/55 能量",
+            "range": [
+                900
+            ],
+            "summary": "劫和影分身共同擲出手裡劍。\n每個手裡劍對每個命中的敵人都將造成傷害。",
+            "description": "劫和影分身共同擲出手裡劍，造成 80/120/160/200/240 (+100% 額外物理攻擊) 物理傷害，第一個擊中的目標受到全部傷害，之後的目標只會受到 48/72/96/120/144 (+60% 額外物理攻擊) 物理傷害。",
+            "markup": "劫和<keywordMajor>影分身</keywordMajor>共同擲出手裡劍，造成 <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+100% 額外物理攻擊)</number> 物理傷害</physicalDamage>，第一個擊中的目標受到全部傷害，之後的目標只會受到 <physicalDamage><number of=\"PassThroughDamage\">48/72/96/120/144 (+60% 額外物理攻擊)</number> 物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "能量消耗",
+                    "text": "75/70/65/60/55"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "PassThroughDamage": {
+                    "text": "48/72/96/120/144 (+60% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                48,
+                                72,
+                                96,
+                                120,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 額外物理攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+100% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ZedQMissile",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        925
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZedW",
+            "name": "疾風殘影",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedw.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                40,
+                35,
+                30,
+                25,
+                20
+            ],
+            "costText": "40/35/30/25/20 能量",
+            "range": [
+                650
+            ],
+            "summary": "被動：只要劫跟他的影分身利用同個技能打擊一位敵人，劫便會獲得能量。每個施放的技能只會讓劫獲得一次能量。\n主動： 劫的影分身向前衝刺，然後停留在該地數秒。重啟疾風殘影會讓劫跟影分身交換位置。",
+            "description": "被動：劫及其影分身用相同技能命中敵軍時，獲得30/35/40/45/50能量。\n主動：劫的影分身向前衝刺，停留於該處5秒。重新施放此技能會讓劫與此影分身交換位置。",
+            "details": "每個施放的技能只會讓劫獲得一次能量。",
+            "markup": "<spellPassive>被動：</spellPassive>劫及其<keywordMajor>影分身</keywordMajor>用相同技能命中敵軍時，獲得<keywordMajor><number of=\"EnergyRestoreDoubleHit\">30/35/40/45/50</number>能量</keywordMajor>。<br><br><spellActive>主動：</spellActive>劫的<keywordMajor>影分身</keywordMajor>向前衝刺，停留於該處<number of=\"ShadowDurationTooltip\">5</number>秒。<recast>重新施放</recast>此技能會讓劫與此<keywordMajor>影分身</keywordMajor>交換位置。",
+            "levelUp": [
+                {
+                    "name": "能量回饋",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "能量消耗",
+                    "text": "40/35/30/25/20"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "EnergyRestoreDoubleHit": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MimickRange": [
+                    25000
+                ],
+                "RecastRange": [
+                    2000
+                ],
+                "ShadowDuration": [
+                    5.25
+                ],
+                "ShadowDurationTooltip": [
+                    5
+                ],
+                "SwapTimeLimit": [
+                    5.25
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ZedWMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZedE",
+            "name": "影斬",
+            "icon": "game/assets/characters/zed/hud/icons2d/zede.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 能量",
+            "range": [
+                290
+            ],
+            "summary": "劫和影分身共同發動斬擊，對周圍的敵人造成傷害。影分身的影斬命中敵人時，會造成緩速效果。",
+            "description": "劫和影分身共同發動斬擊，對周圍的敵人造成 70/92.5/115/137.5/160 (+70% 額外物理攻擊) 物理傷害。\n當本尊的影斬命中一位敵方英雄時，會降低疾風殘影 3 秒的冷卻時間。\n當影分身的影斬命中一位敵人時，會造成 20/25/30/35/40% 的緩速效果，持續 1.5 秒。如果敵人同時受到本尊和分身多重的影斬時，不會受到額外的傷害，但會受到 30/37.5/45/52.5/60% 的緩速效果。",
+            "markup": "劫和<keywordMajor>影分身</keywordMajor>共同發動斬擊，對周圍的敵人造成 <physicalDamage><number of=\"TotalDamage\">70/92.5/115/137.5/160 (+70% 額外物理攻擊)</number> 物理傷害</physicalDamage>。<br><br>當本尊的影斬命中一位敵方英雄時，會降低<spellName>疾風殘影</spellName> <number of=\"ShadowHitCDR\">3</number> 秒的冷卻時間。<br><br>當<keywordMajor>影分身</keywordMajor>的影斬命中一位敵人時，會造成 <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> 的<status>緩速</status>效果，持續 <number of=\"SlowDuration\">1.5</number> 秒。如果敵人同時受到本尊和分身多重的影斬時，不會受到額外的傷害，但會受到 <number of=\"MoveSpeedModBonus\" times=\"-100\" unit=\"%\">30/37.5/45/52.5/60%</number> 的緩速效果。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/92.5/115/137.5/160"
+                },
+                {
+                    "name": "緩速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    92.5,
+                    115,
+                    137.5,
+                    160
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ],
+                "MoveSpeedModBonus": [
+                    -0.3,
+                    -0.375,
+                    -0.45,
+                    -0.525,
+                    -0.6
+                ],
+                "ShadowHitCDR": [
+                    3
+                ],
+                "ShadowRadius": [
+                    290
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "ZedRadius": [
+                    315
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/92.5/115/137.5/160 (+70% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                92.5,
+                                115,
+                                137.5,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% 額外物理攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                290
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZedR",
+            "name": "死亡印記",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "costText": "無消耗",
+            "range": [
+                625
+            ],
+            "summary": "劫變得無法被指定並衝向一位敵方英雄，標記他們。3 秒後，印記會引爆，並再度造成一部分等同於目標被標記期間受到所有來自劫的傷害。",
+            "description": "劫變得無法被指定並衝向一位敵方英雄，標記他們。在 3 秒後，印記會引爆，造成100% 物理攻擊物理傷害 + 25/40/55% 標記期間目標所受到劫的傷害。\n衝刺會在後方留下一個影分身，持續 7.5 秒。劫可以重新施放死亡印記讓他與影分身交換位置 。",
+            "details": "無法被指定的單位不會受到敵人攻擊或技能的影響，除非在進入此狀態前已被其影響。\n重新施放期間結束後，影分身會再額外留存 1.5 秒。",
+            "markup": "劫變得無法被指定並衝向一位敵方英雄，標記他們。在 <number of=\"RDeathMarkDuration\">3</number> 秒後，印記會引爆，造成<physicalDamage><number of=\"RCalculatedDamage\">100% 物理攻擊</number>物理傷害</physicalDamage> + <number of=\"RDamageAmp\" times=\"100\" unit=\"%\">25/40/55%</number> 標記期間目標所受到劫的傷害。<br><br>衝刺會在後方留下一個<keywordMajor>影分身</keywordMajor>，持續 <number of=\"RShadowDurationDisplayed\">7.5</number> 秒。劫可以<recast>重新施放</recast>死亡印記讓他與<keywordMajor>影分身</keywordMajor>交換位置 。",
+            "levelUp": [
+                {
+                    "name": "爆裂印記傷害",
+                    "text": "25/40/55%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    0
+                ],
+                "RCanSwapBuffDuration": [
+                    7.5
+                ],
+                "RDamageAmp": [
+                    0.25,
+                    0.4,
+                    0.55
+                ],
+                "RDeathMarkDuration": [
+                    3
+                ],
+                "RGhostedDuration": [
+                    4
+                ],
+                "RReactivateCD": [
+                    0.5
+                ],
+                "RShadowDurationDisplayed": [
+                    7.5
+                ],
+                "RVisionDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "100% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{43a019eb}": {
+                    "text": "8",
+                    "parts": [
+                        {
+                            "values": [
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "ZedR2",
+                    "name": "移形換影",
+                    "icon": "game/assets/characters/zed/hud/icons2d/zedr2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        120,
+                        100,
+                        80
+                    ],
+                    "costText": "無消耗",
+                    "description": "劫和影分身交換位置。",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "ZedRMissile",
+                            "speed": 1750,
+                            "width": 60,
+                            "castRange": [
+                                25000
+                            ]
+                        }
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ZedRMissile",
+                    "speed": 1750,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "爆發",
+        "高機動性"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0391
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.01441
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "ZedCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ZedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

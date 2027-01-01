@@ -1,0 +1,730 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "Yasuo",
+    "title": "il reietto",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "Flusso",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.9,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "Via del vagabondo",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "La probabilità di colpo critico di Yasuo aumenta. Inoltre, quando Yasuo si muove accumula punti che lo portano a ottenere uno scudo. Lo scudo si attiva quando subisce danni da un campione o da un mostro.",
+            "description": "Determinazione: Muoversi conferisce Flusso a Yasuo, riempiendo la sua barra delle risorse. Muoversi più in fretta conferisce più Flusso. Al massimo del Flusso, i danni di un campione o di un mostro conferiscono brevemente uno 125–600 (Livello 1–18) scudo.\nIntento: La probabilità di colpo critico di Yasuo aumenta di un 100% ma i suoi danni critici sono ridotti a 200%. Ottieni 0.5 attacco fisico bonus per ogni 1% di probabilità di colpo critico oltre il 100%.",
+            "details": "Intento viene calcolato dopo altri effetti che modificano la probabilità di colpo critico.\nBonus attuale: @f2@% probabilità di colpo critico, @f3@ attacco fisico bonus.",
+            "markup": "<spellPassive>Determinazione:</spellPassive> Muoversi conferisce <keywordMajor>Flusso</keywordMajor> a Yasuo, riempiendo la sua barra delle risorse. Muoversi più in fretta conferisce più <keywordMajor>Flusso</keywordMajor>. Al massimo del <keywordMajor>Flusso</keywordMajor>, i danni di un campione o di un mostro conferiscono brevemente uno <shield><number of=\"ShieldValue\">125–600 (Livello 1–18)</number> scudo</shield>.<br><br><spellPassive>Intento:</spellPassive> La probabilità di colpo critico di Yasuo aumenta di un <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number> ma i suoi danni critici sono ridotti a <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Ottieni <physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> attacco fisico bonus</physicalDamage> per ogni 1% di probabilità di colpo critico oltre il 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (Livello 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "Tempesta d'acciaio",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                475
+            ],
+            "summary": "Scatta in avanti, danneggiando tutti i nemici lungo una linea.\nSul colpo, Tempesta d'acciaio conferisce una carica di Tempesta incombente per qualche secondo. A 2 cariche, Tempesta d'acciaio rilascia una raffica che lancia in aria.\nTempesta d'acciaio conta come un attacco base e cresce nello stesso modo.",
+            "description": "Yasuo esegue un affondo, infliggendo 20/45/70/95/120 (+100% attacco fisico) danni fisici. Se colpisce, ottiene una carica per 6 secondi. A 2 cariche, l'uso successivo di questa abilità scaglia in avanti un tornado che infligge gli stessi danni e lancia in aria il bersaglio per 1 secondo.\nSe usato mentre scatta, questa abilità colpisce in un cerchio invece che in una linea.",
+            "details": "Questa abilità agisce come un attacco: può mettere a segno colpi critici che infliggono 20/45/70/95/120 (+200% attacco fisico) danni fisici, applicare effetti sul colpo e rubavita al primo nemico colpito, essere interrotta dagli effetti di controllo; inoltre, la sua ricarica e tempo di lancio sono ridotti in base alla velocità d'attacco.",
+            "markup": "Yasuo esegue un affondo, infliggendo <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% attacco fisico)</number> danni fisici</physicalDamage>. Se colpisce, ottiene una carica per <number of=\"GatheringStormDuration\">6</number> secondi. A 2 cariche, l'uso successivo di questa abilità scaglia in avanti un tornado che infligge gli stessi danni e <status>lancia in aria</status> il bersaglio per <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> secondo.<br><br>Se usato mentre scatta, questa abilità colpisce in un cerchio invece che in una linea.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "Muro di vento",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                400
+            ],
+            "summary": "Crea un muro di vento che blocca tutti i proiettili nemici per 4 secondi.",
+            "description": "Yasuo crea un muro di vento che blocca tutti i proiettili nemici per 4 secondi.",
+            "details": "Colpi e raggi delle torri non vengono bloccati.",
+            "levelUp": [
+                {
+                    "name": "Larghezza",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "Colpo di taglio",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                475
+            ],
+            "summary": "Scatta attraverso il nemico bersaglio, infliggendo danni magici. Ogni lancio aumenta i danni dello scatto successivo, fino a una quantità massima.\nL'abilità non può essere lanciata di nuovo sullo stesso nemico per qualche secondo.\nSe lanciata durante lo scatto, Tempesta d'acciaio colpirà in cerchio.",
+            "description": "Yasuo scatta attraverso un bersaglio, infliggendo 70/85/100/115/130 (+60% potere magico) (+20% attacco fisico bonus) danni magici. Ogni uso di questa abilità conferisce 17.5/21.25/25/28.75/32.5 (+15% potere magico) (+5% attacco fisico bonus) danni aggiuntivi agli usi successivi per 5 secondi, per un massimo di 4 volte.\nQuesta abilità ha una ricarica di 10/9/8/7/6 secondo/i per bersaglio.",
+            "markup": "Yasuo scatta attraverso un bersaglio, infliggendo <magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% potere magico) (+20% attacco fisico bonus)</number> danni magici</magicDamage>. Ogni uso di questa abilità conferisce <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% potere magico) (+5% attacco fisico bonus)</number></magicDamage> danni aggiuntivi agli usi successivi per <number of=\"StackDuration\">5</number> secondi, per un massimo di <number of=\"MaxStacks\">4</number> volte.<br><br>Questa abilità ha una ricarica di <number of=\"PerTargetCooldown\">10/9/8/7/6</number> secondo/i per bersaglio.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "Ricarica per unità",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% potere magico) (+5% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% potere magico",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% attacco fisico bonus",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% potere magico) (+20% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% attacco fisico bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "Ultimo respiro",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                1400
+            ],
+            "summary": "Appare vicino a un campione nemico in aria infliggendo danni fisici e mantenendo in aria i nemici già in aria nell'area. Conferisce il massimo del Flusso ma azzera le cariche di Tempesta incombente.\nPer un moderato periodo di tempo, i colpi critici di Yasuo ottengono una grande quantità di penetrazione armatura bonus.",
+            "description": "Yasuo si teletrasporta vicino a un campione nemico in aria infliggendo 200/350/500 (+150% attacco fisico bonus) danni fisici e mantenendo in aria tutti i nemici vicini già in aria per 1 secondo in più. Yasuo guadagna anche il massimo di Flusso, ma perde tutte le cariche di Tempesta d'acciaio.\nSuccessivamente i colpi critici di Yasuo ignorano 60% armatura bonus per 15 secondi.",
+            "markup": "Yasuo si teletrasporta vicino a un campione nemico <status>in aria</status> infliggendo <physicalDamage><number of=\"Damage\">200/350/500 (+150% attacco fisico bonus)</number> danni fisici</physicalDamage> e mantenendo <status>in aria</status> tutti i nemici vicini già in aria per <number of=\"RKnockupDuration\">1</number> secondo in più. Yasuo guadagna anche il massimo di <keywordMajor>Flusso</keywordMajor>, ma perde tutte le cariche di <spellName>Tempesta d'acciaio</spellName>.<br><br>Successivamente i colpi critici di Yasuo ignorano <scaleArmor><number of=\"RPercentArmorPen\" unit=\"%\">60%</number> armatura bonus</scaleArmor> per <number of=\"RBuffDuration\">15</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% attacco fisico bonus",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Duellante",
+        "Mobilità"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04124
+        },
+        {
+            "position": "TOP",
+            "share": 0.01565
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01434
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,725 @@
+{
+    "id": 60133,
+    "alias": "Jade_Quinn",
+    "name": "Квинн",
+    "title": "Крылья Демасии",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60133.png",
+    "resource": "Мана",
+    "stats": {
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 85,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 245,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_QuinnPassive",
+            "name": "Хищная птица",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_passive.png",
+            "ranks": 1,
+            "summary": "Вэлор периодически помечает врагов как уязвимых; Квинн может атаковать их, нанося доп. урон.",
+            "description": "Вэлор периодически помечает ближайшего врага как уязвимого на 4.5 сек. Атаки Квинн по уязвимым врагам дополнительно наносят 25–215 (Уровень 1–18) (+50% доп. силы атаки) ед. физ. урона.",
+            "details": "Перезарядка 10 сек. Сокращается до 7.5–4.5 (Уровень 1–18) сек., если Квинн поглощает метку.",
+            "markup": "Вэлор периодически помечает ближайшего врага как <keywordMajor>уязвимого</keywordMajor> на <number of=\"MarkDuration\">4.5</number> сек. Атаки Квинн по <keywordMajor>уязвимым</keywordMajor> врагам дополнительно наносят <physicalDamage><number of=\"BonusDamage\">25–215 (Уровень 1–18) (+50% доп. силы атаки)</number> ед. физ. урона</physicalDamage>.",
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "MarkCooldownPassive": [
+                    10
+                ],
+                "MarkCooldownRandomAdd": [
+                    2
+                ],
+                "MarkDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "25–215 (Уровень 1–18) (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{66b382eb}": {
+                    "text": "7.5–4.5 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7.5,
+                                7.32353,
+                                7.14706,
+                                6.97059,
+                                6.79412,
+                                6.61765,
+                                6.44118,
+                                6.26471,
+                                6.08824,
+                                5.91176,
+                                5.73529,
+                                5.55882,
+                                5.38235,
+                                5.20588,
+                                5.02941,
+                                4.85294,
+                                4.67647,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_QuinnQ",
+            "name": "Слепящий удар",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                1025
+            ],
+            "summary": "Вэлор вылетает и атакует первого врага на пути, нанося ему урон и ослепляя всех врагов рядом с этой точкой.",
+            "description": "За Квинн: Вэлор вылетает и атакует первого врага на пути. Затем он атакует всех ближайших врагов, нанося 70/110/150/190/230 (+50% силы умений) (+65% доп. силы атаки) ед. физ. урона и ослепляя их на 1.5 сек.\nЗа Вэлора: атакует всех ближайших врагов, нанося 70/110/150/190/230 (+50% силы умений) (+65% доп. силы атаки) ед. физ. урона и ослепляя их на 1.5 сек.",
+            "markup": "<keywordMajor>За Квинн</keywordMajor>: Вэлор вылетает и атакует первого врага на пути. Затем он атакует всех ближайших врагов, нанося <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% силы умений) (+65% доп. силы атаки)</number> ед. физ. урона</physicalDamage> и <status>ослепляя</status> их на <number of=\"BlindDuration\">1.5</number> сек.<br><br><keywordMajor>За Вэлора</keywordMajor>: атакует всех ближайших врагов, нанося <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% силы умений) (+65% доп. силы атаки)</number> ед. физ. урона</physicalDamage> и <status>ослепляя</status> их на <number of=\"BlindDuration\">1.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.65
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BlindDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% силы умений) (+65% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% доп. силы атаки",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnQ",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        1050
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnQMelee",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        275
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_QuinnW",
+            "name": "Обостренные чувства",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                2100
+            ],
+            "summary": "Пассивно (Квинн): при срабатывании Хищной птицы вы на несколько секунд получаете скорость атаки и скорость передвижения.\nПассивно (Вэлор): вы получаете скорость атаки.\nАктивно: вы раскрываете большую область вокруг Квинн и Вэлора.",
+            "description": "Пассивно (за Квинн): атакуя уязвимую цель, Квинн получает 20/25/30/35/40% скорости атаки и 20/30/40/50/60 скорости передвижения на 3 сек.\nПассивно (за Вэлора): получает 40/50/60/70/80% скорости атаки.\nАктивно: Вэлор раскрывает большую область поблизости на 2 сек.",
+            "markup": "<keywordMajor>Пассивно (за Квинн)</keywordMajor>: атакуя <keywordMajor>уязвимую</keywordMajor> цель, Квинн получает <speed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> скорости атаки</speed> и <speed><number of=\"MovespeedAmount\">20/30/40/50/60</number> скорости передвижения</speed> на <number of=\"BuffDuration\">3</number> сек.<br><br><keywordMajor>Пассивно (за Вэлора)</keywordMajor>: получает <speed><number of=\"ValorAttackSpeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> скорости атаки</speed>.<br><br><keywordMajor>Активно</keywordMajor>: Вэлор раскрывает большую область поблизости на <number of=\"VisionDuration\">2</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Скорость атаки",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "MovespeedAmount": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ValorAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "VisionDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    1950
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnWEnhanced",
+                    "speed": 2000,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnWTimingMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        150
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2100
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_QuinnE",
+            "name": "Рывок",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "range": [
+                700
+            ],
+            "summary": "Квинн или Вэлор совершает рывок к врагу, нанося урон, отбрасывая и замедляя цель. Если умение применяет Квинн, она отпрыгивает от цели, сохраняя дистанцию, а Вэлор ставит на нее метку Хищной птицы.",
+            "description": "За Квинн или Вэлора: совершает рывок к врагу, нанося цели 40/70/100/130/160 (+20% доп. силы атаки) ед. физ. урона, отбрасывая ее и снижая ее скорость передвижения на 50% (ослабевает за 2 сек.).\nЗа Квинн: также отпрыгивает от цели, а Вэлор ставит на нее метку уязвимости.",
+            "details": "Рывок Квинн совершается дальше, если она изначально была близко к цели.",
+            "markup": "<keywordMajor>За Квинн или Вэлора</keywordMajor>: совершает рывок к врагу, нанося цели <physicalDamage><number of=\"TotalDamage\">40/70/100/130/160 (+20% доп. силы атаки)</number> ед. физ. урона</physicalDamage>, <status>отбрасывая</status> ее и <status>снижая</status> ее скорость передвижения на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> (ослабевает за <number of=\"SlowDecayTime\">2</number> сек.).<br><br><keywordMajor>За Квинн</keywordMajor>: также отпрыгивает от цели, а Вэлор ставит на нее метку <keywordMajor>уязвимости</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDecayTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/70/100/130/160 (+20% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% доп. силы атаки",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                725
+            ],
+            "displayRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_QuinnR",
+            "name": "Парная команда",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                700
+            ],
+            "summary": "Вэлор заменяет Квинн на поле боя в роли мобильного бойца ближ. боя, получая бонус к скорости передвижения и изменяя ее умения. При повт. применении срабатывает Небесный удар, нанося урон всем врагам поблизости.",
+            "description": "За Квинн: Вэлор заменяет Квинн на поле боя в роли мобильного бойца ближнего боя на 20 сек. Он получает призрачность и 80/90/100% скорости передвижения (в бою бонус постепенно падает до 20/30/40%). Затем Вэлор может применить Небесный удар.\nНебесный удар (за Вэлора): Квинн возвращается, нанося 100/150/200 (+50% доп. силы атаки)–200/300/400 (+100% доп. силы атаки) ед. физ. урона всем врагам в большой области. Урон зависит от их недост. здоровья.",
+            "details": "Если Небесный удар не применялся до конца действия этого умения, он активируется автоматически.\nМакс. урон наносится при 25% тек. здоровья.",
+            "markup": "<keywordMajor>За Квинн</keywordMajor>: Вэлор заменяет Квинн на поле боя в роли мобильного бойца ближнего боя на <number of=\"TransformDuration\">20</number> сек. Он получает <status>призрачность</status> и <speed><number of=\"OoCMoveSpeed\" times=\"100\" unit=\"%\">80/90/100%</number> скорости передвижения</speed> (в бою бонус постепенно падает до <number of=\"CombatMoveSpeed\" times=\"100\" unit=\"%\">20/30/40%</number>). Затем Вэлор может применить <keywordMajor>Небесный удар</keywordMajor>.<br><br><keywordMajor>Небесный удар (за Вэлора)</keywordMajor>: Квинн возвращается, нанося <physicalDamage><number of=\"TotalDamage\">100/150/200 (+50% доп. силы атаки)</number>–<number of=\"{ea331176}\">200/300/400 (+100% доп. силы атаки)</number> ед. физ. урона</physicalDamage> всем врагам в большой области. Урон зависит от их недост. здоровья.",
+            "levelUp": [
+                {
+                    "name": "Скорость передвижения",
+                    "text": "80/90/100%"
+                },
+                {
+                    "name": "Минимальная скорость передвижения",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Минимальный урон",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "BonusAttackRange": [
+                    -400
+                ],
+                "CombatMoveSpeed": [
+                    0.2,
+                    0.3,
+                    0.4
+                ],
+                "MSLossPerSecond": [
+                    0.5
+                ],
+                "MaximumDamageMod": [
+                    2
+                ],
+                "OoCMoveSpeed": [
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "OoCTimer": [
+                    4
+                ],
+                "TargetHPforMaxDamage": [
+                    0.25
+                ],
+                "TransformDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{ea331176}": {
+                    "text": "200/300/400 (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Подвижность",
+        "Дуэлянт"
+    ],
+    "attack": {
+        "castTime": 0.26263264,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_QuinnBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_QuinnCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

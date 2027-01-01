@@ -1,0 +1,1001 @@
+{
+    "id": 234,
+    "alias": "Viego",
+    "name": "Viego",
+    "title": "Padlý král",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+    "stats": {
+        "acquisitionRange": 775,
+        "armor": 34,
+        "armorPerLevel": 4.6,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4,
+        "attackRange": 200,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViegoPassive",
+            "name": "Vladařova dominance",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_passive.png",
+            "ranks": 1,
+            "summary": "Z nepřátel, kteří před Viegem padnou, se stanou přízraky. Když Viego na takovýto přízrak zaútočí, zmocní se dočasně protivníkova těla, vyléčí se ve výši určitého procenta maximálního zdraví cíle a získá přístup k jeho základním schopnostem a předmětům. Ultimátku cíle nahradí možností bezplatně seslat svou vlastní.",
+            "description": "Z duší nepřátelských šampionů, kteří zemřou během 3 sek. od chvíle, kdy je Viego zasáhl, se stanou přízraky. Když Viego na takovýto přízrak zaútočí, ovládne ho, obnoví si 2% (+2% / 100 SS) (+2.5% / 100 bonusového ÚP) (+5% × bonusová rychlost útoků) (+0.4% / 100 bonusového zdraví) nepřítelova maximálního zdraví a na 10 sek. získá přístup k jeho neultimátním schopnostem, útokům a předmětům. Během této doby nahradí ultimátní schopnost cíle možností bezplatně seslat svou vlastní a získá 10% k rychlosti pohybu při přesunu směrem k nepřátelským šampionům.",
+            "details": "Během posednutí si Viego ponechá svá vyvolávačova kouzla, runy a talismany a nemůže používat aktivovatelné či spotřebovatelné předměty. Přebíjecí doby pasivních efektů předmětů se sdílejí přes všechna posednutí.",
+            "markup": "Z duší nepřátelských šampionů, kteří zemřou během <number of=\"TakedownWindow\">3</number> sek. od chvíle, kdy je Viego zasáhl, se stanou přízraky. Když Viego na takovýto přízrak zaútočí, <keywordMajor>ovládne</keywordMajor> ho, obnoví si <healing><number of=\"PercentHealthHeal\" unit=\"%\">2% (+2% / 100 SS) (+2.5% / 100 bonusového ÚP) (+5% × bonusová rychlost útoků) (+0.4% / 100 bonusového zdraví)</number> nepřítelova maximálního zdraví</healing> a na <number of=\"TransformDuration\">10</number> sek. získá přístup k jeho neultimátním schopnostem, útokům a předmětům. Během této doby nahradí ultimátní schopnost cíle možností bezplatně seslat svou vlastní a získá <speed><number of=\"MoveSpeedPercent\" times=\"100\" unit=\"%\">10%</number> k rychlosti pohybu</speed> při přesunu směrem k nepřátelským šampionům.",
+            "values": {
+                "BaseHealPercent": [
+                    2
+                ],
+                "InvulnTimeWhileAttackingSoul": [
+                    1
+                ],
+                "MoveSpeedPercent": [
+                    0.1
+                ],
+                "SoulDuration": [
+                    8
+                ],
+                "TakedownWindow": [
+                    3
+                ],
+                "TransformDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PercentHealthHeal": {
+                    "text": "2 (+2% SS) (+2.5% bonusového ÚP) (+5 × bonusová rychlost útoků) (+0.4% bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% SS",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% bonusového ÚP",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "5 × bonusová rychlost útoků",
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% bonusového zdraví",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViegoQ",
+            "name": "Čepel Padlého krále",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                600
+            ],
+            "summary": "Viegův přízračný meč pasivně způsobuje při zásahu bonusové poškození ve výši určitého procenta aktuálního zdraví cíle a nepřátele, které Viego nedávno poškodil některou svou schopností, zasáhne dvakrát a ukradne jim zdraví.\nViego může aktivací této schopnosti provést výpad svým obouručákem a probodnout tak nepřátele, kteří se nacházejí před ním.",
+            "description": "Pasivní efekt: Viegovy útoky způsobují dodatečné fyzické poškození ve výši 2/3/4/5/6% aktuálního zdraví. První útok proti nepříteli, kterému nedávno způsobil poškození některou svou schopností, zasáhne cíl ještě jednou, způsobí mu 20% ÚP (+15% SS) bodů fyzického poškození a obnoví Viegovi zdraví ve výši 150% takto způsobeného poškození. Tyto bonusy trvají i po dobu posednutí.\nAktivace: Viego bodne před sebe a způsobí 25/40/55/70/85 (+70% ÚP) (+15/24/33/42/51 × šance na kritický zásah) (+42% ÚP × šance na kritický zásah) bodů fyzického poškození.",
+            "details": "Druhý zásah může být kritický a mimo dobu posednutí aplikuje zásahové efekty. Při použití na příšery v džungli je jeho léčení snížené na 125% a proti poskokům na 100%.\nBonusové poškození při zásahu může způsobit kritický zásah o síle 3.4/5.1/6.8/8.5/10.2% aktuálního zdraví, minimálně způsobí 10/15/20/25/30 bodů poškození. U příšer v džungli nemůže překročit 80 bodů.\nDoba sesílání této schopnosti se zkracuje v závislosti na rychlosti útoků. Její poškození se zvyšuje v závislosti na šanci na kritický zásah a poškození kritickým zásahem, a to s 60% účinností.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Viegovy útoky způsobují dodatečné <physicalDamage>fyzické poškození ve výši <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> aktuálního zdraví</physicalDamage>. První útok proti nepříteli, kterému nedávno způsobil poškození některou svou schopností, zasáhne cíl ještě jednou, způsobí mu <physicalDamage><number of=\"SecondAttackDamage\">20% ÚP (+15% SS)</number> bodů fyzického poškození</physicalDamage> a obnoví Viegovi <healing>zdraví ve výši <number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> takto způsobeného poškození</healing>. Tyto bonusy trvají i po dobu <keywordMajor>posednutí</keywordMajor>.<br><br><spellActive>Aktivace: </spellActive>Viego bodne před sebe a způsobí <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% ÚP) (+15/24/33/42/51 × šance na kritický zásah) (+42% ÚP × šance na kritický zásah)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "% aktuálního zdraví",
+                    "text": "2/3/4/5/6%"
+                },
+                {
+                    "name": "Minimální poškození dle aktuálního zdraví",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    0.7
+                ],
+                "ActiveCritMod": [
+                    0.6
+                ],
+                "BonusDamageVsMonsters": [
+                    0
+                ],
+                "Damage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "HealModVsChamps": [
+                    1.5
+                ],
+                "HealModVsMinions": [
+                    1
+                ],
+                "HealModVsMonsters": [
+                    1.25
+                ],
+                "HealthCritMod": [
+                    0.7
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MinDamageOnHit": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MonsterCapOnHit": [
+                    80
+                ],
+                "PercentHealthOnHit": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "RectangleRange": [
+                    600
+                ],
+                "RectangleWidth": [
+                    125
+                ],
+                "SecondAttackAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "HealthCritDamage": {
+                    "text": "3.4/5.1/6.8/8.5/10.2%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.006,
+                                0.009,
+                                0.012,
+                                0.015,
+                                0.018
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.8/4.2/5.6/7/8.4%",
+                            "values": [
+                                0.014,
+                                0.021,
+                                0.028,
+                                0.035,
+                                0.042
+                            ]
+                        }
+                    ]
+                },
+                "SecondAttackDamage": {
+                    "text": "20% ÚP (+15% SS)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% ÚP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SS",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+70% ÚP) (+15/24/33/42/51 × šance na kritický zásah) (+42% ÚP × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% ÚP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-42% ÚP × šance na kritický zásah",
+                            "values": [
+                                -0.42
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "84% ÚP × šance na kritický zásah",
+                            "values": [
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-15/-24/-33/-42/-51 × šance na kritický zásah",
+                            "values": [
+                                -15,
+                                -24,
+                                -33,
+                                -42,
+                                -51
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "30/48/66/84/102 × šance na kritický zásah",
+                            "values": [
+                                15,
+                                24,
+                                33,
+                                42,
+                                51
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthOnHit": {
+                    "text": "2/3/4/5/6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondAttackAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "SecondAttackDamage": {
+                            "text": "20% ÚP (+30% SS)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "20% ÚP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SS",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Viegovy útoky způsobují dodatečné fyzické poškození ve výši 2/3/4/5/6% aktuálního zdraví. První útok proti nepříteli, kterému nedávno způsobil poškození některou svou schopností, zasáhne cíl ještě jednou, způsobí mu 20% ÚP (+30% SS) bodů fyzického poškození a obnoví Viegovi zdraví ve výši 150% takto způsobeného poškození. Tyto bonusy trvají i po dobu posednutí.\nAktivace: Viego bodne před sebe a způsobí 25/40/55/70/85 (+70% ÚP) (+15/24/33/42/51 × šance na kritický zásah) (+42% ÚP × šance na kritický zásah) bodů fyzického poškození.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Viegovy útoky způsobují dodatečné <physicalDamage>fyzické poškození ve výši <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> aktuálního zdraví</physicalDamage>. První útok proti nepříteli, kterému nedávno způsobil poškození některou svou schopností, zasáhne cíl ještě jednou, způsobí mu <physicalDamage><number of=\"SecondAttackDamage\">20% ÚP (+30% SS)</number> bodů fyzického poškození</physicalDamage> a obnoví Viegovi <healing>zdraví ve výši <number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> takto způsobeného poškození</healing>. Tyto bonusy trvají i po dobu <keywordMajor>posednutí</keywordMajor>.<br><br><spellActive>Aktivace: </spellActive>Viego bodne před sebe a způsobí <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% ÚP) (+15/24/33/42/51 × šance na kritický zásah) (+42% ÚP × šance na kritický zásah)</number> bodů fyzického poškození</physicalDamage>."
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViegoW",
+            "name": "Přízračný chřtán",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Bez ceny pro seslání",
+            "summary": "Viego načerpá sílu, vyrazí kupředu a vyšle kouli koncentrované Černé mlhy, která omráčí prvního zasaženého nepřítele.",
+            "description": "Začátek nabíjení: Viego začne shromažďovat mlhu, což jej zpomalí o 10%.\nUvolnění: Viego se vrhne kupředu a vyšle nasbíranou mlhu. Prvnímu zasaženému nepříteli tak způsobí 80/135/190/245/300 (+100% SS) bodů magického poškození a v závislosti na době nabíjení ho na 0.25 až 1.25 sek. omráčí.",
+            "details": "Bude-li tato schopnost přerušena, nastaví se její přebíjecí doba na 3 sek.",
+            "markup": "<charge>Začátek nabíjení:</charge> Viego začne shromažďovat mlhu, což jej <status>zpomalí</status> o <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Uvolnění:</release> Viego se vrhne kupředu a vyšle nasbíranou mlhu. Prvnímu zasaženému nepříteli tak způsobí <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+100% SS)</number> bodů magického poškození</magicDamage> a v závislosti na době nabíjení ho na <number of=\"StunDuration\">0.25</number> až <number of=\"MaxStunTT\">1.25</number> sek. <status>omráčí</status>.<br>",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "CDWheninterrupted": [
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DashDistance": [
+                    300
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "MaxBonusMissileRange": [
+                    400
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxStunTT": [
+                    1.25
+                ],
+                "MinMissileRange": [
+                    500
+                ],
+                "SelfSlowPercent": [
+                    0.1
+                ],
+                "StunDuration": [
+                    0.25
+                ],
+                "StunMultPercent": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/135/190/245/300 (+150% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        135,
+                                        190,
+                                        245,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% SS",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Začátek nabíjení: Viego začne shromažďovat mlhu, což jej zpomalí o 10%.\nUvolnění: Viego se vrhne kupředu a vyšle nasbíranou mlhu. Prvnímu zasaženému nepříteli tak způsobí 80/135/190/245/300 (+150% SS) bodů magického poškození a v závislosti na době nabíjení ho na 0.25 až 1.25 sek. omráčí.",
+                    "markup": "<charge>Začátek nabíjení:</charge> Viego začne shromažďovat mlhu, což jej <status>zpomalí</status> o <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Uvolnění:</release> Viego se vrhne kupředu a vyšle nasbíranou mlhu. Prvnímu zasaženému nepříteli tak způsobí <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+150% SS)</number> bodů magického poškození</magicDamage> a v závislosti na době nabíjení ho na <number of=\"StunDuration\">0.25</number> až <number of=\"MaxStunTT\">1.25</number> sek. <status>omráčí</status>.<br>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ViegoWMis",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViegoE",
+            "name": "Strašidelná stezka",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                750
+            ],
+            "summary": "Viego přikáže Černé mlze, aby obklopila část terénu a ovládla ho. Viego se může v mlze ukrýt jako přízrak, čímž získá kamufláž a bonus k rychlosti pohybu a útoků.",
+            "description": "Viego vyšle kupředu přízrak, který ovládne první zasaženou terénní překážku a na 8 sek. ji obklopí mlhou. V této mlze Viego získává kamufláž, 25/27.5/30/32.5/35% (+4% / 100 SS) k rychlosti pohybu a 30/35/40/45/50% k rychlosti útoků.",
+            "details": "Zakamuflované jednotky nelze spatřit, dokud do jejich detekčního okruhu nevstoupí nepřátelský šampion.\nKdykoliv Viego zaútočí nebo použije některou svou schopnost, na 0.6 sek. se tím odhalí.",
+            "markup": "Viego vyšle kupředu přízrak, který ovládne první zasaženou terénní překážku a na <number of=\"MistDuration\">8</number> sek. ji obklopí mlhou. V této mlze Viego získává <keywordStealth>kamufláž</keywordStealth>, <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+4% / 100 SS)</number> k rychlosti pohybu</speed> a <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> k rychlosti útoků</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Rychlost útoků",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "CamoRadius": [
+                    450
+                ],
+                "MSAPRatio": [
+                    0.0004
+                ],
+                "MistDuration": [
+                    8
+                ],
+                "MoveSpeed": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "RestealthTime": [
+                    0.6
+                ],
+                "RestealthTimeAfterHittingLargeMonster": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalMovespeed": {
+                    "text": "25/27.5/30/32.5/35% (+4% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.275,
+                                0.3,
+                                0.325,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 SS",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSAPRatio": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMovespeed": {
+                            "text": "25/27.5/30/32.5/35% (+5% / 100 SS)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 SS",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Viego vyšle kupředu přízrak, který ovládne první zasaženou terénní překážku a na 8 sek. ji obklopí mlhou. V této mlze Viego získává kamufláž, 25/27.5/30/32.5/35% (+5% / 100 SS) k rychlosti pohybu a 30/35/40/45/50% k rychlosti útoků.",
+                    "markup": "Viego vyšle kupředu přízrak, který ovládne první zasaženou terénní překážku a na <number of=\"MistDuration\">8</number> sek. ji obklopí mlhou. V této mlze Viego získává <keywordStealth>kamufláž</keywordStealth>, <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+5% / 100 SS)</number> k rychlosti pohybu</speed> a <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> k rychlosti útoků</attackSpeed>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ViegoEMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        775
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMis",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwise",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwiseHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViegoR",
+            "name": "Lamač srdcí",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                500
+            ],
+            "summary": "Viego se teleportuje na nedalekou pozici. Jakmile se na ní ocitne, popraví nepřátelského šampiona probodnutím jeho srdce a vyvolá kolem něj ničivou rázovou vlnu, která odhodí jeho spojence.",
+            "description": "Viego propustí všechny aktuálně posedlé duše a teleportuje se. Jakmile se objeví na cílové pozici, zaútočí na šampiona s nejnižším procentem zdraví, krátce jej zpomalí o 99% a způsobí mu fyzické poškození ve výši 120% ÚP (+84% ÚP × šance na kritický zásah) bodů + 12/16/20% (+5% / 100 bonusového ÚP) chybějícího zdraví. Ostatní okolní nepřátelé budou odhozeni a utrpí 120% ÚP (+84% ÚP × šance na kritický zásah) bodů fyzického poškození.",
+            "details": "Tato schopnost aplikuje zásahové efekty na primární cíl a efekty kouzel na všechny ostatní.\nPoškození se zvyšuje v závislosti na šanci na kritický zásah a poškození kritickým zásahem, a to s 70% účinností.",
+            "markup": "Viego propustí všechny aktuálně <keywordMajor>posedlé</keywordMajor> duše a teleportuje se. Jakmile se objeví na cílové pozici, zaútočí na šampiona s nejnižším procentem zdraví, krátce jej <status>zpomalí</status> o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">99%</number> a způsobí mu <physicalDamage>fyzické poškození ve výši <number of=\"TotalDamage\">120% ÚP (+84% ÚP × šance na kritický zásah)</number> bodů + <number of=\"TotalPercentHealth\" unit=\"%\">12/16/20% (+5% / 100 bonusového ÚP)</number> chybějícího zdraví</physicalDamage>. Ostatní okolní nepřátelé budou <status>odhozeni</status> a utrpí <physicalDamage><number of=\"TotalDamage\">120% ÚP (+84% ÚP × šance na kritický zásah)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození v závislosti na chybějícím zdraví",
+                    "text": "12/16/20%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "CritMod": [
+                    0.7
+                ],
+                "KnockbackBonusRange": [
+                    100
+                ],
+                "KnockbackGravity": [
+                    15
+                ],
+                "KnockbackSpeed": [
+                    1000
+                ],
+                "LockoutTime": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    12,
+                    16,
+                    20
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120% ÚP (+84% ÚP × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% ÚP",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-84% ÚP × šance na kritický zásah",
+                            "values": [
+                                -0.84
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "168% ÚP × šance na kritický zásah",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "12/16/20 (+5% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                16,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% bonusového ÚP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6666667,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Proměňování",
+        "Duelista"
+    ],
+    "since": "11.2",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.04051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViegoBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,690 @@
+{
+    "id": 60075,
+    "alias": "Jade_Nasus",
+    "name": "Nasus",
+    "title": "Kumların Efendisi",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60075.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.8,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 500,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6800001,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NasusPassive",
+            "name": "Ruhyiyen",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_souleater.png",
+            "ranks": 1,
+            "summary": "Nasus, rakibinin ruh enerjisini sömürerek ilave can çalma kazanır.",
+            "description": "Nasus, rakibinin ruh enerjisini sömürerek fazladan 10/15/20% (Seviye 1/6/11) Can Çalma kazanır.",
+            "markup": "Nasus, rakibinin ruh enerjisini sömürerek fazladan <number of=\"LifeSteal\" times=\"100\" unit=\"%\">10/15/20% (Seviye 1/6/11)</number> Can Çalma kazanır.",
+            "formulas": {
+                "LifeSteal": {
+                    "text": "10/15/20% (Seviye 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NasusQ",
+            "name": "Sömürü Darbesi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_siphoningstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                255
+            ],
+            "summary": "Nasus rakibine saldırarak hasar verir ve hedefin katledilmesi halinde sonraki Sömürü Darbelerinin gücü artar.",
+            "description": "Nasus'un sonraki saldırısı 30/50/70/90/110 (+100% SG) (+1/yük) Fiziksel Hasar verir. Bu saldırıyla bir rakibi katletmek saldırının hasarını kalıcı olarak 3 arttırır. Katledilen rakip; bir şampiyon, büyük minyon veya büyük canavarsa hasar artışı 6 olur.",
+            "markup": "Nasus'un sonraki saldırısı <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% SG) (+1/yük)</number> Fiziksel Hasar</physicalDamage> verir. Bu saldırıyla bir rakibi katletmek saldırının hasarını kalıcı olarak <number of=\"BasicStacks\">3</number> arttırır. Katledilen rakip; bir şampiyon, büyük minyon veya büyük canavarsa hasar artışı <number of=\"BigStacks\">6</number> olur.",
+            "levelUp": [
+                {
+                    "name": "Taban Hasar",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    3
+                ],
+                "BigStacks": [
+                    6
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% SG) (+1/yük)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1/yük",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d7740e71}": {
+                    "text": "60/100/140/180/220 (+200% SG) (+1/yük)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1/yük",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NasusW",
+            "name": "Çürü",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_wither.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Nasus hedefini yaşlandırarak onun hareket ve saldırı hızını zamanla azaltır.",
+            "description": "Nasus hedef şampiyonu 5 saniye boyunca yaşlandırarak başlangıçta hareket hızını %35 ve saldırı hızını %17.5 azaltır. Süre boyunca hareket hızı yavaşlatması artarak %47/59/71/83/95 ve saldırı hızı yavaşlatması artarak %23.5/29.5/35.5/41.5/47.5 olur.",
+            "markup": "<mainText>Nasus hedef şampiyonu <number of=\"Duration\">5</number> saniye boyunca yaşlandırarak başlangıçta hareket hızını %<number of=\"SlowBase\">35</number> ve saldırı hızını %<number of=\"{e98773b5}\">17.5</number> <status>azaltır</status>. Süre boyunca hareket hızı yavaşlatması artarak %<number of=\"MaxSlowTooltipOnly\">47/59/71/83/95</number> ve saldırı hızı yavaşlatması artarak %<number of=\"{99eb5a88}\">23.5/29.5/35.5/41.5/47.5</number> olur.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Azami Yavaşlatma",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.5
+                ],
+                "BBASpeedMod": [
+                    -0.175
+                ],
+                "BBBonusASpeedMod": [
+                    -0.015,
+                    -0.03,
+                    -0.045,
+                    -0.06,
+                    -0.075
+                ],
+                "BBBonusSpeedMod": [
+                    -0.03,
+                    -0.06,
+                    -0.09,
+                    -0.12,
+                    -0.15
+                ],
+                "BBSpeedMod": [
+                    -0.35
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ]
+            },
+            "formulas": {
+                "{99eb5a88}": {
+                    "text": "23.5/29.5/35.5/41.5/47.5",
+                    "parts": [
+                        {
+                            "values": [
+                                23.5,
+                                29.5,
+                                35.5,
+                                41.5,
+                                47.5
+                            ]
+                        }
+                    ]
+                },
+                "{e98773b5}": {
+                    "text": "17.5",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NasusE",
+            "name": "Ruh Ateşi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_spiritfire.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nasus bir bölgeye yolladığı ruh alevi ile bölgedeki rakiplerin hasar görmesini ve zırh miktarlarının düşmesini sağlar.",
+            "description": "Nasus hedef bölgede 55/95/135/175/215 (+60% YG) Büyü Hasarı veren bir ruh alevi ortaya çıkarır.\nSonraki 5 saniye boyunca bölgedeki rakiplerin zırh miktarları 20/25/30/35/40 azalır ve bu birimler saniye başına fazladan 11/19/27/35/43 (+12% ilave YG) Büyü Hasarı alır.",
+            "markup": "<mainText>Nasus hedef bölgede <magicDamage><number of=\"InitialDamage\">55/95/135/175/215 (+60% YG)</number> Büyü Hasarı</magicDamage> veren bir ruh alevi ortaya çıkarır.<br><br>Sonraki <number of=\"Duration\">5</number> saniye boyunca bölgedeki rakiplerin <status>zırh</status> miktarları <number of=\"TotalArmorShred\">20/25/30/35/40</number> azalır ve bu birimler saniye başına fazladan <magicDamage><number of=\"{8ceed52a}\">11/19/27/35/43 (+12% ilave YG)</number> Büyü Hasarı</magicDamage> alır.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Başlangıçtaki Hasar",
+                    "text": "55/95/135/175/215"
+                },
+                {
+                    "name": "Saniye Başına Hasar",
+                    "text": "11/19/27/35/43"
+                },
+                {
+                    "name": "Zırh Azaltma",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "InitialDamages": [
+                    55,
+                    95,
+                    135,
+                    175,
+                    215
+                ],
+                "TickDamage": [
+                    11,
+                    19,
+                    27,
+                    35,
+                    43
+                ],
+                "TotalArmorShred": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "55/95/135/175/215 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "55/95/135/175/215 (+60% ilave YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "60% ilave YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{8ceed52a}": {
+                    "text": "11/19/27/35/43 (+12% ilave YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                19,
+                                27,
+                                35,
+                                43
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "12% ilave YG",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NasusR",
+            "name": "Kumların Hiddeti",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_avatarofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Nasus yakınındaki rakipleri hırpalayan güçlü bir kum fırtınası çıkarır. Fırtına hiddetlendikçe can, saldırı menzili ve kullanım menzili kazanır. Ayrıca yakındaki rakiplerin azami canını sömürür ve bunu etki süresi boyunca ilave hasara dönüştürür.",
+            "description": "Nasus 15 saniyeliğine kum fırtınasından güç alarak azami canını 300/450/600, saldırı menzilini 50 ve kullanım menzilini 100 arttırır.\nFırtına hiddetlendikçe rakibin azami canının 3/4/5% (+1% / 100 YG) kadarına eşdeğer miktarda büyü hasarı (saniye başına en fazla 240 Hasar) verir ve %5 kadarını ilave saldırı gücüne dönüştürür.",
+            "markup": "Nasus <number of=\"Duration\">15</number> saniyeliğine kum fırtınasından güç alarak <scaleHealth>azami canını <number of=\"BonusHealth\">300/450/600</number></scaleHealth>, saldırı menzilini <number of=\"AttackRangeIncrease\">50</number> ve kullanım menzilini 100 arttırır.<br><br>Fırtına hiddetlendikçe <magicDamage>rakibin azami canının <number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 YG)</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> (saniye başına en fazla <number of=\"MaxDamageCap\">240</number> Hasar) verir ve %<number of=\"DamageToAD\" times=\"100\">5</number> kadarını ilave <physicalDamage>saldırı gücüne</physicalDamage> dönüştürür.",
+            "levelUp": [
+                {
+                    "name": "İlave Can",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Azami Can Yüzdesi",
+                    "text": "3/4/5%"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "DamageToAD": [
+                    0.05
+                ],
+                "Duration": [
+                    15
+                ],
+                "MaxDamageCap": [
+                    240
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 YG",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Dayanıklı",
+        "Hiper Taşıyıcı"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,955 @@
+{
+    "id": 101,
+    "alias": "Xerath",
+    "name": "Xerath",
+    "title": "Yüksek Büyücü",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/101.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 106,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 22,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "XerathAscended2",
+            "name": "Mana Akını",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_passive1.png",
+            "ranks": 1,
+            "summary": "Xerath'ın normal saldırıları belli aralıklarla mana yeniler. Xerath bir birim katlettiğinde bu bekleme süresi azalır.",
+            "description": "Her 16 saniyede bir Xerath'ın şampiyonlara yönelik bir sonraki saldırısı 60–390 (Seviye 1–18) Mana yeniler. Xerath minyonlara, orman canavarlarına veya yapılara saldırırsa 30–195 (Seviye 1–18) Mana yeniler.\nXerath bir birim katlettiğinde bu bekleme süresi 3.5 saniye azalır.",
+            "markup": "Her 16 saniyede bir Xerath'ın şampiyonlara yönelik bir sonraki saldırısı <scaleMana><number of=\"ChampionManaRestoreTT\">60–390 (Seviye 1–18)</number> Mana</scaleMana> yeniler. Xerath minyonlara, orman canavarlarına veya yapılara saldırırsa <scaleMana><number of=\"MinionManaRestoreTT\">30–195 (Seviye 1–18)</number> Mana</scaleMana> yeniler.<br><br>Xerath bir birim katlettiğinde bu bekleme süresi <number of=\"CooldownKillRefund\">3.5</number> saniye azalır.",
+            "values": {
+                "CooldownKillRefund": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "ChampionManaRestoreTT": {
+                    "text": "60–390 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                66,
+                                72,
+                                84,
+                                96,
+                                108,
+                                126,
+                                144,
+                                162,
+                                180,
+                                204,
+                                228,
+                                252,
+                                276,
+                                300,
+                                330,
+                                360,
+                                390
+                            ]
+                        }
+                    ]
+                },
+                "MinionManaRestoreTT": {
+                    "text": "30–195 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                33,
+                                36,
+                                42,
+                                48,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                102,
+                                114,
+                                126,
+                                138,
+                                150,
+                                165,
+                                180,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "XerathArcanopulseChargeUp",
+            "name": "Sihir Darbesi",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                750
+            ],
+            "summary": "İsabet ettiği bütün rakiplere büyü hasarı veren, uzun menzilli bir enerji ışını ateşler.",
+            "description": "Güç Toplamaya Başla: Xerath bir büyü ışını için güç toplamaya başlayarak kendisini zamanla en fazla %50 olacak şekilde yavaşlatır.\nBırak: Xerath ışını fırlatarak 70/110/150/190/230 (+90% YG) Büyü Hasarı verir. Yeteneğin menzili güç toplama süresine bağlı olarak artar.",
+            "details": "Xerath bu yeteneği kullanmazsa, bedelin yarısı iade edilir.",
+            "markup": "<charge>Güç Toplamaya Başla:</charge> Xerath bir büyü ışını için güç toplamaya başlayarak kendisini zamanla en fazla %50 olacak şekilde <status>yavaşlatır</status>. <br><br><release>Bırak:</release> Xerath ışını fırlatarak <magicDamage><number of=\"TooltipTotalDamage\">70/110/150/190/230 (+90% YG)</number> Büyü Hasarı</magicDamage> verir. Yeteneğin menzili güç toplama süresine bağlı olarak artar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "ChargeTime": [
+                    4
+                ],
+                "ManaRefundFail": [
+                    0.5
+                ],
+                "RampingSlow": [
+                    0.1
+                ],
+                "RangeGrowthMult": [
+                    1.5
+                ],
+                "RectangleWidth": [
+                    145
+                ],
+                "StartRangePercent": [
+                    0.5
+                ],
+                "StartingSelfSlow": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/110/150/190/230 (+90% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ]
+                    },
+                    "formulas": {
+                        "TooltipTotalDamage": {
+                            "text": "100/140/180/220/260 (+90% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% YG",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Güç Toplamaya Başla: Xerath bir büyü ışını için güç toplamaya başlayarak kendisini zamanla en fazla %50 olacak şekilde yavaşlatır.\nBırak: Xerath ışını fırlatarak 100/140/180/220/260 (+90% YG) Büyü Hasarı verir. Yeteneğin menzili güç toplama süresine bağlı olarak artar.",
+                    "markup": "<charge>Güç Toplamaya Başla:</charge> Xerath bir büyü ışını için güç toplamaya başlayarak kendisini zamanla en fazla %50 olacak şekilde <status>yavaşlatır</status>. <br><br><release>Bırak:</release> Xerath ışını fırlatarak <magicDamage><number of=\"TooltipTotalDamage\">100/140/180/220/260 (+90% YG)</number> Büyü Hasarı</magicDamage> verir. Yeteneğin menzili güç toplama süresine bağlı olarak artar."
+                }
+            },
+            "castTime": 0.005,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                750
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "XerathArcaneBarrage2",
+            "name": "Yıkım Bölgesi",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Sihir enerjisiyle yoğun bir saldırı oluşturarak, belli bir bölgedeki bütün rakiplere büyü hasarı verir. Ortadaki hedefler ilave hasar alır ve daha ağır yavaşlatma etkisine maruz kalır.",
+            "description": "Xerath bir sihir enerjisi patlaması oluşturarak rakiplere 50/85/120/155/190 (+65% YG) Büyü Hasarı verir ve onları 2.5 saniyeliğine %25 yavaşlatır. Alanın merkezindeki rakipler 83.35/141.7/200/258.39/316.73 (+108.36% YG) Büyü Hasarı alır ve 2.5 saniye içinde azalarak kaybolacak şekilde %60/65/70/75/80 yavaşlar.",
+            "details": "Güçlendirilmiş yavaşlatma azalarak %25 olur.",
+            "markup": "Xerath bir sihir enerjisi patlaması oluşturarak rakiplere <magicDamage><number of=\"TotalDamage\">50/85/120/155/190 (+65% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"SlowDuration\">2.5</number> saniyeliğine %<number of=\"SlowAmount\" times=\"100\">25</number> <status>yavaşlatır</status>. Alanın merkezindeki rakipler <magicDamage><number of=\"SweetSpotTotalDamage\">83.35/141.7/200/258.39/316.73 (+108.36% YG)</number> Büyü Hasarı</magicDamage> alır ve <number of=\"SlowDuration\">2.5</number> saniye içinde azalarak kaybolacak şekilde %<number of=\"SweetSpotSlowAmount\" times=\"100\">60/65/70/75/80</number> <status>yavaşlar</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "Azami Yavaşlatma",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "DamageDelay": [
+                    0.5
+                ],
+                "MultiplicativeSlowDecayRate": [
+                    0.8
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SweetSpotMultiplier": [
+                    1.667
+                ],
+                "SweetSpotSlowAmount": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "SweetSpotTotalDamage": {
+                    "text": "83.35/141.7/200/258.39/316.73 (+108.36% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                83.35,
+                                141.695,
+                                200.04,
+                                258.385,
+                                316.73
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "108.36% YG",
+                            "values": [
+                                1.08355
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+65% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% YG",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "SweetSpotTotalDamage": {
+                            "text": "150/208.38/266.72/325.07/383.41 (+108.36% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150.03,
+                                        208.375,
+                                        266.72,
+                                        325.065,
+                                        383.41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108.36% YG",
+                                    "values": [
+                                        1.08355
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+65% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% YG",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Xerath bir sihir enerjisi patlaması oluşturarak rakiplere 90/125/160/195/230 (+65% YG) Büyü Hasarı verir ve onları 2.5 saniyeliğine %40 yavaşlatır. Alanın merkezindeki rakipler 150/208.38/266.72/325.07/383.41 (+108.36% YG) Büyü Hasarı alır ve 2.5 saniye içinde azalarak kaybolacak şekilde %60/65/70/75/80 yavaşlar.",
+                    "markup": "Xerath bir sihir enerjisi patlaması oluşturarak rakiplere <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+65% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"SlowDuration\">2.5</number> saniyeliğine %<number of=\"SlowAmount\" times=\"100\">40</number> <status>yavaşlatır</status>. Alanın merkezindeki rakipler <magicDamage><number of=\"SweetSpotTotalDamage\">150/208.38/266.72/325.07/383.41 (+108.36% YG)</number> Büyü Hasarı</magicDamage> alır ve <number of=\"SlowDuration\">2.5</number> saniye içinde azalarak kaybolacak şekilde %<number of=\"SweetSpotSlowAmount\" times=\"100\">60/65/70/75/80</number> <status>yavaşlar</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "XerathMageSpear",
+            "name": "Şok Küresi",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Bir rakibin büyü hasarı almasına ve sersemlemesine yol açar.",
+            "description": "Xerath saf büyüden oluşan bir küre göndererek isabet alan ilk rakibi atışın kat ettiği mesafeye bağlı olarak en fazla 2.25 saniyeliğine sersemletir ve ona 70/100/130/160/190 (+45% YG) Büyü Hasarı verir.",
+            "details": "Asgari sersemletme süresi 0,75 saniyedir.",
+            "markup": "Xerath saf büyüden oluşan bir küre göndererek isabet alan ilk rakibi atışın kat ettiği mesafeye bağlı olarak en fazla <number of=\"MaxStunDuration\">2.25</number> saniyeliğine <status>sersemletir</status> ve ona <magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxStunDuration": [
+                    2.25
+                ],
+                "MinStunDuration": [
+                    0.75
+                ],
+                "Range": [
+                    1125
+                ],
+                "StunScaling_RoughAverageWillBeThisNumber_Every100RangeForTheAdditionalStun_AddedTo_5_": [
+                    0.17
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/100/130/160/190 (+45% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% YG",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxStunDuration": [
+                            2.5
+                        ],
+                        "MinStunDuration": [
+                            1.25
+                        ]
+                    },
+                    "description": "Xerath saf büyüden oluşan bir küre göndererek isabet alan ilk rakibi atışın kat ettiği mesafeye bağlı olarak en fazla 2.5 saniyeliğine sersemletir ve ona 70/100/130/160/190 (+45% YG) Büyü Hasarı verir.",
+                    "markup": "Xerath saf büyüden oluşan bir küre göndererek isabet alan ilk rakibi atışın kat ettiği mesafeye bağlı olarak en fazla <number of=\"MaxStunDuration\">2.5</number> saniyeliğine <status>sersemletir</status> ve ona <magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% YG)</number> Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "XerathMageSpearMissile",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "XerathLocusOfPower2",
+            "name": "Sihir Ayini",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5000
+            ],
+            "summary": "Xerath hareketsiz kalarak uzun menzilli atışlar yapar.",
+            "description": "Xerath yükselerek gerçek şeklini alır ve 10 saniye boyunca yoğunlaşır. Bu süre içinde yeteneği en fazla 4/5/6 defa yeniden kullanabilir.\nYeniden Kullanım: Xerath sihir topları göndererek 170/220/270 (+45% YG) Büyü Hasarı verir. Sihir topları, isabet alan şampiyon başına fazladan 20/25/30 (+5% YG) Büyü Hasarı verir.",
+            "details": "Xerath bu yeteneği yeniden kullanmazsa yeteneğin bekleme süresi %50 azalır.",
+            "markup": "Xerath yükselerek gerçek şeklini alır ve <number of=\"Duration\">10</number> saniye boyunca yoğunlaşır. Bu süre içinde yeteneği en fazla <number of=\"NumberOfShots\">4/5/6</number> defa <recast>yeniden kullanabilir</recast>.<br><br><recast>Yeniden Kullanım:</recast> Xerath sihir topları göndererek <magicDamage><number of=\"TooltipTotalDamage\">170/220/270 (+45% YG)</number> Büyü Hasarı</magicDamage> verir. Sihir topları, isabet alan şampiyon başına fazladan <magicDamage><number of=\"RampDamageCalc\">20/25/30 (+5% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "170/220/270"
+                },
+                {
+                    "name": "Atış Sayısı",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "Art Arda İlave Hasar",
+                    "text": "20/25/30"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    200
+                ],
+                "BaseDamage": [
+                    170,
+                    220,
+                    270
+                ],
+                "CDPerShot": [
+                    0.6
+                ],
+                "Duration": [
+                    10
+                ],
+                "FailCastRefund": [
+                    0.5
+                ],
+                "NumberOfShots": [
+                    4,
+                    5,
+                    6
+                ],
+                "RampBaseDamage": [
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "RampDamageCalc": {
+                    "text": "20/25/30 (+5% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% YG",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TooltipTotalDamage": {
+                    "text": "170/220/270 (+45% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% YG",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            250,
+                            300,
+                            350
+                        ],
+                        "RampBaseDamage": [
+                            30,
+                            35,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RampDamageCalc": {
+                            "text": "30/35/40 (+5% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% YG",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipTotalDamage": {
+                            "text": "250/300/350 (+45% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        250,
+                                        300,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% YG",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Xerath yükselerek gerçek şeklini alır ve 10 saniye boyunca yoğunlaşır. Bu süre içinde yeteneği en fazla 4/5/6 defa yeniden kullanabilir.\nYeniden Kullanım: Xerath sihir topları göndererek 250/300/350 (+45% YG) Büyü Hasarı verir. Sihir topları, isabet alan şampiyon başına fazladan 30/35/40 (+5% YG) Büyü Hasarı verir.",
+                    "markup": "Xerath yükselerek gerçek şeklini alır ve <number of=\"Duration\">10</number> saniye boyunca yoğunlaşır. Bu süre içinde yeteneği en fazla <number of=\"NumberOfShots\">4/5/6</number> defa <recast>yeniden kullanabilir</recast>.<br><br><recast>Yeniden Kullanım:</recast> Xerath sihir topları göndererek <magicDamage><number of=\"TooltipTotalDamage\">250/300/350 (+45% YG)</number> Büyü Hasarı</magicDamage> verir. Sihir topları, isabet alan şampiyon başına fazladan <magicDamage><number of=\"RampDamageCalc\">30/35/40 (+5% YG)</number> Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "missiles": [
+                {
+                    "spell": "XerathLocusPulse",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Uzun Menzilli",
+        "Alan Etkili"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01826
+        },
+        {
+            "position": "UTILITY",
+            "share": 0.01401
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

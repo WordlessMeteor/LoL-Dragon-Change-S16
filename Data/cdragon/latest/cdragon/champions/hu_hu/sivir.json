@@ -1,0 +1,890 @@
+{
+    "id": 15,
+    "alias": "Sivir",
+    "name": "Sivir",
+    "title": "a viadal úrnője",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 104,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SivirPassive",
+            "name": "Fürgeláb",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_passive.png",
+            "ranks": 1,
+            "summary": "Sivir mozgási sebessége rövid időre megnő, amikor megtámad egy ellenséges hőst.",
+            "description": "Sivir támadásai és képességei 1.5 másodpercre 55/60/65/70/75 (Szint 1/6/11/16/18) fokozatosan csökkenő mozgási sebességet biztosítanak neki, amikor megsebez egy ellenséges hőst.",
+            "markup": "Sivir támadásai és képességei <number of=\"HasteDuration\">1.5</number> másodpercre <speed><number of=\"FlatMS\">55/60/65/70/75 (Szint 1/6/11/16/18)</number> fokozatosan csökkenő mozgási sebességet</speed> biztosítanak neki, amikor megsebez egy ellenséges hőst.<br>",
+            "values": {
+                "HasteDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatMS": {
+                    "text": "55/60/65/70/75 (Szint 1/6/11/16/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                65,
+                                65,
+                                65,
+                                65,
+                                65,
+                                70,
+                                70,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SivirQ",
+            "name": "Bumerángpenge",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Sivir bumerángként eldobott pengéje sebzést okoz oda- és visszafelé is.",
+            "description": "Sivir bumerángként hajítja el a pengéjét, amely 60/85/110/135/160 (+60% varázserő) (+70% bónusz sebzés) (+24/34/44/54/64 × kritikus csapási esély) (+24% varázserő × kritikus csapási esély) (+28% bónusz sebzés × kritikus csapási esély) fizikai sebzést okoz minden eltalált ellenfélnek. A nem hős típusú célpontok elleni találat csökkenti a következő célpontokat érő sebzést (a sebzés minimumértéke 40%).",
+            "details": "A sebzéscsökkenés a penge visszatérésekor a kezdeti értékre áll vissza.\nA sebzés a kritikus csapási eséllyel és a kritikus csapási sebzéssel arányosan növekszik, 40%-os hatékonyság mellett.\nAz elsütési ideje a támadási sebességgel arányosan csökken.",
+            "markup": "Sivir bumerángként hajítja el a pengéjét, amely <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% varázserő) (+70% bónusz sebzés) (+24/34/44/54/64 × kritikus csapási esély) (+24% varázserő × kritikus csapási esély) (+28% bónusz sebzés × kritikus csapási esély)</number></physicalDamage> fizikai sebzést okoz minden eltalált ellenfélnek. A nem hős típusú célpontok elleni találat csökkenti a következő célpontokat érő sebzést (a sebzés minimumértéke <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>).",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "CritRatio": [
+                    0.4
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.15
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.5
+                ],
+                "QBaseCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritScaling": {
+                    "text": "40% × kritikus csapási esély",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "40% × kritikus csapási esély",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PreCritDamage": {
+                    "text": "60/85/110/135/160 (+60% varázserő) (+70% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% bónusz sebzés",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% varázserő) (+70% bónusz sebzés) (+24/34/44/54/64 × kritikus csapási esély) (+24% varázserő × kritikus csapási esély) (+28% bónusz sebzés × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-24% varázserő × kritikus csapási esély",
+                            "values": [
+                                -0.24
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "48% varázserő × kritikus csapási esély",
+                            "values": [
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% bónusz sebzés",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-28% bónusz sebzés × kritikus csapási esély",
+                            "values": [
+                                -0.28
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "56% bónusz sebzés × kritikus csapási esély",
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-24/-34/-44/-54/-64 × kritikus csapási esély",
+                            "values": [
+                                -24,
+                                -34,
+                                -44,
+                                -54,
+                                -64
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "48/68/88/108/128 × kritikus csapási esély",
+                            "values": [
+                                24,
+                                34,
+                                44,
+                                54,
+                                64
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/85/110/135/160 (+80% varázserő) (+70% bónusz sebzés) (+24/34/44/54/64 × kritikus csapási esély) (+32% varázserő × kritikus csapási esély) (+28% bónusz sebzés × kritikus csapási esély)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% varázserő",
+                                    "values": [
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-32% varázserő × kritikus csapási esély",
+                                    "values": [
+                                        -0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "64% varázserő × kritikus csapási esély",
+                                    "values": [
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% bónusz sebzés",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-28% bónusz sebzés × kritikus csapási esély",
+                                    "values": [
+                                        -0.28
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "56% bónusz sebzés × kritikus csapási esély",
+                                    "values": [
+                                        0.28
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-24/-34/-44/-54/-64 × kritikus csapási esély",
+                                    "values": [
+                                        -24,
+                                        -34,
+                                        -44,
+                                        -54,
+                                        -64
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "48/68/88/108/128 × kritikus csapási esély",
+                                    "values": [
+                                        24,
+                                        34,
+                                        44,
+                                        54,
+                                        64
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir bumerángként hajítja el a pengéjét, amely 60/85/110/135/160 (+80% varázserő) (+70% bónusz sebzés) (+24/34/44/54/64 × kritikus csapási esély) (+32% varázserő × kritikus csapási esély) (+28% bónusz sebzés × kritikus csapási esély) fizikai sebzést okoz minden eltalált ellenfélnek. A nem hős típusú célpontok elleni találat csökkenti a következő célpontokat érő sebzést (a sebzés minimumértéke 40%).",
+                    "markup": "Sivir bumerángként hajítja el a pengéjét, amely <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+80% varázserő) (+70% bónusz sebzés) (+24/34/44/54/64 × kritikus csapási esély) (+32% varázserő × kritikus csapási esély) (+28% bónusz sebzés × kritikus csapási esély)</number></physicalDamage> fizikai sebzést okoz minden eltalált ellenfélnek. A nem hős típusú célpontok elleni találat csökkenti a következő célpontokat érő sebzést (a sebzés minimumértéke <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>)."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SivirQMissile",
+                    "speed": 1450,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SivirW",
+            "name": "Pattanó csillag",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Sivir következő néhány alaptámadásának megnő a támadási sebessége, és továbbpattan a közelben tartózkodó ellenfelekre, de továbbpattanáskor már kisebb sebzést okoz.",
+            "description": "A következő 4 másodpercre Sivir 20/25/30/35/40% támadási sebességre tesz szert, és felerősödnek a támadásai, amelyek további közelben tartózkodó ellenfelekre pattanva 40/42.5/45/47.5/50% sebzés fizikai sebzést okoznak továbbpattanásonként, legfeljebb 8 alkalommal.\nHa az őket kiváltó támadás kritikus csapást okoz, akkor a továbbpattanó támadások is.",
+            "details": "A továbbpattanó támadások előbb új célpontokat találnak el, mielőtt visszatérnének egy korábban már eltalált célponthoz. Egy célpontot legfeljebb két alkalommal találhatnak el.\nA továbbpattanó lövedék 65% sebzést okoz a minionoknak.\nA képesség kivégzi az alacsony életerejű minionokat.",
+            "markup": "A következő <number of=\"BuffDuration\">4</number> másodpercre Sivir <attackSpeed><number of=\"RicochetAttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> támadási sebességre</attackSpeed> tesz szert, és felerősödnek a támadásai, amelyek további közelben tartózkodó ellenfelekre pattanva <physicalDamage><number of=\"BounceDamage\">40/42.5/45/47.5/50% sebzés</number> fizikai sebzést</physicalDamage> okoznak továbbpattanásonként, legfeljebb <number of=\"MaxBounces\">8</number> alkalommal.<br><br>Ha az őket kiváltó támadás kritikus csapást okoz, akkor a továbbpattanó támadások is.",
+            "levelUp": [
+                {
+                    "name": "Támadási sebesség",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Teljes sebzésarány",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "BounceADRatio": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "BounceAttacks": [
+                    3
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "MaxBounces": [
+                    8
+                ],
+                "MinionDamageMod": [
+                    0.65
+                ],
+                "RicochetAttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BounceDamage": {
+                    "text": "40/42.5/45/47.5/50% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/42.5/45/47.5/50% sebzés",
+                            "values": [
+                                0.4,
+                                0.425,
+                                0.45,
+                                0.475,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FirstTargetDamage": {
+                    "text": "100% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "420/440/460/480/500% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "420/440/460/480/500% sebzés",
+                            "values": [
+                                4.2,
+                                4.4,
+                                4.6,
+                                4.8,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "SivirE",
+            "name": "Varázspajzs",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Egy mágikus pajzsot hoz létre, amely felfog egy Sivirre irányuló ellenséges képességet. Varázslat blokkolásakor életerőt kap, és rövid időre megnő a mozgási sebessége.",
+            "description": "Sivir egy mágikus pajzzsal veszi körül magát 1.5 másodpercig, amely elnyeli az első felé irányuló ellenséges képességet. Ha egy képességet sikerül hárítani, Sivir visszakap 60/65/70/75/80% sebzés (+50% varázserő) életerőt, és aktiválja a Fürgelábat.",
+            "details": "Ez a pajzs a hősök és a tárgyak képességeit egyaránt blokkolja.",
+            "markup": "Sivir egy mágikus pajzzsal veszi körül magát <number of=\"SpellShieldDuration\">1.5</number> másodpercig, amely elnyeli az első felé irányuló ellenséges képességet. Ha egy képességet sikerül hárítani, Sivir visszakap <healing><number of=\"TotalHeal\">60/65/70/75/80% sebzés (+50% varázserő)</number> életerőt</healing>, és aktiválja a Fürgelábat.",
+            "levelUp": [
+                {
+                    "name": "Teljes sebzésarány",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "24/22.5/21/19.5/18"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.5
+                ],
+                "HealRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "SpellShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "60/65/70/75/80% sebzés (+50% varázserő)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/65/70/75/80% sebzés",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "60/65/70/75/80% sebzés (+120% varázserő)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "60/65/70/75/80% sebzés",
+                                    "values": [
+                                        0.6,
+                                        0.65,
+                                        0.7,
+                                        0.75,
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% varázserő",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir egy mágikus pajzzsal veszi körül magát 1.5 másodpercig, amely elnyeli az első felé irányuló ellenséges képességet. Ha egy képességet sikerül hárítani, Sivir visszakap 60/65/70/75/80% sebzés (+120% varázserő) életerőt, és aktiválja a Fürgelábat.",
+                    "markup": "Sivir egy mágikus pajzzsal veszi körül magát <number of=\"SpellShieldDuration\">1.5</number> másodpercig, amely elnyeli az első felé irányuló ellenséges képességet. Ha egy képességet sikerül hárítani, Sivir visszakap <healing><number of=\"TotalHeal\">60/65/70/75/80% sebzés (+120% varázserő)</number> életerőt</healing>, és aktiválja a Fürgelábat."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SivirR",
+            "name": "Vadászaton",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Sivir csatába vezeti a szövetségeseit, amivel egy időre megnöveli a mozgási sebességüket. Emellett Sivir támadásai csökkentik a varázslatai töltési idejét.",
+            "description": "Sivir fellelkesíti a közelben lévő szövetségeseket, akik 8/10/12 másodpercre 20/25/30% mozgási sebességre tesznek szert.\nAmíg Sivir Vadászaton van, a hősök elleni támadásai 0.5 másodperccel csökkentik az alapképességei töltési idejét.\nA nemrég megsebzett ellenfelek kiiktatása visszaállítja a vadászat időtartamát.",
+            "markup": "Sivir fellelkesíti a közelben lévő szövetségeseket, akik <number of=\"UltDuration\">8/10/12</number> másodpercre <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">20/25/30%</number> mozgási sebességre</speed> tesznek szert.<br><br>Amíg Sivir Vadászaton van, a hősök elleni támadásai <number of=\"AttackCooldownRefund\">0.5</number> másodperccel csökkentik az alapképességei töltési idejét.<br><br>A nemrég megsebzett ellenfelek kiiktatása visszaállítja a vadászat időtartamát.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Maximális mozgási sebesség",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "Időtartam",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "AttackCooldownRefund": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "BuffExtension": [
+                    8,
+                    10,
+                    12
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "HuntAttackSpeed": [
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "MaxMS": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MaxMSDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "MinMS": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "UltDuration": [
+                    8,
+                    10,
+                    12
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Területre ható képesség",
+        "Alaptámadás"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0212
+        }
+    ],
+    "attack": {
+        "castTime": 0.192,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SivirCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack4"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

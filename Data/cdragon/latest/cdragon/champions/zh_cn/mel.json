@@ -1,0 +1,1243 @@
+{
+    "id": 800,
+    "alias": "Mel",
+    "name": "梅尔",
+    "title": "流光镜影",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 107,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 455,
+        "manaPerLevel": 38,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.18,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MelPassive",
+            "name": "灼灼之光",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_passive.png",
+            "ranks": 1,
+            "summary": "每当梅尔使用技能，她的下一次攻击将额外附带3枚弹体（最多9枚）。\n当梅尔通过一次技能或攻击造成伤害时，她会施加【夺命残影】——一种可以无限叠加的效果。如果目标身上叠加了足够的夺命残影伤害量，则会在下一次被梅尔命中时被直接处决，同时消耗效果层数。",
+            "description": "梅尔的普攻和技能会在每次造成伤害时施加并刷新持续5秒的夺命残影层数，以储存60/70/80 (+10% 法术强度)外加3/4/5 (+0.75% 法术强度)x层数的魔法伤害。在施加时，如果伤害储量已超过了该敌人的护盾值与生命值的总和，那么该敌人会被处决。\n在施放一个技能时，梅尔的下一次攻击会发射3个额外弹体，每个弹体造成4–30 (等级 1–18) (+4% 法术强度)魔法伤害。此效果可叠加至多至9个额外弹体。",
+            "details": "夺命残影在对小兵使用时，第一层造成55%伤害。",
+            "markup": "梅尔的普攻和技能会在每次造成伤害时施加并刷新持续<number of=\"OverwhelmDuration\">5</number>秒的<keywordMajor>夺命残影</keywordMajor>层数，以储存<magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% 法术强度)</number>外加<number of=\"MelR:PassiveStackDamage\">3/4/5 (+0.75% 法术强度)</number>x层数的魔法伤害</magicDamage>。在施加时，如果伤害储量已超过了该敌人的护盾值与生命值的总和，那么该敌人会被处决。<br><br>在施放一个技能时，梅尔的下一次攻击会发射<number of=\"PassiveBonusMissiles\">3</number>个额外弹体，每个弹体造成<magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (等级 1–18) (+4% 法术强度)</number>魔法伤害</magicDamage>。此效果可叠加至多至<number of=\"MaxPassiveBonusMissiles\">9</number>个额外弹体。",
+            "values": {
+                "BonusAttackDuration": [
+                    5
+                ],
+                "MaxPassiveBonusMissiles": [
+                    9
+                ],
+                "OverwhelmDuration": [
+                    5
+                ],
+                "PassiveBonusMissiles": [
+                    3
+                ]
+            },
+            "formulas": {
+                "MelR:PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MelR:PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% 法术强度",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusMissileDamage": {
+                    "text": "4–30 (等级 1–18) (+4% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 法术强度",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "MelR:PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% 法术强度",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "梅尔的普攻和技能会在每次造成伤害时施加并刷新持续5秒的夺命残影层数，以储存60/70/80 (+10% 法术强度)外加5/6/7 (+0.75% 法术强度)x层数的魔法伤害。在施加时，如果伤害储量已超过了该敌人的护盾值与生命值的总和，那么该敌人会被处决。\n在施放一个技能时，梅尔的下一次攻击会发射3个额外弹体，每个弹体造成4–30 (等级 1–18) (+4% 法术强度)魔法伤害。此效果可叠加至多至9个额外弹体。",
+                    "markup": "梅尔的普攻和技能会在每次造成伤害时施加并刷新持续<number of=\"OverwhelmDuration\">5</number>秒的<keywordMajor>夺命残影</keywordMajor>层数，以储存<magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% 法术强度)</number>外加<number of=\"MelR:PassiveStackDamage\">5/6/7 (+0.75% 法术强度)</number>x层数的魔法伤害</magicDamage>。在施加时，如果伤害储量已超过了该敌人的护盾值与生命值的总和，那么该敌人会被处决。<br><br>在施放一个技能时，梅尔的下一次攻击会发射<number of=\"PassiveBonusMissiles\">3</number>个额外弹体，每个弹体造成<magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (等级 1–18) (+4% 法术强度)</number>魔法伤害</magicDamage>。此效果可叠加至多至<number of=\"MaxPassiveBonusMissiles\">9</number>个额外弹体。"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MelPassiveBonusMissileLeft",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelPassiveBonusMissileRight",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MelQ",
+            "name": "耀光弹幕",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 法力",
+            "range": [
+                950
+            ],
+            "summary": "梅尔发射一阵弹幕，造成魔法伤害。命中敌方英雄会缩减该技能的冷却时间。",
+            "description": "梅尔发射由6/7/8/9/10颗飞弹组成的弹幕，飞弹在到达目标位置后爆炸。敌人首次被命中时，会受到60 (+25% 法术强度)魔法伤害，后续每次命中造成6/11/16/21/26 (+9% 法术强度)魔法伤害，最多造成90/126/172/228/294 (+70/79/88/97/106% 法术强度)魔法伤害。\n如果弹幕至少命中一名敌方英雄，则该技能的冷却时间缩减0.5–1 (等级 1–18)秒。",
+            "markup": "梅尔发射由<number of=\"Count\">6/7/8/9/10</number>颗飞弹组成的弹幕，飞弹在到达目标位置后爆炸。敌人首次被命中时，会受到<magicDamage><number of=\"InitialDamage\">60 (+25% 法术强度)</number>魔法伤害</magicDamage>，后续每次命中造成<magicDamage><number of=\"{1baafc99}\">6/11/16/21/26 (+9% 法术强度)</number>魔法伤害</magicDamage>，最多造成<magicDamage><number of=\"TotalDamageTT\">90/126/172/228/294 (+70/79/88/97/106% 法术强度)</number>魔法伤害</magicDamage>。<br><br>如果弹幕至少命中一名敌方英雄，则该技能的冷却时间缩减<number of=\"{b7b202ec}\">0.5–1 (等级 1–18)</number>秒。",
+            "levelUp": [
+                {
+                    "name": "后续伤害",
+                    "text": "6/11/16/21/26"
+                },
+                {
+                    "name": "飞弹数",
+                    "text": "6/7/8/9/10"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatioInitial": [
+                    0.25
+                ],
+                "APRatioSubsuquent": [
+                    0.09
+                ],
+                "BaseDamageInitial": [
+                    60
+                ],
+                "BaseDamageSubsequent": [
+                    6,
+                    11,
+                    16,
+                    21,
+                    26
+                ],
+                "Count": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "PostCastTime": [
+                    0.5
+                ],
+                "Radius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60 (+25% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 法术强度",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "90/126/172/228/294 (+70/79/88/97/106% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                126,
+                                172,
+                                228,
+                                294
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/79/88/97/106% 法术强度",
+                            "values": [
+                                0.7,
+                                0.79,
+                                0.88,
+                                0.97,
+                                1.06
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "6/11/16/21/26 (+9% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                11,
+                                16,
+                                21,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% 法术强度",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "{b7b202ec}": {
+                    "text": "0.5–1 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "MelQMissile1",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile10",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile2",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile3",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile4",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile5",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile6",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile7",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile8",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile9",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissileBase",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.75,
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MelW",
+            "name": "灵魂折镜",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28.5,
+                27,
+                25.5,
+                24
+            ],
+            "cost": [
+                100,
+                75,
+                50,
+                25,
+                0
+            ],
+            "costText": "100/75/50/25/0 法力",
+            "range": [
+                250
+            ],
+            "summary": "梅尔发射一颗折射新星，摧毁碰到的敌方投射物，并射出魔法飞弹进行反击。\n新星还会为梅尔及其队友提供护盾并提升移动速度。",
+            "description": "梅尔发射一颗折射新星，摧毁碰到的敌方投射物，并发动反击，造成35/45/55/65/75 (+10% 法术强度)魔法伤害。对同一敌人的后续反击改为造成5/10/15/20/25 (+5% 法术强度)魔法伤害。\n新星还会为梅尔及其队友提供持续2秒的50/90/130/170/210 (+50% 法术强度)护盾和10–30% (等级 1–18) (+4% / 100 法术强度)移动速度。",
+            "details": "对每个敌人最多反击7次",
+            "markup": "梅尔发射一颗折射新星，摧毁碰到的敌方投射物，并发动反击，造成<magicDamage><number of=\"InitialDamage\">35/45/55/65/75 (+10% 法术强度)</number>魔法伤害</magicDamage>。对同一敌人的后续反击改为造成<magicDamage><number of=\"{1baafc99}\">5/10/15/20/25 (+5% 法术强度)</number>魔法伤害</magicDamage>。<br><br>新星还会为梅尔及其队友提供持续<number of=\"BuffDuration\">2</number>秒的<shield><number of=\"TotalShield\">50/90/130/170/210 (+50% 法术强度)</number>护盾</shield>和<speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10–30% (等级 1–18) (+4% / 100 法术强度)</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "30/28.5/27/25.5/24"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "100/75/50/25/0"
+                },
+                {
+                    "name": "护盾值",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "初始伤害",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "后续伤害",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamageInitial": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "BaseDamageSubsequent": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseShield": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "MaxRetaliation": [
+                    7
+                ],
+                "Radius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/45/55/65/75 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "10–30% (等级 1–18) (+4% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.111765,
+                                0.123529,
+                                0.135294,
+                                0.147059,
+                                0.158824,
+                                0.170588,
+                                0.182353,
+                                0.194118,
+                                0.205882,
+                                0.217647,
+                                0.229412,
+                                0.241176,
+                                0.252941,
+                                0.264706,
+                                0.276471,
+                                0.288235,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 法术强度",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "50/90/130/170/210 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "5/10/15/20/25 (+5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 法术强度",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MelWAbsorbMis",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis3",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis4",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis5",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "MelE",
+            "name": "阳炎涡旋",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 法力",
+            "range": [
+                1000
+            ],
+            "summary": "梅尔发射一颗阳炎法球，禁锢中心区域的敌人并减速周围区域的敌人并造成持续伤害。",
+            "description": "梅尔发射一颗光辉法球，将球心的敌人禁锢0.8/0.85/0.9/0.95/1至1.6/1.75/1.9/2.05/2.2秒(基于飞行距离)，并造成60/105/150/195/240 (+70% 法术强度)魔法伤害。\n法球周围会生成攻击区域，使敌人减速20/25/30/35/40%并每秒造成16/28/40/52/64 (+8% 法术强度)魔法伤害。",
+            "details": "敌人在离开法球生成的区域后，造成的减速和持续伤害效果会在其身上持续一小段时间。\n对小兵造成的伤害降低50%。",
+            "markup": "梅尔发射一颗光辉法球，将球心的敌人<status>禁锢</status><number of=\"RootDurationMin\">0.8/0.85/0.9/0.95/1</number>至<number of=\"RootDurationMax\">1.6/1.75/1.9/2.05/2.2</number>秒(基于飞行距离)，并造成<magicDamage><number of=\"Damage\">60/105/150/195/240 (+70% 法术强度)</number>魔法伤害</magicDamage>。<br><br>法球周围会生成攻击区域，使敌人<status>减速</status><number of=\"AreaSlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>并<magicDamage>每秒造成<number of=\"AreaDamagePerSecond\">16/28/40/52/64 (+8% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "每秒伤害",
+                    "text": "16/28/40/52/64"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "减速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "最大禁锢时长",
+                    "text": "1.6/1.75/1.9/2.05/2.2"
+                }
+            ],
+            "values": {
+                "AreaAPRatio": [
+                    0.08
+                ],
+                "AreaSlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AreaSlowDuration": [
+                    0.25
+                ],
+                "AreaTicksPerSecond": [
+                    8
+                ],
+                "BaseAreaDamage": [
+                    16,
+                    28,
+                    40,
+                    52,
+                    64
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DoTDuration": [
+                    0.5
+                ],
+                "MaxAreaRadius": [
+                    230
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RootDurationMax": [
+                    1.6,
+                    1.75,
+                    1.9,
+                    2.05,
+                    2.2
+                ],
+                "RootDurationMin": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "TimeToMaxRadius": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AreaDamagePerSecond": {
+                    "text": "16/28/40/52/64 (+8% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                28,
+                                40,
+                                52,
+                                64
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% 法术强度",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "60/105/150/195/240 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MinionModTooltip": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MelE",
+                    "speed": 1100,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MelR",
+            "name": "鎏金蚀日",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                25000
+            ],
+            "summary": "梅尔无视距离，对所有带有【夺命残影】层数的敌人进行打击，造成基于【夺命残影】层数的额外伤害。\n【鎏金蚀日】的技能等级会提升【夺命残影】的伤害。",
+            "description": "被动：夺命残影伤害提升至60/70/80 (+10% 法术强度)魔法伤害外加每层3/4/5 (+0.75% 法术强度)魔法伤害。\n主动：梅尔对所有身上带有夺命残影的敌人释放她的能量，造成125/200/275 (+30% 法术强度)魔法伤害外加每层夺命残影4/7/10 (+4% 法术强度)魔法伤害。\n仅可在有一名敌方英雄被施加了夺命残影时施放。",
+            "markup": "<spellPassive>被动</spellPassive>：<keywordMajor>夺命残影</keywordMajor>伤害提升至<magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% 法术强度)</number>魔法伤害外加每层<number of=\"PassiveStackDamage\">3/4/5 (+0.75% 法术强度)</number>魔法伤害</magicDamage>。<br><br><spellActive>主动</spellActive>：梅尔对所有身上带有<keywordMajor>夺命残影</keywordMajor>的敌人释放她的能量，造成<magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% 法术强度)</number>魔法伤害外加每层<keywordMajor>夺命残影</keywordMajor><number of=\"UltStackDamage\">4/7/10 (+4% 法术强度)</number>魔法伤害</magicDamage>。<br><br><rules>仅可在有一名敌方英雄被施加了<keywordMajor>夺命残影</keywordMajor>时施放。</rules>",
+            "levelUp": [
+                {
+                    "name": "鎏金蚀日固定伤害",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "鎏金蚀日每层伤害",
+                    "text": "4/7/10"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "夺命残影固定伤害",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "夺命残影每层伤害",
+                    "text": "3/4/5"
+                }
+            ],
+            "values": {
+                "BasePassiveFlatDamage": [
+                    60,
+                    70,
+                    80
+                ],
+                "BasePassiveStackDamage": [
+                    3,
+                    4,
+                    5
+                ],
+                "BaseUltFlatDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseUltStackDamage": [
+                    4,
+                    7,
+                    10
+                ],
+                "DisintegrateDelay": [
+                    0.9
+                ],
+                "FlatMinionMod": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% 法术强度",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "UltFlatDamage": {
+                    "text": "125/200/275 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "UltStackDamage": {
+                    "text": "4/7/10 (+4% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 法术强度",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePassiveStackDamage": [
+                            5,
+                            6,
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% 法术强度",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：夺命残影伤害提升至60/70/80 (+10% 法术强度)魔法伤害外加每层5/6/7 (+0.75% 法术强度)魔法伤害。\n主动：梅尔对所有身上带有夺命残影的敌人释放她的能量，造成125/200/275 (+30% 法术强度)魔法伤害外加每层夺命残影4/7/10 (+4% 法术强度)魔法伤害。\n仅可在有一名敌方英雄被施加了夺命残影时施放。",
+                    "markup": "<spellPassive>被动</spellPassive>：<keywordMajor>夺命残影</keywordMajor>伤害提升至<magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% 法术强度)</number>魔法伤害外加每层<number of=\"PassiveStackDamage\">5/6/7 (+0.75% 法术强度)</number>魔法伤害</magicDamage>。<br><br><spellActive>主动</spellActive>：梅尔对所有身上带有<keywordMajor>夺命残影</keywordMajor>的敌人释放她的能量，造成<magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% 法术强度)</number>魔法伤害外加每层<keywordMajor>夺命残影</keywordMajor><number of=\"UltStackDamage\">4/7/10 (+4% 法术强度)</number>魔法伤害</magicDamage>。<br><br><rules>仅可在有一名敌方英雄被施加了<keywordMajor>夺命残影</keywordMajor>时施放。</rules>"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "远距离",
+        "群体效果"
+    ],
+    "since": "15.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01048
+        }
+    ],
+    "attack": {
+        "castTime": 0.2496,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MelBasicAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MelCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

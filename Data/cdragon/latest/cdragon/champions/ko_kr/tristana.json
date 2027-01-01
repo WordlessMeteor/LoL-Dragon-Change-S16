@@ -1,0 +1,1106 @@
+{
+    "id": 18,
+    "alias": "Tristana",
+    "name": "트리스타나",
+    "title": "요들 사수",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/18.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 640,
+        "healthPerLevel": 102,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 32,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 325,
+        "selectionHeight": 110,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TristanaPassive",
+            "name": "정조준",
+            "icon": "game/assets/characters/tristana/hud/icons2d/tristana_passive.png",
+            "ranks": 1,
+            "summary": "레벨이 올라갈수록 공격 사거리도 올라갑니다.",
+            "description": "트리스타나의 공격 사거리와 폭발 화약 및 대구경 탄환의 사거리가 0–150 (레벨 1–18)만큼 늘어납니다.",
+            "markup": "트리스타나의 공격 사거리와 <spellName>폭발 화약</spellName> 및 <spellName>대구경 탄환</spellName>의 사거리가 <number of=\"BonusPassiveRange\">0–150 (레벨 1–18)</number>만큼 늘어납니다.",
+            "formulas": {
+                "BonusPassiveRange": {
+                    "text": "0–150 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                8.82353,
+                                17.6471,
+                                26.4706,
+                                35.2941,
+                                44.1176,
+                                52.9412,
+                                61.7647,
+                                70.5882,
+                                79.4118,
+                                88.2353,
+                                97.0588,
+                                105.882,
+                                114.706,
+                                123.529,
+                                132.353,
+                                141.176,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TristanaQ",
+            "name": "속사",
+            "icon": "game/assets/characters/tristana/hud/icons2d/tristana_q.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                15,
+                20,
+                25,
+                30,
+                35
+            ],
+            "costText": "15/20/25/30/35 마나",
+            "range": [
+                20
+            ],
+            "summary": "트리스타나가 짧은 시간 동안 공격 속도를 높이며 빠르게 탄환을 발사합니다.",
+            "description": "트리스타나가 자동 사격을 시작해 7초 동안 공격 속도가 40/60/80/100/120% 증가합니다.",
+            "markup": "트리스타나가 자동 사격을 시작해 <number of=\"BuffDuration\">7</number>초 동안 <attackSpeed>공격 속도가 <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">40/60/80/100/120%</number></attackSpeed> 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "공격 속도",
+                    "text": "40/60/80/100/120%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "15/20/25/30/35"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.4,
+                    0.6,
+                    0.8,
+                    1,
+                    1.2
+                ],
+                "BuffDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackSpeedMod": [
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9,
+                            1
+                        ]
+                    },
+                    "description": "트리스타나가 자동 사격을 시작해 7초 동안 공격 속도가 60/70/80/90/100% 증가합니다.",
+                    "markup": "트리스타나가 자동 사격을 시작해 <number of=\"BuffDuration\">7</number>초 동안 <attackSpeed>공격 속도가 <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">60/70/80/90/100%</number></attackSpeed> 증가합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TristanaW",
+            "name": "로켓 점프",
+            "icon": "game/assets/characters/tristana/hud/icons2d/tristana_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 마나",
+            "range": [
+                900
+            ],
+            "summary": "트리스타나가 땅에 대포를 쏴 추진력을 얻어 먼 곳으로 이동합니다. 착륙한 지점 근처의 적 유닛에게 피해를 주며 잠깐 동안 이동 속도를 느리게 합니다.",
+            "description": "트리스타나가 뛰어오른 후 착지하며 70/105/140/175/210 (+50% 주문력) (+100% 추가 공격력)의 마법 피해를 입히고 2초 동안 40% 둔화시킵니다.\n챔피언 처치에 관여하거나 챔피언에게 쌓인 최대 중첩 폭발 화약 스킬이 터질 경우 이 스킬의 재사용 대기시간이 초기화됩니다.",
+            "markup": "트리스타나가 뛰어오른 후 착지하며 <magicDamage><number of=\"LandingDamage\">70/105/140/175/210 (+50% 주문력) (+100% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"SlowMod\" times=\"-100\" unit=\"%\">40%</number> <status>둔화</status>시킵니다.<br><br>챔피언 처치에 관여하거나 챔피언에게 쌓인 최대 중첩 <spellName>폭발 화약</spellName> 스킬이 터질 경우 이 스킬의 재사용 대기시간이 초기화됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "DamageRadius": [
+                    350
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowMod": [
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "LandingDamage": {
+                    "text": "70/105/140/175/210 (+50% 주문력) (+100% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 추가 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "LandingDamage": {
+                            "text": "70/105/140/175/210 (+120% 주문력) (+100% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        105,
+                                        140,
+                                        175,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 주문력",
+                                    "values": [
+                                        1.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 추가 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "트리스타나가 뛰어오른 후 착지하며 70/105/140/175/210 (+120% 주문력) (+100% 추가 공격력)의 마법 피해를 입히고 2초 동안 40% 둔화시킵니다.\n챔피언 처치에 관여하거나 챔피언에게 쌓인 최대 중첩 폭발 화약 스킬이 터질 경우 이 스킬의 재사용 대기시간이 초기화됩니다.",
+                    "markup": "트리스타나가 뛰어오른 후 착지하며 <magicDamage><number of=\"LandingDamage\">70/105/140/175/210 (+120% 주문력) (+100% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"SlowMod\" times=\"-100\" unit=\"%\">40%</number> <status>둔화</status>시킵니다.<br><br>챔피언 처치에 관여하거나 챔피언에게 쌓인 최대 중첩 <spellName>폭발 화약</spellName> 스킬이 터질 경우 이 스킬의 재사용 대기시간이 초기화됩니다."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TristanaE",
+            "name": "폭발 화약",
+            "icon": "game/assets/characters/tristana/hud/icons2d/tristana_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                550
+            ],
+            "summary": "트리스타나가 적을 처치할 때마다 대포알이 조각 조각 터지면서 주변 적에게 피해를 입힙니다. 스킬을 활성화하면 대상 적에게 폭탄을 부착하여, 잠시 후 터지면서 주위 유닛들에게도 피해를 입힙니다.",
+            "description": "기본 지속 효과: 트리스타나가 기본 공격으로 적을 처치하면 주변 적에게 45/60/75/90/105 (+25% 주문력)의 마법 피해를 입힙니다.\n사용 시: 트리스타나가 적이나 포탑에 폭탄을 부착해 4초 후 주변 적에게 60/85/110/135/160 (+50% 주문력) (+80% 추가 공격력) (+24/34/44/54/64 × 치명타 확률) (+20% 주문력 × 치명타 확률) (+32% 추가 공격력 × 치명타 확률)의 물리 피해를 입힙니다. 폭탄이 부착된 대상을 기본 공격이나 스킬로 공격할 때마다 피해량이 25%씩 증가합니다. (이 효과는 최대 4번까지 중첩됩니다.)\n4번 중첩되면 폭탄이 즉시 폭발합니다. (최대 120/170/220/270/320 (+100% 주문력) (+160% 추가 공격력) (+48/68/88/108/128 × 치명타 확률) (+40% 주문력 × 치명타 확률) (+64% 추가 공격력 × 치명타 확률)의 물리 피해)",
+            "details": "사용 시 피해량은 치명타 확률 및 치명타 피해량에 따라 40%만큼 증가합니다.\n포탑에 사용할 경우 폭발 반경이 두 배로 늘어납니다.",
+            "markup": "<spellPassive>기본 지속 효과: </spellPassive>트리스타나가 기본 공격으로 적을 처치하면 주변 적에게 <magicDamage><number of=\"PassiveDamage\">45/60/75/90/105 (+25% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><spellActive>사용 시:</spellActive> 트리스타나가 적이나 포탑에 폭탄을 부착해 <number of=\"ActiveDuration\">4</number>초 후 주변 적에게 <physicalDamage><number of=\"ActiveDamage\">60/85/110/135/160 (+50% 주문력) (+80% 추가 공격력) (+24/34/44/54/64 × 치명타 확률) (+20% 주문력 × 치명타 확률) (+32% 추가 공격력 × 치명타 확률)</number>의 물리 피해</physicalDamage>를 입힙니다. 폭탄이 부착된 대상을 기본 공격이나 스킬로 공격할 때마다 피해량이 <number of=\"ActivePerStackAmp\" times=\"100\" unit=\"%\">25%</number>씩 증가합니다. (이 효과는 최대 4번까지 중첩됩니다.)<br><br><number of=\"ActiveMaxStacks\">4</number>번 중첩되면 폭탄이 즉시 폭발합니다. (최대 <physicalDamage><number of=\"ActiveMaxDamage\">120/170/220/270/320 (+100% 주문력) (+160% 추가 공격력) (+48/68/88/108/128 × 치명타 확률) (+40% 주문력 × 치명타 확률) (+64% 추가 공격력 × 치명타 확률)</number>의 물리 피해</physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "기본 지속 효과 폭발 피해량",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "기본 화약 피해량",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "16/15.5/15/14.5/14"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "ActiveBADRatio": [
+                    0.8
+                ],
+                "ActiveBaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ActiveMaxStacks": [
+                    4
+                ],
+                "ActivePerStackAmp": [
+                    0.25
+                ],
+                "ActiveRadius": [
+                    300
+                ],
+                "ActiveTowerRadius": [
+                    600
+                ],
+                "CritChanceModifier": [
+                    0.4
+                ],
+                "PassiveBaseDamage": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "PassiveRadius": [
+                    300
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "60/85/110/135/160 (+50% 주문력) (+80% 추가 공격력) (+24/34/44/54/64 × 치명타 확률) (+20% 주문력 × 치명타 확률) (+32% 추가 공격력 × 치명타 확률)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-20% 주문력 × 치명타 확률",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "40% 주문력 × 치명타 확률",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 추가 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-32% 추가 공격력 × 치명타 확률",
+                            "values": [
+                                -0.32
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "64% 추가 공격력 × 치명타 확률",
+                            "values": [
+                                0.32
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-24/-34/-44/-54/-64 × 치명타 확률",
+                            "values": [
+                                -24,
+                                -34,
+                                -44,
+                                -54,
+                                -64
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "48/68/88/108/128 × 치명타 확률",
+                            "values": [
+                                24,
+                                34,
+                                44,
+                                54,
+                                64
+                            ]
+                        }
+                    ]
+                },
+                "ActiveMaxDamage": {
+                    "text": "120/170/220/270/320 (+100% 주문력) (+160% 추가 공격력) (+48/68/88/108/128 × 치명타 확률) (+40% 주문력 × 치명타 확률) (+64% 추가 공격력 × 치명타 확률)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220,
+                                270,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-40% 주문력 × 치명타 확률",
+                            "values": [
+                                -0.4
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "80% 주문력 × 치명타 확률",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 추가 공격력",
+                            "values": [
+                                1.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-64% 추가 공격력 × 치명타 확률",
+                            "values": [
+                                -0.64
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "128% 추가 공격력 × 치명타 확률",
+                            "values": [
+                                0.64
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-48/-68/-88/-108/-128 × 치명타 확률",
+                            "values": [
+                                -48,
+                                -68,
+                                -88,
+                                -108,
+                                -128
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "96/136/176/216/256 × 치명타 확률",
+                            "values": [
+                                48,
+                                68,
+                                88,
+                                108,
+                                128
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "45/60/75/90/105 (+25% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 주문력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.8
+                        ],
+                        "ActiveBADRatio": [
+                            0.75,
+                            0.85,
+                            0.95,
+                            1.05,
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "60/85/110/135/160 (+80% 주문력) (+75/85/95/105/115% 추가 공격력) (+24/34/44/54/64 × 치명타 확률) (+32% 주문력 × 치명타 확률) (+30/34/38/42/46% 추가 공격력 × 치명타 확률)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 주문력",
+                                    "values": [
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-32% 주문력 × 치명타 확률",
+                                    "values": [
+                                        -0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "64% 주문력 × 치명타 확률",
+                                    "values": [
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75/85/95/105/115% 추가 공격력",
+                                    "values": [
+                                        0.75,
+                                        0.85,
+                                        0.95,
+                                        1.05,
+                                        1.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-30/-34/-38/-42/-46% 추가 공격력 × 치명타 확률",
+                                    "values": [
+                                        -0.3,
+                                        -0.34,
+                                        -0.38,
+                                        -0.42,
+                                        -0.46
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "60/68/76/84/92% 추가 공격력 × 치명타 확률",
+                                    "values": [
+                                        0.3,
+                                        0.34,
+                                        0.38,
+                                        0.42,
+                                        0.46
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-24/-34/-44/-54/-64 × 치명타 확률",
+                                    "values": [
+                                        -24,
+                                        -34,
+                                        -44,
+                                        -54,
+                                        -64
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "48/68/88/108/128 × 치명타 확률",
+                                    "values": [
+                                        24,
+                                        34,
+                                        44,
+                                        54,
+                                        64
+                                    ]
+                                }
+                            ]
+                        },
+                        "ActiveMaxDamage": {
+                            "text": "120/170/220/270/320 (+160% 주문력) (+150/170/190/210/230% 추가 공격력) (+48/68/88/108/128 × 치명타 확률) (+64% 주문력 × 치명타 확률) (+60/68/76/84/92% 추가 공격력 × 치명타 확률)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        170,
+                                        220,
+                                        270,
+                                        320
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "160% 주문력",
+                                    "values": [
+                                        1.6
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-64% 주문력 × 치명타 확률",
+                                    "values": [
+                                        -0.64
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "128% 주문력 × 치명타 확률",
+                                    "values": [
+                                        0.64
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150/170/190/210/230% 추가 공격력",
+                                    "values": [
+                                        1.5,
+                                        1.7,
+                                        1.9,
+                                        2.1,
+                                        2.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-60/-68/-76/-84/-92% 추가 공격력 × 치명타 확률",
+                                    "values": [
+                                        -0.6,
+                                        -0.68,
+                                        -0.76,
+                                        -0.84,
+                                        -0.92
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "120/136/152/168/184% 추가 공격력 × 치명타 확률",
+                                    "values": [
+                                        0.6,
+                                        0.68,
+                                        0.76,
+                                        0.84,
+                                        0.92
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-48/-68/-88/-108/-128 × 치명타 확률",
+                                    "values": [
+                                        -48,
+                                        -68,
+                                        -88,
+                                        -108,
+                                        -128
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "96/136/176/216/256 × 치명타 확률",
+                                    "values": [
+                                        48,
+                                        68,
+                                        88,
+                                        108,
+                                        128
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 트리스타나가 기본 공격으로 적을 처치하면 주변 적에게 45/60/75/90/105 (+25% 주문력)의 마법 피해를 입힙니다.\n사용 시: 트리스타나가 적이나 포탑에 폭탄을 부착해 4초 후 주변 적에게 60/85/110/135/160 (+80% 주문력) (+75/85/95/105/115% 추가 공격력) (+24/34/44/54/64 × 치명타 확률) (+32% 주문력 × 치명타 확률) (+30/34/38/42/46% 추가 공격력 × 치명타 확률)의 물리 피해를 입힙니다. 폭탄이 부착된 대상을 기본 공격이나 스킬로 공격할 때마다 피해량이 25%씩 증가합니다. (이 효과는 최대 4번까지 중첩됩니다.)\n4번 중첩되면 폭탄이 즉시 폭발합니다. (최대 120/170/220/270/320 (+160% 주문력) (+150/170/190/210/230% 추가 공격력) (+48/68/88/108/128 × 치명타 확률) (+64% 주문력 × 치명타 확률) (+60/68/76/84/92% 추가 공격력 × 치명타 확률)의 물리 피해)",
+                    "markup": "<spellPassive>기본 지속 효과: </spellPassive>트리스타나가 기본 공격으로 적을 처치하면 주변 적에게 <magicDamage><number of=\"PassiveDamage\">45/60/75/90/105 (+25% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><spellActive>사용 시:</spellActive> 트리스타나가 적이나 포탑에 폭탄을 부착해 <number of=\"ActiveDuration\">4</number>초 후 주변 적에게 <physicalDamage><number of=\"ActiveDamage\">60/85/110/135/160 (+80% 주문력) (+75/85/95/105/115% 추가 공격력) (+24/34/44/54/64 × 치명타 확률) (+32% 주문력 × 치명타 확률) (+30/34/38/42/46% 추가 공격력 × 치명타 확률)</number>의 물리 피해</physicalDamage>를 입힙니다. 폭탄이 부착된 대상을 기본 공격이나 스킬로 공격할 때마다 피해량이 <number of=\"ActivePerStackAmp\" times=\"100\" unit=\"%\">25%</number>씩 증가합니다. (이 효과는 최대 4번까지 중첩됩니다.)<br><br><number of=\"ActiveMaxStacks\">4</number>번 중첩되면 폭탄이 즉시 폭발합니다. (최대 <physicalDamage><number of=\"ActiveMaxDamage\">120/170/220/270/320 (+160% 주문력) (+150/170/190/210/230% 추가 공격력) (+48/68/88/108/128 × 치명타 확률) (+64% 주문력 × 치명타 확률) (+60/68/76/84/92% 추가 공격력 × 치명타 확률)</number>의 물리 피해</physicalDamage>)"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "TristanaE",
+                    "speed": 2400,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TristanaR",
+            "name": "대구경 탄환",
+            "icon": "game/assets/characters/tristana/hud/icons2d/tristana_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                550
+            ],
+            "summary": "트리스타나가 무기에 거대한 대포알을 장착하여 적 유닛에게 발사합니다. 이 스킬은 마법 피해를 입히고 적을 뒤로 밀어냅니다. 대상에게 폭발 화약이 붙어 있을 경우 폭발 범위가 두 배로 늘어납니다.",
+            "description": "트리스타나가 거대한 대포를 발사하여 대상에게 225/275/325 (+100% 주문력) (+70% 추가 공격력)의 마법 피해를 입히며 주변 적과 함께 밀어내고 0.4/0.55/0.7초 동안 기절시킵니다.",
+            "details": "이 스킬로 폭발 화약 마지막 중첩이 적용되면 유닛이 뒤로 밀려난 후 폭발합니다.",
+            "markup": "트리스타나가 거대한 대포를 발사하여 대상에게 <magicDamage><number of=\"DamageCalc\">225/275/325 (+100% 주문력) (+70% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히며 주변 적과 함께 <status>밀어내고</status> <number of=\"StunDuration\">0.4/0.55/0.7</number>초 동안 <status>기절</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "225/275/325"
+                },
+                {
+                    "name": "밀려나는 거리",
+                    "text": "600/800/1000"
+                },
+                {
+                    "name": "기절 지속시간",
+                    "text": "0.4/0.55/0.7"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    225,
+                    275,
+                    325
+                ],
+                "KnockbackArea": [
+                    200
+                ],
+                "KnockbackDistance": [
+                    600,
+                    800,
+                    1000
+                ],
+                "StunDuration": [
+                    0.4,
+                    0.55,
+                    0.7
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "225/275/325 (+100% 주문력) (+70% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                275,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% 추가 공격력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "DamageCalc": {
+                            "text": "225/275/325 (+150% 주문력) (+70% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        225,
+                                        275,
+                                        325
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% 주문력",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 추가 공격력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "트리스타나가 거대한 대포를 발사하여 대상에게 225/275/325 (+150% 주문력) (+70% 추가 공격력)의 마법 피해를 입히며 주변 적과 함께 밀어내고 0.4/0.55/0.7초 동안 기절시킵니다.",
+                    "markup": "트리스타나가 거대한 대포를 발사하여 대상에게 <magicDamage><number of=\"DamageCalc\">225/275/325 (+150% 주문력) (+70% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히며 주변 적과 함께 <status>밀어내고</status> <number of=\"StunDuration\">0.4/0.55/0.7</number>초 동안 <status>기절</status>시킵니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TristanaR",
+                    "speed": 2000,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "기동력",
+        "기본 공격"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0254
+        }
+    ],
+    "attack": {
+        "castTime": 0.22560975,
+        "missileSpeed": 2250
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TristanaBasicAttack",
+            "probability": 0.85,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "critical",
+            "spell": "TristanaCritAttack",
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "extra",
+            "spell": "TristanaBasicAttack2",
+            "probability": 0.15,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

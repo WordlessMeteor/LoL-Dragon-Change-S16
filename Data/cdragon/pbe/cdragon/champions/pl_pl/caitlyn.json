@@ -1,0 +1,987 @@
+{
+    "id": 51,
+    "alias": "Caitlyn",
+    "name": "Caitlyn",
+    "title": "Szeryf Piltover",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/51.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 650,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 107,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 315,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CaitlynPassive",
+            "name": "W Głowę",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynp.png",
+            "ranks": 1,
+            "summary": "Co kilka podstawowych ataków lub przeciwko celom złapanym w pułapkę lub trafionych siecią, Caitlyn trafi w głowę, zadając dodatkowe obrażenia, które skalują się z jej szansą na trafienie krytyczne. Zasięg W Głowę jest podwojony w wypadku celów złapanych w pułapkę lub trafionych siecią.",
+            "description": "Co następującą liczbę ataków: 5 Caitlyn trafia W Głowę. Ataki z zarośli zapewniają 2 ładunki strzału W Głowę.\nStrzały W Głowę zadają dodatkowo 60/70/80% (Poziom 1/7/13) obrażeń od ataku (+80% obrażeń od ataku × szansa na trafienie krytyczne) pkt. obrażeń fizycznych. Mają podwojony zasięg przeciwko wrogom będącym pod wpływem umiejętności Wystrzel Sieć i Pułapka na Yordla. Strzały W Głowę wymierzone we wrogów trafionych przez umiejętność Pułapka na Yordla zadają kolejne 35/80/125/170/215 (+30% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych.",
+            "details": "Obrażenia strzału w głowę skalują się z poziomem, szansą na trafienie krytyczne i obrażeniami trafienia krytycznego.\nStrzały w głowę zadają dodatkowo 50/40/30% (Poziom 1/7/13) obrażeń od ataku pkt. obrażeń fizycznych jednostkom niebędącym bohaterami.\nDodatkowe obrażenia przeciwko celom trafionym pułapką skalują się z poziomem umiejętności Pułapka na Yordla.",
+            "markup": "Co następującą liczbę ataków: <number of=\"AttacksPerHeadshot\">5</number> Caitlyn trafia <keywordMajor>W Głowę</keywordMajor>. Ataki z zarośli zapewniają <number of=\"BrushAttackTotal\">2</number> ładunki strzału <keywordMajor>W Głowę</keywordMajor>.<br><br>Strzały <keywordMajor>W Głowę</keywordMajor> zadają dodatkowo <physicalDamage><number of=\"HeadShotBonusDamage\">60/70/80% (Poziom 1/7/13) obrażeń od ataku (+80% obrażeń od ataku × szansa na trafienie krytyczne)</number> pkt. obrażeń fizycznych</physicalDamage>. Mają podwojony zasięg przeciwko wrogom będącym pod wpływem umiejętności <spellName>Wystrzel Sieć</spellName> i <spellName>Pułapka na Yordla</spellName>. Strzały <keywordMajor>W Głowę</keywordMajor> wymierzone we wrogów trafionych przez umiejętność <spellName>Pułapka na Yordla</spellName> zadają kolejne <physicalDamage><number of=\"CaitlynW:HeadShotBonusDamage\">35/80/125/170/215 (+30% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.",
+            "values": {
+                "AttacksPerHeadshot": [
+                    5
+                ],
+                "BrushStackBonus": [
+                    1
+                ],
+                "CriticalStrikeScaling": [
+                    0.8
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "CaitlynW:HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotBonusDamage": {
+                    "text": "60/70/80% (Poziom 1/7/13) obrażeń od ataku (+80% obrażeń od ataku × szansa na trafienie krytyczne)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/70/80% (Poziom 1/7/13) obrażeń od ataku",
+                            "levels": [
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotMinionBonusDamage": {
+                    "text": "50/40/30% (Poziom 1/7/13) obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/40/30% (Poziom 1/7/13) obrażeń od ataku",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{42962485}": {
+                    "text": "110% obrażeń od ataku (+80% obrażeń od ataku × szansa na trafienie krytyczne)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110% obrażeń od ataku",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "CaitlynPassiveMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "CaitlynQ",
+            "name": "Rozjemca z Piltover",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Caitlyn przymierza się do strzału przez sekundę, po czym wystrzeliwuje penetrujący pocisk, który zadaje obrażenia fizyczne zmniejszające się wraz z każdym trafionym celem.",
+            "description": "Caitlyn celuje i wystrzeliwuje penetrujący pocisk zadający 50/95/140/185/230 (+125/145/165/185/205% obrażeń od ataku) pkt. obrażeń fizycznych. Po trafieniu pierwszego celu pocisk rozszerza się i zadaje 30/57/84/111/138 (+75/87/99/111/123% obrażeń od ataku) pkt. obrażeń fizycznych.\nWrogowie odkryci umiejętnością Pułapka na Yordla zawsze otrzymują pełne obrażenia.",
+            "markup": "Caitlyn celuje i wystrzeliwuje penetrujący pocisk zadający <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/145/165/185/205% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Po trafieniu pierwszego celu pocisk rozszerza się i zadaje <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/87/99/111/123% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br>Wrogowie odkryci umiejętnością <spellName>Pułapka na Yordla</spellName> zawsze otrzymują pełne obrażenia.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "50/95/140/185/230"
+                },
+                {
+                    "name": "Całkowity współczynnik obrażeń od ataku",
+                    "text": "125/145/165/185/205%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    95,
+                    140,
+                    185,
+                    230
+                ],
+                "SecondaryMult": [
+                    0.6
+                ],
+                "tADRatio": [
+                    1.25,
+                    1.45,
+                    1.65,
+                    1.85,
+                    2.05
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/95/140/185/230 (+125/145/165/185/205% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                95,
+                                140,
+                                185,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "125/145/165/185/205% obrażeń od ataku",
+                            "values": [
+                                1.25,
+                                1.45,
+                                1.65,
+                                1.85,
+                                2.05
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "30/57/84/111/138 (+75/87/99/111/123% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                57,
+                                84,
+                                111,
+                                138
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75/87/99/111/123% obrażeń od ataku",
+                            "values": [
+                                0.75,
+                                0.87,
+                                0.99,
+                                1.11,
+                                1.23
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% obrażeń od ataku",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% obrażeń od ataku",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Caitlyn celuje i wystrzeliwuje penetrujący pocisk zadający 50/95/140/185/230 (+125/140/155/170/185% obrażeń od ataku) pkt. obrażeń fizycznych. Po trafieniu pierwszego celu pocisk rozszerza się i zadaje 30/57/84/111/138 (+75/84/93/102/111% obrażeń od ataku) pkt. obrażeń fizycznych.\nWrogowie odkryci umiejętnością Pułapka na Yordla zawsze otrzymują pełne obrażenia.",
+                    "markup": "Caitlyn celuje i wystrzeliwuje penetrujący pocisk zadający <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Po trafieniu pierwszego celu pocisk rozszerza się i zadaje <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br>Wrogowie odkryci umiejętnością <spellName>Pułapka na Yordla</spellName> zawsze otrzymują pełne obrażenia."
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% obrażeń od ataku",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% obrażeń od ataku",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Caitlyn celuje i wystrzeliwuje penetrujący pocisk zadający 50/95/140/185/230 (+125/140/155/170/185% obrażeń od ataku) pkt. obrażeń fizycznych. Po trafieniu pierwszego celu pocisk rozszerza się i zadaje 30/57/84/111/138 (+75/84/93/102/111% obrażeń od ataku) pkt. obrażeń fizycznych.\nWrogowie odkryci umiejętnością Pułapka na Yordla zawsze otrzymują pełne obrażenia.",
+                    "markup": "Caitlyn celuje i wystrzeliwuje penetrujący pocisk zadający <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Po trafieniu pierwszego celu pocisk rozszerza się i zadaje <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br>Wrogowie odkryci umiejętnością <spellName>Pułapka na Yordla</spellName> zawsze otrzymują pełne obrażenia."
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "CaitlynQ",
+                    "speed": 2200,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "CaitlynQ2",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CaitlynW",
+            "name": "Pułapka na Yordla",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynw.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                26,
+                22,
+                18,
+                14,
+                10
+            ],
+            "range": [
+                800
+            ],
+            "summary": "Caitlyn umieszcza pułapkę. Gdy zadziała, ujawni i unieruchomi wrogiego bohatera na 1,5 sek., przyznając Caitlyn wzmocniony atak W Głowę.",
+            "description": "Caitlyn rozstawia pułapkę, która na 1.5 sek. unieruchamia pierwszego bohatera, który na nią nadepnie i przyznaje jej prawdziwe widzenie na nim na 3 sek. Pułapki utrzymują się przez 30/35/40/45/50 sek. Jednocześnie może być aktywna następująca liczba pułapek: 3/3/4/4/5. Ta umiejętność ma następującą liczbę ładunków: 3/3/4/4/5 (26/22/18/14/10 sek. odnowienia).\nCele unieruchomione przez tę umiejętność otrzymują dodatkowe 35/80/125/170/215 (+30% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych od strzału W Głowę.",
+            "markup": "Caitlyn rozstawia pułapkę, która na <number of=\"RootDuration\">1.5</number> sek. <status>unieruchamia</status> pierwszego bohatera, który na nią nadepnie i przyznaje jej <keywordStealth>prawdziwe widzenie</keywordStealth> na nim na 3 sek. Pułapki utrzymują się przez <number of=\"TrapDuration\">30/35/40/45/50</number> sek. Jednocześnie może być aktywna następująca liczba pułapek: <number of=\"MaximumTraps\">3/3/4/4/5</number>. Ta umiejętność ma następującą liczbę ładunków: <number of=\"MaximumCharges\">3/3/4/4/5</number> (26/22/18/14/10 sek. odnowienia).<br><br>Cele unieruchomione przez tę umiejętność otrzymują dodatkowe <physicalDamage><number of=\"HeadShotBonusDamage\">35/80/125/170/215 (+30% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> od strzału <keywordMajor>W Głowę</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Dodatkowe obrażenia od strzału W Głowę na uwięzionych celach",
+                    "text": "35/80/125/170/215"
+                },
+                {
+                    "name": "Czas ładowania",
+                    "text": "26/22/18/14/10"
+                },
+                {
+                    "name": "Maksymalna liczba pułapek",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "Czas działania pułapki",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    35,
+                    80,
+                    125,
+                    170,
+                    215
+                ],
+                "MaximumCharges": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MaximumTraps": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "TrapDuration": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ]
+            },
+            "formulas": {
+                "HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CaitlynE",
+            "name": "Wystrzel Sieć",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlyne.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Caitlyn wystrzeliwuje ciężką sieć, która spowalnia cel. Odrzut odtrąca ją do tyłu.",
+            "description": "Caitlyn wystrzeliwuje sieć, odpychając się do tyłu. Sieć spowalnia pierwszy trafiony cel o 50% na 1 sek. i zadaje 80/130/180/230/280 (+80% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "Caitlyn wystrzeliwuje sieć, odpychając się do tyłu. Sieć <status>spowalnia</status> pierwszy trafiony cel o <number of=\"SlowAmount\" unit=\"%\">50%</number> na <number of=\"SlowDuration\">1</number> sek. i zadaje <magicDamage><number of=\"NetDamage\">80/130/180/230/280 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "CaitlynEMissile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CaitlynR",
+            "name": "Strzał w Dziesiątkę",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynr.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3500
+            ],
+            "summary": "Caitlyn ustawia się do idealnego strzału, zadając olbrzymie obrażenia pojedynczemu celowi na bardzo daleki zasięg. Bohaterowie drużyny przeciwnej mogą stanąć na linii ognia, by osłonić sojusznika.",
+            "description": "Caitlyn przez chwilę przygotowuje się do oddania idealnego strzału, po czym wystrzeliwuje pocisk, który zadaje 300/475/650 (+100% dodatkowych obrażeń od ataku) (+90/142.5/195 × szansa na trafienie krytyczne) (+30% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne) pkt. obrażeń fizycznych. Inni wrodzy bohaterowie mogą stanąć na linii strzału, by przyjąć pocisk na siebie. Podczas przygotowywania ta umiejętność zapewnia prawdziwe widzenie celu.\nObrażenia skalują się z szansą na trafienie krytyczne i obrażeniami trafienia krytycznego.",
+            "markup": "Caitlyn przez chwilę przygotowuje się do oddania idealnego strzału, po czym wystrzeliwuje pocisk, który zadaje <physicalDamage><number of=\"RTotalDamage\">300/475/650 (+100% dodatkowych obrażeń od ataku) (+90/142.5/195 × szansa na trafienie krytyczne) (+30% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne)</number> pkt. obrażeń fizycznych</physicalDamage>. Inni wrodzy bohaterowie mogą stanąć na linii strzału, by przyjąć pocisk na siebie. Podczas przygotowywania ta umiejętność zapewnia <keywordStealth>prawdziwe widzenie</keywordStealth> celu.<br><br><rules>Obrażenia skalują się z szansą na trafienie krytyczne i obrażeniami trafienia krytycznego.</rules>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "300/475/650"
+                }
+            ],
+            "values": {
+                "CriticalStrikeModifier": [
+                    0.3
+                ],
+                "RADRatio": [
+                    1
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "300/475/650 (+100% dodatkowych obrażeń od ataku) (+90/142.5/195 × szansa na trafienie krytyczne) (+30% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-30% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                -0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "60% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-90/-142.5/-195 × szansa na trafienie krytyczne",
+                            "values": [
+                                -90,
+                                -142.5,
+                                -195
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "180/285/390 × szansa na trafienie krytyczne",
+                            "values": [
+                                90,
+                                142.5,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3500
+            ],
+            "isChannel": true,
+            "canCancelChannel": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Atak podstawowy",
+        "Obrażenia eksplozywne"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.06053
+        }
+    ],
+    "attack": {
+        "castTime": 0.26003426,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

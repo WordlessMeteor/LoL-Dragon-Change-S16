@@ -1,0 +1,647 @@
+{
+    "id": 60080,
+    "alias": "Jade_Pantheon",
+    "name": "Pantheon",
+    "title": "Bậc Thầy Chiến Tranh",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60080.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.9,
+        "attackDamage": 53.600002,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 150,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.95,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 87,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 244,
+        "manaPerLevel": 34,
+        "manaRegen": 1.4100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 175,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PantheonPassive",
+            "name": "Che Chắn",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_aoz.png",
+            "ranks": 1,
+            "summary": "Sau mỗi 4 đòn đánh hoặc kỹ năng tung ra, Pantheon được bảo vệ khỏi đòn đánh kế tiếp.",
+            "description": "Sau một số lần đánh thường hoặc tung Kỹ Năng, Pantheon sẽ nhận được khả năng chặn đòn đánh thường hoặc đòn đánh từ trụ tiếp theo.",
+            "details": "Sau mỗi 4 đòn đánh hoặc kỹ năng tung ra, Pantheon được bảo vệ khỏi đòn đánh kế tiếp.\nPantheon sẽ chỉ chặn sát thương vượt quá 40–100 (Cấp độ 1–18) sát thương trước khi giảm trừ.\nPantheon có thể chặn đòn đánh từ Tướng, Trụ, Lính hoặc Quái.",
+            "values": {
+                "AttacksRequired": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{3499c457}": {
+                    "text": "40–100 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                43.5294,
+                                47.0588,
+                                50.5882,
+                                54.1176,
+                                57.6471,
+                                61.1765,
+                                64.7059,
+                                68.2353,
+                                71.7647,
+                                75.2941,
+                                78.8235,
+                                82.3529,
+                                85.8824,
+                                89.4118,
+                                92.9412,
+                                96.4706,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PantheonQ",
+            "name": "Phóng Lao",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_spearshot.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Năng Lượng",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon phóng một mũi lao vào kẻ địch, gây sát thương.",
+            "description": "Pantheon phóng một mũi lao vào kẻ địch, gây 65/105/145/185/225 (+140% SMCK cộng thêm) sát thương vật lý.",
+            "details": "Thanh lịch, đơn giản, hoàn hảo...",
+            "markup": "Pantheon phóng một mũi lao vào kẻ địch, gây<physicalDamage> <number of=\"TotalDamage\">65/105/145/185/225 (+140% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "65/105/145/185/225"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "BonusADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/105/145/185/225 (+140% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% SMCK cộng thêm",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_PantheonQ",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PantheonW",
+            "name": "Zeonia Hộ Mệnh",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_leapbash.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Năng Lượng",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon nhảy xổ vào một kẻ địch rồi cầm chiếc khiên của mình táng ngay vào mục tiêu khiến nạn nhân bị choáng váng. Sau khi kết thúc kỹ năng, Pantheon liền sẵn sàng để chặn đứng một đòn đánh tiếp theo tung vào hắn.",
+            "description": "Pantheon nhảy vào kẻ địch chỉ định và gây 50/75/100/125/150 (+100% SMPT) sát thương phép đồng thời Làm Choáng chúng trong 1 giây. Pantheon cũng ngay lập tức làm mới Che Chắn.",
+            "markup": "Pantheon nhảy vào kẻ địch chỉ định và gây <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+100% SMPT)</number> sát thương phép</magicDamage> đồng thời <status>Làm Choáng</status> chúng trong <number of=\"StunDuration\">1</number> giây. Pantheon cũng ngay lập tức làm mới <spellName>Che Chắn</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PantheonE",
+            "name": "Công Kích Vũ Bão",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_hss.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Năng Lượng",
+            "range": [
+                400
+            ],
+            "summary": "Pantheon tập trung và tung ra ba đòn công kích liên tục vào khu vực trước mặt, gây nhiều sát thương hơn lên tướng. Đồng thời, Pantheon trở nên rất nhạy cảm với những điểm chí tử của kẻ địch, cho phép hắn gây chí mạng lên những kẻ địch đang bị thương.",
+            "description": "Nội Tại: Phóng Lao, Công Kích Vũ Bão và các đòn đánh thường của Pantheon có thể chí mạng lên những mục tiêu dưới 15% máu.\nKích Hoạt: Pantheon vận sức và tung ra 3 đòn công kích liên tục vào khu vực trước mặt, gây 26/46/66/86/106 (+120% SMCK cộng thêm) sát thương vật lý mỗi đòn (tổng cộng 78/138/198/258/318 (+360% SMCK cộng thêm)).",
+            "details": "Sát thương lên lính bị giảm 50%.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> <spellName>Phóng Lao</spellName>, <spellName>Công Kích Vũ Bão</spellName> và các đòn đánh thường của Pantheon có thể chí mạng lên những mục tiêu dưới <number of=\"PassiveCritThreshold\" times=\"100\" unit=\"%\">15%</number> máu.<br><br><spellActive>Kích Hoạt:</spellActive> Pantheon vận sức và tung ra <number of=\"NumberOfStrikes\">3</number> đòn công kích liên tục vào khu vực trước mặt, gây <physicalDamage><number of=\"TotalDamage\">26/46/66/86/106 (+120% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> mỗi đòn (tổng cộng <physicalDamage><number of=\"{442d07f7}\">78/138/198/258/318 (+360% SMCK cộng thêm)</number></physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "26/46/66/86/106"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    26,
+                    46,
+                    66,
+                    86,
+                    106
+                ],
+                "MinionDamageReduction": [
+                    0.5
+                ],
+                "NumberOfStrikes": [
+                    3
+                ],
+                "PassiveCritThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "26/46/66/86/106 (+120% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                26,
+                                46,
+                                66,
+                                86,
+                                106
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% SMCK cộng thêm",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "78/138/198/258/318 (+360% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                78,
+                                138,
+                                198,
+                                258,
+                                318
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "360% SMCK cộng thêm",
+                            "values": [
+                                3.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                1.5
+            ],
+            "displayRange": [
+                400
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PantheonR",
+            "name": "Trời Sập",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_grandskyfall.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                5500
+            ],
+            "summary": "Pantheon tích tụ toàn bộ sức mạnh rồi phóng thích nó ra bằng cách bay vút lên không rồi dậm mạnh xuống điểm đã chọn, công kích tất cả kẻ địch trong vùng ảnh hưởng. Những nạn nhân càng gần tâm của vụ va chạm càng phải chịu nhiều sát thương hơn.",
+            "description": "Pantheon dồn sức mạnh rồi nhảy vọt lên không trung, rồi lao xuống khu vực chỉ định sau vài giây. Gây tối đa 400/700/1000 (+100% SMPT) sát thương phép lên các đơn vị ở trung tâm (giảm xuống 200/350/500 (+50% SMPT) sát thương phép ở rìa) và Làm Chậm chúng đi 35% trong 1 giây.",
+            "markup": "Pantheon dồn sức mạnh rồi nhảy vọt lên không trung, rồi lao xuống khu vực chỉ định sau vài giây. Gây tối đa <magicDamage><number of=\"MaxDamage\">400/700/1000 (+100% SMPT)</number> sát thương phép</magicDamage> lên các đơn vị ở trung tâm (giảm xuống <magicDamage><number of=\"MinDamage\">200/350/500 (+50% SMPT)</number> sát thương phép</magicDamage> ở rìa) và <status>Làm Chậm</status> chúng đi <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number> trong <number of=\"SlowDuration\">1</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "400/700/1000"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    400,
+                    700,
+                    1000
+                ],
+                "CenterRadius": [
+                    250
+                ],
+                "EdgeDamageReduction": [
+                    0.5
+                ],
+                "ManaRefund": [
+                    0.65
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "UltimateRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "400/700/1000 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                400,
+                                700,
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "200/350/500 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "channel": [
+                5
+            ],
+            "castRange": [
+                5500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Băng Vào",
+        "Song Đấu"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PantheonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PantheonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_PantheonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

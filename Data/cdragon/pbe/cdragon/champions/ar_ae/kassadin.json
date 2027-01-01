@@ -1,0 +1,989 @@
+{
+    "id": 38,
+    "alias": "Kassadin",
+    "name": "كاسادين",
+    "title": "سائر الفويد",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 150,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 113,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 87,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VoidStone",
+            "name": "حجر الفويد",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_passive.png",
+            "ranks": 1,
+            "summary": "يتلقى كاسادين ضرر سحر مقلصًا، ويتجاهل الاصطدام بالوحدات.",
+            "description": "يتلقى كاسادين 10% ضرر سحر مقلص، ويتخذ هيئة شبحية.",
+            "details": "يمكن للوحدات الشبحية المرور عبر الوحدات الأخرى.",
+            "markup": "يتلقى كاسادين <number of=\"DamageReductionPercent\" times=\"100\" unit=\"%\">10%</number> ضرر سحر مقلص، ويتخذ هيئة شبحية.",
+            "values": {
+                "DamageReductionPercent": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NullLance",
+            "name": "كرة العدم",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                650
+            ],
+            "summary": "يطلق كاسادين كرة من طاقة الفويد على هدف، فتلحق الضرر وتقاطع توجيه القدرات. تتشكل الطاقة الفائضة حوله، مما يمنحه درعًا مؤقتًا يمتص ضرر السحر.",
+            "description": "يطلق كاسادين كرة من طاقة الفويد، فتلحق 65/95/125/155/185 (+80% قوة القدرة) ضرر سحر وتعترض عمليات التوجيه. يكسب كاسادين أيضًا 80/110/140/170/200 (+30% قوة القدرة) من درع السحر لمدة 1.5 ثانية.",
+            "markup": "يطلق كاسادين كرة من طاقة الفويد، فتلحق <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> وتعترض عمليات التوجيه. يكسب كاسادين أيضًا <shield><number of=\"TotalShield\">80/110/140/170/200 (+30% قوة القدرة)</number> من درع السحر</shield> لمدة 1.5 ثانية.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "مقدار الدرع",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "ShieldAmount": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/110/140/170/200 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/130/160/190/220 (+80% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% قوة القدرة",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يطلق كاسادين كرة من طاقة الفويد، فتلحق 100/130/160/190/220 (+80% قوة القدرة) ضرر سحر وتعترض عمليات التوجيه. يكسب كاسادين أيضًا 80/110/140/170/200 (+30% قوة القدرة) من درع السحر لمدة 1.5 ثانية.",
+                    "markup": "يطلق كاسادين كرة من طاقة الفويد، فتلحق <magicDamage><number of=\"TotalDamage\">100/130/160/190/220 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> وتعترض عمليات التوجيه. يكسب كاسادين أيضًا <shield><number of=\"TotalShield\">80/110/140/170/200 (+30% قوة القدرة)</number> من درع السحر</shield> لمدة 1.5 ثانية."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NullLance",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NetherBlade",
+            "name": "نصل العالم السفلي",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                1
+            ],
+            "costText": "1 المانا",
+            "range": [
+                1
+            ],
+            "summary": "تأثير كامن: تلحق هجمات كاسادين الأساسية ضرر سحر إضافي. تأثير نشط: يلحق هجوم كاسادين الأساسي التالي ضرر سحر إضافي كبير ويستعيد المانا.",
+            "description": "تأثير كامن: تلحق هجمات كاسادين 25 (+10% قوة القدرة) ضرر سحر إضافي.\n.\nتأثير نشط: يشحن كاسادين نصله ، مما يجعل هجومه التالي يلحق 50/75/100/125/150 (+80% قوة القدرة) ضرر سحر ويستعيد 4/4.5/5/5.5/6% من المانا الناقصة، تزداد إلى 20/22.5/25/27.5/30% ضد الأبطال.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> تلحق هجمات كاسادين <magicDamage><number of=\"OnHitDamage\">25 (+10% قوة القدرة)</number> ضرر سحر</magicDamage> إضافي.<br>.<br><spellActive>تأثير نشط:</spellActive> يشحن كاسادين نصله ، مما يجعل هجومه التالي يلحق <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> ويستعيد <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> من المانا الناقصة</scaleMana>، تزداد إلى <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> ضد الأبطال.",
+            "levelUp": [
+                {
+                    "name": "ضرر التأثير النشط",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "استعادة المانا الأساسية",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "استعادة مانا البطل",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampionMissingManaRatio": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ],
+                "MissingManaRatio": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "PassiveBaseDamage": [
+                    25
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "25 (+10% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% قوة القدرة",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            75,
+                            100,
+                            125,
+                            150,
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "75/100/125/150/175 (+80% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% قوة القدرة",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تأثير كامن: تلحق هجمات كاسادين 25 (+10% قوة القدرة) ضرر سحر إضافي.\n.\nتأثير نشط: يشحن كاسادين نصله ، مما يجعل هجومه التالي يلحق 75/100/125/150/175 (+80% قوة القدرة) ضرر سحر ويستعيد 4/4.5/5/5.5/6% من المانا الناقصة، تزداد إلى 20/22.5/25/27.5/30% ضد الأبطال.",
+                    "markup": "<spellPassive>تأثير كامن:</spellPassive> تلحق هجمات كاسادين <magicDamage><number of=\"OnHitDamage\">25 (+10% قوة القدرة)</number> ضرر سحر</magicDamage> إضافي.<br>.<br><spellActive>تأثير نشط:</spellActive> يشحن كاسادين نصله ، مما يجعل هجومه التالي يلحق <magicDamage><number of=\"ActiveDamage\">75/100/125/150/175 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> ويستعيد <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> من المانا الناقصة</scaleMana>، تزداد إلى <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> ضد الأبطال."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ForcePulse",
+            "name": "نبضة القوة",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "summary": "يجتذب كاسادين الطاقة من التعويذات الملقاة في جواره. لدى اكتمال الشحن، يستطيع كاسادين استعمال نبضة القوة لإلحاق الضرر بالأعداء وإبطائهم ضمن مخروط أمامه.",
+            "description": "تأثير كامن: يتم تخفيض فترة تبريد نبضة القوة بمقدار 0.75ث كلما تم استخدام قدرة قرب كاسادين.\nتأثير نشط: يطلق كاسادين العنان لنبضة فويد، فيلحق 70/100/130/160/190 (+70% قوة القدرة) ضرر سحر ويطبق تأثير الإبطاء بنسبة 50/55/60/65/70% لمدة 1ث.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> يتم تخفيض فترة تبريد <spellName>نبضة القوة</spellName> بمقدار <number of=\"ReductionPerSpellCast\">0.75</number>ث كلما تم استخدام قدرة قرب كاسادين.<br><br><spellActive>تأثير نشط:</spellActive> يطلق كاسادين العنان لنبضة فويد، فيلحق <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+70% قوة القدرة)</number> ضرر سحر</magicDamage> ويطبق تأثير <status>الإبطاء</status> بنسبة <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> لمدة <number of=\"SlowDuration\">1</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "ReductionPerSpellCast": [
+                    0.75
+                ],
+                "SlowAmount": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% قوة القدرة",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تأثير كامن: يتم تخفيض فترة تبريد نبضة القوة بمقدار 0.75ث كلما تم استخدام قدرة قرب كاسادين.\nتأثير نشط: يطلق كاسادين العنان لنبضة فويد، فيلحق 80/115/150/185/220 (+75% قوة القدرة) ضرر سحر ويطبق تأثير الإبطاء بنسبة 50/55/60/65/70% لمدة 1ث.",
+                    "markup": "<spellPassive>تأثير كامن:</spellPassive> يتم تخفيض فترة تبريد <spellName>نبضة القوة</spellName> بمقدار <number of=\"ReductionPerSpellCast\">0.75</number>ث كلما تم استخدام قدرة قرب كاسادين.<br><br><spellActive>تأثير نشط:</spellActive> يطلق كاسادين العنان لنبضة فويد، فيلحق <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% قوة القدرة)</number> ضرر سحر</magicDamage> ويطبق تأثير <status>الإبطاء</status> بنسبة <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> لمدة <number of=\"SlowDuration\">1</number>ث."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "ReductionPerSpellCast": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/100/130/160/190 (+65% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% قوة القدرة",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تأثير كامن: يتم تخفيض فترة تبريد نبضة القوة بمقدار 1.5ث كلما تم استخدام قدرة قرب كاسادين.\nتأثير نشط: يطلق كاسادين العنان لنبضة فويد، فيلحق 70/100/130/160/190 (+65% قوة القدرة) ضرر سحر ويطبق تأثير الإبطاء بنسبة 50/55/60/65/70% لمدة 1ث.",
+                    "markup": "<spellPassive>تأثير كامن:</spellPassive> يتم تخفيض فترة تبريد <spellName>نبضة القوة</spellName> بمقدار <number of=\"ReductionPerSpellCast\">1.5</number>ث كلما تم استخدام قدرة قرب كاسادين.<br><br><spellActive>تأثير نشط:</spellActive> يطلق كاسادين العنان لنبضة فويد، فيلحق <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% قوة القدرة)</number> ضرر سحر</magicDamage> ويطبق تأثير <status>الإبطاء</status> بنسبة <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> لمدة <number of=\"SlowDuration\">1</number>ث."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% قوة القدرة",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تأثير كامن: يتم تخفيض فترة تبريد نبضة القوة بمقدار 0.75ث كلما تم استخدام قدرة قرب كاسادين.\nتأثير نشط: يطلق كاسادين العنان لنبضة فويد، فيلحق 80/115/150/185/220 (+75% قوة القدرة) ضرر سحر ويطبق تأثير الإبطاء بنسبة 50/55/60/65/70% لمدة 1ث.",
+                    "markup": "<spellPassive>تأثير كامن:</spellPassive> يتم تخفيض فترة تبريد <spellName>نبضة القوة</spellName> بمقدار <number of=\"ReductionPerSpellCast\">0.75</number>ث كلما تم استخدام قدرة قرب كاسادين.<br><br><spellActive>تأثير نشط:</spellActive> يطلق كاسادين العنان لنبضة فويد، فيلحق <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% قوة القدرة)</number> ضرر سحر</magicDamage> ويطبق تأثير <status>الإبطاء</status> بنسبة <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> لمدة <number of=\"SlowDuration\">1</number>ث."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RiftWalk",
+            "name": "جولة الريفت",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                5,
+                3.5,
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                500
+            ],
+            "summary": "ينتقل كاسادين بسرعة إلى موقع في الجوار، فيلحق الضرر بوحدات العدو المجاورة. تكلف جولات الريفت المتعددة ضمن فترة قصيرة كمية إضافية من المانا، ولكنها تلحق ضررًا إضافيًا كذلك.",
+            "description": "ينتقل كاسادين بسرعة إلى موقع في الجوار، فيلحق 80/95/110 (+50% قوة القدرة) (+2% المانا القصوى) ضرر سحري.\nويؤدي كل استخدام لاحق لهذه القدرة ضمن الـ 15 ثانية التالية إلى مضاعفة تكاليف المانا ويلحق زيادة 35/45/55 (+7% قوة القدرة) (+1% المانا القصوى) في الضرر سحري . يمكن أن تتتكدس القوة والتكلفة حتى 4 من المرات.",
+            "markup": "ينتقل كاسادين بسرعة إلى موقع في الجوار، فيلحق <magicDamage><number of=\"BaseDamage\">80/95/110 (+50% قوة القدرة) (+2% المانا القصوى)</number> ضرر سحري</magicDamage>.<br><br>ويؤدي كل استخدام لاحق لهذه القدرة ضمن الـ <number of=\"RStackDuration\">15</number> ثانية التالية إلى مضاعفة تكاليف المانا ويلحق زيادة <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% قوة القدرة) (+1% المانا القصوى)</number> في الضرر سحري </magicDamage>. يمكن أن تتتكدس القوة والتكلفة حتى <number of=\"MaxStacks\">4</number> من المرات.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/95/110"
+                },
+                {
+                    "name": "الضرر لكل تكدس",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "5/3.5/2"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "APStackRatio": [
+                    0.07
+                ],
+                "BaseCD": [
+                    5,
+                    3.5,
+                    2
+                ],
+                "CastRange": [
+                    500
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "RBaseCost": [
+                    40
+                ],
+                "RBaseDamage": [
+                    80,
+                    95,
+                    110
+                ],
+                "RManaRatio": [
+                    2
+                ],
+                "RStackDuration": [
+                    15
+                ],
+                "RStackManaRatio": [
+                    1
+                ],
+                "RiftWalkBaseDamage": [
+                    70,
+                    90,
+                    110
+                ],
+                "StackDamage": [
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/95/110 (+50% قوة القدرة) (+2% المانا القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% المانا القصوى",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamage": {
+                    "text": "35/45/55 (+7% قوة القدرة) (+1% المانا القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% قوة القدرة",
+                            "values": [
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% المانا القصوى",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            100,
+                            120,
+                            140
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "100/120/140 (+50% قوة القدرة) (+2% المانا القصوى)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% قوة القدرة",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% المانا القصوى",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ينتقل كاسادين بسرعة إلى موقع في الجوار، فيلحق 100/120/140 (+50% قوة القدرة) (+2% المانا القصوى) ضرر سحري.\nويؤدي كل استخدام لاحق لهذه القدرة ضمن الـ 15 ثانية التالية إلى مضاعفة تكاليف المانا ويلحق زيادة 35/45/55 (+7% قوة القدرة) (+1% المانا القصوى) في الضرر سحري . يمكن أن تتتكدس القوة والتكلفة حتى 4 من المرات.",
+                    "markup": "ينتقل كاسادين بسرعة إلى موقع في الجوار، فيلحق <magicDamage><number of=\"BaseDamage\">100/120/140 (+50% قوة القدرة) (+2% المانا القصوى)</number> ضرر سحري</magicDamage>.<br><br>ويؤدي كل استخدام لاحق لهذه القدرة ضمن الـ <number of=\"RStackDuration\">15</number> ثانية التالية إلى مضاعفة تكاليف المانا ويلحق زيادة <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% قوة القدرة) (+1% المانا القصوى)</number> في الضرر سحري </magicDamage>. يمكن أن تتتكدس القوة والتكلفة حتى <number of=\"MaxStacks\">4</number> من المرات."
+                },
+                "URF": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseCD": [
+                            15,
+                            10,
+                            5
+                        ],
+                        "Cooldown": [
+                            4,
+                            3,
+                            2
+                        ],
+                        "MaxStacks": [
+                            2
+                        ],
+                        "RBaseCost": [
+                            50
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/95/110 (+20% قوة القدرة) (+2% المانا القصوى)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% قوة القدرة",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% المانا القصوى",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ينتقل كاسادين بسرعة إلى موقع في الجوار، فيلحق 80/95/110 (+20% قوة القدرة) (+2% المانا القصوى) ضرر سحري.\nويؤدي كل استخدام لاحق لهذه القدرة ضمن الـ 15 ثانية التالية إلى مضاعفة تكاليف المانا ويلحق زيادة 35/45/55 (+7% قوة القدرة) (+1% المانا القصوى) في الضرر سحري . يمكن أن تتتكدس القوة والتكلفة حتى 2 من المرات.",
+                    "markup": "ينتقل كاسادين بسرعة إلى موقع في الجوار، فيلحق <magicDamage><number of=\"BaseDamage\">80/95/110 (+20% قوة القدرة) (+2% المانا القصوى)</number> ضرر سحري</magicDamage>.<br><br>ويؤدي كل استخدام لاحق لهذه القدرة ضمن الـ <number of=\"RStackDuration\">15</number> ثانية التالية إلى مضاعفة تكاليف المانا ويلحق زيادة <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% قوة القدرة) (+1% المانا القصوى)</number> في الضرر سحري </magicDamage>. يمكن أن تتتكدس القوة والتكلفة حتى <number of=\"MaxStacks\">2</number> من المرات."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "كاري فائق",
+        "حركة رشيقة"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01504
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

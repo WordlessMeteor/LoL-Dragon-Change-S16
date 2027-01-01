@@ -1,0 +1,559 @@
+{
+    "id": 60053,
+    "alias": "Jade_Blitzcrank",
+    "name": "Blitzcrank",
+    "title": "Der große Dampfgolem",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60053.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.16,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 95,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BlitzcrankManaBarrierIcon",
+            "name": "Manabarriere",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_manabarrier.png",
+            "ranks": 1,
+            "summary": "Wenn Blitzcrank bei niedrigem Leben Schaden erleidet, erhält er zunächst einen Schild in Höhe eines Prozentsatzes seines aktuellen Manas. Dieser Effekt hat eine Abklingzeit.",
+            "description": "Wenn Blitzcrank Schaden erleidet, während sein Leben unter 20% liegt, erhält er zunächst 10 Sekunden lang einen Schild in Höhe von 50% seines aktuellen Manas. Manabarriere kann alle 90 Sekunden einmal aktiviert werden.",
+            "markup": "Wenn Blitzcrank Schaden erleidet, während sein Leben unter <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">20%</number> liegt, erhält er zunächst <number of=\"ShieldDuration\">10</number> Sekunden lang einen <shield>Schild</shield> in Höhe von <number of=\"ManaRatio\" times=\"100\" unit=\"%\">50%</number> seines aktuellen Manas. <spellName>Manabarriere</spellName> kann alle <number of=\"Cooldown\">90</number> Sekunden einmal aktiviert werden.",
+            "values": {
+                "Cooldown": [
+                    90
+                ],
+                "HealthThreshold": [
+                    0.2
+                ],
+                "ManaRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "MaxHealthThreshold": {
+                    "text": "20% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "20% maximales Leben",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BlitzcrankRocketGrab",
+            "name": "Raketengriff",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_rocketgrab.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                140
+            ],
+            "costText": "140 Mana",
+            "range": [
+                1025
+            ],
+            "summary": "Blitzcrank fährt seine rechte Hand aus, um damit einen Gegner auf seinem Weg zu greifen. Dabei verursacht er Schaden und zieht den Gegner zu sich.",
+            "description": "Blitzcrank fährt seine rechte Hand aus, die dem Ziel 60/120/180/240/300 (+100% AP) magischen Schaden zufügt, es betäubt und zu ihm heranzieht.",
+            "markup": "Blitzcrank fährt seine rechte Hand aus, die dem Ziel <magicDamage><number of=\"TotalDamage\">60/120/180/240/300 (+100% AP)</number> magischen Schaden</magicDamage> zufügt, es <status>betäubt</status> und zu ihm <status>heranzieht</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/120/180/240/300 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BlitzcrankRocketGrabMissile",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BlitzcrankOverdrive",
+            "name": "Übertaktet",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_overdrive.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Blitzcrank überlädt sich selbst und erhält dadurch stark erhöhtes Lauf- und Angriffstempo.",
+            "description": "Blitzcrank überlädt sich selbst, um 8 Sekunden lang sein Lauftempo um 16/20/24/28/32% und sein Angriffstempo um 30/38/46/54/62% zu erhöhen.",
+            "markup": "Blitzcrank überlädt sich selbst, um <number of=\"Duration\">8</number> Sekunden lang sein <speed>Lauftempo</speed> um <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">16/20/24/28/32%</number> und sein <attackSpeed>Angriffstempo</attackSpeed> um <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/38/46/54/62%</number> zu erhöhen.",
+            "levelUp": [
+                {
+                    "name": "Lauftempo",
+                    "text": "16/20/24/28/32%"
+                },
+                {
+                    "name": "Angriffstempo",
+                    "text": "30/38/46/54/62%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ],
+                "Duration": [
+                    8
+                ],
+                "MoveSpeedMod": [
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BlitzcrankPowerFist",
+            "name": "Geladene Faust",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_powerfist.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Blitzcrank lädt seine Faust auf, um bei seinem nächsten Angriff zusätzlichen Schaden zu verursachen und das Ziel in die Luft zu schleudern.",
+            "description": "Blitzcrank lädt seine Faust auf, um bei seinem nächsten Angriff 200% AD normalen Schaden zu verursachen und sein Ziel in die Luft zu schleudern.",
+            "markup": "Blitzcrank lädt seine Faust auf, um bei seinem nächsten Angriff <physicalDamage><number of=\"TotalDamage\">200% AD</number> normalen Schaden</physicalDamage> zu verursachen und sein Ziel <status>in die Luft zu schleudern</status>.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% AD",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BlitzcrankStaticField",
+            "name": "Statisches Feld",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_staticfield.png",
+            "ranks": 3,
+            "cooldown": [
+                40
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Erzeugt passiv Blitze, die bei einem Gegner in der Nähe Schaden verursachen. Zusätzlich kann Blitzcrank diese Fähigkeit aktivieren, um Gegnern in der Nähe Schaden zuzufügen und sie kurzzeitig verstummen zu lassen.",
+            "description": "Passiv: Alle 2.5 Sekunden springen Blitze von Blitzcrank auf einen zufälligen Gegner in der Nähe über und verursachen 100/200/300 (+20% AP) magischen Schaden.\nAktiv: Fügt 150/275/400 (+100% AP) magischen Schaden zu und lässt gegnerische Einheiten in der Umgebung 0.5 Sekunden lang verstummen. Der passive Effekt ist während der Abklingzeit von „Statisches Feld“ deaktiviert.",
+            "markup": "<spellPassive>Passiv: </spellPassive>Alle <number of=\"PassiveHitRate\">2.5</number> Sekunden springen Blitze von Blitzcrank auf einen zufälligen Gegner in der Nähe über und verursachen <magicDamage><number of=\"PassiveDamage\">100/200/300 (+20% AP)</number> magischen Schaden</magicDamage>.<br><br><spellActive>Aktiv: </spellActive>Fügt <magicDamage><number of=\"ActiveDamage\">150/275/400 (+100% AP)</number> magischen Schaden</magicDamage> zu und lässt gegnerische Einheiten in der Umgebung <number of=\"SilenceDuration\">0.5</number> Sekunden lang <status>verstummen</status>. Der passive Effekt ist während der Abklingzeit von „Statisches Feld“ deaktiviert.",
+            "levelUp": [
+                {
+                    "name": "Blitzschaden",
+                    "text": "100/200/300"
+                },
+                {
+                    "name": "Grundschaden – Aktiv",
+                    "text": "150/275/400"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveBaseDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "ActiveRange": [
+                    600
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "PassiveHitRate": [
+                    2.5
+                ],
+                "SilenceDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "150/275/400 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "100/200/300 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Initiator",
+        "Massenkontrolle"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BlitzcrankBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BlitzcrankCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BlitzcrankBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

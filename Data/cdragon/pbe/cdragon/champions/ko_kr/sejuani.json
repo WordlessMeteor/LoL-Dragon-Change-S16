@@ -1,0 +1,859 @@
+{
+    "id": 113,
+    "alias": "Sejuani",
+    "name": "세주아니",
+    "title": "혹한의 분노",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/113.png",
+    "resource": "마나",
+    "stats": {
+        "armor": 34,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SejuaniPassive",
+            "name": "혹한의 분노",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_passive.png",
+            "ranks": 1,
+            "summary": "세주아니는 일정 시간 동안 피해를 입지 않으면 서리 갑옷이 생겨 추가 방어력과 마법 저항력을 얻고 둔화 효과에 면역됩니다. 서리 갑옷은 세주아니가 피해를 입은 후에도 잠깐 동안 유지됩니다. 기절한 적을 공격하면 막대한 마법 피해를 입힐 수 있습니다.",
+            "description": "12–6 (레벨 1–18)초 동안 챔피언 또는 대형 정글 몬스터로부터 피해를 입지 않으면 둔화에 면역되고 10 (+75% 추가 방어력)의 방어력과 10 (+75% 추가 마법 저항력)의 마법 저항력을 얻습니다.\n세주아니에게 기절당한 적을 처음으로 기본 공격하면 최대 체력의 10%에 해당하는 마법 피해를 입힙니다.",
+            "details": "에픽 정글 몬스터의 경우 체력 비례 피해량은 최대 250까지만 입힐 수 있습니다.\n방어 효과는 챔피언이나 대형 정글 몬스터에게 피해를 입고 난 뒤에도 3초 동안 유지됩니다.",
+            "markup": "<number of=\"FrostArmorOOC\">12–6 (레벨 1–18)</number>초 동안 챔피언 또는 대형 정글 몬스터로부터 피해를 입지 않으면 <status>둔화</status>에 면역되고 <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% 추가 방어력)</number>의 방어력</scaleArmor>과 <scaleMR><number of=\"TotalMRTooltip\">10 (+75% 추가 마법 저항력)</number>의 마법 저항력</scaleMR>을 얻습니다.<br><br>세주아니에게 <status>기절</status>당한 적을 처음으로 기본 공격하면 <magicDamage>최대 체력의 <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">10%</number>에 해당하는 마법 피해</magicDamage>를 입힙니다.",
+            "values": {
+                "BonusArmorBase": [
+                    10
+                ],
+                "BonusArmorRatio": [
+                    0.75
+                ],
+                "BonusMRBase": [
+                    10
+                ],
+                "BonusMRRatio": [
+                    0.75
+                ],
+                "EpicMonsterCap": [
+                    250
+                ],
+                "FrostArmorDuration": [
+                    3
+                ],
+                "PercentHPDamageBase": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "FrostArmorOOC": {
+                    "text": "12–6 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                11.6471,
+                                11.2941,
+                                10.9412,
+                                10.5882,
+                                10.2353,
+                                9.88235,
+                                9.52941,
+                                9.17647,
+                                8.82353,
+                                8.47059,
+                                8.11765,
+                                7.76471,
+                                7.41176,
+                                7.05882,
+                                6.70588,
+                                6.35294,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalArmorTooltip": {
+                    "text": "10 (+75% 추가 방어력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "75% 추가 방어력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalMRTooltip": {
+                    "text": "10 (+75% 추가 마법 저항력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "75% 추가 마법 저항력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamageBase": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHPDamage": {
+                            "text": "12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "12–6 (레벨 1–18)초 동안 챔피언 또는 대형 정글 몬스터로부터 피해를 입지 않으면 둔화에 면역되고 10 (+75% 추가 방어력)의 방어력과 10 (+75% 추가 마법 저항력)의 마법 저항력을 얻습니다.\n세주아니에게 기절당한 적을 처음으로 기본 공격하면 최대 체력의 12%에 해당하는 마법 피해를 입힙니다.",
+                    "markup": "<number of=\"FrostArmorOOC\">12–6 (레벨 1–18)</number>초 동안 챔피언 또는 대형 정글 몬스터로부터 피해를 입지 않으면 <status>둔화</status>에 면역되고 <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% 추가 방어력)</number>의 방어력</scaleArmor>과 <scaleMR><number of=\"TotalMRTooltip\">10 (+75% 추가 마법 저항력)</number>의 마법 저항력</scaleMR>을 얻습니다.<br><br>세주아니에게 <status>기절</status>당한 적을 처음으로 기본 공격하면 <magicDamage>최대 체력의 <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">12%</number>에 해당하는 마법 피해</magicDamage>를 입힙니다."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SejuaniQ",
+            "name": "혹한의 맹습",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_q.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "range": [
+                650
+            ],
+            "summary": "세주아니가 전방으로 돌진해 적들을 공중으로 띄웁니다. 적 챔피언에게 한 번 부딪히면 돌진을 멈춥니다.",
+            "description": "세주아니가 돌진하며 적들에게 90/140/190/240/290 (+75% 주문력)의 마법 피해를 입히고 0.5초 동안 공중으로 띄워 올립니다. 적 챔피언에게 충돌하면 돌진을 멈춥니다.",
+            "markup": "세주아니가 돌진하며 적들에게 <magicDamage><number of=\"TotalDamageTooltip\">90/140/190/240/290 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number>초 동안 <status>공중으로</status> <status>띄워 올립니다</status>. 적 챔피언에게 충돌하면 돌진을 멈춥니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "90/140/190/240/290"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    140,
+                    190,
+                    240,
+                    290
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "KnockupDurationTOOLTIPONLY": [
+                    0.5
+                ],
+                "MaxTravelDistance": [
+                    625
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "90/140/190/240/290 (+75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                140,
+                                190,
+                                240,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 주문력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            110,
+                            170,
+                            230,
+                            290,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "110/170/230/290/350 (+110% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        170,
+                                        230,
+                                        290,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% 주문력",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "세주아니가 돌진하며 적들에게 110/170/230/290/350 (+110% 주문력)의 마법 피해를 입히고 0.5초 동안 공중으로 띄워 올립니다. 적 챔피언에게 충돌하면 돌진을 멈춥니다.",
+                    "markup": "세주아니가 돌진하며 적들에게 <magicDamage><number of=\"TotalDamageTooltip\">110/170/230/290/350 (+110% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number>초 동안 <status>공중으로</status> <status>띄워 올립니다</status>. 적 챔피언에게 충돌하면 돌진을 멈춥니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SejuaniW",
+            "name": "혹한의 서릿발",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "range": [
+                600
+            ],
+            "summary": "세주아니가 철퇴를 두 번 휘둘러 피해를 입히고 적을 둔화시키며 서리 중첩을 적용시킵니다.",
+            "description": "세주아니가 철퇴를 휘둘러 5/15/25/35/45 (+30% 주문력) (+4% 최대 체력)의 물리 피해를 입히고 미니언과 정글 몬스터를 뒤로 밀어냅니다. 곧이어 한 번 더 철퇴를 휘둘러 5/25/45/65/85 (+60% 주문력) (+8% 최대 체력)의 물리 피해를 입히고 잠깐 둔화시킵니다.\n두 번 모두 만년 서리의 중첩이 쌓입니다.",
+            "details": "세주아니가 철퇴를 휘둘러 5/15/25/35/45 (+30% 주문력) (+4% 최대 체력)의 물리 피해를 입히고 미니언과 정글 몬스터를 뒤로 밀어냅니다. 곧이어 한 번 더 철퇴를 휘둘러 5/25/45/65/85 (+60% 주문력) (+8% 최대 체력)의 물리 피해를 입히고 0.25초 동안 75% 둔화시킵니다.\n두 번 모두 만년 서리의 중첩이 쌓입니다.",
+            "markup": "세주아니가 철퇴를 휘둘러 <physicalDamage><number of=\"FirstHitDamageTooltip\">5/15/25/35/45 (+30% 주문력) (+4% 최대 체력)</number>의 물리 피해</physicalDamage>를 입히고 미니언과 정글 몬스터를 <status>뒤로 밀어냅니다</status>. 곧이어 한 번 더 철퇴를 휘둘러 <physicalDamage><number of=\"SecondHitDamageTooltip\">5/25/45/65/85 (+60% 주문력) (+8% 최대 체력)</number>의 물리 피해를 입히고</physicalDamage> 잠깐 <status>둔화</status>시킵니다.<br><br>두 번 모두 <spellName>만년 서리</spellName>의 중첩이 쌓입니다.",
+            "levelUp": [
+                {
+                    "name": "첫 번째 피해량",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "두 번째 피해량",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatioOne": [
+                    0.3
+                ],
+                "APRatioTwo": [
+                    0.6
+                ],
+                "BaseDamageOne": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BaseDamageTwo": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "HPRatioOne": [
+                    0.04
+                ],
+                "HPRatioTwo": [
+                    0.08
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "FirstHitDamageTooltip": {
+                    "text": "5/15/25/35/45 (+30% 주문력) (+4% 최대 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% 최대 체력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamageTooltip": {
+                    "text": "5/25/45/65/85 (+60% 주문력) (+8% 최대 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8% 최대 체력",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SejuaniE",
+            "name": "만년 서리",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_e.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 마나",
+            "range": [
+                560
+            ],
+            "summary": "세주아니가 서리가 최대로 중첩된 대상을 얼리고 기절시킵니다.",
+            "description": "기본 지속 효과: 근처 아군 근접 챔피언이 적 챔피언 또는 정글 몬스터를 기본 공격하면 중첩이 쌓입니다.\n사용 시: 세주아니가 중첩이 4회 쌓인 대상에게 55/105/155/205/255 (+70% 주문력)의 마법 피해를 입히고 1초 동안 기절시킵니다.",
+            "details": "세주아니가 기절시킨 챔피언은 8초 동안 중첩이 쌓이지 않습니다.\n이 스킬로 기절당한 적들은 약간 뒤로 밀려납니다.\n만년 서리는 마우스 커서에서 가장 가까운 유효한 적을 대상으로 합니다. (챔피언 우선)\n적을 쓰러뜨리는 스킬입니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 근처 아군 근접 챔피언이 적 챔피언 또는 정글 몬스터를 기본 공격하면 중첩이 쌓입니다.<br><br><spellPassive>사용 시:</spellPassive> 세주아니가 중첩이 4회 쌓인 대상에게 <magicDamage><number of=\"TotalDamage\">55/105/155/205/255 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"CCDuration\">1</number>초 동안 <status>기절</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AuraRange": [
+                    1100
+                ],
+                "BaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "CCDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerChampionCD": [
+                    8
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/105/155/205/255 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerChampionCD": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SejuaniE2",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SejuaniEPassiveMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                560
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SejuaniR",
+            "name": "빙하 감옥",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1300
+            ],
+            "summary": "세주아니가 올가미를 던져 첫 번째로 맞힌 챔피언을 얼리고 기절시킵니다. 올가미는 적들을 둔화시키는 얼음 폭풍을 일으킵니다.",
+            "description": "세주아니가 얼음 정수 올가미를 던져 1초 동안 처음 맞힌 챔피언의 모습을 드러내고 기절시키며, 125/150/175 (+40% 주문력)의 마법 피해를 입힙니다.\n올가미가 사거리의 25% 이상 날아가 적중할 경우 1.5초 동안 모습을 드러내고 기절시킵니다. 또한 2초 동안 주변 적들을 80% 둔화시키는 얼음 폭풍을 일으킵니다. 스킬에 영향을 받은 모든 적은 200/300/400 (+80% 주문력)의 마법 피해를 입습니다.",
+            "details": "기절당한 적은 즉시 피해를 입지만, 얼음 폭풍 안의 적들은 폭풍이 끝날 때 피해를 입고 추가로 1초 동안 둔화됩니다.",
+            "markup": "세주아니가 얼음 정수 올가미를 던져 <number of=\"BaseStunDuration\">1</number>초 동안 처음 맞힌 챔피언의 모습을 드러내고 <status>기절</status>시키며, <magicDamage><number of=\"MinorDamageTooltip\">125/150/175 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>올가미가 사거리의 25% 이상 날아가 적중할 경우 <number of=\"EmpoweredStunDuration\">1.5</number>초 동안 모습을 드러내고 <status>기절</status>시킵니다. 또한 <number of=\"ZoneDuration\">2</number>초 동안 주변 적들을 <number of=\"ExplosionSlowAmount\" unit=\"%\">80%</number> <status>둔화</status>시키는 얼음 폭풍을 일으킵니다. 스킬에 영향을 받은 모든 적은 <magicDamage><number of=\"TotalDamageTooltip\">200/300/400 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입습니다.",
+            "levelUp": [
+                {
+                    "name": "최소 피해량",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "최대 피해량",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    150,
+                    175
+                ],
+                "BaseStunDuration": [
+                    1
+                ],
+                "EmpoweredBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "EmpoweredStunDuration": [
+                    1.5
+                ],
+                "ExplosionSlowAmount": [
+                    80
+                ],
+                "ExplosionSlowDuration": [
+                    1
+                ],
+                "ZoneDuration": [
+                    2
+                ],
+                "ZoneSlowAmount": [
+                    30
+                ]
+            },
+            "formulas": {
+                "MinorDamageTooltip": {
+                    "text": "125/150/175 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "200/300/400 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SejuaniRMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "군중 제어",
+        "전투 개시"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01108
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SejuaniBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "SejuaniCritAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

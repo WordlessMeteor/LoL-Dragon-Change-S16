@@ -1,0 +1,865 @@
+{
+    "id": 223,
+    "alias": "TahmKench",
+    "name": "Tahm Kench",
+    "title": "ราชาแห่งแม่น้ำ",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/223.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.7,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 325,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TahmKenchPassive",
+            "name": "An Acquired Taste",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchp.png",
+            "ranks": 1,
+            "summary": "Tahm Kench ใช้น้ำหนักจากร่างกายที่ใหญ่โตเพื่อเสริมพลังการโจมตี ได้รับพลังโจมตีเพิ่มเติมตามพลังชีวิตสูงสุด การสร้างความเสียหายต่อแชมเปี้ยนศัตรูจะติดสแตค An Acquired Taste หนึ่งสแตค เมื่อครบสามสแตค เขาสามารถใช้สกิล Devour ใส่แชมเปี้ยนศัตรูได้",
+            "description": "การโจมตีสร้างโบนัสความเสียหายเวท 5–95 (เลเวล 1–18) (+4% โบนัสพลังชีวิต) (+0.0125% พลังเวท × โบนัสพลังชีวิต) หน่วย โดยการโจมตีใส่แชมเปี้ยนจะเพิ่มสแตค An Acquired Taste 1 สแตคเป็นเวลา 5 วินาที สูงสุด 3 ครั้ง\nที่ 3 สแตค สกิล Tongue Lash และ Devour จะแข็งแกร่งขึ้นต่อแชมเปี้ยนตัวนั้น",
+            "details": "การโจมตีสร้างโบนัสความเสียหายเวท 5–95 (เลเวล 1–18) (+4% โบนัสพลังชีวิต) (+0.0125% พลังเวท × โบนัสพลังชีวิต) หน่วย การโจมตีใส่แชมเปี้ยนจะเพิ่มสแตค An Acquired Taste 1 สแตคเป็นเวลา 5 วินาที สูงสุด 3 ครั้ง\nที่ 3 สแตค สกิล Tongue Lash และ Devour จะแข็งแกร่งขึ้นต่อแชมเปี้ยนตัวนั้น\nอัตราส่วนคือ 1.25% ต่อโบนัส 100 หน่วย",
+            "markup": "การโจมตีสร้าง<magicDamage>โบนัสความเสียหายเวท <number of=\"TotalDamage\">5–95 (เลเวล 1–18) (+4% โบนัสพลังชีวิต) (+0.0125% พลังเวท × โบนัสพลังชีวิต)</number> หน่วย</magicDamage> โดยการโจมตีใส่แชมเปี้ยนจะเพิ่มสแตค <spellName>An Acquired Taste</spellName> 1 สแตคเป็นเวลา <number of=\"Duration\">5</number> วินาที สูงสุด <number of=\"MaxStacks\">3</number> ครั้ง<br><br>ที่ <number of=\"MaxStacks\">3</number> สแตค สกิล <spellName>Tongue Lash</spellName> และ <font color='#0bf7de'>Devour</font> จะแข็งแกร่งขึ้นต่อแชมเปี้ยนตัวนั้น",
+            "values": {
+                "APRatioPer100BonusHP": [
+                    0.0125
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "PerStackDecayTimer": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "5–95 (เลเวล 1–18) (+4% โบนัสพลังชีวิต) (+0.0125% พลังเวท × โบนัสพลังชีวิต)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% พลังเวท × โบนัสพลังชีวิต",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% โบนัสพลังชีวิต",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TahmKenchQ",
+            "name": "Tongue Lash",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                46,
+                42,
+                38,
+                34
+            ],
+            "costText": "50/46/42/38/34 มานา",
+            "range": [
+                900
+            ],
+            "summary": "Tahm Kench ตวัดลิ้นออกไป สร้างความเสียหายและสโลว์ยูนิตแรกที่โดน รวมถึงฮีลตัวเองหากโจมตีโดนแชมเปี้ยนศัตรู\nติดสแตค An Acquired Taste 1 สแตคกับแชมเปี้ยนศัตรู หากแชมเปี้ยนมีสแตค An Acquired Taste ครบ 3 สแตคอยู่แล้ว พวกเขาจะถูกสตันและสแตคนั้นจะหายไป",
+            "description": "สร้างความเสียหายเวท 75/120/165/210/255 (+100% พลังเวท) หน่วยต่อศัตรูตัวแรกที่โดน และสโลว์ศัตรู 50% เป็นเวลา 2 วินาที\nเมื่อสกิลโดนแชมเปี้ยน จะฮีล Tham 10/20/30/40/50 หน่วย +5/5.5/6/6.5/7% ตามพลังชีวิตที่หายไป และเพิ่มสแตค An Acquired Taste 1 สแตค สร้างความเสียหายเวทเพิ่มเติม 5–95 (เลเวล 1–18) (+4% โบนัสพลังชีวิต) (+0.0125% พลังเวท × โบนัสพลังชีวิต) หน่วย หากแชมเปี้ยนตัวนั้นมีสแตค An Acquired Taste ครบ 3 สแตคอยู่แล้ว พวกเขาจะถูกสตันเป็นเวลา 1.5 วินาที และสแตคที่มีอยู่จะหายไป\nการกดใช้ Devour ขณะที่กำลังตวัดลิ้นจะสามารถกลืนกินแชมเปี้ยนศัตรูที่มีสแตค An Acquired Taste ครบ 3 สแตคจากระยะไกลได้",
+            "details": "ระยะของ Tongue Lash เพิ่มขึ้นตามขนาดตัวของ Tahm Kench",
+            "markup": "สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">75/120/165/210/255 (+100% พลังเวท)</number> หน่วย</magicDamage>ต่อศัตรูตัวแรกที่โดน และ<status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> เป็นเวลา <number of=\"SlowDuration\">2</number> วินาที <br><br>เมื่อสกิลโดนแชมเปี้ยน จะฮีล Tham <healing><number of=\"BaseHeal\">10/20/30/40/50</number> หน่วย +<number of=\"PercentHealthHealing\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7%</number> ตามพลังชีวิตที่หายไป</healing> และเพิ่มสแตค <spellName>An Acquired Taste</spellName> 1 สแตค สร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TahmKenchPassive:TotalDamage\">5–95 (เลเวล 1–18) (+4% โบนัสพลังชีวิต) (+0.0125% พลังเวท × โบนัสพลังชีวิต)</number> หน่วย</magicDamage> หากแชมเปี้ยนตัวนั้นมีสแตค <spellName>An Acquired Taste</spellName> ครบ 3 สแตคอยู่แล้ว พวกเขาจะถูก<status>สตัน</status>เป็นเวลา <number of=\"StunDuration\">1.5</number> วินาที และสแตคที่มีอยู่จะหายไป<br><br>การกดใช้ <font color='#0bf7de'>Devour</font> ขณะที่กำลังตวัดลิ้นจะสามารถกลืนกินแชมเปี้ยนศัตรูที่มีสแตค <spellName>An Acquired Taste</spellName> ครบ 3 สแตคจากระยะไกลได้",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายพื้นฐาน",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "ฮีล",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "เปอร์เซ็นต์ฮีลตามพลังชีวิตที่หายไป",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/46/42/38/34"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "BaseHeal": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "PercentHealthHealing": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TahmKenchPassive:TotalDamage": {
+                    "text": "5–95 (เลเวล 1–18) (+4% โบนัสพลังชีวิต) (+0.0125% พลังเวท × โบนัสพลังชีวิต)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% พลังเวท × โบนัสพลังชีวิต",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% โบนัสพลังชีวิต",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TahmKenchQ",
+                    "speed": 2800,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TahmKenchW",
+            "name": "Abyssal Dive",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchw.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 มานา",
+            "range": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "summary": "ดำลงพื้นและโผล่ขึ้นมาใหม่ที่พื้นที่เป้าหมาย สร้างความเสียหายและกระแทกศัตรูทั้งหมดในพื้นที่ให้ลอยขึ้น",
+            "description": "ดำลงพื้นและโผล่ขึ้นมาใหม่ที่พื้นที่เป้าหมาย สร้างความเสียหายเวท 100/135/170/205/240 (+150% พลังเวท) หน่วย และกระแทกศัตรูทั้งหมดในพื้นที่ให้ลอยขึ้นเป็นเวลา 1 วินาที เมื่อสกิลโดนแชมเปี้ยนศัตรูอย่างน้อยหนึ่งตัวจะลดคูลดาวน์และคืนมานา 40/42.5/45/47.5/50%\nเพื่อนร่วมทีมที่ถูกกลืนกินสามารถเดินทางไปกับ Tahm Kench ได้ (แต่สามารถออกก่อนเวลาได้เสมอ)",
+            "details": "ศัตรูไม่สามารถเห็นที่ที่คุณมุ่งหน้าไปจนกว่าจะร่ายสกิลไปแล้ว 0.75 วินาที\n\"เจ้าหนู มีแม่น้ำอยู่สายเดียวบนโลก และข้าคือราชาของที่นั่น ไม่มีที่ไหนที่ข้าไม่เคยไป ไม่มีที่ไหนที่ข้าจะไปอีกไม่ได้\"",
+            "markup": "ดำลงพื้นและโผล่ขึ้นมาใหม่ที่พื้นที่เป้าหมาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">100/135/170/205/240 (+150% พลังเวท)</number> หน่วย</magicDamage> และกระแทกศัตรูทั้งหมดในพื้นที่ให้<status>ลอยขึ้น</status>เป็นเวลา <number of=\"KnockUpDuration\">1</number> วินาที เมื่อสกิลโดนแชมเปี้ยนศัตรูอย่างน้อยหนึ่งตัวจะลดคูลดาวน์และคืน<scaleMana>มานา</scaleMana> <number of=\"ChampRefund\" times=\"100\" unit=\"%\">40/42.5/45/47.5/50%</number> <br><br>เพื่อนร่วมทีมที่ถูก<font color='#0bf7de'>กลืนกิน</font>สามารถเดินทางไปกับ Tahm Kench ได้ (แต่สามารถออกก่อนเวลาได้เสมอ)",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "ระยะทาง",
+                    "text": "1000/1050/1100/1150/1200"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/75/90/105/120"
+                },
+                {
+                    "name": "ได้รับคูลดาวน์คืน",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "AoEDelayFromChannelStart": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "ChampRefund": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "ChannelTime": [
+                    1.35
+                ],
+                "EnemyWarningDelayFromChannelStart": [
+                    0.75
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "TotalTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+150% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% พลังเวท",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.35
+            ],
+            "castRange": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TahmKenchE",
+            "name": "Thick Skin",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenche.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                2400
+            ],
+            "summary": "ติดตัว: Tahm Kench กักเก็บความเสียหายที่ได้รับส่วนหนึ่งและฮีลตามสัดส่วนนั้นเมื่อออกจากการต่อสู้\nกดใช้: แปลงความเสียหายที่กักเก็บทั้งหมดเป็นโล่ป้องกันความเสียหายชั่วคราว",
+            "description": "ติดตัว: 15/23/31/39/47% ของความเสียหายที่ Tahm Kench ได้รับจะถูกกักเก็บโดยสกิล Thick Skin ซึ่งเพิ่มขึ้นได้ถึง 42/44/46/48/50% หากมีแชมเปี้ยนศัตรูอยู่ใกล้ ๆ อย่างน้อย 2 ตัว หากไม่ได้รับความเสียหายภายใน 4 วินาที สกิล Thick Skin จะถูกดูดกลืนอย่างรวดเร็วเพื่อฮีล Tahm Kench 60–100% (เลเวล 1–18) ของความเสียหายที่กักเก็บ\nกดใช้: แปลงความเสียหายที่กักเก็บทั้งหมดจากสกิล Thick Skin เป็นโล่ป้องกันความเสียหาย เป็นเวลา 2.5 วินาที",
+            "details": "กับเก็บความเสียหายได้สูงสุด 300% พลังชีวิตสูงสุด หน่วย",
+            "markup": "<passive>ติดตัว:</passive> <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">15/23/31/39/47%</number> ของความเสียหายที่ Tahm Kench ได้รับจะถูกกักเก็บโดยสกิล <spellName>Thick Skin</spellName> ซึ่งเพิ่มขึ้นได้ถึง <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number> หากมีแชมเปี้ยนศัตรูอยู่ใกล้ ๆ อย่างน้อย <number of=\"EnhancedThreshold\">2</number> ตัว หากไม่ได้รับความเสียหายภายใน <number of=\"OOCTimer\">4</number> วินาที สกิล <spellName>Thick Skin</spellName> จะถูกดูดกลืนอย่างรวดเร็วเพื่อฮีล Tahm Kench <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (เลเวล 1–18)</number> ของความเสียหายที่กักเก็บ<br><br><active>กดใช้:</active> แปลงความเสียหายที่กักเก็บทั้งหมดจากสกิล <spellName>Thick Skin</spellName> เป็น<shield>โล่ป้องกันความเสียหาย</shield> เป็นเวลา <number of=\"ShieldDuration\">2.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "% ความเสียหายของ Thick Skin",
+                    "text": "15/23/31/39/47%"
+                },
+                {
+                    "name": "% ความเสียหายของ Thick Skin ได้รับการเสริมพลัง",
+                    "text": "42/44/46/48/50%"
+                }
+            ],
+            "values": {
+                "EnhancedThreshold": [
+                    2
+                ],
+                "GreyHealthRatio": [
+                    0.15,
+                    0.23,
+                    0.31,
+                    0.39,
+                    0.47
+                ],
+                "GreyHealthRatioEnhanced": [
+                    0.42,
+                    0.44,
+                    0.46,
+                    0.48,
+                    0.5
+                ],
+                "MaxHPHealRatio": [
+                    0.1
+                ],
+                "OOCTimer": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ThresholdRadius": [
+                    2400
+                ]
+            },
+            "formulas": {
+                "GreyHealthHealingRatio": {
+                    "text": "60–100% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.6,
+                                0.623529,
+                                0.647059,
+                                0.670588,
+                                0.694118,
+                                0.717647,
+                                0.741176,
+                                0.764706,
+                                0.788235,
+                                0.811765,
+                                0.835294,
+                                0.858824,
+                                0.882353,
+                                0.905882,
+                                0.929412,
+                                0.952941,
+                                0.976471,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "GreyHealthMaximum": {
+                    "text": "300% พลังชีวิตสูงสุด",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "300% พลังชีวิตสูงสุด",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GreyHealthRatio": [
+                            0.23,
+                            0.29,
+                            0.35,
+                            0.41,
+                            0.47
+                        ],
+                        "OOCTimer": [
+                            2
+                        ]
+                    },
+                    "description": "ติดตัว: 23/29/35/41/47% ของความเสียหายที่ Tahm Kench ได้รับจะถูกกักเก็บโดยสกิล Thick Skin ซึ่งเพิ่มขึ้นได้ถึง 42/44/46/48/50% หากมีแชมเปี้ยนศัตรูอยู่ใกล้ ๆ อย่างน้อย 2 ตัว หากไม่ได้รับความเสียหายภายใน 2 วินาที สกิล Thick Skin จะถูกดูดกลืนอย่างรวดเร็วเพื่อฮีล Tahm Kench 60–100% (เลเวล 1–18) ของความเสียหายที่กักเก็บ\nกดใช้: แปลงความเสียหายที่กักเก็บทั้งหมดจากสกิล Thick Skin เป็นโล่ป้องกันความเสียหาย เป็นเวลา 2.5 วินาที",
+                    "markup": "<passive>ติดตัว:</passive> <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">23/29/35/41/47%</number> ของความเสียหายที่ Tahm Kench ได้รับจะถูกกักเก็บโดยสกิล <spellName>Thick Skin</spellName> ซึ่งเพิ่มขึ้นได้ถึง <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number> หากมีแชมเปี้ยนศัตรูอยู่ใกล้ ๆ อย่างน้อย <number of=\"EnhancedThreshold\">2</number> ตัว หากไม่ได้รับความเสียหายภายใน <number of=\"OOCTimer\">2</number> วินาที สกิล <spellName>Thick Skin</spellName> จะถูกดูดกลืนอย่างรวดเร็วเพื่อฮีล Tahm Kench <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (เลเวล 1–18)</number> ของความเสียหายที่กักเก็บ<br><br><active>กดใช้:</active> แปลงความเสียหายที่กักเก็บทั้งหมดจากสกิล <spellName>Thick Skin</spellName> เป็น<shield>โล่ป้องกันความเสียหาย</shield> เป็นเวลา <number of=\"ShieldDuration\">2.5</number> วินาที"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                2400
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TahmKenchRWrapper",
+            "name": "Devour",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchrwrapper.png",
+            "ranks": 3,
+            "cost": [
+                100
+            ],
+            "costText": "มานา 100 หน่วย",
+            "range": [
+                25000
+            ],
+            "summary": "Tahm Kench กลืนกินแชมเปี้ยนเป็นช่วงระยะเวลาสั้น ๆ สร้างความเสียหายเวทหากเป้าหมายเป็นศัตรู หรือมอบโล่ป้องกันหากเป้าหมายเป็นเพื่อนร่วมทีม",
+            "description": "Tahm Kench กลืนกินแชมเปี้ยนเป็นช่วงระยะเวลาสั้น ๆ เขาสามารถกดใช้ซ้ำเพื่อคายเป้าหมายออกมา\nแชมเปี้ยนศัตรู: ต้องมีสแตค An Acquired Taste 3 สแตค ถูกกลืนกินเป็นเวลาสูงสุด 3 วินาที และได้รับความเสียหายเวท 100/250/400 (+15% (+7% / 100 พลังเวท) ตามพลังชีวิตสูงสุดของพวกเขา) หน่วย Tahm Kench จะถูกสโลว์ 40% และถูกยึดติดกับพื้นในช่วงเวลานี้\nแชมเปี้ยนร่วมทีม: ถูกกลืนกินเป็นเวลาสูงสุด 3 วินาทีและได้รับโล่ป้องกัน 650/800/950 (+100% พลังเวท) หน่วย ซึ่งจะค่อย ๆ ลดลงหลังถูกคายออกมา เพื่อนร่วมทีมสามารถเลือกที่จะออกก่อนเวลาได้ Tahm Kench ถูกยึดติดกับพื้นในช่วงเวลานี้ แต่เขาสามารถร่ายสกิล Abyssal Dive ได้ และได้รับความเร็วเคลื่อนที่ 60% เป็นเวลา 3 วินาที",
+            "details": "เพื่อนร่วมทีมสามารถเห็นได้ว่าสกิลนี้สามารถใช้งานได้ข้าง ๆ หลอดพลังชีวิตของคุณ (ศัตรูไม่สามารถ)\nโล่ป้องกันจะค่อย ๆ ลดลง 200 หน่วยต่อวินาที",
+            "markup": "Tahm Kench กลืนกินแชมเปี้ยนเป็นช่วงระยะเวลาสั้น ๆ เขาสามารถ<recast>กดใช้ซ้ำ</recast>เพื่อคายเป้าหมายออกมา<br><br><specialRules>แชมเปี้ยนศัตรู:</specialRules> ต้องมีสแตค <spellName>An Acquired Taste</spellName> 3 สแตค ถูกกลืนกินเป็นเวลาสูงสุด <number of=\"EnemyDuration\">3</number> วินาที และได้รับ<magicDamage>ความเสียหายเวท <number of=\"BaseDamage\">100/250/400</number> (+<number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">15% (+7% / 100 พลังเวท)</number> ตามพลังชีวิตสูงสุดของพวกเขา) หน่วย</magicDamage> Tahm Kench จะถูก<status>สโลว์</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> และถูก<keywordName>ยึดติดกับพื้น</keywordName>ในช่วงเวลานี้<br><br><specialRules>แชมเปี้ยนร่วมทีม:</specialRules> ถูกกลืนกินเป็นเวลาสูงสุด <number of=\"AllyDuration\">3</number> วินาทีและได้รับ<shield>โล่ป้องกัน <number of=\"TotalShield\">650/800/950 (+100% พลังเวท)</number> หน่วย</shield> ซึ่งจะค่อย ๆ ลดลงหลังถูกคายออกมา เพื่อนร่วมทีมสามารถเลือกที่จะออกก่อนเวลาได้ Tahm Kench ถูก<status>ยึดติดกับพื้น</status>ในช่วงเวลานี้ แต่เขาสามารถร่ายสกิล <keywordName>Abyssal Dive</keywordName> ได้ และได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"AllySpeedAmount\" times=\"100\" unit=\"%\">60%</number></speed> เป็นเวลา <number of=\"AllyDuration\">3</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "โล่ป้องกันความเสียหาย",
+                    "text": "650/800/950"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AllyDuration": [
+                    3
+                ],
+                "AllySpeedAmount": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    100,
+                    250,
+                    400
+                ],
+                "BasePercentHPDamage": [
+                    0.15
+                ],
+                "BaseShield": [
+                    650,
+                    800,
+                    950
+                ],
+                "CastTime": [
+                    0.25
+                ],
+                "DataCooldown": [
+                    120,
+                    100,
+                    80
+                ],
+                "DataManaCost": [
+                    100
+                ],
+                "EnemyDuration": [
+                    3
+                ],
+                "MinimumAllyDuration": [
+                    1
+                ],
+                "ShieldDecayPerSecond": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SpitOutRangeAlly": [
+                    300
+                ],
+                "SpitOutRangeEnemy": [
+                    300
+                ]
+            },
+            "formulas": {
+                "CDCalc": {
+                    "text": "120/100/80",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                100,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "15% (+7% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% / 100 พลังเวท",
+                            "values": [
+                                0.0007
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "650/800/950 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                650,
+                                800,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "TahmKenchR2",
+                    "name": "Regurgitate",
+                    "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchr2.png",
+                    "ranks": 3,
+                    "range": [
+                        300
+                    ],
+                    "summary": "Tahm Kench คายป้ายหมายที่ถูกกลืนกิน",
+                    "description": "Tahm Kench คายป้ายหมายที่ถูกกลืนกิน",
+                    "castTime": 0,
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "ควบคุมการเคลื่อนไหว",
+        "ปกป้องเพื่อนร่วมทีม"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01248
+        },
+        {
+            "position": "TOP",
+            "share": 0.01023
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TahmKenchBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.38,
+            "totalTime": 1.519
+        },
+        {
+            "kind": "critical",
+            "spell": "TahmKenchCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,711 @@
+{
+    "id": 60098,
+    "alias": "Jade_Shen",
+    "name": "Shen",
+    "title": "L'occhio del crepuscolo",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60098.png",
+    "resource": "Energia",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 19,
+        "armorPerLevel": 4,
+        "attackDamage": 57.875,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 175,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShenPassive",
+            "name": "Colpo del Ki",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_kistrike.png",
+            "ranks": 1,
+            "cooldown": [
+                11
+            ],
+            "summary": "Periodicamente, l'attacco successivo di Shen infligge danni bonus. Ogni volta che Shen attacca un minion, un mostro o un campione, il tempo di ricarica di Colpo del Ki si riduce.",
+            "description": "Ogni 9 secondo/i, l'attacco base successivo di Shen ripristina 10/20/30 (Livello 1/7/13) energia e infligge 8–76 (Livello 1–18) (+10% salute bonus) danni magici aggiuntivi. Ogni volta che Shen attacca un minion, un mostro o un campione, il tempo di ricarica della sua passiva si riduce di 1 secondo/i.",
+            "markup": "Ogni <number of=\"PassiveCooldown\">9</number> secondo/i, l'attacco base successivo di Shen ripristina <number of=\"{f1de9730}\">10/20/30 (Livello 1/7/13)</number> energia e infligge <magicDamage><number of=\"{5abc5b7f}\">8–76 (Livello 1–18) (+10% salute bonus)</number> danni magici aggiuntivi</magicDamage>. Ogni volta che Shen attacca un minion, un mostro o un campione, il tempo di ricarica della sua passiva si riduce di <number of=\"CooldownReduction\">1</number> secondo/i.",
+            "values": {
+                "CooldownReduction": [
+                    1
+                ],
+                "HealthPercentDamageMod": [
+                    0.1
+                ],
+                "PassiveCooldown": [
+                    9
+                ]
+            },
+            "formulas": {
+                "{5abc5b7f}": {
+                    "text": "8–76 (Livello 1–18) (+10% salute bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                12,
+                                16,
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60,
+                                64,
+                                68,
+                                72,
+                                76
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% salute bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{f1de9730}": {
+                    "text": "10/20/30 (Livello 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShenQ",
+            "name": "Lama Vorpal",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_vorpalblade.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Energia",
+            "range": [
+                475
+            ],
+            "summary": "Danneggia l'unità bersaglio e le ruba vita, curando gli alleati che attaccano il bersaglio.",
+            "description": "Shen lancia una lama vorpal, infliggendo 60/100/140/180/220 (+60% potere magico) danni magici all'unità bersaglio, marchiandola per 5 secondo/i. Le abilità e gli attacchi degli alleati su questo bersaglio forniscono una guarigione di 6/10/14/18/22 (+1.5% salute massima) nell'arco di 3 secondo/i. Uccidere un nemico con questa abilità ripristina 2/3.33/4.67/6/7.33 (+0.5% salute massima) salute immediatamente.",
+            "markup": "Shen lancia una lama vorpal, infliggendo <magicDamage><number of=\"{bea6a524}\">60/100/140/180/220 (+60% potere magico)</number> danni magici</magicDamage> all'unità bersaglio, marchiandola per <number of=\"MarkDuration_Jade\">5</number> secondo/i. Le abilità e gli attacchi degli alleati su questo bersaglio forniscono una guarigione di <healing><number of=\"{3a1fcf2b}\">6/10/14/18/22 (+1.5% salute massima)</number></healing> nell'arco di <number of=\"HealDuration_Jade\">3</number> secondo/i. Uccidere un nemico con questa abilità ripristina <healing><number of=\"{01153b5e}\">2/3.33/4.67/6/7.33 (+0.5% salute massima)</number> salute</healing> immediatamente.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Guarigione base",
+                    "text": "6/10/14/18/22"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "APRatio_Jade": [
+                    0.6
+                ],
+                "BaseDamage_Jade": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BaseHealAmount_Jade": [
+                    6,
+                    10,
+                    14,
+                    18,
+                    22
+                ],
+                "HealDuration_Jade": [
+                    3
+                ],
+                "HealthPercentBonus_Jade": [
+                    0.015
+                ],
+                "InstantHealMod": [
+                    0.33333
+                ],
+                "MarkDuration_Jade": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{01153b5e}": {
+                    "text": "2/3.33/4.67/6/7.33 (+0.5% salute massima)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.99998,
+                                3.3333,
+                                4.66662,
+                                5.99994,
+                                7.33326
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "0.5% salute massima",
+                            "values": [
+                                0.00499995
+                            ]
+                        }
+                    ]
+                },
+                "{3a1fcf2b}": {
+                    "text": "6/10/14/18/22 (+1.5% salute massima)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10,
+                                14,
+                                18,
+                                22
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1.5% salute massima",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "{bea6a524}": {
+                    "text": "60/100/140/180/220 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShenQ",
+                    "speed": 1500,
+                    "castRange": [
+                        475
+                    ]
+                }
+            ],
+            "castRange": [
+                475
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShenW",
+            "name": "Finta",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_feint.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energia",
+            "range": [
+                20
+            ],
+            "summary": "Shen si protegge con uno scudo, assorbendo i danni subiti per qualche secondo.",
+            "description": "Shen si conferisce 60/100/140/180/220 (+60% potere magico) di scudo per 3 secondo/i. Finché questa abilità è attiva, i suoi attacchi riducono il tempo di ricarica di Colpo del Ki di 1 secondo/i in più.",
+            "markup": "Shen si conferisce <shield><number of=\"TotalShieldAmount\">60/100/140/180/220 (+60% potere magico)</number> di scudo</shield> per <number of=\"ShieldDuration\">3</number> secondo/i. Finché questa abilità è attiva, i suoi attacchi riducono il tempo di ricarica di <keywordMajor>Colpo del Ki</keywordMajor> di <number of=\"PassiveCooldownReduction\">1</number> secondo/i in più.",
+            "levelUp": [
+                {
+                    "name": "Danni bloccati",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APShieldMod": [
+                    0.6
+                ],
+                "BaseShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "PassiveCooldownReduction": [
+                    1
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalShieldAmount": {
+                    "text": "60/100/140/180/220 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShenE",
+            "name": "Impeto dell'ombra",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_shadowdash.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Energia",
+            "range": [
+                575
+            ],
+            "summary": "Shen scatta rapidamente verso una posizione bersaglio, provocando i campioni nemici che incontra e infliggendo danni minori.",
+            "description": "Shen scatta, provocando per 1.5 secondo/i e infliggendo 50/85/120/155/190 (+50% potere magico) danni magici al contatto con i campioni nemici. I campioni provocati sono costretti ad attaccare Shen e infliggono un 50% di danni fisici ridotti. Ripristina 40 energia per ogni campione colpito.",
+            "markup": "Shen scatta, <status>provocando</status> per <number of=\"TauntDuration\">1.5</number> secondo/i e infliggendo <magicDamage><number of=\"{05bf97a8}\">50/85/120/155/190 (+50% potere magico)</number> danni magici</magicDamage> al contatto con i campioni nemici. I campioni <status>provocati</status> sono costretti ad attaccare Shen e infliggono un <number of=\"PhysDamageReductionRatio\" times=\"100\" unit=\"%\">50%</number> di danni fisici ridotti. Ripristina <keywordMajor><number of=\"EnergyRestore\">40</number> energia</keywordMajor> per ogni campione colpito.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Danni inflitti",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "CollisionPadding": [
+                    15
+                ],
+                "DashBonusSpeed": [
+                    800
+                ],
+                "EndRadius": [
+                    200
+                ],
+                "EnergyRestore": [
+                    40
+                ],
+                "MaximumDistance": [
+                    575
+                ],
+                "MinimumDistance": [
+                    300
+                ],
+                "PhysDamageReductionRatio": [
+                    0.5
+                ],
+                "StartRadius": [
+                    150
+                ],
+                "TauntDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{05bf97a8}": {
+                    "text": "50/85/120/155/190 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                575
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShenR",
+            "name": "Uniti nelle difficoltà",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_standunited.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "Shen protegge un campione alleato bersaglio dai danni subiti e subito dopo si teletrasporta verso la sua posizione.",
+            "description": "Shen fornisce a un campione alleato uno scudo da 250/550/850 (+135% potere magico) per 5 secondo/i. Dopo aver canalizzato per 3 secondo/i, Shen si teletrasporta nella posizione dell'alleato.",
+            "markup": "Shen fornisce a un campione alleato uno <shield>scudo da <number of=\"TotalShield\">250/550/850 (+135% potere magico)</number></shield> per <number of=\"ShieldDuration\">5</number> secondo/i. Dopo aver canalizzato per <number of=\"ChannelDuration\">3</number> secondo/i, Shen si teletrasporta nella posizione dell'alleato.",
+            "levelUp": [
+                {
+                    "name": "Salute scudo",
+                    "text": "250/550/850"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "ArrivalCheckRadiusInvisible": [
+                    600
+                ],
+                "ArrivalCheckRadiusVisible": [
+                    2000
+                ],
+                "ArrivalPersonalSpace": [
+                    175
+                ],
+                "BaseShieldAmount": [
+                    250,
+                    550,
+                    850
+                ],
+                "ChannelDuration": [
+                    3
+                ],
+                "ShieldAPRatio": [
+                    1.35
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "250/550/850 (+135% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                550,
+                                850
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "135% potere magico",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                25000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Protezione alleato",
+        "Duellante"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShenBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26666,
+            "totalTime": 1.536
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShenBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

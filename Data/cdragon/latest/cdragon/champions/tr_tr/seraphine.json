@@ -1,0 +1,948 @@
+{
+    "id": 147,
+    "alias": "Seraphine",
+    "name": "Seraphine",
+    "title": "Yükselen Yıldız",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/147.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 95,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 40,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SeraphinePassive",
+            "name": "Sahne Tozu",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_passive.png",
+            "ranks": 1,
+            "range": [
+                800
+            ],
+            "summary": "Seraphine'in her üçüncü temel yeteneği iki defa gerçekleşir. Ayrıca takım arkadaşlarının yakınında yetenek kullanmak onların bir sonraki normal saldırılarının ilave büyü hasarı ve menzil kazanmasını sağlar.",
+            "description": "Seraphine'in kullandığı her üçüncü temel yetenek aksederek onun otomatik olarak yeniden kullanılmasını sağlar.\nAyrıca Seraphine her yetenek kullandığında takım arkadaşlarının içindeki müzikten ilham alarak yakındaki her bir takım arkadaşı için bir nota oluşturur. Seraphine'in saldırıları oluşturulan her bir nota başına 25 Saldırı Menzili kazanır ve fazladan 4–25 (Seviye 1–18) (+4% YG) Büyü Hasarı verir. Bu etkiyi kullanmak notaları tüketir.",
+            "details": "Seraphine'in kullandığı her üçüncü temel yetenek aksederek onun otomatik olarak yeniden kullanılmasını sağlar.\nAyrıca Seraphine her yetenek kullandığında takım arkadaşlarının içindeki müzikten ilham alarak yakınındaki her bir takım arkadaşının üstünde bir nota oluşturur. Notalar 6 saniye sürer ve takım arkadaşı başına en fazla 4 defa birikir. Seraphine'in saldırıları her bir nota için 25 Saldırı Menzili kazanıp fazladan 4–25 (Seviye 1–18) (+4% YG) Büyü Hasarı vererek notaları tüketir.\nTakım arkadaşlarının notaları %25 Hasar verir.",
+            "markup": "Seraphine'in kullandığı her üçüncü temel yetenek aksederek onun otomatik olarak yeniden kullanılmasını sağlar.<br><br>Ayrıca Seraphine her yetenek kullandığında takım arkadaşlarının içindeki müzikten ilham alarak yakındaki her bir takım arkadaşı için bir <keywordMajor>nota</keywordMajor> oluşturur. Seraphine'in saldırıları oluşturulan her bir <keywordMajor>nota</keywordMajor> başına <number of=\"BonusAARange\">25</number> Saldırı Menzili kazanır ve fazladan <magicDamage><number of=\"AutoDamage\">4–25 (Seviye 1–18) (+4% YG)</number> Büyü Hasarı</magicDamage> verir. Bu etkiyi kullanmak <keywordMajor>notaları</keywordMajor> tüketir.",
+            "values": {
+                "AllyNoteDamagePercent": [
+                    0.25
+                ],
+                "AutoAPRatio": [
+                    0.075
+                ],
+                "BonusAARange": [
+                    25
+                ],
+                "DelayBetweenNoteCasts": [
+                    0.075
+                ],
+                "DelayBetweenNoteCastsDecayRate": [
+                    0.95
+                ],
+                "EchoCastDelay": [
+                    0.01
+                ],
+                "MaxNotes": [
+                    4
+                ],
+                "MinionDamageMultiplier": [
+                    1
+                ],
+                "NoteAPRatio": [
+                    0.04
+                ],
+                "NoteDuration": [
+                    6
+                ],
+                "NoteRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "AutoDamage": {
+                    "text": "4–25 (Seviye 1–18) (+4% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.23529,
+                                6.47059,
+                                7.70588,
+                                8.94118,
+                                10.1765,
+                                11.4118,
+                                12.6471,
+                                13.8824,
+                                15.1176,
+                                16.3529,
+                                17.5882,
+                                18.8235,
+                                20.0588,
+                                21.2941,
+                                22.5294,
+                                23.7647,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% YG",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                800
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SeraphineQ",
+            "name": "Yüksek Perde",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Seraphine bir alana hasar verir.",
+            "description": "Seraphine'in gönderdiği kusursuz nota 60/85/110/135/160 (+40% YG) Büyü Hasarı verir. Bu hasar şampiyonlara ve canavarlara karşı hedefin eksik can yüzdesine bağlı olarak artar. Hedefin canı %25 değerinin altındaysa hasar artışı durur ve en fazla 105/148.75/192.5/236.25/280 (+70% YG) Büyü Hasarı verilir.",
+            "markup": "Seraphine'in gönderdiği kusursuz nota <magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+40% YG)</number> Büyü Hasarı</magicDamage> verir. Bu hasar şampiyonlara ve canavarlara karşı hedefin eksik can yüzdesine bağlı olarak artar. Hedefin canı %<number of=\"ExecuteThreshold\" times=\"100\">25</number> değerinin altındaysa hasar artışı durur ve en fazla <magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+70% YG)</number> Büyü Hasarı</magicDamage> verilir.",
+            "levelUp": [
+                {
+                    "name": "Başlangıçtaki Hasar",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DamageAmp": [
+                    75
+                ],
+                "ExecuteThreshold": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "60/85/110/135/160 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "105/148.75/192.5/236.25/280 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                148.75,
+                                192.5,
+                                236.25,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ExplosionDamage": {
+                            "text": "60/85/110/135/160 (+50% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% YG",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "105/148.75/192.5/236.25/280 (+87.5% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        148.75,
+                                        192.5,
+                                        236.25,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "87.5% YG",
+                                    "values": [
+                                        0.875
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine'in gönderdiği kusursuz nota 60/85/110/135/160 (+50% YG) Büyü Hasarı verir. Bu hasar şampiyonlara ve canavarlara karşı hedefin eksik can yüzdesine bağlı olarak artar. Hedefin canı %25 değerinin altındaysa hasar artışı durur ve en fazla 105/148.75/192.5/236.25/280 (+87.5% YG) Büyü Hasarı verilir.",
+                    "markup": "Seraphine'in gönderdiği kusursuz nota <magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+50% YG)</number> Büyü Hasarı</magicDamage> verir. Bu hasar şampiyonlara ve canavarlara karşı hedefin eksik can yüzdesine bağlı olarak artar. Hedefin canı %<number of=\"ExecuteThreshold\" times=\"100\">25</number> değerinin altındaysa hasar artışı durur ve en fazla <magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+87.5% YG)</number> Büyü Hasarı</magicDamage> verilir."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineQInitialMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SeraphineQSecondaryMissile",
+                    "speed": 600,
+                    "width": 50,
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SeraphineW",
+            "name": "Saran Ses",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                22
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Seraphine yakınındaki takım arkadaşlarına kalkan verir ve onları hızlandırır. Kendisi zaten bir kalkana sahipse, yakınındaki takım arkadaşlarını iyileştirir.",
+            "description": "Seraphine yakınındaki takım arkadaşlarını bir şarkıyla çevreleyerek 2.5 saniyeliğine onlara 8% (+0.8% / 100 YG) Hareket Hızı, kendisine azalarak kaybolan 20% (+2% / 100 YG) Hareket Hızı ve herkese 60/80/100/120/140 (+20% YG) Kalkan sağlar.\nSeraphine zaten bir kalkana sahipse takım arkadaşlarına ona katılmaları için seslenerek 2.5 saniyelik bir gecikmenin ardından eksik canlarının %8/10/12/14/16 kadarına eşdeğer miktarda can yeniler.",
+            "details": "Bu yetenek iki defa kullanılsa bile yalnızca bir defa iyileştirir.",
+            "markup": "Seraphine yakınındaki takım arkadaşlarını bir şarkıyla çevreleyerek <number of=\"ShieldDuration\">2.5</number> saniyeliğine onlara <speed><number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 YG)</number> Hareket Hızı</speed>, kendisine <speed>azalarak kaybolan <number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 YG)</number> Hareket Hızı</speed> ve herkese <shield><number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+20% YG)</number> Kalkan</shield> sağlar.<br><br>Seraphine zaten bir <shield>kalkana</shield> sahipse takım arkadaşlarına ona katılmaları için seslenerek <number of=\"WHealSplitDelay\">2.5</number> saniyelik bir gecikmenin ardından <healing>eksik canlarının %<number of=\"WMissingHPHeal\">8/10/12/14/16</number> kadarına eşdeğer miktarda can</healing> yeniler.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "İyileştirme Yüzdesi",
+                    "text": "8/10/12/14/16"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "HasteValueForAllies": [
+                    0.4
+                ],
+                "ShieldAPRatio": [
+                    0.2
+                ],
+                "ShieldAmpForSeraphine": [
+                    1
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldStrength": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "WHealSplitDelay": [
+                    2.5
+                ],
+                "WMSBonus": [
+                    0.2
+                ],
+                "WMSBonusAPRatio": [
+                    0.0002
+                ],
+                "WMissingHPBase": [
+                    8,
+                    10,
+                    12,
+                    14,
+                    16
+                ],
+                "WMissingHPPer100AP": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HasteValueAllies": {
+                    "text": "8% (+0.8% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.8% / 100 YG",
+                            "values": [
+                                8e-05
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValueSeraphine": {
+                    "text": "60/80/100/120/140 (+20% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldStrength": {
+                    "text": "60/80/100/120/140 (+20% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "WMSBonusTotal": {
+                    "text": "20% (+2% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 YG",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "WMissingHPHeal": {
+                    "text": "8/10/12/14/16",
+                    "parts": [
+                        {
+                            "values": [
+                                8,
+                                10,
+                                12,
+                                14,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValueSeraphine": {
+                            "text": "60/80/100/120/140 (+15% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% YG",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalShieldStrength": {
+                            "text": "60/80/100/120/140 (+15% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% YG",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine yakınındaki takım arkadaşlarını bir şarkıyla çevreleyerek 2.5 saniyeliğine onlara 8% (+0.8% / 100 YG) Hareket Hızı, kendisine azalarak kaybolan 20% (+2% / 100 YG) Hareket Hızı ve herkese 60/80/100/120/140 (+15% YG) Kalkan sağlar.\nSeraphine zaten bir kalkana sahipse takım arkadaşlarına ona katılmaları için seslenerek 2.5 saniyelik bir gecikmenin ardından eksik canlarının %8/10/12/14/16 kadarına eşdeğer miktarda can yeniler.",
+                    "markup": "Seraphine yakınındaki takım arkadaşlarını bir şarkıyla çevreleyerek <number of=\"ShieldDuration\">2.5</number> saniyeliğine onlara <speed><number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 YG)</number> Hareket Hızı</speed>, kendisine <speed>azalarak kaybolan <number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 YG)</number> Hareket Hızı</speed> ve herkese <shield><number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+15% YG)</number> Kalkan</shield> sağlar.<br><br>Seraphine zaten bir <shield>kalkana</shield> sahipse takım arkadaşlarına ona katılmaları için seslenerek <number of=\"WHealSplitDelay\">2.5</number> saniyelik bir gecikmenin ardından <healing>eksik canlarının %<number of=\"WMissingHPHeal\">8/10/12/14/16</number> kadarına eşdeğer miktarda can</healing> yeniler."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SeraphineE",
+            "name": "Sert Ritim",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Seraphine bir hat üstündeki rakiplere hasar verir ve onların hareketini kısıtlar.",
+            "description": "Seraphine yoğun bir ses dalgası göndererek bir hat üstündeki rakiplere 70/100/130/160/190 (+50% YG) Büyü Hasarı verir ve onları 1.1/1.2/1.3/1.4/1.5 saniyeliğine %99 yavaşlatır.\nÖnceden yavaşlatılmış rakipler sabitlenir, hareketsiz bırakılmış rakiplerse sersemletilir.",
+            "details": "Minyonlara %70 Hasar verir.",
+            "markup": "Seraphine yoğun bir ses dalgası göndererek bir hat üstündeki rakiplere <magicDamage><number of=\"FinalDamage\">70/100/130/160/190 (+50% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number> saniyeliğine %<number of=\"SlowValue\">99</number> <status>yavaşlatır</status>.<br><br>Önceden <status>yavaşlatılmış</status> rakipler <status>sabitlenir</status>, <status>hareketsiz bırakılmış</status> rakiplerse <status>sersemletilir</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Yavaşlatma Süresi",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MinionDamageMod": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ],
+                "SlowValue": [
+                    99
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "70/100/130/160/190 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            105,
+                            140,
+                            175,
+                            210
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "70/105/140/175/210 (+60% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        105,
+                                        140,
+                                        175,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% YG",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine yoğun bir ses dalgası göndererek bir hat üstündeki rakiplere 70/105/140/175/210 (+60% YG) Büyü Hasarı verir ve onları 1.1/1.2/1.3/1.4/1.5 saniyeliğine %99 yavaşlatır.\nÖnceden yavaşlatılmış rakipler sabitlenir, hareketsiz bırakılmış rakiplerse sersemletilir.",
+                    "markup": "Seraphine yoğun bir ses dalgası göndererek bir hat üstündeki rakiplere <magicDamage><number of=\"FinalDamage\">70/105/140/175/210 (+60% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number> saniyeliğine %<number of=\"SlowValue\">99</number> <status>yavaşlatır</status>.<br><br>Önceden <status>yavaşlatılmış</status> rakipler <status>sabitlenir</status>, <status>hareketsiz bırakılmış</status> rakiplerse <status>sersemletilir</status>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineEMissile",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SeraphineR",
+            "name": "Bis",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Seraphine yeteneğin isabet ettiği rakiplere hasar verir ve onları ayartır. Yeteneğin menzil etkisi isabet alan her takım arkadaşı ve rakip şampiyon başına yenilenir.",
+            "description": "Seraphine sahneye çıkarak rakipleri 1.25/1.5/1.75 saniyeliğine ayartan ve onlara 150/200/250 (+40% YG) Büyü Hasarı veren sihirli bir güç gönderir.\nİsabet alan şampiyonlar (takım arkadaşları dahil) performansın bir parçası haline gelerek yeteneğin menzilini arttırır. Takım arkadaşları azami miktarda nota kazanır.",
+            "markup": "Seraphine sahneye çıkarak rakipleri <number of=\"RChannelDuration\">1.25/1.5/1.75</number> saniyeliğine <status>ayartan</status> ve onlara <magicDamage><number of=\"R1TotalDamage\">150/200/250 (+40% YG)</number> Büyü Hasarı</magicDamage> veren sihirli bir güç gönderir.<br><br>İsabet alan şampiyonlar (takım arkadaşları dahil) performansın bir parçası haline gelerek yeteneğin menzilini arttırır. Takım arkadaşları azami miktarda <keywordMajor>nota</keywordMajor> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Başlangıçtaki Hasar",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "Ayartma Süresi",
+                    "text": "1.25/1.5/1.75"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "R1APRatio": [
+                    0.4
+                ],
+                "R1BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "RChannelDuration": [
+                    1.25,
+                    1.5,
+                    1.75
+                ],
+                "RMaxSlow": [
+                    -0.99
+                ],
+                "RMinSlow": [
+                    -0.4
+                ],
+                "RRange": [
+                    1200
+                ]
+            },
+            "formulas": {
+                "R1TotalDamage": {
+                    "text": "150/200/250 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "SeraphineR",
+                    "speed": 1600,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Alan Etkili",
+        "Takım Arkadaşı Koruma"
+    ],
+    "since": "10.22",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03537
+        }
+    ],
+    "attack": {
+        "castTime": 0.27952167,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SeraphineBasicAttack",
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

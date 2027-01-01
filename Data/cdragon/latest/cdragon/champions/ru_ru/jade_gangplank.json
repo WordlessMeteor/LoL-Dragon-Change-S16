@@ -1,0 +1,633 @@
+{
+    "id": 60041,
+    "alias": "Jade_Gangplank",
+    "name": "Гангпланк",
+    "title": "Гроза морей",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60041.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 23.8,
+        "armorPerLevel": 3.3,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 576,
+        "healthPerLevel": 89,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4399999,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GangplankPassive",
+            "name": "Проспиртованный клинок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_grogsoakedblade.png",
+            "ranks": 1,
+            "summary": "Атаки Гангпланка накладывают яд, раз в секунду наносящий магический урон, который зависит от уровня.",
+            "description": "Автоатаки Гангпланка накладывают яд, снижающий скорость передвижения на 7% и раз в секунду наносящий 4–21 (Уровень 1–18) ед. маг. урона в течение 3 сек. (эффект суммируется до 4 р.).",
+            "markup": "Автоатаки Гангпланка накладывают яд, <status>снижающий</status> скорость передвижения на <number of=\"MovementSpeedDebuff\" times=\"100\" unit=\"%\">7%</number> и раз в секунду наносящий <magicDamage><number of=\"TotalDamage\">4–21 (Уровень 1–18)</number> ед. маг. урона</magicDamage> в течение <number of=\"DebuffDuration\">3</number> сек. (эффект суммируется до <number of=\"MaxStacksTooltip\">4</number> р.).",
+            "values": {
+                "DebuffDuration": [
+                    3
+                ],
+                "MaxStacksTooltip": [
+                    4
+                ],
+                "MovementSpeedDebuff": [
+                    0.07
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "4–21 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GangplankQ",
+            "name": "Аррргумент",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_parley.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Мана",
+            "range": [
+                625
+            ],
+            "summary": "Гангпланк прицеливается и стреляет из пистолета во врага. Если Аррргумент убивает цель, Гангпланк дополнительно получает золото, а половина затрат маны возмещается.",
+            "description": "Гангпланк стреляет в выбранную цель, нанося 20/45/70/95/120 (+100% силы атаки) ед. физ. урона. Если Аррргумент наносит смертельный удар, Гангпланк получает 4/6/8/10/12 доп. золота, а половина затрат маны возмещается.\nАррргумент может наносить крит. урон и накладывать эффекты при попадании, как при базовой атаке в ближнем бою.\nПолучено доп. золота: @f2@",
+            "markup": "Гангпланк стреляет в выбранную цель, нанося <physicalDamage><number of=\"ShotDamage\">20/45/70/95/120 (+100% силы атаки)</number> ед. физ. урона</physicalDamage>. Если <spellName>Аррргумент</spellName> наносит смертельный удар, Гангпланк получает <number of=\"GoldGain\">4/6/8/10/12</number> доп. золота, а половина затрат маны возмещается.<br><br><spellName>Аррргумент</spellName> может наносить крит. урон и накладывать эффекты при попадании, как при базовой атаке в ближнем бою.<br><br><gold>Получено доп. золота: @f2@</gold>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Больше золота",
+                    "text": "4/6/8/10/12"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "GoldGain": [
+                    4,
+                    6,
+                    8,
+                    10,
+                    12
+                ],
+                "SpellDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ]
+            },
+            "formulas": {
+                "ShotDamage": {
+                    "text": "20/45/70/95/120 (+100% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GangplankQ",
+                    "speed": 2000,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GangplankW",
+            "name": "Заедание цинги",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_removescurvy.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Мана",
+            "range": [
+                20
+            ],
+            "summary": "Гангпланк поглощает большое количество цитрусовых, снимая с себя все эффекты контроля и восстанавливая себе здоровье.",
+            "description": "Гангпланк поглощает большое количество цитрусовых, снимая с себя все эффекты контроля и восстанавливая себе 80/150/220/290/360 (+100% силы умений) здоровья.",
+            "markup": "Гангпланк поглощает большое количество цитрусовых, снимая с себя все эффекты контроля и <healing>восстанавливая</healing> себе <number of=\"TotalHeal\">80/150/220/290/360 (+100% силы умений)</number> здоровья.",
+            "levelUp": [
+                {
+                    "name": "Лечение",
+                    "text": "80/150/220/290/360"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    80,
+                    150,
+                    220,
+                    290,
+                    360
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "80/150/220/290/360 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                150,
+                                220,
+                                290,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GangplankE",
+            "name": "Боевой дух",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_raisemorale.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                1200
+            ],
+            "summary": "Гангпланк стреляет в воздух, повышая себе и окружающим союзным чемпионам силу атаки и скорость передвижения.",
+            "description": "Пассивно: Гангпланк получает 8/10/12/14/16 силы атаки и 3/4/5/6/7% скорости передвижения.\nАктивно: Гангпланк стреляет из пистолета в воздух, теряя пассивный эффект, но на 7 сек. получая 14/22/30/38/46 силы атаки и 10/14/18/22/26% скорости передвижения, а также на 7 сек. давая 7/11/15/19/23 силы атаки и 5/7/9/11/13% скорости передвижения (половина бонуса) союзным чемпионам поблизости.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> Гангпланк получает <physicalDamage><number of=\"PassiveAD\">8/10/12/14/16</number> силы атаки</physicalDamage> и <speed><number of=\"PassiveMS\" times=\"100\" unit=\"%\">3/4/5/6/7%</number> скорости передвижения</speed>.<br><br><spellActive>Активно:</spellActive> Гангпланк стреляет из пистолета в воздух, теряя пассивный эффект, но на <number of=\"Duration\">7</number> сек. получая <physicalDamage><number of=\"ActiveAD\">14/22/30/38/46</number> силы атаки</physicalDamage> и <speed><number of=\"ActiveMS\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> скорости передвижения</speed>, а также на <number of=\"Duration\">7</number> сек. давая <physicalDamage><number of=\"{2afc05a4}\">7/11/15/19/23</number> силы атаки</physicalDamage> и <speed><number of=\"AllyActiveMS\" times=\"100\" unit=\"%\">5/7/9/11/13%</number> скорости передвижения</speed> (половина бонуса) союзным чемпионам поблизости.",
+            "levelUp": [
+                {
+                    "name": "Сила атаки от пассивного эффекта",
+                    "text": "8/10/12/14/16"
+                },
+                {
+                    "name": "Скорость передвижения от пассивного эффекта",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "Сила атаки от активного эффекта",
+                    "text": "14/22/30/38/46"
+                },
+                {
+                    "name": "Скорость передвижения от активного эффекта",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "ActiveAD": [
+                    14,
+                    22,
+                    30,
+                    38,
+                    46
+                ],
+                "ActiveMS": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "AllyActiveMS": [
+                    0.05,
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13
+                ],
+                "AllyShareRatio": [
+                    0.5
+                ],
+                "Duration": [
+                    7
+                ],
+                "PassiveAD": [
+                    8,
+                    10,
+                    12,
+                    14,
+                    16
+                ],
+                "PassiveMS": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07
+                ]
+            },
+            "formulas": {
+                "{2afc05a4}": {
+                    "text": "7/11/15/19/23",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        }
+                    ]
+                },
+                "{a2a00bc1}": {
+                    "text": "0.05/0.07/0.09/0.11/0.13",
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.07,
+                                0.09,
+                                0.11,
+                                0.13
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GangplankR",
+            "name": "Пушечный обстрел",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_cannonbarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                20000
+            ],
+            "summary": "Гангпланк дает своему судну сигнал к обстрелу указанной области в любой части карты, замедляя пораженных врагов и периодически нанося урон.",
+            "description": "Судну Гангпланка дается сигнал вести огонь по области в течение 7 сек., замедляя врагов в зоне действия на 25% на все время действия. На область обрушивается град ядер. Каждое наносит 75/120/165 (+20% силы умений) ед. маг. урона.",
+            "markup": "Судну Гангпланка дается сигнал вести огонь по области в течение <number of=\"Duration\">7</number> сек., <status>замедляя</status> врагов в зоне действия на <number of=\"Slow\" times=\"100\" unit=\"%\">25%</number> на все время действия. На область обрушивается град ядер. Каждое наносит <magicDamage><number of=\"TotalDamage\">75/120/165 (+20% силы умений)</number> ед. маг. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "75/120/165"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165
+                ],
+                "Duration": [
+                    7
+                ],
+                "Slow": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165 (+20% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% силы умений",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GangplankR_Ball",
+                    "speed": 500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "УпП",
+        "Взрывной"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

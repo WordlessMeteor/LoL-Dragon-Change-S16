@@ -1,0 +1,829 @@
+{
+    "id": 266,
+    "alias": "Aatrox",
+    "name": "Aatrox",
+    "title": "Die Klinge der Düsteren",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 38,
+        "armorPerLevel": 4.8,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 5.1,
+        "attackRange": 175,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 119,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AatroxPassive",
+            "name": "Todesbringer",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Gelegentlich verursacht Aatrox' nächster normaler Angriff zusätzlichen magischen Schaden und heilt ihn abhängig vom maximalen Leben des Ziels.",
+            "description": "Aatrox' Angriffe verursachen zusätzlichen magischen Schaden in Höhe von 4–10% (Stufe 1–18) des maximalen Lebens und stellen Leben in Höhe von 100% des verursachten Schadens wieder her. Dieser Effekt ist gegen Vasallen auf 25% verringert. (22–10 (Stufe 1–18) Sekunden Abklingzeit)\nTreffer mit Angriffen und Fähigkeiten gegen Champions und große Dschungelmonster verringern die Abklingzeit dieses Effekts um 2 Sekunden. Treffer mit der Schneide von Die Klinge der Düsteren verringern sie stattdessen um 4 Sekunden.",
+            "details": "Fügt Monstern maximal 100–320 (Stufe 1–18) Schaden zu.\nMehrfachtreffer mit Fähigkeiten verringern die Abklingzeit nur einmal.",
+            "markup": "Aatrox' Angriffe verursachen zusätzlichen <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"PDamage\" times=\"100\" unit=\"%\">4–10% (Stufe 1–18)</number> des maximalen Lebens und stellen <healing>Leben</healing> in Höhe von <number of=\"PHealingRatio\" times=\"100\" unit=\"%\">100%</number> des verursachten Schadens wieder her. Dieser Effekt ist gegen Vasallen auf <number of=\"PHealingMinionMod\" times=\"100\" unit=\"%\">25%</number> verringert. (<number of=\"PCooldown\">22–10 (Stufe 1–18)</number> Sekunden Abklingzeit)<br><br>Treffer mit Angriffen und Fähigkeiten gegen Champions und große Dschungelmonster verringern die Abklingzeit dieses Effekts um 2 Sekunden. Treffer mit der Schneide von <spellName>Die Klinge der Düsteren</spellName> verringern sie stattdessen um 4 Sekunden.",
+            "values": {
+                "PBonusAARange": [
+                    50
+                ],
+                "PChargeRate": [
+                    2
+                ],
+                "PDamageTADBonusLevel1": [
+                    0.15
+                ],
+                "PDamageTADBonusLevel18": [
+                    0.25
+                ],
+                "PDebuffDuration": [
+                    3
+                ],
+                "PHealShieldReduction": [
+                    0.4
+                ],
+                "PHealingMinionMod": [
+                    0.25
+                ],
+                "PHealingRatio": [
+                    1
+                ],
+                "PStructureCap": [
+                    100
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCap": {
+                    "text": "100–320 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                112.941,
+                                125.882,
+                                138.824,
+                                151.765,
+                                164.706,
+                                177.647,
+                                190.588,
+                                203.529,
+                                216.471,
+                                229.412,
+                                242.353,
+                                255.294,
+                                268.235,
+                                281.176,
+                                294.118,
+                                307.059,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "PCooldown": {
+                    "text": "22–10 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                21.2941,
+                                20.5882,
+                                19.8824,
+                                19.1765,
+                                18.4706,
+                                17.7647,
+                                17.0588,
+                                16.3529,
+                                15.6471,
+                                14.9412,
+                                14.2353,
+                                13.5294,
+                                12.8235,
+                                12.1176,
+                                11.4118,
+                                10.7059,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "PDamage": {
+                    "text": "4–10% (Stufe 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0435294,
+                                0.0470588,
+                                0.0505882,
+                                0.0541176,
+                                0.0576471,
+                                0.0611765,
+                                0.0647059,
+                                0.0682353,
+                                0.0717647,
+                                0.0752941,
+                                0.0788235,
+                                0.0823529,
+                                0.0858824,
+                                0.0894118,
+                                0.0929412,
+                                0.0964706,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AatroxQ",
+            "name": "Die Klinge der Düsteren",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox schwingt sein Großschwert und verursacht normalen Schaden. Er kann bis zu dreimal zuschlagen und jeder Schlag hat einen anderen Wirkungsbereich.",
+            "description": "Aatrox schwingt sein Großschwert und verursacht 10/25/40/55/70 (+60/67.5/75/82.5/90% AD) normalen Schaden. Wenn Gegner von der Schneide getroffen werden, werden sie kurzzeitig hochgeschleudert und erleiden stattdessen 17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% AD) normalen Schaden. Diese Fähigkeit kann zweimal reaktiviert werden. Mit jeder Reaktivierung ändert sich die Form und der Schaden erhöht sich um 25 %.",
+            "details": "Fügt Vasallen 55/60/65/70% (Stufe 1/6/11/16) Schaden zu.\nMonster werden doppelt so lange hochgeschleudert und erleiden 25 zusätzlichen Schaden.",
+            "markup": "Aatrox schwingt sein Großschwert und verursacht <physicalDamage><number of=\"QDamage\">10/25/40/55/70 (+60/67.5/75/82.5/90% AD)</number> normalen Schaden</physicalDamage>. Wenn Gegner von der Schneide getroffen werden, werden sie kurzzeitig <status>hochgeschleudert</status> und erleiden stattdessen <physicalDamage><number of=\"QEdgeDamage\">17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% AD)</number> normalen Schaden</physicalDamage>. Diese Fähigkeit kann zweimal <recast>reaktiviert</recast> werden. Mit jeder Reaktivierung ändert sich die Form und der Schaden erhöht sich um 25 %.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Skalierung mit Gesamtangriffsschaden",
+                    "text": "60/67.5/75/82.5/90%"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "QExtensionTime": [
+                    4
+                ],
+                "QKnockupDuration": [
+                    0.25
+                ],
+                "QMonsterBonus": [
+                    25
+                ],
+                "QRampBonus": [
+                    0.25
+                ],
+                "QSweetSpotBonus": [
+                    0.75
+                ],
+                "QTotalADRatio": [
+                    0.6,
+                    0.675,
+                    0.75,
+                    0.825,
+                    0.9
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+60/67.5/75/82.5/90% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60/67.5/75/82.5/90% AD",
+                            "values": [
+                                0.6,
+                                0.675,
+                                0.75,
+                                0.825,
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "QEdgeDamage": {
+                    "text": "17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                43.75,
+                                70,
+                                96.25,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105/118.13/131.25/144.38/157.5% AD",
+                            "values": [
+                                1.05,
+                                1.18125,
+                                1.3125,
+                                1.44375,
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "QMinionDamage": {
+                    "text": "55/60/65/70% (Stufe 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "W",
+            "spell": "AatroxW",
+            "name": "Infernalische Ketten",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                825
+            ],
+            "summary": "Aatrox schlägt auf den Boden und verursacht Schaden am ersten getroffenen Gegner. Champions und große Monster müssen den Einschlagsbereich schnell verlassen oder werden wieder in die Mitte gezogen und erleiden erneut Schaden.",
+            "description": "Aatrox schleudert eine Kette, die den ersten getroffenen Gegner 1.5 Sekunden lang um 25/27.5/30/32.5/35% verlangsamt und 30/40/50/60/70 (+40% AD) normalen Schaden verursacht. Champions und große Dschungelmonster müssen den Einschlagsbereich innerhalb von 1.5 Sekunden verlassen, sonst werden sie wieder in die Mitte gezogen und erleiden erneut Schaden in derselben Höhe.",
+            "details": "Verursacht doppelten Schaden an Vasallen.",
+            "markup": "Aatrox schleudert eine Kette, die den ersten getroffenen Gegner <number of=\"WSlowDuration\">1.5</number> Sekunden lang um <number of=\"WSlowPercentage\" times=\"-100\" unit=\"%\">25/27.5/30/32.5/35%</number> <status>verlangsamt</status> und <physicalDamage><number of=\"WDamage\">30/40/50/60/70 (+40% AD)</number> normalen Schaden</physicalDamage> verursacht. Champions und große Dschungelmonster müssen den Einschlagsbereich innerhalb von <number of=\"WSlowDuration\">1.5</number> Sekunden verlassen, sonst werden sie wieder in die Mitte <status>gezogen</status> und erleiden erneut Schaden in derselben Höhe.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "25/27.5/30/32.5/35%"
+                }
+            ],
+            "values": {
+                "WBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "WBonusADRatio": [
+                    0.4
+                ],
+                "WSlowDuration": [
+                    1.5
+                ],
+                "WSlowPercentage": [
+                    -0.25,
+                    -0.275,
+                    -0.3,
+                    -0.325,
+                    -0.35
+                ],
+                "WTotalADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "30/40/50/60/70 (+40% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% AD",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AatroxW",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AatroxE",
+            "name": "Düstersprung",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox heilt sich passiv, indem er gegnerischen Champions Schaden zufügt. Bei Aktivierung springt er in eine Richtung.",
+            "description": "Passiv: Aatrox heilt sich um 16% (+1.3% / 100 zusätzliches Leben) des Schadens, den er Champions zufügt.\nAktiv: Aatrox springt. Er kann diese Fähigkeit einsetzen, während er seine anderen Fähigkeiten vorbereitet.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Aatrox heilt sich um <lifeSteal><number of=\"TotalEVamp\" times=\"100\" unit=\"%\">16% (+1.3% / 100 zusätzliches Leben)</number></lifeSteal> des Schadens, den er Champions zufügt.<br><br><spellActive>Aktiv:</spellActive> Aatrox springt. Er kann diese Fähigkeit einsetzen, während er seine anderen Fähigkeiten vorbereitet.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "EBaseRechargeTime": [
+                    26,
+                    22,
+                    18,
+                    14,
+                    10
+                ],
+                "EBonusAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "EDashSpeed": [
+                    800
+                ],
+                "EDuration": [
+                    1.5
+                ],
+                "EMaxRange": [
+                    300
+                ],
+                "EMinRange": [
+                    75
+                ],
+                "EResistancePerAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ESpellVamp": [
+                    16
+                ],
+                "ESpellVampEmpowered": [
+                    16
+                ],
+                "EVampHPRatio": [
+                    0.013
+                ]
+            },
+            "formulas": {
+                "TotalEVamp": {
+                    "text": "16% (+1.3% / 100 zusätzliches Leben)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.3% / 100 zusätzliches Leben",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EBaseRechargeTime": [
+                            22,
+                            19,
+                            16,
+                            13,
+                            10
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AatroxR",
+            "name": "Weltenvernichter",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox entfesselt seine dämonische Form, wodurch er gegnerische Vasallen in der Nähe in Furcht versetzt und sich sein Angriffsschaden, seine Heilung sowie sein Lauftempo erhöhen. Wenn er an einem Kill beteiligt ist, wird dieser Effekt verlängert.",
+            "description": "Aatrox enthüllt seine wahre dämonische Form, versetzt nahe Vasallen 3 Sekunden lang in Furcht und erhält 60/80/100% Lauftempo, das im Verlauf von 10 Sekunden abfällt. Außerdem erhält er 20/30/40% Angriffsschaden und erhöht seine Selbstheilung während der Dauer um 50/75/100%.\nChampion-Kills verlängern die Dauer dieses Effekts um 5 Sekunden und erneuern den Lauftempo-Effekt.",
+            "details": "Die Dauer kann höchstens auf 10 Sekunden erhöht werden.",
+            "markup": "Aatrox enthüllt seine wahre dämonische Form, versetzt nahe Vasallen <number of=\"RMinionFearDuration\">3</number> Sekunden lang in <status>Furcht</status> und erhält <speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> Lauftempo</speed>, das im Verlauf von <number of=\"RDuration\">10</number> Sekunden abfällt. Außerdem erhält er <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">20/30/40%</number> Angriffsschaden</scaleAD> und erhöht seine <healing>Selbstheilung während der Dauer um <number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing>.<br><br>Champion-Kills verlängern die Dauer dieses Effekts um <number of=\"RExtension\">5</number> Sekunden und erneuern den <speed>Lauftempo</speed>-Effekt.",
+            "levelUp": [
+                {
+                    "name": "Erhöhung des Gesamtangriffsschaden",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Erhöhung der Heilung",
+                    "text": "50/75/100%"
+                },
+                {
+                    "name": "Lauftempo",
+                    "text": "60/80/100%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBonusADRange": [
+                    75
+                ],
+                "RChampionFearDuration": [
+                    1
+                ],
+                "RDuration": [
+                    10
+                ],
+                "RERechargeBonus": [
+                    0.5
+                ],
+                "RExtension": [
+                    5
+                ],
+                "RFXExtraDuration": [
+                    0.6
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealingAmp": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "RMinionFearDuration": [
+                    3
+                ],
+                "RMovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "RMovementSpeedBonus": [
+                    0.6,
+                    0.8,
+                    1
+                ],
+                "RPercentBloodWellToBoostToMax": [
+                    0.8
+                ],
+                "RSpeedMinDuration": [
+                    3
+                ],
+                "RTotalADAmp": [
+                    0.2,
+                    0.3,
+                    0.4
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RTotalADAmp": [
+                            0.3,
+                            0.425,
+                            0.55
+                        ]
+                    },
+                    "description": "Aatrox enthüllt seine wahre dämonische Form, versetzt nahe Vasallen 3 Sekunden lang in Furcht und erhält 60/80/100% Lauftempo, das im Verlauf von 10 Sekunden abfällt. Außerdem erhält er 30/42.5/55% Angriffsschaden und erhöht seine Selbstheilung während der Dauer um 50/75/100%.\nChampion-Kills verlängern die Dauer dieses Effekts um 5 Sekunden und erneuern den Lauftempo-Effekt.",
+                    "markup": "Aatrox enthüllt seine wahre dämonische Form, versetzt nahe Vasallen <number of=\"RMinionFearDuration\">3</number> Sekunden lang in <status>Furcht</status> und erhält <speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> Lauftempo</speed>, das im Verlauf von <number of=\"RDuration\">10</number> Sekunden abfällt. Außerdem erhält er <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">30/42.5/55%</number> Angriffsschaden</scaleAD> und erhöht seine <healing>Selbstheilung während der Dauer um <number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing>.<br><br>Champion-Kills verlängern die Dauer dieses Effekts um <number of=\"RExtension\">5</number> Sekunden und erneuern den <speed>Lauftempo</speed>-Effekt."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Kontinuierlicher Schaden",
+        "Selbstheilung"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03168
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "AatroxCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxPassiveAttack",
+            "castTime": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

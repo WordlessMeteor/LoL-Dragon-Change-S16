@@ -1,0 +1,727 @@
+{
+    "id": 60034,
+    "alias": "Jade_Anivia",
+    "name": "Ανίβια",
+    "title": "Ο Κρυοφοίνικας",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60034.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.5,
+        "armorPerLevel": 4,
+        "attackDamage": 51.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 600,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.68,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "health": 420,
+        "healthPerLevel": 70,
+        "healthRegen": 1.04,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 310,
+        "manaPerLevel": 53,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AniviaRebirthMarker",
+            "name": "Αναγέννηση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/anivia_rebirth.png",
+            "ranks": 1,
+            "summary": "Όταν πεθαίνει, η Ανίβια μεταμορφώνεται πάλι σε αυγό. Αν το αυγό επιβιώσει, η Ανίβια ανασταίνεται μεγαλοπρεπώς.",
+            "description": "Μόλις δεχτεί θανατηφόρα ζημιά, η Ανίβια μεταμορφώνεται σε αυγό, ανακτά όλη τη Ζωή της και αποκτά -40/-25/-10/5/20 (Επίπεδο 1/5/8/12/15) Θωράκιση και Αντίσταση Μαγείας. Αν επιβιώσει για 6 δευτ., θα ξαναγεννηθεί.",
+            "markup": "Μόλις δεχτεί θανατηφόρα ζημιά, η Ανίβια μεταμορφώνεται σε αυγό, <healing>ανακτά</healing> όλη τη Ζωή της και αποκτά <scaleArmor><number of=\"BonusResists\">-40/-25/-10/5/20 (Επίπεδο 1/5/8/12/15)</number> Θωράκιση</scaleArmor> και <scaleMR>Αντίσταση Μαγείας</scaleMR>. Αν επιβιώσει για <number of=\"EggDuration\">6</number> δευτ., θα ξαναγεννηθεί.",
+            "values": {
+                "Cooldown": [
+                    240
+                ],
+                "EggDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusResists": {
+                    "text": "-40/-25/-10/5/20 (Επίπεδο 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                -40,
+                                -40,
+                                -40,
+                                -40,
+                                -25,
+                                -25,
+                                -25,
+                                -10,
+                                -10,
+                                -10,
+                                -10,
+                                5,
+                                5,
+                                5,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "BonusResistsTooltip": {
+                    "text": "40/25/10/-5/-20 (Επίπεδο 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                25,
+                                25,
+                                25,
+                                10,
+                                10,
+                                10,
+                                10,
+                                -5,
+                                -5,
+                                -5,
+                                -20,
+                                -20,
+                                -20,
+                                -20
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AniviaFlashFrost",
+            "name": "Παγάκι",
+            "icon": "game/assets/ux/jade/s3icons/samesized/anivia_frigidorb.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                80,
+                100,
+                120,
+                140,
+                160
+            ],
+            "costText": "80/100/120/140/160 Μάνα",
+            "range": [
+                1075
+            ],
+            "summary": "Η Ανίβια μαζεύει τα φτερά της και καλεί μια σφαίρα πάγου που πετά προς το μέρος των αντιπάλων της, παγώνοντας και προκαλώντας ζημιά σε όσους βρεθούν στο διάβα της. Όταν ανατιναχθεί η σφαίρα, προκαλεί μέτρια ζημιά σε συγκεκριμένη ακτίνα και ακινητοποιεί όλους όσοι βρίσκονται στην περιοχή.",
+            "description": "Ένα τεράστιο κομμάτι πάγου πετάγεται προς την τοποθεσία-στόχο, προκαλώντας 60/90/120/150/180 (+50% Ισχύος Ικανότητας) Μαγική Ζημιά και παγώνοντας τους στόχους, Επιβραδύνοντας την Ταχύτητα Κίνησής τους κατά 20% για 3 δευτ.\nΣτο τέλος της εμβέλειάς του ή αν η Ανίβια ενεργοποιήσει ξανά την ικανότητα, το βλήμα εκρήγνυται, προκαλώντας 60/90/120/150/180 (+50% Ισχύος Ικανότητας) Μαγική Ζημιά σε μια μικρή περιοχή και Ακινητοποιώντας τις μονάδες για 1 δευτ.",
+            "markup": "Ένα τεράστιο κομμάτι πάγου πετάγεται προς την τοποθεσία-στόχο, προκαλώντας <magicDamage><number of=\"TotalPassthroughDamage\">60/90/120/150/180 (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και παγώνοντας τους στόχους, <status>Επιβραδύνοντας</status> την Ταχύτητα Κίνησής τους κατά <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">20%</number> για <number of=\"SlowDuration\">3</number> δευτ.<br><br>Στο τέλος της εμβέλειάς του ή αν η Ανίβια <recast>ενεργοποιήσει ξανά</recast> την ικανότητα, το βλήμα εκρήγνυται, προκαλώντας <magicDamage><number of=\"TotalExplosionDamage\">60/90/120/150/180 (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε μια μικρή περιοχή και <status>Ακινητοποιώντας</status> τις μονάδες για <number of=\"StunDuration\">1</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "ExplosionBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ManualStunDuration": [
+                    0.75
+                ],
+                "MovementSpeedMod": [
+                    -0.2
+                ],
+                "PassthroughBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalExplosionDamage": {
+                    "text": "60/90/120/150/180 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassthroughDamage": {
+                    "text": "60/90/120/150/180 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_AniviaFlashFrostSpell",
+                    "speed": 850,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AniviaCrystallize",
+            "name": "Αποκρυστάλλωση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/anivia_crystallize.png",
+            "ranks": 5,
+            "cooldown": [
+                25
+            ],
+            "cost": [
+                70,
+                90,
+                110,
+                130,
+                150
+            ],
+            "costText": "70/90/110/130/150 Μάνα",
+            "range": [
+                1000
+            ],
+            "summary": "Η Ανίβια συμπυκνώνει την υγρασία του αέρα, δημιουργώντας ένα αδιάβατο τείχος πάγου, το οποίο μπλοκάρει όλες τις κινήσεις. Το τείχος διαρκεί για μικρό χρονικό διάστημα και μετά λιώνει.",
+            "description": "Η Ανίβια δημιουργεί ένα αδιάβατο τείχος πάγου με πλάτος 400/500/600/700/800 μονάδων, το οποίο μπλοκάρει όλες τις κινήσεις. Το τείχος διαρκεί 5 δευτ. και μετά λιώνει.",
+            "markup": "Η Ανίβια δημιουργεί ένα αδιάβατο τείχος πάγου με πλάτος <number of=\"WallWidth\">400/500/600/700/800</number> μονάδων, το οποίο μπλοκάρει όλες τις κινήσεις. Το τείχος διαρκεί <number of=\"WallDuration\">5</number> δευτ. και μετά λιώνει.",
+            "levelUp": [
+                {
+                    "name": "Πλάτος",
+                    "text": "400/500/600/700/800"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/90/110/130/150"
+                }
+            ],
+            "values": {
+                "ChampPushDistance": [
+                    120
+                ],
+                "NonChampPushDistance": [
+                    250
+                ],
+                "WallChunks": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "WallDuration": [
+                    5
+                ],
+                "WallWidth": [
+                    400,
+                    500,
+                    600,
+                    700,
+                    800
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AniviaFrostbite",
+            "name": "Κρυοπάγημα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/anivia_deepfreeze.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Μάνα",
+            "range": [
+                650
+            ],
+            "summary": "Με ένα τίναγμα των φτερών της, η Ανίβια εξαπολύει παγωμένο άνεμο στον στόχο της, προκαλώντας μεσαία ζημιά. Αν ο στόχος έχει επιβραδυνθεί από επίδραση πάγου, η ζημιά που δέχεται διπλασιάζεται.",
+            "description": "Η Ανίβια χτυπάει τον στόχο της με παγωμένο άνεμο και προκαλεί 55/85/115/145/175 (+50% Ισχύος Ικανότητας) Μαγική Ζημιά. Αν ο στόχος έχει παγώσει, δέχεται 110/170/230/290/350 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "markup": "Η Ανίβια χτυπάει τον στόχο της με παγωμένο άνεμο και προκαλεί <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.  Αν ο στόχος έχει παγώσει, δέχεται <magicDamage><number of=\"EmpoweredDamage\">110/170/230/290/350 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "110/170/230/290/350 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                170,
+                                230,
+                                290,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AniviaFrostbite",
+                    "speed": 1200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AniviaGlacialStorm",
+            "name": "Θύελλα Παγετώνα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/anivia_glacialstorm.png",
+            "ranks": 3,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Μάνα + 40/50/60 Μάνα ανά δευτ.",
+            "range": [
+                625
+            ],
+            "summary": "Η Ανίβια καλεί μια κατευθυντική βροχή από πάγο και χαλάζι για να προκαλέσει ζημιά στους εχθρούς της και να επιβραδύνει την κίνησή τους.",
+            "description": "Εναλλαγή: Η Ανίβια καλεί μια έντονη βροχή από πάγο και χαλάζι, η οποία προκαλεί 80/120/160 (+25% Ισχύος Ικανότητας) Μαγική Ζημιά ανά δευτ. και παγώνει τους στόχους, Επιβραδύνοντας την Ταχύτητα Επίθεσης και Κίνησής τους κατά 20%.",
+            "markup": "<toggle>Εναλλαγή: </toggle>Η Ανίβια καλεί μια έντονη βροχή από πάγο και χαλάζι, η οποία προκαλεί <magicDamage><number of=\"TotalDamagePerSecond\">80/120/160 (+25% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> ανά δευτ. και παγώνει τους στόχους, <status>Επιβραδύνοντας</status> την Ταχύτητα Επίθεσης και Κίνησής τους κατά <number of=\"SlowAmount\" unit=\"%\">20%</number>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά ανά δευτερόλεπτο",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Κόστος Μάνα ανά Δευτερόλεπτο",
+                    "text": "40/50/60"
+                }
+            ],
+            "values": {
+                "AdditionalSlowPercentAtMax": [
+                    0.5
+                ],
+                "ChillDuration": [
+                    1
+                ],
+                "DamagePerSecond": [
+                    80,
+                    120,
+                    160
+                ],
+                "GrowthTime": [
+                    1.5
+                ],
+                "LeashBreak": [
+                    1200
+                ],
+                "LeashWarning": [
+                    1000
+                ],
+                "ManaCostPerSecond": [
+                    40,
+                    50,
+                    60
+                ],
+                "MinCooldown": [
+                    1
+                ],
+                "SlowAmount": [
+                    20
+                ],
+                "SlowDurationAtMaxMultiplier": [
+                    1.5
+                ],
+                "SlowPercentEmpoweredTT": [
+                    30,
+                    45,
+                    60
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamagePerSecondTooltipOnly": {
+                    "text": "240/360/480 (+75% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                360,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedSlow": {
+                    "text": "30",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePerSecond": {
+                    "text": "80/120/160 (+25% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% Ισχύος Ικανότητας",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Πεδίο Επιρροής",
+        "Καταστολή Πλήθους"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.4672,
+        "missileSpeed": 1100
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AniviaBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1100
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AniviaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1100
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AniviaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1500,
+            "missileSpeed": 1100
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1267 @@
+{
+    "id": 203,
+    "alias": "Kindred",
+    "name": "千珏",
+    "title": "永猎双子",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KindredPassiveManager",
+            "name": "千珏之印",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_passive.png",
+            "ranks": 1,
+            "summary": "千珏可以标记敌人进行狩猎。成功完成一次狩猎，将永久强化千珏的基础技能。每完成4次狩猎，还会提升千珏的普攻距离。",
+            "description": "千珏可以指名一位英雄作为狩猎目标，方法是点击该英雄在其物品栏上的肖像。它们也会指名某些野怪作为狩猎目标，会自动在小地图上显示为一个图标。\n参与击杀被狩猎的目标后，会为千珏提供一层印记，来使其获得强化。在4层印记后，获得75攻击距离。之后的每3层印记会提供25攻击距离。\n印记会强化千珏的基础技能：\n• 乱箭之舞获得额外的5%/层攻击速度\n• 狼灵狂热造成额外的1%/层当前生命值伤害。\n• 横生惧意造成额外的0.5%/层已损失生命值伤害。",
+            "details": "当前提供@f1@攻击距离。\n被狩猎的野怪会随着千珏获得印记的进度而变更，不断深入敌方野区，最终需要狩猎史诗级野怪。",
+            "markup": "千珏可以指名一位英雄作为狩猎目标，方法是点击该英雄在其物品栏上的肖像。它们也会指名某些野怪作为狩猎目标，会自动在小地图上显示为一个图标。<br><br>参与击杀被狩猎的目标后，会为千珏提供一层<keywordMajor>印记</keywordMajor>，来使其获得强化。在<number of=\"InitialMarkThreshold\">4</number>层<keywordMajor>印记</keywordMajor>后，获得<number of=\"{d34fc902}\">75</number>攻击距离。之后的每<number of=\"AdditionalMarkThreshold\">3</number>层<keywordMajor>印记</keywordMajor>会提供<number of=\"RangeIncrease\">25</number>攻击距离。<br><br><keywordMajor>印记</keywordMajor>会强化千珏的基础技能：<li><spellName>乱箭之舞</spellName>获得额外的<attackSpeed><number of=\"QMarkBonus\" times=\"100\" unit=\"%\">5%/层</number>攻击速度</attackSpeed><li><spellName>狼灵狂热</spellName>造成额外的<magicDamage><number of=\"WMarkBonus\" times=\"100\" unit=\"%\">1%/层</number>当前生命值伤害</magicDamage>。<li><spellName>横生惧意</spellName>造成额外的<physicalDamage><number of=\"EMarkBonus\" times=\"100\" unit=\"%\">0.5%/层</number>已损失生命值伤害</physicalDamage>。",
+            "values": {
+                "ASPerMark": [
+                    0.05
+                ],
+                "AdditionalMarkThreshold": [
+                    3
+                ],
+                "BaseHealAmount": [
+                    45
+                ],
+                "EDamagePerMark": [
+                    0.5
+                ],
+                "FirstTierMultiplier": [
+                    3
+                ],
+                "HealAmountPerLevel": [
+                    2
+                ],
+                "InitialMarkThreshold": [
+                    4
+                ],
+                "RangeIncrease": [
+                    25
+                ]
+            },
+            "formulas": {
+                "EMarkBonus": {
+                    "text": "0.5%/层",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5%/层",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "QMarkBonus": {
+                    "text": "5%/层",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "5%/层",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "WMarkBonus": {
+                    "text": "1%/层",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1%/层",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{d34fc902}": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KindredMonsterBountyLockout",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KindredQ",
+            "name": "乱箭之舞",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 法力",
+            "range": [
+                340
+            ],
+            "summary": "千珏进行翻滚并朝附近的敌人射出最多三支箭矢。",
+            "description": "千珏进行翻滚，对至多3名敌人发射一根箭矢，造成40/65/90/115/140 (+75% 额外攻击力)物理伤害并提供持续4秒的35% (+5%/层)攻击速度。\n在狼灵狂热之中时，这个技能的冷却时间会缩短至4/3.5/3/2.5/2秒。",
+            "details": "攻击速度受益于已获取的印记层数。",
+            "markup": "千珏进行翻滚，对至多3名敌人发射一根箭矢，造成<physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% 额外攻击力)</number>物理伤害</physicalDamage>并提供持续<number of=\"BaseASDuration\">4</number>秒的<attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5%/层)</number>攻击速度</attackSpeed>。<br><br>在<spellName>狼灵狂热</spellName>之中时，这个技能的冷却时间会缩短至<number of=\"CDNewValue\">4/3.5/3/2.5/2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "在狼灵狂热中的冷却时间",
+                    "text": "4/3.5/3/2.5/2"
+                }
+            ],
+            "values": {
+                "BaseASDuration": [
+                    4
+                ],
+                "BaseBonusAS": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "CDNewValue": [
+                    4,
+                    3.5,
+                    3,
+                    2.5,
+                    2
+                ],
+                "DashSpeed": [
+                    500
+                ],
+                "DashSpeedScaling": [
+                    12
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+75% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 额外攻击力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalQAttackSpeed": {
+                    "text": "35% (+5%/层)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "5%/层",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CDNewValue": [
+                            1.5,
+                            1.25,
+                            1,
+                            0.75,
+                            0.5
+                        ]
+                    },
+                    "description": "千珏进行翻滚，对至多3名敌人发射一根箭矢，造成40/65/90/115/140 (+75% 额外攻击力)物理伤害并提供持续4秒的35% (+5%/层)攻击速度。\n在狼灵狂热之中时，这个技能的冷却时间会缩短至1.5/1.25/1/0.75/0.5秒。",
+                    "markup": "千珏进行翻滚，对至多3名敌人发射一根箭矢，造成<physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% 额外攻击力)</number>物理伤害</physicalDamage>并提供持续<number of=\"BaseASDuration\">4</number>秒的<attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5%/层)</number>攻击速度</attackSpeed>。<br><br>在<spellName>狼灵狂热</spellName>之中时，这个技能的冷却时间会缩短至<number of=\"CDNewValue\">1.5/1.25/1/0.75/0.5</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredQMissile",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQMissileMinor",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                340
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KindredW",
+            "name": "狼灵狂热",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                560
+            ],
+            "summary": "狼灵狂化并攻击在他附近的敌人。羊灵通过攻击和移动来被动地积攒层数。当层数攒满时，羊灵的下次攻击将治愈生命值。",
+            "description": "被动：千珏会在移动和攻击时获得层数。在100层时，千珏的下一次攻击会回复至多47–81 (等级 1–18)生命值(基于它们的已损失生命值)。\n主动：千珏划出一块领地，命令狼灵去撕咬被羊灵攻击过的最后一名敌人。狼灵的撕咬造成25/30/35/40/45 (+20% 法术强度) (+20% 额外攻击力)外加1.5% (+1%/层)当前生命值的魔法伤害。",
+            "details": "狼灵会基于千珏的攻击速度而撕咬得更快。对抗野怪时，狼灵造成65%提升伤害和持续2秒的50%减速。",
+            "markup": "<spellPassive>被动：</spellPassive>千珏会在移动和攻击时获得层数。在100层时，千珏的下一次攻击会回复至多<healing><number of=\"AttackHeal\">47–81 (等级 1–18)</number>生命值</healing>(基于它们的已损失生命值)。<br><br><spellActive>主动：</spellActive>千珏划出一块领地，命令狼灵去撕咬被羊灵攻击过的最后一名敌人。狼灵的撕咬造成<magicDamage><number of=\"BaseWolfDamage\">25/30/35/40/45 (+20% 法术强度) (+20% 额外攻击力)</number></magicDamage>外加<magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1.5% (+1%/层)</number>当前生命值的魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseCurrentHealthDamage": [
+                    1.5
+                ],
+                "CloneADRatio": [
+                    0.2
+                ],
+                "CloneBasePercentDamage": [
+                    0.015
+                ],
+                "CloneDamageFlat": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "ClonePercentDamagePerBounty": [
+                    0.01
+                ],
+                "LambToWolfAttackSpeedConversionPercent": [
+                    0.25
+                ],
+                "MonsterBonusDmg": [
+                    0.65
+                ],
+                "MonsterSlowAmount": [
+                    0.5
+                ],
+                "RingRange": [
+                    800
+                ],
+                "ZoneDuration": [
+                    8.5
+                ]
+            },
+            "formulas": {
+                "AttackHeal": {
+                    "text": "47–81 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                47,
+                                49,
+                                51,
+                                53,
+                                55,
+                                57,
+                                59,
+                                61,
+                                63,
+                                65,
+                                67,
+                                69,
+                                71,
+                                73,
+                                75,
+                                77,
+                                79,
+                                81
+                            ]
+                        }
+                    ]
+                },
+                "BaseWolfDamage": {
+                    "text": "25/30/35/40/45 (+20% 法术强度) (+20% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 额外攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentWolfDamage": {
+                    "text": "1.5% (+1%/层)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.015
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1%/层",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{fe248f68}": {
+                    "text": "150% / 100 目标当前生命值 (+100% / 100 目标当前生命值/层)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks*target's current health",
+                            "text": "100% / 100 目标当前生命值/层",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "150% / 100 目标当前生命值",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CloneADRatio": [
+                            0.1
+                        ],
+                        "CloneBasePercentDamage": [
+                            0.01
+                        ],
+                        "CloneDamageFlat": [
+                            10,
+                            15,
+                            20,
+                            25,
+                            30
+                        ],
+                        "ClonePercentDamagePerBounty": [
+                            0.005
+                        ]
+                    },
+                    "formulas": {
+                        "BaseWolfDamage": {
+                            "text": "10/15/20/25/30 (+20% 法术强度) (+10% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 法术强度",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% 额外攻击力",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentWolfDamage": {
+                            "text": "1% (+0.5%/层)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5%/层",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "{fe248f68}": {
+                            "text": "100% / 100 目标当前生命值 (+50% / 100 目标当前生命值/层)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "stacks*target's current health",
+                                    "text": "50% / 100 目标当前生命值/层",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "target's current health",
+                                    "text": "100% / 100 目标当前生命值",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：千珏会在移动和攻击时获得层数。在100层时，千珏的下一次攻击会回复至多47–81 (等级 1–18)生命值(基于它们的已损失生命值)。\n主动：千珏划出一块领地，命令狼灵去撕咬被羊灵攻击过的最后一名敌人。狼灵的撕咬造成10/15/20/25/30 (+20% 法术强度) (+10% 额外攻击力)外加1% (+0.5%/层)当前生命值的魔法伤害。",
+                    "markup": "<spellPassive>被动：</spellPassive>千珏会在移动和攻击时获得层数。在100层时，千珏的下一次攻击会回复至多<healing><number of=\"AttackHeal\">47–81 (等级 1–18)</number>生命值</healing>(基于它们的已损失生命值)。<br><br><spellActive>主动：</spellActive>千珏划出一块领地，命令狼灵去撕咬被羊灵攻击过的最后一名敌人。狼灵的撕咬造成<magicDamage><number of=\"BaseWolfDamage\">10/15/20/25/30 (+20% 法术强度) (+10% 额外攻击力)</number></magicDamage>外加<magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1% (+0.5%/层)</number>当前生命值的魔法伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredWPassiveHealMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                560
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KindredEWrapper",
+            "name": "横生惧意",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                500
+            ],
+            "summary": "羊灵进行一发谨慎的定位射击，来使目标减速。如果羊灵又进行了两次攻击，那么她的第三次攻击会指挥狼灵扑向目标，对目标造成巨量伤害。",
+            "description": "千珏弱化一名敌人，对其造成持续1.5秒的30% (+5% / 100 法术强度)减速。\n千珏在4秒内对目标进行的第三次攻击会引导狼灵扑击该敌人，造成额外80/110/140/170/200 (+100% 额外攻击力) (+40/55/70/85/100 × 暴击几率) (+50% 额外攻击力 × 暴击几率)外加5% (+2.5% × 暴击几率) (+0.5%/层) (+0.25% × 暴击几率/层)已损失生命值的物理伤害。",
+            "details": "伤害可通过暴击几率和暴击伤害来提升，效能为50%。\n对野怪的已损失生命值伤害的上限为200。",
+            "markup": "千珏弱化一名敌人，对其造成持续<number of=\"SlowDuration\">1.5</number>秒的<number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 法术强度)</number><status>减速</status>。<br><br>千珏在<number of=\"TotalDuration\">4</number>秒内对目标进行的第三次攻击会引导狼灵扑击该敌人，造成额外<physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% 额外攻击力) (+40/55/70/85/100 × 暴击几率) (+50% 额外攻击力 × 暴击几率)</number></physicalDamage>外加<physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">5% (+2.5% × 暴击几率) (+0.5%/层) (+0.25% × 暴击几率/层)</number>已损失生命值的物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "14/12.5/11/9.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BasePercentDamage": [
+                    0.05
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CritMod": [
+                    0.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "SlowAPRatio": [
+                    0.05
+                ],
+                "SlowAmount": [
+                    30
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "StacksToProc": [
+                    4
+                ],
+                "TotalDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "80/110/140/170/200 (+100% 额外攻击力) (+40/55/70/85/100 × 暴击几率) (+50% 额外攻击力 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-50% 额外攻击力 × 暴击几率",
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "100% 额外攻击力 × 暴击几率",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-40/-55/-70/-85/-100 × 暴击几率",
+                            "values": [
+                                -40,
+                                -55,
+                                -70,
+                                -85,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "80/110/140/170/200 × 暴击几率",
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "CritDamage": {
+                    "text": "7.5% (+5% × 额外暴击伤害) (+3.75% × 暴击几率) (+0.75%/层) (+2.5% × 额外暴击伤害 × 暴击几率) (+0.5% × 额外暴击伤害/层) (+0.375% × 暴击几率/层) (+0.25% × 额外暴击伤害 × 暴击几率/层)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "5% × 额外暴击伤害",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "-2.5% × 额外暴击伤害 × 暴击几率",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage",
+                            "text": "5% × 额外暴击伤害 × 暴击几率",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage*stacks",
+                            "text": "0.5% × 额外暴击伤害 × 暴击几率/层",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*stacks",
+                            "text": "-0.25% × 额外暴击伤害 × 暴击几率/层",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*stacks",
+                            "text": "0.5% × 额外暴击伤害/层",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-3.75% × 暴击几率",
+                            "values": [
+                                -0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "7.5% × 暴击几率",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.75% × 暴击几率/层",
+                            "values": [
+                                0.00375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.375% × 暴击几率/层",
+                            "values": [
+                                -0.00375
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.75%/层",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PercentBiteDamage": {
+                    "text": "5% (+2.5% × 暴击几率) (+0.5%/层) (+0.25% × 暴击几率/层)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-2.5% × 暴击几率",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "5% × 暴击几率",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.5% × 暴击几率/层",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.25% × 暴击几率/层",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5%/层",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "30 (+5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 法术强度",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentDamage": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamage": {
+                            "text": "3% (+2% × 额外暴击伤害) (+1.5% × 暴击几率) (+0.75%/层) (+1% × 额外暴击伤害 × 暴击几率) (+0.5% × 额外暴击伤害/层) (+0.375% × 暴击几率/层) (+0.25% × 额外暴击伤害 × 暴击几率/层)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "2% × 额外暴击伤害",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance",
+                                    "text": "-1% × 额外暴击伤害 × 暴击几率",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage",
+                                    "text": "2% × 额外暴击伤害 × 暴击几率",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage*stacks",
+                                    "text": "0.5% × 额外暴击伤害 × 暴击几率/层",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*stacks",
+                                    "text": "-0.25% × 额外暴击伤害 × 暴击几率/层",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*stacks",
+                                    "text": "0.5% × 额外暴击伤害/层",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1.5% × 暴击几率",
+                                    "values": [
+                                        -0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "3% × 暴击几率",
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.75% × 暴击几率/层",
+                                    "values": [
+                                        0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.375% × 暴击几率/层",
+                                    "values": [
+                                        -0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.75%/层",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentBiteDamage": {
+                            "text": "2% (+1% × 暴击几率) (+0.5%/层) (+0.25% × 暴击几率/层)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1% × 暴击几率",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "2% × 暴击几率",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.5% × 暴击几率/层",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.25% × 暴击几率/层",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5%/层",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "千珏弱化一名敌人，对其造成持续1.5秒的30% (+5% / 100 法术强度)减速。\n千珏在4秒内对目标进行的第三次攻击会引导狼灵扑击该敌人，造成额外80/110/140/170/200 (+100% 额外攻击力) (+40/55/70/85/100 × 暴击几率) (+50% 额外攻击力 × 暴击几率)外加2% (+1% × 暴击几率) (+0.5%/层) (+0.25% × 暴击几率/层)已损失生命值的物理伤害。",
+                    "markup": "千珏弱化一名敌人，对其造成持续<number of=\"SlowDuration\">1.5</number>秒的<number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 法术强度)</number><status>减速</status>。<br><br>千珏在<number of=\"TotalDuration\">4</number>秒内对目标进行的第三次攻击会引导狼灵扑击该敌人，造成额外<physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% 额外攻击力) (+40/55/70/85/100 × 暴击几率) (+50% 额外攻击力 × 暴击几率)</number></physicalDamage>外加<physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">2% (+1% × 暴击几率) (+0.5%/层) (+0.25% × 暴击几率/层)</number>已损失生命值的物理伤害</physicalDamage>。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredE",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredESpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredEWolfMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KindredR",
+            "name": "羊灵生息",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                500
+            ],
+            "summary": "羊灵让一块区域内的所有生灵都免受死亡。效果结束之前，谁都不会死去。效果结束时，所有单位都会获得治疗。",
+            "description": "千珏赐福于地面4秒，使其中的友方、敌方或中立单位不会阵亡。在降至10%生命值时，仍留在该区域内的单位就不会受到伤害或治疗效果了。\n当赐福结束时，其中的所有单位都会治疗225/300/375生命值。",
+            "markup": "千珏赐福于地面<number of=\"BuffDuration\">4</number>秒，使其中的友方、敌方或中立单位不会阵亡。在降至10%生命值时，仍留在该区域内的单位就不会受到伤害或治疗效果了。<br><br>当赐福结束时，其中的所有单位都会治疗<healing><number of=\"HealFlat\">225/300/375</number>生命值</healing>。",
+            "levelUp": [
+                {
+                    "name": "治疗效果",
+                    "text": "225/300/375"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    530
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "HealFlat": [
+                    225,
+                    300,
+                    375
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredRSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "普攻",
+        "机动"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01277
+        }
+    ],
+    "attack": {
+        "castTime": 0.28070176,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KindredBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KindredCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

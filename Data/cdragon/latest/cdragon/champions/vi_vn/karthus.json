@@ -1,0 +1,641 @@
+{
+    "id": 30,
+    "alias": "Karthus",
+    "name": "Karthus",
+    "title": "Tiếng Ru Tử Thần",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/30.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 450,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 46,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 467,
+        "manaPerLevel": 31,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KarthusDeathDefied",
+            "name": "Từ Chối Tử Thần",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_passive.png",
+            "ranks": 1,
+            "summary": "Sau khi bị hạ gục, Karthus tiến vào trạng thái vong hồn cho phép hắn tiếp tục thi triển kỹ năng.",
+            "description": "Sau khi bị hạ gục, Karthus vẫn có thể tiếp tục sử dụng Kỹ năng miễn phí trong 7 giây.",
+            "markup": "Sau khi bị hạ gục, Karthus vẫn có thể tiếp tục sử dụng Kỹ năng miễn phí trong <number of=\"PassiveDuration\">7</number> giây.",
+            "values": {
+                "PassiveDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "Sau khi bị hạ gục, Karthus vẫn có thể tiếp tục sử dụng Kỹ năng miễn phí trong 5 giây.",
+                    "markup": "Sau khi bị hạ gục, Karthus vẫn có thể tiếp tục sử dụng Kỹ năng miễn phí trong <number of=\"PassiveDuration\">5</number> giây."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "Sau khi bị hạ gục, Karthus vẫn có thể tiếp tục sử dụng Kỹ năng miễn phí trong 5 giây.",
+                    "markup": "Sau khi bị hạ gục, Karthus vẫn có thể tiếp tục sử dụng Kỹ năng miễn phí trong <number of=\"PassiveDuration\">5</number> giây."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KarthusLayWasteA1",
+            "name": "Tàn Phá",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_q.png",
+            "ranks": 5,
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 Năng Lượng",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                1
+            ],
+            "range": [
+                875
+            ],
+            "summary": "Karthus làm bùng phát một vụ nổ tại điểm đã chọn, gây sát thương lên những nạn nhân trúng chiêu. Gây thêm sát thương nếu mục tiêu bị cô lập.",
+            "description": "Karthus tạo ra một quả cầu nổ ma thuật, gây 40/59/78/97/116 (+35% SMPT) sát thương phép. Nếu quả cầu này chỉ trúng vào một kẻ địch, nó sẽ gây 80/118/156/194/232 (+70% SMPT) sát thương phép.",
+            "markup": "Karthus tạo ra một quả cầu nổ ma thuật, gây <magicDamage><number of=\"QDamage\">40/59/78/97/116 (+35% SMPT)</number> sát thương phép</magicDamage>. Nếu quả cầu này chỉ trúng vào một kẻ địch, nó sẽ gây <magicDamage><number of=\"QSingleTargetDamage\">80/118/156/194/232 (+70% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "40/59/78/97/116"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    59,
+                    78,
+                    97,
+                    116
+                ],
+                "MonsterMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "40/59/78/97/116 (+35% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                59,
+                                78,
+                                97,
+                                116
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% SMPT",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QSingleTargetDamage": {
+                    "text": "80/118/156/194/232 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                118,
+                                156,
+                                194,
+                                232
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                875
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KarthusWallOfPain",
+            "name": "Bức Tường Đau Đớn",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Năng Lượng",
+            "range": [
+                1000
+            ],
+            "summary": "Karthus tạo ra một bức tường xuyên thấu. Bất kì đơn vị kẻ địch nào bước qua đó đều sẽ bị giảm Tốc độ Di chuyển và Kháng Phép trong một thời gian cố định.",
+            "description": "Karthus tạo ra một bức tường tồn tại trong 5 giây. Kẻ địch đi qua bức tường sẽ mất 25% Kháng Phép trong 5 giây và bị Làm Chậm 40/50/60/70/80%, giảm dần theo thời gian.",
+            "markup": "Karthus tạo ra một bức tường tồn tại trong <number of=\"WallDuration\">5</number> giây. Kẻ địch đi qua bức tường sẽ mất <scaleMR><number of=\"MagicResistShred\" unit=\"%\">25%</number> Kháng Phép</scaleMR> trong <number of=\"DebuffDuration\">5</number> giây và bị <status>Làm Chậm</status> <number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number>, giảm dần theo thời gian.",
+            "levelUp": [
+                {
+                    "name": "Chiều dài tường",
+                    "text": "800/900/1000/1100/1200"
+                },
+                {
+                    "name": "Giảm Tốc độ Di chuyển",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    5
+                ],
+                "MagicResistShred": [
+                    25
+                ],
+                "SlowPercent": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "TT_WallWidth": [
+                    800,
+                    900,
+                    1000,
+                    1100,
+                    1200
+                ],
+                "WallDuration": [
+                    5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KarthusDefile",
+            "name": "Ô Uế",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                30,
+                42,
+                54,
+                66,
+                78
+            ],
+            "costText": "30/42/54/66/78 Năng lượng mỗi giây",
+            "range": [
+                550
+            ],
+            "summary": "Karthus hấp thụ linh hồn của các nạn nhân giúp hắn phục hồi Năng lượng theo mỗi đơn vị tiêu diệt được. Ngoài ra, Karthus còn có thể bao phủ lấy bản thân bằng những cơn sóng linh hồn các nạn nhân của hắn để gây sát thương lên những kẻ địch cạnh bên, nhưng bù lại phải tiêu hao Năng lượng liên tục.",
+            "description": "Nội Tại: Khi Karthus hạ gục một đơn vị, hắn hồi lại 10/20/30/40/50 Năng Lượng.\nBật/Tắt: Karthus tạo ra một hào quang tử khí, gây 30/50/70/90/110 (+20% SMPT) sát thương phép mỗi giây lên kẻ địch xung quanh.",
+            "markup": "<spellPassive>Nội Tại: </spellPassive>Khi Karthus hạ gục một đơn vị, hắn hồi lại <scaleMana><number of=\"ManaRestoreOnKill\">10/20/30/40/50</number> Năng Lượng</scaleMana>.<br><br><toggle>Bật/Tắt: </toggle>Karthus tạo ra một hào quang tử khí, gây <magicDamage><number of=\"TotalDPS\">30/50/70/90/110 (+20% SMPT)</number> sát thương phép</magicDamage> mỗi giây lên kẻ địch xung quanh.",
+            "levelUp": [
+                {
+                    "name": "Sát thương mỗi giây",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Năng lượng Phục hồi",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "30/42/54/66/78"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.2
+                ],
+                "DamagePerSecond": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "ManaRestoreOnKill": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDPS": {
+                    "text": "30/50/70/90/110 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{57456bbc}": {
+                    "text": "7.5/12.5/17.5/22.5/27.5 (+5% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                12.5,
+                                17.5,
+                                22.5,
+                                27.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% SMPT",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KarthusFallenOne",
+            "name": "Khúc Cầu Hồn",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                10000
+            ],
+            "summary": "Sau khi niệm chú 3 giây, Karthus sát thương tất cả tướng địch.",
+            "description": "Karthus niệm chú trong 3 giây, sau đó gây 200/350/500 (+70% SMPT) sát thương phép lên tất cả tướng địch, bất kể khoảng cách.",
+            "markup": "Karthus niệm chú trong 3 giây, sau đó gây <magicDamage><number of=\"TotalDamage\">200/350/500 (+70% SMPT)</number> sát thương phép</magicDamage> lên tất cả tướng địch, bất kể khoảng cách.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    200,
+                    350,
+                    500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            350,
+                            550,
+                            750
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/550/750 (+90% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        550,
+                                        750
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% SMPT",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Karthus niệm chú trong 3 giây, sau đó gây 350/550/750 (+90% SMPT) sát thương phép lên tất cả tướng địch, bất kể khoảng cách.",
+                    "markup": "Karthus niệm chú trong 3 giây, sau đó gây <magicDamage><number of=\"TotalDamage\">350/550/750 (+90% SMPT)</number> sát thương phép</magicDamage> lên tất cả tướng địch, bất kể khoảng cách."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Hiệu Ứng Diện Rộng",
+        "Sát Thương Lâu Dài"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00702
+        }
+    ],
+    "attack": {
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KarthusBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "KarthusCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "KarthusBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

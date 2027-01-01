@@ -1,0 +1,1001 @@
+{
+    "id": 526,
+    "alias": "Rell",
+    "name": "銳兒",
+    "title": "鋼鐵少女",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/526.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 104,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.8,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 315,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RellP",
+            "name": "破鑄者",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellp.png",
+            "ranks": 1,
+            "range": [
+                1500
+            ],
+            "summary": "銳兒的普攻與技能在命中時會造成額外魔法傷害，並偷取物防與魔防。",
+            "description": "銳兒的普攻與技能會偷取3%物防與3%魔防，持續5秒。最大：15%。普攻命中時可造成5% 物理防禦 (+5% 魔法防禦)魔法傷害。",
+            "details": "每次至少偷取1.5–3 (等級 1–18)。士兵和史詩級野怪不會成為偷取對象。",
+            "markup": "銳兒的普攻與技能會偷取<scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number>物防</scaleArmor>與<scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number>魔防</scaleMR>，持續<number of=\"ShredDuration\">5</number>秒。最大：<number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>。普攻命中時可造成<magicDamage><number of=\"OnHitDamage\">5% 物理防禦 (+5% 魔法防禦)</number>魔法傷害</magicDamage>。",
+            "values": {
+                "MaxPercentTooltipOnly": [
+                    15
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "RefreshDuration": [
+                    3.5
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "StealPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "5% 物理防禦 (+5% 魔法防禦)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "5% 物理防禦",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "5% 魔法防禦",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StealFloor": {
+                    "text": "1.5–3 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.58824,
+                                1.67647,
+                                1.76471,
+                                1.85294,
+                                1.94118,
+                                2.02941,
+                                2.11765,
+                                2.20588,
+                                2.29412,
+                                2.38235,
+                                2.47059,
+                                2.55882,
+                                2.64706,
+                                2.73529,
+                                2.82353,
+                                2.91176,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "銳兒的普攻與技能會偷取2%物防與2%魔防，持續5秒。最大：15%。普攻命中時可造成5% 物理防禦 (+5% 魔法防禦)魔法傷害。",
+                    "markup": "銳兒的普攻與技能會偷取<scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number>物防</scaleArmor>與<scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number>魔防</scaleMR>，持續<number of=\"ShredDuration\">5</number>秒。最大：<number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>。普攻命中時可造成<magicDamage><number of=\"OnHitDamage\">5% 物理防禦 (+5% 魔法防禦)</number>魔法傷害</magicDamage>。"
+                }
+            },
+            "castRange": [
+                1500
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RellQ",
+            "name": "鐵碎之擊",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellq.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                600
+            ],
+            "summary": "銳兒對直線上的單位造成魔法傷害，打破護盾並暈眩之。",
+            "description": "銳兒用長槍突刺，暈眩目標0.65秒，破壞所有護盾，並造成60/100/140/180/220 (+60% 魔法攻擊)魔法傷害。",
+            "details": "無法破壞野怪的護盾。",
+            "markup": "銳兒用長槍突刺，<status>暈眩</status>目標<number of=\"StunDuration\">0.65</number>秒，破壞所有<shield>護盾</shield>，並造成<magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10.5/10/9.5/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "StunDuration": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RellW_Dismount",
+            "name": "馭鐵之術：解構",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                450
+            ],
+            "summary": "身駕坐騎：銳兒穿上重甲猛然轟落，擊飛敵人並獲得一個大型護盾。處於重甲型態時會獲得物理防禦、魔法防禦、攻速與攻擊距離，但會被緩速。\n重甲型態：銳兒建構她的坐騎，獲得爆發性的跑速並擊飛她攻擊的下一個敵人。",
+            "description": "被動 - 迅敏騎師：銳兒身駕坐騎時增加20/25/30/35/40跑速。\n主動 - 馭鐵之術：解構：銳兒跳下坐騎，擊飛敵軍並造成60/90/120/150/180 (+60% 魔法攻擊)魔法傷害。銳兒獲得20/40/60/80/100 (+11% 最大生命)護盾，持續到她重新坐上坐騎為止。\n銳兒接著進入重甲狀態，增加額外15%物防與魔防，以及20%攻速與75攻擊距離。在重甲狀態時可使用馭鐵之術：起駕。",
+            "details": "主動 - 馭鐵之術：起駕：銳兒身駕坐騎並暫時獲得30%會逐漸衰減的跑速。3.5秒內下一次普攻會擊飛敵軍並將其挑飛到身後，造成額外10/25/40/55/70 (+40% 魔法攻擊)魔法傷害。",
+            "markup": "<spellPassive>被動 - 迅敏騎師：</spellPassive>銳兒身駕坐騎時增加<speed><number of=\"MountedMoveSpeed\">20/25/30/35/40</number>跑速</speed>。<br><br><spellActive>主動 - 馭鐵之術：解構：</spellActive>銳兒跳下坐騎，<status>擊飛</status>敵軍並造成<magicDamage><number of=\"DismountDamage\">60/90/120/150/180 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。銳兒獲得<shield><number of=\"Shield\">20/40/60/80/100 (+11% 最大生命)</number>護盾</shield>，持續到她重新坐上坐騎為止。<br><br>銳兒接著進入重甲狀態，增加<scaleArmor>額外<number of=\"ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number>物防</scaleArmor>與<scaleMR>魔防</scaleMR>，以及<attackSpeed><number of=\"DismountedASBoost\" times=\"100\" unit=\"%\">20%</number>攻速</attackSpeed>與<number of=\"DismountedRangeBoost\">75</number>攻擊距離。在重甲狀態時可使用<spellName>馭鐵之術：起駕</spellName>。",
+            "levelUp": [
+                {
+                    "name": "下馬傷害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "護盾值",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "挑飛傷害",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "被動跑速",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "CrashDownDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CrashDownKnockupDuration": [
+                    0.4
+                ],
+                "CrashDownStunDuration": [
+                    0.8
+                ],
+                "DismountedASBoost": [
+                    0.2
+                ],
+                "DismountedRangeBoost": [
+                    75
+                ],
+                "FlipBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "FlipKnockupDuration": [
+                    0.4
+                ],
+                "FlipStunDuration": [
+                    0.6
+                ],
+                "MountUpDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "MountUpSpeed": [
+                    0.3
+                ],
+                "MountUpSpeedDuration": [
+                    3.5
+                ],
+                "MountedMoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ResistanceIncrease": [
+                    0.15
+                ],
+                "ShieldBase": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "ShieldHealthRatio": [
+                    0.11
+                ],
+                "SlideDistance": [
+                    320
+                ]
+            },
+            "formulas": {
+                "DismountDamage": {
+                    "text": "60/90/120/150/180 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "FlipDamage": {
+                    "text": "10/25/40/55/70 (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Shield": {
+                    "text": "20/40/60/80/100 (+11% 最大生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "11% 最大生命",
+                            "values": [
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "{a71a11d7}": {
+                    "text": "2 × 經過時間",
+                    "parts": [
+                        {
+                            "by": "elapsed",
+                            "text": "2 × 經過時間",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "RellW_MountUp",
+                    "name": "馭鐵之術：起駕",
+                    "icon": "game/assets/characters/rell/hud/icons2d/rellmount.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "身駕坐騎：銳兒穿上重甲猛然轟落，擊飛敵人並獲得一個大型護盾。處於重甲型態時會獲得物理防禦、魔法防禦、攻速與攻擊距離，但會被緩速。\n重甲型態：銳兒建構她的坐騎，獲得爆發性的跑速並擊飛她攻擊的下一個敵人。",
+                    "description": "被動 - 重甲韌性：銳兒處於重甲狀態時，獲得額外15%物防與魔防，以及20%攻速與75攻擊距離。\n主動 - 馭鐵之術：起駕：銳兒身駕坐騎並暫時獲得30%會逐漸衰減的跑速。3.5秒內下一次普攻會擊飛敵軍並將其挑飛到身後，造成額外10/25/40/55/70 (+40% 魔法攻擊)魔法傷害。\n銳兒隨後會進入坐騎型態，獲得20/25/30/35/40跑速。銳兒身駕坐騎時可使用馭鐵之術：解構。",
+                    "details": "主動 - 馭鐵之術：解構：銳兒跳下坐騎，擊飛敵軍並造成60/90/120/150/180 (+60% 魔法攻擊)魔法傷害。銳兒獲得20/40/60/80/100 (+11% 最大生命)護盾，持續到她重新坐上坐騎為止。",
+                    "markup": "<spellPassive>被動 - 重甲韌性</spellPassive>：銳兒處於重甲狀態時，獲得額外<scaleArmor><number of=\"RellW_Dismount:ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number>物防</scaleArmor>與<scaleMR>魔防</scaleMR>，以及<attackSpeed><number of=\"RellW_Dismount:DismountedASBoost\" times=\"100\" unit=\"%\">20%</number>攻速</attackSpeed>與<number of=\"RellW_Dismount:DismountedRangeBoost\">75</number>攻擊距離。<br><br><spellActive>主動 - 馭鐵之術：起駕：</spellActive>銳兒身駕坐騎並暫時獲得<speed><number of=\"RellW_Dismount:MountUpSpeed\" times=\"100\" unit=\"%\">30%</number>會逐漸衰減的跑速</speed>。<number of=\"RellW_Dismount:MountUpSpeedDuration\">3.5</number>秒內下一次普攻會<status>擊飛</status>敵軍並將其挑飛到身後，造成額外<magicDamage><number of=\"RellW_Dismount:FlipDamage\">10/25/40/55/70 (+40% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br>銳兒隨後會進入坐騎型態，獲得<speed><number of=\"RellW_Dismount:MountedMoveSpeed\">20/25/30/35/40</number>跑速</speed>。銳兒身駕坐騎時可使用<spellName>馭鐵之術：解構</spellName>。",
+                    "levelUp": [
+                        {
+                            "name": "挑飛傷害",
+                            "text": "10/25/40/55/70"
+                        },
+                        {
+                            "name": "被動跑速",
+                            "text": "20/25/30/35/40"
+                        },
+                        {
+                            "name": "下馬傷害",
+                            "text": "60/90/120/150/180"
+                        },
+                        {
+                            "name": "護盾值",
+                            "text": "20/40/60/80/100"
+                        }
+                    ],
+                    "values": {
+                        "CrashDownTooltip": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ],
+                        "FlipAttackTooltip": [
+                            10,
+                            25,
+                            40,
+                            55,
+                            70
+                        ],
+                        "HasteTooltip": [
+                            0.3
+                        ],
+                        "MoveSpeedTooltip": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "ShieldBaseTooltip": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ]
+                    },
+                    "formulas": {
+                        "RellW_Dismount:DismountedASBoost": {
+                            "text": "0.2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:DismountedRangeBoost": {
+                            "text": "75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:FlipDamage": {
+                            "text": "10/25/40/55/70 (+40% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        25,
+                                        40,
+                                        55,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔法攻擊",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeed": {
+                            "text": "0.3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeedDuration": {
+                            "text": "3.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountedMoveSpeed": {
+                            "text": "20/25/30/35/40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:ResistanceIncrease": {
+                            "text": "0.15",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a71a11d7}": {
+                            "text": "2 × 經過時間",
+                            "parts": [
+                                {
+                                    "by": "elapsed",
+                                    "text": "2 × 經過時間",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "displayRange": [
+                450
+            ],
+            "targeting": "clampedArea"
+        },
+        {
+            "slot": "E",
+            "spell": "RellE",
+            "name": "全速突進",
+            "icon": "game/assets/characters/rell/hud/icons2d/relle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                1200
+            ],
+            "summary": "被動：銳兒獲得脫離戰鬥後跑速。\n主動：銳兒與一名友軍獲得逐漸增加的跑速，衝向敵人或彼此時跑速加倍。她的下一次普攻會爆炸，造成魔法傷害。",
+            "description": "銳兒和一位友軍向前衝，增加15%跑速，遇到敵方英雄或彼此時增加30%跑速，持續3秒。銳兒的下次普攻或鐵碎之擊在範圍內爆炸，造成相當於5/5.5/6/6.5/7% (+3% / 100 魔法攻擊)最大生命的魔法傷害。",
+            "details": "對野怪與建築物的傷害上限為150–300 (等級 1–18)。",
+            "markup": "銳兒和一位友軍向前衝，增加<speed><number of=\"MinMS\" times=\"100\" unit=\"%\">15%</number>跑速</speed>，遇到敵方英雄或彼此時增加<speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">30%</number>跑速</speed>，持續<number of=\"Duration\">3</number>秒。銳兒的下次普攻或<spellName>鐵碎之擊</spellName>在範圍內爆炸，造成相當於<magicDamage><number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7% (+3% / 100 魔法攻擊)</number>最大生命的魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "EmpowermentBuffer": [
+                    2
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "MSModPhase1": [
+                    1
+                ],
+                "MaxMS": [
+                    0.3
+                ],
+                "MinMS": [
+                    0.15
+                ],
+                "PassiveMSCombatPenalty": [
+                    0.5
+                ],
+                "PercentHealthDamage": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "Phase2Start": [
+                    0
+                ],
+                "Phase3Start": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamageCalc": {
+                    "text": "5/5.5/6/6.5/7% (+3% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 魔法攻擊",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamageCap": {
+                    "text": "150–300 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                158.824,
+                                167.647,
+                                176.471,
+                                185.294,
+                                194.118,
+                                202.941,
+                                211.765,
+                                220.588,
+                                229.412,
+                                238.235,
+                                247.059,
+                                255.882,
+                                264.706,
+                                273.529,
+                                282.353,
+                                291.176,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RellE_Ready",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RellE_Target1",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RellR",
+            "name": "磁能風暴",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                200
+            ],
+            "summary": "銳兒爆發出磁能之怒，粗暴地將鄰近敵方英雄向她拉拽。之後銳兒會持續將鄰近敵人向她拖曳一小段時間，並持續造成魔法傷害。",
+            "description": "銳兒爆發出磁能之怒，粗暴的將附近敵人向她拉拽。之後銳兒會持續將附近敵人向她拖曳並在接下來的 2 秒內造成 150/250/350 (+110% 魔法攻擊) 魔法傷害。",
+            "markup": "銳兒爆發出磁能之怒，粗暴的將附近敵人向她<status>拉拽</status>。之後銳兒會持續將附近敵人向她<status>拖曳</status>並在接下來的 <number of=\"Duration\">2</number> 秒內造成 <magicDamage><number of=\"TotalDamage\">150/250/350 (+110% 魔法攻擊)</number> 魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "傷害",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    75,
+                    125,
+                    175
+                ],
+                "Duration": [
+                    2
+                ],
+                "GravityForce": [
+                    300
+                ],
+                "GravityHorizon": [
+                    225
+                ],
+                "GravityRadius": [
+                    375
+                ],
+                "InitialRadius": [
+                    425
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "75/125/175 (+55% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔法攻擊",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+110% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 魔法攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "控場",
+        "開戰先鋒"
+    ],
+    "since": "10.25",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0181
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RellBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "RellCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "RellBasicAttack2",
+            "probability": 0,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1100 @@
+{
+    "id": 96,
+    "alias": "KogMaw",
+    "name": "Kog'Maw",
+    "title": "Cehennemin Dişleri",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/96.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4.45,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 635,
+        "healthPerLevel": 99,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 325,
+        "manaPerLevel": 40,
+        "manaRegen": 1.75,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KogMawIcathianSurpriseReady",
+            "name": "Icathia Sürprizi",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "Kog'Maw katledildikten 4 saniye sonra patlayarak çevresindeki rakiplere gerçek hasar verir.",
+            "description": "Kog'Maw katledildikten sonra 4 saniyeliğine hareket edebilir, diğer birimlerin içinden geçebilir ve %10 Hareket Hızı kazanır. Hareket hızı ilavesi bu süre boyunca artarak %50 Hareket Hızı olur. Süre sona erdiğinde Kog'Maw patlayarak yakınındaki rakiplere 140–650 (Seviye 1–18) Gerçek Hasar verir.",
+            "markup": "Kog'Maw katledildikten sonra <number of=\"TooltipPassiveDuration\">4</number> saniyeliğine hareket edebilir, diğer birimlerin içinden geçebilir ve <speed>%10 Hareket Hızı</speed> kazanır. Hareket hızı ilavesi bu süre boyunca artarak <speed>%<number of=\"TooltipPassiveMS\" times=\"100\">50</number> Hareket Hızı</speed> olur. Süre sona erdiğinde Kog'Maw patlayarak yakınındaki rakiplere <trueDamage><number of=\"PassiveDamage\">140–650 (Seviye 1–18)</number> Gerçek Hasar</trueDamage> verir.",
+            "values": {
+                "TooltipPassiveDuration": [
+                    4
+                ],
+                "TooltipPassiveMS": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "140–650 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                140,
+                                170,
+                                200,
+                                230,
+                                260,
+                                290,
+                                320,
+                                350,
+                                380,
+                                410,
+                                440,
+                                470,
+                                500,
+                                530,
+                                560,
+                                590,
+                                620,
+                                650
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KogMawIcathianSurprise",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KogMawQ",
+            "name": "Ölümün Salyaları",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1175
+            ],
+            "summary": "Kog'Maw büyü hasarı verdiği hedefin zırh ve büyü direncini kısa süreliğine düşüren, çürütme etkisine sahip bir salgı fırlatır. Ayrıca Kog'Maw ilave saldırı hızı kazanır.",
+            "description": "Pasif: Kog'Maw %5/10/15/20/25 Saldırı Hızı kazanır.\nAktif: Kog'Maw'ın fırlattığı çürütme etkisine sahip salya, isabet ettiği ilk rakibe 80/125/170/215/260 (+90% YG) Büyü Hasarı verir ve 4 saniyeliğine %16/20/24/28/32 Zırh ve Büyü Direnci eksiltir.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Kog'Maw <attackSpeed>%<number of=\"AttackSpeed\" times=\"100\">5/10/15/20/25</number> Saldırı Hızı</attackSpeed> kazanır.<br><br><spellActive>Aktif:</spellActive> Kog'Maw'ın fırlattığı çürütme etkisine sahip salya, isabet ettiği ilk rakibe <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% YG)</number> Büyü Hasarı</magicDamage> verir ve <number of=\"ShredDuration\">4</number> saniyeliğine <scaleArmor>%<number of=\"ShredAmount\">16/20/24/28/32</number> Zırh</scaleArmor> ve <scaleMR>Büyü Direnci</scaleMR> eksiltir.",
+            "levelUp": [
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Zırh ve Büyü Direnci Eksiltme",
+                    "text": "16/20/24/28/32%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "AttackSpeed": [
+                    0.05,
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "ShredAmount": [
+                    16,
+                    20,
+                    24,
+                    28,
+                    32
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+90% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShredAmount": [
+                            15,
+                            18,
+                            21,
+                            24,
+                            27
+                        ]
+                    },
+                    "description": "Pasif: Kog'Maw %5/10/15/20/25 Saldırı Hızı kazanır.\nAktif: Kog'Maw'ın fırlattığı çürütme etkisine sahip salya, isabet ettiği ilk rakibe 80/125/170/215/260 (+90% YG) Büyü Hasarı verir ve 4 saniyeliğine %15/18/21/24/27 Zırh ve Büyü Direnci eksiltir.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Kog'Maw <attackSpeed>%<number of=\"AttackSpeed\" times=\"100\">5/10/15/20/25</number> Saldırı Hızı</attackSpeed> kazanır.<br><br><spellActive>Aktif:</spellActive> Kog'Maw'ın fırlattığı çürütme etkisine sahip salya, isabet ettiği ilk rakibe <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% YG)</number> Büyü Hasarı</magicDamage> verir ve <number of=\"ShredDuration\">4</number> saniyeliğine <scaleArmor>%<number of=\"ShredAmount\">15/18/21/24/27</number> Zırh</scaleArmor> ve <scaleMR>Büyü Direnci</scaleMR> eksiltir."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "ShredAmount": [
+                            15,
+                            17.5,
+                            20,
+                            22.5,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+100% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% YG",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Kog'Maw %5/10/15/20/25 Saldırı Hızı kazanır.\nAktif: Kog'Maw'ın fırlattığı çürütme etkisine sahip salya, isabet ettiği ilk rakibe 80/125/170/215/260 (+100% YG) Büyü Hasarı verir ve 4 saniyeliğine %15/17.5/20/22.5/25 Zırh ve Büyü Direnci eksiltir.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Kog'Maw <attackSpeed>%<number of=\"AttackSpeed\" times=\"100\">5/10/15/20/25</number> Saldırı Hızı</attackSpeed> kazanır.<br><br><spellActive>Aktif:</spellActive> Kog'Maw'ın fırlattığı çürütme etkisine sahip salya, isabet ettiği ilk rakibe <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% YG)</number> Büyü Hasarı</magicDamage> verir ve <number of=\"ShredDuration\">4</number> saniyeliğine <scaleArmor>%<number of=\"ShredAmount\">15/17.5/20/22.5/25</number> Zırh</scaleArmor> ve <scaleMR>Büyü Direnci</scaleMR> eksiltir."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShredAmount": [
+                            15,
+                            18,
+                            21,
+                            24,
+                            27
+                        ]
+                    },
+                    "description": "Pasif: Kog'Maw %5/10/15/20/25 Saldırı Hızı kazanır.\nAktif: Kog'Maw'ın fırlattığı çürütme etkisine sahip salya, isabet ettiği ilk rakibe 80/125/170/215/260 (+90% YG) Büyü Hasarı verir ve 4 saniyeliğine %15/18/21/24/27 Zırh ve Büyü Direnci eksiltir.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Kog'Maw <attackSpeed>%<number of=\"AttackSpeed\" times=\"100\">5/10/15/20/25</number> Saldırı Hızı</attackSpeed> kazanır.<br><br><spellActive>Aktif:</spellActive> Kog'Maw'ın fırlattığı çürütme etkisine sahip salya, isabet ettiği ilk rakibe <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% YG)</number> Büyü Hasarı</magicDamage> verir ve <number of=\"ShredDuration\">4</number> saniyeliğine <scaleArmor>%<number of=\"ShredAmount\">15/18/21/24/27</number> Zırh</scaleArmor> ve <scaleMR>Büyü Direnci</scaleMR> eksiltir."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KogMawCausticSpittle",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                },
+                {
+                    "spell": "KogMawQ",
+                    "speed": 1650,
+                    "width": 70,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KogMawQMis",
+                    "speed": 1650,
+                    "width": 70,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KogMawBioArcaneBarrage",
+            "name": "Biyo-Büyü Salvosu",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                530
+            ],
+            "summary": "Kog'Maw'ın saldırılarının menzili artar ve isabet halinde hedefin azami can değerinin belirli bir oranına eşdeğer büyü hasarı verir.",
+            "description": "Kog'Maw 130/150/170/190/210 Saldırı Menzili kazanır ve saldırıları isabet halinde 8 saniye boyunca hedefin azami canının 3/3.75/4.5/5.25/6% (+1.5% / 100 YG) kadarına eşdeğer miktarda fazladan büyü hasarı verir.",
+            "details": "Canavarlara en fazla 100 Büyü Hasarı verir.",
+            "markup": "Kog'Maw <number of=\"Range\">130/150/170/190/210</number> Saldırı Menzili kazanır ve saldırıları  <OnHit>isabet halinde</OnHit> <number of=\"Duration\">8</number> saniye boyunca <magicDamage>hedefin azami canının <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">3/3.75/4.5/5.25/6% (+1.5% / 100 YG)</number> kadarına eşdeğer miktarda fazladan büyü hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Menzil",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "Azami Can Hasarı",
+                    "text": "3/3.75/4.5/5.25/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.015
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    3,
+                    3.75,
+                    4.5,
+                    5.25,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "3/3.75/4.5/5.25/6% (+1.5% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.0375,
+                                0.045,
+                                0.0525,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 YG",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2.5,
+                            3,
+                            3.5,
+                            4,
+                            4.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2.5/3/3.5/4/4.5% (+1.5% / 100 YG)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.025,
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 YG",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw 130/150/170/190/210 Saldırı Menzili kazanır ve saldırıları isabet halinde 8 saniye boyunca hedefin azami canının 2.5/3/3.5/4/4.5% (+1.5% / 100 YG) kadarına eşdeğer miktarda fazladan büyü hasarı verir.",
+                    "markup": "Kog'Maw <number of=\"Range\">130/150/170/190/210</number> Saldırı Menzili kazanır ve saldırıları  <OnHit>isabet halinde</OnHit> <number of=\"Duration\">8</number> saniye boyunca <magicDamage>hedefin azami canının <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.5% / 100 YG)</number> kadarına eşdeğer miktarda fazladan büyü hasarı</magicDamage> verir."
+                },
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2,
+                            2.75,
+                            3.5,
+                            4.25,
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2/2.75/3.5/4.25/5% (+1.5% / 100 YG)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 YG",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw 130/150/170/190/210 Saldırı Menzili kazanır ve saldırıları isabet halinde 8 saniye boyunca hedefin azami canının 2/2.75/3.5/4.25/5% (+1.5% / 100 YG) kadarına eşdeğer miktarda fazladan büyü hasarı verir.",
+                    "markup": "Kog'Maw <number of=\"Range\">130/150/170/190/210</number> Saldırı Menzili kazanır ve saldırıları  <OnHit>isabet halinde</OnHit> <number of=\"Duration\">8</number> saniye boyunca <magicDamage>hedefin azami canının <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+1.5% / 100 YG)</number> kadarına eşdeğer miktarda fazladan büyü hasarı</magicDamage> verir."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2.5,
+                            3,
+                            3.5,
+                            4,
+                            4.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2.5/3/3.5/4/4.5% (+1.5% / 100 YG)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.025,
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 YG",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw 130/150/170/190/210 Saldırı Menzili kazanır ve saldırıları isabet halinde 8 saniye boyunca hedefin azami canının 2.5/3/3.5/4/4.5% (+1.5% / 100 YG) kadarına eşdeğer miktarda fazladan büyü hasarı verir.",
+                    "markup": "Kog'Maw <number of=\"Range\">130/150/170/190/210</number> Saldırı Menzili kazanır ve saldırıları  <OnHit>isabet halinde</OnHit> <number of=\"Duration\">8</number> saniye boyunca <magicDamage>hedefin azami canının <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.5% / 100 YG)</number> kadarına eşdeğer miktarda fazladan büyü hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KogMawBioArcaneBarrageAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KogMawVoidOoze",
+            "name": "Hiçlikten Sızan",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "costText": "40/55/70/85/100 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Kog'Maw üstünden geçtiği rakiplere hasar veren ve üstünde duran rakipleri yavaşlatacak şekilde bir iz bırakan, tuhaf bir salya bırakır.",
+            "description": "Kog'Maw'ın tükürdüğü safra 70/110/150/190/230 (+65% YG) Büyü Hasarı verir ve ardında 3 saniyeliğine balçığımsı bir iz bırakır. İzin içindeki rakipler %40/45/50/55/60 yavaşlar.",
+            "markup": "Kog'Maw'ın tükürdüğü safra <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+65% YG)</number> Büyü Hasarı</magicDamage> verir ve ardında <number of=\"TrailDuration\">3</number> saniyeliğine balçığımsı bir iz bırakır. İzin içindeki rakipler %<number of=\"SlowAmount\">40/45/50/55/60</number> <status>yavaşlar</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "40/55/70/85/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "SlowAmount": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+65% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% YG",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "SlowAmount": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+100% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% YG",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw'ın tükürdüğü safra 70/110/150/190/230 (+100% YG) Büyü Hasarı verir ve ardında 3 saniyeliğine balçığımsı bir iz bırakır. İzin içindeki rakipler %20/30/40/50/60 yavaşlar.",
+                    "markup": "Kog'Maw'ın tükürdüğü safra <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+100% YG)</number> Büyü Hasarı</magicDamage> verir ve ardında <number of=\"TrailDuration\">3</number> saniyeliğine balçığımsı bir iz bırakır. İzin içindeki rakipler %<number of=\"SlowAmount\">20/30/40/50/60</number> <status>yavaşlar</status>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KogMawVoidOozeMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1360
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KogMawLivingArtillery",
+            "name": "Canlı Havan",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1300,
+                1550,
+                1800
+            ],
+            "summary": "Kog'Maw çok uzun menzilli bir havan atışı yaparak büyü hasarı verir (bu hasar, Can miktarı düşük rakiplere karşı büyük ölçüde artar) ve gizli olanlar haricindeki hedeflerin görünür olmasını sağlar. Ayrıca kısa aralıklarla atılan birden fazla Canlı Havan, fazladan Manaya mal olur.",
+            "description": "Kog'Maw belli bir alana asit tükürerek rakiplere 100/140/180 (+35/40/45% YG) (+75% ilave SG) artı hedeflerin her %1 Eksik Canı başına %0.833 Büyü Hasarı verir ve onları 2 saniyeliğine açığa çıkarır. Canı %40'ın altındaki rakiplerse 200/280/360 (+70/80/90% YG) (+150% ilave SG) Büyü Hasarı alır.\n8 saniye içinde gerçekleştirilen ilave atışlar fazladan 40 Mana tüketir (en fazla: 400 Mana).",
+            "markup": "Kog'Maw belli bir alana asit tükürerek rakiplere <magicDamage><number of=\"BaseDamageCalc\">100/140/180 (+35/40/45% YG) (+75% ilave SG)</number> artı hedeflerin her %1 Eksik Canı başına %<number of=\"TooltipMissingHealthDamageAmp\">0.833</number> Büyü Hasarı</magicDamage> verir ve onları 2 saniyeliğine açığa çıkarır. <healing>Canı %40</healing>'ın altındaki rakiplerse <magicDamage><number of=\"MaxDamageCalc\">200/280/360 (+70/80/90% YG) (+150% ilave SG)</number> Büyü Hasarı</magicDamage> alır.<br><br><number of=\"ManaCostDuration\">8</number> saniye içinde gerçekleştirilen ilave atışlar fazladan <scaleMana><number of=\"BaseCost\">40</number> Mana</scaleMana> tüketir (en fazla: <scaleMana><number of=\"ManaCostCap\">400</number> Mana</scaleMana>).",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Menzil",
+                    "text": "1300/1550/1800"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "2/1.5/1"
+                },
+                {
+                    "name": "Toplam YG Oranı",
+                    "text": "35/40/45%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "Damage": [
+                    100,
+                    140,
+                    180
+                ],
+                "FinalDamageMult": [
+                    2
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    8
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "MidDamageMult": [
+                    1.5
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "TooltipMissingHealthDamageAmp": [
+                    0.83333
+                ],
+                "VisionDebuffDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "BaseDamageCalc": {
+                    "text": "100/140/180 (+35/40/45% YG) (+75% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/40/45% YG",
+                            "values": [
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% ilave SG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "200/280/360 (+70/80/90% YG) (+150% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                280,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/80/90% YG",
+                            "values": [
+                                0.7,
+                                0.8,
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% ilave SG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MidDamageCalc": {
+                    "text": "150/210/270 (+52.5/60/67.5% YG) (+112.5% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                210,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "52.5/60/67.5% YG",
+                            "values": [
+                                0.525,
+                                0.6,
+                                0.675
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112.5% ilave SG",
+                            "values": [
+                                1.125
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.55,
+                            0.6,
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamageCalc": {
+                            "text": "100/140/180 (+55/60/65% YG) (+75% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55/60/65% YG",
+                                    "values": [
+                                        0.55,
+                                        0.6,
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% ilave SG",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageCalc": {
+                            "text": "200/280/360 (+110/120/130% YG) (+150% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        280,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110/120/130% YG",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% ilave SG",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MidDamageCalc": {
+                            "text": "150/210/270 (+82.5/90/97.5% YG) (+112.5% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        210,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "82.5/90/97.5% YG",
+                                    "values": [
+                                        0.825,
+                                        0.9,
+                                        0.975
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "112.5% ilave SG",
+                                    "values": [
+                                        1.125
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw belli bir alana asit tükürerek rakiplere 100/140/180 (+55/60/65% YG) (+75% ilave SG) artı hedeflerin her %1 Eksik Canı başına %0.833 Büyü Hasarı verir ve onları 2 saniyeliğine açığa çıkarır. Canı %40'ın altındaki rakiplerse 200/280/360 (+110/120/130% YG) (+150% ilave SG) Büyü Hasarı alır.\n8 saniye içinde gerçekleştirilen ilave atışlar fazladan 40 Mana tüketir (en fazla: 400 Mana).",
+                    "markup": "Kog'Maw belli bir alana asit tükürerek rakiplere <magicDamage><number of=\"BaseDamageCalc\">100/140/180 (+55/60/65% YG) (+75% ilave SG)</number> artı hedeflerin her %1 Eksik Canı başına %<number of=\"TooltipMissingHealthDamageAmp\">0.833</number> Büyü Hasarı</magicDamage> verir ve onları 2 saniyeliğine açığa çıkarır. <healing>Canı %40</healing>'ın altındaki rakiplerse <magicDamage><number of=\"MaxDamageCalc\">200/280/360 (+110/120/130% YG) (+150% ilave SG)</number> Büyü Hasarı</magicDamage> alır.<br><br><number of=\"ManaCostDuration\">8</number> saniye içinde gerçekleştirilen ilave atışlar fazladan <scaleMana><number of=\"BaseCost\">40</number> Mana</scaleMana> tüketir (en fazla: <scaleMana><number of=\"ManaCostCap\">400</number> Mana</scaleMana>)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1300,
+                1550,
+                1800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hiper Taşıyıcı",
+        "Normal Saldırı"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01216
+        }
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}
